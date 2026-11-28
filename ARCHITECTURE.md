@@ -328,6 +328,11 @@ Current layout synchronization behavior:
   property serialization and keep their retained Taffy style. The query is
   conservative: a bridge failure or a missing cache entry falls back to the
   existing projection path.
+- Zig also retains an exact, frame-arena-owned snapshot of each Taffy
+  node's child handles. An unchanged child list therefore skips the
+  `setChildren` FFI call; changed, inserted, removed, and reparented nodes
+  take the normal update path. These snapshots are discarded with document
+  lifecycle state and are not a second DOM tree.
 - Layout flush still traverses the live DOM, synchronizes child lists, and
   computes/snapshots the layout tree broadly. This is a projection-level
   incremental optimization, not yet dependency-aware incremental geometry.

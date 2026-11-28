@@ -556,6 +556,10 @@ _layout_engine: LayoutEngine,
 // are rebuilt as one batch after invalidation; they never own or duplicate DOM
 // nodes and all Rust handles die with the per-document layout session.
 _layout_node_handles: std.AutoHashMapUnmanaged(*Node, u64) = .empty,
+// Exact retained child-handle snapshots avoid crossing the ABI for an
+// unchanged topology. The slices are frame-arena owned and never become a
+// second DOM representation; they only mirror the Taffy node relationship.
+_layout_child_snapshots: std.AutoHashMapUnmanaged(*Node, []const u64) = .empty,
 _layout_geometry: std.AutoHashMapUnmanaged(*Node, LayoutGeometryAbi) = .empty,
 _layout_extension_nodes: std.AutoHashMapUnmanaged(*Node, LayoutExtensionReason) = .empty,
 // Reused scratch storage for one Stylo property query at a time. Successful
@@ -917,6 +921,7 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     self._style_engine_generation +%= 1;
     _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
+    self._layout_child_snapshots.clearRetainingCapacity();
     self._layout_geometry.clearRetainingCapacity();
     self._layout_extension_nodes.clearRetainingCapacity();
     self._layout_generation = 0;
@@ -940,6 +945,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
         self._style_engine_active = false;
         _ = self._layout_engine.reset();
         self._layout_node_handles.clearRetainingCapacity();
+        self._layout_child_snapshots.clearRetainingCapacity();
         self._layout_geometry.clearRetainingCapacity();
         self._layout_extension_nodes.clearRetainingCapacity();
         self._layout_generation = 0;
@@ -955,6 +961,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     }
     _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
+    self._layout_child_snapshots.clearRetainingCapacity();
     self._layout_geometry.clearRetainingCapacity();
     self._layout_extension_nodes.clearRetainingCapacity();
     self._layout_generation = 0;
@@ -1187,7 +1194,16 @@ fn buildLayoutNode(
             else => {},
         }
     }
-    if (self._layout_engine.setChildren(handle, children.items) != .ok) return null;
+    const children_unchanged = if (self._layout_child_snapshots.get(node)) |previous|
+        std.mem.eql(u64, previous, children.items)
+    else
+        false;
+    if (!children_unchanged) {
+        if (self._layout_engine.setChildren(handle, children.items) != .ok) return null;
+        const snapshot = self.arena.alloc(u64, children.items.len) catch return null;
+        @memcpy(snapshot, children.items);
+        self._layout_child_snapshots.put(self.arena, node, snapshot) catch return null;
+    }
     return handle;
 }
 
@@ -1225,6 +1241,7 @@ pub fn flushLayout(self: *Frame) bool {
         const stale_handle = self._layout_node_handles.get(stale) orelse continue;
         if (self._layout_engine.freeNode(stale_handle) != .ok) return false;
         _ = self._layout_node_handles.remove(stale);
+        _ = self._layout_child_snapshots.remove(stale);
     }
     const viewport = self.windowProfile();
     const viewport_width: f32 = @floatFromInt(viewport.inner_width);
