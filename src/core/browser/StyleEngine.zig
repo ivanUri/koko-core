@@ -312,6 +312,28 @@ pub const StyleEngine = struct {
         return self.queryBool(node_id, self.apiFnBool(.pointer_events));
     }
 
+    /// Returns whether the node's cached Stylo computed style is invalid.
+    /// This is used only to avoid repeated property serialization during
+    /// layout projection; it does not decide whether the layout tree itself
+    /// must be recomputed.
+    pub fn needsStyleProjection(self: *Self, node_id: NodeId) BoolResult {
+        if (!self.alive) return .{ .status = .closed };
+        const api = self.api orelse return .{ .status = self.status() };
+        const query = api.needs_restyle orelse return .{ .status = .bridge_unsupported };
+        var value: u8 = 0;
+        const result_status = mapStatus(query(
+            api.user_data,
+            self.engine,
+            node_id,
+            self.generation_value,
+            &value,
+        ));
+        return .{
+            .status = result_status,
+            .value = if (result_status == .ok) value != 0 else null,
+        };
+    }
+
     pub fn isHidden(self: *Self, node_id: NodeId) BoolResult {
         return self.visibility(node_id);
     }

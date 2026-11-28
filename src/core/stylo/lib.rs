@@ -448,6 +448,18 @@ impl Engine {
         self.last_error.clear();
     }
 
+    /// Apply coalesced DOM invalidations and report whether this node needs a
+    /// new computed-style projection. The query is intentionally about the
+    /// style cache only: layout dependencies remain conservative in Zig and
+    /// still determine whether a layout flush is required.
+    fn node_needs_restyle(&mut self, node_id: u64) -> Result<bool, StyloStatus> {
+        if node_id == 0 {
+            return Err(StyloStatus::InvalidArgument);
+        }
+        self.apply_pending_dom_invalidations();
+        Ok(!self.computed_styles.contains_key(&node_id))
+    }
+
     fn resolve_node_style(
         &mut self,
         engine_ptr: *mut StyloEngine,
@@ -867,6 +879,36 @@ pub extern "C" fn koko_stylo_engine_reset_document(engine: *mut StyloEngine) -> 
     match with_engine(engine, |inner| {
         inner.reset_document();
         StyloStatus::Ok
+    }) {
+        Ok(status) | Err(status) => status,
+    }
+}
+
+/// Report whether a node's cached computed style was invalidated. This lets
+/// the layout projection skip CSS property serialization for clean nodes while
+/// retaining the existing conservative Stylo invalidation rules.
+#[unsafe(no_mangle)]
+pub extern "C" fn koko_stylo_engine_node_needs_restyle(
+    engine: *mut StyloEngine,
+    node_id: u64,
+    generation: u64,
+    out_value: *mut u8,
+) -> StyloStatus {
+    match with_engine(engine, |inner| {
+        if node_id == 0 || out_value.is_null() {
+            return inner.error(StyloStatus::InvalidArgument, "node or output is invalid");
+        }
+        if generation == 0 {
+            return inner.error(StyloStatus::InvalidArgument, "generation is zero");
+        }
+        match inner.node_needs_restyle(node_id) {
+            Ok(needs_restyle) => {
+                unsafe { *out_value = u8::from(needs_restyle) };
+                inner.last_error.clear();
+                StyloStatus::Ok
+            }
+            Err(status) => inner.error(status, "cannot inspect computed-style cache"),
+        }
     }) {
         Ok(status) | Err(status) => status,
     }
@@ -1471,6 +1513,12 @@ mod tests {
             koko_stylo_engine_flush_styles(&mut engine, nodes.as_ptr(), 1, &mut result),
             StyloStatus::Ok
         );
+        let mut needs_restyle = 0xff;
+        assert_eq!(
+            koko_stylo_engine_node_needs_restyle(&mut engine, 2, 1, &mut needs_restyle),
+            StyloStatus::Ok
+        );
+        assert_eq!(needs_restyle, 0);
         assert_eq!(
             koko_stylo_engine_invalidate_dom(
                 &mut engine,
@@ -1483,9 +1531,19 @@ mod tests {
         assert_eq!(engine.inner.stylesheet_count(), 1);
         assert_eq!(engine.inner.invalidation_generation, generation_before_flush);
         assert_eq!(
+            koko_stylo_engine_node_needs_restyle(&mut engine, 2, 1, &mut needs_restyle),
+            StyloStatus::Ok
+        );
+        assert_eq!(needs_restyle, 1);
+        assert_eq!(
             koko_stylo_engine_flush_styles(&mut engine, nodes.as_ptr(), 1, &mut result),
             StyloStatus::Ok
         );
+        assert_eq!(
+            koko_stylo_engine_node_needs_restyle(&mut engine, 2, 1, &mut needs_restyle),
+            StyloStatus::Ok
+        );
+        assert_eq!(needs_restyle, 0);
         assert_eq!(
             engine.inner.invalidation_generation,
             generation_before_flush.wrapping_add(1)

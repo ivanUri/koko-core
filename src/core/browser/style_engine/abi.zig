@@ -8,7 +8,10 @@
 /// This module deliberately contains no extern declarations for named
 /// symbols.  The bridge is supplied as an optional function table, so a
 /// Koko build and its unit tests do not need a Rust archive at link time.
-pub const abi_version: u32 = 2;
+// Version 3 adds the optional `needs_restyle` query. The field is placed
+// before the existing boolean queries, so an old function table must not be
+// interpreted with the new layout even though the entry itself is optional.
+pub const abi_version: u32 = 3;
 
 pub const FrameId = u64;
 pub const NodeId = u64;
@@ -175,6 +178,14 @@ pub const BoolQueryFn = *const fn (
     out_value: *u8,
 ) callconv(.c) StatusCode;
 
+pub const RestyleQueryFn = *const fn (
+    user_data: ?*anyopaque,
+    engine: ?*anyopaque,
+    node_id: NodeId,
+    generation: Generation,
+    out_needs_restyle: *u8,
+) callconv(.c) StatusCode;
+
 /// The bridge entry points are passed by the embedding/build integration.
 /// Every field is optional so partial rollout can report `unsupported` rather
 /// than fail at link time or invent a CSS value.
@@ -197,6 +208,7 @@ pub const Api = extern struct {
     last_error: ?LastErrorFn = null,
     custom_property: ?QueryFn,
     layout_property: ?QueryFn,
+    needs_restyle: ?RestyleQueryFn = null,
     visibility: ?BoolQueryFn,
     pointer_events: ?BoolQueryFn,
 };

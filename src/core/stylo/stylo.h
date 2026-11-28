@@ -125,6 +125,12 @@ StyloStatus koko_stylo_engine_invalidate_dom(
 StyloStatus koko_stylo_engine_reset_document(
     StyloEngine *engine);
 
+StyloStatus koko_stylo_engine_node_needs_restyle(
+    StyloEngine *engine,
+    uint64_t node_id,
+    uint64_t generation,
+    uint8_t *out_needs_restyle);
+
 StyloStatus koko_stylo_engine_sync_node_info(
     StyloEngine *engine,
     const void *node,

@@ -233,6 +233,12 @@ extern fn koko_stylo_engine_invalidate_dom(
 extern fn koko_stylo_engine_stylesheet_count(engine: ?*anyopaque, out_count: *usize) StyloCStatus;
 extern fn koko_stylo_engine_sync_node(engine: ?*anyopaque, node: ?*const anyopaque) StyloCStatus;
 extern fn koko_stylo_engine_reset_document(engine: ?*anyopaque) StyloCStatus;
+extern fn koko_stylo_engine_node_needs_restyle(
+    engine: ?*anyopaque,
+    node_id: u64,
+    generation: u64,
+    out_value: *u8,
+) StyloCStatus;
 extern fn koko_stylo_engine_flush_styles(
     engine: ?*anyopaque,
     nodes: [*c]const u64,
@@ -1112,24 +1118,33 @@ fn buildLayoutNode(
 
     switch (node._type) {
         .element => {
-            var properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
-            const property_status = self.appendLayoutProperties(node, &properties);
-            if (property_status == .unsupported) {
-                self.markLayoutExtension(node);
-            } else if (property_status != .ok) {
-                return null;
-            } else {
-                const viewport = self.windowProfile();
-                const style_status = self._layout_engine.setComputedStyle(
-                    handle,
-                    properties.items,
-                    @floatFromInt(viewport.inner_width),
-                    @floatFromInt(viewport.inner_height),
-                );
-                if (style_status == .unsupported) {
+            const style_cache = self._style_engine.needsStyleProjection(self.styleNodeId(node));
+            const needs_projection = if (style_cache.status == .ok)
+                style_cache.value orelse true
+            else
+                true;
+            if (needs_projection) {
+                var properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
+                const property_status = self.appendLayoutProperties(node, &properties);
+                if (property_status == .unsupported) {
                     self.markLayoutExtension(node);
-                } else if (style_status != .ok) {
+                } else if (property_status != .ok) {
                     return null;
+                } else {
+                    const viewport = self.windowProfile();
+                    const style_status = self._layout_engine.setComputedStyle(
+                        handle,
+                        properties.items,
+                        @floatFromInt(viewport.inner_width),
+                        @floatFromInt(viewport.inner_height),
+                    );
+                    if (style_status == .unsupported) {
+                        self.markLayoutExtension(node);
+                    } else if (style_status != .ok) {
+                        return null;
+                    } else {
+                        _ = self._layout_extension_nodes.remove(node);
+                    }
                 }
             }
         },
@@ -1190,7 +1205,6 @@ pub fn flushLayout(self: *Frame) bool {
 
     if (self._style_engine.prepareForLayout() != .ok) return false;
     self._layout_geometry.clearRetainingCapacity();
-    self._layout_extension_nodes.clearRetainingCapacity();
 
     const root_element = self.document.getDocumentElement() orelse return false;
     var active_nodes: std.AutoHashMapUnmanaged(*Node, void) = .empty;
@@ -1539,6 +1553,21 @@ fn styloResetDocument(
     return styloMapStatus(koko_stylo_engine_reset_document(engine));
 }
 
+fn styloNeedsRestyle(
+    _: ?*anyopaque,
+    engine: ?*anyopaque,
+    node_id: Abi.NodeId,
+    generation: Abi.Generation,
+    out_value: *u8,
+) callconv(.c) Abi.StatusCode {
+    return styloMapStatus(koko_stylo_engine_node_needs_restyle(
+        engine,
+        node_id,
+        generation,
+        out_value,
+    ));
+}
+
 fn styloFlushStyles(
     _: ?*anyopaque,
     engine: ?*anyopaque,
@@ -1845,6 +1874,7 @@ fn styloBridgeApi(frame: *Frame) StyleEngine.AbiApi {
         .custom_property = styloComputedValue,
         // Layout consumers use the same serialized computed values as CSSOM.
         .layout_property = styloComputedValue,
+        .needs_restyle = styloNeedsRestyle,
         .visibility = styloVisibility,
         .pointer_events = styloPointerEvents,
     };

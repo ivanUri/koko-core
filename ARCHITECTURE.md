@@ -7,7 +7,7 @@
 > verification. Update it when ownership, boundaries, build dependencies, or
 > major execution paths change.
 >
-> Last verified: 2026-11-28. Repository: `ivanUri/koko-core`.
+> Last verified: 2026-11-29. Repository: `ivanUri/koko-core`.
 
 ## 1. Executive summary
 
@@ -323,8 +323,14 @@ Current layout synchronization behavior:
 
 - Taffy node handles are retained across flushes where possible.
 - Style, text, text-style, and child-list setters skip equivalent values.
-- Layout flush still traverses the live DOM and computes the layout tree
-  broadly; it is not yet dependency-aware incremental synchronization.
+- Before projecting an element's CSS properties, Zig asks Stylo whether that
+  node's computed-style cache was invalidated. Clean nodes skip repeated
+  property serialization and keep their retained Taffy style. The query is
+  conservative: a bridge failure or a missing cache entry falls back to the
+  existing projection path.
+- Layout flush still traverses the live DOM, synchronizes child lists, and
+  computes/snapshots the layout tree broadly. This is a projection-level
+  incremental optimization, not yet dependency-aware incremental geometry.
 - Computed style projection is still largely string-based across the Zig/Rust
   boundary. CSSOM serialization must remain string-compatible even if a future
   typed layout batch ABI is added.
@@ -343,6 +349,10 @@ correctness gates.
   computed cache hit/miss, FFI calls, copied bytes.
 - Layout: computations, style/text/children updates and skips, Parley cache
   hit/miss/eviction counters.
+- The Stylo cache gate is visible through computed-style cache hit/miss,
+  restyled-node, FFI-call, stylesheet rebuild, and stylesheet parse counters.
+  There is intentionally no claim that these counters represent incremental
+  Taffy geometry until the full-DOM layout traversal is removed.
 
 The diagnostic object is for benchmarks and debugging, not Web Platform
 compatibility. Do not use it as a production behavior dependency.
@@ -447,8 +457,10 @@ claiming WPT results. Do not report a suite as passed when it was unavailable.
 1. Make layout synchronization dependency-aware: stable DOM/layout mapping,
    dirty style/structure/text/viewport tracking, affected-ancestor/sibling
    propagation, and safe node removal/reparenting.
-2. Reduce Stylo-to-Taffy string serialization and per-property FFI calls with a
-   batched typed projection that preserves CSS unit and inheritance semantics.
+2. Reduce the remaining Stylo-to-Taffy string serialization and per-property
+   FFI calls with a batched typed projection that preserves CSS unit and
+   inheritance semantics. The current node-level cache gate is an interim
+   reduction, not the typed projection itself.
 3. Add deterministic mutation-heavy layout benchmarks that read diagnostic
    metrics and measure full versus incremental flush cost.
 4. Add font-loading/discovery generation to Parley cache invalidation and use a
