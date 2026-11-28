@@ -26,7 +26,7 @@ const CustomElementDefinition = @import("CustomElementDefinition.zig");
 const CustomElementRegistry = @This();
 
 _definitions: std.StringHashMapUnmanaged(*CustomElementDefinition) = .{},
-_when_defined: std.StringHashMapUnmanaged(js.PromiseResolver.Global) = .{},
+_when_defined: std.StringHashMapUnmanaged(std.ArrayListUnmanaged(js.PromiseResolver.Global)) = .{},
 _upgrade_retry_scheduled: bool = false,
 _upgrade_retry_token: u64 = 0,
 
@@ -70,11 +70,8 @@ pub fn define(self: *CustomElementRegistry, name: []const u8, constructor: js.Fu
 
     const gop = try self._definitions.getOrPut(frame.arena, name);
     if (gop.found_existing) {
-        // Some module graphs can request the same registration more than once.
-        // Keep the first successful definition and make later duplicates a no-op
-        // to avoid cascading module-evaluation failures.
         log.warn(.js, "customElements.define duplicate name", .{ .name = name });
-        return;
+        return error.NotSupported;
     }
 
     const owned_name = try frame.dupeString(name);
@@ -143,7 +140,9 @@ pub fn define(self: *CustomElementRegistry, name: []const u8, constructor: js.Fu
     }
 
     if (self._when_defined.fetchRemove(name)) |entry| {
-        frame.js.toLocal(entry.value).resolve("whenDefined", constructor);
+        for (entry.value.items) |resolver| {
+            frame.js.toLocal(resolver).resolve("whenDefined", constructor);
+        }
     }
 }
 
@@ -290,16 +289,14 @@ pub fn whenDefined(self: *CustomElementRegistry, name: []const u8, frame: *Frame
         error.SyntaxError => return local.rejectPromise(.{ .dom_exception = .{ .err = error.SyntaxError } }),
     };
 
-    const gop = try self._when_defined.getOrPut(frame.arena, name);
-    if (gop.found_existing) {
-        return local.toLocal(gop.value_ptr.*).promise();
-    }
-    errdefer _ = self._when_defined.remove(name);
-    const owned_name = try frame.dupeString(name);
-
     const resolver = local.createPromiseResolver();
-    gop.key_ptr.* = owned_name;
-    gop.value_ptr.* = try resolver.persist();
+    const persisted = try resolver.persist();
+    const gop = try self._when_defined.getOrPut(frame.arena, name);
+    if (!gop.found_existing) {
+        gop.key_ptr.* = try frame.dupeString(name);
+        gop.value_ptr.* = .{ .items = &.{}, .capacity = 0 };
+    }
+    try gop.value_ptr.append(frame.arena, persisted);
 
     return resolver.promise();
 }

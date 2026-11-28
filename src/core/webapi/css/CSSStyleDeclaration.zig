@@ -170,9 +170,8 @@ fn isColorProperty(name: String) bool {
 fn queryStylo(self: *const CSSStyleDeclaration, name: String, style_frame: *Frame) StyloRead {
     const element = self._element orelse return .{ .status = .invalid_argument };
     const property = name.str();
-    var output = style_frame.call_arena.alloc(u8, 4096) catch {
-        return .{ .status = .out_of_memory };
-    };
+    var inline_output: [4096]u8 = undefined;
+    var output: []u8 = &inline_output;
     const node_id: StyleEngine.NodeId = style_frame.styleNodeId(element.asNode());
     var result = if (self._pseudo_element) |pseudo|
         style_frame.styleEngine().computedPseudoValue(node_id, pseudo, property, output)

@@ -1357,7 +1357,8 @@ pub const PointerEventsCache = std.AutoHashMapUnmanaged(*Element, bool);
 /// not reparse inline declarations or consult a second CSS cascade.
 fn styloComputedProperty(self: *Element, property_name: []const u8, frame: *Frame) ?[]const u8 {
     if (frame.styleEngine().prepareForLayout() != .ok) return null;
-    var output = frame.call_arena.alloc(u8, 4096) catch return null;
+    var inline_output: [4096]u8 = undefined;
+    var output: []u8 = &inline_output;
     const node_id = frame.styleNodeId(self.asNode());
     var result = frame.styleEngine().layoutProperty(node_id, property_name, output);
     if (result.status == .output_buffer_too_small and result.bytes_written > output.len) {
