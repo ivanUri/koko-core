@@ -1,0 +1,90 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  #has-root .value { color: rgb(10, 20, 30); }
+  #has-root:has(> .flag) .value { color: rgb(30, 40, 50); }
+  .sibling + .sibling { opacity: 0.4; }
+  .structural { color: rgb(60, 70, 80); }
+  .structural-list > .structural:nth-child(2) { color: rgb(80, 90, 100); }
+  .inherit-a { color: rgb(110, 120, 130); }
+  .inherit-b { color: rgb(140, 150, 160); }
+</style>
+<body id="pending">
+  <div id="has-root"><span class="value">has</span></div>
+  <div id="siblings"><span class="sibling">one</span><span id="second-sibling" class="sibling">two</span></div>
+  <div id="structural-list"><span class="structural">one</span><span id="second-structural" class="structural">two</span></div>
+  <div id="inheritance" class="inherit-a"><span id="inherited">inherited</span></div>
+  <div id="shadow-host"></div>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const hasRoot = document.getElementById("has-root");
+  const hasValue = hasRoot.querySelector(".value");
+  const hasBefore = getComputedStyle(hasValue).color;
+  const flag = document.createElement("span");
+  flag.className = "flag";
+  hasRoot.appendChild(flag);
+  const hasAfter = getComputedStyle(hasValue).color;
+  if (hasAfter === hasBefore) throw new Error(":has() dependency was not invalidated");
+  flag.remove();
+  if (getComputedStyle(hasValue).color !== hasBefore) {
+    throw new Error(":has() removal did not restore the prior style");
+  }
+
+  const siblings = document.getElementById("siblings");
+  const secondSibling = document.getElementById("second-sibling");
+  const siblingBefore = getComputedStyle(secondSibling).opacity;
+  const insertedSibling = document.createElement("span");
+  insertedSibling.className = "sibling";
+  siblings.insertBefore(insertedSibling, secondSibling);
+  if (getComputedStyle(insertedSibling).opacity !== siblingBefore ||
+      getComputedStyle(secondSibling).opacity !== siblingBefore) {
+    throw new Error("sibling-selector invalidation was not propagated");
+  }
+
+  const structuralList = document.getElementById("structural-list");
+  const secondStructural = document.getElementById("second-structural");
+  const firstStructural = structuralList.firstElementChild;
+  const structuralBefore = getComputedStyle(secondStructural).color;
+  const insertedStructural = document.createElement("span");
+  insertedStructural.className = "structural";
+  structuralList.insertBefore(insertedStructural, secondStructural);
+  if (getComputedStyle(insertedStructural).color !== structuralBefore ||
+      getComputedStyle(secondStructural).color === structuralBefore ||
+      getComputedStyle(firstStructural).color === structuralBefore) {
+    throw new Error("structural selector invalidation was not propagated");
+  }
+
+  const inheritance = document.getElementById("inheritance");
+  const inherited = document.getElementById("inherited");
+  const inheritedBefore = getComputedStyle(inherited).color;
+  inheritance.className = "inherit-b";
+  if (getComputedStyle(inherited).color === inheritedBefore) {
+    throw new Error("inherited style was not invalidated");
+  }
+
+  const host = document.getElementById("shadow-host");
+  const shadow = host.attachShadow({ mode: "open" });
+  const shadowStyle = document.createElement("style");
+  shadowStyle.textContent = ".inside { color: rgb(170, 180, 190); }";
+  const inside = document.createElement("span");
+  inside.className = "inside";
+  inside.textContent = "shadow";
+  shadow.append(shadowStyle, inside);
+  const shadowBefore = getComputedStyle(inside).color;
+  shadowStyle.textContent = ".inside { color: rgb(200, 210, 220); }";
+  if (getComputedStyle(inside).color === shadowBefore) {
+    throw new Error("Shadow DOM stylesheet invalidation was not propagated");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

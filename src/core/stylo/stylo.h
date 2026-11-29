@@ -129,7 +129,8 @@ StyloStatus koko_stylo_engine_node_needs_restyle(
     StyloEngine *engine,
     uint64_t node_id,
     uint64_t generation,
-    uint8_t *out_needs_restyle);
+    uint8_t *out_needs_restyle,
+    uint64_t *out_computed_style_revision);
 
 StyloStatus koko_stylo_engine_sync_node_info(
     StyloEngine *engine,

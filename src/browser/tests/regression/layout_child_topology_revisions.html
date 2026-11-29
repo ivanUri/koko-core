@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  .lane {
+    display: flex;
+    flex-direction: row;
+    width: 120px;
+  }
+  .item {
+    display: block;
+    width: 20px;
+    height: 10px;
+    flex: 0 0 auto;
+  }
+</style>
+<body id="pending">
+  <div id="left" class="lane"></div>
+  <div id="right" class="lane"></div>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const left = document.getElementById("left");
+  const right = document.getElementById("right");
+  const a = document.createElement("div");
+  const b = document.createElement("div");
+  const c = document.createElement("div");
+  for (const node of [a, b, c]) node.className = "item";
+
+  // Initial insertion, then reordering through insertBefore.
+  left.append(a, c);
+  left.insertBefore(b, c);
+  let order = Array.from(left.children);
+  let rects = order.map((node) => node.getBoundingClientRect());
+  if (!(order[0] === a && order[1] === b && order[2] === c &&
+        rects[0].left < rects[1].left && rects[1].left < rects[2].left)) {
+    throw new Error("insertBefore produced inconsistent child topology");
+  }
+
+  // Removal must compact the layout without retaining the removed node.
+  left.removeChild(b);
+  order = Array.from(left.children);
+  rects = order.map((node) => node.getBoundingClientRect());
+  if (!(order[0] === a && order[1] === c &&
+        rects[0].left < rects[1].left && b.parentNode === null)) {
+    throw new Error("removal produced inconsistent child topology");
+  }
+
+  // Reinsert at the end, then reparent to a different layout root.
+  left.appendChild(b);
+  order = Array.from(left.children);
+  rects = order.map((node) => node.getBoundingClientRect());
+  if (!(order[0] === a && order[1] === c && order[2] === b &&
+        rects[0].left < rects[1].left && rects[1].left < rects[2].left)) {
+    throw new Error("append after removal produced inconsistent topology");
+  }
+
+  right.appendChild(b);
+  const rightRect = right.getBoundingClientRect();
+  const movedRect = b.getBoundingClientRect();
+  const leftRects = [a, c].map((node) => node.getBoundingClientRect());
+  if (!(b.parentNode === right && left.children.length === 2 &&
+        leftRects[0].left < leftRects[1].left &&
+        movedRect.left >= rightRect.left)) {
+    throw new Error("reparenting produced inconsistent layout topology");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

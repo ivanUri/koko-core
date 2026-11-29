@@ -131,6 +131,11 @@ const LayoutExtensionReason = enum {
     unsupported_style,
 };
 
+const LayoutChildSnapshot = struct {
+    offset: usize,
+    len: usize,
+};
+
 // Keep HTML's default presentation in the same CSS engine as author rules.
 // This is a UA-origin stylesheet, not a second cascade implementation. It is
 // intentionally small and limited to HTML rendering defaults that Koko needs
@@ -238,6 +243,7 @@ extern fn koko_stylo_engine_node_needs_restyle(
     node_id: u64,
     generation: u64,
     out_value: *u8,
+    out_revision: *u64,
 ) StyloCStatus;
 extern fn koko_stylo_engine_flush_styles(
     engine: ?*anyopaque,
@@ -557,9 +563,17 @@ _layout_engine: LayoutEngine,
 // nodes and all Rust handles die with the per-document layout session.
 _layout_node_handles: std.AutoHashMapUnmanaged(*Node, u64) = .empty,
 // Exact retained child-handle snapshots avoid crossing the ABI for an
-// unchanged topology. The slices are frame-arena owned and never become a
-// second DOM representation; they only mirror the Taffy node relationship.
-_layout_child_snapshots: std.AutoHashMapUnmanaged(*Node, []const u64) = .empty,
+// unchanged topology. A snapshot is an offset into one of the two reusable
+// buffers below. The buffers are not frame-arena owned: replacing a topology
+// snapshot therefore cannot strand the previous slice in the frame arena.
+_layout_child_snapshots: std.AutoHashMapUnmanaged(*Node, LayoutChildSnapshot) = .empty,
+_layout_child_snapshot_storage: std.ArrayListUnmanaged(u64) = .empty,
+_layout_child_snapshot_scratch: std.ArrayListUnmanaged(u64) = .empty,
+// Stylo's computed-style cache and Taffy's projected style are separate
+// states. A cached Stylo style is not evidence that this node's current Taffy
+// handle has received it.
+_layout_projected_style_revisions: std.AutoHashMapUnmanaged(*Node, u64) = .empty,
+_layout_projected_viewport: ?struct { width: u32, height: u32 } = null,
 _layout_geometry: std.AutoHashMapUnmanaged(*Node, LayoutGeometryAbi) = .empty,
 _layout_extension_nodes: std.AutoHashMapUnmanaged(*Node, LayoutExtensionReason) = .empty,
 // Reused scratch storage for one Stylo property query at a time. Successful
@@ -922,6 +936,10 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
     self._layout_child_snapshots.clearRetainingCapacity();
+    self._layout_child_snapshot_storage.clearRetainingCapacity();
+    self._layout_child_snapshot_scratch.clearRetainingCapacity();
+    self._layout_projected_style_revisions.clearRetainingCapacity();
+    self._layout_projected_viewport = null;
     self._layout_geometry.clearRetainingCapacity();
     self._layout_extension_nodes.clearRetainingCapacity();
     self._layout_generation = 0;
@@ -946,6 +964,10 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
         _ = self._layout_engine.reset();
         self._layout_node_handles.clearRetainingCapacity();
         self._layout_child_snapshots.clearRetainingCapacity();
+        self._layout_child_snapshot_storage.clearRetainingCapacity();
+        self._layout_child_snapshot_scratch.clearRetainingCapacity();
+        self._layout_projected_style_revisions.clearRetainingCapacity();
+        self._layout_projected_viewport = null;
         self._layout_geometry.clearRetainingCapacity();
         self._layout_extension_nodes.clearRetainingCapacity();
         self._layout_generation = 0;
@@ -962,6 +984,10 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
     self._layout_child_snapshots.clearRetainingCapacity();
+    self._layout_child_snapshot_storage.clearRetainingCapacity();
+    self._layout_child_snapshot_scratch.clearRetainingCapacity();
+    self._layout_projected_style_revisions.clearRetainingCapacity();
+    self._layout_projected_viewport = null;
     self._layout_geometry.clearRetainingCapacity();
     self._layout_extension_nodes.clearRetainingCapacity();
     self._layout_generation = 0;
@@ -1116,26 +1142,32 @@ fn buildLayoutNode(
     node: *Node,
     active_nodes: *std.AutoHashMapUnmanaged(*Node, void),
 ) ?u64 {
+    var fresh_handle = false;
     const handle = self._layout_node_handles.get(node) orelse blk: {
         const fresh = self._layout_engine.newNode() orelse return null;
         self._layout_node_handles.put(self.arena, node, fresh) catch return null;
+        fresh_handle = true;
         break :blk fresh;
     };
     active_nodes.put(self.call_arena, node, {}) catch return null;
 
     switch (node._type) {
         .element => {
-            const style_cache = self._style_engine.needsStyleProjection(self.styleNodeId(node));
-            const needs_projection = if (style_cache.status == .ok)
-                style_cache.value orelse true
-            else
-                true;
+            const style_state = self._style_engine.styleProjectionState(self.styleNodeId(node));
+            const needs_projection = if (fresh_handle) true else if (style_state.status == .ok) blk: {
+                const computed_revision = style_state.computed_revision orelse break :blk true;
+                if (style_state.needs_restyle orelse true) break :blk true;
+                const projected_revision = self._layout_projected_style_revisions.get(node) orelse break :blk true;
+                break :blk projected_revision != computed_revision;
+            } else true;
             if (needs_projection) {
                 var properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
                 const property_status = self.appendLayoutProperties(node, &properties);
                 if (property_status == .unsupported) {
+                    _ = self._layout_projected_style_revisions.remove(node);
                     self.markLayoutExtension(node);
                 } else if (property_status != .ok) {
+                    _ = self._layout_projected_style_revisions.remove(node);
                     return null;
                 } else {
                     const viewport = self.windowProfile();
@@ -1146,10 +1178,23 @@ fn buildLayoutNode(
                         @floatFromInt(viewport.inner_height),
                     );
                     if (style_status == .unsupported) {
+                        _ = self._layout_projected_style_revisions.remove(node);
                         self.markLayoutExtension(node);
                     } else if (style_status != .ok) {
+                        _ = self._layout_projected_style_revisions.remove(node);
                         return null;
                     } else {
+                        // The projection revision is committed only after
+                        // Taffy accepted the complete style payload. A
+                        // missing revision deliberately forces the next
+                        // flush to retry the projection.
+                        const committed_state = self._style_engine.styleProjectionState(self.styleNodeId(node));
+                        if (committed_state.status == .ok and !committed_state.needsProjection()) {
+                            const revision = committed_state.computed_revision.?;
+                            self._layout_projected_style_revisions.put(self.arena, node, revision) catch return null;
+                        } else {
+                            _ = self._layout_projected_style_revisions.remove(node);
+                        }
                         _ = self._layout_extension_nodes.remove(node);
                     }
                 }
@@ -1194,16 +1239,27 @@ fn buildLayoutNode(
             else => {},
         }
     }
-    const children_unchanged = if (self._layout_child_snapshots.get(node)) |previous|
-        std.mem.eql(u64, previous, children.items)
-    else
-        false;
+    const children_unchanged = if (self._layout_child_snapshots.get(node)) |previous| blk: {
+        const end = previous.offset + previous.len;
+        if (end > self._layout_child_snapshot_storage.items.len) break :blk false;
+        break :blk std.mem.eql(
+            u64,
+            self._layout_child_snapshot_storage.items[previous.offset..end],
+            children.items,
+        );
+    } else false;
     if (!children_unchanged) {
         if (self._layout_engine.setChildren(handle, children.items) != .ok) return null;
-        const snapshot = self.arena.alloc(u64, children.items.len) catch return null;
-        @memcpy(snapshot, children.items);
-        self._layout_child_snapshots.put(self.arena, node, snapshot) catch return null;
     }
+    // Every visited node gets a snapshot in the new buffer. This is required
+    // even when the topology is unchanged because the old buffer is swapped
+    // out after a successful flush.
+    const snapshot_offset = self._layout_child_snapshot_scratch.items.len;
+    self._layout_child_snapshot_scratch.appendSlice(self._session.browser.allocator, children.items) catch return null;
+    self._layout_child_snapshots.put(self.arena, node, .{
+        .offset = snapshot_offset,
+        .len = children.items.len,
+    }) catch return null;
     return handle;
 }
 
@@ -1214,12 +1270,35 @@ pub fn flushLayout(self: *Frame) bool {
     if (!self._layout_engine.alive or self._realm_state != .active or self.document._frame != self) {
         return false;
     }
-    if (!self._layout_dirty and self._layout_generation == self._layout_engine.generation) return true;
+    const viewport = self.windowProfile();
+    const viewport_state = .{ .width = viewport.inner_width, .height = viewport.inner_height };
+    const viewport_changed = if (self._layout_projected_viewport) |previous|
+        previous.width != viewport_state.width or previous.height != viewport_state.height
+    else
+        true;
+    if (!self._layout_dirty and !viewport_changed and self._layout_generation == self._layout_engine.generation) return true;
     if (self._layout_building) return false;
     self._layout_building = true;
     defer self._layout_building = false;
 
     if (self._style_engine.prepareForLayout() != .ok) return false;
+    if (viewport_changed) {
+        // Viewport-relative computed values may be unchanged while Taffy's
+        // available space changes. Force a fresh projection for every live
+        // node without invalidating Stylo's parsed stylesheet state.
+        self._layout_projected_style_revisions.clearRetainingCapacity();
+    }
+    self._layout_child_snapshot_scratch.clearRetainingCapacity();
+    var topology_committed = false;
+    defer {
+        if (!topology_committed) {
+            // buildLayoutNode may have updated the map before a later
+            // allocation/engine failure. Do not leave offsets pointing at a
+            // partially built scratch buffer.
+            self._layout_child_snapshots.clearRetainingCapacity();
+            self._layout_child_snapshot_scratch.clearRetainingCapacity();
+        }
+    }
     self._layout_geometry.clearRetainingCapacity();
 
     const root_element = self.document.getDocumentElement() orelse return false;
@@ -1242,8 +1321,9 @@ pub fn flushLayout(self: *Frame) bool {
         if (self._layout_engine.freeNode(stale_handle) != .ok) return false;
         _ = self._layout_node_handles.remove(stale);
         _ = self._layout_child_snapshots.remove(stale);
+        _ = self._layout_projected_style_revisions.remove(stale);
+        _ = self._layout_extension_nodes.remove(stale);
     }
-    const viewport = self.windowProfile();
     const viewport_width: f32 = @floatFromInt(viewport.inner_width);
     const viewport_height: f32 = @floatFromInt(viewport.inner_height);
     if (self._layout_engine.compute(root_handle, viewport_width, viewport_height) != .ok) return false;
@@ -1262,6 +1342,9 @@ pub fn flushLayout(self: *Frame) bool {
     for (nodes.items, snapshots) |node, geometry| {
         self._layout_geometry.put(self.arena, node, geometry) catch return false;
     }
+    std.mem.swap(std.ArrayListUnmanaged(u64), &self._layout_child_snapshot_storage, &self._layout_child_snapshot_scratch);
+    topology_committed = true;
+    self._layout_projected_viewport = viewport_state;
     self._layout_generation = self._layout_engine.generation;
     self._layout_dirty = false;
     return true;
@@ -1576,12 +1659,14 @@ fn styloNeedsRestyle(
     node_id: Abi.NodeId,
     generation: Abi.Generation,
     out_value: *u8,
+    out_revision: *u64,
 ) callconv(.c) Abi.StatusCode {
     return styloMapStatus(koko_stylo_engine_node_needs_restyle(
         engine,
         node_id,
         generation,
         out_value,
+        out_revision,
     ));
 }
 
@@ -2428,6 +2513,9 @@ pub fn deinit(self: *Frame) void {
     }
 
     self._script_manager.deinit();
+    const layout_allocator = self._session.browser.allocator;
+    self._layout_child_snapshot_storage.deinit(layout_allocator);
+    self._layout_child_snapshot_scratch.deinit(layout_allocator);
     page.releaseArena(self.call_arena);
 }
 
@@ -9256,6 +9344,18 @@ test "Frame: style engine DOM invalidation follows stylesheet and tree mutations
 
 test "Frame: style engine lifecycle survives navigation teardown" {
     try testing.htmlRunner("regression/style_engine_navigation_teardown.html", .{});
+}
+
+test "Frame: layout projection revisions survive CSSOM mutation" {
+    try testing.htmlRunner("regression/stylo_layout_projection_revision.html", .{});
+}
+
+test "Frame: retained layout topology handles DOM reparenting" {
+    try testing.htmlRunner("regression/layout_child_topology_revisions.html", .{});
+}
+
+test "Frame: Stylo dependency invalidation covers structural and shadow scopes" {
+    try testing.htmlRunner("regression/stylo_dependency_invalidation.html", .{});
 }
 
 test "Frame: Stylo selector level 4 and fragment target state" {

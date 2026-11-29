@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<style id="rules">
+  .box {
+    display: block;
+    width: 20px;
+    height: 10px;
+  }
+</style>
+<body id="pending">
+  <div id="warm" class="box"></div>
+  <div id="fresh-host"></div>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const warm = document.getElementById("warm");
+  const host = document.getElementById("fresh-host");
+  const style = document.getElementById("rules");
+
+  // Populate a computed-style/layout cache before creating the new layout node.
+  const warmBefore = warm.getBoundingClientRect();
+  if (!(warmBefore.width > 0 && warmBefore.height > 0)) {
+    throw new Error("warm-up layout did not produce geometry");
+  }
+
+  const fresh = document.createElement("div");
+  fresh.className = "box";
+  host.appendChild(fresh);
+  const freshBefore = fresh.getBoundingClientRect();
+
+  // Mutate the existing CSSOM stylesheet. The mutation must reach both the
+  // already-known node and the newly-created layout node on the next flush.
+  style.sheet.insertRule(".box { width: 40px; }", style.sheet.cssRules.length);
+  const freshAfter = fresh.getBoundingClientRect();
+  const warmAfter = warm.getBoundingClientRect();
+
+  if (!(freshBefore.width > 0 && freshAfter.width > freshBefore.width)) {
+    throw new Error("fresh node kept a stale projected width after CSSOM mutation");
+  }
+  if (!(warmAfter.width > warmBefore.width)) {
+    throw new Error("cached node kept a stale projected width after CSSOM mutation");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

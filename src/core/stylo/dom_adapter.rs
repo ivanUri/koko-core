@@ -72,6 +72,10 @@ pub(crate) struct NodeRecord {
     pub(crate) data: ElementDataWrapper,
     pub(crate) style_attribute: Option<Arc<Locked<PropertyDeclarationBlock>>>,
     pub(crate) children_to_process: Cell<isize>,
+    /// Stylo's native selector-dependency flags. These are kept in the Rust
+    /// sidecar, not a duplicate DOM, so relative-selector invalidation can
+    /// retain the state it discovers while matching.
+    pub(crate) selector_flags: Cell<ElementSelectorFlags>,
 }
 
 impl NodeRecord {
@@ -107,6 +111,7 @@ impl NodeRecord {
             data: ElementDataWrapper::default(),
             style_attribute: None,
             children_to_process: Cell::new(0),
+            selector_flags: Cell::new(ElementSelectorFlags::empty()),
         })
     }
 
@@ -125,6 +130,7 @@ impl NodeRecord {
         self.class_atoms = next.class_atoms;
         self.attribute_names = next.attribute_names;
         self.style_attribute = None;
+        self.selector_flags.set(ElementSelectorFlags::empty());
         true
     }
 
@@ -576,7 +582,27 @@ impl SelectorsElement for KokoElement {
         )
     }
 
-    fn apply_selector_flags(&self, _flags: ElementSelectorFlags) {}
+    fn apply_selector_flags(&self, flags: ElementSelectorFlags) {
+        let own_flags = flags.for_self();
+        if !own_flags.is_empty() {
+            if let Some(record) = self.record() {
+                record
+                    .selector_flags
+                    .set(record.selector_flags.get() | own_flags);
+            }
+        }
+
+        let parent_flags = flags.for_parent();
+        if !parent_flags.is_empty() {
+            if let Some(parent) = self.parent_element() {
+                if let Some(record) = parent.record() {
+                    record
+                        .selector_flags
+                        .set(record.selector_flags.get() | parent_flags);
+                }
+            }
+        }
+    }
 
     fn is_link(&self) -> bool {
         self.state().intersects(ElementState::VISITED_OR_UNVISITED)
@@ -888,11 +914,19 @@ impl TElement for KokoElement {
     ) -> euclid::default::Size2D<Option<app_units::Au>> {
         euclid::default::Size2D::new(None, None)
     }
-    fn has_selector_flags(&self, _flags: ElementSelectorFlags) -> bool {
-        false
+    fn has_selector_flags(&self, flags: ElementSelectorFlags) -> bool {
+        self.record()
+            .is_some_and(|record| record.selector_flags.get().contains(flags))
     }
     fn relative_selector_search_direction(&self) -> ElementSelectorFlags {
-        ElementSelectorFlags::empty()
+        self.record()
+            .map(|record| {
+                record.selector_flags.get()
+                    & (ElementSelectorFlags::RELATIVE_SELECTOR_SEARCH_DIRECTION_SIBLING
+                        | ElementSelectorFlags::RELATIVE_SELECTOR_SEARCH_DIRECTION_ANCESTOR
+                        | ElementSelectorFlags::RELATIVE_SELECTOR_SEARCH_DIRECTION_ANCESTOR_SIBLING)
+            })
+            .unwrap_or_else(ElementSelectorFlags::empty)
     }
     fn get_attr(&self, attr: &LocalName, namespace: &Namespace) -> Option<String> {
         let namespace_text: &str = &namespace.0;

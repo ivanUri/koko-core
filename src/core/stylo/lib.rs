@@ -22,7 +22,10 @@ use style::stylesheets::{CssRuleType, UrlExtraData};
 mod dom_adapter;
 mod stylist_store;
 
-const ABI_VERSION: u32 = 2;
+// ABI v4 adds the computed-style revision output to the restyle query. The
+// Zig side owns the matching function-pointer declaration and must advance in
+// lockstep; this Rust library intentionally does not accept the old layout.
+const ABI_VERSION: u32 = 4;
 
 const DOM_INVALIDATION_SUBTREE: u32 = 0;
 const DOM_INVALIDATION_ATTRIBUTES: u32 = 1;
@@ -174,9 +177,19 @@ struct Engine {
     stylists: HashMap<u64, stylist_store::StylistStore>,
     node_records: HashMap<u64, Box<dom_adapter::NodeRecord>>,
     computed_styles: HashMap<u64, Arc<style::properties::ComputedValues>>,
+    /// Revision at which each cached computed style was successfully
+    /// resolved. Cache membership alone is not sufficient evidence that the
+    /// style is current: a DOM invalidation can leave a stale entry until the
+    /// coalesced invalidation pass runs.
+    computed_style_revisions: HashMap<u64, u64>,
     pending_dom_invalidations: HashMap<u64, u32>,
     url_data: UrlExtraData,
     invalidation_generation: u64,
+    /// StylistStore and parsed sheets remain retained across DOM mutations.
+    /// When the selector dependency surface cannot be represented by the
+    /// current callback adapter, this flag selects a conservative cache
+    /// invalidation fallback instead of risking stale styles.
+    conservative_dom_invalidation: bool,
     metrics: StyloMetrics,
     last_error: String,
 }
@@ -206,12 +219,14 @@ impl Engine {
             stylists,
             node_records: HashMap::new(),
             computed_styles: HashMap::new(),
+            computed_style_revisions: HashMap::new(),
             pending_dom_invalidations: HashMap::new(),
             url_data: UrlExtraData::from(
                 url::Url::parse("about:blank")
                     .expect("the static about:blank URL must always be valid"),
             ),
             invalidation_generation: 0,
+            conservative_dom_invalidation: false,
             metrics: StyloMetrics::default(),
             last_error: String::new(),
         }
@@ -260,6 +275,7 @@ impl Engine {
     }
 
     fn replace_stylesheets(&mut self, inputs: &[StyloStylesheetInput]) -> Result<(), StyloStatus> {
+        let conservative_dom_invalidation = Self::requires_conservative_dom_invalidation(inputs)?;
         self.metrics.stylesheet_rebuilds = self.metrics.stylesheet_rebuilds.wrapping_add(1);
         self.metrics.stylesheet_parses = self
             .metrics
@@ -287,6 +303,7 @@ impl Engine {
             .entry(0)
             .or_insert_with(|| stylist_store::StylistStore::new(1, Rc::clone(&self.shared_lock)));
         self.stylists = next_stylists;
+        self.conservative_dom_invalidation = conservative_dom_invalidation;
         // Inline declaration blocks are locked by the StylistStore that
         // parsed them. Replacing the stores invalidates those locks too, so
         // never reuse a cached block across a stylesheet snapshot.
@@ -294,8 +311,54 @@ impl Engine {
             record.style_attribute = None;
         }
         self.computed_styles.clear();
+        self.computed_style_revisions.clear();
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         Ok(())
+    }
+
+    /// The callback-backed adapter does not yet own Stylo's full
+    /// `SnapshotMap`/restyle traversal. Keep the parsed StylistStore intact,
+    /// but conservatively invalidate all computed styles when a stylesheet
+    /// can express dependencies that are not safely captured by the current
+    /// local topology heuristic. This is intentionally a fallback, not a
+    /// second selector implementation.
+    fn requires_conservative_dom_invalidation(
+        inputs: &[StyloStylesheetInput],
+    ) -> Result<bool, StyloStatus> {
+        const DEPENDENCY_MARKERS: &[&str] = &[
+            ":has(",
+            ":empty",
+            ":first-child",
+            ":last-child",
+            ":only-child",
+            ":nth-child",
+            ":nth-last-child",
+            ":first-of-type",
+            ":last-of-type",
+            ":only-of-type",
+            ":nth-of-type",
+            ":nth-last-of-type",
+            ":target",
+            ":host",
+            "::slotted",
+        ];
+        for input in inputs {
+            // A non-document scope is a ShadowRoot stylesheet. Without a
+            // native scope-aware invalidation traversal, cross-scope cache
+            // filtering is not safe.
+            if input.scope_id != 0 {
+                return Ok(true);
+            }
+            let css = input.css.as_str()?;
+            let css = css.to_ascii_lowercase();
+            if DEPENDENCY_MARKERS.iter().any(|marker| css.contains(marker))
+                || css.contains("+")
+                || css.contains("~")
+            {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     fn stylesheet_count(&self) -> usize {
@@ -320,6 +383,7 @@ impl Engine {
     fn invalidate_stylesheets(&mut self) {
         self.pending_dom_invalidations.clear();
         self.computed_styles.clear();
+        self.computed_style_revisions.clear();
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
     }
@@ -405,12 +469,38 @@ impl Engine {
             return;
         }
         let pending = std::mem::take(&mut self.pending_dom_invalidations);
-        let cached = self.computed_styles.keys().copied().collect::<Vec<_>>();
-        for candidate_id in cached {
-            if pending.iter().any(|(&node_id, &kind)| {
-                self.dom_mutation_affects_candidate(candidate_id, node_id, kind)
-            }) {
-                self.computed_styles.remove(&candidate_id);
+        let has_shadow_scopes = self.node_records.values().any(|record| {
+            record.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT
+                || record.info.shadow_host_id != 0
+                || record.info.shadow_root_id != 0
+        });
+        if self.conservative_dom_invalidation
+            || has_shadow_scopes
+            || pending.values().any(|kind| {
+                matches!(
+                    kind,
+                    DOM_INVALIDATION_NODE_INSERTED
+                        | DOM_INVALIDATION_NODE_REMOVED
+                        | DOM_INVALIDATION_DOCUMENT
+                )
+            })
+        {
+            // Structural changes can affect sibling combinators, :has(),
+            // tree-indexed selectors and shadow-scope boundaries. Until the
+            // native Stylo invalidation traversal consumes authoritative
+            // element snapshots, clearing only ancestor/descendant entries
+            // is not a correctness-preserving optimization.
+            self.computed_styles.clear();
+            self.computed_style_revisions.clear();
+        } else {
+            let cached = self.computed_styles.keys().copied().collect::<Vec<_>>();
+            for candidate_id in cached {
+                if pending.iter().any(|(&node_id, &kind)| {
+                    self.dom_mutation_affects_candidate(candidate_id, node_id, kind)
+                }) {
+                    self.computed_styles.remove(&candidate_id);
+                    self.computed_style_revisions.remove(&candidate_id);
+                }
             }
         }
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
@@ -427,6 +517,12 @@ impl Engine {
             if status != StyloStatus::Ok {
                 return status;
             }
+        } else {
+            // Keep the stale record long enough for topology-sensitive
+            // invalidation to inspect its former parent, but never let a
+            // removed node remain a clean projection candidate.
+            self.computed_styles.remove(&node_id);
+            self.computed_style_revisions.remove(&node_id);
         }
 
         // Keep the parsed stylesheet stores intact. Defer cache filtering so
@@ -443,7 +539,9 @@ impl Engine {
     fn reset_document(&mut self) {
         self.node_records.clear();
         self.computed_styles.clear();
+        self.computed_style_revisions.clear();
         self.pending_dom_invalidations.clear();
+        self.conservative_dom_invalidation = false;
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
     }
@@ -452,12 +550,17 @@ impl Engine {
     /// new computed-style projection. The query is intentionally about the
     /// style cache only: layout dependencies remain conservative in Zig and
     /// still determine whether a layout flush is required.
-    fn node_needs_restyle(&mut self, node_id: u64) -> Result<bool, StyloStatus> {
+    fn node_needs_restyle(&mut self, node_id: u64) -> Result<(bool, u64), StyloStatus> {
         if node_id == 0 {
             return Err(StyloStatus::InvalidArgument);
         }
         self.apply_pending_dom_invalidations();
-        Ok(!self.computed_styles.contains_key(&node_id))
+        let Some(&revision) = self.computed_style_revisions.get(&node_id) else {
+            // A legacy/partial cache entry without an independent revision is
+            // deliberately considered dirty.
+            return Ok((true, 0));
+        };
+        Ok((!self.computed_styles.contains_key(&node_id), revision))
     }
 
     fn resolve_node_style(
@@ -469,9 +572,15 @@ impl Engine {
             return Err(StyloStatus::InvalidArgument);
         }
         self.apply_pending_dom_invalidations();
-        if let Some(style) = self.computed_styles.get(&node_id) {
-            self.metrics.computed_cache_hits = self.metrics.computed_cache_hits.wrapping_add(1);
-            return Ok(style.clone());
+        if self.computed_style_revisions.contains_key(&node_id) {
+            if let Some(style) = self.computed_styles.get(&node_id) {
+                self.metrics.computed_cache_hits = self.metrics.computed_cache_hits.wrapping_add(1);
+                return Ok(style.clone());
+            }
+        } else {
+            // Never promote an entry with no projection-independent revision
+            // back to a clean cache hit.
+            self.computed_styles.remove(&node_id);
         }
         self.metrics.computed_cache_misses = self.metrics.computed_cache_misses.wrapping_add(1);
         self.metrics.restyled_nodes = self.metrics.restyled_nodes.wrapping_add(1);
@@ -524,6 +633,8 @@ impl Engine {
             .ok_or(StyloStatus::CallbackFailed)?;
         record.data.borrow_mut().set_styles(resolved);
         self.computed_styles.insert(node_id, style.clone());
+        self.computed_style_revisions
+            .insert(node_id, self.invalidation_generation);
         Ok(style)
     }
 
@@ -884,26 +995,29 @@ pub extern "C" fn koko_stylo_engine_reset_document(engine: *mut StyloEngine) -> 
     }
 }
 
-/// Report whether a node's cached computed style was invalidated. This lets
-/// the layout projection skip CSS property serialization for clean nodes while
-/// retaining the existing conservative Stylo invalidation rules.
+/// Report whether a node's cached computed style was invalidated and the
+/// independent revision at which it was resolved. The revision is separate
+/// from cache membership so the Zig layout projection can detect a newly
+/// created Taffy node or a projection that lagged behind Stylo.
 #[unsafe(no_mangle)]
 pub extern "C" fn koko_stylo_engine_node_needs_restyle(
     engine: *mut StyloEngine,
     node_id: u64,
     generation: u64,
     out_value: *mut u8,
+    out_revision: *mut u64,
 ) -> StyloStatus {
     match with_engine(engine, |inner| {
-        if node_id == 0 || out_value.is_null() {
+        if node_id == 0 || out_value.is_null() || out_revision.is_null() {
             return inner.error(StyloStatus::InvalidArgument, "node or output is invalid");
         }
         if generation == 0 {
             return inner.error(StyloStatus::InvalidArgument, "generation is zero");
         }
         match inner.node_needs_restyle(node_id) {
-            Ok(needs_restyle) => {
+            Ok((needs_restyle, revision)) => {
                 unsafe { *out_value = u8::from(needs_restyle) };
+                unsafe { *out_revision = revision };
                 inner.last_error.clear();
                 StyloStatus::Ok
             }
@@ -1514,11 +1628,19 @@ mod tests {
             StyloStatus::Ok
         );
         let mut needs_restyle = 0xff;
+        let mut computed_revision = u64::MAX;
         assert_eq!(
-            koko_stylo_engine_node_needs_restyle(&mut engine, 2, 1, &mut needs_restyle),
+            koko_stylo_engine_node_needs_restyle(
+                &mut engine,
+                2,
+                1,
+                &mut needs_restyle,
+                &mut computed_revision,
+            ),
             StyloStatus::Ok
         );
         assert_eq!(needs_restyle, 0);
+        assert_eq!(computed_revision, engine.inner.invalidation_generation);
         assert_eq!(
             koko_stylo_engine_invalidate_dom(
                 &mut engine,
@@ -1531,7 +1653,13 @@ mod tests {
         assert_eq!(engine.inner.stylesheet_count(), 1);
         assert_eq!(engine.inner.invalidation_generation, generation_before_flush);
         assert_eq!(
-            koko_stylo_engine_node_needs_restyle(&mut engine, 2, 1, &mut needs_restyle),
+            koko_stylo_engine_node_needs_restyle(
+                &mut engine,
+                2,
+                1,
+                &mut needs_restyle,
+                &mut computed_revision,
+            ),
             StyloStatus::Ok
         );
         assert_eq!(needs_restyle, 1);
@@ -1540,10 +1668,17 @@ mod tests {
             StyloStatus::Ok
         );
         assert_eq!(
-            koko_stylo_engine_node_needs_restyle(&mut engine, 2, 1, &mut needs_restyle),
+            koko_stylo_engine_node_needs_restyle(
+                &mut engine,
+                2,
+                1,
+                &mut needs_restyle,
+                &mut computed_revision,
+            ),
             StyloStatus::Ok
         );
         assert_eq!(needs_restyle, 0);
+        assert_eq!(computed_revision, engine.inner.invalidation_generation);
         assert_eq!(
             engine.inner.invalidation_generation,
             generation_before_flush.wrapping_add(1)

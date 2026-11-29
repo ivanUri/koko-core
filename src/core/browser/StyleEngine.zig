@@ -71,6 +71,30 @@ pub const StyleEngine = struct {
         }
     };
 
+    /// Result of querying Stylo's computed-style cache for layout projection.
+    ///
+    /// `needs_restyle` describes the CSS engine's cache state.  The revision
+    /// is independent of the embedding's projected-layout revision: a cached
+    /// computed style is not evidence that the current Taffy node has already
+    /// received it.  Callers must therefore compare `computed_revision` with
+    /// their own projection revision and must treat a missing revision as
+    /// requiring projection.
+    pub const StyleProjectionResult = struct {
+        status: Status,
+        needs_restyle: ?bool = null,
+        computed_revision: ?u64 = null,
+
+        pub fn isOk(self: StyleProjectionResult) bool {
+            return self.status == .ok;
+        }
+
+        pub fn needsProjection(self: StyleProjectionResult) bool {
+            if (self.status != .ok) return true;
+            if (self.needs_restyle orelse true) return true;
+            return self.computed_revision == null;
+        }
+    };
+
     pub const FlushResult = struct {
         status: Status,
         generation: Generation = 0,
@@ -312,25 +336,41 @@ pub const StyleEngine = struct {
         return self.queryBool(node_id, self.apiFnBool(.pointer_events));
     }
 
-    /// Returns whether the node's cached Stylo computed style is invalid.
-    /// This is used only to avoid repeated property serialization during
-    /// layout projection; it does not decide whether the layout tree itself
-    /// must be recomputed.
-    pub fn needsStyleProjection(self: *Self, node_id: NodeId) BoolResult {
+    /// Returns Stylo's restyle state and the revision of its computed style.
+    ///
+    /// The returned revision is deliberately not the same as Koko's DOM or
+    /// stylesheet generation.  It identifies the successfully resolved
+    /// computed style that a layout adapter may project, while the layout
+    /// adapter owns its separate "last projected" revision.
+    pub fn styleProjectionState(self: *Self, node_id: NodeId) StyleProjectionResult {
         if (!self.alive) return .{ .status = .closed };
         const api = self.api orelse return .{ .status = self.status() };
         const query = api.needs_restyle orelse return .{ .status = .bridge_unsupported };
-        var value: u8 = 0;
+        var needs_restyle: u8 = 0;
+        var computed_style_revision: u64 = 0;
         const result_status = mapStatus(query(
             api.user_data,
             self.engine,
             node_id,
             self.generation_value,
-            &value,
+            &needs_restyle,
+            &computed_style_revision,
         ));
         return .{
             .status = result_status,
-            .value = if (result_status == .ok) value != 0 else null,
+            .needs_restyle = if (result_status == .ok) needs_restyle != 0 else null,
+            .computed_revision = if (result_status == .ok) computed_style_revision else null,
+        };
+    }
+
+    /// Compatibility view for callers that only need the old boolean query.
+    /// New layout code must use `styleProjectionState` so a cached Stylo style
+    /// cannot be mistaken for a style already projected into Taffy.
+    pub fn needsStyleProjection(self: *Self, node_id: NodeId) BoolResult {
+        const state = self.styleProjectionState(node_id);
+        return .{
+            .status = state.status,
+            .value = state.needs_restyle,
         };
     }
 
