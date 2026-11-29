@@ -766,3 +766,19 @@ test "StyleEngine adapter forwards the stable C ABI" {
     engine.deinit();
     try std.testing.expectEqual(@as(u32, 1), state.destroy_count);
 }
+
+test "StyleEngine does not confirm a failed or incomplete projection revision" {
+    const failed = StyleEngine.StyleProjectionResult{
+        .status = .bridge_error,
+        .needs_restyle = null,
+        .computed_revision = null,
+    };
+    try std.testing.expect(failed.needsProjection());
+
+    const incomplete = StyleEngine.StyleProjectionResult{
+        .status = .ok,
+        .needs_restyle = false,
+        .computed_revision = null,
+    };
+    try std.testing.expect(incomplete.needsProjection());
+}

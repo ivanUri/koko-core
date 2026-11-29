@@ -7,6 +7,7 @@
 //! the callback-backed Stylo DOM adapter without creating a second DOM.
 
 use servo_arc::Arc;
+use selectors::matching::ElementSelectorFlags;
 use std::collections::{HashMap, HashSet};
 use std::ffi::c_void;
 use std::panic::{catch_unwind, AssertUnwindSafe};
@@ -183,6 +184,11 @@ struct Engine {
     /// coalesced invalidation pass runs.
     computed_style_revisions: HashMap<u64, u64>,
     pending_dom_invalidations: HashMap<u64, u32>,
+    /// Tombstones for removal notifications. The current ABI has no separate
+    /// per-node destruction acknowledgement, and a removed node can still be
+    /// detached and reinserted. Keep this explicit lifecycle state separate
+    /// from `node_records`; never probe a removal pointer to guess liveness.
+    pending_removed_nodes: HashSet<u64>,
     url_data: UrlExtraData,
     invalidation_generation: u64,
     /// StylistStore and parsed sheets remain retained across DOM mutations.
@@ -221,6 +227,7 @@ impl Engine {
             computed_styles: HashMap::new(),
             computed_style_revisions: HashMap::new(),
             pending_dom_invalidations: HashMap::new(),
+            pending_removed_nodes: HashSet::new(),
             url_data: UrlExtraData::from(
                 url::Url::parse("about:blank")
                     .expect("the static about:blank URL must always be valid"),
@@ -309,6 +316,7 @@ impl Engine {
         // never reuse a cached block across a stylesheet snapshot.
         for record in self.node_records.values_mut() {
             record.style_attribute = None;
+            record.selector_flags.set(ElementSelectorFlags::empty());
         }
         self.computed_styles.clear();
         self.computed_style_revisions.clear();
@@ -407,6 +415,67 @@ impl Engine {
         false
     }
 
+    /// Resolve a scope using only sidecar topology already captured from the
+    /// authoritative DOM. Returning `None` is intentional: an incomplete
+    /// topology must use the conservative invalidation path rather than
+    /// guessing which stylesheet scope owns a node.
+    fn known_scope_for_node(&self, node_id: u64) -> Option<u64> {
+        if node_id == 0 {
+            return None;
+        }
+        let mut current = node_id;
+        let mut seen = HashSet::new();
+        while current != 0 && seen.insert(current) {
+            let record = self.node_records.get(&current)?;
+            let parent_id = record.info.parent_id;
+            if parent_id == 0 {
+                return Some(0);
+            }
+            let parent = self.node_records.get(&parent_id)?;
+            if parent.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT {
+                return Some(parent.info.node_id);
+            }
+            current = parent_id;
+        }
+        None
+    }
+
+    fn is_shadow_boundary(&self, node_id: u64) -> bool {
+        self.node_records.get(&node_id).is_some_and(|record| {
+            record.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT
+                || record.info.shadow_host_id != 0
+                || record.info.shadow_root_id != 0
+        })
+    }
+
+    /// Reclaim removed sidecars only after the coalesced invalidation pass has
+    /// consumed their former topology. A same-turn detached read or
+    /// reinsertion retains the record until this point; a later reinsertion
+    /// recreates it through `sync_node`. Never probe a removed opaque pointer
+    /// to decide whether it is still alive.
+    fn reclaim_removed_records(&mut self, removed_nodes: &HashSet<u64>) {
+        if removed_nodes.is_empty() {
+            return;
+        }
+        let candidates = self
+            .node_records
+            .keys()
+            .copied()
+            .filter(|candidate_id| {
+                removed_nodes.contains(candidate_id)
+                    || removed_nodes
+                        .iter()
+                        .any(|removed_id| self.node_is_descendant_of(*candidate_id, *removed_id))
+            })
+            .collect::<Vec<_>>();
+        for node_id in candidates {
+            self.node_records.remove(&node_id);
+            self.computed_styles.remove(&node_id);
+            self.computed_style_revisions.remove(&node_id);
+            self.pending_removed_nodes.remove(&node_id);
+        }
+    }
+
     fn merge_dom_invalidation(previous: u32, current: u32) -> u32 {
         if previous == DOM_INVALIDATION_DOCUMENT || current == DOM_INVALIDATION_DOCUMENT {
             return DOM_INVALIDATION_DOCUMENT;
@@ -469,40 +538,76 @@ impl Engine {
             return;
         }
         let pending = std::mem::take(&mut self.pending_dom_invalidations);
-        let has_shadow_scopes = self.node_records.values().any(|record| {
-            record.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT
-                || record.info.shadow_host_id != 0
-                || record.info.shadow_root_id != 0
-        });
-        if self.conservative_dom_invalidation
-            || has_shadow_scopes
-            || pending.values().any(|kind| {
-                matches!(
-                    kind,
-                    DOM_INVALIDATION_NODE_INSERTED
-                        | DOM_INVALIDATION_NODE_REMOVED
-                        | DOM_INVALIDATION_DOCUMENT
-                )
-            })
-        {
-            // Structural changes can affect sibling combinators, :has(),
-            // tree-indexed selectors and shadow-scope boundaries. Until the
-            // native Stylo invalidation traversal consumes authoritative
-            // element snapshots, clearing only ancestor/descendant entries
-            // is not a correctness-preserving optimization.
-            self.computed_styles.clear();
-            self.computed_style_revisions.clear();
-        } else {
-            let cached = self.computed_styles.keys().copied().collect::<Vec<_>>();
-            for candidate_id in cached {
-                if pending.iter().any(|(&node_id, &kind)| {
-                    self.dom_mutation_affects_candidate(candidate_id, node_id, kind)
-                }) {
-                    self.computed_styles.remove(&candidate_id);
-                    self.computed_style_revisions.remove(&candidate_id);
+        let removed_nodes = self.pending_removed_nodes.clone();
+        let cached = self.computed_styles.keys().copied().collect::<Vec<_>>();
+        for candidate_id in cached {
+            let candidate_scope = self.known_scope_for_node(candidate_id);
+            let candidate_has_dependency_flags = self
+                .node_records
+                .get(&candidate_id)
+                .is_some_and(|record| !record.selector_flags.get().is_empty());
+            let invalidate = pending.iter().any(|(&node_id, &kind)| {
+                let mutation_scope = self.known_scope_for_node(node_id);
+                let topology_match = self.dom_mutation_affects_candidate(candidate_id, node_id, kind);
+                if kind == DOM_INVALIDATION_DOCUMENT {
+                    return true;
                 }
+                if topology_match {
+                    return true;
+                }
+
+                // Missing topology is a proof failure, not proof of
+                // independence. Invalidate this cached candidate instead of
+                // allowing a detached or partially synchronized tree to
+                // bypass the fallback.
+                if candidate_scope.is_none() || mutation_scope.is_none() {
+                    return true;
+                }
+
+                // A selector flag is Stylo's own dependency metadata. It is
+                // only consulted inside the affected scope; this avoids the
+                // old global-shadow switch while retaining a conservative
+                // fallback when the scope cannot be proven.
+                if candidate_has_dependency_flags {
+                    if candidate_scope == mutation_scope {
+                        return true;
+                    }
+                }
+
+                if self.conservative_dom_invalidation {
+                    // Dynamic selectors and shadow sheets are conservative
+                    // only for the relevant scope. Host/slot/inheritance
+                    // crossings are included when the mutation is at a
+                    // recorded boundary or affects the candidate's topology.
+                    // A light-DOM mutation can also change slot assignment
+                    // seen by a shadow-scope candidate even though the
+                    // callback topology does not expose the composed slot
+                    // relationship. Invalidate that shadow scope without
+                    // flushing unrelated document-scope candidates.
+                    if candidate_scope.is_some_and(|scope| scope != 0)
+                        && candidate_scope != mutation_scope
+                    {
+                        return true;
+                    }
+                    if self.is_shadow_boundary(node_id) || self.is_shadow_boundary(candidate_id) {
+                        return candidate_scope.is_none()
+                            || mutation_scope.is_none()
+                            || candidate_scope == mutation_scope
+                            || self.node_is_descendant_of(candidate_id, node_id)
+                            || self.node_is_descendant_of(node_id, candidate_id);
+                    }
+                    return candidate_scope.is_none()
+                        || mutation_scope.is_none()
+                        || candidate_scope == mutation_scope;
+                }
+                false
+            });
+            if invalidate {
+                self.computed_styles.remove(&candidate_id);
+                self.computed_style_revisions.remove(&candidate_id);
             }
         }
+        self.reclaim_removed_records(&removed_nodes);
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
     }
 
@@ -517,10 +622,18 @@ impl Engine {
             if status != StyloStatus::Ok {
                 return status;
             }
+            if kind == DOM_INVALIDATION_NODE_INSERTED {
+                // The node is authoritative again. Keep its sidecar and any
+                // detached-node state so reinsertion does not lose pending
+                // selector dependencies or style data.
+                self.pending_removed_nodes.remove(&node_id);
+            }
         } else {
-            // Keep the stale record long enough for topology-sensitive
-            // invalidation to inspect its former parent, but never let a
-            // removed node remain a clean projection candidate.
+            // Keep the sidecar for topology-sensitive invalidation and
+            // detached-node access. The removal pointer is never dereferenced
+            // here: only an explicit reinsertion or document teardown can
+            // prove that the sidecar is no longer needed.
+            self.pending_removed_nodes.insert(node_id);
             self.computed_styles.remove(&node_id);
             self.computed_style_revisions.remove(&node_id);
         }
@@ -537,10 +650,14 @@ impl Engine {
     }
 
     fn reset_document(&mut self) {
+        // This is the only per-engine lifecycle boundary that proves no
+        // detached node can be queried or reinserted again. Release all Rust
+        // sidecars here; NODE_REMOVED alone is intentionally insufficient.
         self.node_records.clear();
         self.computed_styles.clear();
         self.computed_style_revisions.clear();
         self.pending_dom_invalidations.clear();
+        self.pending_removed_nodes.clear();
         self.conservative_dom_invalidation = false;
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
@@ -1684,6 +1801,96 @@ mod tests {
             generation_before_flush.wrapping_add(1)
         );
         assert_eq!(engine.inner.stylesheet_count(), 1);
+    }
+
+    fn synthetic_record(
+        node_id: u64,
+        parent_id: u64,
+        kind: u32,
+        shadow_host_id: u64,
+        shadow_root_id: u64,
+    ) -> Box<dom_adapter::NodeRecord> {
+        Box::new(
+            dom_adapter::NodeRecord::new(StyloNodeInfo {
+                node_id,
+                parent_id,
+                kind,
+                shadow_host_id,
+                shadow_root_id,
+                ..StyloNodeInfo::default()
+            })
+            .expect("synthetic sidecar metadata is valid"),
+        )
+    }
+
+    #[test]
+    fn shadow_records_do_not_make_scope_lookup_global() {
+        let mut engine = Engine::new(callbacks());
+        engine.node_records.insert(
+            1,
+            synthetic_record(1, 0, dom_adapter::NODE_KIND_ELEMENT, 0, 10),
+        );
+        engine.node_records.insert(
+            10,
+            synthetic_record(10, 1, dom_adapter::NODE_KIND_SHADOW_ROOT, 1, 0),
+        );
+        engine.node_records.insert(
+            11,
+            synthetic_record(11, 10, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        engine.node_records.insert(
+            2,
+            synthetic_record(2, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+
+        assert_eq!(engine.known_scope_for_node(2), Some(0));
+        assert_eq!(engine.known_scope_for_node(11), Some(10));
+        assert_ne!(
+            engine.known_scope_for_node(2),
+            engine.known_scope_for_node(11)
+        );
+    }
+
+    #[test]
+    fn removed_records_reclaim_after_invalidation_without_pointer_probe() {
+        let mut engine = Engine::new(tree_callbacks());
+        engine.node_records.insert(
+            9,
+            synthetic_record(9, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        engine.pending_removed_nodes.insert(9);
+        engine
+            .pending_dom_invalidations
+            .insert(9, DOM_INVALIDATION_NODE_REMOVED);
+        engine.apply_pending_dom_invalidations();
+
+        // The record is retained until the pending invalidation has consumed
+        // its former topology, then reclaimed without probing its pointer.
+        assert!(!engine.node_records.contains_key(&9));
+        assert!(!engine.pending_removed_nodes.contains(&9));
+
+        engine.reset_document();
+        assert!(engine.node_records.is_empty());
+        assert!(engine.pending_removed_nodes.is_empty());
+    }
+
+    #[test]
+    fn reinsertion_clears_pending_removal_without_dropping_sidecar() {
+        let mut engine = Engine::new(tree_callbacks());
+        engine.node_records.insert(
+            9,
+            synthetic_record(9, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        engine.pending_removed_nodes.insert(9);
+        assert_eq!(
+            engine.invalidate_dom(
+                9usize as *const c_void,
+                DOM_INVALIDATION_NODE_INSERTED,
+            ),
+            StyloStatus::Ok
+        );
+        assert!(!engine.pending_removed_nodes.contains(&9));
+        assert!(engine.node_records.contains_key(&9));
     }
 
     #[test]

@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  #host {
+    color: rgb(20, 30, 40);
+  }
+  #host.changed {
+    color: rgb(80, 90, 100);
+  }
+</style>
+<body id="pending">
+  <div id="host"><span id="slotted" slot="label">slotted</span></div>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const host = document.getElementById("host");
+  const slotted = document.getElementById("slotted");
+  const shadow = host.attachShadow({ mode: "open" });
+  shadow.innerHTML = `
+    <style>
+      :host { display: block; }
+      .inside { color: inherit; }
+      ::slotted([slot="label"]) { color: inherit; }
+    </style>
+    <div class="inside">inside</div>
+    <slot name="label"></slot>
+  `;
+
+  const inside = shadow.querySelector(".inside");
+  const slot = shadow.querySelector("slot");
+  const initialHostColor = getComputedStyle(host).color;
+  if (getComputedStyle(inside).color !== initialHostColor) {
+    throw new Error("shadow descendant did not inherit from its host");
+  }
+  if (getComputedStyle(slotted).color !== initialHostColor) {
+    throw new Error("slotted node did not inherit through the host scope");
+  }
+  if (slot.assignedNodes().length !== 1) throw new Error("slot assignment was lost");
+
+  // Remove and recreate shadow content, then detach and reattach the host.
+  inside.remove();
+  if (shadow.querySelector(".inside") !== null) {
+    throw new Error("removed shadow node remained in the shadow tree");
+  }
+  const replacement = document.createElement("span");
+  replacement.className = "inside";
+  replacement.textContent = "replacement";
+  shadow.insertBefore(replacement, slot);
+
+  host.remove();
+  document.body.appendChild(host);
+  host.classList.add("changed");
+
+  const changedHostColor = getComputedStyle(host).color;
+  if (changedHostColor === initialHostColor) throw new Error("host style did not update");
+  if (getComputedStyle(replacement).color !== changedHostColor) {
+    throw new Error("recreated shadow node lost inherited style after host reattach");
+  }
+  if (getComputedStyle(slotted).color !== changedHostColor) {
+    throw new Error("slotted node lost inherited style after host reattach");
+  }
+  if (slot.assignedNodes().length !== 1 || slot.assignedNodes()[0] !== slotted) {
+    throw new Error("slot assignment changed after host removal and reattach");
+  }
+
+  slotted.remove();
+  if (slot.assignedNodes().length !== 0) {
+    throw new Error("removed slotted node remained assigned");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

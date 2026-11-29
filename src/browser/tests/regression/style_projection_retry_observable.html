@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<style id="rules">
+  .probe {
+    display: block;
+    width: 17px;
+    height: 11px;
+  }
+</style>
+<body id="pending">
+  <div id="host"></div>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const host = document.getElementById("host");
+  const rules = document.getElementById("rules");
+  const probe = document.createElement("div");
+  probe.className = "probe";
+  host.appendChild(probe);
+
+  // CSSOM reads must not make a later layout projection look complete.
+  const before = getComputedStyle(probe).width;
+  if (before !== "17px") throw new Error("initial CSSOM read was stale");
+
+  probe.style.width = "29px";
+  const inline = getComputedStyle(probe).width;
+  if (inline !== "29px") throw new Error("inline CSSOM update was stale");
+
+  const inlineRect = probe.getBoundingClientRect();
+  if (inlineRect.width !== 29) throw new Error("inline style was not projected to geometry");
+
+  // Force a stylesheet revision after the node already has a computed style,
+  // then exercise a subsequent CSSOM read followed by a geometry read.
+  probe.style.removeProperty("width");
+  rules.sheet.insertRule(".probe { width: 43px; }", rules.sheet.cssRules.length);
+  const stylesheetValue = getComputedStyle(probe).width;
+  if (stylesheetValue !== "43px") throw new Error("stylesheet CSSOM revision was stale");
+
+  const stylesheetRect = probe.getBoundingClientRect();
+  if (stylesheetRect.width !== 43) {
+    throw new Error("geometry did not retry the unconfirmed style projection");
+  }
+
+  // A newly attached node must still be projected even when the stylesheet
+  // already has a cached computed-style result for an equivalent element.
+  const fresh = document.createElement("div");
+  fresh.className = "probe";
+  host.appendChild(fresh);
+  if (getComputedStyle(fresh).width !== "43px") {
+    throw new Error("fresh node CSSOM read was stale");
+  }
+  if (fresh.getBoundingClientRect().width !== 43) {
+    throw new Error("fresh node was not projected after CSSOM read");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

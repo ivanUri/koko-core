@@ -573,6 +573,13 @@ _layout_child_snapshot_scratch: std.ArrayListUnmanaged(u64) = .empty,
 // states. A cached Stylo style is not evidence that this node's current Taffy
 // handle has received it.
 _layout_projected_style_revisions: std.AutoHashMapUnmanaged(*Node, u64) = .empty,
+// A successful Taffy write is not enough to make a projection clean: the
+// Stylo revision must be observed and committed independently. Keep retry
+// state per node so removal and teardown can discard it without affecting
+// unrelated projections.
+_layout_projection_retry_nodes: std.AutoHashMapUnmanaged(*Node, void) = .empty,
+_layout_projection_retry_pending: bool = false,
+_layout_projection_incomplete: bool = false,
 _layout_projected_viewport: ?struct { width: u32, height: u32 } = null,
 _layout_geometry: std.AutoHashMapUnmanaged(*Node, LayoutGeometryAbi) = .empty,
 _layout_extension_nodes: std.AutoHashMapUnmanaged(*Node, LayoutExtensionReason) = .empty,
@@ -939,6 +946,9 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     self._layout_child_snapshot_storage.clearRetainingCapacity();
     self._layout_child_snapshot_scratch.clearRetainingCapacity();
     self._layout_projected_style_revisions.clearRetainingCapacity();
+    self._layout_projection_retry_nodes.clearRetainingCapacity();
+    self._layout_projection_retry_pending = false;
+    self._layout_projection_incomplete = false;
     self._layout_projected_viewport = null;
     self._layout_geometry.clearRetainingCapacity();
     self._layout_extension_nodes.clearRetainingCapacity();
@@ -967,6 +977,9 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
         self._layout_child_snapshot_storage.clearRetainingCapacity();
         self._layout_child_snapshot_scratch.clearRetainingCapacity();
         self._layout_projected_style_revisions.clearRetainingCapacity();
+        self._layout_projection_retry_nodes.clearRetainingCapacity();
+        self._layout_projection_retry_pending = false;
+        self._layout_projection_incomplete = false;
         self._layout_projected_viewport = null;
         self._layout_geometry.clearRetainingCapacity();
         self._layout_extension_nodes.clearRetainingCapacity();
@@ -987,6 +1000,9 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     self._layout_child_snapshot_storage.clearRetainingCapacity();
     self._layout_child_snapshot_scratch.clearRetainingCapacity();
     self._layout_projected_style_revisions.clearRetainingCapacity();
+    self._layout_projection_retry_nodes.clearRetainingCapacity();
+    self._layout_projection_retry_pending = false;
+    self._layout_projection_incomplete = false;
     self._layout_projected_viewport = null;
     self._layout_geometry.clearRetainingCapacity();
     self._layout_extension_nodes.clearRetainingCapacity();
@@ -1035,6 +1051,18 @@ pub fn invalidateStyleEngine(self: *Frame, kind: StyleEngineInvalidation, node: 
     if (self._style_engine_hooks) |hooks| {
         hooks.invalidate(hooks.context, document, node, kind, self._style_engine_generation);
     }
+}
+
+/// Send a node-lifecycle invalidation without treating it as a stylesheet or
+/// layout invalidation itself. Child-list changes already invalidate layout
+/// once at their parent; these per-node notifications let Stylo retain a
+/// detached sidecar only until the coalesced removal pass and recognize
+/// same-turn reinsertion safely.
+fn invalidateStyleNodeLifecycle(self: *Frame, node: *Node, kind: StyleEngine.DomInvalidationKind) void {
+    if (!self._style_engine_active or self._realm_state != .active) return;
+    const document = self._style_engine_document orelse return;
+    if (document != self.document or document._frame != self) return;
+    _ = self._style_engine.invalidateDom(self.styleNodeId(node), kind);
 }
 
 /// Invalidate viewport-dependent style and layout state for this browsing
@@ -1137,6 +1165,20 @@ fn markLayoutExtension(self: *Frame, node: *Node) void {
     self._layout_extension_nodes.put(self.arena, node, .unsupported_style) catch {};
 }
 
+fn markLayoutProjectionRetry(self: *Frame, node: *Node) void {
+    self._layout_projection_incomplete = true;
+    // Persist the retry requirement immediately. If the current flush later
+    // exits through an error path, the next geometry read must not take the
+    // clean-layout fast path and bypass this node.
+    self._layout_projection_retry_pending = true;
+    self._layout_dirty = true;
+    self._layout_projection_retry_nodes.put(self.arena, node, {}) catch {};
+}
+
+fn clearLayoutProjectionRetry(self: *Frame, node: *Node) void {
+    _ = self._layout_projection_retry_nodes.remove(node);
+}
+
 fn buildLayoutNode(
     self: *Frame,
     node: *Node,
@@ -1165,9 +1207,11 @@ fn buildLayoutNode(
                 const property_status = self.appendLayoutProperties(node, &properties);
                 if (property_status == .unsupported) {
                     _ = self._layout_projected_style_revisions.remove(node);
+                    self.clearLayoutProjectionRetry(node);
                     self.markLayoutExtension(node);
                 } else if (property_status != .ok) {
                     _ = self._layout_projected_style_revisions.remove(node);
+                    self.markLayoutProjectionRetry(node);
                     return null;
                 } else {
                     const viewport = self.windowProfile();
@@ -1179,9 +1223,11 @@ fn buildLayoutNode(
                     );
                     if (style_status == .unsupported) {
                         _ = self._layout_projected_style_revisions.remove(node);
+                        self.clearLayoutProjectionRetry(node);
                         self.markLayoutExtension(node);
                     } else if (style_status != .ok) {
                         _ = self._layout_projected_style_revisions.remove(node);
+                        self.markLayoutProjectionRetry(node);
                         return null;
                     } else {
                         // The projection revision is committed only after
@@ -1191,21 +1237,31 @@ fn buildLayoutNode(
                         const committed_state = self._style_engine.styleProjectionState(self.styleNodeId(node));
                         if (committed_state.status == .ok and !committed_state.needsProjection()) {
                             const revision = committed_state.computed_revision.?;
-                            self._layout_projected_style_revisions.put(self.arena, node, revision) catch return null;
+                            self._layout_projected_style_revisions.put(self.arena, node, revision) catch {
+                                self.markLayoutProjectionRetry(node);
+                                return null;
+                            };
+                            self.clearLayoutProjectionRetry(node);
                         } else {
                             _ = self._layout_projected_style_revisions.remove(node);
+                            self.markLayoutProjectionRetry(node);
                         }
                         _ = self._layout_extension_nodes.remove(node);
                     }
                 }
+            } else {
+                self.clearLayoutProjectionRetry(node);
             }
         },
         .cdata => {
+            var text_synchronized = false;
             const text_status = self._layout_engine.setText(handle, node.getData().str());
             if (text_status == .unsupported) {
                 self.markLayoutExtension(node);
             } else if (text_status != .ok) {
                 return null;
+            } else {
+                text_synchronized = true;
             }
             if (node.parentElement()) |parent| {
                 var text_properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
@@ -1220,8 +1276,13 @@ fn buildLayoutNode(
                         self.markLayoutExtension(node);
                     } else if (text_style_status != .ok) {
                         return null;
+                    } else if (text_synchronized) {
+                        _ = self._layout_extension_nodes.remove(node);
                     }
                 }
+            }
+            if (text_synchronized and node.parentElement() == null) {
+                _ = self._layout_extension_nodes.remove(node);
             }
         },
         else => {},
@@ -1276,11 +1337,16 @@ pub fn flushLayout(self: *Frame) bool {
         previous.width != viewport_state.width or previous.height != viewport_state.height
     else
         true;
-    if (!self._layout_dirty and !viewport_changed and self._layout_generation == self._layout_engine.generation) return true;
+    if (!self._layout_dirty and !self._layout_projection_retry_pending and
+        !viewport_changed and self._layout_generation == self._layout_engine.generation) return true;
     if (self._layout_building) return false;
     self._layout_building = true;
     defer self._layout_building = false;
 
+    // This flag describes only the current build. A previous incomplete build
+    // remains represented by the per-node retry map and the persistent
+    // `retry_pending` bit until this pass confirms or removes those nodes.
+    self._layout_projection_incomplete = false;
     if (self._style_engine.prepareForLayout() != .ok) return false;
     if (viewport_changed) {
         // Viewport-relative computed values may be unchanged while Taffy's
@@ -1322,6 +1388,7 @@ pub fn flushLayout(self: *Frame) bool {
         _ = self._layout_node_handles.remove(stale);
         _ = self._layout_child_snapshots.remove(stale);
         _ = self._layout_projected_style_revisions.remove(stale);
+        self.clearLayoutProjectionRetry(stale);
         _ = self._layout_extension_nodes.remove(stale);
     }
     const viewport_width: f32 = @floatFromInt(viewport.inner_width);
@@ -1346,7 +1413,12 @@ pub fn flushLayout(self: *Frame) bool {
     topology_committed = true;
     self._layout_projected_viewport = viewport_state;
     self._layout_generation = self._layout_engine.generation;
-    self._layout_dirty = false;
+    self._layout_projection_retry_pending = self._layout_projection_incomplete or
+        self._layout_projection_retry_nodes.count() != 0;
+    // Geometry computed from an unconfirmed projection is usable for this
+    // caller, but it must not satisfy the layout fast path. The next flush
+    // must retry the Stylo revision query and projection.
+    self._layout_dirty = self._layout_projection_retry_pending;
     return true;
 }
 
@@ -8324,6 +8396,12 @@ pub fn childListChange(
         return;
     }
     self.invalidateStyleEngine(.tree, target);
+    for (removed_nodes) |removed| {
+        self.invalidateStyleNodeLifecycle(removed, .node_removed);
+    }
+    for (added_nodes) |added| {
+        self.invalidateStyleNodeLifecycle(added, .node_inserted);
+    }
     if (target.is(Element.Html.Style) != null) {
         self.styleSheetSourceChanged(target);
     }
@@ -9356,6 +9434,22 @@ test "Frame: retained layout topology handles DOM reparenting" {
 
 test "Frame: Stylo dependency invalidation covers structural and shadow scopes" {
     try testing.htmlRunner("regression/stylo_dependency_invalidation.html", .{});
+}
+
+test "Frame: projection retry remains observable after CSSOM reads" {
+    try testing.htmlRunner("regression/style_projection_retry_observable.html", .{});
+}
+
+test "Frame: repeated layout node insertion and removal is reclaimable" {
+    try testing.htmlRunner("regression/repeated_layout_node_insertion_removal.html", .{});
+}
+
+test "Frame: Shadow DOM removal preserves scope and inheritance" {
+    try testing.htmlRunner("regression/shadow_dom_removal_scope_inheritance.html", .{});
+}
+
+test "Frame: localized style mutation leaves unrelated subtree stable" {
+    try testing.htmlRunner("regression/localized_style_mutation_unrelated_subtree.html", .{});
 }
 
 test "Frame: Stylo selector level 4 and fragment target state" {

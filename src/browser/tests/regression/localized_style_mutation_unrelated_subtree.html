@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  #local .value {
+    display: block;
+    width: 18px;
+    height: 6px;
+    color: rgb(10, 20, 30);
+  }
+  #local:has(> .flag) .value {
+    width: 37px;
+    color: rgb(40, 50, 60);
+  }
+  #unrelated .value {
+    display: block;
+    width: 23px;
+    height: 6px;
+    color: rgb(70, 80, 90);
+  }
+</style>
+<body id="pending">
+  <section id="local"><div class="value">local</div></section>
+  <section id="unrelated"><div class="value">unrelated</div></section>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const local = document.getElementById("local");
+  const localValue = local.querySelector(".value");
+  const unrelated = document.getElementById("unrelated");
+  const unrelatedValue = unrelated.querySelector(".value");
+
+  const unrelatedBefore = getComputedStyle(unrelatedValue);
+  const unrelatedBeforeColor = unrelatedBefore.color;
+  const unrelatedBeforeWidth = unrelatedValue.getBoundingClientRect().width;
+  const localBeforeWidth = localValue.getBoundingClientRect().width;
+
+  const flag = document.createElement("span");
+  flag.className = "flag";
+  local.appendChild(flag);
+
+  const localAfterWidth = localValue.getBoundingClientRect().width;
+  if (!(localAfterWidth > localBeforeWidth)) {
+    throw new Error("localized :has() mutation did not update the affected subtree");
+  }
+
+  // Repeated local mutations must not change the independent subtree's
+  // observable computed style or geometry.
+  for (let i = 0; i < 8; i++) {
+    flag.toggleAttribute("data-cycle");
+    localValue.getBoundingClientRect();
+    const unrelatedAfter = getComputedStyle(unrelatedValue);
+    if (unrelatedAfter.color !== unrelatedBeforeColor ||
+        unrelatedValue.getBoundingClientRect().width !== unrelatedBeforeWidth) {
+      throw new Error("localized mutation changed an unrelated subtree");
+    }
+  }
+
+  flag.remove();
+  const localRestoredWidth = localValue.getBoundingClientRect().width;
+  if (localRestoredWidth !== localBeforeWidth) {
+    throw new Error("localized mutation did not restore the affected style");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

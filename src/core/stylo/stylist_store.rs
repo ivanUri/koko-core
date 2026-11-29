@@ -179,6 +179,13 @@ impl StylistStore {
         let result = {
             let guard = self.lock.read();
             let guards = StylesheetGuards::same(&guard);
+            // `SnapshotMap` is intentionally empty here. Stylo's native
+            // stylesheet invalidation API (`StylesheetInvalidationSet::process_style`)
+            // requires snapshots captured before a DOM mutation; it cannot
+            // derive the old attributes or state from this callback-backed
+            // adapter after the mutation. This map is still required by the
+            // targeted resolver, but it must not be presented as a restyle
+            // snapshot or populated from the current DOM state.
             let snapshots = SnapshotMap::new();
             let shared = SharedStyleContext {
                 stylist: &self.stylist,

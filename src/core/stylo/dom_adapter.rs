@@ -74,7 +74,10 @@ pub(crate) struct NodeRecord {
     pub(crate) children_to_process: Cell<isize>,
     /// Stylo's native selector-dependency flags. These are kept in the Rust
     /// sidecar, not a duplicate DOM, so relative-selector invalidation can
-    /// retain the state it discovers while matching.
+    /// retain the state it discovers while matching. They intentionally
+    /// survive metadata refreshes: Stylo records the dependency on the
+    /// element, while the authoritative Zig DOM remains the source of the
+    /// current topology and attributes.
     pub(crate) selector_flags: Cell<ElementSelectorFlags>,
 }
 
@@ -130,7 +133,13 @@ impl NodeRecord {
         self.class_atoms = next.class_atoms;
         self.attribute_names = next.attribute_names;
         self.style_attribute = None;
-        self.selector_flags.set(ElementSelectorFlags::empty());
+        // Do not clear selector flags here. `ensure_node_record_mut()` is
+        // also used to refresh a record after a DOM mutation, and clearing
+        // these flags would discard Stylo's dependency metadata before an
+        // invalidation pass can consume it. Stylesheet replacement owns the
+        // stylesheet generation boundary; it must invalidate or rebuild the
+        // dependency state at that boundary rather than tying it to a DOM
+        // metadata refresh.
         true
     }
 
@@ -594,11 +603,20 @@ impl SelectorsElement for KokoElement {
 
         let parent_flags = flags.for_parent();
         if !parent_flags.is_empty() {
-            if let Some(parent) = self.parent_element() {
-                if let Some(record) = parent.record() {
-                    record
-                        .selector_flags
-                        .set(record.selector_flags.get() | parent_flags);
+            // Match Stylo's native wrapper behavior: parent flags belong to
+            // an element or a ShadowRoot. `parent_element()` deliberately
+            // stops at a ShadowRoot, so use the node parent here to preserve
+            // dependency metadata at that scope boundary.
+            if let Some(parent) = self.node.parent_node() {
+                let parent_kind = parent.kind();
+                if parent_kind == Some(NODE_KIND_ELEMENT)
+                    || parent_kind == Some(NODE_KIND_SHADOW_ROOT)
+                {
+                    if let Some(record) = parent.read() {
+                        record
+                            .selector_flags
+                            .set(record.selector_flags.get() | parent_flags);
+                    }
                 }
             }
         }
@@ -609,7 +627,11 @@ impl SelectorsElement for KokoElement {
     }
 
     fn is_html_slot_element(&self) -> bool {
-        false
+        self.record().is_some_and(|record| {
+            (record.namespace.is_empty()
+                || record.namespace == "http://www.w3.org/1999/xhtml")
+                && record.tag.eq_ignore_ascii_case("slot")
+        })
     }
 
     fn has_id(&self, id: &AtomIdent, _case_sensitivity: CaseSensitivity) -> bool {

@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  #container {
+    display: flex;
+    flex-direction: column;
+  }
+  .entry {
+    display: block;
+    width: 31px;
+    height: 7px;
+  }
+</style>
+<body id="pending">
+  <div id="container"></div>
+</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const container = document.getElementById("container");
+  const retained = document.createElement("div");
+  retained.className = "entry";
+  container.appendChild(retained);
+
+  // Repeatedly create, project, remove and reinsert nodes. This also checks
+  // that a removed node does not leave stale topology or extension state.
+  for (let i = 0; i < 24; i++) {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+    container.appendChild(entry);
+    const insertedRect = entry.getBoundingClientRect();
+    if (insertedRect.width !== 31 || insertedRect.height !== 7) {
+      throw new Error("inserted node did not receive current geometry");
+    }
+
+    container.removeChild(entry);
+    if (entry.parentNode !== null) throw new Error("removed node retained a parent");
+
+    container.insertBefore(entry, retained);
+    if (entry.parentNode !== container || container.firstElementChild !== entry) {
+      throw new Error("reinserted node produced an invalid child topology");
+    }
+    const reinsertedRect = entry.getBoundingClientRect();
+    if (reinsertedRect.width !== 31 || reinsertedRect.height !== 7) {
+      throw new Error("reinserted node did not receive current geometry");
+    }
+    container.removeChild(entry);
+  }
+
+  const retainedRect = retained.getBoundingClientRect();
+  if (retained.parentNode !== container || retainedRect.width !== 31) {
+    throw new Error("surviving node lost topology or geometry after churn");
+  }
+
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>
