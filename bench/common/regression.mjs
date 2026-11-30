@@ -56,7 +56,9 @@ export function evaluateRegression({
   const comparisons = [];
   const missingBaselineGroups = [];
   const excludedRealSiteGroups = currentSummary.groups.filter((group) => group.suite === "real-sites").map(groupKey);
-  const threshold = thresholdPct / 100;
+  const currentKeys = new Set(currentSummary.groups.map(groupKey));
+  const missingCurrentGroups = baselineSummary.groups.filter(group => group.suite !== "real-sites" && !currentKeys.has(groupKey(group))).map(groupKey);
+  const incompleteGroups = [];
 
   for (const current of currentSummary.groups) {
     if (current.suite === "real-sites") continue;
@@ -68,9 +70,17 @@ export function evaluateRegression({
     }
 
     const comparison = { suite: current.suite, workload: current.workload, baseline: current.baseline, metrics: [] };
+    if (Number.isFinite(current.successRate) && Number.isFinite(baseline.successRate) && current.successRate < baseline.successRate) {
+      violations.push({ suite: current.suite, workload: current.workload, baseline: current.baseline, metric: "successRate", currentValue: current.successRate, baselineValue: baseline.successRate, regressed: true });
+    }
+    if (current.successes === 0 || baseline.successes === 0 ||
+        (requireMatch && (!Number.isFinite(current.successRate) || !Number.isFinite(baseline.successRate)))) {
+      incompleteGroups.push({ key, reason: "missing successful observations or success rate" });
+    }
     for (const [metric, name, statistic, direction] of CHECKS) {
       const currentValue = finiteMetric(current, name, statistic);
       const baselineValue = finiteMetric(baseline, name, statistic);
+      if (currentValue === null && baselineValue !== null) incompleteGroups.push({ key, reason: "missing metric", metric });
       if (currentValue === null || baselineValue === null || baselineValue === 0) continue;
       const changePct = ((currentValue - baselineValue) / Math.abs(baselineValue)) * 100;
       const regressed = direction === "higher-is-worse"
@@ -80,11 +90,12 @@ export function evaluateRegression({
       comparison.metrics.push(result);
       if (regressed) violations.push({ suite: current.suite, workload: current.workload, baseline: current.baseline, ...result });
     }
+    if (comparison.metrics.length === 0) incompleteGroups.push({ key, reason: "no comparable performance metrics" });
     comparisons.push(comparison);
   }
 
   const comparableGroups = comparisons.length;
-  const inconclusive = comparableGroups === 0 || (requireMatch && missingBaselineGroups.length > 0);
+  const inconclusive = comparableGroups === 0 || incompleteGroups.length > 0 || (requireMatch && (missingBaselineGroups.length > 0 || missingCurrentGroups.length > 0));
   return {
     schemaVersion: 1,
     status: violations.length > 0 ? "fail" : inconclusive ? "inconclusive" : "pass",
@@ -94,6 +105,8 @@ export function evaluateRegression({
     mode,
     comparableGroups,
     missingBaselineGroups,
+    missingCurrentGroups,
+    incompleteGroups,
     excludedRealSiteGroups,
     comparisons,
     violations,

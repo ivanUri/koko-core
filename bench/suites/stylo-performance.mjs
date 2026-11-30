@@ -34,9 +34,9 @@ const limits = {
   concurrencyIterations: 50,
   density: 32,
   cssRules: 4_096,
-  styleNodes: 1_000,
+  styleNodes: 100_000,
   styleReads: 100,
-  incrementalNodes: 1_000,
+  incrementalNodes: 100_000,
   memorySamples: 20,
   memoryIntervalMs: 5_000,
   timeoutMs: 120_000,
@@ -183,6 +183,9 @@ function computedStylePage(nodeCount, incrementalNodes) {
     let styloEpoch = 0;
     function styloRead(node) {
       const style = getComputedStyle(node);
+      const expectedColor = node.classList.contains('hot') ? 'rgb(91, 101, 111)' : 'rgb(31, 41, 51)';
+      const expectedPadding = node.classList.contains('hot') ? '3px' : '2px';
+      if (style.color !== expectedColor || style.paddingTop !== expectedPadding) throw new Error('computed style correctness mismatch');
       let checksum = 0;
       for (const property of styloProperties) checksum += style.getPropertyValue(property).length;
       return checksum;
