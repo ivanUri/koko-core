@@ -462,10 +462,18 @@ impl Engine {
             .keys()
             .copied()
             .filter(|candidate_id| {
-                removed_nodes.contains(candidate_id)
-                    || removed_nodes
-                        .iter()
-                        .any(|removed_id| self.node_is_descendant_of(*candidate_id, *removed_id))
+                {
+                    // Walk the ancestor chain once, rather than once per removed root.
+                    let mut current = *candidate_id;
+                    let mut remaining = self.node_records.len();
+                    while current != 0 && remaining != 0 {
+                        if removed_nodes.contains(&current) { return true; }
+                        remaining -= 1;
+                        current = self.node_records.get(&current)
+                            .map(|record| record.info.parent_id).unwrap_or(0);
+                    }
+                    false
+                }
             })
             .collect::<Vec<_>>();
         for node_id in candidates {
@@ -534,11 +542,15 @@ impl Engine {
     }
 
     fn apply_pending_dom_invalidations(&mut self) {
-        if self.pending_dom_invalidations.is_empty() {
+        if self.pending_dom_invalidations.is_empty() && self.pending_removed_nodes.is_empty() {
             return;
         }
         let pending = std::mem::take(&mut self.pending_dom_invalidations);
-        let removed_nodes = self.pending_removed_nodes.clone();
+        let removed_nodes = std::mem::take(&mut self.pending_removed_nodes);
+        // Scope topology is immutable during this batch. Resolve each mutation once.
+        let mutation_scopes: HashMap<u64, Option<u64>> = pending.keys()
+            .map(|&id| (id, self.known_scope_for_node(id)))
+            .collect();
         let cached = self.computed_styles.keys().copied().collect::<Vec<_>>();
         for candidate_id in cached {
             let candidate_scope = self.known_scope_for_node(candidate_id);
@@ -547,7 +559,7 @@ impl Engine {
                 .get(&candidate_id)
                 .is_some_and(|record| !record.selector_flags.get().is_empty());
             let invalidate = pending.iter().any(|(&node_id, &kind)| {
-                let mutation_scope = self.known_scope_for_node(node_id);
+                let mutation_scope = mutation_scopes[&node_id];
                 let topology_match = self.dom_mutation_affects_candidate(candidate_id, node_id, kind);
                 if kind == DOM_INVALIDATION_DOCUMENT {
                     return true;
