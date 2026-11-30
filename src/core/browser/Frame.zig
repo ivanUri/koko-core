@@ -786,6 +786,7 @@ _pending_loads: u32,
 
 _parent_notified: bool = false,
 _detach_pending: bool = false,
+_active_iframe_sandbox: IFrameSandbox.Flags = .{},
 /// True while firing unload/pagehide for this frame (or ancestors). Navigations
 /// started from unload handlers must be ignored (HTML navigating-across-documents).
 _unload_running: bool = false,
@@ -3157,8 +3158,7 @@ const DeferMacrotaskPumpCallback = struct {
 };
 
 fn iframeSandboxFlags(self: *const Frame) IFrameSandbox.Flags {
-    const iframe = self.iframe orelse return .{};
-    return IFrameSandbox.parse(iframe);
+    return self._active_iframe_sandbox;
 }
 
 fn applySandboxOrigin(self: *Frame, url_origin: ?[]const u8) !void {
@@ -3280,6 +3280,18 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     }
     const session = self._session;
     try self.swapActiveDocument();
+    self._active_iframe_sandbox = if (self.iframe) |iframe| IFrameSandbox.parse(iframe) else .{};
+    if (self.parent) |parent| {
+        const inherited = parent.iframeSandboxFlags();
+        if (inherited.is_sandboxed) {
+            const own = self._active_iframe_sandbox;
+            self._active_iframe_sandbox = .{
+                .is_sandboxed = true,
+                .allow_same_origin = inherited.allow_same_origin and (!own.is_sandboxed or own.allow_same_origin),
+                .allow_scripts = inherited.allow_scripts and (!own.is_sandboxed or own.allow_scripts),
+            };
+        }
+    }
     session.cookie_jar.beginDocumentNavigation();
     self._load_state = .parsing;
     self._static_scripts_done_scheduled = false;
@@ -5663,16 +5675,29 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
     try Frame.init(new_frame, frame_id, self._page, self);
     errdefer new_frame.deinit();
 
-    self._pending_loads += 1;
     new_frame.iframe = iframe;
     iframe._window = new_frame.window;
-    errdefer iframe._window = null;
+    errdefer {
+        iframe._window = null;
+        iframe._executed = false;
+    }
 
     // Register the child before navigation notifications fire so CDP can
     // resolve frame-scoped events. The DOM-facing contentWindow getter still
     // gates publication on realmReadyForExternalObservers(), so the WindowProxy
     // slot can exist without exposing an initializing realm.
     try self.child_frames.append(self.arena, new_frame);
+    self._pending_loads += 1;
+    errdefer {
+        if (!new_frame._parent_notified) self._pending_loads -= 1;
+        for (self.child_frames.items, 0..) |entry, index| {
+            if (entry == new_frame) {
+                _ = self.child_frames.swapRemove(index);
+                self.child_frames_sorted = false;
+                break;
+            }
+        }
+    }
 
     // on first load, dispatch frame_created event
     self._session.notification.dispatch(.frame_child_frame_created, &.{
@@ -5712,8 +5737,6 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
         .prior_origin = self.origin,
     }) catch |err| {
         log.warn(.frame, "iframe navigate failure", .{ .url = url, .err = err });
-        self._pending_loads -= 1;
-        iframe._window = null;
         return error.IFrameLoadError;
     };
 
@@ -8507,6 +8530,7 @@ fn reconcileParserIframeSrc(self: *Frame) void {
     while (tw.next()) |el| {
         const iframe = el.is(IFrame) orelse continue;
         IFrame.Build.complete(el.asNode(), self) catch continue;
+        if (iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc")) != null) continue;
         const src = iframe.asElement().getAttributeSafe(comptime .wrap("src")) orelse iframe._src;
         self._session.upgradeIframeFromAboutBlank(self, iframe, src) catch |err| {
             log.warn(.frame, "reconcile iframe upgrade", .{ .err = err, .src = src });
