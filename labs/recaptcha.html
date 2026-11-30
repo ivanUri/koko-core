@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koko Lab — reCAPTCHA v2</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f3f5f8;color:#172033;margin:0;padding:40px 16px}main{max-width:520px;margin:auto;background:white;border:1px solid #dce2ea;border-radius:16px;padding:28px}h1{font-size:24px}p{line-height:1.6}output{display:block;background:#f3f5f8;padding:12px;border-radius:8px;margin-top:20px;overflow-wrap:anywhere}button{margin-top:16px;padding:10px 16px}
+</style>
+<script>
+function status(value){document.getElementById('status').textContent=value;}
+function onVerified(){status('verified: test callback received');}
+function onExpired(){status('expired');}
+function onError(){status('widget error');}
+function onReady(){status('ready');}
+</script>
+<script src="https://www.google.com/recaptcha/api.js?onload=onReady" async defer></script>
+</head>
+<body><main>
+<h1>Koko Lab — reCAPTCHA v2</h1>
+<p>Kiểm thử widget bằng test site key chính thức của Google. Đây không phải cơ chế bảo vệ production.</p>
+<div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onVerified" data-expired-callback="onExpired" data-error-callback="onError"></div>
+<button type="button" onclick="if(window.grecaptcha){grecaptcha.reset();status('reset');}">Reset widget</button>
+<output id="status" aria-live="polite">loading</output>
+<p>Thao tác xác minh thủ công. Không gửi token tới máy chủ.</p>
+</main></body></html>
