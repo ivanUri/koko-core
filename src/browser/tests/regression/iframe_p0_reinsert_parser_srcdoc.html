@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+
+<!-- The parser may finish the element before its navigation attributes are
+     reconciled. A present, empty srcdoc must still win over src. -->
+<iframe id="parser-frame" src="about:blank" srcdoc="<!doctype html><body id='parser-srcdoc'>parser</body>"></iframe>
+
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+const parserFrame = document.getElementById("parser-frame");
+const parserDocument = parserFrame.contentDocument;
+const parserOk =
+  parserFrame.hasAttribute("srcdoc") &&
+  parserFrame.contentWindow?.location?.href === "about:srcdoc" &&
+  parserDocument?.body?.id === "parser-srcdoc";
+
+const dynamicFrame = document.createElement("iframe");
+dynamicFrame.srcdoc = "<!doctype html><body id='first'>first</body>";
+document.body.appendChild(dynamicFrame);
+const firstDocument = dynamicFrame.contentDocument;
+dynamicFrame.remove();
+const removedWindow = dynamicFrame.contentWindow;
+document.body.appendChild(dynamicFrame);
+
+const reinsertedDocument = dynamicFrame.contentDocument;
+const reinsertOk =
+  removedWindow === null &&
+  dynamicFrame.contentWindow !== null &&
+  reinsertedDocument !== null &&
+  reinsertedDocument !== firstDocument &&
+  reinsertedDocument.body?.id === "first";
+
+if (parserOk && reinsertOk) {
+  document.body.id = "pass";
+  document.body.textContent = "pass";
+} else {
+  document.body.textContent = JSON.stringify({ parserOk, reinsertOk });
+}
+</script>

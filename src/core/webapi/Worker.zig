@@ -172,8 +172,13 @@ pub fn initSharedHost(
         ._shared_script_ready_cb = script_ready_cb,
         ._shared_script_error_cb = script_error_cb,
     });
-    self._worker_scope = try WorkerGlobalScope.init(self, resolved_url, true);
-    errdefer self._worker_scope.deinit();
+    // Keep the rollback target local until WorkerGlobalScope.init succeeds.
+    // The Worker field is intentionally undefined during construction, so an
+    // error defer against `self._worker_scope` would deinitialize garbage when
+    // V8 context creation fails.
+    const worker_scope = try WorkerGlobalScope.init(self, resolved_url, true);
+    self._worker_scope = worker_scope;
+    errdefer worker_scope.deinit();
 
     if (std.mem.startsWith(u8, url, "blob:")) {
         const blob: *Blob = frame.js.execution.lookupBlobUrl(url) orelse {
@@ -276,10 +281,18 @@ pub fn init(url: []const u8, options: ?WorkerOptions, exec: *Execution) !*Worker
         ._script_type = script_type,
         ._credentials = credentials,
     });
+    var scope_initialized = false;
     self._worker_scope = try WorkerGlobalScope.init(self, resolved_url, false);
-    errdefer self._worker_scope.deinit();
+    scope_initialized = true;
+    errdefer if (scope_initialized and !self._terminated) self._worker_scope.deinit();
+
+    var registered = false;
+    errdefer if (registered) {
+        frame.removeWorker(self);
+        self.shutdownForSession(session);
+    };
     try frame.trackWorker(self);
-    errdefer frame.removeWorker(self);
+    registered = true;
 
     if (std.mem.startsWith(u8, url, "blob:")) {
         const blob: *Blob = exec.lookupBlobUrl(url) orelse {
@@ -1223,7 +1236,16 @@ pub fn postMessage(self: *Worker, data: js.Value, transfer_arg: ?js.Value) !void
         self._arena,
     );
 
+    var delivered = false;
+    defer if (!delivered) {
+        MessagePort.rollbackTransferredPorts(
+            transferred_ports,
+            &self._frame.js.execution,
+            &self._worker_scope.js.execution,
+        );
+    };
     try self._worker_scope.receiveMessage(data, message_id, transferred_ports, transfer_list);
+    delivered = true;
     if (self.parentRealmAcceptsCallbacks()) pumpMessageDelivery(self._frame);
 }
 
@@ -1297,12 +1319,20 @@ pub fn receiveMessage(
     ports: []const *MessagePort,
     transfer_list: ?[]const js.Value,
 ) !void {
+    const sender_exec, const receiver_exec = switch (data.local.ctx.global) {
+        .frame => .{ &self._frame.js.execution, &self._worker_scope.js.execution },
+        .worker => .{ &self._worker_scope.js.execution, &self._frame.js.execution },
+    };
+    var delivered = false;
+    defer if (!delivered) MessagePort.rollbackTransferredPorts(ports, sender_exec, receiver_exec);
+
     if (!self.parentRealmAcceptsCallbacks()) return error.WorkerParentRealmUnavailable;
     // Mid-initial-eval: never enter parent Local to clone — queue worker-side
     // Temp and clone on flush after Script::Run returns.
     if (self._initial_eval_active) {
         const ports_copy = try self._arena.dupe(*MessagePort, ports);
         const worker_temp = try data.temp();
+        errdefer worker_temp.release();
         try self._pending_inbound_messages.append(self._arena, .{
             .message_id = message_id,
             .data = worker_temp,
@@ -1314,11 +1344,13 @@ pub fn receiveMessage(
             .message_id = message_id,
             .queue_len = self._pending_inbound_messages.items.len,
         });
+        delivered = true;
         return;
     }
 
     if (!self._bootstrap_complete and !self._parent_delivery_ready) {
         const cloned_data = try self.cloneMessageToFrameWithTransfer(data, transfer_list);
+        errdefer cloned_data.release();
         const ports_copy = try self._arena.dupe(*MessagePort, ports);
 
         try self._pending_inbound_messages.append(self._arena, .{
@@ -1334,6 +1366,7 @@ pub fn receiveMessage(
                 .queue_len = self._pending_inbound_messages.items.len,
             });
         }
+        delivered = true;
         return;
     }
 
@@ -1342,6 +1375,7 @@ pub fn receiveMessage(
     // re-enters the document realm while the worker callback still owns its V8
     // locals and can deadlock on request/response message chains.
     try self.enqueueInboundMessage(data, message_id, ports, transfer_list);
+    delivered = true;
 }
 
 pub fn getOnMessage(self: *const Worker) ?js.Function.Global {
@@ -1404,11 +1438,13 @@ pub fn flushPendingUndelivered(self: *Worker) !void {
         if (!frame._event_manager.hasDirectListeners(target, "message", self._on_message)) {
             break;
         }
-        const pending = self._pending_undelivered.orderedRemove(0);
+        const pending = self._pending_undelivered.items[0];
         if (try self.dispatchInboundTempNow(pending.data, pending.message_id, pending.ports)) {
+            _ = self._pending_undelivered.orderedRemove(0);
             continue;
         }
         try self.enqueueInboundTempMessage(pending.data, pending.message_id, pending.ports);
+        _ = self._pending_undelivered.orderedRemove(0);
     }
     if (self.parentRealmAcceptsCallbacks()) pumpMessageDelivery(frame);
 }
@@ -1519,11 +1555,11 @@ fn cloneMessageToFrameWithTransfer(self: *Worker, data: js.Value, transfer_list:
 
 fn enqueueInboundMessage(self: *Worker, data: js.Value, message_id: u64, ports: []const *MessagePort, transfer_list: ?[]const js.Value) !void {
     const cloned_data = try self.cloneMessageToFrameWithTransfer(data, transfer_list);
+    errdefer cloned_data.release();
     try self.enqueueInboundTempMessage(cloned_data, message_id, ports);
 }
 
 fn cloneWorkerTempToFrame(self: *Worker, worker_temp: js.Value.Temp) !js.Value.Temp {
-    defer worker_temp.release();
     var source_ls: js.Local.Scope = undefined;
     if (!self._worker_scope.js.tryLocalScope(&source_ls)) return error.WorkerRealmUnavailable;
     defer source_ls.deinit();
@@ -1537,8 +1573,9 @@ fn cloneWorkerTempToFrame(self: *Worker, worker_temp: js.Value.Temp) !js.Value.T
 }
 
 fn flushPendingInboundMessages(self: *Worker) !void {
-    for (self._pending_inbound_messages.items) |pending| {
+    while (self._pending_inbound_messages.items.len > 0) {
         if (!self.parentRealmAcceptsCallbacks()) return error.WorkerParentRealmUnavailable;
+        const pending = &self._pending_inbound_messages.items[0];
         if (comptime IS_DEBUG) {
             log.info(.browser, "worker flush inbound message", .{
                 .worker_id = self._frame_id,
@@ -1547,13 +1584,15 @@ fn flushPendingInboundMessages(self: *Worker) !void {
                 .needs_frame_clone = pending.needs_frame_clone,
             });
         }
-        const frame_data = if (pending.needs_frame_clone)
-            try self.cloneWorkerTempToFrame(pending.data)
-        else
-            pending.data;
-        try self.enqueueInboundTempMessage(frame_data, pending.message_id, pending.ports);
+        if (pending.needs_frame_clone) {
+            const frame_data = try self.cloneWorkerTempToFrame(pending.data);
+            pending.data.release();
+            pending.data = frame_data;
+            pending.needs_frame_clone = false;
+        }
+        try self.enqueueInboundTempMessage(pending.data, pending.message_id, pending.ports);
+        _ = self._pending_inbound_messages.orderedRemove(0);
     }
-    self._pending_inbound_messages.clearRetainingCapacity();
 }
 
 fn releasePendingInboundMessages(self: *Worker) void {
@@ -1630,6 +1669,7 @@ const ReceiveMessageCallback = struct {
             try frame._event_manager.dispatchDirect(target, event, on_messageerror, .{ .context = "Worker.messageerror" });
             return null;
         };
+        errdefer data.release();
 
         if (try worker.dispatchInboundTempNow(data, self.message_id, self.ports)) {
             return null;
@@ -1658,7 +1698,7 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(Worker.init, .{ .dom_exception = true });
 
     pub const terminate = bridge.function(Worker.terminate, .{});
-    pub const postMessage = bridge.function(Worker.postMessage, .{});
+    pub const postMessage = bridge.function(Worker.postMessage, .{ .dom_exception = true });
 
     pub const onmessage = bridge.accessor(Worker.getOnMessage, Worker.setOnMessage, .{});
     pub const onmessageerror = bridge.accessor(Worker.getOnMessageError, Worker.setOnMessageError, .{});
@@ -1680,6 +1720,10 @@ test "Worker: sibling blob worker evaluation keeps V8 context entry balanced" {
 
 test "Worker: postMessage after terminate is a safe no-op" {
     try testing.htmlRunner("regression/worker_postmessage_after_terminate.html", .{});
+}
+
+test "Worker: constructor failure rolls back registration" {
+    try testing.htmlRunner("regression/worker_registration_rollback.html", .{});
 }
 
 test "Worker: every parent scheduler callback is owned by its worker" {

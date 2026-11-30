@@ -725,6 +725,12 @@ fn processFrameNavigation(self: *Session, frame: *Frame, qn: *QueuedNavigation) 
     const nav_opts = qn.opts;
     const qn_arena = qn.arena;
     frame._queued_navigation = null;
+    // A replacement navigation supersedes any synchronous about:blank load
+    // bookkeeping on the iframe.  The old parent-owned deferred load task is
+    // identity-guarded in Frame.zig and must not dispatch against the new
+    // Window after this point.
+    iframe._sync_load_queued = false;
+    iframe._sync_onload_dispatched = false;
     // Commit-time suppression — see processRootQueuedNavigation.
     frame.suppressScheduler(.teardown);
     defer self.releaseArena(qn_arena);

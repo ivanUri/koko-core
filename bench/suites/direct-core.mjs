@@ -11,19 +11,32 @@ import { KokoCoreAdapter } from "../adapters/koko-core.mjs";
 import { summarizeRecords } from "../common/statistics.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const options = { kokoBin: resolve(projectRoot, "zig-out/bin/koko"), nodes: 1000, iterations: 30, warmup: 5, timeoutMs: 45000, output: "bench-results/direct-core.json" };
+const options = {
+  kokoBin: resolve(projectRoot, "zig-out/bin/koko"),
+  nodes: 1000,
+  iterations: 30,
+  warmup: 5,
+  timeoutMs: 45000,
+  settleMs: 100,
+  output: "bench-results/direct-core.json",
+};
 for (let i = 2; i < process.argv.length; i++) {
   const key = process.argv[i];
+  if (key === "--help") {
+    console.log("Usage: node bench/suites/direct-core.mjs [--koko-bin PATH] [--nodes N] [--iterations N] [--warmup N] [--timeout-ms N] [--settle-ms N] [--output PATH]");
+    process.exit(0);
+  }
   const value = process.argv[++i];
   if (!value) throw new Error("Missing value for " + key);
   if (key === "--koko-bin") options.kokoBin = resolve(value);
   else if (key === "--output") options.output = value;
   else {
-    const field = { "--nodes": "nodes", "--iterations": "iterations", "--warmup": "warmup", "--timeout-ms": "timeoutMs" }[key];
+    const field = { "--nodes": "nodes", "--iterations": "iterations", "--warmup": "warmup", "--timeout-ms": "timeoutMs", "--settle-ms": "settleMs" }[key];
     if (!field) throw new Error("Unknown option " + key);
     const n = Number(value);
-    const max = { nodes: 100000, iterations: 100, warmup: 20, timeoutMs: 300000 }[field];
-    if (!Number.isSafeInteger(n) || n < (field === "warmup" ? 0 : 1) || n > max) throw new Error("Invalid " + key);
+    const max = { nodes: 100000, iterations: 100, warmup: 20, timeoutMs: 300000, settleMs: 10000 }[field];
+    const minimum = field === "warmup" || field === "settleMs" ? 0 : 1;
+    if (!Number.isSafeInteger(n) || n < minimum || n > max) throw new Error("Invalid " + key);
     options[field] = n;
   }
 }
@@ -54,6 +67,21 @@ for await (const chunk of createReadStream(options.kokoBin)) hash.update(chunk);
 const binarySha256 = hash.digest("hex");
 const records = [];
 const runtime = new KokoCoreAdapter({...options,projectRoot});
+// Shadow is intentionally synchronous: the fixture completes its assertion in
+// the same script turn.  It exercises Shadow DOM style/layout behavior, not an
+// asynchronous lifecycle.  Keep the settle policy for the other workloads
+// that actually wait on a callback or message.
+const asyncWorkloads = new Set(["iframe", "worker", "messaging"]);
+function failureDetails(error) {
+  const value = error instanceof Error ? error : new Error(String(error));
+  const details = { error: value.message };
+  if (typeof value.partialHtml === "string") details.partialHtmlBytes = Buffer.byteLength(value.partialHtml);
+  if (typeof value.diagnostic === "string") details.diagnosticBytes = Buffer.byteLength(value.diagnostic);
+  if (typeof value.failureKind === "string") details.failureKind = value.failureKind;
+  if (value.exitCode !== undefined) details.exitCode = value.exitCode;
+  if (value.signal !== undefined) details.signal = value.signal;
+  return details;
+}
 try {
   server.listen(0,"127.0.0.1");
   await once(server,"listening");
@@ -63,26 +91,65 @@ try {
     for (let offset=0;offset<names.length;offset++) {
       const workload = names[(offset+i)%names.length];
       let session;
-      const record = {suite:"direct-core",workload:workload+"-"+n,baseline:"koko-core",warmup:i<options.warmup,iteration:i,success:false,metrics:{}};
+      const record = {
+        suite:"direct-core",
+        workload:workload+"-"+n,
+        baseline:"koko-core",
+        warmup:i<options.warmup,
+        iteration:i,
+        success:false,
+        metrics:{},
+        details: {
+          fixtureNodeCount: n,
+          asyncCompletion: asyncWorkloads.has(workload),
+          settleMs: options.settleMs,
+        },
+      };
       try {
         session = await runtime.newSession();
-        const nav = await session.navigate("http://127.0.0.1:"+server.address().port+"/"+workload,{timeoutMs:options.timeoutMs});
+        const nav = await session.navigate("http://127.0.0.1:"+server.address().port+"/"+workload,{timeoutMs:options.timeoutMs,settleMs:options.settleMs});
         const state = await session.evaluate();
         // Remove script source before inspecting serialized DOM markers.
         const html = state.html.replace(/<script\b[\s\S]*?<\/script\s*>/gi,"");
-        if (!/\bdata-bench-result=["']pass["']/.test(html)) throw new Error("Missing correctness marker");
+        if (!/\bdata-bench-result=["']pass["']/.test(html)) {
+          // Preserve the returned document as evidence.  In particular, a
+          // missing marker may represent a real engine failure (for example,
+          // unsupported Shadow DOM style/layout), not a failed fetch.
+          throw Object.assign(new Error("Missing correctness marker"), {
+            partialHtml: html,
+            failureKind: "correctness-marker",
+          });
+        }
         if (["static","dynamic","geometry"].includes(workload) && (html.match(/\bdata-bench-node=/g)?.length ?? 0)!==n) throw new Error("DOM count mismatch");
         record.success = true;
         record.metrics = {durationMs:nav.durationMs,fetchProcessMs:nav.fetchProcessMs,resourceSamples:nav.resourceSamples,sampledPeakRssBytes:nav.sampledPeakRssBytes,sampledCpuPercent:nav.sampledCpuPercent};
-      } catch(error) { record.error = String(error); }
+      } catch(error) {
+        const failure = failureDetails(error);
+        record.error = failure.error;
+        delete failure.error;
+        record.details = {...record.details, ...failure};
+      }
       finally {
-        try { await session?.close(); } catch (error) { record.success=false; record.error=[record.error,String(error)].filter(Boolean).join("; "); }
+        try { await session?.close(); } catch (error) {
+          record.success=false;
+          record.error=[record.error,String(error)].filter(Boolean).join("; ");
+        }
         records.push(record);
       }
     }
   }
 } finally { await runtime.close(); if(server.listening) await new Promise(r=>server.close(r)); }
-const report = {schemaVersion:1,host:{platform:process.platform,arch:process.arch,cpu:os.cpus()[0]?.model,cpus:os.cpus().length,memory:os.totalmem(),node:process.version},binarySha256,options,measurement:"isolated fetch process per navigation; sampled RSS/CPU, not engine phase timing",records,groups:summarizeRecords(records)};
+const report = {
+  schemaVersion: 2,
+  host:{platform:process.platform,arch:process.arch,cpu:os.cpus()[0]?.model,cpus:os.cpus().length,memory:os.totalmem(),node:process.version},
+  binarySha256,
+  options,
+  fixtureContract: "deterministic loopback fixtures; node-count applies to static/dynamic/geometry/churn; all workloads use the configured settle policy for stable serialization and observation, while shadow's assertion is synchronous",
+  completionPolicy: {waitUntil: "domcontentloaded", settleMs: options.settleMs},
+  measurement:"isolated fetch process per navigation; sampled process-tree RSS and ps CPU snapshots, not engine phase timing",
+  records,
+  groups:summarizeRecords(records),
+};
 await mkdir(dirname(resolve(options.output)),{recursive:true});
 await writeFile(options.output,JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report.groups,null,2));

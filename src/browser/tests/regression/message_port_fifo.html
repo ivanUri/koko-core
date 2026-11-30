@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+const channel = new MessageChannel();
+const seen = [];
+
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+channel.port2.postMessage(1);
+channel.port2.postMessage(2);
+channel.port2.postMessage(3);
+
+setTimeout(() => {
+  channel.port1.onmessage = event => {
+    seen.push(event.data);
+    if (seen.length !== 3) return;
+    document.body.id = seen.join(",") === "1,2,3" ? "pass" : "fail";
+    document.body.textContent = seen.join(",");
+    channel.port1.close();
+    channel.port2.close();
+  };
+}, 0);
+</script>

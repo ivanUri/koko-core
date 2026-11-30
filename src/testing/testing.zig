@@ -414,11 +414,11 @@ fn runWebApiTest(test_file: [:0]const u8) !void {
         0,
     );
 
-    var ls: js.Local.Scope = undefined;
-    frame.js.localScope(&ls);
-    defer ls.deinit();
-
     {
+        var ls: js.Local.Scope = undefined;
+        frame.js.localScope(&ls);
+        defer ls.deinit();
+
         var try_catch: js.TryCatch = undefined;
         try_catch.init(&ls.local);
         defer try_catch.deinit();
@@ -432,23 +432,35 @@ fn runWebApiTest(test_file: [:0]const u8) !void {
     var wait_ms: u32 = 2000;
     var timer = try Timer.start();
     while (true) {
-        var try_catch: js.TryCatch = undefined;
-        try_catch.init(&ls.local);
-        defer try_catch.deinit();
+        // Do not keep a V8 Local.Scope installed while the browser scheduler
+        // pumps. An active host scope intentionally makes canEnterJs(strict)
+        // refuse nested callbacks; holding it across runner.tick() therefore
+        // makes an already-ready posted-message task look idle and the test
+        // loop sleeps forever. Scope each probe and release it before ticking.
+        const assertion_succeeded = blk: {
+            var ls: js.Local.Scope = undefined;
+            frame.js.localScope(&ls);
+            defer ls.deinit();
 
-        const js_val = ls.local.exec("testing.assertOk()", "testing.assertOk()") catch |err| {
-            const caught = try_catch.caughtOrError(arena_allocator, err);
-            const state = blk: {
-                const value = ls.local.exec(
-                    "String(document.body?.textContent ?? '')",
-                    "testing.failureState()",
-                ) catch break :blk "";
-                break :blk value.toStringSliceWithAlloc(arena_allocator) catch "";
+            var try_catch: js.TryCatch = undefined;
+            try_catch.init(&ls.local);
+            defer try_catch.deinit();
+
+            const js_val = ls.local.exec("testing.assertOk()", "testing.assertOk()") catch |err| {
+                const caught = try_catch.caughtOrError(arena_allocator, err);
+                const state = state_blk: {
+                    const value = ls.local.exec(
+                        "String(document.body?.textContent ?? '')",
+                        "testing.failureState()",
+                    ) catch break :state_blk "";
+                    break :state_blk value.toStringSliceWithAlloc(arena_allocator) catch "";
+                };
+                std.debug.print("{s}: test failure\nState: {s}\nError: {f}\n", .{ test_file, state, caught });
+                return err;
             };
-            std.debug.print("{s}: test failure\nState: {s}\nError: {f}\n", .{ test_file, state, caught });
-            return err;
+            break :blk js_val.isTrue();
         };
-        if (js_val.isTrue()) {
+        if (assertion_succeeded) {
             return;
         }
         const sleep_ms: usize = switch (try runner.tick(.{ .ms = 20 })) {
@@ -458,6 +470,9 @@ fn runWebApiTest(test_file: [:0]const u8) !void {
 
         const ms_elapsed = timer.lap() / 1_000_000;
         if (ms_elapsed >= wait_ms) {
+            var ls: js.Local.Scope = undefined;
+            frame.js.localScope(&ls);
+            defer ls.deinit();
             ls.local.eval("testing.printTimeoutState()", "testing.printTimeoutState()") catch {};
             return error.TestTimedOut;
         }

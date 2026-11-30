@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+const channel = new MessageChannel();
+const worker = new Worker(URL.createObjectURL(new Blob([
+  "onmessage = () => {};",
+], { type: "text/javascript" })));
+let received = 0;
+let invalidTransferRejected = false;
+
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+channel.port1.onmessage = event => {
+  if (event.data !== "after-invalid-transfer") {
+    document.body.id = "fail";
+    document.body.textContent = `unexpected message: ${event.data}`;
+    return;
+  }
+  received += 1;
+  document.body.id = invalidTransferRejected && received === 1 ? "pass" : "fail";
+  document.body.textContent = document.body.id;
+  channel.port1.close();
+  channel.port2.close();
+  worker.terminate();
+};
+
+try {
+  // The first entry is valid, but the duplicate makes the whole transfer
+  // invalid. The port must remain owned by the sender after rejection.
+  worker.postMessage("invalid", [channel.port2, channel.port2]);
+} catch (error) {
+  invalidTransferRejected = error?.name === "DataCloneError";
+}
+
+channel.port2.postMessage("after-invalid-transfer");
+</script>

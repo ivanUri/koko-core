@@ -19,7 +19,9 @@ export function classifyChallenge({html="", title="", visibleText="", httpStatus
     if(tags.some(t=>/^<iframe\b/i.test(t)&&pattern.test(t))) evidence.push("iframe_markup");
     if(tags.some(t=>/^<script\b/i.test(t)&&pattern.test(t))) evidence.push("script_markup");
     if(tags.some(t=>/^<(?:div|input)\b/i.test(t)&&pattern.test(t))) evidence.push("widget_markup");
-    if(evidence.length) matches.push({provider,type:provider==="cloudflare"&&/cf-turnstile/i.test(markup)?"turnstile":provider==="recaptcha"?"recaptcha_unspecified":"unspecified",evidence});
+    // Provider presence is passive evidence only. Do not infer a CAPTCHA
+    // subtype from a URL, class name, or serialized widget markup.
+    if(evidence.length) matches.push({provider,type:"unspecified",evidence});
   }
   const prompt = /verify (?:that )?you are human|complete (?:the )?(?:captcha|security check)|checking your browser|just a moment|security verification/i;
   const denied = /access denied|request blocked|forbidden/i;

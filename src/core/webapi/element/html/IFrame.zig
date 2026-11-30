@@ -20,12 +20,23 @@ const Node = @import("../../../dom/Node.zig");
 const Element = @import("../../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
 
-
 const IFrame = @This();
 _proto: *HtmlElement,
 _src: []const u8 = "",
+_src_present: bool = false,
 _srcdoc: []const u8 = "",
+/// Presence is distinct from the reflected empty string.  `srcdoc=""` is an
+/// active inline navigation and must not be treated like a missing attribute.
+_srcdoc_present: bool = false,
 _executed: bool = false,
+/// Attribute restoration is deliberately re-entrant safe.  Attribute hooks
+/// run after the DOM mutation has committed, so a synchronous navigation
+/// failure must restore the previous content attribute without starting a
+/// second navigation.
+_restoring_navigation_attribute: bool = false,
+/// Prevents Build.complete from recursively re-entering the iframe callback
+/// while repairing parser-late attributes or a detached/reinserted context.
+_reconciling_navigation: bool = false,
 /// Same-turn `load` already dispatched during inline about:blank navigation.
 _sync_onload_dispatched: bool = false,
 /// Queued for flush at appendChild return (Fingerprint yb onload timing).
@@ -93,13 +104,67 @@ pub fn setSrc(self: *IFrame, src: []const u8, frame: *Frame) !void {
 
 pub fn navigationAttributeChanged(self: *IFrame, name: []const u8, frame: *Frame) !void {
     if (!std.mem.eql(u8, name, "src") and !std.mem.eql(u8, name, "srcdoc")) return;
+    if (self._restoring_navigation_attribute) return;
+
     const element = self.asElement();
-    self._src = element.getAttributeSafe(comptime .wrap("src")) orelse "";
-    self._srcdoc = element.getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
+    const previous_src = self._src;
+    const previous_src_present = self._src_present;
+    const previous_srcdoc = self._srcdoc;
+    const previous_srcdoc_present = self._srcdoc_present;
+    const previous_executed = self._executed;
+
+    const src = element.getAttributeSafe(comptime .wrap("src"));
+    const srcdoc = element.getAttributeSafe(comptime .wrap("srcdoc"));
+    self._src = src orelse "";
+    self._src_present = src != null;
+    self._srcdoc = srcdoc orelse "";
+    self._srcdoc_present = srcdoc != null;
     if (!self.asNode().isConnected()) return;
-    if (std.mem.eql(u8, name, "src") and element.getAttributeSafe(comptime .wrap("srcdoc")) != null) return;
+
+    // A present srcdoc attribute wins over src, including the empty string.
+    // For a src mutation there is therefore no navigation to schedule here;
+    // the current srcdoc document remains authoritative.
+    if (std.mem.eql(u8, name, "src") and self._srcdoc_present) return;
+
     self._executed = false;
-    try frame.iframeAddedCallback(self);
+    frame.iframeAddedCallback(self) catch |err| {
+        // Attribute mutation has already reached the DOM by the time this
+        // hook runs. Restore both the local transaction state and the content
+        // attribute when the synchronous navigation setup fails. The guard
+        // prevents the compensating mutation from recursively navigating.
+        self._src = previous_src;
+        self._src_present = previous_src_present;
+        self._srcdoc = previous_srcdoc;
+        self._srcdoc_present = previous_srcdoc_present;
+        self._executed = previous_executed;
+        const previous_attribute: ?[]const u8 = if (std.mem.eql(u8, name, "srcdoc"))
+            if (previous_srcdoc_present) previous_srcdoc else null
+        else if (previous_src_present) previous_src else null;
+        self.restoreNavigationAttribute(name, previous_attribute, frame) catch {
+            // If allocation fails while applying the compensating mutation,
+            // keep the cache aligned with the attribute that actually won.
+            const current_src = element.getAttributeSafe(comptime .wrap("src"));
+            const current_srcdoc = element.getAttributeSafe(comptime .wrap("srcdoc"));
+            self._src = current_src orelse "";
+            self._src_present = current_src != null;
+            self._srcdoc = current_srcdoc orelse "";
+            self._srcdoc_present = current_srcdoc != null;
+            self._executed = false;
+        };
+        return err;
+    };
+}
+
+fn restoreNavigationAttribute(self: *IFrame, name: []const u8, value: ?[]const u8, frame: *Frame) anyerror!void {
+    self._restoring_navigation_attribute = true;
+    defer self._restoring_navigation_attribute = false;
+
+    const element = self.asElement();
+    if (value) |restored| {
+        try element.setAttributeSafe(.wrap(name), .wrap(restored), frame);
+    } else {
+        try element.removeAttribute(.wrap(name), frame);
+    }
 }
 
 pub fn getName(self: *IFrame) []const u8 {
@@ -120,7 +185,6 @@ pub fn getSrcdoc(self: *IFrame) []const u8 {
 
 pub fn setSrcdoc(self: *IFrame, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("srcdoc"), .wrap(value), frame);
-
 }
 
 pub const JsApi = struct {
@@ -141,10 +205,43 @@ pub const JsApi = struct {
 };
 
 pub const Build = struct {
-    pub fn complete(node: *Node, _: *Frame) !void {
+    // Keep the parser/reinsert reconciliation boundary explicit.  This method
+    // can call back into Frame.iframeAddedCallback, whose inferred error set
+    // would otherwise depend on this method again and form a compile-time
+    // error-set cycle.
+    pub fn complete(node: *Node, frame: *Frame) anyerror!void {
         const self = node.as(IFrame);
         const element = self.asElement();
-        self._src = element.getAttributeSafe(comptime .wrap("src")) orelse "";
-        self._srcdoc = element.getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
+        const src = element.getAttributeSafe(comptime .wrap("src"));
+        self._src = src orelse "";
+        self._src_present = src != null;
+        const srcdoc = element.getAttributeSafe(comptime .wrap("srcdoc"));
+        self._srcdoc = srcdoc orelse "";
+        self._srcdoc_present = srcdoc != null;
+
+        if (self._reconciling_navigation or
+            !self._executed or
+            !self.asNode().isConnected()) return;
+
+        const child = self._window orelse {
+            // Removing an iframe detaches its browsing context immediately,
+            // but the element can be inserted again later. Re-enter the
+            // normal add path so a fresh context is created instead of
+            // treating the stale `_executed` bit as an already-live child.
+            self._executed = false;
+            self._reconciling_navigation = true;
+            defer self._reconciling_navigation = false;
+            return frame.iframeAddedCallback(self);
+        };
+
+        if (srcdoc != null and std.mem.eql(u8, child._frame.url, "about:blank")) {
+            // Parser attribute binding can lag nodeComplete. The parser
+            // reconciliation path calls Build.complete but deliberately does
+            // not navigate a present srcdoc itself. Reuse the normal callback
+            // so empty srcdoc and srcdoc precedence follow one transaction.
+            self._reconciling_navigation = true;
+            defer self._reconciling_navigation = false;
+            return frame.iframeAddedCallback(self);
+        }
     }
 };

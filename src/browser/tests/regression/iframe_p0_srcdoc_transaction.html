@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+const frame = document.createElement("iframe");
+const emptySrcdoc = "";
+frame.srcdoc = emptySrcdoc;
+document.body.appendChild(frame);
+
+const initialDocument = frame.contentDocument;
+const initialResult = {
+  emptyAttributePresent: frame.hasAttribute("srcdoc"),
+  emptyValueReflects: frame.srcdoc === emptySrcdoc,
+  emptySrcdocWinsOverSrc: frame.contentWindow?.location?.href === "about:srcdoc",
+  initialDocumentPublished: initialDocument !== null,
+};
+
+const sandboxed = document.createElement("iframe");
+sandboxed.setAttribute("sandbox", "allow-scripts");
+sandboxed.srcdoc = "<!doctype html><body>sandboxed</body>";
+document.body.appendChild(sandboxed);
+const sandboxResult = {
+  contentWindowPublished: sandboxed.contentWindow !== null,
+  opaqueOriginBlocksContentDocument: sandboxed.contentDocument === null,
+  sandboxAttributePresent: sandboxed.hasAttribute("sandbox"),
+};
+sandboxed.removeAttribute("sandbox");
+sandboxResult.committedSandboxRemainsEffective = sandboxed.contentDocument === null;
+
+frame.srcdoc = "<!doctype html><body id='replacement'>replacement</body>";
+setTimeout(() => {
+  const replacementDocument = frame.contentDocument;
+  const beforeRemoval = {
+    replacementPublished: replacementDocument !== null,
+    replacementBody: replacementDocument?.body?.id === "replacement",
+    documentReplaced: replacementDocument !== initialDocument,
+  };
+
+  frame.removeAttribute("srcdoc");
+  setTimeout(() => {
+    const afterRemoval = {
+      attributeRemoved: !frame.hasAttribute("srcdoc"),
+      reflectedEmptyString: frame.srcdoc === "",
+      navigatedAwayFromSrcdoc: frame.contentWindow?.location?.href !== "about:srcdoc",
+    };
+    const result = { initialResult, beforeRemoval, afterRemoval, sandboxResult };
+    if (Object.values(initialResult).every(Boolean) &&
+        Object.values(beforeRemoval).every(Boolean) &&
+        Object.values(afterRemoval).every(Boolean) &&
+        Object.values(sandboxResult).every(Boolean)) {
+      document.body.id = "pass";
+      document.body.textContent = "pass";
+    } else {
+      document.body.textContent = JSON.stringify(result);
+    }
+  }, 0);
+}, 0);
+</script>

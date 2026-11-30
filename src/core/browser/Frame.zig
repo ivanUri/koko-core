@@ -1206,7 +1206,7 @@ fn buildLayoutNode(
             const style_state = self._style_engine.styleProjectionState(self.styleNodeId(node));
             const needs_projection = if (fresh_handle) true else if (style_state.status == .ok) blk: {
                 const computed_revision = style_state.computed_revision orelse break :blk true;
-                if (style_state.needs_restyle orelse true) break :blk true;
+                if (style_state.needs_restyle orelse false) break :blk true;
                 const projected_revision = self._layout_projected_style_revisions.get(node) orelse break :blk true;
                 break :blk projected_revision != computed_revision;
             } else true;
@@ -2208,6 +2208,13 @@ fn detachChildFrameForIframe(self: *Frame, iframe: *IFrame) void {
     // completions, MessagePort delivery, and observer callbacks can otherwise
     // run against the child between DOM removal and deferred teardown.
     child_frame.prepareForOutgoingAbort();
+    // `iframe.src = ...` may have queued a replacement navigation immediately
+    // before the element was removed.  The queue is page-owned, while the
+    // queued request is frame-owned; leaving the frame in either navigation
+    // buffer lets Session process a detached browsing context (and retains its
+    // origin/request arena until a later pass).  Remove the queue entry before
+    // scheduling deferred teardown so the frame has exactly one terminal owner.
+    self.cancelQueuedNavigation(child_frame);
     // Detach Document↔Frame immediately (before deferred deinit). JS may still
     // hold the old Document and call document.open()/write()/close(); those
     // must not use a departing browsing context (UAF / incorrect alignment).
@@ -2232,6 +2239,31 @@ fn detachChildFrameForIframe(self: *Frame, iframe: *IFrame) void {
         log.warn(.frame, "defer iframe deinit", .{ .err = err });
         child_frame.deinit();
     };
+}
+
+fn cancelQueuedNavigation(self: *Frame, child_frame: *Frame) void {
+    const page = self._page;
+    const queues = [_]*std.ArrayList(*Frame){
+        &page.queued_navigation_1,
+        &page.queued_navigation_2,
+        &page.queued_queued_navigation,
+    };
+
+    for (queues) |queue| {
+        var i: usize = 0;
+        while (i < queue.items.len) {
+            if (queue.items[i] == child_frame) {
+                _ = queue.swapRemove(i);
+            } else {
+                i += 1;
+            }
+        }
+    }
+
+    if (child_frame._queued_navigation) |qn| {
+        page.releaseArena(qn.arena);
+        child_frame._queued_navigation = null;
+    }
 }
 
 /// Returns true if the scheduler has been suppressed due to runaway microtask execution
@@ -4370,12 +4402,14 @@ fn queueIframeLoad(self: *Frame, iframe: *IFrame) !void {
 /// after appendChild returns, before we fire the property onload handler.
 fn scheduleDeferredIframeLoad(self: *Frame, iframe: *IFrame) !void {
     if (iframe._sync_onload_dispatched) return;
+    const child_window = iframe._window orelse return;
     const arena = try self.getArena(.tiny, "Frame.deferIframeLoad");
     errdefer self.releaseArena(arena);
     const callback = try arena.create(DeferIframeLoadCallback);
     callback.* = .{
         .frame = self,
         .iframe = iframe,
+        .child_window = child_window,
         .arena = arena,
         .task_owner = self.js.execution.captureTaskOwner(),
     };
@@ -4389,6 +4423,7 @@ fn scheduleDeferredIframeLoad(self: *Frame, iframe: *IFrame) !void {
 const DeferIframeLoadCallback = struct {
     frame: *Frame,
     iframe: *IFrame,
+    child_window: *Window,
     arena: Allocator,
     task_owner: @import("../../runtime/RealmLifecycleKernel.zig").TaskOwner,
 
@@ -4402,6 +4437,10 @@ const DeferIframeLoadCallback = struct {
         defer self.frame.releaseArena(self.arena);
         if (self.frame.js.execution.isTaskOwnerStale(self.task_owner)) return null;
         if (self.iframe._window == null) return null;
+        // The iframe element can retain a new Window after a navigation while
+        // this parent-owned delay-0 task is still queued.  A load task belongs
+        // to the browsing context it captured, never to the element alone.
+        if (self.iframe._window != self.child_window) return null;
         if (self.iframe._sync_onload_dispatched) return null;
         self.frame.dispatchIframeLoadNow(&.{self.iframe}, .same_turn) catch |err| {
             log.warn(.js, "iframe onload deferred", .{ .err = err, .url = self.iframe._src });
@@ -4600,7 +4639,13 @@ fn pumpPostParseTasksNow(self: *Frame) void {
 }
 
 pub fn isDocumentParsing(self: *const Frame) bool {
-    return self._load_state == .parsing;
+    // `_load_state == .parsing` also covers the interval after the HTML
+    // tokenizer has finished but before dependent resources/child frames have
+    // completed. Timers are allowed during that interval; otherwise a parent
+    // page's setTimeout/MessagePort work is blocked behind an iframe load and
+    // never gets a chance to complete. Keep the pump blocked only while the
+    // parser state itself has not reached its terminal `.complete` state.
+    return self._load_state == .parsing and self._parse_state != .complete;
 }
 
 pub fn documentIsComplete(self: *Frame) void {
@@ -5540,8 +5585,6 @@ pub fn scriptAddedCallback(self: *Frame, comptime from_parser: bool, script: *El
     if (script.asElement().getAttributeSafe(comptime .wrap("src"))) |src| {
         self.challenge_detector.observe(src, .script);
     }
-
-
     if (IFrameSandbox.blocksScripts(self.iframeSandboxFlags())) {
         return;
     }
@@ -7743,8 +7786,18 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
     }
 
     if (was_connected == false) {
-        // If the child wasn't connected, then there should be nothing left for
-        // us to do
+        // A browsing context may already have been made live while the
+        // element's connectedness bookkeeping is temporarily false (for
+        // example during parser/iframe load re-entry).  Its lifecycle is still
+        // owned by the iframe, so do not leave child Frames alive merely
+        // because the DOM connectivity bit is stale.  The caller already
+        // ruled out a remove-then-reinsert operation above.
+        var detached_tw = @import("../dom/TreeWalker.zig").Full.Elements.init(child, .{});
+        while (detached_tw.next()) |el| {
+            if (el.is(IFrame)) |iframe| {
+                self.detachChildFrameForIframe(iframe);
+            }
+        }
         return;
     }
 
@@ -9824,7 +9877,6 @@ test "CSS animation terminal delay follows computed time lists" {
     try testing.expectEqual(@as(u32, 1200), cssTimelineDurationMs("1s, 200ms", "200ms"));
     try testing.expectEqual(@as(u32, 2000), cssTimelineDurationMs("0s", "2s"));
 }
-
 
 test "Frame: empty srcdoc takes precedence over src" {
     try testing.htmlRunner("regression/iframe_empty_srcdoc.html", .{});

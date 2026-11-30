@@ -25,6 +25,7 @@ const log = @import("../../support/log.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
 
 const Allocator = std.mem.Allocator;
+const POSTED_MESSAGE_DELAY_MS: u32 = 1;
 
 fn scheduleDeferredPump(exec: *const js.Execution) void {
     scheduleDeferredMessageDelivery(exec) catch |err| {
@@ -152,6 +153,11 @@ const DeferMessageDeliveryCallback = struct {
 
 const MessagePort = @This();
 const PendingMessage = struct { message: js.Value.Temp, ports: []const *MessagePort };
+const TransferKind = enum { array_buffer, message_port };
+const TransferKey = struct {
+    kind: TransferKind,
+    ptr: usize,
+};
 
 _proto: *EventTarget,
 _enabled: bool = false,
@@ -161,6 +167,10 @@ _on_message_error: ?js.Function.Global = null,
 _entangled_port: ?*MessagePort = null,
 _pending_messages: std.ArrayList(PendingMessage) = .empty,
 _pending_deliveries: std.ArrayList(js.Value.Temp) = .empty,
+// Scheduler.run() drains a priority queue with one timestamp. Keep one
+// posted-message task in flight so a handler's postMessage() cannot run in the
+// same drain before the required microtask checkpoint.
+_delivery_task_queued: bool = false,
 // The execution context that currently owns this port (updated on transfer).
 _active_exec: *const js.Execution,
 
@@ -204,6 +214,54 @@ pub fn transferTo(self: *MessagePort, sender_exec: *const js.Execution, receiver
     self._active_exec = receiver_exec;
 }
 
+fn validateTransferList(
+    transfer: []js.Value,
+    sender_exec: *const js.Execution,
+    arena: Allocator,
+) !void {
+    var seen: std.AutoHashMapUnmanaged(TransferKey, void) = .empty;
+    defer seen.deinit(arena);
+
+    for (transfer) |item| {
+        if (item.isNull()) return error.TypeError;
+
+        if (item.isArrayBuffer()) {
+            const key = TransferKey{ .kind = .array_buffer, .ptr = @intFromPtr(item.handle) };
+            if (seen.contains(key)) return error.DataClone;
+            try seen.put(arena, key, {});
+            continue;
+        }
+
+        if (!item.isObject()) return error.DataClone;
+        const port = TaggedOpaque.fromJS(*MessagePort, @ptrCast(item.handle)) catch return error.DataClone;
+        if (port._closed) return error.DataClone;
+        if (port._active_exec.context != sender_exec.context) return error.DataClone;
+
+        const key = TransferKey{ .kind = .message_port, .ptr = @intFromPtr(port) };
+        if (seen.contains(key)) return error.DataClone;
+        try seen.put(arena, key, {});
+    }
+}
+
+/// Undo a port transfer when cloning or queue insertion fails after ownership
+/// has already moved. Roll back in reverse order so the terminal-resource and
+/// identity maps are restored in the same order in which they were committed.
+pub fn rollbackTransferredPorts(
+    ports: []const *MessagePort,
+    sender_exec: *const js.Execution,
+    receiver_exec: *const js.Execution,
+) void {
+    var index = ports.len;
+    while (index > 0) {
+        index -= 1;
+        const port = ports[index];
+        if (port._active_exec != receiver_exec) continue;
+        port.transferTo(receiver_exec, sender_exec) catch |err| {
+            log.warn(.browser, "MessagePort transfer rollback", .{ .err = err });
+        };
+    }
+}
+
 /// Parse postMessage's optional second argument: sequence, `{transfer: sequence}`, or absent.
 pub fn parseTransferArg(local: *const js.Local, transfer_arg: ?js.Value) ![]js.Value {
     const arg = transfer_arg orelse return &.{};
@@ -239,15 +297,21 @@ pub fn processTransferList(
     var ports: std.ArrayList(*MessagePort) = .empty;
     errdefer ports.deinit(arena);
 
+    // Validation must complete before any port changes ownership. Reserve the
+    // output before committing so allocation failure cannot strand a prefix of
+    // already-transferred ports.
+    try validateTransferList(transfer, sender_exec, arena);
+    try ports.ensureTotalCapacity(arena, transfer.len);
+
+    var committed: usize = 0;
+    errdefer rollbackTransferredPorts(ports.items[0..committed], sender_exec, receiver_exec);
+
     for (transfer) |item| {
-        if (item.isNull()) return error.TypeError;
         if (item.isArrayBuffer()) continue;
-        if (!item.isObject()) return error.DataClone;
         const port = TaggedOpaque.fromJS(*MessagePort, @ptrCast(item.handle)) catch return error.DataClone;
-        if (port._closed) return error.DataClone;
-        if (port._active_exec.context != sender_exec.context) return error.DataClone;
         try port.transferTo(sender_exec, receiver_exec);
-        try ports.append(arena, port);
+        ports.appendAssumeCapacity(port);
+        committed += 1;
     }
 
     return try ports.toOwnedSlice(arena);
@@ -278,7 +342,10 @@ pub fn postMessage(
     // example when a parent keeps a port transferred into a navigated-away
     // iframe). Posting to that peer is a no-op. In particular, do not enter
     // its cleared V8 context and do not detach anything in the transfer list.
-    if (!receiver_exec.canEnterJs(.allow_draining)) return;
+    // A draining realm is already on its way out. Do not enqueue work that can
+    // only be discarded later, and do not enter a stale V8 context while
+    // processing the transfer list.
+    if (receiver_exec.realmState() != .active) return;
 
     const cloned_message, const transferred_ports = blk: {
         var source_ls: js.Local.Scope = undefined;
@@ -289,28 +356,45 @@ pub fn postMessage(
         defer target_ls.deinit();
 
         const transfer_list = try parseTransferArg(&source_ls.local, transfer_arg);
+        try validateTransferList(transfer_list, exec, receiver_exec.arena);
         const transfer_slice: ?[]const js.Value = if (transfer_list.len > 0) transfer_list else null;
         const cloned = try message.local(&source_ls.local).structuredCloneTo(&target_ls.local, transfer_slice);
+        const cloned_message = try cloned.temp();
+        errdefer cloned_message.release();
         const ports = try processTransferList(
             transfer_list,
             exec,
             receiver_exec,
             receiver_exec.arena,
         );
-        break :blk .{ try cloned.temp(), ports };
+        break :blk .{ cloned_message, ports };
     };
 
-    if (!other._enabled) {
-        errdefer cloned_message.release();
-        try other._pending_messages.append(receiver_exec.arena, .{ .message = cloned_message, .ports = transferred_ports });
-        return;
-    }
+    var delivered = false;
+    defer if (!delivered) {
+        rollbackTransferredPorts(transferred_ports, exec, receiver_exec);
+        cloned_message.release();
+    };
 
     // HTML requires MessagePort delivery through the posted-message task
-    // source. It must never call the receiving listener before postMessage()
-    // returns. Synchronous delivery re-enters schedulers such as React's
-    // MessageChannel host callback in the middle of a commit.
+    // source. Keep the clone in the receiver's queue even after start(); the
+    // queue owns it until exactly one task removes it. This also prevents a
+    // burst from being drained before the microtask checkpoint.
+    if (!other._enabled) {
+        // A port does not start receiving until start() or an onmessage
+        // handler enables it. Preserve messages posted before that point;
+        // scheduling them immediately would dispatch with no listener and
+        // silently lose the message (notably a FIFO burst before onmessage is
+        // assigned).
+        try other._pending_messages.append(receiver_exec.arena, .{
+            .message = cloned_message,
+            .ports = transferred_ports,
+        });
+        delivered = true;
+        return;
+    }
     try other.enqueueMessage(cloned_message, transferred_ports, receiver_exec, exec);
+    delivered = true;
 }
 
 /// Task-path delivery (no sync reentrancy gates). Host scheduler already owns
@@ -363,12 +447,15 @@ fn enqueueMessage(
         .message = message,
         .ports = ports_copy,
     });
+    var queued = false;
+    errdefer if (!queued) receiver_exec._factory.destroy(callback);
 
     try receiver_exec._scheduler.add(callback, PostMessageCallback.run, 0, .{
         .name = "MessagePort.postMessage",
         .low_priority = false,
         .finalizer = PostMessageCallback.cancelled,
     });
+    queued = true;
 
     // Defer pumpMessageDelivery (runOne) — never runMacrotasks from postMessage
     // (MAX_MACROTASK_RUN_DEPTH) and never pump synchronously (reentrancy).
@@ -436,14 +523,14 @@ pub fn flushPendingDeliveries(self: *MessagePort) !void {
     const exec = self._active_exec;
 
     while (self._pending_deliveries.items.len > 0) {
-        const message = self._pending_deliveries.orderedRemove(0);
+        const message = self._pending_deliveries.items[0];
         // Sync flush (start/setOnmessage) may still be nested: re-park + deferFlush.
         // PostMessageCallback task path uses dispatchMessageForced without this gate.
         if (js.JsEntryGate.mustQueueAsTask(exec)) {
-            try self._pending_deliveries.append(exec.arena, message);
             scheduleDeferredFlush(exec, self);
             break;
         }
+        _ = self._pending_deliveries.orderedRemove(0);
         try dispatchMessageForced(self, message, &.{}, exec);
     }
 }
@@ -513,3 +600,13 @@ pub const JsApi = struct {
     pub const onmessage = bridge.accessor(MessagePort.getOnMessage, MessagePort.setOnMessage, .{});
     pub const onmessageerror = bridge.accessor(MessagePort.getOnMessageError, MessagePort.setOnMessageError, .{});
 };
+
+const testing = @import("../../testing/testing.zig");
+
+test "MessagePort: invalid transfer list rolls back ownership" {
+    try testing.htmlRunner("regression/message_port_transfer_rollback.html", .{});
+}
+
+test "MessagePort: queued delivery preserves FIFO" {
+    try testing.htmlRunner("regression/message_port_fifo.html", .{});
+}

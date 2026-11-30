@@ -188,8 +188,6 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
             .blocking_confirmed = false,
         });
     }
-
-
     // Observatory needs the hydrated document, not only the original HTTP
     // response body. Keep the normal stdout dump unchanged and optionally
     // serialize this final DOM to a sidecar file for consumers that need both

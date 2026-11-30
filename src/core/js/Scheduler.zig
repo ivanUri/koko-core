@@ -213,8 +213,14 @@ fn msToNextInQueue(queue: *Queue) ?u64 {
 }
 
 fn runQueue(self: *Scheduler, queue: *Queue, now: u64, gen: u64) !void {
+    _ = now;
     while (self._generation == gen) {
-        if (!try self.runOneFromQueue(queue, now, gen)) break;
+        // A callback may enqueue a zero-delay task while this queue is being
+        // drained. Re-read monotonic time so a task added after the initial
+        // snapshot is not stranded until a later host turn (notably deferred
+        // iframe teardown scheduled by an onload handler).
+        const current_now = milliTimestamp(.monotonic);
+        if (!try self.runOneFromQueue(queue, current_now, gen)) break;
     }
 }
 

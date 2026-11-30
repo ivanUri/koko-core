@@ -63,8 +63,11 @@ export function processTreeSnapshot(rootPid) {
   if (!root) throw new Error(`Process ${rootPid} no longer exists`);
   const processes = [];
   const queue = [root];
-  while (queue.length > 0) {
-    const current = queue.shift();
+  // Keep traversal linear in the number of processes. Array#shift() moves all
+  // remaining entries on every iteration and made large process trees an
+  // avoidable O(n^2) sampling cost.
+  for (let head = 0; head < queue.length; head += 1) {
+    const current = queue[head];
     processes.push(current);
     queue.push(...(byParent.get(current.pid) ?? []));
   }

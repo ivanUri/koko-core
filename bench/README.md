@@ -171,6 +171,36 @@ Results are written to `bench-results/`:
 - `summary/<run-id>.json`: descriptive statistics over non-warmup successes plus failure counts.
 - `report.md`: human-readable comparison and measurement limitations.
 
+## Direct-core deterministic fixtures
+
+The direct-core suite bypasses CDP and launches one `koko fetch` process per
+navigation against a loopback fixture server. It is the engine benchmark, not a
+live-site or protocol score. Static, dynamic, geometry and churn workloads use
+the requested node count. Iframe, worker and messaging workloads verify
+asynchronous lifecycle completion; the shadow workload is synchronous and
+specifically verifies Shadow DOM style/layout behavior.
+
+The shadow marker is conditional on a real `getBoundingClientRect()` result
+inside the shadow root. A `Missing correctness marker` result therefore remains
+an engine correctness signal when the fetch itself completed; the harness does
+not replace it with an unconditional marker or a fabricated geometry value.
+
+Use the same ReleaseFast binary and explicit completion policy for every size:
+
+```sh
+node bench/suites/direct-core.mjs --koko-bin zig-out/bin/koko --nodes 1000 --warmup 5 --iterations 30 --settle-ms 100 --output bench-results/direct-core-1k.json
+node bench/suites/direct-core.mjs --koko-bin zig-out/bin/koko --nodes 10000 --warmup 5 --iterations 30 --settle-ms 100 --output bench-results/direct-core-10k.json
+node bench/suites/direct-core.mjs --koko-bin zig-out/bin/koko --nodes 100000 --warmup 5 --iterations 30 --settle-ms 100 --output bench-results/direct-core-100k.json
+```
+
+`domcontentloaded` is followed by the fixed settle interval for stable
+serialization and observation. The worker, message-channel and iframe markers
+also require that interval for asynchronous completion; the shadow fixture's
+assertion itself is synchronous. The output
+records the policy, binary hash, per-attempt partial-output evidence and process
+tree sample counts. It does not convert missing resource samples or failed
+attempts into zero-valued measurements.
+
 ## Startup attribution
 
 Koko exposes a process-level startup breakdown in `/json/version` under

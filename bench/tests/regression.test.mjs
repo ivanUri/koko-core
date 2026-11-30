@@ -12,6 +12,9 @@ function summary({ duration = 100, rss = 1000, vms = 2000, throughput = 10, incl
     suite: "startup",
     workload: "first-document",
     baseline: "koko-cdp",
+    attempts: 1,
+    successes: 1,
+    successRate: 1,
     metrics: {
       durationMs: { p95: duration },
       appStartupMs: { p95: 20 },

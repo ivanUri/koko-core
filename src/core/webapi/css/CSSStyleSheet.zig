@@ -355,12 +355,12 @@ pub fn removeRule(self: *CSSStyleSheet, maybe_index: ?u32, frame: *Frame) !void 
     try self.deleteRule(maybe_index orelse 0, frame);
 }
 
-pub fn replace(self: *CSSStyleSheet, text: []const u8, frame: *Frame) CSSError!js.Promise {
+pub fn replace(self: *CSSStyleSheet, text: []const u8, frame: *Frame) anyerror!js.Promise {
     try self.replaceSync(text, frame);
     return frame.js.local.?.resolvePromise(self);
 }
 
-pub fn replaceSync(self: *CSSStyleSheet, text: []const u8, frame: *Frame) CSSError!void {
+pub fn replaceSync(self: *CSSStyleSheet, text: []const u8, frame: *Frame) anyerror!void {
     const rules = try self.getCssRules(frame);
     rules.clear();
 
