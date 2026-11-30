@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {evaluateRegression} from "./regression.mjs";
+const group = {suite:"direct-core",workload:"static-1000",baseline:"koko-core",attempts:30,successes:30,successRate:1,metrics:{durationMs:{p95:100}}};
+const compare=(current,baseline=group)=>evaluateRegression({baselineSummary:{groups:[baseline]},currentSummary:{groups:[current]},requireMatch:true});
+test("equal baseline passes",()=>assert.equal(compare(group).status,"pass"));
+test("slower p95 fails",()=>assert.equal(compare({...group,metrics:{durationMs:{p95:120}}}).status,"fail"));
+test("correctness regression fails",()=>assert.equal(compare({...group,successes:29,successRate:29/30}).status,"fail"));
+test("missing metrics cannot pass",()=>assert.equal(compare({...group,metrics:{}}).status,"inconclusive"));
+test("different attempt counts cannot pass strict gate",()=>assert.equal(compare({...group,attempts:10,successes:10}).status,"inconclusive"));
+test("duplicate identities rejected",()=>assert.throws(()=>evaluateRegression({baselineSummary:{groups:[group,group]},currentSummary:{groups:[group]}})));
