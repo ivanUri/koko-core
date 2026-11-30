@@ -90,28 +90,34 @@ pub const PixelBuffer = struct {
         };
     }
 
+    const Span = struct { start: u32, end: u32 };
+
+    // Clip in floating point before conversion, including negative extents.
+    fn clipSpan(origin: f64, extent: f64, limit: u32) ?Span {
+        if (!std.math.isFinite(origin) or !std.math.isFinite(extent) or extent == 0) return null;
+        const other = origin + extent;
+        const bound: f64 = @floatFromInt(limit);
+        const start: u32 = @intFromFloat(@floor(@min(bound, @max(0, @min(origin, other)))));
+        const end: u32 = @intFromFloat(@floor(@min(bound, @max(0, @max(origin, other)))));
+        if (start >= end) return null;
+        return .{ .start = start, .end = end };
+    }
+
     /// Fill a rectangle with a color.
     /// Handles alpha blending if the fill color has alpha < 255.
     pub fn fillRect(self: *PixelBuffer, x: f64, y: f64, w: f64, h: f64, rgba: color.RGBA) void {
-        // Convert float coordinates to integers
-        const x0 = @as(i32, @intFromFloat(@floor(x)));
-        const y0 = @as(i32, @intFromFloat(@floor(y)));
-        const x1 = @as(i32, @intFromFloat(@floor(x + w)));
-        const y1 = @as(i32, @intFromFloat(@floor(y + h)));
-
-        // Clamp to buffer bounds
-        const start_x = @max(0, x0);
-        const start_y = @max(0, y0);
-        const end_x = @min(@as(i32, @intCast(self.width)), x1);
-        const end_y = @min(@as(i32, @intCast(self.height)), y1);
-
-        if (start_x >= end_x or start_y >= end_y) return;
+        const xs = clipSpan(x, w, self.width) orelse return;
+        const ys = clipSpan(y, h, self.height) orelse return;
+        const start_x = xs.start;
+        const start_y = ys.start;
+        const end_x = xs.end;
+        const end_y = ys.end;
 
         // Fast path: opaque fill (no blending needed)
         if (rgba.a == 255) {
-            var py: i32 = start_y;
+            var py: u32 = start_y;
             while (py < end_y) : (py += 1) {
-                var px: i32 = start_x;
+                var px: u32 = start_x;
                 while (px < end_x) : (px += 1) {
                     self.setPixel(@intCast(px), @intCast(py), rgba);
                 }
@@ -123,9 +129,9 @@ pub const PixelBuffer = struct {
         const src_alpha = @as(f32, @floatFromInt(rgba.a)) / 255.0;
         const inv_alpha = 1.0 - src_alpha;
 
-        var py: i32 = start_y;
+        var py: u32 = start_y;
         while (py < end_y) : (py += 1) {
-            var px: i32 = start_x;
+            var px: u32 = start_x;
             while (px < end_x) : (px += 1) {
                 const dst = self.getPixel(@intCast(px), @intCast(py));
 
@@ -144,22 +150,17 @@ pub const PixelBuffer = struct {
 
     /// Clear a rectangle (transparent, no alpha blending).
     pub fn clearRect(self: *PixelBuffer, x: f64, y: f64, w: f64, h: f64) void {
-        const x0 = @as(i32, @intFromFloat(@floor(x)));
-        const y0 = @as(i32, @intFromFloat(@floor(y)));
-        const x1 = @as(i32, @intFromFloat(@floor(x + w)));
-        const y1 = @as(i32, @intFromFloat(@floor(y + h)));
-
-        const start_x = @max(0, x0);
-        const start_y = @max(0, y0);
-        const end_x = @min(@as(i32, @intCast(self.width)), x1);
-        const end_y = @min(@as(i32, @intCast(self.height)), y1);
-
-        if (start_x >= end_x or start_y >= end_y) return;
+        const xs = clipSpan(x, w, self.width) orelse return;
+        const ys = clipSpan(y, h, self.height) orelse return;
+        const start_x = xs.start;
+        const start_y = ys.start;
+        const end_x = xs.end;
+        const end_y = ys.end;
 
         const transparent = color.RGBA.Named.transparent;
-        var py: i32 = start_y;
+        var py: u32 = start_y;
         while (py < end_y) : (py += 1) {
-            var px: i32 = start_x;
+            var px: u32 = start_x;
             while (px < end_x) : (px += 1) {
                 self.setPixel(@intCast(px), @intCast(py), transparent);
             }
@@ -269,4 +270,16 @@ test "PixelBuffer: straight alpha over transparent" {
     try testing.expectEqual(@as(u8, 255), pixel.r);
     try testing.expectEqual(@as(u8, 32), pixel.g);
     try testing.expectEqual(@as(u8, 128), pixel.a);
+}
+
+test "PixelBuffer: negative and extreme rectangle bounds" {
+    const buffer = try PixelBuffer.init(4, 4, testing.allocator);
+    defer buffer.deinit();
+    buffer.fillRect(3, 3, -2, -2, color.RGBA.Named.white);
+    try testing.expectEqual(@as(u8, 255), buffer.getPixel(1, 1).a);
+    try testing.expectEqual(@as(u8, 0), buffer.getPixel(3, 3).a);
+    buffer.clearRect(std.math.nan(f64), 0, 4, 4);
+    try testing.expectEqual(@as(u8, 255), buffer.getPixel(1, 1).a);
+    buffer.clearRect(-1e100, -1e100, 2e100, 2e100);
+    for (buffer.pixels) |byte| try testing.expectEqual(@as(u8, 0), byte);
 }
