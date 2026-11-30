@@ -95,7 +95,7 @@ pub fn setSrc(self: *IFrame, src: []const u8, frame: *Frame) !void {
     try element.setAttributeSafe(comptime .wrap("src"), .wrap(src), frame);
     self._src = element.getAttributeSafe(comptime .wrap("src")) orelse unreachable;
     // HTML: srcdoc overrides src for navigation.
-    if (self._srcdoc.len > 0) return;
+    if (element.getAttributeSafe(comptime .wrap("srcdoc")) != null) return;
     if (element.asNode().isConnected()) {
         if (self._window != null and isAboutBlankSrc(old_src) and isAboutBlankSrc(self._src)) {
             return;
@@ -124,7 +124,7 @@ pub fn getSandboxList(self: *IFrame, frame: *Frame) !*@import("../../collections
 }
 
 pub fn getSrcdoc(self: *IFrame) []const u8 {
-    return self._srcdoc;
+    return self.asElement().getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
 }
 
 pub fn setSrcdoc(self: *IFrame, value: []const u8, frame: *Frame) !void {
