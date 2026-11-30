@@ -1,9 +1,10 @@
 # Codex consolidated task queue
 
-Run after reviewing and integrating the relevant PRs. Do not assume draft PRs are merged.
+Start with PROMPT.md. PRs #2, #3 and #4 are merged into main; reconcile against current source.
 1. iframe-worker/README.md: prioritize iframe navigation, isolation and lifecycle; worker tasks after iframe.
 2. core/README.md: existing core diagnostics and benchmark tasks.
-3. PR #2 direct-core benchmark handoff: read CODEX_CORE_HANDOFF.md after integrating that PR.
+3. challenge/README.md: native passive challenge diagnostics.
+4. benchmark/README.md: current benchmark and profiling tasks.
 
 Read ARCHITECTURE.md and latest main, inspect diffs, reconcile duplicate tasks. Use independent subagents with nonoverlapping ownership. First audit all source changes and collect diagnostics; build ReleaseFast centrally, run local regressions and pinned WPT, collect all failures and fix in batches. Preserve caches. Do not mark unexecuted tests passed. Update this folder with actual results. No CDP expansion.
 
