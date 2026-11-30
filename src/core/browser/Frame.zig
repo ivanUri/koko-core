@@ -3318,8 +3318,9 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     // Handle synthetic navigations: about:blank and blob: URLs
     const is_about_blank = std.mem.eql(u8, "about:blank", request_url);
     const is_blob = !is_about_blank and std.mem.startsWith(u8, request_url, "blob:");
+    const is_srcdoc = opts.iframe_srcdoc != null and self.iframe != null and std.mem.eql(u8, request_url, "about:srcdoc");
 
-    if (is_about_blank or is_blob) {
+    if (is_about_blank or is_blob or is_srcdoc) {
         self.url = if (is_about_blank) "about:blank" else try self.arena.dupeZ(u8, request_url);
 
         // even though this might be the same _data_ as `default_location`, we
@@ -3328,7 +3329,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         // address and thus be mapped to the same v8::Object in the identity map.
         self.window._location = try Location.init(self.url, self);
 
-        if (is_about_blank and !opts.opaque_about_error) {
+        if ((is_about_blank and !opts.opaque_about_error) or is_srcdoc) {
             if (self.parent) |parent| {
                 try self.inheritCreatorOrigin(parent);
             } else if (self.window._opener) |opener| {
@@ -3353,7 +3354,16 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         self.markRealmReadyForPublication();
 
         // Content injection
-        if (is_blob) {
+        if (is_srcdoc) {
+            const markup = opts.iframe_srcdoc.?;
+            const parent = self.parent.?;
+            self.fallback_base_url = try self.arena.dupeZ(u8, parent.base());
+            const parse_arena = try self.getArena(.medium, "Frame.srcdocNavigation");
+            defer self.releaseArena(parse_arena);
+            var parser = Parser.init(parse_arena, self.document.asNode(), self);
+            parser.parse(markup);
+            if (parser.err != null) return error.IFrameLoadError;
+        } else if (is_blob) {
             // For navigation, walk up the parent chain to find blob URLs
             // (e.g., parent creates blob URL and sets iframe.src to it)
             const blob = blk: {
@@ -3594,7 +3604,7 @@ pub fn scheduleNavigation(self: *Frame, request_url: []const u8, opts: NavigateO
     // about:srcdoc is only valid via the srcdoc="" attribute path — never
     // via location / window.open targeting (network-error → opaque page).
     if (isAboutSrcdocNavigationUrl(request_url) and
-        !isSameDocumentAboutSrcdocUrl(self.url, request_url))
+        opts.iframe_srcdoc == null and !isSameDocumentAboutSrcdocUrl(self.url, request_url))
     {
         return self.scheduleOpaqueAboutSrcdocError(request_url);
     }
@@ -3681,6 +3691,9 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
             break :blk .{ try arena.dupeZ(u8, request_url), false };
         }
 
+        if (opts.iframe_srcdoc != null and std.mem.eql(u8, request_url, "about:srcdoc")) {
+            break :blk .{ "about:srcdoc", false };
+        }
         if (std.mem.eql(u8, request_url, "about:blank")) {
             // navigate will handle this special case
             break :blk .{ "about:blank", true };
@@ -3779,6 +3792,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
     // runs (processRootQueuedNavigation rebuilds the Page in-place), so dup
     // into the QueuedNavigation arena which outlives that tear-down.
     var nav_opts = opts;
+    if (opts.iframe_srcdoc) |markup| nav_opts.iframe_srcdoc = try arena.dupe(u8, markup);
     if (nav_opts.referer == null and std.mem.startsWith(u8, originator.url, "http")) {
         nav_opts.referer = try arena.dupe(u8, originator.url);
     }
@@ -5553,6 +5567,10 @@ fn clearDocumentChildren(self: *Frame) void {
 fn loadIframeSrcdoc(self: *Frame, iframe: *IFrame, srcdoc: []const u8) !void {
     const session = self._session;
     const is_first_load = iframe._window == null;
+    if (!is_first_load) {
+        iframe._executed = true;
+        return self.scheduleNavigation("about:srcdoc", .{ .reason = .script, .force = true, .iframe_srcdoc = srcdoc }, .{ .iframe = iframe });
+    }
 
     const child: *Frame = blk: {
         if (iframe._window) |w| break :blk w._frame;
@@ -5581,12 +5599,6 @@ fn loadIframeSrcdoc(self: *Frame, iframe: *IFrame, srcdoc: []const u8) !void {
         break :blk new_frame;
     };
 
-    if (!is_first_load) {
-        iframe._executed = true;
-        child._parent_notified = false;
-        child._load_state = .parsing;
-        clearDocumentChildren(child);
-    }
 
     child.url = "about:srcdoc";
     child.window._location = try Location.init("about:srcdoc", child);
@@ -5646,6 +5658,12 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
         // attributes on void elements like <iframe>. We eagerly navigate to
         // about:blank on the first pass; upgrade once the real src arrives.
         IFrame.Build.complete(iframe.asNode(), self) catch {};
+        if (iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc"))) |markup| {
+            if (iframe._window) |window| {
+                if (std.mem.eql(u8, window._frame.url, "about:blank")) return self.loadIframeSrcdoc(iframe, markup);
+            }
+            return;
+        }
         const src_attr = iframe.asElement().getAttributeSafe(comptime .wrap("src")) orelse "";
         return self._session.upgradeIframeFromAboutBlank(self, iframe, src_attr);
     }
@@ -8778,6 +8796,8 @@ pub const NavigateOpts = struct {
     force: bool = false,
     /// Blocked about:srcdoc navigations become an opaque-origin error document.
     opaque_about_error: bool = false,
+    /// Only internal iframe attribute navigation may supply inline srcdoc.
+    iframe_srcdoc: ?[]const u8 = null,
     kind: NavigationKind = .{ .push = null },
 };
 
