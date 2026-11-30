@@ -5650,8 +5650,7 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
         return self._session.upgradeIframeFromAboutBlank(self, iframe, src_attr);
     }
 
-    const srcdoc = iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
-    if (srcdoc.len > 0) {
+    if (iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc"))) |srcdoc| {
         return self.loadIframeSrcdoc(iframe, srcdoc);
     }
 
