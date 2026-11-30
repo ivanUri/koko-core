@@ -53,6 +53,9 @@ const fixtures = {
   iframe: page(script("let f=document.createElement('iframe');f.onload=()=>{if(f.contentDocument?.body?.textContent==='frame-ok'){"+marker+"}};f.srcdoc='<body>frame-ok</body>';document.body.appendChild(f)")),
   worker: page(script("let w=new Worker('/worker.js');w.onmessage=e=>{if(e.data===42){"+marker+";w.terminate()}};w.postMessage(21)")),
   messaging: page(script("let c=new MessageChannel();c.port2.onmessage=e=>{if(e.data===42){"+marker+";c.port1.close();c.port2.close()}};c.port1.postMessage(42)")),
+  wasm: page(script("WebAssembly.instantiate(new Uint8Array([0,97,115,109,1,0,0,0])).then(r=>{if(r.instance instanceof WebAssembly.Instance){"+marker+"}})")),
+  typedarray: page(script("let a=new Uint8ClampedArray(4);a[0]=300;a[1]=-1;a[2]=12;if(a[0]===255&&a[1]===0&&a.subarray(2)[0]===12){"+marker+"}")),
+  observer: page(script("let e=document.createElement('div');document.body.appendChild(e);let o=new MutationObserver(r=>{if(r.some(x=>x.attributeName==='data-test')){o.disconnect();"+marker+"}});o.observe(e,{attributes:true});e.setAttribute('data-test','1')")),
   shadow: page(script("let h=document.createElement('div');document.body.appendChild(h);let r=h.attachShadow({mode:'open'});r.innerHTML='<style>span{width:37px;display:block}</style><span>x</span>';if(r.querySelector('span').getBoundingClientRect().width===37){"+marker+"}")),
 };
 const server = createServer((req,res) => {
@@ -71,7 +74,7 @@ const runtime = new KokoCoreAdapter({...options,projectRoot});
 // the same script turn.  It exercises Shadow DOM style/layout behavior, not an
 // asynchronous lifecycle.  Keep the settle policy for the other workloads
 // that actually wait on a callback or message.
-const asyncWorkloads = new Set(["iframe", "worker", "messaging"]);
+const asyncWorkloads = new Set(["iframe", "worker", "messaging", "wasm", "observer"]);
 function failureDetails(error) {
   const value = error instanceof Error ? error : new Error(String(error));
   const details = { error: value.message };
