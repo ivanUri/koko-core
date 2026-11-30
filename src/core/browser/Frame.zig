@@ -9799,3 +9799,12 @@ test "CSS animation terminal delay follows computed time lists" {
     try testing.expectEqual(@as(u32, 1200), cssTimelineDurationMs("1s, 200ms", "200ms"));
     try testing.expectEqual(@as(u32, 2000), cssTimelineDurationMs("0s", "2s"));
 }
+
+
+test "Frame: empty srcdoc takes precedence over src" {
+    try testing.htmlRunner("regression/iframe_empty_srcdoc.html", .{});
+}
+
+test "MessagePort: disabled queue preserves transferred ports" {
+    try testing.htmlRunner("regression/messageport_disabled_transfer.html", .{});
+}
