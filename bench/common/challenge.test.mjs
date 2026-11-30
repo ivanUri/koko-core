@@ -14,3 +14,6 @@ test("provider evidence does not claim a subtype",()=>{
 test("challenge prompt remains unconfirmed",()=>assert.equal(classifyChallenge({title:"Verify you are human"}).blockingConfirmed,false));
 test("script bodies are not treated as resource evidence",()=>assert.equal(classifyChallenge({html:'<script>const copy="https://hcaptcha.com/widget";</script>'}).detected,false));
 test("unobserved failures are counted",()=>assert.equal(summarizeChallenges([{success:false}]).statuses.unobserved,1));
+
+test("Google unusual traffic is reported without claiming verification",()=>{const r=classifyChallenge({visibleText:"Our systems have detected unusual traffic from your computer network."});assert.equal(r.status,"suspected_challenge");assert.equal(r.blockingConfirmed,false);});
+test("Google sorry URL is passive evidence",()=>{assert.equal(classifyChallenge({finalUrl:"https://www.google.com/sorry/index"}).detected,true);assert.equal(classifyChallenge({finalUrl:"https://google.com.example.org/sorry/index"}).detected,false);});

@@ -1,5 +1,5 @@
 // Passive reporting only. No challenge interaction or additional requests.
-export function classifyChallenge({html="", title="", visibleText="", httpStatus=null}={}) {
+export function classifyChallenge({html="", title="", visibleText="", httpStatus=null, finalUrl=null}={}) {
   const providers = [
     ["recaptcha", /(?:google\.com|recaptcha\.net)\/recaptcha|g-recaptcha/i],
     ["cloudflare", /challenges\.cloudflare\.com|cf-turnstile|\/cdn-cgi\/challenge-platform/i],
@@ -25,6 +25,9 @@ export function classifyChallenge({html="", title="", visibleText="", httpStatus
   }
   const prompt = /verify (?:that )?you are human|complete (?:the )?(?:captcha|security check)|checking your browser|just a moment|security verification/i;
   const denied = /access denied|request blocked|forbidden/i;
+  let googleSorry = false;
+  try { const u = new URL(finalUrl); googleSorry = u.protocol === 'https:' && (u.hostname === 'google.com' || u.hostname.endsWith('.google.com')) && /^\/sorry(?:\/|$)/.test(u.pathname); } catch {}
+  const unusualTraffic = /our systems have detected unusual traffic from your computer network/i.test(visibleText);
   const titlePrompt = prompt.test(title);
   const textPrompt = prompt.test(visibleText);
   const deniedTitle = denied.test(title);
@@ -33,8 +36,9 @@ export function classifyChallenge({html="", title="", visibleText="", httpStatus
   if (titlePrompt || textPrompt) status="suspected_challenge";
   else if(matches.length) status="captcha_present";
   else if(statusDenied || deniedTitle) status="access_denied";
-  if ((titlePrompt || textPrompt) && matches.length && (titlePrompt || statusDenied)) status="challenge_likely";
-  return {status, detected:matches.length>0 || titlePrompt || textPrompt, providers:matches, confidence:status==="challenge_likely"?"medium":matches.length?"medium":status==="suspected_challenge"?"low":null, evidence:[...(titlePrompt?["challenge_title"]:[]),...(textPrompt?["challenge_text"]:[]),...(statusDenied?["http_denial"]:[])], coverage:"serialized_markup_and_page_text", blockingConfirmed:false};
+  if (googleSorry || unusualTraffic) status = 'suspected_challenge';
+  if ((titlePrompt || textPrompt || googleSorry || unusualTraffic) && matches.length && (titlePrompt || statusDenied || googleSorry || unusualTraffic)) status="challenge_likely";
+  return {status, detected:matches.length>0 || titlePrompt || textPrompt || googleSorry || unusualTraffic, providers:matches, confidence:status==="challenge_likely"?"medium":matches.length?"medium":status==="suspected_challenge"?"low":null, evidence:[...(googleSorry?['google_sorry_url']:[]),...(unusualTraffic?['unusual_traffic_text']:[]),...(titlePrompt?["challenge_title"]:[]),...(textPrompt?["challenge_text"]:[]),...(statusDenied?["http_denial"]:[])], coverage:"serialized_markup_and_page_text", blockingConfirmed:false};
 }
 export function summarizeChallenges(results) {
   const statuses={}, providers={};
