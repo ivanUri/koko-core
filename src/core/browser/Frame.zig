@@ -67,6 +67,11 @@ const SelectorMod = @import("../webapi/selector/Selector.zig");
 const SelectorParser = @import("../webapi/selector/Parser.zig");
 pub const SelectorList = []const SelectorMod.Selector;
 
+const LayoutViewport = struct {
+    width: u32,
+    height: u32,
+};
+
 const HttpClient = @import("HttpClient.zig");
 const http = @import("../../runtime/network/http.zig");
 const Config = @import("../../runtime/Config.zig");
@@ -580,7 +585,7 @@ _layout_projected_style_revisions: std.AutoHashMapUnmanaged(*Node, u64) = .empty
 _layout_projection_retry_nodes: std.AutoHashMapUnmanaged(*Node, void) = .empty,
 _layout_projection_retry_pending: bool = false,
 _layout_projection_incomplete: bool = false,
-_layout_projected_viewport: ?struct { width: u32, height: u32 } = null,
+_layout_projected_viewport: ?LayoutViewport = null,
 _layout_geometry: std.AutoHashMapUnmanaged(*Node, LayoutGeometryAbi) = .empty,
 _layout_extension_nodes: std.AutoHashMapUnmanaged(*Node, LayoutExtensionReason) = .empty,
 // Reused scratch storage for one Stylo property query at a time. Successful
@@ -1332,7 +1337,7 @@ pub fn flushLayout(self: *Frame) bool {
         return false;
     }
     const viewport = self.windowProfile();
-    const viewport_state = .{ .width = viewport.inner_width, .height = viewport.inner_height };
+    const viewport_state: LayoutViewport = .{ .width = viewport.inner_width, .height = viewport.inner_height };
     const viewport_changed = if (self._layout_projected_viewport) |previous|
         previous.width != viewport_state.width or previous.height != viewport_state.height
     else

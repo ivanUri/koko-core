@@ -62,6 +62,10 @@ pub(crate) struct NodeRecord {
     pub(crate) tag: String,
     pub(crate) namespace: String,
     pub(crate) id: String,
+    /// The author-supplied class attribute. Keep this separate from the
+    /// tokenized list used for selector bucketing so `[class="..."]` retains
+    /// CSSOM/selector serialization semantics.
+    pub(crate) class_value: String,
     pub(crate) classes: Vec<String>,
     pub(crate) style: String,
     pub(crate) attribute_names: Vec<String>,
@@ -103,6 +107,7 @@ impl NodeRecord {
             info,
             tag,
             id,
+            class_value: class_text.clone(),
             classes,
             style,
             tag_atom,
@@ -126,9 +131,11 @@ impl NodeRecord {
         self.tag = next.tag;
         self.namespace = next.namespace;
         self.id = next.id;
+        self.class_value = next.class_value;
         self.classes = next.classes;
         self.style = next.style;
         self.tag_atom = next.tag_atom;
+        self.namespace_atom = next.namespace_atom;
         self.id_atom = next.id_atom;
         self.class_atoms = next.class_atoms;
         self.attribute_names = next.attribute_names;
@@ -157,7 +164,11 @@ impl NodeRecord {
             && slice_matches(info.tag_name, &self.tag)
             && slice_matches(info.namespace_name, &self.namespace)
             && slice_matches(info.id, &self.id)
-            && slice_matches(info.classes, &self.classes.join(" "))
+            && slice_string(info.classes).is_some_and(|class_text| {
+                class_text
+                    .split_ascii_whitespace()
+                    .eq(self.classes.iter().map(String::as_str))
+            })
             && slice_matches(info.style, &self.style)
             && slice_list(info.attribute_names).is_some_and(|names| names == self.attribute_names)
     }
@@ -961,7 +972,7 @@ impl TElement for KokoElement {
             return Some(record.id.clone());
         }
         if attr_text == "class" {
-            return Some(record.classes.join(" "));
+            return Some(record.class_value.clone());
         }
         let engine = current_engine()?;
         let callback = unsafe { (&*engine).inner.callbacks.read_attr? };

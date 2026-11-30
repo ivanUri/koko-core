@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,13 +16,18 @@ function usage() {
 
 Options:
   --output-dir <dir>       Report and HTML export directory.
-  --baselines <ids>       Comma-separated adapters (default: koko-cdp,chromium-cdp).
+  --baselines <ids>       Comma-separated adapters (default: koko-core).
   --concurrency <n>       Concurrent isolated sessions (default: 4).
   --wait-until <event>    domcontentloaded or load (default: domcontentloaded).
   --settle-ms <n>         Extra hydration time after navigation (default: 3000).
-  --timeout-ms <n>        Per CDP operation timeout (default: 45000).
+  --timeout-ms <n>        Per navigation/core operation timeout (default: 45000).
   --koko-bin <path>       Koko executable.
   --chrome-bin <path>     Chrome/Chromium executable.
+
+Output layout:
+  exports/<baseline>/*.html  One exported HTML document per URL.
+  logs/<baseline>/crawl.log  Human-readable per-URL progress log.
+  logs/<baseline>/results.jsonl Machine-readable per-URL result log.
 `;
 }
 
@@ -37,7 +42,7 @@ function positiveInteger(value, option, { allowZero = false } = {}) {
 function parseArgs(argv) {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const options = {
-    baselines: ["koko-cdp", "chromium-cdp"],
+    baselines: ["koko-core"],
     concurrency: 4,
     waitUntil: "domcontentloaded",
     settleMs: 3000,
@@ -141,8 +146,11 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
     const navigation = await session.navigate(url, {
       waitUntil: options.waitUntil,
       timeoutMs: options.timeoutMs,
+      settleMs: runtime.managesSettle ? options.settleMs : 0,
     });
-    if (options.settleMs > 0) await new Promise((resolve) => setTimeout(resolve, options.settleMs));
+    if (!runtime.managesSettle && options.settleMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, options.settleMs));
+    }
     const state = await session.evaluate(pageStateExpression(), options.timeoutMs);
     if (!state || state.html.length < 100 || state.elementCount < 2) {
       throw new Error(`Document validation failed: ${JSON.stringify(state)}`);
@@ -189,7 +197,34 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
   }
 }
 
-async function crawlConcurrent(runtime, urls, exportDirectory, options) {
+function createResultLogger(logDirectory) {
+  const textPath = path.join(logDirectory, "crawl.log");
+  const jsonlPath = path.join(logDirectory, "results.jsonl");
+  let pending = Promise.resolve();
+
+  const write = (result) => {
+    const record = { loggedAt: new Date().toISOString(), ...result };
+    const status = result.success ? "OK" : "FAIL";
+    const details = result.success
+      ? `elapsedMs=${number(result.elapsedMs)} htmlBytes=${result.exportBytes ?? 0} file=${result.exportFile ?? "-"}`
+      : `elapsedMs=${number(result.elapsedMs)} error=${JSON.stringify(result.error ?? "unknown error")}`;
+    const textLine = `${record.loggedAt} [${status}] #${String(result.index + 1).padStart(3, "0")} ${result.url} ${details}\n`;
+    pending = pending.then(async () => {
+      await appendFile(jsonlPath, `${JSON.stringify(record)}\n`);
+      await appendFile(textPath, textLine);
+    });
+    return pending;
+  };
+
+  return {
+    textPath,
+    jsonlPath,
+    write,
+    flush: () => pending,
+  };
+}
+
+async function crawlConcurrent(runtime, urls, exportDirectory, options, logger) {
   let nextIndex = 0;
   let completed = 0;
   const results = new Array(urls.length);
@@ -198,6 +233,7 @@ async function crawlConcurrent(runtime, urls, exportDirectory, options) {
       const index = nextIndex++;
       if (index >= urls.length) return;
       results[index] = await crawlOne({ runtime, url: urls[index], index, exportDirectory, options });
+      await logger.write(results[index]);
       completed += 1;
       process.stdout.write(`\r  ${completed}/${urls.length} pages`);
     }
@@ -263,7 +299,8 @@ function markdown(report) {
     `| Baseline | HTML p50 KiB | Elements p50 | Images p50 | URL identity | Visible challenge |\n` +
     `|---|---:|---:|---:|---:|---:|\n${contentRows}\n\n` +
     `End-to-end includes isolated-session creation, navigation, the configured settle time, DOM serialization, and writing HTML. Peak RSS is the full runtime process tree sampled every 250 ms. CPU is the mean of sampled process-tree CPU percentages. URL identity checks verify that product/category IDs from the requested URL remain present in the exported DOM; they do not prove visual or behavioral parity.\n\n` +
-    `This is live external traffic. CDN routing, anti-bot policy, experiments, and page deployments can change the result. Cache is disabled by the CDP session. Compare content signals as well as speed.\n` +
+    `This is live external traffic. CDN routing, anti-bot policy, experiments, and page deployments can change the result. ` +
+    `Koko Core uses isolated fetch processes; CDP adapters use isolated CDP sessions. Compare content signals as well as speed.\n` +
     (failures.length ? `\n## Failures\n\n${failures.join("\n")}\n` : "");
 }
 
@@ -274,7 +311,8 @@ async function main() {
     return;
   }
   if (!existsSync(options.kokoBin)) throw new Error(`Koko binary not found: ${options.kokoBin}`);
-  options.chromeBin = detectChrome(options.chromeBin);
+  const needsChrome = options.baselines.some((id) => ["chromium-cdp", "lightpanda-cdp", "playwright"].includes(id));
+  options.chromeBin = needsChrome ? detectChrome(options.chromeBin) : null;
   const urls = await loadUrls(options.urlsFile);
   await mkdir(options.outputDir, { recursive: true });
   const factories = createAdapterFactories(options.baselines, {
@@ -296,28 +334,45 @@ async function main() {
     process.stdout.write(`\n${factory.id}: launching\n`);
     const runtime = factory.create();
     let sampler;
+    const exportDirectory = path.join(options.outputDir, "exports", factory.id);
+    const logDirectory = path.join(options.outputDir, "logs", factory.id);
+    await mkdir(exportDirectory, { recursive: true });
+    await mkdir(logDirectory, { recursive: true });
+    const logger = createResultLogger(logDirectory);
+    await writeFile(logger.textPath, "");
+    await writeFile(logger.jsonlPath, "");
     try {
       await runtime.launch();
       sampler = startSampler(runtime.pid);
-      const exportDirectory = path.join(options.outputDir, "exports", factory.id);
-      await mkdir(exportDirectory, { recursive: true });
       const started = performance.now();
-      const results = await crawlConcurrent(runtime, urls, exportDirectory, options);
+      const results = await crawlConcurrent(runtime, urls, exportDirectory, options, logger);
+      await logger.flush();
       const wallMs = performance.now() - started;
       const snapshots = sampler.stop();
       sampler = null;
       report.runs.push({
         baseline: factory.id,
         summary: summarize(factory.id, runtime.launchMetrics?.processReadyMs ?? null, wallMs, results, snapshots),
+        logs: {
+          text: path.relative(options.outputDir, logger.textPath),
+          jsonl: path.relative(options.outputDir, logger.jsonlPath),
+        },
         results,
       });
     } catch (error) {
       const snapshots = sampler?.stop() ?? [];
       sampler = null;
+      const results = urls.map((url, index) => ({ index, url, success: false, error: error instanceof Error ? error.message : String(error) }));
+      for (const result of results) await logger.write(result);
+      await logger.flush();
       report.runs.push({
         baseline: factory.id,
         summary: summarize(factory.id, runtime.launchMetrics?.processReadyMs ?? null, 0, urls.map(() => ({ success: false })), snapshots),
-        results: urls.map((url, index) => ({ index, url, success: false, error: error instanceof Error ? error.message : String(error) })),
+        logs: {
+          text: path.relative(options.outputDir, logger.textPath),
+          jsonl: path.relative(options.outputDir, logger.jsonlPath),
+        },
+        results,
       });
     } finally {
       sampler?.stop();
