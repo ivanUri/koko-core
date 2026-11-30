@@ -24,10 +24,12 @@ pub const PixelBuffer = struct {
 
     /// Initialize a new pixel buffer with given dimensions.
     pub fn init(width: u32, height: u32, allocator: std.mem.Allocator) !*PixelBuffer {
-        const pixel_count = width * height;
-        const byte_count = pixel_count * 4; // RGBA = 4 bytes per pixel
+        const pixel_count = try std.math.mul(usize, width, height);
+        const byte_count = try std.math.mul(usize, pixel_count, 4);
 
         const pixels = try allocator.alloc(u8, byte_count);
+        errdefer allocator.free(pixels);
+        @memset(pixels, 0);
 
         const buffer = try allocator.create(PixelBuffer);
         buffer.* = .{
@@ -66,7 +68,7 @@ pub const PixelBuffer = struct {
     pub fn setPixel(self: *PixelBuffer, x: u32, y: u32, rgba: color.RGBA) void {
         if (x >= self.width or y >= self.height) return;
 
-        const index = (y * self.width + x) * 4;
+        const index = (@as(usize, y) * self.width + x) * 4;
         self.pixels[index] = rgba.r;
         self.pixels[index + 1] = rgba.g;
         self.pixels[index + 2] = rgba.b;
@@ -79,7 +81,7 @@ pub const PixelBuffer = struct {
             return color.RGBA.Named.transparent;
         }
 
-        const index = (y * self.width + x) * 4;
+        const index = (@as(usize, y) * self.width + x) * 4;
         return .{
             .r = self.pixels[index],
             .g = self.pixels[index + 1],
@@ -127,12 +129,14 @@ pub const PixelBuffer = struct {
             while (px < end_x) : (px += 1) {
                 const dst = self.getPixel(@intCast(px), @intCast(py));
 
-                // Alpha compositing: src over dst
-                const r = @as(u8, @intFromFloat(@as(f32, @floatFromInt(rgba.r)) * src_alpha + @as(f32, @floatFromInt(dst.r)) * inv_alpha));
-                const g = @as(u8, @intFromFloat(@as(f32, @floatFromInt(rgba.g)) * src_alpha + @as(f32, @floatFromInt(dst.g)) * inv_alpha));
-                const b = @as(u8, @intFromFloat(@as(f32, @floatFromInt(rgba.b)) * src_alpha + @as(f32, @floatFromInt(dst.b)) * inv_alpha));
-                const a = @as(u8, @intFromFloat(@min(255.0, @as(f32, @floatFromInt(rgba.a)) + @as(f32, @floatFromInt(dst.a)) * inv_alpha)));
-
+                // Straight-alpha source-over: normalize RGB by output alpha.
+                const dst_weight = @as(f32, @floatFromInt(dst.a)) / 255.0 * inv_alpha;
+                const out_alpha = src_alpha + dst_weight;
+                if (out_alpha == 0) continue;
+                const r = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.r)) * src_alpha + @as(f32, @floatFromInt(dst.r)) * dst_weight) / out_alpha))));
+                const g = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.g)) * src_alpha + @as(f32, @floatFromInt(dst.g)) * dst_weight) / out_alpha))));
+                const b = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.b)) * src_alpha + @as(f32, @floatFromInt(dst.b)) * dst_weight) / out_alpha))));
+                const a = @as(u8, @intFromFloat(@round(@min(255.0, out_alpha * 255.0))));
                 self.setPixel(@intCast(px), @intCast(py), .{ .r = r, .g = g, .b = b, .a = a });
             }
         }
@@ -248,4 +252,21 @@ test "PixelBuffer: clearRect" {
     // Check outside is still gray
     const outside = buffer.getPixel(0, 0);
     try testing.expectEqual(@as(u8, 100), outside.r);
+}
+
+test "PixelBuffer: initialized transparent and checked size" {
+    const buffer = try PixelBuffer.init(2, 2, testing.allocator);
+    defer buffer.deinit();
+    for (buffer.pixels) |byte| try testing.expectEqual(@as(u8, 0), byte);
+    try std.testing.expectError(error.Overflow, PixelBuffer.init(std.math.maxInt(u32), std.math.maxInt(u32), testing.allocator));
+}
+
+test "PixelBuffer: straight alpha over transparent" {
+    const buffer = try PixelBuffer.init(1, 1, testing.allocator);
+    defer buffer.deinit();
+    buffer.fillRect(0, 0, 1, 1, .{ .r = 255, .g = 32, .b = 0, .a = 128 });
+    const pixel = buffer.getPixel(0, 0);
+    try testing.expectEqual(@as(u8, 255), pixel.r);
+    try testing.expectEqual(@as(u8, 32), pixel.g);
+    try testing.expectEqual(@as(u8, 128), pixel.a);
 }
