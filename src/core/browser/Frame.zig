@@ -370,6 +370,7 @@ pub var default_location: Location = Location{ ._url = &default_url };
 pub const BUF_SIZE = 1024;
 
 const Frame = @This();
+const Challenge = @import("../challenge/Detector.zig");
 
 /// Document-scoped CSS.registerProperty state. The browsing context owns this
 /// registry so CSS namespace wrappers and computed-style reads observe the
@@ -786,6 +787,7 @@ _pending_loads: u32,
 
 _parent_notified: bool = false,
 _detach_pending: bool = false,
+challenge_detector: Challenge.Detector = .{},
 _active_iframe_sandbox: IFrameSandbox.Flags = .{},
 /// True while firing unload/pagehide for this frame (or ancestors). Navigations
 /// started from unload handlers must be ignored (HTML navigating-across-documents).
@@ -3233,6 +3235,12 @@ test "Frame: potentially trustworthy origins gate secure-context APIs" {
 }
 
 /// URL of the root frame in this frame tree (top-level browsing context).
+pub fn challengeSnapshot(self: *const Frame) Challenge.Detector {
+    var result = self.challenge_detector;
+    for (self.child_frames.items) |child| result.merge(child.challengeSnapshot());
+    return result;
+}
+
 pub fn topLevelUrl(self: *const Frame) [:0]const u8 {
     var frame: *const Frame = self;
     while (frame.parent) |parent| {
@@ -3280,6 +3288,8 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     }
     const session = self._session;
     try self.swapActiveDocument();
+    self.challenge_detector = .{};
+    self.challenge_detector.observe(request_url, .navigation);
     self._active_iframe_sandbox = if (self.iframe) |iframe| IFrameSandbox.parse(iframe) else .{};
     if (self.parent) |parent| {
         const inherited = parent.iframeSandboxFlags();
@@ -5527,6 +5537,10 @@ pub fn scriptAddedCallback(self: *Frame, comptime from_parser: bool, script: *El
         // if we're planning on navigating to another frame, don't run this script
         return;
     }
+    if (script.asElement().getAttributeSafe(comptime .wrap("src"))) |src| {
+        self.challenge_detector.observe(src, .script);
+    }
+
 
     if (IFrameSandbox.blocksScripts(self.iframeSandboxFlags())) {
         return;
@@ -5628,6 +5642,10 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
         // if we're planning on navigating to another frame, don't load this iframe
         return;
     }
+    if (iframe.asElement().getAttributeSafe(comptime .wrap("src"))) |src| {
+        self.challenge_detector.observe(src, .iframe);
+    }
+
     if (iframe._executed) {
         // html5ever may run nodeComplete (pop) before addAttrsIfMissing sets
         // attributes on void elements like <iframe>. We eagerly navigate to
