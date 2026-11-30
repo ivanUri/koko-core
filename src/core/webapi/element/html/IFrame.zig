@@ -20,7 +20,6 @@ const Node = @import("../../../dom/Node.zig");
 const Element = @import("../../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
 
-const IFrameSandbox = @import("../../../browser/IFrameSandbox.zig");
 
 const IFrame = @This();
 _proto: *HtmlElement,
@@ -65,17 +64,16 @@ pub fn getContentWindow(self: *const IFrame, frame: *Frame) ?Window.Access {
     // context exists. It does not wait for the child Document to finish
     // loading; cross-origin callers still receive the restricted WindowProxy.
     // DOM access to the iframe element is mediated by its owning document.
-    const accessor = @constCast(self).asNode().ownerFrame(frame);
+    const accessor = frame;
     return Window.Access.init(accessor.window, frame_window);
 }
 
 pub fn getContentDocument(self: *const IFrame, frame: *Frame) ?*Document {
     const window = self._window orelse return null;
     if (!inlineChildReadyForAccess(window._frame)) return null;
-    if (IFrameSandbox.usesOpaqueOrigin(IFrameSandbox.parse(@constCast(self)))) return null;
     // Cross-origin / distinct-opaque browsing contexts: contentDocument null.
     // Same-origin about:blank children share the parent Origin* pointer.
-    const accessor = @constCast(self).asNode().ownerFrame(frame);
+    const accessor = frame;
     if (accessor.js.origin != window._frame.js.origin) return null;
     return window._document;
 }
@@ -90,25 +88,18 @@ pub fn getSrc(self: *IFrame, frame: *Frame) ![:0]const u8 {
 }
 
 pub fn setSrc(self: *IFrame, src: []const u8, frame: *Frame) !void {
-    const element = self.asElement();
-    const old_src = element.getAttributeSafe(comptime .wrap("src")) orelse "";
-    try element.setAttributeSafe(comptime .wrap("src"), .wrap(src), frame);
-    self._src = element.getAttributeSafe(comptime .wrap("src")) orelse unreachable;
-    // HTML: srcdoc overrides src for navigation.
-    if (self._srcdoc.len > 0) return;
-    if (element.asNode().isConnected()) {
-        if (self._window != null and isAboutBlankSrc(old_src) and isAboutBlankSrc(self._src)) {
-            return;
-        }
-        // unlike script, an iframe is reloaded every time the src is set
-        // even if it's set to the same URL.
-        self._executed = false;
-        try frame.iframeAddedCallback(self);
-    }
+    try self.asElement().setAttributeSafe(comptime .wrap("src"), .wrap(src), frame);
 }
 
-fn isAboutBlankSrc(src: []const u8) bool {
-    return src.len == 0 or std.mem.eql(u8, src, "about:blank");
+pub fn navigationAttributeChanged(self: *IFrame, name: []const u8, frame: *Frame) !void {
+    if (!std.mem.eql(u8, name, "src") and !std.mem.eql(u8, name, "srcdoc")) return;
+    const element = self.asElement();
+    self._src = element.getAttributeSafe(comptime .wrap("src")) orelse "";
+    self._srcdoc = element.getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
+    if (!self.asNode().isConnected()) return;
+    if (std.mem.eql(u8, name, "src") and element.getAttributeSafe(comptime .wrap("srcdoc")) != null) return;
+    self._executed = false;
+    try frame.iframeAddedCallback(self);
 }
 
 pub fn getName(self: *IFrame) []const u8 {
@@ -124,15 +115,12 @@ pub fn getSandboxList(self: *IFrame, frame: *Frame) !*@import("../../collections
 }
 
 pub fn getSrcdoc(self: *IFrame) []const u8 {
-    return self._srcdoc;
+    return self.asElement().getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
 }
 
 pub fn setSrcdoc(self: *IFrame, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("srcdoc"), .wrap(value), frame);
-    self._srcdoc = self.asElement().getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
-    if (!self.asNode().isConnected()) return;
-    self._executed = false;
-    try frame.iframeAddedCallback(self);
+
 }
 
 pub const JsApi = struct {

@@ -151,6 +151,7 @@ const DeferMessageDeliveryCallback = struct {
 };
 
 const MessagePort = @This();
+const PendingMessage = struct { message: js.Value.Temp, ports: []const *MessagePort };
 
 _proto: *EventTarget,
 _enabled: bool = false,
@@ -158,7 +159,7 @@ _closed: bool = false,
 _on_message: ?js.Function.Global = null,
 _on_message_error: ?js.Function.Global = null,
 _entangled_port: ?*MessagePort = null,
-_pending_messages: std.ArrayList(js.Value.Temp) = .empty,
+_pending_messages: std.ArrayList(PendingMessage) = .empty,
 _pending_deliveries: std.ArrayList(js.Value.Temp) = .empty,
 // The execution context that currently owns this port (updated on transfer).
 _active_exec: *const js.Execution,
@@ -300,7 +301,8 @@ pub fn postMessage(
     };
 
     if (!other._enabled) {
-        try other._pending_messages.append(receiver_exec.arena, cloned_message);
+        errdefer cloned_message.release();
+        try other._pending_messages.append(receiver_exec.arena, .{ .message = cloned_message, .ports = transferred_ports });
         return;
     }
 
@@ -378,15 +380,16 @@ fn enqueueMessage(
 
 fn flushPendingMessages(self: *MessagePort) !void {
     const exec = self._active_exec;
-    for (self._pending_messages.items) |message| {
-        try self.enqueueMessage(message, &.{}, exec, exec);
+    while (self._pending_messages.items.len > 0) {
+        const pending = self._pending_messages.items[0];
+        try self.enqueueMessage(pending.message, pending.ports, exec, exec);
+        _ = self._pending_messages.orderedRemove(0);
     }
-    self._pending_messages.clearRetainingCapacity();
 }
 
 fn releasePendingMessages(self: *MessagePort) void {
-    for (self._pending_messages.items) |message| {
-        message.release();
+    for (self._pending_messages.items) |pending| {
+        pending.message.release();
     }
     self._pending_messages.clearRetainingCapacity();
     for (self._pending_deliveries.items) |message| {

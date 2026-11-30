@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body>pending</body><script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+const f=document.createElement("iframe");
+f.setAttribute("srcdoc","");
+f.src="about:blank";
+document.body.appendChild(f);
+if(f.srcdoc==="" && f.contentWindow.location.href==="about:srcdoc" && f.contentDocument?.body) document.body.id="pass";
+</script>

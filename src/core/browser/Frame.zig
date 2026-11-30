@@ -786,6 +786,7 @@ _pending_loads: u32,
 
 _parent_notified: bool = false,
 _detach_pending: bool = false,
+_active_iframe_sandbox: IFrameSandbox.Flags = .{},
 /// True while firing unload/pagehide for this frame (or ancestors). Navigations
 /// started from unload handlers must be ignored (HTML navigating-across-documents).
 _unload_running: bool = false,
@@ -3157,8 +3158,7 @@ const DeferMacrotaskPumpCallback = struct {
 };
 
 fn iframeSandboxFlags(self: *const Frame) IFrameSandbox.Flags {
-    const iframe = self.iframe orelse return .{};
-    return IFrameSandbox.parse(iframe);
+    return self._active_iframe_sandbox;
 }
 
 fn applySandboxOrigin(self: *Frame, url_origin: ?[]const u8) !void {
@@ -3280,6 +3280,18 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     }
     const session = self._session;
     try self.swapActiveDocument();
+    self._active_iframe_sandbox = if (self.iframe) |iframe| IFrameSandbox.parse(iframe) else .{};
+    if (self.parent) |parent| {
+        const inherited = parent.iframeSandboxFlags();
+        if (inherited.is_sandboxed) {
+            const own = self._active_iframe_sandbox;
+            self._active_iframe_sandbox = .{
+                .is_sandboxed = true,
+                .allow_same_origin = inherited.allow_same_origin and (!own.is_sandboxed or own.allow_same_origin),
+                .allow_scripts = inherited.allow_scripts and (!own.is_sandboxed or own.allow_scripts),
+            };
+        }
+    }
     session.cookie_jar.beginDocumentNavigation();
     self._load_state = .parsing;
     self._static_scripts_done_scheduled = false;
@@ -3318,8 +3330,9 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     // Handle synthetic navigations: about:blank and blob: URLs
     const is_about_blank = std.mem.eql(u8, "about:blank", request_url);
     const is_blob = !is_about_blank and std.mem.startsWith(u8, request_url, "blob:");
+    const is_srcdoc = opts.iframe_srcdoc != null and self.iframe != null and std.mem.eql(u8, request_url, "about:srcdoc");
 
-    if (is_about_blank or is_blob) {
+    if (is_about_blank or is_blob or is_srcdoc) {
         self.url = if (is_about_blank) "about:blank" else try self.arena.dupeZ(u8, request_url);
 
         // even though this might be the same _data_ as `default_location`, we
@@ -3328,7 +3341,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         // address and thus be mapped to the same v8::Object in the identity map.
         self.window._location = try Location.init(self.url, self);
 
-        if (is_about_blank and !opts.opaque_about_error) {
+        if ((is_about_blank and !opts.opaque_about_error) or is_srcdoc) {
             if (self.parent) |parent| {
                 try self.inheritCreatorOrigin(parent);
             } else if (self.window._opener) |opener| {
@@ -3353,7 +3366,16 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         self.markRealmReadyForPublication();
 
         // Content injection
-        if (is_blob) {
+        if (is_srcdoc) {
+            const markup = opts.iframe_srcdoc.?;
+            const parent = self.parent.?;
+            self.fallback_base_url = try self.arena.dupeZ(u8, parent.base());
+            const parse_arena = try self.getArena(.medium, "Frame.srcdocNavigation");
+            defer self.releaseArena(parse_arena);
+            var parser = Parser.init(parse_arena, self.document.asNode(), self);
+            parser.parse(markup);
+            if (parser.err != null) return error.IFrameLoadError;
+        } else if (is_blob) {
             // For navigation, walk up the parent chain to find blob URLs
             // (e.g., parent creates blob URL and sets iframe.src to it)
             const blob = blk: {
@@ -3594,7 +3616,7 @@ pub fn scheduleNavigation(self: *Frame, request_url: []const u8, opts: NavigateO
     // about:srcdoc is only valid via the srcdoc="" attribute path — never
     // via location / window.open targeting (network-error → opaque page).
     if (isAboutSrcdocNavigationUrl(request_url) and
-        !isSameDocumentAboutSrcdocUrl(self.url, request_url))
+        opts.iframe_srcdoc == null and !isSameDocumentAboutSrcdocUrl(self.url, request_url))
     {
         return self.scheduleOpaqueAboutSrcdocError(request_url);
     }
@@ -3681,6 +3703,9 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
             break :blk .{ try arena.dupeZ(u8, request_url), false };
         }
 
+        if (opts.iframe_srcdoc != null and std.mem.eql(u8, request_url, "about:srcdoc")) {
+            break :blk .{ "about:srcdoc", false };
+        }
         if (std.mem.eql(u8, request_url, "about:blank")) {
             // navigate will handle this special case
             break :blk .{ "about:blank", true };
@@ -3779,6 +3804,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
     // runs (processRootQueuedNavigation rebuilds the Page in-place), so dup
     // into the QueuedNavigation arena which outlives that tear-down.
     var nav_opts = opts;
+    if (opts.iframe_srcdoc) |markup| nav_opts.iframe_srcdoc = try arena.dupe(u8, markup);
     if (nav_opts.referer == null and std.mem.startsWith(u8, originator.url, "http")) {
         nav_opts.referer = try arena.dupe(u8, originator.url);
     }
@@ -5553,87 +5579,48 @@ fn clearDocumentChildren(self: *Frame) void {
 fn loadIframeSrcdoc(self: *Frame, iframe: *IFrame, srcdoc: []const u8) !void {
     const session = self._session;
     const is_first_load = iframe._window == null;
-
-    const child: *Frame = blk: {
-        if (iframe._window) |w| break :blk w._frame;
-
-        iframe._executed = true;
-        const new_frame = try self.arena.create(Frame);
-        const frame_id = session.nextFrameId();
-
-        try Frame.init(new_frame, frame_id, self._page, self);
-        errdefer new_frame.deinit();
-
-        self._pending_loads += 1;
-        new_frame.iframe = iframe;
-        iframe._window = new_frame.window;
-        errdefer iframe._window = null;
-
-        try self.child_frames.append(self.arena, new_frame);
-
-        session.notification.dispatch(.frame_child_frame_created, &.{
-            .parent_id = self._frame_id,
-            .frame_id = new_frame._frame_id,
-            .loader_id = new_frame._loader_id,
-            .timestamp = timestamp(.monotonic),
-        });
-
-        break :blk new_frame;
-    };
-
     if (!is_first_load) {
         iframe._executed = true;
-        child._parent_notified = false;
-        child._load_state = .parsing;
-        clearDocumentChildren(child);
+        return self.scheduleNavigation("about:srcdoc", .{ .reason = .script, .force = true, .iframe_srcdoc = srcdoc }, .{ .iframe = iframe });
     }
 
-    child.url = "about:srcdoc";
-    child.window._location = try Location.init("about:srcdoc", child);
-    child.base_url = null;
-    child.fallback_base_url = try child.arena.dupeZ(u8, self.base());
-
-    try child.inheritCreatorOrigin(self);
-
-    child._parse_state = .complete;
-
-    if (srcdoc.len == 0) {
-        try child.document.injectBlank(child);
-        child.markRealmReadyForPublication();
-        child.documentIsComplete();
-        return;
+    const child = try self.arena.create(Frame);
+    try Frame.init(child, session.nextFrameId(), self._page, self);
+    errdefer child.deinit();
+    iframe._executed = true;
+    iframe._sync_onload_dispatched = false;
+    iframe._sync_load_queued = false;
+    child.iframe = iframe;
+    iframe._window = child.window;
+    errdefer {
+        iframe._window = null;
+        iframe._executed = false;
     }
-
-    const parse_arena = try child.getArena(.medium, "Frame.srcdoc");
-    defer child.releaseArena(parse_arena);
-
-    var parser = Parser.init(parse_arena, child.document.asNode(), child);
-    parser.parse(srcdoc);
-    if (parser.err) |e| {
-        log.warn(.frame, "iframe srcdoc parse", .{ .err = e.err });
-        if (is_first_load) {
-            self._pending_loads -= 1;
-            iframe._window = null;
+    try self.child_frames.append(self.arena, child);
+    self._pending_loads += 1;
+    errdefer {
+        if (!child._parent_notified) self._pending_loads -= 1;
+        for (self.child_frames.items, 0..) |entry, index| {
+            if (entry == child) {
+                _ = self.child_frames.swapRemove(index);
+                self.child_frames_sorted = false;
+                break;
+            }
         }
-        return error.IFrameLoadError;
     }
-
-    child.markRealmReadyForPublication();
-    child.documentIsComplete();
-
-    if (!is_first_load) return;
-
-    const frames_len = self.child_frames.items.len;
-    if (frames_len == 1) return;
-
-    if (self.child_frames_sorted == false) return;
-
-    const iframe_a = self.child_frames.items[frames_len - 2].iframe.?;
-    const iframe_b = self.child_frames.items[frames_len - 1].iframe.?;
-
-    if (iframe_a.asNode().compareDocumentPosition(iframe_b.asNode()) & 0x04 == 0) {
-        self.child_frames_sorted = false;
-    }
+    self.child_frames_sorted = false;
+    session.notification.dispatch(.frame_child_frame_created, &.{
+        .parent_id = self._frame_id,
+        .frame_id = child._frame_id,
+        .loader_id = child._loader_id,
+        .timestamp = timestamp(.monotonic),
+    });
+    try child.navigate("about:srcdoc", .{
+        .reason = .initialFrameNavigation,
+        .iframe_srcdoc = srcdoc,
+        .prior_origin = self.origin,
+        .referer = if (std.mem.startsWith(u8, self.url, "http")) self.url else null,
+    });
 }
 
 pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
@@ -5646,12 +5633,17 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
         // attributes on void elements like <iframe>. We eagerly navigate to
         // about:blank on the first pass; upgrade once the real src arrives.
         IFrame.Build.complete(iframe.asNode(), self) catch {};
+        if (iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc"))) |markup| {
+            if (iframe._window) |window| {
+                if (std.mem.eql(u8, window._frame.url, "about:blank")) return self.loadIframeSrcdoc(iframe, markup);
+            }
+            return;
+        }
         const src_attr = iframe.asElement().getAttributeSafe(comptime .wrap("src")) orelse "";
         return self._session.upgradeIframeFromAboutBlank(self, iframe, src_attr);
     }
 
-    const srcdoc = iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc")) orelse "";
-    if (srcdoc.len > 0) {
+    if (iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc"))) |srcdoc| {
         return self.loadIframeSrcdoc(iframe, srcdoc);
     }
 
@@ -5683,16 +5675,29 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
     try Frame.init(new_frame, frame_id, self._page, self);
     errdefer new_frame.deinit();
 
-    self._pending_loads += 1;
     new_frame.iframe = iframe;
     iframe._window = new_frame.window;
-    errdefer iframe._window = null;
+    errdefer {
+        iframe._window = null;
+        iframe._executed = false;
+    }
 
     // Register the child before navigation notifications fire so CDP can
     // resolve frame-scoped events. The DOM-facing contentWindow getter still
     // gates publication on realmReadyForExternalObservers(), so the WindowProxy
     // slot can exist without exposing an initializing realm.
     try self.child_frames.append(self.arena, new_frame);
+    self._pending_loads += 1;
+    errdefer {
+        if (!new_frame._parent_notified) self._pending_loads -= 1;
+        for (self.child_frames.items, 0..) |entry, index| {
+            if (entry == new_frame) {
+                _ = self.child_frames.swapRemove(index);
+                self.child_frames_sorted = false;
+                break;
+            }
+        }
+    }
 
     // on first load, dispatch frame_created event
     self._session.notification.dispatch(.frame_child_frame_created, &.{
@@ -5732,8 +5737,6 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
         .prior_origin = self.origin,
     }) catch |err| {
         log.warn(.frame, "iframe navigate failure", .{ .url = url, .err = err });
-        self._pending_loads -= 1;
-        iframe._window = null;
         return error.IFrameLoadError;
     };
 
@@ -8527,6 +8530,7 @@ fn reconcileParserIframeSrc(self: *Frame) void {
     while (tw.next()) |el| {
         const iframe = el.is(IFrame) orelse continue;
         IFrame.Build.complete(el.asNode(), self) catch continue;
+        if (iframe.asElement().getAttributeSafe(comptime .wrap("srcdoc")) != null) continue;
         const src = iframe.asElement().getAttributeSafe(comptime .wrap("src")) orelse iframe._src;
         self._session.upgradeIframeFromAboutBlank(self, iframe, src) catch |err| {
             log.warn(.frame, "reconcile iframe upgrade", .{ .err = err, .src = src });
@@ -8779,6 +8783,8 @@ pub const NavigateOpts = struct {
     force: bool = false,
     /// Blocked about:srcdoc navigations become an opaque-origin error document.
     opaque_about_error: bool = false,
+    /// Only internal iframe attribute navigation may supply inline srcdoc.
+    iframe_srcdoc: ?[]const u8 = null,
     kind: NavigationKind = .{ .push = null },
 };
 
@@ -9799,4 +9805,13 @@ test "CSS animation terminal delay follows computed time lists" {
     try testing.expectEqual(@as(u32, 900), cssTimelineDurationMs("100ms, 1s", "50ms, -100ms"));
     try testing.expectEqual(@as(u32, 1200), cssTimelineDurationMs("1s, 200ms", "200ms"));
     try testing.expectEqual(@as(u32, 2000), cssTimelineDurationMs("0s", "2s"));
+}
+
+
+test "Frame: empty srcdoc takes precedence over src" {
+    try testing.htmlRunner("regression/iframe_empty_srcdoc.html", .{});
+}
+
+test "MessagePort: disabled queue preserves transferred ports" {
+    try testing.htmlRunner("regression/messageport_disabled_transfer.html", .{});
 }

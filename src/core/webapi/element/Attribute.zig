@@ -231,6 +231,7 @@ pub const List = struct {
         }
         frame.domChanged();
         frame.attributeChange(element, result.normalized, entry._value, old_value);
+        if (element.is(Element.Html.IFrame)) |iframe| try iframe.navigationAttributeChanged(result.normalized.str(), frame);
         return entry;
     }
 
@@ -298,6 +299,7 @@ pub const List = struct {
         self._list.remove(&entry._node);
         self._len -= 1;
         frame._factory.destroy(entry);
+        if (element.is(Element.Html.IFrame)) |iframe| try iframe.navigationAttributeChanged(result.normalized.str(), frame);
     }
 
     pub fn getNames(self: *const List, frame: *Frame) ![][]const u8 {
