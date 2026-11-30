@@ -57,5 +57,3 @@ browser/profiles/assets/*session-cookies*
 .koko-user-data/
 dist/
 
-# Local-only independent Web Platform experiments
-/labs/
