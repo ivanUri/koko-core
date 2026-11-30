@@ -279,9 +279,9 @@ pub fn init(url: []const u8, options: ?WorkerOptions, exec: *Execution) !*Worker
     self._worker_scope = try WorkerGlobalScope.init(self, resolved_url, false);
     errdefer self._worker_scope.deinit();
     try frame.trackWorker(self);
+    errdefer frame.removeWorker(self);
 
     if (std.mem.startsWith(u8, url, "blob:")) {
-        errdefer frame.removeWorker(self);
         const blob: *Blob = exec.lookupBlobUrl(url) orelse {
             log.warn(.js, "invalid blob", .{
                 .target = "worker",
@@ -302,9 +302,7 @@ pub fn init(url: []const u8, options: ?WorkerOptions, exec: *Execution) !*Worker
     }
 
     if (std.mem.startsWith(u8, url, "data:")) {
-        errdefer frame.removeWorker(self);
         const script_body = WorkerGlobalScope.decodeDataUrlJavaScript(arena, url) catch {
-            frame.removeWorker(self);
             return error.NetworkError;
         };
         const script_copy = try arena.dupe(u8, script_body);
@@ -343,7 +341,6 @@ pub fn init(url: []const u8, options: ?WorkerOptions, exec: *Execution) !*Worker
         .error_callback = httpErrorCallback,
     }) catch |err| {
         log.err(.browser, "Worker request", .{ .url = resolved_url, .err = err });
-        frame.removeWorker(self);
         return err;
     };
     return self;
