@@ -1,6 +1,7 @@
 const GROUP_SEPARATOR = "\u0000";
 
 const CHECKS = [
+  ["fetchProcessMs.median", "fetchProcessMs", "median", "higher-is-worse"],
   ["durationMs.p95", "durationMs", "p95", "higher-is-worse"],
   ["appStartupMs.p95", "appStartupMs", "p95", "higher-is-worse"],
   ["rssBytes.median", "rssBytes", "median", "higher-is-worse"],
@@ -21,11 +22,15 @@ function validateSummary(summary, label) {
   if (!summary || typeof summary !== "object" || !Array.isArray(summary.groups)) {
     throw new Error(`${label} must be a benchmark summary with a groups array`);
   }
+  const identities = new Set();
   for (const [index, group] of summary.groups.entries()) {
     if (!group || typeof group !== "object" || typeof group.suite !== "string" ||
       typeof group.workload !== "string" || typeof group.baseline !== "string") {
       throw new Error(`${label}.groups[${index}] has no valid suite/workload/baseline identity`);
     }
+    const key = groupKey(group);
+    if (identities.has(key)) throw new Error(`${label} contains duplicate group identity: ${key}`);
+    identities.add(key);
   }
 }
 
@@ -71,12 +76,13 @@ export function evaluateRegression({
 
     const comparison = { suite: current.suite, workload: current.workload, baseline: current.baseline, metrics: [] };
     if (Number.isFinite(current.successRate) && Number.isFinite(baseline.successRate) && current.successRate < baseline.successRate) {
-      violations.push({ suite: current.suite, workload: current.workload, baseline: current.baseline, metric: "successRate", currentValue: current.successRate, baselineValue: baseline.successRate, regressed: true });
+      violations.push({ suite: current.suite, workload: current.workload, baseline: current.baseline, metric: "successRate", currentValue: current.successRate, baselineValue: baseline.successRate, changePct: ((current.successRate - baseline.successRate) / baseline.successRate) * 100, direction: "lower-is-worse", regressed: true });
     }
     if (current.successes === 0 || baseline.successes === 0 ||
         (requireMatch && (!Number.isFinite(current.successRate) || !Number.isFinite(baseline.successRate)))) {
       incompleteGroups.push({ key, reason: "missing successful observations or success rate" });
     }
+    if (requireMatch && current.attempts !== baseline.attempts) incompleteGroups.push({ key, reason: "different measured attempt counts" });
     for (const [metric, name, statistic, direction] of CHECKS) {
       const currentValue = finiteMetric(current, name, statistic);
       const baselineValue = finiteMetric(baseline, name, statistic);
