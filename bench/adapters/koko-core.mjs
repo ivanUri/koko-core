@@ -75,16 +75,18 @@ function runFetch(binary, args, { cwd, timeoutMs }) {
       clearTimeout(timer);
       clearInterval(sampler);
       const diagnostic = Buffer.concat(stderr).toString("utf8").trim();
+      const evidence = { partialHtml: Buffer.concat(stdout).toString("utf8"), diagnostic, exitCode: code, signal };
       if (timedOut) {
-        rejectResult(new Error(`Koko core fetch timed out after ${timeoutMs} ms${diagnostic ? `: ${diagnostic.slice(-2000)}` : ""}`));
+        rejectResult(Object.assign(new Error(`Koko core fetch timed out after ${timeoutMs} ms`), evidence));
         return;
       }
       if (code !== 0 || signal) {
-        rejectResult(new Error(`Koko core fetch exited with ${signal || code}${diagnostic ? `: ${diagnostic.slice(-2000)}` : ""}`));
+        rejectResult(Object.assign(new Error(`Koko core fetch exited with ${signal || code}`), evidence));
         return;
       }
       resolveResult({
-        html: Buffer.concat(stdout).toString("utf8"),
+        html: evidence.partialHtml,
+        diagnostic,
         fetchProcessMs: performance.now() - started,
         resourceSamples: snapshots.length,
         sampledPeakRssBytes: snapshots.length ? Math.max(...snapshots.map(s => s.rssBytes)) : null,
@@ -127,7 +129,7 @@ class KokoCoreSession {
     });
     const { html, ...resources } = result;
     if (!/<html\b/i.test(html) || !/<\/html\s*>/i.test(html)) {
-      throw new Error(`Koko core returned incomplete HTML (${html.length} bytes)`);
+      throw Object.assign(new Error(`Koko core returned incomplete HTML (${html.length} bytes)`), {partialHtml: html, diagnostic: resources.diagnostic});
     }
     this.state = documentState(html, url);
     const durationMs = performance.now() - started;

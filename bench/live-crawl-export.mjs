@@ -3,6 +3,9 @@
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { writeEvidenceReports } from "./common/live-evidence.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAdapterFactories, detectChrome } from "./adapters/index.mjs";
@@ -142,10 +145,15 @@ function startSampler(pid) {
 async function crawlOne({ runtime, url, index, exportDirectory, options }) {
   const started = performance.now();
   let session;
-  let challenge;
+  let challenge, navigation, state, exportFile, diagnosticFile;
+  let stage = "session";
+  const file = path.join(exportDirectory, exportName(index, url));
+  const saveHtml = async html => { if (typeof html === "string" && html.length) { await writeFile(file, html); exportFile = path.relative(options.outputDir, file); } };
+  const saveLog = async diagnostic => { if (typeof diagnostic === "string" && diagnostic.length) { const log = file.replace(/\.html$/, ".stderr.txt"); await writeFile(log, diagnostic); diagnosticFile = path.relative(options.outputDir, log); } };
   try {
     session = await runtime.newSession();
-    const navigation = await session.navigate(url, {
+    stage = "navigation";
+    navigation = await session.navigate(url, {
       waitUntil: options.waitUntil,
       timeoutMs: options.timeoutMs,
       settleMs: runtime.managesSettle ? options.settleMs : 0,
@@ -153,16 +161,18 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
     if (!runtime.managesSettle && options.settleMs > 0) {
       await new Promise((resolve) => setTimeout(resolve, options.settleMs));
     }
-    const state = await session.evaluate(pageStateExpression(), options.timeoutMs);
+    stage = "document";
+    await saveLog(navigation.diagnostic);
+    state = await session.evaluate(pageStateExpression(), options.timeoutMs);
+    await saveHtml(state?.html);
     challenge = classifyChallenge({ ...state, httpStatus: navigation.httpStatus });
     if (!state || state.html.length < 100 || state.elementCount < 2) {
-      throw new Error(`Document validation failed: ${JSON.stringify(state)}`);
+      throw new Error(`Document validation failed: ${JSON.stringify({htmlChars:state?.html?.length,elementCount:state?.elementCount})}`);
     }
     if (Number.isFinite(navigation.httpStatus) && navigation.httpStatus >= 400) {
       throw new Error(`Main document returned HTTP ${navigation.httpStatus}`);
     }
-    const file = path.join(exportDirectory, exportName(index, url));
-    await writeFile(file, `${state.html}\n`);
+
     const identity = identityFor(url);
     return {
       index,
@@ -186,15 +196,21 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
       imageCount: state.imageCount,
       linkCount: state.linkCount,
       exportBytes: Buffer.byteLength(state.html),
-      exportFile: path.relative(options.outputDir, file),
+      exportFile, diagnosticFile, diagnostic: navigation.diagnostic ?? null,
       expectedIdentity: identity,
       identityPresent: identity === null ? null : state.html.includes(identity),
       challengeVisible: challenge.evidence.includes("challenge_text"),
       challenge,
     };
   } catch (error) {
+    const evidenceErrors = [];
+    try { if (!exportFile) { if (error.partialHtml) await saveHtml(error.partialHtml); else if (session && !state) { state = await session.evaluate(pageStateExpression(), Math.min(options.timeoutMs, 3000)); await saveHtml(state?.html); } } } catch (e) { evidenceErrors.push(String(e)); }
+    try { if (!diagnosticFile) await saveLog(error.diagnostic ?? navigation?.diagnostic); } catch (e) { evidenceErrors.push(String(e)); }
+    if (!challenge && state) challenge = classifyChallenge({...state,httpStatus:navigation?.httpStatus});
     return {
       index,
+      stage, exportFile, diagnosticFile, diagnostic: error.diagnostic ?? navigation?.diagnostic ?? null, evidenceErrors,
+      httpStatus: navigation?.httpStatus ?? null, exitCode: error.exitCode ?? null, signal: error.signal ?? null,
       url,
       success: false,
       challenge: challenge ?? null,
@@ -326,7 +342,8 @@ async function main() {
   const needsChrome = options.baselines.some((id) => ["chromium-cdp", "lightpanda-cdp", "playwright"].includes(id));
   options.chromeBin = needsChrome ? detectChrome(options.chromeBin) : null;
   const urls = await loadUrls(options.urlsFile);
-  await mkdir(options.outputDir, { recursive: true });
+  await mkdir(path.dirname(options.outputDir), { recursive: true });
+  await mkdir(options.outputDir);
   const factories = createAdapterFactories(options.baselines, {
     projectRoot,
     kokoBin: options.kokoBin,
@@ -334,7 +351,9 @@ async function main() {
     timeoutMs: options.timeoutMs,
   });
   const report = {
-    schemaVersion: 1,
+    schemaVersion: 2,
+    commit: (() => { try { return execFileSync("git",["rev-parse","HEAD"],{cwd:projectRoot,encoding:"utf8"}).trim(); } catch { return null; } })(),
+    binarySha256: createHash("sha256").update(await readFile(options.kokoBin)).digest("hex"),
     startedAt: new Date().toISOString(),
     host: { platform: `${process.platform} ${process.arch}`, cpus: os.cpus().length, totalMemoryBytes: os.totalmem() },
     options: { ...options, outputDir: path.resolve(options.outputDir) },
@@ -394,6 +413,7 @@ async function main() {
 
   await writeFile(path.join(options.outputDir, "challenges.json"), JSON.stringify(report.runs.map(({baseline,results})=>({baseline,summary:summarizeChallenges(results),sites:results.map(({url,success,challenge})=>({url,success,challenge:challenge??null}))})),null,2)+"\n");
   await writeFile(path.join(options.outputDir, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
+  await writeEvidenceReports(report, options.outputDir);
   const reportMarkdown = markdown(report);
   await writeFile(path.join(options.outputDir, "report.md"), reportMarkdown);
   await new Promise((resolve) => process.stdout.write(

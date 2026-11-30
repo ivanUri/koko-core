@@ -1,0 +1,2 @@
+# Live evidence validation
+Run node --check on modified modules and live crawl with local success, HTTP error, JS error, timeout and crash fixtures. Verify partial stdout preservation, stderr evidence, error grouping and report escaping. Native HTTP status and structured JS stacks remain unavailable in direct fetch; add native diagnostics without mixing stdout. Compare reports across identical URL lists and settings; implement explicit comparison CLI. Treat exports/logs as untrusted and potentially sensitive; do not commit results. No runtime validation performed.
