@@ -26,3 +26,11 @@ This branch is source-only; no build or runtime tests have been executed.
 - V8 startup and legacy cleanup only after profiling.
 
 Do not expand CDP, add major dependencies or build a visual renderer. Batch fixes using independent agents; build and validate centrally, not after each individual error.
+
+## Direct Core benchmark follow-up (source-only)
+- Added bench/suites/direct-core.mjs: deterministic static, dynamic, geometry, churn and shadow fixtures; serialized DOM correctness markers, binary SHA and host metadata.
+- Direct fetch adapter samples child process RSS/VMS/ps CPU every 100 ms; short-lived processes may have no samples. These are sampled per-process values, not aggregate concurrent peak or interval CPU time. Sampling itself can perturb latency.
+- Live crawl exports per-fetch samples; unknown final URL remains null instead of pretending requested URL is final.
+- CODEX TODO P0: run node --check on modified JS, validate direct suite at 1k/10k/100k nodes; check marker serialization and shadow geometry, measure sampler overhead, add opt-out and aggregate concurrent resource sampling. Add regression unit tests and wire sampled metrics into regression gates only for equivalent measurement modes.
+- CODEX TODO P0: implement native phase timings and counters across Zig/Rust ABI, expose them in direct fetch machine-readable diagnostics without contaminating HTML stdout. The current suite measures end-to-end only; no native phase timings implemented yet.
+- CODEX TODO P1: compare direct fetch and CDP using equivalent fixtures, process lifetimes and settle conditions; do not label difference as pure CDP overhead.
