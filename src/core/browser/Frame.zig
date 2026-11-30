@@ -786,6 +786,7 @@ version: usize = 0,
 _pending_loads: u32,
 
 _parent_notified: bool = false,
+_parent_load_released: bool = false,
 _detach_pending: bool = false,
 challenge_detector: Challenge.Detector = .{},
 _active_iframe_sandbox: IFrameSandbox.Flags = .{},
@@ -2203,6 +2204,8 @@ fn detachChildFrameForIframe(self: *Frame, iframe: *IFrame) void {
     iframe._window = null;
     child_frame._detach_pending = true;
     child_frame._parent_notified = true;
+    const release_parent_load = !child_frame._parent_load_released;
+    child_frame._parent_load_released = true;
     // A detached iframe stops being a live browsing context immediately.  Do
     // not wait for the deferred Frame.deinit task: timers, fetch/XHR
     // completions, MessagePort delivery, and observer callbacks can otherwise
@@ -2239,6 +2242,7 @@ fn detachChildFrameForIframe(self: *Frame, iframe: *IFrame) void {
         log.warn(.frame, "defer iframe deinit", .{ .err = err });
         child_frame.deinit();
     };
+    if (release_parent_load) self.pendingLoadCompleted();
 }
 
 fn cancelQueuedNavigation(self: *Frame, child_frame: *Frame) void {
@@ -4360,7 +4364,7 @@ pub fn iframeCompletedLoading(self: *Frame, iframe: *IFrame) void {
     };
 }
 
-fn removePendingIframeLoad(self: *Frame, iframe: *IFrame) void {
+pub fn removePendingIframeLoad(self: *Frame, iframe: *IFrame) void {
     for (&[_]*std.ArrayList(*IFrame){ &self._iframe_load_1, &self._iframe_load_2 }) |list| {
         var i: usize = 0;
         while (i < list.items.len) {
@@ -4410,6 +4414,7 @@ fn scheduleDeferredIframeLoad(self: *Frame, iframe: *IFrame) !void {
         .frame = self,
         .iframe = iframe,
         .child_window = child_window,
+        .loader_id = child_window._frame._loader_id,
         .arena = arena,
         .task_owner = self.js.execution.captureTaskOwner(),
     };
@@ -4424,6 +4429,7 @@ const DeferIframeLoadCallback = struct {
     frame: *Frame,
     iframe: *IFrame,
     child_window: *Window,
+    loader_id: u32,
     arena: Allocator,
     task_owner: @import("../../runtime/RealmLifecycleKernel.zig").TaskOwner,
 
@@ -4441,6 +4447,9 @@ const DeferIframeLoadCallback = struct {
         // this parent-owned delay-0 task is still queued.  A load task belongs
         // to the browsing context it captured, never to the element alone.
         if (self.iframe._window != self.child_window) return null;
+        if (self.child_window._frame._loader_id != self.loader_id) return null;
+        if (self.child_window._frame._queued_navigation != null) return null;
+        if (self.child_window._frame._load_state != .complete) return null;
         if (self.iframe._sync_onload_dispatched) return null;
         self.frame.dispatchIframeLoadNow(&.{self.iframe}, .same_turn) catch |err| {
             log.warn(.js, "iframe onload deferred", .{ .err = err, .url = self.iframe._src });
@@ -4516,15 +4525,18 @@ fn dispatchIframeLoadNow(self: *Frame, iframes: []const *IFrame, comptime when: 
 
     // Count before dispatching user code. Completion belongs to the queued
     // load, not to iframe state after a re-entrant callback returns.
-    var completed: usize = 0;
-    for (batch) |iframe| {
-        if (iframe._window == null) continue;
-        completed += 1;
+    const loaders = try delivery_arena.alloc(u32, batch.len);
+    for (batch, loaders) |iframe, *loader| {
+        loader.* = if (iframe._window) |window| window._frame._loader_id else 0;
     }
 
-    for (batch) |iframe| {
+    for (batch, loaders) |iframe, loader| {
         if (self.js.execution.isTaskOwnerStale(delivery_owner)) break;
-        if (iframe._window == null) continue;
+        const window = iframe._window orelse continue;
+        const child = window._frame;
+        if (child._loader_id != loader or child._queued_navigation != null or child._load_state != .complete or child._parent_load_released) continue;
+        child._parent_load_released = true;
+        defer self.pendingLoadCompleted();
         var invoked_onload = false;
 
         const event = Event.initTrusted(comptime .wrap("load"), .{}, self._page) catch |err| {
@@ -4593,9 +4605,7 @@ fn dispatchIframeLoadNow(self: *Frame, iframes: []const *IFrame, comptime when: 
         self.scheduleDeferredMacrotaskPump(0) catch {};
     }
 
-    for (0..completed) |_| {
-        self.pendingLoadCompleted();
-    }
+
 }
 
 fn dispatchIframeLoad(self: *Frame) !void {
@@ -4613,6 +4623,7 @@ fn dispatchIframeLoad(self: *Frame) !void {
 
 fn pendingLoadCompleted(self: *Frame) void {
     const pending_loads = self._pending_loads;
+    if (pending_loads == 0) return;
     if (pending_loads == 1) {
         self._pending_loads = 0;
         self.documentIsComplete();

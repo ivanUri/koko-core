@@ -737,7 +737,8 @@ fn processFrameNavigation(self: *Session, frame: *Frame, qn: *QueuedNavigation) 
 
     errdefer iframe._window = null;
 
-    const parent_notified = frame._parent_notified;
+    parent.removePendingIframeLoad(iframe);
+    const parent_notified = frame._parent_load_released;
     if (parent_notified) {
         // we already notified the parent that we had loaded
         parent._pending_loads += 1;
