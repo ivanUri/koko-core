@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body>pending</body><script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+const a=new MessageChannel(), b=new MessageChannel();
+a.port1.postMessage("hello",[b.port2]);
+a.port2.onmessage=e=>{
+ if(e.data!=="hello" || e.ports.length!==1) {document.body.textContent="missing transferred port";return;}
+ e.ports[0].postMessage("roundtrip");
+};
+b.port1.onmessage=e=>{if(e.data==="roundtrip")document.body.id="pass";};
+</script>
