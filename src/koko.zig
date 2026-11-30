@@ -176,6 +176,19 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     application_snapshot_emitted = true;
 
     const dump_frame = session.currentFrame() orelse return error.SessionNotAvailable;
+    const challenge = dump_frame.challengeSnapshot();
+    const Provider = @import("core/challenge/Detector.zig").Provider;
+    inline for (std.meta.fields(Provider)) |field| {
+        const bits = challenge.evidence[field.value];
+        if (bits != 0) log.info(.app, "challenge provider observed", .{
+            .provider = field.name,
+            .iframe = (bits & 1) != 0,
+            .script = (bits & 2) != 0,
+            .navigation = (bits & 4) != 0,
+            .blocking_confirmed = false,
+        });
+    }
+
 
     // Observatory needs the hydrated document, not only the original HTTP
     // response body. Keep the normal stdout dump unchanged and optionally
