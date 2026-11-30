@@ -17,6 +17,7 @@ const rules = [_]Rule{
 };
 pub const Detector = struct {
     evidence: [9]u8 = @splat(0),
+    google_interstitial_observed: bool = false,
 
     pub fn observe(self: *Detector, raw: []const u8, source: Source) void {
         const url = std.Uri.parse(raw) catch return;
@@ -34,6 +35,7 @@ pub const Detector = struct {
                 .raw => |v| v,
                 .percent_encoded => |v| v,
             };
+            if (source == .navigation and (std.mem.eql(u8, path, "/sorry") or std.mem.startsWith(u8, path, "/sorry/"))) self.google_interstitial_observed = true;
             if (std.mem.eql(u8, path, "/recaptcha") or std.mem.startsWith(u8, path, "/recaptcha/")) {
                 self.evidence[@intFromEnum(Provider.recaptcha)] |= bit;
             }
@@ -41,6 +43,7 @@ pub const Detector = struct {
     }
 
     pub fn merge(self: *Detector, other: Detector) void {
+        self.google_interstitial_observed = self.google_interstitial_observed or other.google_interstitial_observed;
         for (&self.evidence, other.evidence) |*dst, src| dst.* |= src;
     }
 };
@@ -77,4 +80,16 @@ test "passive detector ignores non-network URLs" {
     detector.observe("javascript:https://hcaptcha.com/widget", .script);
     detector.observe("data:text/html,https://hcaptcha.com/widget", .iframe);
     try std.testing.expectEqual(@as(u8, 0), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
+}
+
+test "Google interstitial is separate passive navigation evidence" {
+    var detector: Detector = .{};
+    detector.observe("https://google.com.example.org/sorry/index", .navigation);
+    detector.observe("https://www.google.com/sorry/index", .script);
+    try std.testing.expect(!detector.google_interstitial_observed);
+    var child: Detector = .{};
+    child.observe("https://www.google.com/sorry/index", .navigation);
+    detector.merge(child);
+    try std.testing.expect(detector.google_interstitial_observed);
+    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@intFromEnum(Provider.recaptcha)]);
 }
