@@ -5572,80 +5572,43 @@ fn loadIframeSrcdoc(self: *Frame, iframe: *IFrame, srcdoc: []const u8) !void {
         return self.scheduleNavigation("about:srcdoc", .{ .reason = .script, .force = true, .iframe_srcdoc = srcdoc }, .{ .iframe = iframe });
     }
 
-    const child: *Frame = blk: {
-        if (iframe._window) |w| break :blk w._frame;
-
-        iframe._executed = true;
-        const new_frame = try self.arena.create(Frame);
-        const frame_id = session.nextFrameId();
-
-        try Frame.init(new_frame, frame_id, self._page, self);
-        errdefer new_frame.deinit();
-
-        self._pending_loads += 1;
-        new_frame.iframe = iframe;
-        iframe._window = new_frame.window;
-        errdefer iframe._window = null;
-
-        try self.child_frames.append(self.arena, new_frame);
-
-        session.notification.dispatch(.frame_child_frame_created, &.{
-            .parent_id = self._frame_id,
-            .frame_id = new_frame._frame_id,
-            .loader_id = new_frame._loader_id,
-            .timestamp = timestamp(.monotonic),
-        });
-
-        break :blk new_frame;
-    };
-
-
-    child.url = "about:srcdoc";
-    child.window._location = try Location.init("about:srcdoc", child);
-    child.base_url = null;
-    child.fallback_base_url = try child.arena.dupeZ(u8, self.base());
-
-    try child.inheritCreatorOrigin(self);
-
-    child._parse_state = .complete;
-
-    if (srcdoc.len == 0) {
-        try child.document.injectBlank(child);
-        child.markRealmReadyForPublication();
-        child.documentIsComplete();
-        return;
+    const child = try self.arena.create(Frame);
+    try Frame.init(child, session.nextFrameId(), self._page, self);
+    errdefer child.deinit();
+    iframe._executed = true;
+    iframe._sync_onload_dispatched = false;
+    iframe._sync_load_queued = false;
+    child.iframe = iframe;
+    iframe._window = child.window;
+    errdefer {
+        iframe._window = null;
+        iframe._executed = false;
     }
-
-    const parse_arena = try child.getArena(.medium, "Frame.srcdoc");
-    defer child.releaseArena(parse_arena);
-
-    var parser = Parser.init(parse_arena, child.document.asNode(), child);
-    parser.parse(srcdoc);
-    if (parser.err) |e| {
-        log.warn(.frame, "iframe srcdoc parse", .{ .err = e.err });
-        if (is_first_load) {
-            self._pending_loads -= 1;
-            iframe._window = null;
+    try self.child_frames.append(self.arena, child);
+    self._pending_loads += 1;
+    errdefer {
+        if (!child._parent_notified) self._pending_loads -= 1;
+        for (self.child_frames.items, 0..) |entry, index| {
+            if (entry == child) {
+                _ = self.child_frames.swapRemove(index);
+                self.child_frames_sorted = false;
+                break;
+            }
         }
-        return error.IFrameLoadError;
     }
-
-    child.markRealmReadyForPublication();
-    child.documentIsComplete();
-
-    if (!is_first_load) return;
-
-    const frames_len = self.child_frames.items.len;
-    if (frames_len == 1) return;
-
-    if (self.child_frames_sorted == false) return;
-
-    const iframe_a = self.child_frames.items[frames_len - 2].iframe.?;
-    const iframe_b = self.child_frames.items[frames_len - 1].iframe.?;
-
-    if (iframe_a.asNode().compareDocumentPosition(iframe_b.asNode()) & 0x04 == 0) {
-        self.child_frames_sorted = false;
-    }
+    self.child_frames_sorted = false;
+    session.notification.dispatch(.frame_child_frame_created, &.{
+        .parent_id = self._frame_id,
+        .frame_id = child._frame_id,
+        .loader_id = child._loader_id,
+        .timestamp = timestamp(.monotonic),
+    });
+    try child.navigate("about:srcdoc", .{
+        .reason = .initialFrameNavigation,
+        .iframe_srcdoc = srcdoc,
+        .prior_origin = self.origin,
+        .referer = if (std.mem.startsWith(u8, self.url, "http")) self.url else null,
+    });
 }
 
 pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
