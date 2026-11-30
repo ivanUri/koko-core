@@ -169,6 +169,11 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
       elapsedMs: performance.now() - started,
       navigationMs: navigation.durationMs,
       navigationAckMs: navigation.navigationAckMs,
+      fetchProcessMs: navigation.fetchProcessMs ?? null,
+      resourceSamples: navigation.resourceSamples ?? null,
+      sampledPeakRssBytes: navigation.sampledPeakRssBytes ?? null,
+      sampledCpuPercent: navigation.sampledCpuPercent ?? null,
+      stateSource: state.stateSource ?? "live-dom",
       httpStatus: navigation.httpStatus,
       responseCountAtReady: navigation.responseCount,
       finalUrl: state.finalUrl,
@@ -257,7 +262,9 @@ function summarize(baseline, launchMs, wallMs, results, snapshots) {
     attempts: results.length,
     successes: successes.length,
     failures: results.length - successes.length,
-    throughputPagesPerSecond: successes.length / (wallMs / 1000),
+    throughputPagesPerSecond: wallMs > 0 ? successes.length / (wallMs / 1000) : null,
+    perFetchSampledPeakRssBytes: describe(successes.map(result => result.sampledPeakRssBytes)),
+    perFetchSampledCpuPercent: describe(successes.map(result => result.sampledCpuPercent)),
     elapsedMs: describe(successes.map((result) => result.elapsedMs)),
     navigationMs: describe(successes.map((result) => result.navigationMs)),
     htmlChars: describe(successes.map((result) => result.htmlChars)),
@@ -343,12 +350,12 @@ async function main() {
     await writeFile(logger.jsonlPath, "");
     try {
       await runtime.launch();
-      sampler = startSampler(runtime.pid);
+      sampler = runtime.pid == null ? null : startSampler(runtime.pid);
       const started = performance.now();
       const results = await crawlConcurrent(runtime, urls, exportDirectory, options, logger);
       await logger.flush();
       const wallMs = performance.now() - started;
-      const snapshots = sampler.stop();
+      const snapshots = sampler?.stop() ?? [];
       sampler = null;
       report.runs.push({
         baseline: factory.id,
