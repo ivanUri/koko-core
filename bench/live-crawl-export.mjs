@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { createAdapterFactories, detectChrome } from "./adapters/index.mjs";
 import { processTreeSnapshot } from "./common/process-tree.mjs";
 import { describe } from "./common/statistics.mjs";
+import { classifyChallenge, summarizeChallenges } from "./common/challenge.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -141,6 +142,7 @@ function startSampler(pid) {
 async function crawlOne({ runtime, url, index, exportDirectory, options }) {
   const started = performance.now();
   let session;
+  let challenge;
   try {
     session = await runtime.newSession();
     const navigation = await session.navigate(url, {
@@ -152,6 +154,7 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
       await new Promise((resolve) => setTimeout(resolve, options.settleMs));
     }
     const state = await session.evaluate(pageStateExpression(), options.timeoutMs);
+    challenge = classifyChallenge({ ...state, httpStatus: navigation.httpStatus });
     if (!state || state.html.length < 100 || state.elementCount < 2) {
       throw new Error(`Document validation failed: ${JSON.stringify(state)}`);
     }
@@ -161,7 +164,6 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
     const file = path.join(exportDirectory, exportName(index, url));
     await writeFile(file, `${state.html}\n`);
     const identity = identityFor(url);
-    const challengePattern = /access denied|security verification|unusual activity|verify (?:that )?you are human|captcha/i;
     return {
       index,
       url,
@@ -187,13 +189,15 @@ async function crawlOne({ runtime, url, index, exportDirectory, options }) {
       exportFile: path.relative(options.outputDir, file),
       expectedIdentity: identity,
       identityPresent: identity === null ? null : state.html.includes(identity),
-      challengeVisible: challengePattern.test(state.visibleText),
+      challengeVisible: challenge.evidence.includes("challenge_text"),
+      challenge,
     };
   } catch (error) {
     return {
       index,
       url,
       success: false,
+      challenge: challenge ?? null,
       elapsedMs: performance.now() - started,
       error: error instanceof Error ? error.message : String(error),
     };
@@ -276,7 +280,8 @@ function summarize(baseline, launchMs, wallMs, results, snapshots) {
     totalExportBytes: successes.reduce((sum, result) => sum + result.exportBytes, 0),
     identityMatches: identities.filter((result) => result.identityPresent).length,
     identityChecks: identities.length,
-    visibleChallenges: successes.filter((result) => result.challengeVisible).length,
+    visibleChallenges: results.filter((result) => result.challengeVisible || result.challenge?.evidence.includes("challenge_text")).length,
+    challenges: summarizeChallenges(results),
   };
 }
 
@@ -387,6 +392,7 @@ async function main() {
     }
   }
 
+  await writeFile(path.join(options.outputDir, "challenges.json"), JSON.stringify(report.runs.map(({baseline,results})=>({baseline,summary:summarizeChallenges(results),sites:results.map(({url,success,challenge})=>({url,success,challenge:challenge??null}))})),null,2)+"\n");
   await writeFile(path.join(options.outputDir, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
   const reportMarkdown = markdown(report);
   await writeFile(path.join(options.outputDir, "report.md"), reportMarkdown);

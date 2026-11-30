@@ -1,0 +1,5 @@
+# Challenge reporting
+Implemented passive serialized markup classification in bench/common/challenge.mjs and live crawl JSON reporting. No challenge solving or interaction.
+Run node --check bench/live-crawl-export.mjs and node --test bench/common/challenge.test.mjs. Validate on local fixtures, including ordinary articles, login widgets, denial responses, missing documents and multiple providers.
+TODO: replace regex markup approximation with structured DOM observations; expose passive iframe/resource observations from native Core as diagnostics, with bounded evidence and no extra requests. Validate provider attribution and false positives. Distinguish unknown coverage from absence. Preserve raw benchmark success and failure counts. Do not infer CAPTCHA subtype or confirmed blocking without evidence. No automated challenge interaction.
+Integrate with other pending PRs carefully: PR #2 also edits bench/live-crawl-export.mjs. Register this folder in consolidated codex-tasks index after merging.
