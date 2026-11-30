@@ -551,8 +551,9 @@ fn httpDoneCallback(ctx: *anyopaque) !void {
         });
     }
 
-    const script_copy = try self._arena.dupe(u8, script);
-    try self.scheduleDeferredFetchedScript(script_copy);
+    // The accumulated script already belongs to the worker arena and no
+    // further HTTP data is appended after completion. Avoid a second copy.
+    try self.scheduleDeferredFetchedScript(script);
 }
 
 fn scheduleDeferredFetchedScript(self: *Worker, script: []const u8) !void {
