@@ -1,0 +1,57 @@
+const std = @import("std");
+
+pub const Provider = enum { recaptcha, cloudflare, hcaptcha, arkose, geetest, datadome, aws_waf, human, tencent };
+pub const Source = enum { iframe, script, navigation };
+const Rule = struct { provider: Provider, domain: []const u8 };
+const rules = [_]Rule{
+    .{ .provider = .recaptcha, .domain = "recaptcha.net" },
+    .{ .provider = .cloudflare, .domain = "challenges.cloudflare.com" },
+    .{ .provider = .hcaptcha, .domain = "hcaptcha.com" },
+    .{ .provider = .arkose, .domain = "arkoselabs.com" },
+    .{ .provider = .arkose, .domain = "funcaptcha.com" },
+    .{ .provider = .geetest, .domain = "geetest.com" },
+    .{ .provider = .datadome, .domain = "captcha-delivery.com" },
+    .{ .provider = .aws_waf, .domain = "awswaf.com" },
+    .{ .provider = .human, .domain = "perimeterx.net" },
+    .{ .provider = .tencent, .domain = "captcha.qq.com" },
+};
+pub const Detector = struct {
+    evidence: [9]u8 = @splat(0),
+
+    pub fn observe(self: *Detector, raw: []const u8, source: Source) void {
+        const url = std.Uri.parse(raw) catch return;
+        if (!std.ascii.eqlIgnoreCase(url.scheme, "https") and !std.ascii.eqlIgnoreCase(url.scheme, "http")) return;
+        const host = switch (url.host orelse return) {
+            .raw => |v| v,
+            .percent_encoded => |v| v,
+        };
+        const bit: u8 = @as(u8, 1) << @as(u3, @intCast(@intFromEnum(source)));
+        for (rules) |rule| {
+            if (domainMatches(host, rule.domain)) self.evidence[@intFromEnum(rule.provider)] |= bit;
+        }
+        if (domainMatches(host, "google.com")) {
+            const path = switch (url.path) { .raw => |v| v, .percent_encoded => |v| v };
+            if (std.mem.startsWith(u8, path, "/recaptcha/")) self.evidence[@intFromEnum(Provider.recaptcha)] |= bit;
+        }
+    }
+
+    pub fn merge(self: *Detector, other: Detector) void {
+        for (&self.evidence, other.evidence) |*dst, src| dst.* |= src;
+    }
+};
+
+fn domainMatches(host: []const u8, domain: []const u8) bool {
+    if (std.ascii.eqlIgnoreCase(host, domain)) return true;
+    if (host.len <= domain.len) return false;
+    const start = host.len - domain.len;
+    return host[start - 1] == '.' and std.ascii.eqlIgnoreCase(host[start..], domain);
+}
+
+test "passive provider evidence is bounded and does not match lookalike hosts" {
+    var detector: Detector = .{};
+    detector.observe("https://hcaptcha.com.example.org/widget", .iframe);
+    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
+    detector.observe("https://newassets.hcaptcha.com/widget", .iframe);
+    detector.observe("https://newassets.hcaptcha.com/script", .script);
+    try std.testing.expectEqual(@as(u8, 3), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
+}
