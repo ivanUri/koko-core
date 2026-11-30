@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
+import { processTreeSnapshot } from "../common/process-tree.mjs";
 import {
   removeTemporaryDirectory,
   temporaryDirectory,
@@ -24,7 +25,9 @@ function documentState(html, url) {
   const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)?.[1] ?? "";
   const text = stripMarkup(html);
   return {
-    finalUrl: url,
+    finalUrl: null,
+    requestedUrl: url,
+    stateSource: "serialized-html-approximation",
     title: stripMarkup(title),
     html,
     textChars: text.length,
@@ -42,6 +45,14 @@ function runFetch(binary, args, { cwd, timeoutMs }) {
       stdio: ["ignore", "pipe", "pipe"],
       detached: false,
     });
+    const started = performance.now();
+    const snapshots = [];
+    const sample = () => {
+      if (!child.pid) return;
+      try { snapshots.push(processTreeSnapshot(child.pid)); } catch { /* short-lived process */ }
+    };
+    const sampler = setInterval(sample, 100);
+    sampler.unref();
     const stdout = [];
     const stderr = [];
     let timedOut = false;
@@ -57,10 +68,12 @@ function runFetch(binary, args, { cwd, timeoutMs }) {
     child.stderr.on("data", (chunk) => stderr.push(chunk));
     child.once("error", (error) => {
       clearTimeout(timer);
+      clearInterval(sampler);
       rejectResult(error);
     });
     child.once("close", (code, signal) => {
       clearTimeout(timer);
+      clearInterval(sampler);
       const diagnostic = Buffer.concat(stderr).toString("utf8").trim();
       if (timedOut) {
         rejectResult(new Error(`Koko core fetch timed out after ${timeoutMs} ms${diagnostic ? `: ${diagnostic.slice(-2000)}` : ""}`));
@@ -70,7 +83,14 @@ function runFetch(binary, args, { cwd, timeoutMs }) {
         rejectResult(new Error(`Koko core fetch exited with ${signal || code}${diagnostic ? `: ${diagnostic.slice(-2000)}` : ""}`));
         return;
       }
-      resolveResult(Buffer.concat(stdout).toString("utf8"));
+      resolveResult({
+        html: Buffer.concat(stdout).toString("utf8"),
+        fetchProcessMs: performance.now() - started,
+        resourceSamples: snapshots.length,
+        sampledPeakRssBytes: snapshots.length ? Math.max(...snapshots.map(s => s.rssBytes)) : null,
+        sampledPeakVirtualMemoryBytes: snapshots.length ? Math.max(...snapshots.map(s => s.virtualMemoryBytes)) : null,
+        sampledCpuPercent: snapshots.length ? snapshots.reduce((sum, s) => sum + s.cpuPercent, 0) / snapshots.length : null,
+      });
     });
   });
 }
@@ -99,10 +119,13 @@ class KokoCoreSession {
       "--log-level", "warn",
       url,
     ];
-    const html = await runFetch(this.adapter.binary, args, {
+    this.state = null;
+    if (this.closed) throw new Error("Koko core session is closed");
+    const result = await runFetch(this.adapter.binary, args, {
       cwd: this.adapter.options.projectRoot,
       timeoutMs: timeoutMs + settleMs + 10_000,
     });
+    const { html, ...resources } = result;
     if (!/<html\b/i.test(html) || !/<\/html\s*>/i.test(html)) {
       throw new Error(`Koko core returned incomplete HTML (${html.length} bytes)`);
     }
@@ -115,7 +138,8 @@ class KokoCoreSession {
       settleMs,
       responseCount: null,
       httpStatus: null,
-      responseUrl: url,
+      responseUrl: null,
+      ...resources,
     };
   }
 
