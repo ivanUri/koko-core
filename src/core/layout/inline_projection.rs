@@ -29,11 +29,38 @@ pub struct ProjectedFragment {
     pub line: NodeId,
 }
 
+/// Owns the synthetic nodes allocated by one successful build.
+/// It must be destroyed on the same tree before replacing the projection.
+/// Do not individually remove or reparent its owned descendants.
+#[must_use]
 #[derive(Debug)]
 pub struct Projection {
     pub container: NodeId,
     pub lines: Vec<NodeId>,
     pub fragments: Vec<ProjectedFragment>,
+    owned_nodes: Vec<NodeId>,
+}
+
+impl Projection {
+    /// Remove only the synthetic nodes from this build, in reverse
+    /// allocation order (fragments, lines, container). Any surrounding
+    /// ordinary block nodes remain owned by their caller.
+    pub fn destroy<T>(&mut self, tree: &mut TaffyTree<T>) -> Result<(), ProjectionError> {
+        while let Some(&node) = self.owned_nodes.last() {
+            if tree.get_node_context(node).is_none() {
+                return Err(ProjectionError::TreeOperation);
+            }
+            tree.remove(node).map_err(|_| ProjectionError::TreeOperation)?;
+            self.owned_nodes.pop();
+        }
+        self.lines.clear();
+        self.fragments.clear();
+        Ok(())
+    }
+
+    pub fn is_destroyed(&self) -> bool {
+        self.owned_nodes.is_empty()
+    }
 }
 
 fn px(value: f64) -> Result<f32, ProjectionError> {
@@ -157,6 +184,7 @@ pub fn build<T: Default>(
             container,
             lines,
             fragments,
+            owned_nodes: std::mem::take(&mut created),
         })
     })();
     if projected.is_err() {
@@ -254,6 +282,47 @@ mod tests {
         assert_eq!(first.location.y, 0.0);
         assert_eq!(second.location.y, 8.0);
         assert_eq!(second.location.x, 25.0);
+    }
+
+    #[test]
+    fn rebuilding_anonymous_subtree_releases_only_owned_nodes() {
+        let mut tree = TaffyTree::<()>::new();
+        let root = tree.new_leaf_with_context(
+            Style {
+                display: Display::Block,
+                size: Size { width: length(100.0), height: taffy::prelude::auto() },
+                ..Style::default()
+            },
+            (),
+        ).unwrap();
+        let following = tree.new_leaf_with_context(
+            Style {
+                display: Display::Block,
+                size: Size { width: length(100.0), height: length(15.0) },
+                ..Style::default()
+            },
+            (),
+        ).unwrap();
+        tree.set_children(root, &[following]).unwrap();
+        let ordinary_count = tree.total_node_count();
+        let strut = Metrics { ascent: 18.0, descent: 6.0 };
+        let items = [
+            item(45.0, 16.0, VerticalAlign::Top),
+            item(35.0, 18.0, VerticalAlign::Top),
+        ];
+        for width in [100.0, 60.0, 100.0] {
+            let mut projection = build(&mut tree, width, strut, &items).unwrap();
+            tree.set_children(root, &[projection.container, following]).unwrap();
+            compute(&mut tree, root, 100.0);
+            assert_eq!(tree.layout(following).unwrap().location.y,
+                if width == 100.0 { 24.0 } else { 48.0 });
+            projection.destroy(&mut tree).unwrap();
+            assert!(projection.is_destroyed());
+            assert_eq!(tree.total_node_count(), ordinary_count);
+            assert_eq!(tree.children(root).unwrap(), vec![following]);
+            compute(&mut tree, root, 100.0);
+            assert_eq!(tree.layout(following).unwrap().location.y, 0.0);
+        }
     }
 
     #[test]
