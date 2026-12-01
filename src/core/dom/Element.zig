@@ -33,6 +33,7 @@ const TextMetrics = @import("../webapi/canvas/TextMetrics.zig");
 const testing = @import("../../testing/testing.zig");
 
 pub const DOMRect = @import("DOMRect.zig");
+const GeometryEngine = @import("../layout/GeometryEngine.zig");
 pub const Svg = @import("../webapi/element/Svg.zig");
 pub const Html = @import("../webapi/element/Html.zig");
 pub const Attribute = @import("../webapi/element/Attribute.zig");
@@ -2502,17 +2503,15 @@ fn getClientHeightInner(self: *Element, frame: *Frame) f64 {
     return 0.0;
 }
 
-pub fn getBoundingClientRect(self: *Element, frame: *Frame) DOMRect {
-    if (self.isHiddenForLayout(frame)) {
-        return .{
-            ._x = 0.0,
-            ._y = 0.0,
-            ._width = 0.0,
-            ._height = 0.0,
-        };
-    }
+/// The DOM API and native inspection share the same value path.
+/// Legacy geometry is explicitly identified; it is not a layout guarantee.
+pub fn readClientGeometry(self: *Element, frame: *Frame) GeometryEngine.Sample {
+    if (self.isHiddenForLayout(frame)) return GeometryEngine.empty(.hidden);
+    return self.readClientGeometryForVisible(frame);
+}
 
-    return self.getBoundingClientRectForVisible(frame);
+pub fn getBoundingClientRect(self: *Element, frame: *Frame) DOMRect {
+    return self.readClientGeometry(frame).rect;
 }
 
 // The internal layout API returns a value for inexpensive geometry arithmetic.
@@ -2525,66 +2524,67 @@ fn getBoundingClientRectForJs(self: *Element, frame: *Frame) !*DOMRect {
 // Some cases need a the BoundingClientRect but have already done the
 // visibility check.
 pub fn getBoundingClientRectForVisible(self: *Element, frame: *Frame) DOMRect {
+    return self.readClientGeometryForVisible(frame).rect;
+}
+
+fn readClientGeometryForVisible(self: *Element, frame: *Frame) GeometryEngine.Sample {
     if (frame.layoutExtensionRequired(self.asNode())) {
-        if (ClientRectsIntelligent.lookup(self, frame)) |golden| {
-            return golden;
-        }
-
-        const pos_kind = layoutPositionKind(self, frame);
-        if (pos_kind == .absolute or pos_kind == .fixed) {
-            return self.getPositionedBoundingClientRect(frame);
-        }
-
-        const dims = self.getElementDimensions(frame);
-        if (dims.width == 0.0 and dims.height == 0.0) {
-            return .{
-                ._x = 0.0,
-                ._y = 0.0,
-                ._width = 0.0,
-                ._height = 0.0,
-            };
-        }
-
+        return .{ .rect = self.legacyClientRect(frame), .source = .legacy_fallback };
+    }
+    if (frame.layoutGeometry(self.asNode())) |geometry| {
         const scroll_x = @as(f64, @floatFromInt(frame.window.getScrollX()));
         const scroll_y = @as(f64, @floatFromInt(frame.window.getScrollY()));
-        const offset = getLayoutOffset(self, frame);
-        const y = calculateDocumentPosition(self.asNode(), frame) + offset.top;
+        const rect = GeometryEngine.documentToClientRect(geometry, scroll_x, scroll_y);
+        return .{ .rect = finalizeClientRect(self, frame, rect), .source = .layout_snapshot };
+    }
+    return GeometryEngine.empty(.no_box);
+}
 
-        if (shadowTreeHost(self.asNode())) |host| {
-            const host_rect = host.getBoundingClientRectForVisible(frame);
-            const local_x = calculateSiblingPosition(self.asNode(), frame) + offset.left;
-            const local_y = calculateDocumentPosition(self.asNode(), frame) + offset.top;
-            return finalizeClientRect(self, frame, .{
-                ._x = host_rect._x + local_x,
-                ._y = host_rect._y + local_y,
-                ._width = dims.width,
-                ._height = dims.height,
-            });
-        }
+// Existing compatibility path, deliberately unchanged. The source tag lets
+// inspection callers distinguish estimates from a projected layout box.
+fn legacyClientRect(self: *Element, frame: *Frame) DOMRect {
+    if (ClientRectsIntelligent.lookup(self, frame)) |golden| {
+        return golden;
+    }
 
+    const pos_kind = layoutPositionKind(self, frame);
+    if (pos_kind == .absolute or pos_kind == .fixed) {
+        return self.getPositionedBoundingClientRect(frame);
+    }
+
+    const dims = self.getElementDimensions(frame);
+    if (dims.width == 0.0 and dims.height == 0.0) {
+        return .{
+            ._x = 0.0,
+            ._y = 0.0,
+            ._width = 0.0,
+            ._height = 0.0,
+        };
+    }
+
+    const scroll_x = @as(f64, @floatFromInt(frame.window.getScrollX()));
+    const scroll_y = @as(f64, @floatFromInt(frame.window.getScrollY()));
+    const offset = getLayoutOffset(self, frame);
+    const y = calculateDocumentPosition(self.asNode(), frame) + offset.top;
+
+    if (shadowTreeHost(self.asNode())) |host| {
+        const host_rect = host.getBoundingClientRectForVisible(frame);
+        const local_x = calculateSiblingPosition(self.asNode(), frame) + offset.left;
+        const local_y = calculateDocumentPosition(self.asNode(), frame) + offset.top;
         return finalizeClientRect(self, frame, .{
-            ._x = offset.left - scroll_x,
-            ._y = y - scroll_y,
+            ._x = host_rect._x + local_x,
+            ._y = host_rect._y + local_y,
             ._width = dims.width,
             ._height = dims.height,
         });
     }
 
-    // Taffy owns the current CSS geometry. Convert its document-space
-    // snapshot into client coordinates here; scrolling and Koko-specific
-    // transforms remain DOM/window responsibilities.
-    if (frame.layoutGeometry(self.asNode())) |geometry| {
-        const scroll_x = @as(f64, @floatFromInt(frame.window.getScrollX()));
-        const scroll_y = @as(f64, @floatFromInt(frame.window.getScrollY()));
-        return finalizeClientRect(self, frame, .{
-            ._x = @as(f64, geometry.x) - scroll_x,
-            ._y = @as(f64, geometry.y) - scroll_y,
-            ._width = @as(f64, geometry.width),
-            ._height = @as(f64, geometry.height),
-        });
-    }
-
-    return .{ ._x = 0.0, ._y = 0.0, ._width = 0.0, ._height = 0.0 };
+    return finalizeClientRect(self, frame, .{
+        ._x = offset.left - scroll_x,
+        ._y = y - scroll_y,
+        ._width = dims.width,
+        ._height = dims.height,
+    });
 }
 
 pub fn getClientRects(self: *Element, frame: *Frame) ![]DOMRect {
