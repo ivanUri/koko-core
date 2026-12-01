@@ -207,6 +207,10 @@ impl Engine {
             // Expose the CSS Text values used by the computed-style bridge.
             stylo_static_prefs::set_pref!("layout.css.hyphens.enabled", true);
             stylo_static_prefs::set_pref!("layout.css.text-wrap-style.balance.enabled", true);
+            // Expose actual cascaded writing-mode values, including inherited
+            // vertical modes. This enables CSS parsing/CSSOM, not vertical
+            // layout support in the downstream layout engine.
+            stylo_static_prefs::set_pref!("layout.css.writing-mode.enabled", true);
             // Level 4 selectors are implemented by Stylo's selector parser and
             // matcher. Keep the feature gates enabled at the engine boundary so
             // callers do not need a second selector implementation in Zig.
@@ -1636,6 +1640,34 @@ mod tests {
             ],
         );
         assert_computed_properties("div { grid-area: named }", 2, &[("grid-area", "named")]);
+    }
+
+    #[test]
+    fn serializes_writing_mode_and_vertical_align() {
+        assert_computed_properties("", 2, &[
+            ("writing-mode", "horizontal-tb"),
+            ("vertical-align", "baseline"),
+        ]);
+        assert_computed_properties(
+            "main { writing-mode: vertical-rl; } div { vertical-align: middle; }",
+            2,
+            &[("writing-mode", "vertical-rl"), ("vertical-align", "middle")],
+        );
+        assert_computed_properties(
+            "main { writing-mode: vertical-rl; } div { writing-mode: vertical-lr; vertical-align: bottom; }",
+            2,
+            &[("writing-mode", "vertical-lr"), ("vertical-align", "bottom")],
+        );
+        assert_computed_properties(
+            "main { writing-mode: vertical-lr; vertical-align: top; } div { writing-mode: horizontal-tb; }",
+            2,
+            &[("writing-mode", "horizontal-tb"), ("vertical-align", "baseline")],
+        );
+        assert_computed_properties(
+            "main { font-size: 10px; } div { vertical-align: 2em; }",
+            2,
+            &[("vertical-align", "20px")],
+        );
     }
 
     #[test]
