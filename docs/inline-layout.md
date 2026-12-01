@@ -179,3 +179,33 @@ the original geometry and CSSOM fields; allowing mismatches only
 changes the runner's mismatch exit status, not its recorded verdict.
 No trace is emitted by default. Native compilation and end-to-end
 execution of this diagnostic change have not yet been verified.
+
+## Lifecycle hardening
+
+The canonical Taffy tree is now the single authority for child order
+and typed box styles. The redundant per-node copies of children and
+Style have been removed. Child replacements compare against current
+tree topology, including changes made through append and free.
+Node deletion retains the handle until the tree operation succeeds.
+
+A separate style confirmation flag distinguishes a successful canonical
+style projection from the legacy fallback state after an unsupported
+mapping. Recovery to a supported style performs a real update rather
+than skipping against an earlier accepted value. The old fallback box
+data has not been removed: a complete unsupported-box policy is still
+needed to prevent stale geometry from influencing surrounding flow.
+
+Regression tests:
+```sh
+cargo test --manifest-path src/core/layout/Cargo.toml topology_replacement_observes_append_and_free
+cargo test --manifest-path src/core/layout/Cargo.toml rejected_box_style_cannot_be_counted_as_confirmed_on_recovery
+cargo test --manifest-path src/core/layout/Cargo.toml serializes_writing_mode_and_vertical_align
+cargo test --manifest-path src/core/layout/Cargo.toml --lib
+```
+
+The experimental full-tree inline projection remains in place. This
+change reduces duplicated per-node storage, but does not eliminate the
+full-tree clone or establish a performance improvement by measurement.
+Formatting-plan integration, complete unsupported-style propagation,
+incremental projection ownership, and expanded CSS eligibility remain
+open architecture work. No new native test results are claimed.
