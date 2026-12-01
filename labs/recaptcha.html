@@ -1,34 +1,93 @@
 <!doctype html>
 <html lang="vi">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Koko Lab — reCAPTCHA v2</title>
-<style>
-body{font:16px system-ui,sans-serif;background:#f3f5f8;color:#172033;margin:0;padding:40px 16px}main{max-width:520px;margin:auto;background:white;border:1px solid #dce2ea;border-radius:16px;padding:28px}h1{font-size:24px}p{line-height:1.6}output{display:block;background:#f3f5f8;padding:12px;border-radius:8px;margin-top:20px;overflow-wrap:anywhere}button{margin-top:16px;padding:10px 16px}
-main[data-state="verified"]{border-color:#16803d;background:#f0fdf4}main[data-state="verified"] output{background:#dcfce7;color:#166534}#success-message{color:#166534;font-weight:600}
-</style>
-<script>
-function status(value, state = value){
-  document.getElementById('status').textContent=value;
-  document.querySelector('main').setAttribute('data-state',state);
-  document.getElementById('success-message').hidden=state !== 'verified';
-}
-function onVerified(){status('verified: test callback received', 'verified');}
-function onExpired(){status('expired');}
-function onError(){status('widget error');}
-function onReady(){status('ready');}
-</script>
-<script src="https://www.google.com/recaptcha/api.js?onload=onReady" async defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Koko Lab — reCAPTCHA v2</title>
+    <style>
+        body {
+            font: 16px system-ui, sans-serif;
+            background: #f3f5f8;
+            color: #172033;
+            margin: 0;
+            padding: 40px 16px
+        }
+
+        main {
+            max-width: 520px;
+            margin: auto;
+            background: white;
+            border: 1px solid #dce2ea;
+            border-radius: 16px;
+            padding: 28px
+        }
+
+        h1 {
+            font-size: 24px
+        }
+
+        p {
+            line-height: 1.6
+        }
+
+        output {
+            display: block;
+            background: #f3f5f8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow-wrap: anywhere
+        }
+
+        button {
+            margin-top: 16px;
+            padding: 10px 16px
+        }
+
+        main[data-state="verified"] {
+            border-color: #16803d;
+            background: #f0fdf4
+        }
+
+        main[data-state="verified"] output {
+            background: #dcfce7;
+            color: #166534
+        }
+
+        #success-message {
+            color: #166534;
+            font-weight: 600
+        }
+    </style>
+    <script>
+        function status(value, state = value) {
+            document.getElementById('status').textContent = value;
+            document.querySelector('main').setAttribute('data-state', state);
+            document.getElementById('success-message').hidden = state !== 'verified';
+        }
+        function onVerified() { status('verified: test callback received', 'verified'); }
+        function onExpired() { status('expired'); }
+        function onError() { status('widget error'); }
+        function onReady() { status('ready'); }
+    </script>
+    <script src="api.js" async defer></script>
 </head>
-<body><main data-state="loading">
-<h1>Koko Lab — reCAPTCHA v2</h1>
-<p>Kiểm thử widget bằng test site key chính thức của Google. Đây không phải cơ chế bảo vệ production.</p>
-<div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onVerified" data-expired-callback="onExpired" data-error-callback="onError"></div>
-<button type="button" onclick="if(window.grecaptcha){grecaptcha.reset();status('reset');}">Reset widget</button>
-<output id="status" aria-live="polite">loading</output>
-<p id="success-message" role="status" hidden>✓ Xác minh test thành công!</p>
-<p>Thao tác xác minh thủ công. Không gửi token tới máy chủ.</p>
-<!-- Policy: Google test widget is independent of the local synthetic fixture. No solver scripts are loaded into this page or its Google frames. -->
-<p><a href="./automation.html" target="_blank" rel="noopener noreferrer">Open Local Automation Lab</a></p>
-</main></body></html>
+
+<body>
+    <main data-state="loading">
+        <h1>Koko Lab — reCAPTCHA v2</h1>
+
+        <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onVerified"
+            data-expired-callback="onExpired" data-error-callback="onError"></div>
+        <button type="button" onclick="if(window.grecaptcha){grecaptcha.reset();status('reset');}">Reset widget</button>
+        <output id="status" aria-live="polite">loading</output>
+        <p id="success-message" role="status" hidden>✓ Xác minh test thành công!</p>
+        <p>Thao tác xác minh thủ công. Không gửi token tới máy chủ.</p>
+        <!-- Policy: Google test widget is independent of the local synthetic fixture. No solver scripts are loaded into this page or its Google frames. -->
+        <p><a href="./automation.html" target="_blank" rel="noopener noreferrer">Open Local Automation Lab</a></p>
+
+    </main>
+</body>
+
+</html>
