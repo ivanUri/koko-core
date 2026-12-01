@@ -43,7 +43,9 @@
             .hash = "N-V-__8AABGOuAC_dhAN07kfoP4dycCFi8Bka4O-tuhriNH8",
         },
         .usrsctp = .{
-            .url = "https://github.com/sctplab/usrsctp/archive/refs/heads/master.tar.gz",
+            // Pin the revision used when this checksum was recorded (2026-10-19).
+            // A moving master archive makes clean CI builds nondeterministic.
+            .url = "https://github.com/sctplab/usrsctp/archive/c625e21950600460cb5c6075616eb1622df2b06a.tar.gz",
             .hash = "N-V-__8AAEcJWAB9yCJ77nhUrvgBRXgNiSncojVvnrocR6BC",
         },
     },
