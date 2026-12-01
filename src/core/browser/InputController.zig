@@ -801,7 +801,6 @@ test "InputController: refines html container to checkbox child" {
     try testing.expect(isActivationTarget(hit.element, frame));
 }
 
-
 test "InputController: local iframe coordinate routing and native click" {
     const frame = try testing.test_session.createPage();
     defer testing.test_session.removePage();
@@ -857,13 +856,13 @@ test "InputController: local iframe coordinate routing and native click" {
     std.debug.print("[iframe-test] child click callback={s}\n", .{clicked});
     try testing.expectEqualStrings("yes", clicked);
     inline for (.{ "data-down", "data-mousedown", "data-up", "data-mouseup" }) |attr| {
-        const observed = target.getAttributeSafe(comptime .wrap(attr)) orelse {
+        const observed = target.getAttributeSafe(.wrap(attr)) orelse {
             std.debug.print("[iframe-test] missing event marker {s}\n", .{attr});
             return error.ChildPointerEventNotDelivered;
         };
         try testing.expectEqualStrings("yes", observed);
     }
-    try testing.expect(host.getAttributeSafe(comptime .wrap("data-parent-clicked")) == null);
+    try testing.expect(host.getAttributeSafe(.wrap("data-parent-clicked")) == null);
 }
 
 test "InputController: local iframe nested coordinate routing" {

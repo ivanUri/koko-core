@@ -9037,7 +9037,10 @@ pub fn frameId(self: *const Frame) u32 {
     return self._frame_id;
 }
 
-pub fn hitTestForInput(self: *Frame, x: f64, y: f64) !?InputHit {
+// This path can recurse through nested iframe hit testing. Keep the public
+// boundary explicit so Zig does not try to infer a recursive error set from
+// hitTestForInput -> inputHitInChild -> hitTestForInput.
+pub fn hitTestForInput(self: *Frame, x: f64, y: f64) anyerror!?InputHit {
     const target = (try self.window._document.elementFromPoint(x, y, self)) orelse return null;
     return try resolveInputHit(target, x, y, self);
 }
