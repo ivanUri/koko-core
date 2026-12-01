@@ -759,10 +759,10 @@ pub fn waitForSelectorDeep(self: *Runner, selector: []const u8, timeout_ms: u32)
         if (elapsed >= timeout_ms) return error.Timeout;
         const remaining: u32 = timeout_ms - @as(u32, @intCast(elapsed));
         switch (try self.tick(.{ .ms = @min(remaining, 50) })) {
-            .done => Timer.sleepNanoseconds(std.time.ns_per_ms * @min(remaining, 5)),
+            .done => Timer.sleepNanoseconds(std.time.ns_per_ms * @as(u64, @min(remaining, 5))),
             .ok => |recommended_sleep_ms| {
                 if (recommended_sleep_ms > 0)
-                    Timer.sleepNanoseconds(std.time.ns_per_ms * @min(recommended_sleep_ms, remaining));
+                    Timer.sleepNanoseconds(std.time.ns_per_ms * @as(u64, @min(recommended_sleep_ms, remaining)));
             },
         }
     }
