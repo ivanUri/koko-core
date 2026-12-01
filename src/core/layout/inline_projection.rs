@@ -95,7 +95,7 @@ pub fn build<T: Default>(
                 box_sizing: BoxSizing::BorderBox,
                 size: Size {
                     width: length(width),
-                    ..Style::default().size
+                    height: taffy::prelude::auto()
                 },
                 ..Style::default()
             },
@@ -223,7 +223,7 @@ mod tests {
         let root = tree.new_leaf_with_context(
             Style {
                 display: Display::Block,
-                size: Size { width: length(100.0), ..Style::default().size },
+                size: Size { width: length(100.0), height: taffy::prelude::auto() },
                 ..Style::default()
             },
             (),
