@@ -203,7 +203,7 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         // rendered export, but they are not part of document HTML and can
         // make large SPA pages appear substantially larger than their DOM.
         var dom_snapshot_opts = opts.dump;
-        dom_snapshot_opts.include_cssom_snapshot = false;
+        dom_snapshot_opts.include_cssom_snapshot = opts.dump.frame_srcdoc;
         dom_snapshot_opts.shadow = .skip;
         try dump.root(dump_frame.document, dom_snapshot_opts, &file_writer.interface, dump_frame);
         try file_writer.interface.flush();
