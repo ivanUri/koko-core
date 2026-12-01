@@ -11,9 +11,13 @@ node scripts/koko-pool.mjs \
   --output-dir exports/pool
 ```
 
-Each slot runs one child at a time. Jobs receive a separate
+Each invocation creates a unique run directory, including under a supplied
+`--profile-root`. Each slot runs one child at a time. Jobs receive a separate
 `worker-N/job-M` profile and SQLite path, so cookies, local storage and the
-database are not shared accidentally. A hard timeout sends `SIGTERM`, then
+database are not shared across one-shot jobs or invocations. Default output
+is kept outside the temporary profile directory and survives cleanup.
+`--keep-profiles` retains the run directory. Explicit reuse-session mode
+still intentionally shares state within a slot. A hard timeout sends `SIGTERM`, then
 `SIGKILL` after the configured grace periods. Results remain in input order;
 the command exits non-zero if any job fails.
 

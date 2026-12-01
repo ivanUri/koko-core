@@ -282,9 +282,13 @@ export async function runPool(urls, input = {}) {
   // practice: at most `concurrency` children are live and no unbounded list
   // of child processes is created. `queueLimit` remains a public admission
   // knob for callers that stream jobs into a future producer API.
-  const ownsRoot = !options.profileRoot;
-  const root = options.profileRoot || await fs.mkdtemp(path.join(os.tmpdir(), "koko-pool-"));
-  const outputDir = options.outputDir || path.join(root, "output");
+  // A caller-supplied profile root is a parent, never a reused browser
+  // profile. Two concurrent or repeated invocations must not share storage.
+  const parent = options.profileRoot || os.tmpdir();
+  await fs.mkdir(parent, { recursive: true });
+  const root = await fs.mkdtemp(path.join(parent, "koko-pool-"));
+  // Output must outlive profile cleanup, including the default output path.
+  const outputDir = options.outputDir || await fs.mkdtemp(path.join(parent, "koko-output-"));
   await fs.mkdir(outputDir, { recursive: true });
   for (let slot = 0; slot < options.concurrency; slot += 1) await fs.mkdir(path.join(root, `worker-${slot + 1}`), { recursive: true });
   const results = new Array(urls.length);
@@ -310,9 +314,16 @@ export async function runPool(urls, input = {}) {
     }
   }
   const startedAt = Date.now();
-  await Promise.all(Array.from({ length: Math.min(options.concurrency, urls.length) }, (_, slot) => worker(slot)));
-  if (ownsRoot && !options.keepProfiles) await fs.rm(root, { recursive: true, force: true });
-  return { results, elapsedMs: Date.now() - startedAt, profileRoot: options.keepProfiles ? root : null, outputDir };
+  try {
+    // Await every worker even if a peer fails; never delete profile files
+    // while another slot is still running.
+    const completed = await Promise.allSettled(Array.from({ length: Math.min(options.concurrency, urls.length) }, (_, slot) => worker(slot)));
+    const failure = completed.find(result => result.status === "rejected");
+    if (failure) throw failure.reason;
+    return { results, elapsedMs: Date.now() - startedAt, profileRoot: options.keepProfiles ? root : null, outputDir };
+  } finally {
+    if (!options.keepProfiles) await fs.rm(root, { recursive: true, force: true });
+  }
 }
 
 export function usage() {

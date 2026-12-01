@@ -40,3 +40,22 @@ test("pool isolates slots, preserves result order, and enforces timeout", async 
   assert.notEqual(result.results[0].slot, result.results[1].slot);
   await fs.rm(root, { recursive: true, force: true });
 });
+
+test("repeated invocations under the same profile parent do not share storage", async () => {
+  const parent = await fs.mkdtemp(path.join(os.tmpdir(), "koko-pool-isolation-"));
+  try {
+    const options = {binary:process.execPath,binaryArgs:[FIXTURE],profileRoot:parent,keepProfiles:true,timeoutMs:3000};
+    const a = await runPool(["https://fixture.test/ok"],options);
+    const b = await runPool(["https://fixture.test/ok"],options);
+    assert.equal(a.results[0].ok,true);
+    assert.equal(b.results[0].ok,true);
+    assert.notEqual(a.profileRoot,b.profileRoot);
+    assert.notEqual(a.outputDir,b.outputDir);
+    await fs.access(path.join(a.profileRoot,"worker-1","job-1"));
+    await fs.access(path.join(b.profileRoot,"worker-1","job-1"));
+    const cleaned = await runPool(["https://fixture.test/ok"],{...options,keepProfiles:false});
+    assert.equal(cleaned.profileRoot,null);
+    await fs.access(cleaned.outputDir);
+    await fs.access(cleaned.results[0].output);
+  } finally { await fs.rm(parent,{recursive:true,force:true}); }
+});
