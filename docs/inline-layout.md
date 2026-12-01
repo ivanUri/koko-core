@@ -49,3 +49,33 @@ cargo test --manifest-path src/core/layout/Cargo.toml inline_layout::tests
   to change until integration is complete.
 
 This module is a foundation, not a claim of full CSS inline conformance.
+
+## Phase 2: experimental Taffy projection
+
+`src/core/layout/inline_projection.rs` consumes the line assembler's
+premeasured fragments and creates an independent formatting subtree:
+an auto-height block containing anonymous, fixed-height line boxes.
+Each line contains synthetic, non-shrinking outer fragment boxes.
+The line sizes participate in Taffy's normal block flow. No published
+DOM rectangle is rewritten.
+
+Run the integration tests:
+
+```sh
+cargo test --manifest-path src/core/layout/Cargo.toml inline_projection::tests
+```
+
+The tests exercise wrapping, the following block's flow position,
+vertical alignment, and rejection of unrepresentable sizes without
+allocating nodes. They have not yet been executed against the pinned
+Taffy dependency.
+
+The bridge is registered in the layout crate, but is not called from
+the live DOM layout path. It neither accepts DOM handles nor returns
+action coordinates. The remaining live-layout work requires a
+formatting tree ownership model distinct from DOM handles, accurate
+CSS eligibility and inherited text metrics, and invalidation across
+style/tree changes. In particular, the existing style projection
+does not yet model inline-block participation in mixed inline/block
+formatting contexts. Do not mark the browser differential case as
+fixed until an end-to-end run actually passes.
