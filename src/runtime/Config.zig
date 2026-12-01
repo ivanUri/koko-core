@@ -278,6 +278,7 @@ const Commands = cli.Builder(.{
             .{ .name = "click_selector", .type = ?[:0]const u8 },
             .{ .name = "wait_selector_deep", .type = ?[:0]const u8 },
             .{ .name = "click_selector_deep", .type = ?[:0]const u8 },
+            .{ .name = "action_settle_ms", .type = u32, .default = 500 },
             .{ .name = "click_offset_x", .type = u16, .default = 28 },
             .{ .name = "click_offset_y", .type = ?u16 },
             .{ .name = "terminate_ms", .type = ?u32 },
@@ -1343,6 +1344,10 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\--click-selector-deep
         \\                Native center click on a visible selector match in an accessible frame.
         \\                Fails if the center hit does not match. Does not use click offsets.
+        \\
+        \\--action-settle-ms
+        \\                Bounded event-loop observation after a click (default 500 ms).
+        \\                Not a guarantee of application completion; use --wait-script if needed.
         \\
         \\--click-offset-x
         \\                X offset from the element's left edge. Defaults to 28.
