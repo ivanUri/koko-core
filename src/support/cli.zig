@@ -319,6 +319,10 @@ pub fn Builder(comptime commands: anytype) type {
                 "--with_frames",
                 "--frame-srcdoc",
                 "--frame_srcdoc",
+                "--wait-selector-deep",
+                "--wait_selector_deep",
+                "--click-selector-deep",
+                "--click_selector_deep",
             }) |heuristic| {
                 if (std.mem.eql(u8, cmd_str, heuristic)) {
                     return .fetch;
