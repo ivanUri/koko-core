@@ -956,7 +956,8 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     if (self._style_engine_active) self.endStyleDocumentLifecycle();
 
     self._style_engine_generation +%= 1;
-    self._legacy_layout_revision.invalidate();    _ = self._layout_engine.reset();
+    self._legacy_layout_revision.invalidate();
+    _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
     self._layout_child_snapshots.clearRetainingCapacity();
     self._layout_child_snapshot_storage.clearRetainingCapacity();
@@ -987,7 +988,8 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
 fn endStyleDocumentLifecycle(self: *Frame) void {
     const document = self._style_engine_document orelse {
         self._style_engine_active = false;
-        self._legacy_layout_revision.invalidate();        _ = self._layout_engine.reset();
+        self._legacy_layout_revision.invalidate();
+        _ = self._layout_engine.reset();
         self._layout_node_handles.clearRetainingCapacity();
         self._layout_child_snapshots.clearRetainingCapacity();
         self._layout_child_snapshot_storage.clearRetainingCapacity();
@@ -1010,7 +1012,8 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     if (self._style_engine_hooks) |hooks| {
         hooks.document_detached(hooks.context, document, generation);
     }
-    self._legacy_layout_revision.invalidate();    _ = self._layout_engine.reset();
+    self._legacy_layout_revision.invalidate();
+    _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
     self._layout_child_snapshots.clearRetainingCapacity();
     self._layout_child_snapshot_storage.clearRetainingCapacity();
