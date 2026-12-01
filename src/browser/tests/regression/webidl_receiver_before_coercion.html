@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  let conversions = 0;
+  const name = { toString() { conversions++; return "data-value"; } };
+  let rejected = false;
+  try {
+    Element.prototype.setAttribute.call({}, name, "x");
+  } catch (error) {
+    rejected = error instanceof TypeError;
+  }
+  if (!rejected || conversions !== 0) {
+    throw new Error("Invalid receiver must reject before argument coercion");
+  }
+  const element = document.createElement("div");
+  element.setAttribute(name, "x");
+  if (conversions !== 1 || element.getAttribute("data-value") !== "x") {
+    throw new Error("Valid receiver must still coerce the argument once");
+  }
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error);
+  document.body.id = "fail";
+}
+</script>

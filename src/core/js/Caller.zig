@@ -917,15 +917,15 @@ pub const Function = struct {
         hs.initWithIsolateHandle(v8_isolate);
         defer hs.deinit();
 
-        var cache_state: CacheState = undefined;
+        var cache_state: ?CacheState = null;
         if (comptime opts.cache) |cache| {
             // This API is a bit weird. On
             if (respondFromCache(cache, ctx, v8_context, info, &cache_state)) {
                 // Value was fetched from the cache and returned already
                 return;
-            } else {
-                // Cache miss: cache_state will have been populated
             }
+            // A miss may have no valid storage on this receiver. In that
+            // case perform the native call without saving a cached value.
         }
 
         var caller: Caller = undefined;
@@ -942,7 +942,7 @@ pub const Function = struct {
         };
 
         if (comptime opts.cache) |cache| {
-            cache_state.save(cache, js_value);
+            if (cache_state) |state| state.save(cache, js_value);
         }
     }
 
@@ -973,8 +973,11 @@ pub const Function = struct {
             args = try getArgs(F, 1, local, info);
             @field(args, "0") = @ptrCast(@alignCast(info.getData() orelse unreachable));
         } else {
+            // WebIDL brand checking precedes argument conversion: coercion
+            // can execute arbitrary JavaScript (toString/valueOf).
+            const receiver = try TaggedOpaque.fromJS(*T, info.getThis());
             args = try getArgs(F, 1, local, info);
-            @field(args, "0") = try TaggedOpaque.fromJS(*T, info.getThis());
+            @field(args, "0") = receiver;
         }
         const res = @call(.auto, func, args);
         const js_value = try local.zigValueToJs(res, .{
@@ -998,7 +1001,7 @@ pub const Function = struct {
     // But on miss, it's also setting the `cache_state` with all of the data it
     // got checking the cache, so that, once we get the value from our Zig code,
     // it's quick to store in the v8::Object for subsequent calls.
-    fn respondFromCache(comptime cache: Opts.Caching, ctx: *Context, v8_context: *const v8.Context, info: FunctionCallbackInfo, cache_state: *CacheState) bool {
+    fn respondFromCache(comptime cache: Opts.Caching, ctx: *Context, v8_context: *const v8.Context, info: FunctionCallbackInfo, cache_state: *?CacheState) bool {
         const js_this = info.getThis();
         const return_value = info.getReturnValue();
 
@@ -1009,9 +1012,8 @@ pub const Function = struct {
                 // the receiver doesn't have expected internal fields (e.g., global
                 // proxy vs global object, cross-context scenarios).
                 if (v8.v8__Object__InternalFieldCount(js_this) <= idx) {
-                    if (comptime IS_DEBUG) {
-                        std.debug.assert(false);
-                    }
+                    // Cache storage is optional, not a condition for calling
+                    // the underlying binding. Never save an uninitialized state.
                     return false;
                 }
 
