@@ -195,6 +195,15 @@ pub fn pumpFor(self: *Runner, ms: u32) !void {
     }
 }
 
+/// Service queued document work after an input action before the caller reads
+/// or serializes DOM. This is a bounded observation window, not a guarantee
+/// that arbitrary asynchronous application work has completed. Callers with
+/// a known completion condition should use waitForScript afterwards.
+pub fn settleAfterAction(self: *Runner, ms: u32) !void {
+    try self.pumpFor(ms);
+    if (self.session.browser.isHostTerminationRequested()) return error.HostTerminationRequested;
+}
+
 /// Progressively expand viewport-driven lazy content. This models a user
 /// scrolling in bounded increments, allowing scroll listeners, Intersection-
 /// Observer callbacks, timers and network responses to run between steps.
