@@ -22,7 +22,13 @@ jobs:
         with:
           version: 0.16.0
       - name: Check formatting
-        run: zig fmt --check src build.zig build.zig.zon
+        run: |
+          if ! zig fmt --check src build.zig build.zig.zon; then
+            zig fmt src build.zig build.zig.zon
+            echo '--- Suggested formatting patch (not committed) ---'
+            git diff --no-ext-diff -- src build.zig build.zig.zon
+            exit 1
+          fi
 
   check-and-test:
     name: Check and test (macOS arm64)
