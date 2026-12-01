@@ -1150,6 +1150,26 @@ fn appendLayoutProperties(
             self.call_arena.dupe(u8, output[0..result.bytes_written]) catch return .internal_error;
         properties.append(self.call_arena, .{ .name = name, .value = value }) catch return .internal_error;
     }
+    // Optional formatting-context inputs. Missing values disable the narrow
+    // inline projection without breaking the existing block/flex/grid path.
+    const display = properties.items[0].value;
+    if (std.mem.eql(u8, display, "block") or
+        std.mem.eql(u8, display, "block flow") or
+        std.mem.eql(u8, display, "inline-block") or
+        std.mem.eql(u8, display, "inline flow-root"))
+    {
+        const inline_names = [_][]const u8{
+            "float", "writing-mode", "direction", "text-align",
+            "white-space", "line-height", "vertical-align",
+        };
+        for (inline_names) |name| {
+            const output = self._layout_property_buffer[0..];
+            const result = self._style_engine.layoutProperty(node_id, name, output);
+            if (!result.isOk()) continue;
+            const value = self.call_arena.dupe(u8, output[0..result.bytes_written]) catch return .internal_error;
+            properties.append(self.call_arena, .{ .name = name, .value = value }) catch return .internal_error;
+        }
+    }
     return .ok;
 }
 
@@ -1226,6 +1246,7 @@ fn buildLayoutNode(
                 var properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
                 const property_status = self.appendLayoutProperties(node, &properties);
                 if (property_status == .unsupported) {
+                    if (self._layout_engine.clearInlineCandidate(handle) != .ok) return null;
                     _ = self._layout_projected_style_revisions.remove(node);
                     self.clearLayoutProjectionRetry(node);
                     self.markLayoutExtension(node);
@@ -1464,7 +1485,13 @@ pub fn layoutGeometry(self: *Frame, node: *Node) ?LayoutGeometryAbi {
 /// authoritative for every node that has a successful style projection.
 pub fn layoutExtensionRequired(self: *Frame, node: *Node) bool {
     if (!self.flushLayout()) return true;
-    return self._layout_extension_nodes.contains(node);
+    if (!self._layout_extension_nodes.contains(node)) return false;
+    // Rust owns the committed formatting tree. A candidate alone is never
+    // sufficient; only a box present in its completed snapshot is supported.
+    if (self._layout_node_handles.get(node)) |handle| {
+        if (self._layout_engine.hasInlineBox(handle)) return false;
+    }
+    return true;
 }
 
 fn styloFrame(user_data: ?*anyopaque) ?*Frame {
