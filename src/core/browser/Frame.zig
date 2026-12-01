@@ -604,6 +604,8 @@ _style_engine_active: bool = false,
 _stylo_prepared_stylesheet_generation: u64 = 0,
 _stylo_adopted_stylesheet_signature: u64 = 0,
 _style_node_sequence: u32 = 1,
+// Monotonic identities for Core selector handles; never a DOM pointer key.
+_selector_node_sequence: u64 = 0,
 _stylo_node_lookup: std.AutoHashMapUnmanaged(u32, *Node) = .empty,
 _registered_properties: std.ArrayListUnmanaged(RegisteredProperty) = .empty,
 _script_manager: ScriptManager,
