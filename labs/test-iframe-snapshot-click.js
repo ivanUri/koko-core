@@ -89,6 +89,12 @@ function attrs(tag) {
   return values;
 }
 
+// Decode one HTML attribute layer for inspection only. The dump is untouched.
+function decodeAttribute(value) {
+  const entities = { amp: '&', quot: '"', lt: '<', gt: '>', '#13': '\r' };
+  return value.replace(/&(amp|quot|lt|gt|#13);/g, (_, name) => entities[name]);
+}
+
 async function main() {
   if (args.includes('--help')) {
     console.log('Usage: node labs/test-iframe-snapshot-click.js [--bin=/path/to/koko]');
@@ -117,7 +123,7 @@ async function main() {
       'fetch', '--wait-until', 'load', '--wait-ms', '10000',
       '--wait-selector', '#captcha-frame', '--click-selector', '#captcha-frame',
       '--click-offset-x', '20', '--click-offset-y', '38',
-      '--wait-script', predicate, '--with-frames', '--dump-html-file', dump,
+      '--wait-script', predicate, '--frame-srcdoc', '--dump-html-file', dump,
       '--terminate-ms', '30000', url,
     ]);
     log('core.exit', exit);
@@ -131,7 +137,10 @@ async function main() {
     check(status && status.get('data-state') === 'clicked' &&
       status.get('data-events') === sequence && status.get('data-target-reached') === 'true',
       'Export does not prove local iframe event delivery');
-    const childStatus = [...html.matchAll(/<div\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.get('id') === 'lab-click-status');
+    const frame = [...html.matchAll(/<iframe\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.get('id') === 'captcha-frame');
+    check(frame && frame.has('srcdoc') && !frame.has('src'), 'Missing embedded frame snapshot; rebuild Core with --frame-srcdoc support');
+    const childHtml = decodeAttribute(frame.get('srcdoc'));
+    const childStatus = [...childHtml.matchAll(/<div\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.get('id') === 'lab-click-status');
     check(childStatus, 'Export is missing the existing child event report');
     const target = childStatus.get('data-target');
     // The checked-in offline fixture reports which element received the click.
