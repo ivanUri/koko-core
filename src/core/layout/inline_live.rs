@@ -74,7 +74,8 @@ fn box_width(snapshot: &PropertySnapshot, content: bool) -> Option<f64> {
     let value = px(snapshot, "width")?;
     let extra = border_padding(snapshot, &["left", "right"])?;
     let size = match (prop(snapshot, "box-sizing")?, content) {
-        ("content-box", true) | ("border-box", false) => value,
+        ("content-box", true) => value,
+        ("border-box", false) => value.max(extra),
         ("content-box", false) => value + extra,
         ("border-box", true) => (value - extra).max(0.0),
         _ => return None,
@@ -131,12 +132,28 @@ pub(super) fn atomic(snapshot: &PropertySnapshot, style: Style) -> Option<Atomic
 /// all contexts that do not meet the narrow contract.
 pub(super) fn build(
     source: &TaffyTree<LayoutNodeContext>,
+    root: NodeId,
     candidates: impl Iterator<Item = NodeId>,
 ) -> Result<Option<ProjectedTree>, ()> {
     let mut groups = Vec::new();
     for node in candidates {
         let Some(context) = source.get_node_context(node) else { continue; };
         let Some(parent) = context.inline_parent.as_ref() else { continue; };
+        // A definite authored width is not necessarily the used width in
+        // flex/grid. Restrict the initial integration to ordinary block
+        // ancestry and reachable contexts in the current compute root.
+        let mut ancestor = node;
+        let mut remaining = source.total_node_count();
+        while ancestor != root && remaining > 0 {
+            let Some(next) = source.parent(ancestor) else { break; };
+            let Some(owner) = source.get_node_context(next) else { break; };
+            if !matches!(owner.formatting_kind, formatting_tree::Kind::Block | formatting_tree::Kind::FlowRoot) {
+                break;
+            }
+            ancestor = next;
+            remaining -= 1;
+        }
+        if ancestor != root { continue; }
         let children = source.children(node).map_err(|_| ())?;
         if children.is_empty() { continue; }
 
