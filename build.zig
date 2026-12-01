@@ -84,9 +84,15 @@ pub fn build(b: *Build) !void {
         const verify = b.addSystemCommand(&.{"node"});
         verify.addFileArg(b.path("scripts/v8-prebuilt-profile.mjs"));
         verify.addArgs(&.{
-            "verify", archive, snapshot_path orelse "-",
-            @tagName(target.result.os.tag), @tagName(target.result.cpu.arch), @tagName(deps_optimize),
-            b.fmt("{}", .{v8_enable_pointer_compression}), b.fmt("{}", .{enable_asan}), b.fmt("{}", .{enable_tsan}),
+            "verify",
+            archive,
+            snapshot_path orelse "-",
+            @tagName(target.result.os.tag),
+            @tagName(target.result.cpu.arch),
+            @tagName(deps_optimize),
+            b.fmt("{}", .{v8_enable_pointer_compression}),
+            b.fmt("{}", .{enable_asan}),
+            b.fmt("{}", .{enable_tsan}),
         });
         opts.step.dependOn(&verify.step);
         deps_step.dependOn(&verify.step);
@@ -286,6 +292,23 @@ fn linkV8(
     deps_step.dependOn(dep.builder.getInstallStep());
 }
 
+const layout_inputs = [_][]const u8{
+    "src/core/layout/Cargo.toml",
+    "src/core/layout/Cargo.lock",
+    "src/core/layout/build.rs",
+    "src/core/layout/lib.rs",
+    "src/core/layout/layout.h",
+    "src/core/html5ever/lib.rs",
+    "src/core/html5ever/sink.rs",
+    "src/core/html5ever/types.rs",
+    "src/core/stylo/lib.rs",
+    "src/core/stylo/dom_adapter.rs",
+    "src/core/stylo/stylist_store.rs",
+    "src/core/stylo/stylo.h",
+    "src/core/stylo/parley_adapter.rs",
+    "src/core/stylo/taffy_mapping.rs",
+};
+
 fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, persistent_cargo: bool) !void {
     const is_debug = deps_optimize == .Debug;
     if (persistent_cargo) {
@@ -297,7 +320,9 @@ fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.Optimize
             if (is_debug) "dev" else "release",
             @tagName(mod.resolved_target.?.result.os.tag),
             @tagName(mod.resolved_target.?.result.cpu.arch),
+            @tagName(mod.resolved_target.?.result.abi),
         });
+        for (layout_inputs) |path| run.addFileInput(b.path(path));
         const archive = run.addOutputFileArg("libkoko_layout.a");
         // Cargo itself validates fingerprints, including compiler changes.
         // Always ask Cargo instead of trusting a stale outer Zig cache hit.
@@ -319,24 +344,7 @@ fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.Optimize
     // Track all Rust bridge inputs so changes invalidate the single combined
     // archive instead of reusing stale output. Keeping these bridges in one
     // Cargo invocation avoids duplicate Rust runtime symbols at final link.
-    for ([_][]const u8{
-        "src/core/layout/Cargo.toml",
-        "src/core/layout/Cargo.lock",
-        "src/core/layout/build.rs",
-        "src/core/layout/lib.rs",
-        "src/core/layout/layout.h",
-        "src/core/html5ever/lib.rs",
-        "src/core/html5ever/sink.rs",
-        "src/core/html5ever/types.rs",
-        "src/core/stylo/lib.rs",
-        "src/core/stylo/dom_adapter.rs",
-        "src/core/stylo/stylist_store.rs",
-        "src/core/stylo/stylo.h",
-        "src/core/stylo/parley_adapter.rs",
-        "src/core/stylo/taffy_mapping.rs",
-    }) |path| {
-        exec_cargo.addFileInput(b.path(path));
-    }
+    for (layout_inputs) |path| exec_cargo.addFileInput(b.path(path));
 
     const out_dir = exec_cargo.addPrefixedOutputDirectoryArg("--target-dir=", "layout");
     const layout_step = b.step("layout", "Install the Taffy and Parley Rust layout bridge (requires cargo)");
