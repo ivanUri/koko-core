@@ -22,6 +22,9 @@ mod taffy_mapping;
 
 pub mod inline_layout;
 
+// Experimental, measured-fragment projection; not part of live DOM geometry.
+pub mod inline_projection;
+
 use std::collections::HashMap;
 use std::mem::size_of;
 use std::panic::{catch_unwind, AssertUnwindSafe};
