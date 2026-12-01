@@ -240,7 +240,8 @@ impl StylistStore {
             | ShorthandId::GridTemplate
             | ShorthandId::Gap
             | ShorthandId::TextWrap
-            | ShorthandId::WhiteSpace => {}
+            | ShorthandId::WhiteSpace
+            | ShorthandId::VerticalAlign => {}
             _ => return Err(StyloStatus::Unsupported),
         }
 
