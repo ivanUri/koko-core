@@ -20,6 +20,8 @@ mod parley_adapter;
 #[path = "../stylo/taffy_mapping.rs"]
 mod taffy_mapping;
 
+pub mod inline_layout;
+
 use std::collections::HashMap;
 use std::mem::size_of;
 use std::panic::{catch_unwind, AssertUnwindSafe};
