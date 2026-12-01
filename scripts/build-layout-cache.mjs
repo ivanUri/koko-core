@@ -4,9 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, copyFileSync, renameSync, rmSync, statSync, existsSync, createReadStream } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve, join } from 'node:path';
-const [manifest, cache, profile, os, arch, output] = process.argv.slice(2);
+const [manifest, cache, profile, os, arch, abi, output] = process.argv.slice(2);
 function fail(message) { console.error('[layout-cache] ' + message); process.exit(1); }
-if (!manifest || !cache || !['dev','release'].includes(profile) || !output) fail('invalid arguments');
+if (!manifest || !cache || !['dev','release'].includes(profile) || !abi || !output) fail('invalid arguments');
 const hostOs = {darwin:'macos',linux:'linux',win32:'windows'}[process.platform];
 const hostArch = {arm64:'aarch64',x64:'x86_64',ia32:'x86',arm:'arm'}[process.arch];
 if (os !== hostOs || arch !== hostArch) fail('persistent Cargo mode currently supports native targets only; use the existing build path for other targets');
@@ -15,6 +15,8 @@ if (rustc.error || rustc.status !== 0) fail('cannot determine Rust compiler host
 const host = rustc.stdout.match(/^host: (\S+)$/m)?.[1];
 if (!host) fail('missing rustc host');
 if (!host.startsWith(arch + '-') || !(os === 'macos' ? host.includes('-apple-darwin') : host.includes('-' + os))) fail('Rust compiler host does not match Zig native target: ' + host);
+if (os === 'linux' && (!/^(gnu|musl)/.test(abi) || !host.includes('-' + abi))) fail('Rust host ABI does not match Zig target ABI: ' + abi + ' vs ' + host);
+if (os === 'windows' && (!['gnu','msvc'].includes(abi) || !host.endsWith('-' + abi))) fail('Rust host ABI does not match Zig target ABI: ' + abi + ' vs ' + host);
 // Different Rust compiler/target/configurations must not overwrite one another.
 // Cargo also fingerprints source, dependencies and build-script inputs.
 const toolchainKey = createHash('sha256').update(JSON.stringify({rustc:rustc.stdout,cargo:process.env.CARGO || 'cargo',rustflags:process.env.RUSTFLAGS || '',encodedFlags:process.env.CARGO_ENCODED_RUSTFLAGS || '',targetFlags:process.env['CARGO_TARGET_' + host.toUpperCase().replaceAll('-','_') + '_RUSTFLAGS'] || ''})).digest('hex').slice(0,20);
