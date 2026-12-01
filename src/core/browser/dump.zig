@@ -511,3 +511,59 @@ fn writeEscapedByte(input: []const u8, index: usize, writer: *std.Io.Writer) ![]
     }
     return input[index + 1 ..];
 }
+
+test "dump: srcdoc captures live nested frames without changing source DOM" {
+    const testing = @import("../../testing/testing.zig");
+    defer testing.reset();
+    const frame = try testing.pageTest("hi.html", .{});
+    defer frame._session.removePage();
+    {
+        var scope: @import("../js/js.zig").Local.Scope = undefined;
+        frame.js.localScope(&scope);
+        defer scope.deinit();
+        try scope.local.eval(
+            \\const host = document.createElement('iframe');
+            \\host.id = 'snapshot-outer';
+            \\host.src = 'about:blank';
+            \\host.srcdoc = '<p id="snapshot-child">original</p>';
+            \\document.body.appendChild(host);
+        , "snapshot-fixture");
+    }
+    var runner = try frame._session.runner(.{});
+    try runner.waitForScript("!!document.getElementById('snapshot-outer').contentDocument?.getElementById('snapshot-child')", 2000);
+    {
+        var scope: @import("../js/js.zig").Local.Scope = undefined;
+        frame.js.localScope(&scope);
+        defer scope.deinit();
+        try scope.local.eval(
+            \\const child = document.getElementById('snapshot-outer').contentDocument;
+            \\child.getElementById('snapshot-child').textContent = 'runtime-child';
+            \\const nested = child.createElement('iframe');
+            \\nested.id = 'snapshot-nested';
+            \\nested.srcdoc = '<p id="snapshot-leaf">nested-content</p>';
+            \\child.body.appendChild(nested);
+        , "snapshot-nested-fixture");
+    }
+    try runner.waitForScript("!!document.getElementById('snapshot-outer').contentDocument?.getElementById('snapshot-nested')?.contentDocument?.getElementById('snapshot-leaf')", 2000);
+
+    var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer output.deinit();
+    try root(frame.document, .{ .frame_srcdoc = true, .strip = .{ .js = true }, .include_cssom_snapshot = false }, &output.writer, frame);
+    const html = output.written();
+    try std.testing.expect(std.mem.indexOf(u8, html, "sandbox=\"\" srcdoc=\"") != null);
+    try std.testing.expect(std.mem.indexOf(u8, html, "src=\"about:blank\"") == null);
+    try std.testing.expect(std.mem.indexOf(u8, html, "runtime-child") != null);
+    try std.testing.expect(std.mem.indexOf(u8, html, "id=&quot;snapshot-nested&quot;") != null);
+    try std.testing.expect(std.mem.indexOf(u8, html, "id=&amp;quot;snapshot-leaf&amp;quot;") != null);
+    try std.testing.expect(std.mem.indexOf(u8, html, "nested-content") != null);
+    // The original runtime attributes and document remain untouched.
+    try runner.waitForScript(
+        \\(() => {
+        \\  const h = document.getElementById('snapshot-outer');
+        \\  return h.getAttribute('src') === 'about:blank' &&
+        \\    h.getAttribute('srcdoc') === '<p id="snapshot-child">original</p>' &&
+        \\    h.contentDocument.getElementById('snapshot-child').textContent === 'runtime-child' &&
+        \\    !h.hasAttribute('sandbox');
+        \\})()
+    , 2000);
+}
