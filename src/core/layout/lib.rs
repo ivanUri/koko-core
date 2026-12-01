@@ -22,6 +22,7 @@ mod taffy_mapping;
 
 pub mod inline_layout;
 pub mod formatting_tree;
+mod inline_live;
 
 // Experimental, measured-fragment projection; not part of live DOM geometry.
 pub mod inline_projection;
@@ -97,6 +98,7 @@ impl taffy_mapping::ComputedStyleSource for PropertySnapshot {
     }
 }
 
+#[derive(Clone)]
 struct LayoutNodeContext {
     /// The last typed style projected into Taffy. Keeping this beside the
     /// node context lets repeated layout flushes avoid reapplying an
@@ -105,6 +107,8 @@ struct LayoutNodeContext {
     text: Option<String>,
     text_style: parley_adapter::TextStyle,
     formatting_kind: formatting_tree::Kind,
+    inline_parent: Option<inline_live::Parent>,
+    inline_atomic: Option<inline_live::Atomic>,
     children: Vec<NodeId>,
 }
 
@@ -257,6 +261,8 @@ impl Default for LayoutNodeContext {
             text: None,
             text_style: parley_adapter::TextStyle::default(),
             formatting_kind: formatting_tree::Kind::Unknown,
+            inline_parent: None,
+            inline_atomic: None,
             children: Vec::new(),
         }
     }
@@ -459,6 +465,7 @@ pub struct LayoutSession {
     text_measure_cache: TextMeasureCache,
     handles: HashMap<u64, NodeId>,
     formatting_revision: formatting_tree::Revision,
+    inline_tree: Option<inline_live::ProjectedTree>,
     next_handle: u64,
     batch_depth: u32,
     layout_ready: bool,
@@ -502,6 +509,7 @@ impl LayoutSession {
             text_measure_cache: TextMeasureCache::new(),
             handles: HashMap::new(),
             formatting_revision: formatting_tree::Revision::default(),
+            inline_tree: None,
             next_handle: 1,
             batch_depth: 0,
             layout_ready: false,
@@ -522,6 +530,7 @@ impl LayoutSession {
 
     fn invalidate(&mut self) {
         self.layout_ready = false;
+        self.inline_tree = None;
         self.formatting_revision.invalidate();
     }
 
@@ -553,8 +562,27 @@ impl LayoutSession {
                 return;
             }
             context.formatting_kind = kind;
+            context.inline_parent = None;
+            context.inline_atomic = None;
             self.invalidate();
         }
+    }
+
+    fn record_inline_candidate(
+        &mut self, node: NodeId, parent: Option<inline_live::Parent>, atomic: Option<inline_live::Atomic>,
+    ) {
+        if let Some(context) = self.tree.get_node_context_mut(node) {
+            if context.inline_parent == parent && context.inline_atomic == atomic {
+                return;
+            }
+            context.inline_parent = parent;
+            context.inline_atomic = atomic;
+            self.invalidate();
+        }
+    }
+
+    fn snapshot_tree(&self) -> &TaffyTree<LayoutNodeContext> {
+        self.inline_tree.as_ref().map(|projected| &projected.tree).unwrap_or(&self.tree)
     }
 
     fn node(&self, handle: u64) -> Result<NodeId, KokoLayoutStatus> {
@@ -1082,7 +1110,7 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
             Ok(node) => node,
             Err(error) => return error,
         };
-        let snapshot = match property_snapshot(properties, count as usize) {
+        let mut snapshot = match property_snapshot(properties, count as usize) {
             Ok(snapshot) => snapshot,
             Err(error) => return error,
         };
@@ -1094,17 +1122,38 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
             snapshot.values.get("position").map(String::as_str).unwrap_or(""),
         );
         session.record_formatting_kind(node, kind);
+        let atomic_candidate = kind == formatting_tree::Kind::AtomicInline;
+        if atomic_candidate {
+            // The inner formatting of an atomic inline box is block flow.
+            // Its outer participation stays in metadata; the canonical
+            // mapper still reports unsupported until a complete inline
+            // context has actually been computed.
+            snapshot.values.insert("display".to_owned(), "block".to_owned());
+        }
         let mapped = match taffy_mapping::LayoutStyle::from_computed(
             &snapshot,
             taffy_mapping::Viewport::new(viewport_width, viewport_height),
         ) {
             Ok(mapped) => mapped,
-            Err(error) => return mapping_status(error),
+            Err(error) => {
+                session.record_inline_candidate(node, None, None);
+                return mapping_status(error);
+            }
         };
         let style = match to_taffy_style(mapped) {
             Ok(style) => style,
-            Err(error) => return error,
+            Err(error) => {
+                session.record_inline_candidate(node, None, None);
+                return error;
+            }
         };
+        if atomic_candidate {
+            let atomic = inline_live::atomic(&snapshot, style);
+            session.record_inline_candidate(node, None, atomic);
+            return KokoLayoutStatus::Unsupported;
+        }
+        let parent = inline_live::parent(&snapshot, kind);
+        session.record_inline_candidate(node, parent, None);
         let next_text_style = text_style_from_snapshot(&snapshot);
         let unchanged = session
             .tree
@@ -1223,6 +1272,8 @@ pub unsafe extern "C" fn koko_layout_node_set_text(
         }
         context.text = Some(value.to_owned());
         context.formatting_kind = formatting_tree::Kind::Text;
+        context.inline_parent = None;
+        context.inline_atomic = None;
         session.text_updates = session.text_updates.wrapping_add(1);
         session.invalidate();
         if session.tree.mark_dirty(node).is_err() {
@@ -1372,12 +1423,28 @@ pub unsafe extern "C" fn koko_layout_compute(
             Ok(node) => node,
             Err(error) => return error,
         };
+        session.layout_ready = false;
+        session.inline_tree = None;
+        // Do not change the canonical DOM-to-Taffy projection. Only a
+        // supported complete context creates an alternate compute tree.
+        let projected = match inline_live::build(
+            &session.tree,
+            root_node,
+            session.handles.values().copied(),
+        ) {
+            Ok(projected) => projected,
+            Err(_) => return KokoLayoutStatus::InternalError,
+        };
+        session.inline_tree = projected;
         session.layout_computations = session.layout_computations.wrapping_add(1);
         let available = Size {
             width: AvailableSpace::Definite(viewport_width),
             height: AvailableSpace::Definite(viewport_height),
         };
-        let tree = &mut session.tree;
+        let tree = match session.inline_tree.as_mut() {
+            Some(projected) => &mut projected.tree,
+            None => &mut session.tree,
+        };
         let font_context = &mut session.font_context;
         let text_layout_context = &mut session.text_layout_context;
         let text_measure_cache = &mut session.text_measure_cache;
@@ -1462,6 +1529,39 @@ pub unsafe extern "C" fn koko_layout_compute(
     })
 }
 
+/// True only after a complete successful inline projection for this node.
+#[no_mangle]
+pub unsafe extern "C" fn koko_layout_has_inline_box(
+    session: *const LayoutSession, handle: u64,
+) -> u8 {
+    if session.is_null() || handle == 0 { return 0; }
+    catch_unwind(AssertUnwindSafe(|| {
+        let session = &*session;
+        if !session.layout_ready { return 0; }
+        let Ok(node) = session.node(handle) else { return 0; };
+        u8::from(session.inline_tree.as_ref().is_some_and(|tree| tree.atomic_nodes.contains(&node)))
+    })).unwrap_or(0)
+}
+
+/// Clear candidate metadata if the caller could not read a complete style
+/// snapshot. Never let an older supported inline projection survive it.
+#[no_mangle]
+pub unsafe extern "C" fn koko_layout_clear_inline_candidate(
+    session: *mut LayoutSession, handle: u64,
+) -> KokoLayoutStatus {
+    if session.is_null() || handle == 0 { return KokoLayoutStatus::InvalidArgument; }
+    status(|| {
+        let session = &mut *session;
+        let node = match session.node(handle) {
+            Ok(node) => node,
+            Err(error) => return error,
+        };
+        session.record_formatting_kind(node, formatting_tree::Kind::Unknown);
+        session.record_inline_candidate(node, None, None);
+        KokoLayoutStatus::Ok
+    })
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn koko_layout_snapshot_batch(
     session: *const LayoutSession,
@@ -1529,17 +1629,30 @@ unsafe fn snapshot_batch(
                 Err(error) => return error,
             }
         }
+        let tree = session.snapshot_tree();
         for (slot, node) in output.iter_mut().zip(node_ids) {
-            let layout = match session.tree.layout(node) {
+            let layout = match tree.layout(node) {
                 Ok(layout) => layout,
                 Err(_) => return KokoLayoutStatus::InternalError,
             };
             let mut value = geometry(layout);
-            if absolute {
-                let (x, y) = match absolute_location(&session.tree, node) {
+            if absolute || session.inline_tree.is_some() {
+                let (mut x, mut y) = match absolute_location(tree, node) {
                     Ok(location) => location,
                     Err(error) => return error,
                 };
+                if !absolute {
+                    // A synthetic line/fragment wrapper is not a DOM
+                    // parent. Preserve the existing local snapshot contract.
+                    if let Some(parent) = session.tree.parent(node) {
+                        let (px, py) = match absolute_location(tree, parent) {
+                            Ok(location) => location,
+                            Err(error) => return error,
+                        };
+                        x -= px;
+                        y -= py;
+                    }
+                }
                 value.x = x;
                 value.y = y;
             }
