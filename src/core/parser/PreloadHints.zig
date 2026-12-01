@@ -38,6 +38,8 @@ const Tag = struct {
     rel: ?[]const u8 = null,
     href: ?[]const u8 = null,
     charset: bool = false,
+    meta_name: bool = false,
+    meta_content: bool = false,
     other: bool = false,
     count: usize = 0,
 };
@@ -60,9 +62,10 @@ fn readTag(html: []const u8, pos: *usize) ?Tag {
             return tag;
         }
         if (html[pos.*] == '/' and pos.* + 1 < html.len and html[pos.* + 1] == '>') {
-            // A slash on non-void HTML elements is ignored by HTML, not an
-            // XML close. Do not speculate across this ambiguous syntax.
-            return null;
+            // Only void elements have unambiguous slash-close syntax.
+            if (!eq(tag.name, "link") and !eq(tag.name, "meta")) return null;
+            pos.* += 2;
+            return tag;
         }
         if (before == pos.*) return null;
         const attr_start = pos.*;
@@ -75,13 +78,28 @@ fn readTag(html: []const u8, pos: *usize) ?Tag {
         skipSpace(html, pos);
         if (pos.* >= html.len) return null;
         const quote = html[pos.*];
-        if (quote != '"' and quote != '\'') return null;
-        pos.* += 1;
-        const value_start = pos.*;
-        while (pos.* < html.len and html[pos.*] != quote) pos.* += 1;
-        if (pos.* == html.len) return null;
-        const value = html[value_start..pos.*];
-        pos.* += 1;
+        const value = if (quote == '"' or quote == '\'') blk: {
+            pos.* += 1;
+            const value_start = pos.*;
+            while (pos.* < html.len and html[pos.*] != quote) pos.* += 1;
+            if (pos.* == html.len) return null;
+            const v = html[value_start..pos.*];
+            pos.* += 1;
+            break :blk v;
+        } else blk: {
+            const value_start = pos.*;
+            while (pos.* < html.len and !space(html[pos.*]) and html[pos.*] != '>') {
+                // In unquoted values a slash belongs to the value, even
+                // immediately before '>'. Reject ambiguous/error syntax.
+                switch (html[pos.*]) {
+                    '"', '\'', '<', '=', '`', 0 => return null,
+                    else => {},
+                }
+                pos.* += 1;
+            }
+            if (value_start == pos.*) return null;
+            break :blk html[value_start..pos.*];
+        };
         tag.count += 1;
         if (eq(attr, "rel")) {
             if (tag.rel != null) return null;
@@ -92,6 +110,12 @@ fn readTag(html: []const u8, pos: *usize) ?Tag {
         } else if (eq(attr, "charset")) {
             if (tag.charset) return null;
             tag.charset = true;
+        } else if (eq(attr, "name")) {
+            if (tag.meta_name) return null;
+            tag.meta_name = true;
+        } else if (eq(attr, "content")) {
+            if (tag.meta_content) return null;
+            tag.meta_content = true;
         } else {
             tag.other = true;
         }
@@ -129,11 +153,23 @@ pub fn discover(input: []const u8) Hints {
     while (result.len < max_hints) {
         skipSpace(html, &pos);
         const next = readTag(html, &pos) orelse break;
-        if (eq(next.name, "meta") and next.charset and next.count == 1) continue;
+        if (eq(next.name, "meta") and !next.other and next.rel == null and next.href == null) {
+            if (next.charset and next.count == 1) continue;
+            if (next.meta_name and next.meta_content and next.count == 2) continue;
+        }
+        if (eq(next.name, "title") and next.count == 0) {
+            // Only a simple title with an exact end tag. Any '<' in the
+            // title body is an ambiguity boundary, not a candidate tag.
+            const end = std.mem.indexOfScalarPos(u8, html, pos, '<') orelse break;
+            const close = "</title>";
+            if (html.len - end < close.len or !eq(html[end..][0..close.len], close)) break;
+            pos = end + close.len;
+            continue;
+        }
         // No speculation across base, meta policy, script, template, comments,
-        // raw text, foreign content, or any unknown parser state.
+        // complex raw text, foreign content, or any unknown parser state.
         if (!eq(next.name, "link")) break;
-        if (next.other or next.charset or next.count != 2) break;
+        if (next.other or next.charset or next.meta_name or next.meta_content or next.count != 2) break;
         const rel = next.rel orelse break;
         const href = next.href orelse break;
         if (!eq(rel, "modulepreload")) break;
@@ -183,4 +219,21 @@ test "prescan: stops at hint budget" {
         try input.appendSlice(std.testing.allocator, tag);
     }
     try std.testing.expectEqual(@as(usize, max_hints), discover(input.items).len);
+}
+
+test "prescan: accepts ordinary metadata and void markup" {
+    const hints = discover("<!doctype html><html lang=en><head><meta charset=utf-8 /><meta name=viewport content=\"width=device-width\"><title>Example &amp; test</TITLE><link rel=modulepreload href=/a.js><link rel=\"modulepreload\" href=\"/b.js\"/>");
+    try std.testing.expectEqual(@as(usize, 2), hints.len);
+    try std.testing.expectEqualStrings("/a.js", hints.items()[0]);
+    try std.testing.expectEqualStrings("/b.js", hints.items()[1]);
+}
+
+test "prescan: metadata policy and malformed raw text stop discovery" {
+    const cases = [_][]const u8{
+        "<head><meta name=x content=y http-equiv=Content-Security-Policy><link rel=modulepreload href=/a.js>",
+        "<head><title>not <link rel=modulepreload href=/a.js></title>",
+        "<head><title/><link rel=modulepreload href=/a.js>",
+        "<head><link rel=modulepreload href=/a.js integrity=abc>",
+    };
+    for (cases) |html| try std.testing.expectEqual(@as(usize, 0), discover(html).len);
 }

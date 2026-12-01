@@ -8,7 +8,8 @@ at most 16 unique, simple explicit modulepreload hints from the start of the
 head. It uses the existing module import map and LoadGuard; it does not execute
 scripts, fetch arbitrary classic scripts/stylesheets, or create a second cache.
 
-Discovery deliberately stops at ambiguous syntax, a base element, a policy
+Discovery supports ordinary charset/name metadata, simple titles and void link tags.
+It deliberately stops at ambiguous syntax, a base element, a policy
 meta tag, executable script, template, or other unsupported head content.
 Cross-origin paths, credentials/integrity attributes, and documents with a
 parsed CSP header or injected script are excluded. The authoritative HTML
