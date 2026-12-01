@@ -195,6 +195,8 @@ fn run(allocator: Allocator, main_arena: Allocator, process_args: std.process.Ar
                 .inject_script = opts.inject_script,
                 .wait_selector = opts.wait_selector,
                 .click_selector = opts.click_selector,
+                .wait_selector_deep = opts.wait_selector_deep,
+                .click_selector_deep = opts.click_selector_deep,
                 .click_offset_x = opts.click_offset_x,
                 .click_offset_y = opts.click_offset_y,
                 .dump_mode = opts.dump,
