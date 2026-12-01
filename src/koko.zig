@@ -4,6 +4,7 @@ pub const Browser = @import("core/browser/Browser.zig");
 pub const Session = @import("core/browser/Session.zig");
 pub const Frame = @import("core/browser/Frame.zig");
 pub const SelectorEngine = @import("core/browser/selector/SelectorEngine.zig");
+pub const ActionResolver = @import("core/browser/selector/ActionResolver.zig");
 pub const LayoutEngine = @import("core/layout/LayoutEngine.zig").LayoutEngine;
 pub const Config = @import("runtime/Config.zig");
 pub const RealmLifecycleKernel = @import("runtime/RealmLifecycleKernel.zig");
@@ -58,6 +59,8 @@ pub const FetchOpts = struct {
     inject_script: ?[:0]const u8 = null,
     wait_selector: ?[:0]const u8 = null,
     click_selector: ?[:0]const u8 = null,
+    wait_selector_deep: ?[:0]const u8 = null,
+    click_selector_deep: ?[:0]const u8 = null,
     click_offset_x: u16 = 28,
     click_offset_y: ?u16 = null,
     dump_mode: ?Config.DumpFormat = null,
@@ -90,6 +93,8 @@ fn writeProgressSnapshot(context: *anyopaque, frame: *Frame) void {
 }
 
 pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !void {
+    if (opts.click_selector != null and opts.click_selector_deep != null) return error.ConflictingClickSelectors;
+    if (opts.wait_selector != null and opts.wait_selector_deep != null) return error.ConflictingWaitSelectors;
     const session = if (browser.session) |*session| session else return error.SessionNotAvailable;
     session.injected_script = opts.inject_script;
     log.debug(.app, "fetch create page", .{ .url = url });
@@ -141,6 +146,15 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         log.debug(.app, "fetch wait selector start", .{ .url = url, .selector = selector, .wait_ms = opts.wait_ms });
         _ = try runner.waitForSelector(selector, opts.wait_ms);
         log.debug(.app, "fetch wait selector done", .{ .url = url, .selector = selector });
+    }
+    if (opts.wait_selector_deep) |selector| {
+        _ = try runner.waitForSelectorDeep(selector, opts.wait_ms);
+    }
+    if (opts.click_selector_deep) |selector| {
+        const handle = try runner.waitForSelectorDeep(selector, opts.wait_ms);
+        const root_frame = session.currentFrame() orelse return error.SessionNotAvailable;
+        try ActionResolver.click(root_frame, handle, .{ .scope = .same_origin_frames });
+        log.info(.app, "fetch core selector action", .{ .frame_id = handle.frame_id, .node_id = handle.node_id });
     }
     if (opts.click_selector) |selector| {
         log.debug(.app, "fetch click start", .{ .url = url, .selector = selector });
