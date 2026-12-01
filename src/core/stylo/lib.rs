@@ -1648,6 +1648,13 @@ mod tests {
             ("writing-mode", "horizontal-tb"),
             ("vertical-align", "baseline"),
         ]);
+        // A shorthand applied to the element itself, rather than inherited
+        // from its parent, must serialize the computed alignment.
+        assert_computed_properties(
+            "div { vertical-align: top; }",
+            2,
+            &[("vertical-align", "top")],
+        );
         assert_computed_properties(
             "main { writing-mode: vertical-rl; } div { vertical-align: middle; }",
             2,
