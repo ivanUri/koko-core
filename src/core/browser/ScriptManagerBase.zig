@@ -1636,9 +1636,8 @@ pub const Script = struct {
             env: *js.Env,
             deadline_ms: u64,
             timeout_ms: u64,
-            mutex: std.Io.Mutex = .init,
-            condition: std.Io.Condition = .init,
-            cancel: bool = false,
+            completed: std.Io.Event = .unset,
+            // Written only by the watchdog thread and read after join.
             fired: bool = false,
         };
 
@@ -1658,23 +1657,18 @@ pub const Script = struct {
 
         fn run(state: *State) void {
             const io = @import("../../support/io.zig").get();
-            {
-                state.mutex.lockUncancelable(io);
-                defer state.mutex.unlock(io);
-                while (!state.cancel) {
-                    const now = datetime.milliTimestamp(.monotonic);
-                    if (now >= state.deadline_ms) break;
-                    const remaining_ns = (state.deadline_ms - now) *| std.time.ns_per_ms;
-                    // Wake promptly on successful script completion. Recheck
-                    // the absolute deadline after a timeout or spurious wake.
-                    state.condition.waitTimeout(io, &state.mutex, .{ .duration = .{
-                        .raw = .fromNanoseconds(remaining_ns),
-                        .clock = .awake,
-                    } }) catch {};
-                }
-                if (state.cancel) return;
-                state.fired = true;
+            while (!state.completed.isSet()) {
+                const now = datetime.milliTimestamp(.monotonic);
+                if (now >= state.deadline_ms) break;
+                // Zig 0.16 supports timed Event waits, not Condition waits.
+                // Event is sticky: completion before wait cannot be lost.
+                state.completed.waitTimeout(io, .{ .duration = .{
+                    .raw = .fromMilliseconds(state.deadline_ms - now),
+                    .clock = .awake,
+                } }) catch {};
             }
+            if (state.completed.isSet()) return;
+            state.fired = true;
             log.warn(.js, "script eval watchdog terminate", .{ .ms = state.timeout_ms });
             state.env.terminate();
         }
@@ -1684,10 +1678,7 @@ pub const Script = struct {
             var fired = false;
             if (self.state) |state| {
                 const io = @import("../../support/io.zig").get();
-                state.mutex.lockUncancelable(io);
-                state.cancel = true;
-                state.condition.signal(io);
-                state.mutex.unlock(io);
+                state.completed.set(io);
             }
             if (self.thread) |t| {
                 t.join();
