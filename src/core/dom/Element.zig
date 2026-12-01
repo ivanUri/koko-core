@@ -3581,7 +3581,7 @@ test "Element: fallback document position tracks live DOM order" {
     }
 
     const item = frame.document.getElementById("position-probe", frame) orelse return error.MissingProbe;
-    const before = calculateDocumentPosition(item.asNode(), frame);
+    const initial_position = calculateDocumentPosition(item.asNode(), frame);
     {
         var scope: js.Local.Scope = undefined;
         frame.js.localScope(&scope);
@@ -3595,12 +3595,12 @@ test "Element: fallback document position tracks live DOM order" {
         , "fallback-position-insert");
     }
     const after_insert = calculateDocumentPosition(item.asNode(), frame);
-    try std.testing.expect(after_insert > before);
+    try std.testing.expect(after_insert > initial_position);
     {
         var scope: js.Local.Scope = undefined;
         frame.js.localScope(&scope);
         defer scope.deinit();
         try scope.local.eval("document.getElementById('position-spacer').remove()", "fallback-position-remove");
     }
-    try std.testing.expectEqual(before, calculateDocumentPosition(item.asNode(), frame));
+    try std.testing.expectEqual(initial_position, calculateDocumentPosition(item.asNode(), frame));
 }
