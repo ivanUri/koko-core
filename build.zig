@@ -34,6 +34,11 @@ const Build = blk: {
 pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const dev = b.option(bool, "dev", "Reuse release native dependencies while developing Zig Core") orelse false;
+    const explicit_deps_optimize = b.option(std.builtin.OptimizeMode, "deps-optimize", "Optimization mode for V8 and native libraries (defaults to Core mode)");
+    const persistent_cargo = b.option(bool, "persistent-cargo", "Reuse a persistent Cargo target directory (requires Node.js)") orelse dev;
+    const test_filter = b.option([]const u8, "test-filter", "Compile and run only tests matching this substring, plus test setup/teardown");
+    const strict_prebuilt = b.option(bool, "strict-prebuilt-v8", "Require a matching hashed V8 ABI manifest for prebuilt archives") orelse false;
 
     const prebuilt_v8_path = b.option([]const u8, "prebuilt_v8_path", "Path to prebuilt libc_v8.a");
     const snapshot_path = b.option([]const u8, "snapshot_path", "Path to v8 snapshot");
@@ -53,6 +58,9 @@ pub fn build(b: *Build) !void {
     const enable_tsan = b.option(bool, "tsan", "Enable Thread Sanitizer") orelse false;
     const enable_asan = b.option(bool, "asan", "Enable Address Sanitizer") orelse false;
     const enable_csan = b.option(std.zig.SanitizeC, "csan", "Enable C Sanitizers");
+    // Keep sanitizer configurations isolated from ordinary release artifacts.
+    const deps_optimize = explicit_deps_optimize orelse if (dev and !enable_tsan and !enable_asan and enable_csan == null) .ReleaseFast else optimize;
+    const deps_step = b.step("deps", "Prepare V8, Rust and native library dependencies without linking Koko");
     const v8_enable_pointer_compression = b.option(
         bool,
         "v8_enable_pointer_compression",
@@ -68,6 +76,14 @@ pub fn build(b: *Build) !void {
     }
     opts.addOption(bool, "v8_enable_pointer_compression", v8_enable_pointer_compression);
     opts.addOption(bool, "v8_missing_shims", v8_missing_shims);
+    if (strict_prebuilt) {
+        const archive = prebuilt_v8_path orelse return error.StrictPrebuiltRequiresArchive;
+        const verify = b.addSystemCommand(&.{"node"});
+        verify.addFileArg(b.path("scripts/v8-prebuilt-profile.mjs"));
+        verify.addArgs(&.{ "verify", archive, snapshot_path orelse "-", @tagName(target.result.os.tag), @tagName(target.result.cpu.arch), @tagName(deps_optimize), b.fmt("{}", .{v8_enable_pointer_compression}), b.fmt("{}", .{enable_asan}), b.fmt("{}", .{enable_tsan}) });
+        opts.step.dependOn(&verify.step);
+        deps_step.dependOn(&verify.step);
+    }
 
     const koko_module = blk: {
         const mod = b.addModule("koko", .{
@@ -93,12 +109,12 @@ pub fn build(b: *Build) !void {
         // Set default behavior
         b.default_step.dependOn(fmt_step);
 
-        try linkV8(b, mod, enable_asan, enable_tsan, v8_enable_pointer_compression, prebuilt_v8_path);
-        try linkCurl(b, mod, enable_tsan);
-        linkZlibModule(b, mod, enable_tsan);
-        try linkLayout(b, mod);
-        try linkWebRtc(b, mod, enable_tsan);
-        try linkNghttp2ForKoko(b, mod, enable_tsan);
+        try linkV8(b, mod, deps_optimize, deps_step, enable_asan, enable_tsan, v8_enable_pointer_compression, prebuilt_v8_path);
+        try linkCurl(b, mod, deps_optimize, deps_step, enable_tsan);
+        linkZlibModule(b, mod, deps_optimize, deps_step, enable_tsan);
+        try linkLayout(b, mod, deps_optimize, deps_step, persistent_cargo);
+        try linkWebRtc(b, mod, deps_optimize, deps_step, enable_tsan);
+        try linkNghttp2ForKoko(b, mod, deps_optimize, deps_step, enable_tsan);
         if (target.result.os.tag == .macos) {
             mod.addSystemFrameworkPath(.{ .cwd_relative = "/System/Library/Frameworks" });
             mod.linkFramework("Foundation", .{});
@@ -122,7 +138,7 @@ pub fn build(b: *Build) !void {
         break :blk mod;
     };
 
-    linkSqlite(b, koko_module, enable_csan, enable_tsan);
+    linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
     linkStbImageWrite(b, koko_module);
 
     // Check compilation
@@ -156,7 +172,10 @@ pub fn build(b: *Build) !void {
                 },
             }),
         });
-        b.installArtifact(exe);
+        const install_exe = b.addInstallArtifact(exe, .{});
+        b.getInstallStep().dependOn(&install_exe.step);
+        const dev_step = b.step("dev", "Build the Koko CLI (use -Ddev=true for shared release dependencies)");
+        dev_step.dependOn(&install_exe.step);
 
         const exe_check = b.addLibrary(.{
             .name = "koko_exe_check",
@@ -223,8 +242,11 @@ pub fn build(b: *Build) !void {
             .root_module = koko_module,
             .use_llvm = true,
             .test_runner = .{ .path = b.path("src/testing/test_runner.zig"), .mode = .simple },
+            // Keep the custom runner lifecycle hooks and anonymous import tests.
+            .filters = if (test_filter) |filter| &.{ filter, "tests:beforeAll", "tests:afterAll", ".test_" } else &.{},
         });
         const run_tests = b.addRunArtifact(tests);
+        if (test_filter) |filter| run_tests.setEnvironmentVariable("TEST_FILTER", filter);
         const test_step = b.step("test", "Run unit tests");
         test_step.dependOn(&run_tests.step);
     }
@@ -233,6 +255,8 @@ pub fn build(b: *Build) !void {
 fn linkV8(
     b: *Build,
     mod: *Build.Module,
+    deps_optimize: std.builtin.OptimizeMode,
+    deps_step: *Build.Step,
     is_asan: bool,
     is_tsan: bool,
     v8_enable_pointer_compression: bool,
@@ -242,7 +266,7 @@ fn linkV8(
 
     const dep = b.dependency("v8", .{
         .target = target,
-        .optimize = mod.optimize.?,
+        .optimize = deps_optimize,
         .is_asan = is_asan,
         .is_tsan = is_tsan,
         .inspector_subtype = false,
@@ -252,10 +276,25 @@ fn linkV8(
         .prebuilt_v8_path = prebuilt_v8_path,
     });
     mod.addImport("v8", dep.module("v8"));
+    deps_step.dependOn(dep.builder.getInstallStep());
 }
 
-fn linkLayout(b: *Build, mod: *Build.Module) !void {
-    const is_debug = if (mod.optimize.? == .Debug) true else false;
+fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, persistent_cargo: bool) !void {
+    const is_debug = deps_optimize == .Debug;
+    if (persistent_cargo) {
+        const run = b.addSystemCommand(&.{"node"});
+        run.addFileArg(b.path("scripts/build-layout-cache.mjs"));
+        run.addArgs(&.{ b.pathFromRoot("src/core/layout/Cargo.toml"), b.pathFromRoot(".koko-cache/cargo-layout"), if (is_debug) "dev" else "release", @tagName(mod.resolved_target.?.result.os.tag), @tagName(mod.resolved_target.?.result.cpu.arch) });
+        const archive = run.addOutputFileArg("libkoko_layout.a");
+        // Cargo itself validates fingerprints, including compiler changes.
+        // Always ask Cargo instead of trusting a stale outer Zig cache hit.
+        run.has_side_effects = true;
+        const layout_step = b.step("layout", "Build the Rust layout bridge with a persistent Cargo cache");
+        layout_step.dependOn(&run.step);
+        deps_step.dependOn(&run.step);
+        mod.addObjectFile(archive);
+        return;
+    }
 
     const exec_cargo = b.addSystemCommand(&.{
         "cargo",                            "build",
@@ -289,18 +328,20 @@ fn linkLayout(b: *Build, mod: *Build.Module) !void {
     const out_dir = exec_cargo.addPrefixedOutputDirectoryArg("--target-dir=", "layout");
     const layout_step = b.step("layout", "Install the Taffy and Parley Rust layout bridge (requires cargo)");
     layout_step.dependOn(&exec_cargo.step);
+    deps_step.dependOn(&exec_cargo.step);
 
     const obj = out_dir.path(b, if (is_debug) "debug" else "release").path(b, "libkoko_layout.a");
     mod.addObjectFile(obj);
 }
 
-fn linkSqlite(b: *Build, mod: *Build.Module, enable_csan: ?std.zig.SanitizeC, is_tsan: bool) void {
+fn linkSqlite(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, enable_csan: ?std.zig.SanitizeC, is_tsan: bool) void {
     const dep = b.dependency("sqlite3", .{
         .target = mod.resolved_target.?,
-        .optimize = mod.optimize.?,
+        .optimize = deps_optimize,
     });
 
     const lib = dep.artifact("sqlite3");
+    deps_step.dependOn(&lib.step);
     lib.root_module.sanitize_c = enable_csan;
     lib.root_module.sanitize_thread = is_tsan;
 
@@ -410,7 +451,7 @@ fn hasCurlImpersonateDylib(b: *Build) bool {
     return fileExists(b, curl_impersonate_macos_dylib);
 }
 
-fn linkCurlImpersonate(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
+fn linkCurlImpersonate(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
     const os = target.result.os.tag;
     const curl_dep = b.dependency("curl", .{});
@@ -435,8 +476,9 @@ fn linkCurlImpersonate(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
             });
             mod.addIncludePath(curl_dep.path("lib"));
 
-            const libidn2 = buildLibidn2(b, target, mod.optimize.?, is_tsan);
+            const libidn2 = buildLibidn2(b, target, deps_optimize, is_tsan);
             mod.linkLibrary(libidn2);
+            deps_step.dependOn(&libidn2.step);
 
             mod.linkSystemLibrary("iconv", .{});
             mod.linkSystemLibrary("icucore", .{});
@@ -467,42 +509,53 @@ fn linkCurlImpersonate(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
             mod.linkSystemLibrary("dl", .{});
             mod.linkSystemLibrary("m", .{});
 
-            const libidn2 = buildLibidn2(b, target, mod.optimize.?, is_tsan);
+            const libidn2 = buildLibidn2(b, target, deps_optimize, is_tsan);
             mod.linkLibrary(libidn2);
+            deps_step.dependOn(&libidn2.step);
         },
         else => return error.CurlImpersonateUnsupportedOs,
     }
 }
 
-fn linkCurl(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
+fn linkCurl(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
 
     // Platform-native curl-impersonate when artifacts exist; macOS path is identical to before.
     if (hasCurlImpersonate(b, target.result.os.tag)) {
-        return linkCurlImpersonate(b, mod, is_tsan);
+        return linkCurlImpersonate(b, mod, deps_optimize, deps_step, is_tsan);
     }
 
-    const curl = buildCurl(b, target, mod.optimize.?, is_tsan);
+    const curl = buildCurl(b, target, deps_optimize, is_tsan);
     mod.linkLibrary(curl);
+    deps_step.dependOn(&curl.step);
 
-    const zlib = buildZlib(b, target, mod.optimize.?, is_tsan);
+    const zlib = buildZlib(b, target, deps_optimize, is_tsan);
     curl.root_module.linkLibrary(zlib);
+    deps_step.dependOn(&zlib.step);
 
-    const brotli = buildBrotli(b, target, mod.optimize.?, is_tsan);
-    for (brotli) |lib| curl.root_module.linkLibrary(lib);
+    const brotli = buildBrotli(b, target, deps_optimize, is_tsan);
+    for (brotli) |lib| {
+        curl.root_module.linkLibrary(lib);
+        deps_step.dependOn(&lib.step);
+    }
 
-    const nghttp2 = buildNghttp2(b, target, mod.optimize.?, is_tsan);
+    const nghttp2 = buildNghttp2(b, target, deps_optimize, is_tsan);
     curl.root_module.linkLibrary(nghttp2);
+    deps_step.dependOn(&nghttp2.step);
 
-    const boringssl = buildBoringSsl(b, target, mod.optimize.?);
-    for (boringssl) |lib| curl.root_module.linkLibrary(lib);
+    const boringssl = buildBoringSsl(b, target, deps_optimize);
+    for (boringssl) |lib| {
+        curl.root_module.linkLibrary(lib);
+        deps_step.dependOn(&lib.step);
+    }
 
-    const libidn2 = buildLibidn2(b, target, mod.optimize.?, is_tsan);
+    const libidn2 = buildLibidn2(b, target, deps_optimize, is_tsan);
     curl.root_module.linkLibrary(libidn2);
     // Also expose libidn2 to the consuming module so src/sys/idna.zig's
     // @cImport of <idn2.h> resolves. Without this, koko_module only
     // sees idn2.h transitively if a system libidn2 happens to be installed.
     mod.linkLibrary(libidn2);
+    deps_step.dependOn(&libidn2.step);
 
     switch (target.result.os.tag) {
         .macos => {
@@ -515,9 +568,10 @@ fn linkCurl(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
     }
 }
 
-fn linkZlibModule(b: *Build, mod: *Build.Module, is_tsan: bool) void {
-    const zlib = buildZlib(b, mod.resolved_target.?, mod.optimize.?, is_tsan);
+fn linkZlibModule(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) void {
+    const zlib = buildZlib(b, mod.resolved_target.?, deps_optimize, is_tsan);
     mod.linkLibrary(zlib);
+    deps_step.dependOn(&zlib.step);
     mod.addIncludePath(b.dependency("zlib", .{}).path(""));
 }
 
@@ -664,11 +718,12 @@ fn buildNghttp2(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.O
     return lib;
 }
 
-fn linkNghttp2ForKoko(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
+fn linkNghttp2ForKoko(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
-    const optimize = mod.optimize.?;
+    const optimize = deps_optimize;
     const nghttp2 = buildNghttp2(b, target, optimize, is_tsan);
     mod.linkLibrary(nghttp2);
+    deps_step.dependOn(&nghttp2.step);
     const dep = b.dependency("nghttp2", .{});
     mod.addIncludePath(dep.path("lib/includes"));
 }
@@ -1215,9 +1270,9 @@ fn resolveVersion(b: *std.Build) std.SemanticVersion {
 
 /// Build usrsctp as a static library and link it into the koko module.
 /// Also exposes the BoringSSL ssl+crypto libs to koko for DTLS.
-fn linkWebRtc(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
+fn linkWebRtc(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
-    const optimize = mod.optimize.?;
+    const optimize = deps_optimize;
 
     // ── usrsctp ──────────────────────────────────────────────────────────────
     const usrsctp_dep = b.dependency("usrsctp", .{});
@@ -1270,12 +1325,16 @@ fn linkWebRtc(b: *Build, mod: *Build.Module, is_tsan: bool) !void {
     });
 
     mod.linkLibrary(usrsctp);
+    deps_step.dependOn(&usrsctp.step);
     mod.addIncludePath(usrsctp_dep.path("usrsctplib"));
 
     // ── BoringSSL (ssl + crypto) for DTLS ────────────────────────────────────
     // Already built via buildBoringSsl() for curl — reuse the same artifacts.
     const boringssl = buildBoringSsl(b, target, optimize);
-    for (boringssl) |lib| mod.linkLibrary(lib);
+    for (boringssl) |lib| {
+        mod.linkLibrary(lib);
+        deps_step.dependOn(&lib.step);
+    }
 }
 
 fn linkStbImageWrite(b: *Build, mod: *Build.Module) void {
