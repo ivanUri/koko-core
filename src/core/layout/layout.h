@@ -120,6 +120,12 @@ KokoLayoutStatus koko_layout_compute(
  * session has not been computed or a handle is invalid. `out_count` is always
  * set to zero before validation and to `count` only on success.
  */
+/* True only for an atomic inline box in a committed projection. */
+uint8_t koko_layout_has_inline_box(const KokoLayoutSession *session, KokoLayoutNode node);
+
+/* Discard metadata when the computed style snapshot cannot be obtained. */
+KokoLayoutStatus koko_layout_clear_inline_candidate(KokoLayoutSession *session, KokoLayoutNode node);
+
 KokoLayoutStatus koko_layout_snapshot_batch(
     const KokoLayoutSession *session,
     const KokoLayoutNode *nodes,
