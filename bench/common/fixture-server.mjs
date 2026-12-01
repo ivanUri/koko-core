@@ -113,6 +113,28 @@ export async function startFixtureServer(host = "127.0.0.1") {
       response.end(body);
       return;
     }
+    if (pathname === "/module-preload.html") {
+      const body = '<!doctype html><html><head><meta charset="utf-8"><title>Module preload fixture</title><link rel="modulepreload" href="/module-dep.js"><link rel="modulepreload" href="/module-dep.js"><script type="module">import { value } from "/module-dep.js"; document.documentElement.dataset.moduleValue=String(value);</script></head><body>module fixture</body></html>';
+      response.writeHead(200, {"content-type":"text/html; charset=utf-8","cache-control":"no-store"});
+      response.end(body);
+      return;
+    }
+    if (pathname === "/module-dep.js") {
+      response.writeHead(200, {"content-type":"text/javascript; charset=utf-8","cache-control":"no-store"});
+      setTimeout(()=>response.end("export const value = 42;"),25);
+      return;
+    }
+    if (pathname === "/code-cache.html") {
+      response.writeHead(200, {"content-type":"text/html; charset=utf-8","cache-control":"no-store"});
+      response.end('<!doctype html><html><head><script src="/code-cache.js"></script></head><body>cache fixture</body></html>');
+      return;
+    }
+    if (pathname === "/code-cache.js") {
+      const declarations = Array.from({length:1500},(_,i)=>"function f"+i+"(x){return x+"+i+";}").join("\n");
+      response.writeHead(200, {"content-type":"text/javascript; charset=utf-8","cache-control":"no-store"});
+      response.end(declarations+"\ndocument.documentElement.dataset.codeCacheValue=String(f1499(1));");
+      return;
+    }
     if (pathname === "/mixed.html") {
       const body = mixedPolicyHtml();
       response.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-length": Buffer.byteLength(body) });

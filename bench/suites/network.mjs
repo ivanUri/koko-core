@@ -13,6 +13,7 @@ export async function runNetworkSuite(context, factories) {
     ["streaming-response", `${context.fixtureOrigin}/stream.html`],
     ["many-resources", `${context.fixtureOrigin}/resource-burst.html`],
     ["stylesheet-resource", `${context.fixtureOrigin}/stylesheet.html`],
+    ["module-preload", `${context.fixtureOrigin}/module-preload.html`],
   ];
   const total = context.options.warmup + context.options.iterations;
   for (const [workload, url] of cases) {
@@ -36,6 +37,10 @@ export async function runNetworkSuite(context, factories) {
           const resourceRequestsObserved = workload === "many-resources"
             ? Number(await session.evaluate("new Promise(resolve => setTimeout(() => resolve(window.__kokoResourceCount || 0), 500))")) || 0
             : 0;
+          if (workload === "module-preload") {
+            const value = await session.evaluate("document.documentElement.dataset.moduleValue");
+            if (String(value) !== "42") throw new Error("module-preload fixture did not execute: " + value);
+          }
           const body = await session.evaluate("document.documentElement?.outerHTML?.length || 0");
           const durationMs = performance.now() - started;
           await context.record({

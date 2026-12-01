@@ -172,6 +172,9 @@ pub fn discover(input: []const u8) Hints {
         if (next.other or next.charset or next.meta_name or next.meta_content or next.count != 2) break;
         const rel = next.rel orelse break;
         const href = next.href orelse break;
+        // Ordinary stylesheet/icon links do not change the document base
+        // or execute script. Continue discovery without prefetching them.
+        if (eq(rel, "stylesheet") or eq(rel, "icon")) continue;
         if (!eq(rel, "modulepreload")) break;
         if (!safeHref(href)) continue;
         for (result.items()) |previous| {
@@ -236,4 +239,10 @@ test "prescan: metadata policy and malformed raw text stop discovery" {
         "<head><link rel=modulepreload href=/a.js integrity=abc>",
     };
     for (cases) |html| try std.testing.expectEqual(@as(usize, 0), discover(html).len);
+}
+
+test "prescan: skips ordinary stylesheet and icon hints without fetching them" {
+    const hints = discover("<head><link rel=stylesheet href=/style.css><link rel=icon href=/favicon.ico><link rel=modulepreload href=/dep.js>");
+    try std.testing.expectEqual(@as(usize, 1), hints.len);
+    try std.testing.expectEqualStrings("/dep.js", hints.items()[0]);
 }
