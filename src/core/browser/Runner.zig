@@ -742,6 +742,32 @@ pub fn waitForSelector(self: *Runner, selector: [:0]const u8, timeout_ms: u32) !
     }
 }
 
+/// Wait for a host-side CSS selector in the current document or accessible
+/// same-origin child documents. Return only a lifecycle-scoped identity.
+pub fn waitForSelectorDeep(self: *Runner, selector: []const u8, timeout_ms: u32) !@import("selector/SelectorEngine.zig").ElementHandle {
+    const Engine = @import("selector/SelectorEngine.zig");
+    const allocator = self.session.browser.allocator;
+    var timer = try Timer.start();
+    while (true) {
+        const result = Engine.querySelectorDeep(self.frame, selector, .{}, allocator) catch |err| switch (err) {
+            error.DocumentNotReady => null,
+            else => return err,
+        };
+        if (result) |handle| return handle;
+
+        const elapsed = timer.read() / std.time.ns_per_ms;
+        if (elapsed >= timeout_ms) return error.Timeout;
+        const remaining: u32 = timeout_ms - @as(u32, @intCast(elapsed));
+        switch (try self.tick(.{ .ms = @min(remaining, 50) })) {
+            .done => Timer.sleepNanoseconds(std.time.ns_per_ms * @min(remaining, 5)),
+            .ok => |recommended_sleep_ms| {
+                if (recommended_sleep_ms > 0)
+                    Timer.sleepNanoseconds(std.time.ns_per_ms * @min(recommended_sleep_ms, remaining));
+            },
+        }
+    }
+}
+
 fn evaluateWaitScript(frame: *Frame, script: [:0]const u8) !bool {
     var ls: js.Local.Scope = undefined;
     frame.js.localScope(&ls);
