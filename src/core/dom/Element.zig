@@ -2870,11 +2870,12 @@ fn precedingSiblingDocumentWeight(node: *Node, frame: *Frame) f64 {
 }
 
 fn calculateDocumentPosition(node: *Node, frame: *Frame) f64 {
-    const cache_key = @intFromPtr(node);
-    if (frame._layout_cache_dom_version == frame.version) {
-        if (frame._layout_doc_position_cache.get(cache_key)) |cached| return cached;
-    }
-
+    // This fallback depends on both tree order and computed CSS dimensions.
+    // Frame.version alone is not a geometry generation: DOM mutation updates
+    // the shared cache version without clearing every per-node entry, and
+    // stylesheet / viewport changes need not change that version at all.
+    // Recompute this legacy approximation from live nodes until the fallback
+    // can be retired in favor of the authoritative layout snapshot.
     var position: f64 = 0.0;
     var current = node;
 
@@ -2893,9 +2894,7 @@ fn calculateDocumentPosition(node: *Node, frame: *Frame) f64 {
         current = parent;
     }
 
-    const result = position * 5.0;
-    frame._layout_doc_position_cache.put(frame.arena, cache_key, result) catch {};
-    return result;
+    return position * 5.0;
 }
 
 fn calculateSiblingPosition(node: *Node, frame: *Frame) f64 {
@@ -3558,4 +3557,50 @@ test "Element: parseForMatch HTML tag aliases" {
     try testing.expectEqual(Tag.blockquote, Tag.parseForMatch("blockquote").?);
     try testing.expect(Tag.parseForMatch("unknown") == null);
     try testing.expect(Tag.parseForMatch("custom") == null);
+}
+
+test "Element: fallback document position tracks live DOM order" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    {
+        var scope: js.Local.Scope = undefined;
+        frame.js.localScope(&scope);
+        defer scope.deinit();
+        try scope.local.eval(
+            \\const container = document.createElement('section');
+            \\const item = document.createElement('p');
+            \\item.id = 'position-probe';
+            \\container.appendChild(item);
+            \\document.body.appendChild(container);
+        , "fallback-position-fixture");
+    }
+
+    const item = frame.document.getElementById("position-probe", frame) orelse return error.MissingProbe;
+    const before = calculateDocumentPosition(item.asNode(), frame);
+    {
+        var scope: js.Local.Scope = undefined;
+        frame.js.localScope(&scope);
+        defer scope.deinit();
+        try scope.local.eval(
+            \\const probe = document.getElementById('position-probe');
+            \\const spacer = document.createElement('div');
+            \\spacer.id = 'position-spacer';
+            \\spacer.style.height = '50px';
+            \\probe.parentNode.insertBefore(spacer, probe);
+        , "fallback-position-insert");
+    }
+    const after_insert = calculateDocumentPosition(item.asNode(), frame);
+    try std.testing.expect(after_insert > before);
+    {
+        var scope: js.Local.Scope = undefined;
+        frame.js.localScope(&scope);
+        defer scope.deinit();
+        try scope.local.eval("document.getElementById('position-spacer').remove()", "fallback-position-remove");
+    }
+    try std.testing.expectEqual(before, calculateDocumentPosition(item.asNode(), frame));
 }
