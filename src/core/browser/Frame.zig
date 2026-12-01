@@ -9052,6 +9052,27 @@ fn resolveInputHit(element: *Element, x: f64, y: f64, frame: *Frame) !?InputHit 
     return .{ .element = element, .frame = frame, .client_x = x, .client_y = y };
 }
 
+pub const IframeInputViewport = struct {
+    left: f64,
+    top: f64,
+    width: u32,
+    height: u32,
+};
+
+/// Shared geometry for forward/inverse frame-coordinate mapping.
+pub fn iframeInputViewport(self: *Frame, element: *Element) ?IframeInputViewport {
+    if (element.asNode().is(IFrame) == null) return null;
+    const rect = element.getBoundingClientRectForVisible(self);
+    const geometry = self.layoutGeometry(element.asNode()) orelse return null;
+    const viewport = iframeContentViewport(geometry);
+    return .{
+        .left = rect.getLeft() + @as(f64, geometry.border_left) + @as(f64, geometry.padding_left),
+        .top = rect.getTop() + @as(f64, geometry.border_top) + @as(f64, geometry.padding_top),
+        .width = viewport.width,
+        .height = viewport.height,
+    };
+}
+
 /// Convert a point in the embedding document to the child content viewport.
 /// Both primary hit testing and activation use this single geometry path.
 pub fn inputHitInChild(self: *Frame, element: *Element, x: f64, y: f64) !?InputHit {
@@ -9070,13 +9091,9 @@ pub fn inputHitInChild(self: *Frame, element: *Element, x: f64, y: f64) !?InputH
 
     // A live document can receive input while subresources are still loading.
     // Its load-state enum is not a measure of whether DOM input is available.
-    const rect = element.getBoundingClientRectForVisible(self);
-    const geometry = self.layoutGeometry(element.asNode()) orelse return null;
-    const left = rect.getLeft() + @as(f64, geometry.border_left) + @as(f64, geometry.padding_left);
-    const top = rect.getTop() + @as(f64, geometry.border_top) + @as(f64, geometry.padding_top);
-    const viewport = iframeContentViewport(geometry);
-    const child_x = x - left;
-    const child_y = y - top;
+    const viewport = self.iframeInputViewport(element) orelse return null;
+    const child_x = x - viewport.left;
+    const child_y = y - viewport.top;
     if (child_x < 0 or child_y < 0 or
         child_x >= @as(f64, @floatFromInt(viewport.width)) or
         child_y >= @as(f64, @floatFromInt(viewport.height)))
