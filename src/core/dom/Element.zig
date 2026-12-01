@@ -3606,3 +3606,38 @@ test "Element: fallback document position tracks live DOM order" {
     }
     try std.testing.expectEqual(initial_position, calculateDocumentPosition(item.asNode(), frame));
 }
+
+
+test "GeometryEngine: shared DOM rect values and layout cache revision" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    {
+        var scope: js.Local.Scope = undefined;
+        frame.js.localScope(&scope);
+        defer scope.deinit();
+        try scope.local.eval(
+            \\const sample = document.createElement('div');
+            \\sample.id = 'geometry-sample';
+            \\sample.style.cssText = 'display:block;width:100px;height:40px';
+            \\document.body.appendChild(sample);
+        , "geometry-sample");
+    }
+
+    const sample = frame.document.getElementById("geometry-sample", frame) orelse return error.MissingProbe;
+    const geometry = sample.readClientGeometry(frame);
+    const rect = sample.getBoundingClientRect(frame);
+    try std.testing.expectEqual(geometry.rect.getLeft(), rect.getLeft());
+    try std.testing.expectEqual(geometry.rect.getTop(), rect.getTop());
+    try std.testing.expectEqual(geometry.rect.getWidth(), rect.getWidth());
+    try std.testing.expectEqual(geometry.rect.getHeight(), rect.getHeight());
+
+    writeLayoutCache(sample, frame, .{ .width = 100, .height = 40 });
+    try std.testing.expect(readLayoutCache(sample, frame) != null);
+    frame.invalidateStyleEngine(.attribute, sample.asNode());
+    try std.testing.expect(readLayoutCache(sample, frame) == null);
+}
