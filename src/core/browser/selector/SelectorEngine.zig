@@ -190,3 +190,83 @@ pub fn resolveHandle(root: *Frame, handle: ElementHandle, opts: QueryOptions) !R
     }
     return error.StaleElement;
 }
+
+const testing = @import("../../../testing/testing.zig");
+
+fn evalFixture(frame: *Frame, source: []const u8) !void {
+    var scope: @import("../../js/js.zig").Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    try scope.local.eval(source, "selector-engine-regression");
+}
+
+test "SelectorEngine: same-origin nested document traversal and stale handles" {
+    defer testing.reset();
+    const frame = try testing.pageTest("hi.html", .{});
+    defer frame._session.removePage();
+    const allocator = std.testing.allocator;
+    const deep = QueryOptions{ .scope = .same_origin_frames };
+
+    try evalFixture(frame,
+        \\const topMatch = document.createElement('p');
+        \\topMatch.className = 'query-fixture';
+        \\topMatch.id = 'query-root';
+        \\document.body.appendChild(topMatch);
+        \\const outer = document.createElement('iframe');
+        \\outer.id = 'query-outer';
+        \\outer.srcdoc = '<p id="query-child" class="query-fixture">child</p>';
+        \\document.body.appendChild(outer);
+    );
+    var runner = try frame._session.runner(.{});
+    try runner.waitForScript("!!document.getElementById('query-outer').contentDocument?.getElementById('query-child')", 2000);
+    try evalFixture(frame,
+        \\const childDoc = document.getElementById('query-outer').contentDocument;
+        \\const nested = childDoc.createElement('iframe');
+        \\nested.id = 'query-nested';
+        \\nested.srcdoc = '<p id="query-leaf" class="query-fixture">leaf</p>';
+        \\childDoc.body.appendChild(nested);
+        \\const blocked = document.createElement('iframe');
+        \\blocked.id = 'query-blocked';
+        \\blocked.setAttribute('sandbox','');
+        \\blocked.srcdoc = '<p id="query-private" class="query-fixture">private</p>';
+        \\document.body.appendChild(blocked);
+    );
+    try runner.waitForScript("!!document.getElementById('query-outer').contentDocument?.getElementById('query-nested')?.contentDocument?.getElementById('query-leaf')", 2000);
+    try runner.waitForScript("document.getElementById('query-blocked').contentDocument === null", 2000);
+
+    try std.testing.expect((try querySelector(frame, "#query-leaf", .{}, allocator)) == null);
+    try std.testing.expect((try querySelectorDeep(frame, "#query-private", .{}, allocator)) == null);
+    try std.testing.expect((try querySelectorDeep(frame, "#query-leaf", .{ .max_depth = 1 }, allocator)) == null);
+
+    const matches = try querySelectorAllDeep(frame, ".query-fixture, p.query-fixture", .{}, allocator);
+    defer allocator.free(matches);
+    try std.testing.expectEqual(@as(usize, 3), matches.len);
+    const ids = [_][]const u8{ "query-root", "query-child", "query-leaf" };
+    for (matches, ids) |handle, expected| {
+        const resolved = try resolveHandle(frame, handle, deep);
+        try std.testing.expectEqualStrings(expected, resolved.element.getAttributeSafe(comptime .wrap("id")) orelse "");
+    }
+    const limited = try querySelectorAllDeep(frame, ".query-fixture", .{ .max_results = 2 }, allocator);
+    defer allocator.free(limited);
+    try std.testing.expectEqual(@as(usize, 2), limited.len);
+    const leaf = (try querySelectorDeep(frame, "#query-leaf", .{}, allocator)) orelse return error.MissingLeaf;
+    try std.testing.expectEqual(matches[2], leaf);
+    try std.testing.expectError(error.StaleElement, resolveHandle(frame, leaf, .{}));
+
+    // Removing a live node must invalidate the handle without dereferencing
+    // a previously stored DOM pointer.
+    try evalFixture(frame,
+        \\document.getElementById('query-outer').contentDocument
+        \\  .getElementById('query-nested').contentDocument
+        \\  .getElementById('query-leaf').remove();
+    );
+    try std.testing.expectError(error.StaleElement, resolveHandle(frame, leaf, deep));
+
+    // Re-navigation replaces the document and invalidates prior handles.
+    try evalFixture(frame,
+        \\document.getElementById('query-outer').srcdoc = '<p id="query-replacement">replacement</p>';
+    );
+    try runner.waitForScript("!!document.getElementById('query-outer').contentDocument?.getElementById('query-replacement')", 2000);
+    try std.testing.expectError(error.StaleElement, resolveHandle(frame, matches[1], deep));
+    try std.testing.expect((try querySelectorDeep(frame, "#query-replacement", .{}, allocator)) != null);
+}
