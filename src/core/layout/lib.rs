@@ -109,7 +109,6 @@ struct LayoutNodeContext {
     formatting_kind: formatting_tree::Kind,
     inline_parent: Option<inline_live::Parent>,
     inline_atomic: Option<inline_live::Atomic>,
-    children: Vec<NodeId>,
 }
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
@@ -263,7 +262,6 @@ impl Default for LayoutNodeContext {
             formatting_kind: formatting_tree::Kind::Unknown,
             inline_parent: None,
             inline_atomic: None,
-            children: Vec::new(),
         }
     }
 }
@@ -535,7 +533,7 @@ impl LayoutSession {
     }
 
     /// Candidate formatting plan for an existing projected node. Uses
-    /// Taffy's actual child order rather than the projection skip cache.
+    /// Taffy's authoritative child order; no parallel topology cache.
     /// NodeIds and revision are valid only within this LayoutSession.
     /// The current geometry computation does not consume this plan yet.
     pub fn formatting_plan(
@@ -1297,14 +1295,15 @@ pub unsafe extern "C" fn koko_layout_node_free(
     }
     status(|| {
         let session = &mut *session;
-        let node = match session.handles.remove(&handle) {
-            Some(node) => node,
-            None => return KokoLayoutStatus::InvalidHandle,
+        let node = match session.node(handle) {
+            Ok(node) => node,
+            Err(error) => return error,
         };
+        session.invalidate();
         if session.tree.remove(node).is_err() {
             return KokoLayoutStatus::InternalError;
         }
-        session.invalidate();
+        session.handles.remove(&handle);
         KokoLayoutStatus::Ok
     })
 }
@@ -1328,10 +1327,10 @@ pub unsafe extern "C" fn koko_layout_append_child(
             Ok(node) => node,
             Err(error) => return error,
         };
+        session.invalidate();
         if session.tree.add_child(parent_node, child_node).is_err() {
             return KokoLayoutStatus::InternalError;
         }
-        session.invalidate();
         KokoLayoutStatus::Ok
     })
 }
@@ -1363,27 +1362,6 @@ pub unsafe extern "C" fn koko_layout_set_children(
         } else {
             std::slice::from_raw_parts(children, child_count as usize)
         };
-        let current_children = match session.tree.get_node_context(parent_node) {
-            Some(context) => &context.children,
-            None => return KokoLayoutStatus::InternalError,
-        };
-        let mut unchanged = current_children.len() == child_handles.len();
-        if unchanged {
-            for (index, handle) in child_handles.iter().enumerate() {
-                let child_node = match session.node(*handle) {
-                    Ok(node) => node,
-                    Err(error) => return error,
-                };
-                if current_children[index] != child_node {
-                    unchanged = false;
-                    break;
-                }
-            }
-        }
-        if unchanged {
-            session.child_skips = session.child_skips.wrapping_add(1);
-            return KokoLayoutStatus::Ok;
-        }
         let mut child_nodes = Vec::with_capacity(child_handles.len());
         for handle in child_handles {
             match session.node(*handle) {
@@ -1391,18 +1369,21 @@ pub unsafe extern "C" fn koko_layout_set_children(
                 Err(error) => return error,
             }
         }
-        if session
-            .tree
-            .set_children(parent_node, &child_nodes)
-            .is_err()
-        {
+        // Taffy is the sole topology authority. append_child, node_free
+        // and reparenting can change its children without a style update.
+        let current_children = match session.tree.children(parent_node) {
+            Ok(children) => children,
+            Err(_) => return KokoLayoutStatus::InternalError,
+        };
+        if current_children == child_nodes {
+            session.child_skips = session.child_skips.wrapping_add(1);
+            return KokoLayoutStatus::Ok;
+        }
+        session.invalidate();
+        if session.tree.set_children(parent_node, &child_nodes).is_err() {
             return KokoLayoutStatus::InternalError;
         }
-        if let Some(context) = session.tree.get_node_context_mut(parent_node) {
-            context.children = child_nodes;
-        }
         session.child_updates = session.child_updates.wrapping_add(1);
-        session.invalidate();
         KokoLayoutStatus::Ok
     })
 }
@@ -1913,6 +1894,36 @@ mod tests {
             let _ = compute_geometry(session, root, &[paragraph, next]);
             assert_eq!(koko_layout_has_inline_box(session, atoms[1]), 0);
             assert!((*session).inline_tree.is_none());
+            koko_layout_session_free(session);
+        }
+    }
+
+    #[test]
+    fn topology_replacement_observes_append_and_free() {
+        unsafe {
+            let session = koko_layout_session_new();
+            let root = koko_layout_node_new(session);
+            let first = koko_layout_node_new(session);
+            let second = koko_layout_node_new(session);
+            assert_ne!(root, 0);
+            assert_ne!(first, 0);
+            assert_ne!(second, 0);
+
+            let initial = [first];
+            assert_eq!(koko_layout_set_children(session, root, initial.as_ptr(), 1), KokoLayoutStatus::Ok);
+            assert_eq!(koko_layout_append_child(session, root, second), KokoLayoutStatus::Ok);
+            // The old parallel children cache still held [first], causing
+            // this replacement to be incorrectly skipped.
+            assert_eq!(koko_layout_set_children(session, root, initial.as_ptr(), 1), KokoLayoutStatus::Ok);
+            let parent = (*session).node(root).unwrap();
+            let first_id = (*session).node(first).unwrap();
+            assert_eq!((*session).tree.children(parent).unwrap(), vec![first_id]);
+
+            assert_eq!(koko_layout_node_free(session, first), KokoLayoutStatus::Ok);
+            let skips = (*session).child_skips;
+            assert_eq!(koko_layout_set_children(session, root, std::ptr::null(), 0), KokoLayoutStatus::Ok);
+            assert_eq!((*session).child_skips, skips + 1);
+            assert!((*session).tree.children(parent).unwrap().is_empty());
             koko_layout_session_free(session);
         }
     }
