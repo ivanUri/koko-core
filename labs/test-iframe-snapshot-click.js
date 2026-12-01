@@ -134,6 +134,10 @@ async function main() {
     const childStatus = [...html.matchAll(/<div\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.get('id') === 'lab-click-status');
     check(childStatus, 'Export is missing the existing child event report');
     const target = childStatus.get('data-target');
+    // The checked-in offline fixture reports which element received the click.
+    // A hit somewhere else in the child document is not a successful target test.
+    check(childStatus.get('data-state') === 'clicked' && target === 'recaptcha-anchor',
+      'Offline fixture did not report the expected checkbox target; received ' + (target || 'none'));
     log('summary', {
       result: 'PASS',
       scope: 'OFFLINE_IFRAME_EVENT_DELIVERY_ONLY',
