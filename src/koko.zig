@@ -61,6 +61,8 @@ pub const FetchOpts = struct {
     click_selector: ?[:0]const u8 = null,
     wait_selector_deep: ?[:0]const u8 = null,
     click_selector_deep: ?[:0]const u8 = null,
+    /// Bounded event-loop observation after an input action.
+    action_settle_ms: u32 = 500,
     click_offset_x: u16 = 28,
     click_offset_y: ?u16 = null,
     dump_mode: ?Config.DumpFormat = null,
@@ -118,13 +120,15 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         .path = path,
         .dump = opts.dump,
     } else null;
-    if (progress) |*snapshot| {
+    // An action export is a final result, not a progress preview. A failed
+    // action must never leave a newly written pre-action HTML snapshot.
+    if (opts.click_selector == null and opts.click_selector_deep == null) if (progress) |*snapshot| {
         runner.setProgressHook(.{
             .context = snapshot,
             .callback = writeProgressSnapshot,
             .interval_ms = 250,
         });
-    }
+    };
     log.debug(.app, "fetch wait start", .{ .url = url, .wait_ms = opts.wait_ms, .wait_until = opts.wait_until });
     try runner.wait(.{ .ms = opts.wait_ms, .until = opts.wait_until });
     if (opts.observe_ms > 0) {
@@ -174,13 +178,18 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         });
         try active_frame.triggerMouseClick(x, y);
         log.debug(.app, "fetch click done", .{ .url = url, .selector = selector });
-        @import("support/timer.zig").sleepNanoseconds(500 * std.time.ns_per_ms);
+    }
+    if (opts.click_selector != null or opts.click_selector_deep != null) {
+        log.debug(.app, "fetch post action settle", .{ .ms = opts.action_settle_ms });
+        try runner.settleAfterAction(opts.action_settle_ms);
     }
     if (opts.wait_script) |script| {
         log.debug(.app, "fetch wait script start", .{ .url = url, .wait_ms = opts.wait_ms });
         try runner.waitForScript(script, opts.wait_ms);
         log.debug(.app, "fetch wait script done", .{ .url = url });
     }
+
+    if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
 
     // Snapshot browser-owned storage after all requested waits/actions have
     // settled. This powers Observatory's Application panel without exposing
