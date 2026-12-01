@@ -801,68 +801,132 @@ test "InputController: refines html container to checkbox child" {
     try testing.expect(isActivationTarget(hit.element, frame));
 }
 
+// Exercise real DOM insertion, not the fragment parser's internal path. Keep
+// V8 scopes short: pumping a runner while a Local.Scope is installed can block
+// callbacks belonging to a nested realm.
+fn localIframeEval(frame: *Frame, source: []const u8) !void {
+    var scope: @import("../js/js.zig").Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    try scope.local.eval(source, "native-iframe-regression");
+}
+
+fn localIframeCreate(frame: *Frame, source: []const u8, id: []const u8, target_id: ?[]const u8) !struct { host: *Element, child: *Frame } {
+    try localIframeEval(frame, source);
+    var runner = try testing.test_session.runner(.{});
+    var timer = try Timer.start();
+    while (true) {
+        if (frame.document.getElementById(id, frame)) |host| {
+            if (host.asNode().is(@import("../webapi/element/html/IFrame.zig"))) |iframe| {
+                if (iframe._window) |window| {
+                    const child = window._frame;
+                    const target_ready = if (target_id) |target|
+                        child.document.getElementById(target, child) != null
+                    else
+                        child.document.is(Document.HTMLDocument).?.getBody() != null;
+                    if (child.realmReadyForExternalObservers() and target_ready and child.realmParseComplete()) {
+                        std.debug.print("[iframe-test] ready host={s} parent={d} child={d} url={s}\n", .{
+                            id, frame.frameId(), child.frameId(), child.url,
+                        });
+                        return .{ .host = host, .child = child };
+                    }
+                }
+            }
+        }
+        if (timer.read() / std.time.ns_per_ms >= 3000) {
+            std.debug.print("[iframe-test] fixture timeout host={s} target={?s}\n", .{ id, target_id });
+            return error.LocalIframeNotReady;
+        }
+        _ = try runner.tick(.{ .ms = 20 });
+    }
+}
+
+fn localIframeRequire(condition: bool, stage: []const u8) !void {
+    if (!condition) {
+        std.debug.print("[iframe-test] FAIL stage={s}\n", .{stage});
+        return error.LocalIframeAssertionFailed;
+    }
+    std.debug.print("[iframe-test] PASS stage={s}\n", .{stage});
+}
+
+fn localIframeProject(parent: *Frame, host: *Element, x: f64, y: f64) !struct { x: f64, y: f64 } {
+    const rect = host.getBoundingClientRect(parent);
+    const geometry = parent.layoutGeometry(host.asNode()) orelse return error.MissingHostGeometry;
+    const px = rect.getLeft() + @as(f64, geometry.border_left) + @as(f64, geometry.padding_left) + x;
+    const py = rect.getTop() + @as(f64, geometry.border_top) + @as(f64, geometry.padding_top) + y;
+    std.debug.print("[iframe-test] project frame={d} rect=({d},{d},{d},{d}) border=({d},{d}) local=({d},{d}) parent=({d},{d})\n", .{
+        parent.frameId(), rect.getLeft(), rect.getTop(), rect.getWidth(), rect.getHeight(),
+        geometry.border_left, geometry.border_top, x, y, px, py,
+    });
+    try localIframeRequire(px >= rect.getLeft() and px < rect.getRight() and
+        py >= rect.getTop() and py < rect.getBottom(), "projected point inside host");
+    return .{ .x = px, .y = py };
+}
+
+fn localIframeCheckHit(frame: *Frame, x: f64, y: f64, target: *Element, stage: []const u8) !void {
+    const hit = try frame.document.elementFromPoint(x, y, frame);
+    std.debug.print("[iframe-test] {s} frame={d} point=({d},{d}) expected={s} actual={s}\n", .{
+        stage, frame.frameId(), x, y, @tagName(target.getTag()),
+        if (hit) |h| @tagName(h.getTag()) else "null",
+    });
+    try localIframeRequire(hit != null and hit.? == target, stage);
+}
+
 test "InputController: local iframe coordinate routing and native click" {
     const frame = try testing.test_session.createPage();
     defer testing.test_session.removePage();
     try frame.navigate("about:blank", .{});
     var runner = try testing.test_session.runner(.{});
     try runner.wait(.{ .ms = 1000 });
-    const body = frame.document.is(Document.HTMLDocument).?.getBody().?;
-    try frame.parseHtmlAsChildren(body.asNode(),
-        \\<iframe id="host" onclick="this.setAttribute('data-parent-clicked','yes')" style="display:block;width:300px;height:180px;border:4px solid black;padding:0;margin:20px" srcdoc="<!doctype html><style>body{margin:0}button{display:block;width:100px;height:40px;margin:16px}</style><button id='target' onpointerdown='this.setAttribute(&quot;data-down&quot;,&quot;yes&quot;)' onmousedown='this.setAttribute(&quot;data-mousedown&quot;,&quot;yes&quot;)' onpointerup='this.setAttribute(&quot;data-up&quot;,&quot;yes&quot;)' onmouseup='this.setAttribute(&quot;data-mouseup&quot;,&quot;yes&quot;)' onclick='this.setAttribute(&quot;data-clicked&quot;,&quot;yes&quot;)'>Local button</button>"></iframe>
-    );
-    try runner.wait(.{ .ms = 1000 });
-    const host = frame.document.getElementById("host", frame) orelse return error.MissingHost;
-    const iframe = host.asNode().is(@import("../webapi/element/html/IFrame.zig")) orelse return error.MissingIframe;
-    const child_window = iframe._window orelse return error.MissingChildWindow;
-    const child = child_window._frame;
+    const fixture = try localIframeCreate(frame,
+        \\const host = document.createElement("iframe");
+        \\host.id = "host";
+        \\host.style.cssText = "display:block;box-sizing:content-box;width:300px;height:180px;border:4px solid black;padding:0;margin:20px";
+        \\host.addEventListener("click", () => host.setAttribute("data-parent-clicked","yes"));
+        \\host.srcdoc = "<!doctype html><style>html,body{margin:0;padding:0}button{display:block;width:100px;height:40px;margin:16px}</style><button type='button' id='target'>Local button</button>";
+        \\document.body.appendChild(host);
+    , "host", "target");
+    const host = fixture.host;
+    const child = fixture.child;
     const target = child.document.getElementById("target", child) orelse return error.MissingChildTarget;
-
+    try localIframeEval(child,
+        \\const target = document.getElementById("target");
+        \\for (const [event, attr] of [["pointerdown","data-down"],["mousedown","data-mousedown"],["pointerup","data-up"],["mouseup","data-mouseup"],["click","data-clicked"]]) {
+        \\    target.addEventListener(event, () => target.setAttribute(attr, "yes"));
+        \\}
+    );
     const host_rect = host.getBoundingClientRect(frame);
-    const host_geometry = frame.layoutGeometry(host.asNode()) orelse return error.MissingHostGeometry;
     const target_rect = target.getBoundingClientRect(child);
     const viewport = child.windowProfile();
-    try testing.expectEqual(@as(u32, 300), viewport.inner_width);
-    try testing.expectEqual(@as(u32, 180), viewport.inner_height);
+    std.debug.print("\n[iframe-test] parent={d} child={d} viewport={d}x{d} target=({d},{d},{d},{d})\n", .{
+        frame.frameId(), child.frameId(), viewport.inner_width, viewport.inner_height,
+        target_rect.getLeft(), target_rect.getTop(), target_rect.getWidth(), target_rect.getHeight(),
+    });
+    try localIframeRequire(viewport.inner_width == 300 and viewport.inner_height == 180, "child content viewport");
+    try localIframeRequire(target_rect.getWidth() > 0 and target_rect.getHeight() > 0, "child target has layout");
     const cx = target_rect.getLeft() + target_rect.getWidth() / 2;
     const cy = target_rect.getTop() + target_rect.getHeight() / 2;
-    const x = host_rect.getLeft() + @as(f64, host_geometry.border_left) + @as(f64, host_geometry.padding_left) + cx;
-    const y = host_rect.getTop() + @as(f64, host_geometry.border_top) + @as(f64, host_geometry.padding_top) + cy;
-    std.debug.print("\n[iframe-test] parent={d} child={d} viewport={d}x{d} point=({d},{d}) child-point=({d},{d})\n", .{
-        frame.frameId(), child.frameId(), viewport.inner_width, viewport.inner_height, x, y, cx, cy,
-    });
+    const point = try localIframeProject(frame, host, cx, cy);
 
-    const parent_hit = (try frame.document.elementFromPoint(x, y, frame)) orelse return error.NoParentHit;
-    std.debug.print("[iframe-test] parent-hit={s}\n", .{@tagName(parent_hit.getTag())});
-    try testing.expect(parent_hit == host);
-    const child_hit = (try child.document.elementFromPoint(cx, cy, child)) orelse return error.NoChildHit;
-    std.debug.print("[iframe-test] child-hit={s}\n", .{@tagName(child_hit.getTag())});
-    try testing.expect(child_hit == target);
-    const routed = (try frame.hitTestForInput(x, y)) orelse return error.NoRoutedHit;
+    try localIframeCheckHit(frame, point.x, point.y, host, "parent hit");
+    try localIframeCheckHit(child, cx, cy, target, "child hit");
+    const routed = (try frame.hitTestForInput(point.x, point.y)) orelse return error.NoRoutedHit;
     std.debug.print("[iframe-test] routed-frame={d} tag={s} point=({d},{d})\n", .{
         routed.frame.frameId(), @tagName(routed.element.getTag()), routed.client_x, routed.client_y,
     });
-    try testing.expect(routed.frame == child);
-    try testing.expect(routed.element == target);
-    try testing.expectApproxEqAbs(cx, routed.client_x, 0.01);
-    try testing.expectApproxEqAbs(cy, routed.client_y, 0.01);
+    try localIframeRequire(routed.frame == child and routed.element == target, "routed child target");
+    try localIframeRequire(@abs(cx - routed.client_x) <= 0.01 and @abs(cy - routed.client_y) <= 0.01, "routed child coordinates");
+    try localIframeRequire((try frame.inputHitInChild(host, host_rect.getLeft(), host_rect.getTop())) == null, "border does not enter child");
+    try localIframeRequire((try frame.inputHitInChild(host, host_rect.getRight() + 1, point.y)) == null, "outside does not enter child");
+    try localIframeRequire(target.getAttributeSafe(.wrap("data-clicked")) == null, "no click before input");
 
-    // Border and outside coordinates cannot enter the child context.
-    try testing.expect((try frame.inputHitInChild(host, host_rect.getLeft(), host_rect.getTop())) == null);
-    try testing.expect((try frame.inputHitInChild(host, host_rect.getRight() + 1, y)) == null);
-    try testing.expect(target.getAttributeSafe(comptime .wrap("data-clicked")) == null);
-    try dispatchPointerClick(frame, x, y);
-    const clicked = target.getAttributeSafe(comptime .wrap("data-clicked")) orelse return error.ChildClickNotDelivered;
-    std.debug.print("[iframe-test] child click callback={s}\n", .{clicked});
-    try testing.expectEqualStrings("yes", clicked);
-    inline for (.{ "data-down", "data-mousedown", "data-up", "data-mouseup" }) |attr| {
-        const observed = target.getAttributeSafe(.wrap(attr)) orelse {
-            std.debug.print("[iframe-test] missing event marker {s}\n", .{attr});
-            return error.ChildPointerEventNotDelivered;
-        };
-        try testing.expectEqualStrings("yes", observed);
+    std.debug.print("[iframe-test] dispatch native pointer click\n", .{});
+    try dispatchPointerClick(frame, point.x, point.y);
+    inline for (.{ "data-down", "data-mousedown", "data-up", "data-mouseup", "data-clicked" }) |attr| {
+        const observed = target.getAttributeSafe(.wrap(attr));
+        try localIframeRequire(observed != null and std.mem.eql(u8, observed.?, "yes"), attr);
     }
-    try testing.expect(host.getAttributeSafe(.wrap("data-parent-clicked")) == null);
+    try localIframeRequire(host.getAttributeSafe(.wrap("data-parent-clicked")) == null, "no parent click");
 }
 
 test "InputController: local iframe nested coordinate routing" {
@@ -871,42 +935,43 @@ test "InputController: local iframe nested coordinate routing" {
     try frame.navigate("about:blank", .{});
     var runner = try testing.test_session.runner(.{});
     try runner.wait(.{ .ms = 1000 });
-    const body = frame.document.is(Document.HTMLDocument).?.getBody().?;
-    try frame.parseHtmlAsChildren(body.asNode(),
-        \\<iframe id="outer" style="display:block;width:400px;height:240px;border:3px solid black;padding:0" srcdoc="<!doctype html><body></body>"></iframe>
-    );
-    try runner.wait(.{ .ms = 1000 });
-    const outer = frame.document.getElementById("outer", frame) orelse return error.MissingOuter;
-    const outer_iframe = outer.asNode().is(@import("../webapi/element/html/IFrame.zig")) orelse return error.MissingIframe;
-    const middle = (outer_iframe._window orelse return error.MissingChildWindow)._frame;
-    const middle_body = middle.document.is(Document.HTMLDocument).?.getBody().?;
-    try middle.parseHtmlAsChildren(middle_body.asNode(),
-        \\<iframe id="inner" style="display:block;width:200px;height:120px;border:2px solid black;padding:0" srcdoc="<!doctype html><button id='target' style='display:block;width:80px;height:32px' onclick='this.setAttribute(&quot;data-clicked&quot;,&quot;yes&quot;)'>Local button</button>"></iframe>
-    );
-    try runner.wait(.{ .ms = 1000 });
-    const inner = middle.document.getElementById("inner", middle) orelse return error.MissingInner;
-    const inner_iframe = inner.asNode().is(@import("../webapi/element/html/IFrame.zig")) orelse return error.MissingIframe;
-    const leaf = (inner_iframe._window orelse return error.MissingChildWindow)._frame;
+    const outer = try localIframeCreate(frame,
+        \\const outer = document.createElement("iframe");
+        \\outer.id = "outer";
+        \\outer.style.cssText = "display:block;box-sizing:content-box;width:400px;height:240px;border:3px solid black;padding:0";
+        \\outer.srcdoc = "<!doctype html><body></body>";
+        \\document.body.appendChild(outer);
+    , "outer", null);
+    const inner = try localIframeCreate(outer.child,
+        \\const inner = document.createElement("iframe");
+        \\inner.id = "inner";
+        \\inner.style.cssText = "display:block;box-sizing:content-box;width:200px;height:120px;border:2px solid black;padding:0";
+        \\inner.srcdoc = "<!doctype html><button type='button' id='target' style='display:block;width:80px;height:32px'>Local button</button>";
+        \\document.body.appendChild(inner);
+    , "inner", "target");
+    const leaf = inner.child;
     const target = leaf.document.getElementById("target", leaf) orelse return error.MissingChildTarget;
-    const outer_rect = outer.getBoundingClientRect(frame);
-    const inner_rect = inner.getBoundingClientRect(middle);
-    const outer_geometry = frame.layoutGeometry(outer.asNode()) orelse return error.MissingHostGeometry;
-    const inner_geometry = middle.layoutGeometry(inner.asNode()) orelse return error.MissingHostGeometry;
+    try localIframeEval(leaf,
+        \\const target = document.getElementById("target");
+        \\target.addEventListener("click", () => target.setAttribute("data-clicked", "yes"));
+    );
     const target_rect = target.getBoundingClientRect(leaf);
+    try localIframeRequire(target_rect.getWidth() > 0 and target_rect.getHeight() > 0, "nested target has layout");
     const cx = target_rect.getLeft() + target_rect.getWidth() / 2;
     const cy = target_rect.getTop() + target_rect.getHeight() / 2;
-    const x = outer_rect.getLeft() + @as(f64, outer_geometry.border_left) + @as(f64, outer_geometry.padding_left) +
-        inner_rect.getLeft() + @as(f64, inner_geometry.border_left) + @as(f64, inner_geometry.padding_left) + cx;
-    const y = outer_rect.getTop() + @as(f64, outer_geometry.border_top) + @as(f64, outer_geometry.padding_top) +
-        inner_rect.getTop() + @as(f64, inner_geometry.border_top) + @as(f64, inner_geometry.padding_top) + cy;
-    const hit = (try frame.hitTestForInput(x, y)) orelse return error.NoRoutedHit;
+    const middle_point = try localIframeProject(outer.child, inner.host, cx, cy);
+    const point = try localIframeProject(frame, outer.host, middle_point.x, middle_point.y);
+    try localIframeCheckHit(frame, point.x, point.y, outer.host, "nested outer hit");
+    try localIframeCheckHit(outer.child, middle_point.x, middle_point.y, inner.host, "nested inner hit");
+    try localIframeCheckHit(leaf, cx, cy, target, "nested leaf hit");
+    const hit = (try frame.hitTestForInput(point.x, point.y)) orelse return error.NoRoutedHit;
     std.debug.print("\n[iframe-test] nested parent={d} middle={d} leaf={d} routed={d} point=({d},{d})\n", .{
-        frame.frameId(), middle.frameId(), leaf.frameId(), hit.frame.frameId(), hit.client_x, hit.client_y,
+        frame.frameId(), outer.child.frameId(), leaf.frameId(), hit.frame.frameId(), hit.client_x, hit.client_y,
     });
-    try testing.expect(hit.frame == leaf);
-    try testing.expect(hit.element == target);
-    try testing.expectApproxEqAbs(cx, hit.client_x, 0.01);
-    try testing.expectApproxEqAbs(cy, hit.client_y, 0.01);
-    try dispatchPointerClick(frame, x, y);
-    try testing.expectEqualStrings("yes", target.getAttributeSafe(comptime .wrap("data-clicked")) orelse return error.ChildClickNotDelivered);
+    try localIframeRequire(hit.frame == leaf and hit.element == target, "nested routed target");
+    try localIframeRequire(@abs(cx - hit.client_x) <= 0.01 and @abs(cy - hit.client_y) <= 0.01, "nested routed coordinates");
+    try localIframeRequire(target.getAttributeSafe(.wrap("data-clicked")) == null, "nested no click before input");
+    try dispatchPointerClick(frame, point.x, point.y);
+    const clicked = target.getAttributeSafe(.wrap("data-clicked"));
+    try localIframeRequire(clicked != null and std.mem.eql(u8, clicked.?, "yes"), "nested native click");
 }
