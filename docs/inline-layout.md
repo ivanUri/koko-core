@@ -117,3 +117,43 @@ and production layout snapshot integration remain separate work.
 The 10-case browser differential benchmark must be rerun after
 building Koko to check for regressions; this phase does not establish
 a fix for the previous inline-flow mismatch.
+
+## Phase 3B: bounded live formatting projection
+
+The layout session now selects a separate Taffy projection for a
+complete supported ordinary inline context before computing layout.
+The canonical tree and DOM handles are preserved. Anonymous line and
+fragment boxes are owned by the temporary projection tree; invalidation,
+reset and the next compute discard it. Absolute geometry comes from
+the computed tree. Local snapshots retain coordinates relative to the
+original projected parent.
+
+This first live path is deliberately narrow: an ordinary definite-width
+block with auto height, horizontal LTR flow, explicit pixel line-height,
+and direct empty in-flow inline-block children with definite pixel
+sizes, nonnegative pixel box edges and top/bottom vertical alignment.
+It does not implement general CSS inline formatting. Unknown or missing
+style inputs, mixed text, baseline alignment, intrinsic sizing, floats,
+and unsupported ancestry continue to use the previous path. A candidate
+alone does not qualify as a supported box; a successful compute must
+commit the projection.
+
+The Zig coordinator supplies optional formatting properties from Stylo,
+and checks committed inline-box status when the legacy mapper reports
+unsupported. Input dispatch and selector logic are unchanged.
+
+### Verification
+
+```sh
+cargo test --manifest-path src/core/layout/Cargo.toml --lib
+node scripts/dev-build.mjs --zig=/opt/homebrew/bin/zig
+node bench/suites/layout-correctness.cjs
+```
+
+The new Rust regression exercises line wrapping, normal-flow height,
+local geometry, canonical child identity, width-change invalidation, and
+fallback when one child becomes unsupported. These tests and the Zig
+build have not been executed in the authoring environment. The browser
+differential result is not verified. General mixed text and Parley
+fragment/baseline integration remain open, and the extra projection
+tree requires performance measurement before wider rollout.
