@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "koko-local-captcha-ml-lab",
+  "mode": "local-only",
+  "allowedOrigins": [
+    "http://127.0.0.1:8765",
+    "http://localhost:8765"
+  ],
+  "allowedFrameOrigins": [
+    "http://127.0.0.1:8765",
+    "http://localhost:8765"
+  ],
+  "maxFrameDepth": 4,
+  "actions": {
+    "read": true,
+    "click": true,
+    "frameMessage": true,
+    "mlInference": true,
+    "externalNavigation": false,
+    "tokenSubmission": false
+  },
+  "ml": {
+    "runtime": "onnxruntime-web",
+    "modelsPath": "../captcha/models",
+    "wasmPath": "../captcha/dist",
+    "minimumScore": 0.7
+  },
+  "network": {
+    "allowLocalOnly": true,
+    "blockedOrigins": [
+      "https://www.google.com",
+      "https://www.recaptcha.net",
+      "https://challenges.cloudflare.com"
+    ]
+  },
+  "telemetry": {
+    "enabled": true,
+    "sink": "stdout",
+    "redactTokens": true
+  }
+}

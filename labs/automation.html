@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koko Lab — local iframe automation</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f3f5f8;color:#172033;margin:0;padding:40px 16px}main{max-width:620px;margin:auto;background:white;border:1px solid #dce2ea;border-radius:16px;padding:28px}h1{font-size:24px}p{line-height:1.6}.panel{padding:16px;border:1px solid #dce2ea;border-radius:12px;background:#fafbfd}iframe{display:block;width:100%;height:230px;border:1px solid #c9d3e0;border-radius:10px;background:#fff}button{margin-top:16px;padding:10px 16px}output{display:block;background:#f3f5f8;padding:12px;border-radius:8px;margin-top:20px;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>Koko Lab — local iframe automation</h1>
+<p>Fixture nội bộ để kiểm thử click xuyên iframe, lifecycle và runner ML. Trang này không tải script CAPTCHA bên thứ ba và không gửi token ra ngoài.</p>
+<section class="panel" aria-label="local challenge">
+  <iframe id="challenge-frame" title="local synthetic challenge" src="/labs/captcha-frame.html"></iframe>
+  <button id="solve-button" type="button">Run local solver</button>
+  <button id="reset-button" type="button">Reset</button>
+  <output id="status" aria-live="polite">ready</output>
+</section>
+<p>Runner chỉ được phép chạy trên origin local được khai báo trong <code>automation-policy.json</code>. Challenge này là dữ liệu tổng hợp cho phòng lab.</p>
+</main>
+<script src="/captcha/ort/ort.min.js"></script>
+<script src="/labs/captcha-solver.js"></script>
+<script>
+  const status = document.getElementById('status');
+  const frame = document.getElementById('challenge-frame');
+  const allowedOrigins = new Set(['http://127.0.0.1:8765', 'http://localhost:8765']);
+  const setStatus = value => { status.textContent = value; };
+
+  window.addEventListener('message', event => {
+    if (!allowedOrigins.has(event.origin) || event.source !== frame.contentWindow || event.data?.source !== 'koko-local-captcha-lab') return;
+    if (event.data.type === 'solved') setStatus(`solved: ${event.data.id}`);
+    if (event.data.type === 'reset') setStatus('reset');
+    if (event.data.type === 'error') setStatus(`error: ${event.data.reason}`);
+  });
+
+  document.getElementById('solve-button').addEventListener('click', async () => {
+    setStatus('running');
+    try {
+      await window.KokoCaptchaLab.solve({ frame: '#challenge-frame' });
+    } catch (error) {
+      setStatus(`error: ${error.message}`);
+    }
+  });
+
+  document.getElementById('reset-button').addEventListener('click', () => {
+    window.KokoCaptchaLab.reset({ frame: '#challenge-frame' });
+  });
+</script>
+</body>
+</html>

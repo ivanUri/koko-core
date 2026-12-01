@@ -2433,7 +2433,16 @@ pub fn runOwnedScheduler(self: *Frame) !void {
     var scope: JS.Local.Scope = undefined;
     if (!self.js.tryLocalScope(&scope)) return;
     defer scope.deinit();
-    try self.js.scheduler.run();
+    // Keep one browser turn bounded. Scheduler.run() drains each ready queue
+    // until it is empty, so a page that continuously queues zero-delay work
+    // (reCAPTCHA loaders and HMR clients are common examples) can otherwise
+    // starve HTTP progress, lifecycle milestones and host termination. The
+    // outer Browser/Runner loop will continue the remaining work on the next
+    // turn, preserving ordering while maintaining event-loop fairness.
+    var tasks: u32 = 0;
+    while (tasks < 64) : (tasks += 1) {
+        if (!try self.js.scheduler.runOne()) break;
+    }
 }
 
 fn disconnectAllIntersectionObservers(self: *Frame) void {
@@ -4604,8 +4613,6 @@ fn dispatchIframeLoadNow(self: *Frame, iframes: []const *IFrame, comptime when: 
         // its V8 event handles are still active.
         self.scheduleDeferredMacrotaskPump(0) catch {};
     }
-
-
 }
 
 fn dispatchIframeLoad(self: *Frame) !void {

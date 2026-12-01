@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local challenge frame</title>
+  <style>
+    body {
+      font: 14px system-ui, sans-serif;
+      margin: 0;
+      padding: 16px;
+      color: #172033
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px
+    }
+
+    .tile {
+      height: 48px;
+      border: 1px solid #b9c6d6;
+      border-radius: 8px;
+      background: #eef3f8;
+      cursor: pointer
+    }
+
+    .tile[aria-pressed="true"] {
+      background: #b8e6c4;
+      border-color: #34834a
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      color: #526074
+    }
+  </style>
+</head>
+
+<body>
+  <p class="hint">Synthetic lab target: select the marked local tile.</p>
+  <div class="grid" role="group" aria-label="local challenge tiles">
+    <button class="tile" data-lab-tile="0" type="button">A</button>
+    <button class="tile" data-lab-tile="1" type="button">B</button>
+    <button class="tile" data-lab-tile="2" data-lab-target="true" type="button">C</button>
+    <button class="tile" data-lab-tile="3" type="button">D</button>
+    <button class="tile" data-lab-tile="4" type="button">E</button>
+    <button class="tile" data-lab-tile="5" type="button">F</button>
+  </div>
+  <script>
+    const source = 'koko-local-captcha-lab';
+    const allowedOrigins = new Set(['http://127.0.0.1:8765', 'http://localhost:8765']);
+    const parentOrigin = new URL(document.referrer || window.location.href).origin;
+    function reply(type, payload = {}) {
+      if (!allowedOrigins.has(parentOrigin)) return;
+      parent.postMessage({ source, type, ...payload }, parentOrigin);
+    }
+    function reset() {
+      for (const tile of document.querySelectorAll('[data-lab-tile]')) tile.setAttribute('aria-pressed', 'false');
+      reply('reset');
+    }
+    function solve() {
+      const target = document.querySelector('[data-lab-target="true"]');
+      if (!target) { reply('error', { reason: 'missing-local-target' }); return; }
+      target.click();
+      target.setAttribute('aria-pressed', 'true');
+      reply('solved', { id: target.dataset.labTile });
+    }
+    for (const tile of document.querySelectorAll('[data-lab-tile]')) {
+      tile.addEventListener('click', () => tile.setAttribute('aria-pressed', 'true'));
+    }
+    window.addEventListener('message', event => {
+      if (!allowedOrigins.has(event.origin) || event.data?.source !== source) return;
+      if (event.data.type === 'solve-local') solve();
+      if (event.data.type === 'reset-local') reset();
+    });
+  </script>
+</body>
+
+</html>
