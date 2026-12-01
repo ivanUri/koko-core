@@ -140,6 +140,8 @@ checkpoint_pending: bool,
 // not a durable cancellation token for native callbacks. Mirror every host
 // termination request so Zig loops can observe it while control is outside V8.
 termination_requested: std.atomic.Value(bool) = .init(false),
+// Only accessed by this isolate's owner thread. No V8 handles are retained.
+classic_code_cache: @import("ClassicCodeCache.zig") = .{},
 scheduler_pump_depth: u8 = 0,
 macrotask_run_depth: u8 = 0,
 
@@ -316,6 +318,7 @@ pub fn deinit(self: *Env) void {
     allocator.free(self.eternal_function_templates);
     self.private_symbols.deinit();
 
+    self.classic_code_cache.deinit(allocator);
     self.waitForBackgroundTasks();
     self.isolate.exit();
     self.isolate.deinit();

@@ -197,6 +197,15 @@ pub fn canCompileScript(self: *const Local, src: []const u8, name: ?[]const u8) 
 }
 
 pub fn compileAndRun(self: *const Local, src: []const u8, name: ?[]const u8) !js.Value {
+    return self.compileClassic(src, name, false);
+}
+
+pub fn evalRemoteClassic(self: *const Local, src: []const u8, name: []const u8) !void {
+    const enabled = runtime_io.getenv("KOKO_CLASSIC_CODE_CACHE") orelse "0";
+    _ = try self.compileClassic(src, name, std.mem.eql(u8, enabled, "1"));
+}
+
+fn compileClassic(self: *const Local, src: []const u8, name: ?[]const u8, cache_enabled: bool) !js.Value {
     // V8 forbids compile/entry APIs after TerminateExecution until the host
     // explicitly cancels termination. Deadline teardown owns that transition;
     // nested DOM/worker callbacks must fail closed instead of tripping V8's
@@ -210,9 +219,24 @@ pub fn compileAndRun(self: *const Local, src: []const u8, name: ?[]const u8) !js
     var origin: v8.ScriptOrigin = undefined;
     v8.v8__ScriptOrigin__CONSTRUCT(&origin, @ptrCast(script_name));
 
-    // Create ScriptCompilerSource
+    const Cache = @import("ClassicCodeCache.zig");
+    const cache = &self.ctx.env.classic_code_cache;
+    const cache_key: ?Cache.Key = if (cache_enabled and src.len >= Cache.min_source_bytes and src.len <= Cache.max_source_bytes)
+        Cache.key(src, name orelse "anonymous")
+    else
+        null;
+    var cached_data: ?*v8.ScriptCompilerCachedData = null;
+    // Source owns the CachedData object, but not its bytes. Copy into the
+    // current call arena so eviction cannot invalidate the borrowed buffer.
+    if (cache_key) |key| {
+        if (cache.get(key)) |bytes| {
+            if (self.call_arena.dupe(u8, bytes)) |copy| {
+                cached_data = v8.v8__ScriptCompiler__CachedData__NEW(copy.ptr, @intCast(copy.len));
+            } else |_| {}
+        }
+    }
     var script_comp_source: v8.ScriptCompilerSource = undefined;
-    v8.v8__ScriptCompiler__Source__CONSTRUCT2(script_source, &origin, null, &script_comp_source);
+    v8.v8__ScriptCompiler__Source__CONSTRUCT2(script_source, &origin, cached_data, &script_comp_source);
     defer v8.v8__ScriptCompiler__Source__DESTRUCT(&script_comp_source);
 
     // Compile the script
@@ -223,7 +247,7 @@ pub fn compileAndRun(self: *const Local, src: []const u8, name: ?[]const u8) !js
     const v8_script = v8.v8__ScriptCompiler__Compile(
         self.handle,
         &script_comp_source,
-        v8.kNoCompileOptions,
+        if (cached_data != null) v8.kConsumeCodeCache else v8.kNoCompileOptions,
         v8.kNoCacheNoReason,
     ) orelse {
         if (compile_try_catch.hasCaught()) {
@@ -238,6 +262,21 @@ pub fn compileAndRun(self: *const Local, src: []const u8, name: ?[]const u8) !js
         }
         return error.CompilationError;
     };
+
+    if (cache_key) |key| {
+        // V8 compiles from source on rejected cached data; never treat cache
+        // acceptance as a prerequisite to successful script compilation.
+        const accepted = if (cached_data) |data| !data.rejected else false;
+        if (!accepted) {
+            cache.remove(self.ctx.env.allocator, key);
+            if (v8.koko_v8_create_classic_code_cache(v8_script)) |data| {
+                defer v8.v8__ScriptCompiler__CachedData__DELETE(data);
+                if (data.length > 0 and data.data != null) {
+                    cache.put(self.ctx.env.allocator, key, data.data[0..@intCast(data.length)]) catch {};
+                }
+            }
+        }
+    }
 
     // Lifecycle script drain: wrap Run in TryCatch so RangeError (max call stack)
     // from page JS becomes JsException instead of climbing into V8_Fatal when

@@ -1238,6 +1238,7 @@ const Module* v8__ScriptCompiler__CompileModule(
 
 // Script
 typedef struct Script Script;
+ScriptCompilerCachedData* koko_v8_create_classic_code_cache(const Script* script);
 Script* v8__Script__Compile(const Context* context, const String* src, const ScriptOrigin* origin);
 Value* v8__Script__Run(const Script* script, const Context* context);
 

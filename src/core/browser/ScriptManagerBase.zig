@@ -1805,7 +1805,11 @@ pub const Script = struct {
                         }
                         break :blk2 content;
                     };
-                    _ = local.eval(eval_content, url) catch |err| {
+                    const evaluation = if (cacheable and !jsCallLogEnabled())
+                        local.evalRemoteClassic(eval_content, url)
+                    else
+                        local.eval(eval_content, url);
+                    evaluation catch |err| {
                         log.warn(.js, "eval script", .{ .url = url, .err = err, .cacheable = cacheable });
                         break :blk false;
                     };

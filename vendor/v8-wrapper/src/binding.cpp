@@ -767,6 +767,10 @@ void v8__ScriptCompiler__CachedData__DELETE(v8::ScriptCompiler::CachedData* self
     delete self;
 }
 
+v8::ScriptCompiler::CachedData* koko_v8_create_classic_code_cache(const v8::Script* script) {
+    return v8::ScriptCompiler::CreateCodeCache(ptr_to_local(script)->GetUnboundScript());
+}
+
 const v8::Function* v8__ScriptCompiler__CompileFunction(
         const v8::Context& context,
         v8::ScriptCompiler::Source* source,
