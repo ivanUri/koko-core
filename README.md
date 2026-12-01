@@ -175,6 +175,113 @@ release archives have no portable profile metadata, so the explicit flag and
 matching snapshot must be supplied by the release pipeline.
 
 
+
+## Fast local development builds
+
+The default build still uses the selected Core optimization mode for native
+dependencies and the existing Cargo build path. The new options are opt-in.
+For this branch use Zig 0.16.x (tested toolchain target: 0.16.0); changing Zig
+major/minor versions is not a build-speed optimization.
+
+```bash
+# Warm dependency artifacts without compiling the Koko CLI.
+zig build deps -Ddev=true -Doptimize=Debug --summary all
+
+# Rebuild just the CLI, using the same release dependency profile.
+zig build dev -Ddev=true -Doptimize=Debug
+# Equivalent convenience wrapper:
+node scripts/dev-build.mjs
+
+# Compile only the named regression group and required test lifecycle/imports.
+zig build test -Ddev=true -Doptimize=Debug \
+  -Dtest-filter="InputController: local iframe" -fno-incremental
+
+# The native JS test runner uses those focused build options by default.
+node labs/test-iframe-click.js --debug
+# Compare with the original dependency build configuration:
+node labs/test-iframe-click.js --debug --standard
+
+# Final verification: non-incremental, all tests, actual release configuration.
+zig build test -Doptimize=ReleaseSafe -fno-incremental
+zig build -Doptimize=ReleaseFast -fno-incremental
+```
+
+### Dependency and cache policy
+
+| Option | Behavior |
+| --- | --- |
+| `-Ddev=true` | Defaults native dependencies to ReleaseFast (unless sanitizer options require the normal mode) and enables persistent Cargo. Core remains in the selected optimization mode. |
+| `-Ddeps-optimize=ReleaseFast` | Explicitly select the native dependency optimization profile independently. |
+| `-Dpersistent-cargo=true` | Use Cargo's fingerprinted cache under `.koko-cache/cargo-layout/`; requires Node.js 18+ and the Rust toolchain. Currently accepts matching native OS/architecture/ABI only. |
+| `-Dtest-filter=substring` | Compile matching named tests plus lifecycle hooks and anonymous import tests; apply the same runtime filter. No matching named test is a failure. |
+| `-Dstrict-prebuilt-v8=true` | Verify the trusted-producer V8 ABI manifest and artifact SHA-256 hashes before compiling. Requires Node.js. |
+
+The first persistent Cargo build populates its own cache and may be slower
+than a warm legacy build. Subsequent edits reuse compiled Rust dependencies,
+and an unchanged output archive is not recopied. Rust compiler identity and
+Rust flags are separated in the persistent cache; Cargo validates its own
+source/dependency fingerprints. Do not delete `.zig-cache/`, `.koko-cache/`,
+or the global Zig/Cargo caches on every edit. Native C files compiled directly
+into the Core module still follow the Core configuration.
+
+### Experimental incremental feedback
+
+```bash
+# Ordinary watch mode, no incremental compiler.
+node scripts/dev-build.mjs --watch
+
+# Experimental: persistent watch process, isolated build cache/install prefix.
+node scripts/dev-build.mjs --incremental
+```
+
+Zig 0.16 documents known incremental miscompilations. This workflow is
+explicitly opt-in and is for edit/compile feedback only, not release validation,
+performance measurements, or the native regression gate. Exit the watch and
+run the standard non-incremental test before trusting behavior. The incremental
+CLI is installed under `.koko-cache/incremental-install/`, not `zig-out/`.
+LLVM object emission and final linking may still dominate rebuild time.
+
+### Verified prebuilt V8
+
+For artifacts from a trusted producer, record the real build profile once at
+production time. Example for an Apple Silicon release archive with matching
+external snapshot and pointer compression on:
+
+```bash
+node scripts/v8-prebuilt-profile.mjs record \
+  /path/to/libc_v8.a /path/to/snapshot.bin \
+  macos aarch64 ReleaseFast true false false
+
+zig build dev -Ddev=true -Doptimize=Debug \
+  -Dprebuilt_v8_path=/path/to/libc_v8.a \
+  -Dsnapshot_path=/path/to/snapshot.bin \
+  -Dv8_enable_pointer_compression=true \
+  -Dstrict-prebuilt-v8=true
+```
+
+Use `-` as the snapshot argument only when no external snapshot is selected.
+The manifest checks the pinned V8 version, target OS/arch, debug ABI profile,
+pointer compression, sanitizer/sandbox configuration and archive/snapshot
+hashes. It binds the producer's declared metadata to bytes; it is not a
+signature or an independent binary ABI inspector. Never generate metadata for
+an archive whose origin/profile you do not know. Existing non-strict prebuilt
+usage remains supported.
+
+### Measure build performance
+
+Use the same compiler, target, flags and cache state when comparing timings:
+
+```bash
+time zig build test -Ddev=true -Doptimize=Debug \
+  -Dtest-filter="InputController: local iframe" --summary all
+# Repeat unchanged, then repeat after a small Zig-only edit.
+```
+
+Compare warm no-change and edited-source runs separately; do not compare a
+cold dependency build to a warm build or interpret a focused test as a full
+test-suite pass.
+
+
 Repository structure:
 
 ```text
