@@ -99,3 +99,81 @@ test "ActionResolver: geometry translation and clipping" {
     const clipped = rect.clipped(30, 50).translated(100, 200);
     try std.testing.expectEqual(Rect{ .left = 100, .top = 210, .right = 130, .bottom = 250 }, clipped);
 }
+
+const testing = @import("../../../testing/testing.zig");
+
+fn evalFixture(frame: *Frame, source: []const u8) !void {
+    var scope: @import("../../js/js.zig").Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    try scope.local.eval(source, "action-resolver-regression");
+}
+
+test "ActionResolver: ordinary nested iframe button and native checkbox" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try frame._session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    try evalFixture(frame,
+        \\document.body.style.cssText = "margin:0;padding:0";
+        \\const host = document.createElement("iframe");
+        \\host.id = "action-outer";
+        \\host.style.cssText = "display:block;box-sizing:content-box;width:400px;height:240px;border:4px solid black;padding:3px;margin:20px";
+        \\host.srcdoc = "<!doctype html><body style='margin:0;padding:0'></body>";
+        \\document.body.appendChild(host);
+    );
+    try runner.waitForScript("!!document.getElementById('action-outer').contentDocument?.body", 2000);
+    try evalFixture(frame,
+        \\const doc = document.getElementById('action-outer').contentDocument;
+        \\const nested = doc.createElement("iframe");
+        \\nested.id = "action-inner";
+        \\nested.style.cssText = "display:block;box-sizing:content-box;width:240px;height:150px;border:3px solid black;padding:2px;margin:10px";
+        \\nested.srcdoc = "<!doctype html><style>body{margin:0;padding:0}button,input{display:block;width:80px;height:32px;margin:12px}</style><button id='action-button' class='fixture-button' type='button'>Local button</button><input id='action-check' class='fixture-check' type='checkbox'>";
+        \\doc.body.appendChild(nested);
+    );
+    const button = try runner.waitForSelectorDeep(".fixture-button", 2000);
+    const checkbox = try runner.waitForSelectorDeep(".fixture-check", 2000);
+    const opts = SelectorEngine.QueryOptions{ .scope = .same_origin_frames };
+    const target = try SelectorEngine.resolveHandle(frame, button, opts);
+    try evalFixture(target.frame,
+        \\const btn = document.getElementById("action-button");
+        \\const box = document.getElementById("action-check");
+        \\for (const type of ["pointerdown","mousedown","pointerup","mouseup","click"]) {
+        \\  btn.addEventListener(type, e => {
+        \\    btn.setAttribute("data-events", (btn.getAttribute("data-events") || "") + type + ",");
+        \\  });
+        \\}
+        \\box.addEventListener("change", () => {
+        \\  box.setAttribute("data-change", String(box.checked));
+        \\});
+    );
+    const geometry = try getBoundingRect(frame, button, opts);
+    try std.testing.expect(geometry.visible.valid());
+    try std.testing.expect(geometry.root.left > geometry.local.left);
+    try std.testing.expect(geometry.root.top > geometry.local.top);
+
+    try click(frame, button, opts);
+    try runner.waitForScript(
+        \\document.getElementById('action-outer').contentDocument
+        \\  .getElementById('action-inner').contentDocument
+        \\  .getElementById('action-button').getAttribute('data-events') === "pointerdown,mousedown,pointerup,mouseup,click,"
+    , 2000);
+    try click(frame, checkbox, opts);
+    try runner.waitForScript(
+        \\(() => {
+        \\ const box = document.getElementById('action-outer').contentDocument
+        \\  .getElementById('action-inner').contentDocument.getElementById('action-check');
+        \\ return box.checked === true && box.getAttribute('data-change') === 'true';
+        \\})()
+    , 2000);
+
+    const live = try SelectorEngine.resolveHandle(frame, button, opts);
+    try evalFixture(live.frame, "document.getElementById('action-button').style.display = 'none'");
+    try std.testing.expectError(error.ElementNotInteractable, click(frame, button, opts));
+    try evalFixture(live.frame, "document.getElementById('action-button').remove()");
+    try std.testing.expectError(error.StaleElement, click(frame, button, opts));
+    try std.testing.expectError(error.Timeout, runner.waitForSelectorDeep(".never-present", 10));
+}
