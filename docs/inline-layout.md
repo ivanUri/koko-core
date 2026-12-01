@@ -79,3 +79,41 @@ style/tree changes. In particular, the existing style projection
 does not yet model inline-block participation in mixed inline/block
 formatting contexts. Do not mark the browser differential case as
 fixed until an end-to-end run actually passes.
+
+## Phase 3A: formatting plan and ownership
+
+`formatting_tree.rs` classifies computed display/position and groups
+consecutive inline children into anonymous runs for mixed block/inline
+flow. The plan has explicit empty, inline, block, flex, grid, and
+unsupported modes. It excludes display:none children, but does not
+silently discard unknown, out-of-flow, or display:contents nodes.
+
+The Rust layout session records candidate formatting kinds when it
+receives computed style or text from Zig. Its on-demand
+`formatting_plan` method reads current Taffy child order and returns a
+session-local revision along with the plan. Style, topology, text and
+document reset invalidations advance that revision. A candidate is
+not a guarantee that the CSS mapper or a full formatting context
+supports the node.
+
+The experimental projection now owns a private list of synthetic
+nodes and exposes explicit destruction on the same tree. Tests cover
+repeated rebuild and removal while preserving unrelated block nodes.
+The live text path also explicitly invalidates Taffy's measurement
+cache when text content or text style changes; zero-length null input
+is handled without constructing a null Rust slice.
+
+```sh
+cargo test --manifest-path src/core/layout/Cargo.toml formatting
+cargo test --manifest-path src/core/layout/Cargo.toml inline_projection::tests
+```
+
+The new tests have not yet been run. The live browser compute path
+still uses the existing Taffy projection and does not consume the
+formatting plan. Anonymous inline runs are logical groupings, not yet
+live DOM-associated line boxes. Parley fragment metrics, CSS
+eligibility (including float, writing-mode and inline fragmentation),
+and production layout snapshot integration remain separate work.
+The 10-case browser differential benchmark must be rerun after
+building Koko to check for regressions; this phase does not establish
+a fix for the previous inline-flow mismatch.
