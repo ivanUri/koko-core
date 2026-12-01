@@ -2,7 +2,8 @@
 'use strict';
 
 // End-to-end Koko Core CLI test of a normal local iframe button.
-// Self-contained loopback fixture. No CDP, external widget or npm dependency.
+// Self-contained loopback fixture by default. Optional recaptcha page smoke test
+// or offline callback mock. No CDP or third-party challenge automation.
 const http = require('node:http');
 const { spawn } = require('node:child_process');
 const { randomBytes } = require('node:crypto');
@@ -13,6 +14,7 @@ const root = path.resolve(__dirname, '..');
 const successText = '✓ Xác minh test thành công!';
 const nonce = randomBytes(16).toString('hex');
 const args = process.argv.slice(2);
+const mode = args.includes('--recaptcha-mock') ? 'recaptcha-mock' : args.includes('--recaptcha') ? 'recaptcha' : 'local-iframe';
 const started = Date.now();
 function log(stage, details = {}) {
   console.log('[' + new Date().toISOString() + ' +' + (Date.now() - started) + 'ms] [' + stage + '] ' + JSON.stringify(details));
@@ -91,16 +93,43 @@ const requests = [];
 const server = http.createServer((req, res) => {
   requests.push(req.url);
   log('http', { method: req.method, path: req.url });
-  const body = req.url === '/' ? parentPage : req.url === '/child' ? child : null;
+  let body = null;
+  let contentType = 'text/html; charset=utf-8';
+  if (mode === 'local-iframe') {
+    body = req.url === '/' ? parentPage : req.url === '/child' ? child : null;
+  } else if (req.url === '/labs/recaptcha.html') {
+    body = fs.readFileSync(path.join(root, 'labs', 'recaptcha.html'));
+  } else if (req.url === '/labs/api.js') {
+    contentType = 'application/javascript; charset=utf-8';
+    if (mode === 'recaptcha') {
+      body = fs.readFileSync(path.join(root, 'labs', 'api.js'));
+    } else {
+      // Explicit offline test double: exercise the real page's callback and
+      // DOM state without a Google widget, token or network request.
+      body = '(' + function () {
+        const container = document.querySelector('.g-recaptcha');
+        const button = document.createElement('button');
+        button.id = 'local-mock-confirm';
+        button.type = 'button';
+        button.textContent = 'Offline callback test';
+        button.addEventListener('click', event => {
+          if (!event.isTrusted) return;
+          window.onVerified();
+        });
+        container.appendChild(button);
+        window.onReady();
+      }.toString() + ')();';
+    }
+  }
   if (req.method !== 'GET' || body === null) {
     res.writeHead(404);
     return res.end();
   }
-  res.writeHead(200, {
-    'Content-Type': 'text/html; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'",
-  });
+  const headers = { 'Content-Type': contentType, 'Cache-Control': 'no-store' };
+  if (mode !== 'recaptcha') {
+    headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'";
+  }
+  res.writeHead(200, headers);
   res.end(body);
 });
 
@@ -145,12 +174,47 @@ function attributes(tag) {
   return result;
 }
 
+async function runRecaptchaPage(bin, url, dump, logs) {
+  const mock = mode === 'recaptcha-mock';
+  const predicate = mock
+    ? '(() => {const s=document.getElementById("success-message");return document.querySelector("main").getAttribute("data-state")==="verified" && !s.hasAttribute("hidden") && s.textContent===' + JSON.stringify(successText) + ' && getComputedStyle(s).display!=="none";})()'
+    : '(() => {const s=document.getElementById("success-message");return !!s && s.hasAttribute("hidden") && typeof window.grecaptcha?.render==="function" && !!document.querySelector(".g-recaptcha iframe") && document.querySelector("main").getAttribute("data-state")==="ready";})()';
+  const command = ['fetch', '--wait-ms', '10000', '--wait-until', 'domcontentloaded'];
+  if (mock) command.push('--wait-selector', '#local-mock-confirm', '--click-selector', '#local-mock-confirm', '--click-offset-x', '20');
+  command.push('--wait-script', predicate, '--strip-mode', 'js,css', '--dump-html-file', dump, '--terminate-ms', '30000', url);
+  const result = await runCore(bin, command, logs);
+  log('core.exit', result);
+  requireOk(!result.timedOut && result.code === 0 && !result.signal, 'Page did not reach expected state; inspect ' + logs + ' and ' + dump);
+  requireOk(requests.includes('/labs/recaptcha.html') && requests.includes('/labs/api.js'), 'Page or API script was not loaded');
+  requireOk(fs.existsSync(dump), 'Final DOM snapshot missing');
+  const html = fs.readFileSync(dump, 'utf8');
+  const mainTag = html.match(/<main\b[^>]*>/i);
+  const paragraph = [...html.matchAll(/(<p\b[^>]*>)([\s\S]*?)<\/p\s*>/gi)].find(item => attributes(item[1]).get('id') === 'success-message');
+  requireOk(mainTag && paragraph, 'Expected real page DOM elements missing');
+  const state = attributes(mainTag[0]).get('data-state');
+  const hidden = attributes(paragraph[1]).has('hidden');
+  requireOk(state === (mock ? 'verified' : 'ready') && hidden === !mock, 'Unexpected final DOM state: ' + state + ', hidden=' + hidden);
+  requireOk(paragraph[2].replace(/&#(?:10003|x2713);/gi, '✓').trim() === successText, 'Unexpected success message text');
+  if (mock) {
+    log('summary', { result: 'PASS', scope: 'OFFLINE_CALLBACK_MOCK', googleVerified: false, finalHtml: dump, coreLog: logs });
+    console.log(successText + ' (offline callback mock; not Google verification)');
+  } else {
+    log('summary', { result: 'PASS', scope: 'WIDGET_READY_ONLY', googleVerified: false, finalHtml: dump, coreLog: logs });
+    console.log('Widget ready; manual verification not performed.');
+  }
+}
+
 async function main() {
   if (args.includes('--help')) {
-    console.log('Usage: node labs/test-iframe-integration.js [--bin=/path/to/koko]');
+    console.log('Usage: node labs/test-iframe-integration.js [--recaptcha | --recaptcha-mock] [--bin=/path/to/koko]');
     return;
   }
-  for (const arg of args) requireOk(arg.startsWith('--bin=') && arg.length > 6, 'Unsupported argument: ' + arg);
+  requireOk(!(args.includes('--recaptcha') && args.includes('--recaptcha-mock')), 'Choose one test mode');
+  for (const arg of args) requireOk(['--recaptcha','--recaptcha-mock'].includes(arg) || (arg.startsWith('--bin=') && arg.length > 6), 'Unsupported argument: ' + arg);
+  if (mode !== 'local-iframe') {
+    requireOk(fs.existsSync(path.join(root,'labs','recaptcha.html')), 'Missing recaptcha.html');
+    if (mode === 'recaptcha') requireOk(fs.existsSync(path.join(root,'labs','api.js')), 'Missing api.js');
+  }
   const bin = path.resolve(root, args.find(arg => arg.startsWith('--bin='))?.slice(6) || process.env.KOKO_BIN || 'zig-out/bin/koko');
   requireOk(fs.existsSync(bin), 'Koko executable not found; build the Core first: ' + bin);
   const artifacts = path.join(root, 'artifacts', 'iframe-integration-' + nonce);
@@ -160,8 +224,9 @@ async function main() {
 
   try {
     const port = await listen();
-    const url = 'http://127.0.0.1:' + port + '/';
-    log('fixture.ready', { url, artifacts });
+    const url = 'http://127.0.0.1:' + port + (mode === 'local-iframe' ? '/' : '/labs/recaptcha.html');
+    log('fixture.ready', { url, artifacts, mode });
+    if (mode !== 'local-iframe') return await runRecaptchaPage(bin, url, dump, logs);
     // Wait for the child to initialize, then request one coordinate click
     // through the native Core CLI. This expression only reads DOM state.
     const predicate = '(() => {' +
