@@ -753,7 +753,8 @@ _cdp_mouse_release_y: f64 = 0,
 /// Element pending Koko/MCP click — activation runs on next scheduler tick.
 _koko_pending_activation: ?*Element = null,
 
-// Cached hosting `<iframe>` client size for child-frame hit-test layout.
+// Last committed hosting iframe content-box size. Used only while the
+// embedding layout is unavailable or is already being built.
 _hosting_iframe_layout_size: ?struct { width: f64, height: f64 } = null,
 
 // Per-element layout dimensions cache (key = @intFromPtr(element)).
@@ -1428,6 +1429,18 @@ pub fn flushLayout(self: *Frame) bool {
     // caller, but it must not satisfy the layout fast path. The next flush
     // must retry the Stylo revision query and projection.
     self._layout_dirty = self._layout_projection_retry_pending;
+    // Publish only committed parent geometry. Never flush child layout from
+    // this loop: it would re-enter the embedding document.
+    for (self.child_frames.items) |child| {
+        const host = child.iframe orelse continue;
+        child._hosting_iframe_layout_size = if (self._layout_geometry.get(host.asNode())) |geometry| blk: {
+            const size = iframeContentViewport(geometry);
+            break :blk .{
+                .width = @floatFromInt(size.width),
+                .height = @floatFromInt(size.height),
+            };
+        } else null;
+    }
     return true;
 }
 
@@ -2673,10 +2686,55 @@ pub fn identityProfile(self: *const Frame) *const FingerprintProfile.IdentityPro
     return self._session.browser.app.config.profile.identityPtr();
 }
 
+fn viewportDimension(value: f64) u32 {
+    if (!std.math.isFinite(value) or value <= 0) return 0;
+    const max_dimension: f64 = @floatFromInt(std.math.maxInt(u32));
+    return @intFromFloat(@min(@round(value), max_dimension));
+}
+
+fn iframeContentViewport(geometry: LayoutGeometryAbi) LayoutViewport {
+    // Taffy stores the border box. The nested browsing context occupies
+    // the content box, not the border or padding of its embedding element.
+    return .{
+        .width = viewportDimension(@as(f64, geometry.width) - @as(f64, geometry.border_left) - @as(f64, geometry.border_right) - @as(f64, geometry.padding_left) - @as(f64, geometry.padding_right)),
+        .height = viewportDimension(@as(f64, geometry.height) - @as(f64, geometry.border_top) - @as(f64, geometry.border_bottom) - @as(f64, geometry.padding_top) - @as(f64, geometry.padding_bottom)),
+    };
+}
+
+fn hostingViewport(self: *const Frame) ?LayoutViewport {
+    const parent = self.parent orelse return null;
+    if (self.iframe) |host| {
+        // A geometry read in a child must see pending parent CSS changes.
+        // While projecting the child's own nodes, reuse the parent snapshot
+        // rather than repeatedly flushing the parent for every node.
+        if (!self._layout_building and !parent._layout_building) {
+            _ = parent.flushLayout();
+        }
+        if (!parent._layout_building) {
+            if (parent._layout_geometry.get(host.asNode())) |geometry| {
+                return iframeContentViewport(geometry);
+            }
+        }
+    }
+    if (self._hosting_iframe_layout_size) |cached| {
+        return .{
+            .width = viewportDimension(cached.width),
+            .height = viewportDimension(cached.height),
+        };
+    }
+    // Initial nested browsing context, before the first host layout. Do
+    // not substitute the top-level window's viewport.
+    return .{ .width = 300, .height = 150 };
+}
+
 pub fn windowProfile(self: *const Frame) FingerprintProfile.WindowProfile {
     const profile_window = self.identityProfile().window;
-    if (self._session.emulation) |em| return em.windowProfile(profile_window);
-    return profile_window;
+    var result = if (self._session.emulation) |em| em.windowProfile(profile_window) else profile_window;
+    if (self.hostingViewport()) |viewport| {
+        result.inner_width = viewport.width;
+        result.inner_height = viewport.height;
+    }
+    return result;
 }
 
 pub fn devicePixelRatio(self: *const Frame) f64 {
@@ -9665,6 +9723,10 @@ test "Frame: iframe and its worker share the parent navigator persona" {
 
 test "Frame: iframe name reflects attribute and script-assigned window name" {
     try testing.htmlRunner("regression/iframe_name_reflection.html", .{});
+}
+
+test "Frame: iframe content viewport follows embedding layout and resize" {
+    try testing.htmlRunner("regression/iframe_viewport_propagation.html", .{});
 }
 
 test "Frame: iframe srcdoc reflects and exposes child markup" {
