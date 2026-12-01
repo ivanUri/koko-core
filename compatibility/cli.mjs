@@ -23,6 +23,7 @@ Commands:
   differential --suite <module> --output <json>
   gate --baseline <json> --current <json>
   wpt --command <runner> --test <id> [--arg <arg> ...]
+  wpt-batch --command <runner> --manifest <json> --output <json> [--arg <arg> ...]
 
 All generated files are deterministic except report generatedAt metadata.
 No command modifies Koko production runtime code.
@@ -87,6 +88,14 @@ if (command === "update-upstream") {
   const result = evaluateGate(await readJson(required(options, "baseline")), await readJson(required(options, "current")));
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   if (!result.pass) process.exitCode = 1;
+} else if (command === "wpt-batch") {
+  const { runWptBatch } = await import("./wpt/runner.mjs");
+  const manifest = await readJson(required(options, "manifest"));
+  if (!Array.isArray(manifest.ids) || manifest.ids.some(id => typeof id !== "string" || !id)) throw new Error("Expected manifest.ids");
+  const args = options.arg ? [options.arg].flat().map(String) : [];
+  const results = await runWptBatch({ids:manifest.ids,command:required(options,"command"),args,cwd:options.cwd,timeoutMs:Number(options.timeout ?? 120000),engine:options.engine});
+  await writeJson(required(options,"output"),{schemaVersion:1,results});
+  if (results.some(r=>r.status!=="PASS")) process.exitCode=1;
 } else if (command === "wpt") {
   const { runWptTest } = await import("./wpt/runner.mjs");
   const args = [];
@@ -94,6 +103,7 @@ if (command === "update-upstream") {
   const result = await runWptTest({ id: required(options, "test"), command: options.command ?? "wptrunner", args, cwd: options.cwd, timeoutMs: Number(options.timeout ?? 120_000) });
   await writeJson(options.output ?? "compatibility/reports/wpt-results.json", { schemaVersion: 1, results: [result] });
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  if (result.status !== "PASS") process.exitCode = 1;
 } else if (command === "introspect") {
   const { spawn } = await import("node:child_process");
   const child = spawn(process.execPath, [new URL("./introspection/collect.mjs", import.meta.url).pathname, ...argv], { stdio: "inherit" });

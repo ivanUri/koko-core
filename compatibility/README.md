@@ -87,3 +87,17 @@ framework, DOM shape, or CSS class is used in production logic.
 - Binding probes are generated from WebIDL conversion contracts and must be
   executed by a suite module through `differential --suite`; the generator does
   not claim an API is correct merely because a probe file exists.
+
+## Binding metadata and WPT adapter
+
+```sh
+node compatibility/cli.mjs binding-metadata --inventory /tmp/koko-webidl.json --output /tmp/bindings.json --zig /tmp/bindings.zig
+node compatibility/cli.mjs wpt-batch --manifest /tmp/wpt-manifest.json --command /path/to/wpt-adapter --arg={test} --output /tmp/wpt-results.json
+```
+
+The binding generator emits reviewable metadata, not native implementations.
+A batch manifest contains `{"ids":["/dom/example.html"]}`. The adapter must
+emit an explicit matching JSON-line verdict (`id`, `status`, optional
+`subtests`), or mozlog test_end/test_status events. A successful process exit
+alone never counts as PASS. WPT checkout, test server and actual engine
+adapter are still external prerequisites.

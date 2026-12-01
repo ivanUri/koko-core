@@ -27,12 +27,15 @@ export function parseArgs(argv) {
     }
     const equal = arg.indexOf("=");
     if (equal >= 0) {
-      options[arg.slice(2, equal)] = arg.slice(equal + 1);
+      const key = arg.slice(2, equal), value = arg.slice(equal + 1);
+      if (key === "arg" && options[key] !== undefined) options[key] = [...(Array.isArray(options[key]) ? options[key] : [options[key]]), value];
+      else options[key] = value;
       continue;
     }
     const key = arg.slice(2);
-    if (argv[index + 1] && !argv[index + 1].startsWith("--")) options[key] = argv[++index];
-    else options[key] = true;
+    const value = argv[index + 1] && (!argv[index + 1].startsWith("--") || key === "arg") ? argv[++index] : true;
+    if (key === "arg" && options[key] !== undefined) options[key] = [...(Array.isArray(options[key]) ? options[key] : [options[key]]), value];
+    else options[key] = value;
   }
   return { options, positionals };
 }
