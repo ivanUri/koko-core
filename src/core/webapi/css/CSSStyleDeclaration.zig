@@ -215,6 +215,42 @@ fn invalidateInlineStyle(self: *const CSSStyleDeclaration, style_frame: *Frame) 
     }
 }
 
+/// CSSOM exposes resolved width/height for elements that generate a CSS box.
+/// Stylo's computed values remain unchanged for the internal layout pipeline.
+/// Never derive a used size from a legacy estimate or an unsupported box.
+fn resolvedBoxSize(self: *const CSSStyleDeclaration, name: String, style_frame: *Frame) ?[]const u8 {
+    const axis_width = std.mem.eql(u8, name.str(), "width");
+    if (!axis_width and !std.mem.eql(u8, name.str(), "height")) return null;
+    if (self._pseudo_element != null) return null;
+    const element = self._element orelse return null;
+    const node = element.asNode();
+    if (!node.isConnected() or element._namespace != .html) return null;
+
+    const display = queryStylo(self, .wrap("display"), style_frame).value orelse return null;
+    // Inline non-replaced elements and display:contents have no applicable
+    // width/height used value. Replaced inline boxes are left to a later pass.
+    if (std.mem.eql(u8, display, "none") or
+        std.mem.eql(u8, display, "contents") or
+        std.mem.eql(u8, display, "inline")) return null;
+    if (!element.checkVisibilityCached(null, style_frame)) return null;
+    const sizing = queryStylo(self, .wrap("box-sizing"), style_frame).value orelse return null;
+    const border_box = std.mem.eql(u8, sizing, "border-box");
+    if (!border_box and !std.mem.eql(u8, sizing, "content-box")) return null;
+
+    if (style_frame.layoutExtensionRequired(node)) return null;
+    const geometry = style_frame.layoutGeometry(node) orelse return null;
+    const outer: f64 = if (axis_width) geometry.width else geometry.height;
+    const edges: f64 = if (axis_width)
+        @as(f64, geometry.border_left) + @as(f64, geometry.border_right) +
+            @as(f64, geometry.padding_left) + @as(f64, geometry.padding_right)
+    else
+        @as(f64, geometry.border_top) + @as(f64, geometry.border_bottom) +
+            @as(f64, geometry.padding_top) + @as(f64, geometry.padding_bottom);
+    if (!std.math.isFinite(outer) or !std.math.isFinite(edges) or outer < 0) return null;
+    const used = if (border_box) outer else @max(0.0, outer - edges);
+    return std.fmt.allocPrint(style_frame.call_arena, "{d}px", .{used}) catch null;
+}
+
 fn getComputedPropertyValue(self: *const CSSStyleDeclaration, name: String, style_frame: *Frame) []const u8 {
     const stylo = queryStylo(self, name, style_frame);
     if (std.mem.startsWith(u8, name.str(), "--")) {
@@ -241,7 +277,9 @@ fn getComputedPropertyValue(self: *const CSSStyleDeclaration, name: String, styl
             return registration.initial_value;
         }
     }
-    if (stylo.value) |value| return value;
+    if (stylo.value) |value| {
+        return resolvedBoxSize(self, name, style_frame) orelse value;
+    }
     reportStyloComputedReadFailure("computed-read", name.str(), stylo.status);
     // Stylo is authoritative for computed style. Do not synthesize a value
     // from an alternate CSS implementation or element defaults when a property is
