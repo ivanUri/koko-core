@@ -24,6 +24,10 @@ const IS_DEBUG = @import("builtin").mode == .Debug;
 pub const Opts = struct {
     with_base: bool = false,
     with_frames: bool = false,
+    // A reopenable frame snapshot, rather than raw nested markup.
+    frame_srcdoc: bool = false,
+    // Internal per-document base for a serialized srcdoc. Never mutate DOM.
+    snapshot_base: ?[]const u8 = null,
     // Export snapshots may materialize CSSOM rules into the document head so
     // standalone HTML keeps runtime-inserted styles. DOM outerHTML must leave
     // this disabled because it represents the live DOM, not an export.
@@ -119,7 +123,28 @@ fn _deep(node: *Node, opts: Opts, comptime force_slot: bool, writer: *std.Io.Wri
                 }
             }
 
+            // A srcdoc snapshot is a real iframe document when reopened.
+            // Keep the legacy with_frames representation for DOM consumers.
+            if (opts.frame_srcdoc) {
+                if (el.is(IFrame)) |iframe| {
+                    if (iframe._window) |win| {
+                        const doc = win._document;
+                        if (doc._frame) |child_frame| {
+                            return dumpFrameSrcdoc(el, doc, opts, writer, child_frame);
+                        }
+                    }
+                }
+            }
+
             try el.format(writer);
+
+            if (opts.snapshot_base) |base| {
+                if (std.mem.eql(u8, el.getTagNameDump(), "head")) {
+                    try writer.writeAll("<base href=\"");
+                    try writeEscapedAttribute(base, writer);
+                    try writer.writeAll("\">");
+                }
+            }
 
             if (opts.include_cssom_snapshot and !opts.strip.css and std.mem.eql(u8, el.getTagNameDump(), "head")) {
                 try dumpDocumentStylesheetSnapshot(writer, frame);
@@ -216,6 +241,56 @@ fn _deep(node: *Node, opts: Opts, comptime force_slot: bool, writer: *std.Io.Wri
             try writer.writeAll("");
         },
     }
+}
+
+// Serialize the loaded child document into an attribute, not fallback text.
+// Escape at every nesting level; existing src/srcdoc must not override it.
+// Use an opaque sandbox for captured documents: rehosting cross-origin HTML
+// must not grant it the embedding page's origin, script or form privileges.
+fn dumpFrameSrcdoc(el: *Node.Element, doc: *Node.Document, opts: Opts, writer: *std.Io.Writer, child_frame: *Frame) error{WriteFailed}!void {
+    var buffer = std.Io.Writer.Allocating.init(child_frame._session.browser.allocator);
+    defer buffer.deinit();
+    var child_opts = opts;
+    child_opts.with_base = false;
+    child_opts.snapshot_base = child_frame.base();
+    root(doc, child_opts, &buffer.writer, child_frame) catch return error.WriteFailed;
+
+    try writer.writeAll("<iframe");
+    var it = el.attributeIterator();
+    while (it.next()) |attr| {
+        const name = attr._name.str();
+        if (std.ascii.eqlIgnoreCase(name, "src") or
+            std.ascii.eqlIgnoreCase(name, "srcdoc") or
+            std.ascii.eqlIgnoreCase(name, "sandbox")) continue;
+        try writer.print(" {f}", .{attr});
+    }
+    try writer.writeAll(" sandbox=\"\" srcdoc=\"");
+    try writeEscapedAttribute(buffer.written(), writer);
+    try writer.writeAll("\"></iframe>");
+}
+
+fn writeEscapedAttribute(value: []const u8, writer: *std.Io.Writer) error{WriteFailed}!void {
+    var remaining = value;
+    while (std.mem.indexOfAnyPos(u8, remaining, 0, &.{ '&', '"', '<', '>', '\r' })) |offset| {
+        try writer.writeAll(remaining[0..offset]);
+        try writer.writeAll(switch (remaining[offset]) {
+            '&' => "&amp;",
+            '"' => "&quot;",
+            '<' => "&lt;",
+            '>' => "&gt;",
+            '\r' => "&#13;",
+            else => unreachable,
+        });
+        remaining = remaining[offset + 1 ..];
+    }
+    try writer.writeAll(remaining);
+}
+
+test "dump: srcdoc attribute escapes markup and nested entities" {
+    var buffer = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer buffer.deinit();
+    try writeEscapedAttribute("<p title=\"a &amp; b\">x\r</p>", &buffer.writer);
+    try std.testing.expectEqualStrings("&lt;p title=&quot;a &amp;amp; b&quot;&gt;x&#13;&lt;/p&gt;", buffer.written());
 }
 
 fn writeCssRuleSnapshot(rule: *@import("../webapi/css/CSSRule.zig"), writer: *std.Io.Writer) error{WriteFailed}!bool {
