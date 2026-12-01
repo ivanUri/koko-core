@@ -1172,6 +1172,11 @@ pub unsafe extern "C" fn koko_layout_node_set_text_style(
         context.text_style = next_style;
         session.text_style_updates = session.text_style_updates.wrapping_add(1);
         session.invalidate();
+        // The measure callback reads the node context; changing that context
+        // alone does not invalidate Taffy's cached measurement.
+        if session.tree.mark_dirty(node).is_err() {
+            return KokoLayoutStatus::InternalError;
+        }
         KokoLayoutStatus::Ok
     })
 }
@@ -1198,7 +1203,12 @@ pub unsafe extern "C" fn koko_layout_node_set_text(
             Ok(node) => node,
             Err(error) => return error,
         };
-        let value = match std::str::from_utf8(std::slice::from_raw_parts(text, text_len as usize)) {
+        let bytes = if text_len == 0 {
+            &[]
+        } else {
+            std::slice::from_raw_parts(text, text_len as usize)
+        };
+        let value = match std::str::from_utf8(bytes) {
             Ok(value) => value,
             Err(_) => return KokoLayoutStatus::InvalidArgument,
         };
@@ -1215,6 +1225,9 @@ pub unsafe extern "C" fn koko_layout_node_set_text(
         context.formatting_kind = formatting_tree::Kind::Text;
         session.text_updates = session.text_updates.wrapping_add(1);
         session.invalidate();
+        if session.tree.mark_dirty(node).is_err() {
+            return KokoLayoutStatus::InternalError;
+        }
         KokoLayoutStatus::Ok
     })
 }
@@ -2202,6 +2215,38 @@ mod tests {
             assert!((absolute[1].y - (absolute[0].y + local[1].y)).abs() < 0.001);
             assert!(absolute[0].y > 0.0);
             assert!(local[1].y > 0.0);
+            koko_layout_session_free(session);
+        }
+    }
+
+    #[test]
+    fn formatting_text_mutation_invalidates_taffy_measurement() {
+        unsafe {
+            let session = koko_layout_session_new();
+            assert!(!session.is_null());
+            let root = styled_node(session, "block", "100px", "auto", &[]);
+            let text = koko_layout_node_new(session);
+            let short = b"hello";
+            assert_eq!(koko_layout_node_set_text(session, text, short.as_ptr(), short.len() as u64), KokoLayoutStatus::Ok);
+            assert_eq!(koko_layout_append_child(session, root, text), KokoLayoutStatus::Ok);
+            let _ = compute_geometry(session, root, &[text]);
+            let id = (*session).node(text).unwrap();
+            assert!(!(*session).tree.dirty(id).unwrap());
+
+            let longer = b"hello again, this text has changed";
+            assert_eq!(koko_layout_node_set_text(session, text, longer.as_ptr(), longer.len() as u64), KokoLayoutStatus::Ok);
+            assert!((*session).tree.dirty(id).unwrap());
+            let _ = compute_geometry(session, root, &[text]);
+
+            let properties = vec![("font-size".to_owned(), "32px".to_owned())];
+            let abi = property_abi(&properties);
+            assert_eq!(koko_layout_node_set_text_style(session, text, abi.as_ptr(), abi.len() as u64), KokoLayoutStatus::Ok);
+            assert!((*session).tree.dirty(id).unwrap());
+            let _ = compute_geometry(session, root, &[text]);
+
+            assert_eq!(koko_layout_node_set_text(session, text, std::ptr::null(), 0), KokoLayoutStatus::Ok);
+            assert_eq!((*session).tree.get_node_context(id).unwrap().text.as_deref(), Some(""));
+            assert!((*session).tree.dirty(id).unwrap());
             koko_layout_session_free(session);
         }
     }
