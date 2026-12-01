@@ -2791,6 +2791,31 @@ pub fn navigatorState(self: *const Frame) NavigatorState {
     };
 }
 
+/// Experimental early fetch for simple, explicitly declared modulepreload
+/// hints. The real parser still owns element preparation and execution.
+/// Keep disabled by default until differential/network fixtures are green.
+fn prescanModuleHints(self: *Frame, scratch: Allocator, html: []const u8) void {
+    const enabled = @import("../../support/io.zig").getenv("KOKO_SPECULATIVE_MODULE_PRELOAD") orelse return;
+    if (!std.mem.eql(u8, enabled, "1")) return;
+    if (self._type != .root or self._parse_mode != .document or self.isGoingAway()) return;
+    if (self.content_security_policy != null or self.base_url != null or self.origin == null) return;
+    if (self._session.injected_script != null or IFrameSandbox.blocksScripts(self.iframeSandboxFlags())) return;
+    if (!std.mem.startsWith(u8, self.url, "http://") and !std.mem.startsWith(u8, self.url, "https://")) return;
+    if (self._script_manager.base.client.mutationsBlocked()) return;
+
+    const hints = @import("../parser/PreloadHints.zig").discover(html);
+    for (hints.items()) |href| {
+        if (!navDeliverable(self)) break;
+        const resolved = URL.resolve(scratch, self.base(), href, .{ .encoding = self.charset }) catch continue;
+        if (!self.isSameOrigin(resolved)) continue;
+        // Use the existing document-local module cache/LoadGuard rather than
+        // a second request registry. No JS is executed by this call.
+        self._script_manager.base.preloadImport(resolved, self.base()) catch |err| {
+            log.debug(.frame, "speculative module hint skipped", .{ .err = err });
+        };
+    }
+}
+
 pub fn base(self: *const Frame) [:0]const u8 {
     if (self.base_url) |url| return url;
     return self.fallbackBase();
@@ -4389,6 +4414,8 @@ const DeferDocumentParseCallback = struct {
         if (self.as_xml) {
             parser.parseXML(self.raw_html);
         } else if (std.mem.eql(u8, self.frame.charset, "UTF-8")) {
+            self.frame.prescanModuleHints(parse_arena, self.raw_html);
+            if (!navDeliverable(self.frame)) return null;
             parser.parse(self.raw_html);
         } else {
             parser.parseWithEncoding(self.raw_html, self.frame.charset);
