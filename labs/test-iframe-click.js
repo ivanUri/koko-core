@@ -66,11 +66,11 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 
 async function main() {
   if (args.includes('--help')) {
-    console.log('Usage: node labs/test-iframe-click.js [--local] [--debug] [--zig=/absolute/path/to/zig]');
+    console.log('Usage: node labs/test-iframe-click.js [--local] [--debug] [--standard] [--zig=/absolute/path/to/zig]');
     return;
   }
   for (const arg of args) {
-    if (arg !== '--local' && arg !== '--debug' && !arg.startsWith('--zig=')) {
+    if (arg !== '--local' && arg !== '--debug' && arg !== '--standard' && !arg.startsWith('--zig=')) {
       throw new Error('Unsupported option: ' + arg + '. Run with --help.');
     }
   }
@@ -85,7 +85,9 @@ async function main() {
   const seen = new Set();
   const trace = [];
   let summary = null;
-  const result = await run(zig, ['build', 'test', '-Doptimize=' + optimize], {
+  const buildArgs = ['build', 'test', '-Doptimize=' + optimize, '-Dtest-filter=' + filter, '-fno-incremental'];
+  if (!args.includes('--standard')) buildArgs.push('-Ddev=true');
+  const result = await run(zig, buildArgs, {
     ...process.env,
     TEST_FILTER: filter,
     TEST_VERBOSE: 'true',
