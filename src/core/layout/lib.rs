@@ -464,6 +464,7 @@ pub struct LayoutSession {
     next_handle: u64,
     batch_depth: u32,
     layout_ready: bool,
+    computed_root: Option<NodeId>,
     layout_computations: u64,
     style_updates: u64,
     style_skips: u64,
@@ -508,6 +509,7 @@ impl LayoutSession {
             next_handle: 1,
             batch_depth: 0,
             layout_ready: false,
+            computed_root: None,
             layout_computations: 0,
             style_updates: 0,
             style_skips: 0,
@@ -525,6 +527,7 @@ impl LayoutSession {
 
     fn invalidate(&mut self) {
         self.layout_ready = false;
+        self.computed_root = None;
         self.inline_tree = None;
         self.formatting_revision.invalidate();
     }
@@ -945,6 +948,7 @@ fn geometry(layout: &taffy::Layout) -> KokoLayoutGeometry {
 fn absolute_location(
     tree: &TaffyTree<LayoutNodeContext>,
     node: NodeId,
+    root: NodeId,
 ) -> Result<(f32, f32), KokoLayoutStatus> {
     let mut current = Some(node);
     let mut x = 0.0;
@@ -963,10 +967,13 @@ fn absolute_location(
         if visited > tree.total_node_count() {
             return Err(KokoLayoutStatus::InternalError);
         }
+        if current_node == root {
+            return Ok((x, y));
+        }
         current = tree.parent(current_node);
     }
 
-    Ok((x, y))
+    Err(KokoLayoutStatus::NotReady)
 }
 
 #[no_mangle]
@@ -1420,6 +1427,7 @@ pub unsafe extern "C" fn koko_layout_compute(
             Err(error) => return error,
         };
         session.layout_ready = false;
+        session.computed_root = None;
         session.inline_tree = None;
         // Do not change the canonical DOM-to-Taffy projection. Only a
         // supported complete context creates an alternate compute tree.
@@ -1520,6 +1528,7 @@ pub unsafe extern "C" fn koko_layout_compute(
             session.layout_ready = false;
             return KokoLayoutStatus::InternalError;
         }
+        session.computed_root = Some(root_node);
         session.layout_ready = true;
         if inline_live::diagnostics_enabled() {
             eprintln!("[koko-layout-diag] stage=compute result=committed inline_boxes={}",
@@ -1631,6 +1640,24 @@ unsafe fn snapshot_batch(
             }
         }
         let tree = session.snapshot_tree();
+        let Some(root) = session.computed_root else {
+            return KokoLayoutStatus::NotReady;
+        };
+        // A Taffy tree can contain disconnected nodes or a previously
+        // computed subtree. Verify the current compute root for every handle
+        // before publishing any geometry, including local snapshots.
+        for &node in &node_ids {
+            let mut current = Some(node);
+            let mut remaining = tree.total_node_count();
+            while current != Some(root) && remaining != 0 {
+                current = current.and_then(|id| tree.parent(id));
+                if current.is_none() { break; }
+                remaining -= 1;
+            }
+            if current != Some(root) {
+                return KokoLayoutStatus::NotReady;
+            }
+        }
         for (slot, node) in output.iter_mut().zip(node_ids) {
             let layout = match tree.layout(node) {
                 Ok(layout) => layout,
@@ -1638,15 +1665,15 @@ unsafe fn snapshot_batch(
             };
             let mut value = geometry(layout);
             if absolute || session.inline_tree.is_some() {
-                let (mut x, mut y) = match absolute_location(tree, node) {
+                let (mut x, mut y) = match absolute_location(tree, node, root) {
                     Ok(location) => location,
                     Err(error) => return error,
                 };
                 if !absolute {
                     // A synthetic line/fragment wrapper is not a DOM
                     // parent. Preserve the existing local snapshot contract.
-                    if let Some(parent) = session.tree.parent(node) {
-                        let (px, py) = match absolute_location(tree, parent) {
+                    if let Some(parent) = session.tree.parent(node).filter(|_| node != root) {
+                        let (px, py) = match absolute_location(tree, parent, root) {
                             Ok(location) => location,
                             Err(error) => return error,
                         };
@@ -1906,6 +1933,28 @@ mod tests {
             let _ = compute_geometry(session, root, &[paragraph, next]);
             assert_eq!(koko_layout_has_inline_box(session, atoms[1]), 0);
             assert!((*session).inline_tree.is_none());
+            koko_layout_session_free(session);
+        }
+    }
+
+    #[test]
+    fn snapshot_rejects_geometry_outside_latest_compute_root() {
+        unsafe {
+            let session = koko_layout_session_new();
+            let first = styled_node(session, "block", "100px", "20px", &[]);
+            let second = styled_node(session, "block", "80px", "30px", &[]);
+            let _ = compute_geometry(session, first, &[first]);
+            let _ = compute_geometry(session, second, &[second]);
+            let handles = [second, first];
+            let mut geometry = [KokoLayoutGeometry::default(); 2];
+            geometry[0].width = 999.0;
+            let mut count = 99;
+            assert_eq!(
+                koko_layout_snapshot_batch(session, handles.as_ptr(), 2, geometry.as_mut_ptr(), 2, &mut count),
+                KokoLayoutStatus::NotReady
+            );
+            assert_eq!(count, 0);
+            assert_eq!(geometry[0].width, 999.0);
             koko_layout_session_free(session);
         }
     }
