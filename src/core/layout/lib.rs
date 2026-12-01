@@ -100,10 +100,10 @@ impl taffy_mapping::ComputedStyleSource for PropertySnapshot {
 
 #[derive(Clone)]
 struct LayoutNodeContext {
-    /// The last typed style projected into Taffy. Keeping this beside the
-    /// node context lets repeated layout flushes avoid reapplying an
-    /// equivalent style and invalidating the tree again.
-    style: Style,
+    /// Whether the latest complete box style was accepted by the canonical
+    /// mapper. The tree owns the actual style; a legacy fallback may still
+    /// retain old box data, but that data is not a confirmed projection.
+    style_confirmed: bool,
     text: Option<String>,
     text_style: parley_adapter::TextStyle,
     formatting_kind: formatting_tree::Kind,
@@ -253,10 +253,7 @@ impl TextMeasureCache {
 impl Default for LayoutNodeContext {
     fn default() -> Self {
         Self {
-            style: Style {
-                display: Display::Block,
-                ..Style::default()
-            },
+            style_confirmed: false,
             text: None,
             text_style: parley_adapter::TextStyle::default(),
             formatting_kind: formatting_tree::Kind::Unknown,
@@ -576,6 +573,15 @@ impl LayoutSession {
             context.inline_parent = parent;
             context.inline_atomic = atomic;
             self.invalidate();
+        }
+    }
+
+    fn reject_canonical_style(&mut self, node: NodeId) {
+        if let Some(context) = self.tree.get_node_context_mut(node) {
+            if context.style_confirmed {
+                context.style_confirmed = false;
+                self.invalidate();
+            }
         }
     }
 
@@ -1135,6 +1141,7 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
             Ok(mapped) => mapped,
             Err(error) => {
                 inline_live::trace_style(node, &snapshot, kind, false, "style_mapper");
+                session.reject_canonical_style(node);
                 session.record_inline_candidate(node, None, None);
                 return mapping_status(error);
             }
@@ -1143,6 +1150,7 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
             Ok(style) => style,
             Err(error) => {
                 inline_live::trace_style(node, &snapshot, kind, false, "taffy_mapper");
+                session.reject_canonical_style(node);
                 session.record_inline_candidate(node, None, None);
                 return error;
             }
@@ -1151,6 +1159,7 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
             let atomic = inline_live::atomic(&snapshot, style);
             inline_live::trace_style(node, &snapshot, kind, atomic.is_some(), "atomic_candidate");
             session.record_inline_candidate(node, None, atomic);
+            session.reject_canonical_style(node);
             return KokoLayoutStatus::Unsupported;
         }
         let parent = inline_live::parent(&snapshot, kind);
@@ -1160,17 +1169,19 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
         let unchanged = session
             .tree
             .get_node_context(node)
-            .map(|context| context.style == style && context.text_style == next_text_style)
-            .unwrap_or(false);
+            .map(|context| context.style_confirmed && context.text_style == next_text_style)
+            .unwrap_or(false)
+            && session.tree.style(node).map(|current| current == &style).unwrap_or(false);
         if unchanged {
             session.style_skips = session.style_skips.wrapping_add(1);
             return KokoLayoutStatus::Ok;
         }
-        if session.tree.set_style(node, style.clone()).is_err() {
+        session.reject_canonical_style(node);
+        if session.tree.set_style(node, style).is_err() {
             return KokoLayoutStatus::InternalError;
         }
         if let Some(context) = session.tree.get_node_context_mut(node) {
-            context.style = style;
+            context.style_confirmed = true;
             context.text_style = next_text_style;
         }
         session.style_updates = session.style_updates.wrapping_add(1);
@@ -1547,6 +1558,7 @@ pub unsafe extern "C" fn koko_layout_clear_inline_candidate(
         };
         session.record_formatting_kind(node, formatting_tree::Kind::Unknown);
         session.record_inline_candidate(node, None, None);
+        session.reject_canonical_style(node);
         KokoLayoutStatus::Ok
     })
 }
@@ -1894,6 +1906,27 @@ mod tests {
             let _ = compute_geometry(session, root, &[paragraph, next]);
             assert_eq!(koko_layout_has_inline_box(session, atoms[1]), 0);
             assert!((*session).inline_tree.is_none());
+            koko_layout_session_free(session);
+        }
+    }
+
+    #[test]
+    fn rejected_box_style_cannot_be_counted_as_confirmed_on_recovery() {
+        unsafe {
+            let session = koko_layout_session_new();
+            let handle = styled_node(session, "block", "100px", "20px", &[]);
+            let id = (*session).node(handle).unwrap();
+            assert!((*session).tree.get_node_context(id).unwrap().style_confirmed);
+            let unsupported = computed_properties("inline", "100px", "20px", "0");
+            let abi = property_abi(&unsupported);
+            assert_eq!(koko_layout_node_set_computed_style(session, handle, abi.as_ptr(), abi.len() as u64, 600.0, 600.0), KokoLayoutStatus::Unsupported);
+            assert!(!(*session).tree.get_node_context(id).unwrap().style_confirmed);
+            let updates = (*session).style_updates;
+            let restored = computed_properties("block", "100px", "20px", "0");
+            let abi = property_abi(&restored);
+            assert_eq!(koko_layout_node_set_computed_style(session, handle, abi.as_ptr(), abi.len() as u64, 600.0, 600.0), KokoLayoutStatus::Ok);
+            assert!((*session).tree.get_node_context(id).unwrap().style_confirmed);
+            assert_eq!((*session).style_updates, updates + 1);
             koko_layout_session_free(session);
         }
     }
