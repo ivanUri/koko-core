@@ -227,10 +227,14 @@ fn run(allocator: Allocator, main_arena: Allocator, process_args: std.process.Ar
                 try sighandler.deadline(ms);
             }
 
-            var worker_thread = try std.Thread.spawn(.{}, fetchThread, .{ app, &ft, url.?, fetch_opts });
-            defer worker_thread.join();
-
-            app.network.run();
+            var fetch_error: ?anyerror = null;
+            {
+                const worker_thread = try std.Thread.spawn(.{}, fetchThread, .{ app, &ft, url.?, fetch_opts, &fetch_error });
+                defer worker_thread.join();
+                app.network.run();
+            }
+            // join synchronizes the worker's result before reading it.
+            if (fetch_error) |err| return err;
         },
         .mcp => |opts| {
             log.info(.mcp, "starting server", .{});
@@ -326,18 +330,20 @@ const FetchTerminator = struct {
     }
 };
 
-fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v.FetchOpts) void {
+fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v.FetchOpts, result: *?anyerror) void {
     defer app.network.stop();
 
     var browser: v.Browser = undefined;
     browser.init(app, .{}, null) catch |err| {
         log.fatal(.app, "browser init error", .{ .err = err });
+        result.* = err;
         return;
     };
 
     const notification = v.Notification.init(app.allocator) catch |err| {
         browser.deinit();
         log.fatal(.app, "notification init error", .{ .err = err });
+        result.* = err;
         return;
     };
     // Session borrows Notification. Register its owner last so Browser (and
@@ -347,6 +353,7 @@ fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v
 
     const session = browser.newSession(notification) catch |err| {
         log.fatal(.app, "session init error", .{ .err = err });
+        result.* = err;
         return;
     };
     v.profile_session.bootstrapCookies(session, app.config);
@@ -359,6 +366,8 @@ fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v
 
     v.fetch(app, &browser, url, fetch_opts) catch |err| {
         log.fatal(.app, "fetch error", .{ .err = err, .url = url });
+        result.* = err;
+        return;
     };
 
     v.profile_session.persistCookies(session, app.config);
