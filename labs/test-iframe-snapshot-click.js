@@ -80,6 +80,7 @@ const server = http.createServer((request, response) => {
     response.writeHead(404);
     return response.end();
   }
+  if (typeof body === 'string') body = Buffer.from(body, 'utf8');
   response.writeHead(200, {
     'Cache-Control': 'no-store',
     'Content-Type': contentType,
@@ -162,26 +163,20 @@ async function main() {
     ], logFile);
     requireOk(result.code === 0 && !result.signal, 'Core did not complete successfully; inspect ' + logFile);
     requireOk(fs.existsSync(dump), 'Final DOM snapshot missing: ' + dump);
-    // Keep the exported parent self-contained: its relative iframe URL must
-    // resolve inside the artifact directory when final.html is opened later.
-    // Export the same instrumented child document used during the run so
-    // reopening final.html can continue reporting clicks to its parent.
-    fs.copyFileSync(path.join(root, 'labs', 'iframe.html'), path.join(artifacts, 'iframe-source.html'));
-    fs.writeFileSync(path.join(artifacts, 'iframe.html'), iframeHtml);
-    fs.copyFileSync(path.join(root, 'labs', 'app.css'), path.join(artifacts, 'app.css'));
+    // Preserve the Core's parent DOM exactly as returned. The copied child
+    // source is a replay fixture, not a captured runtime checkbox state.
     const html = fs.readFileSync(dump, 'utf8');
     requireOk(/data-state="clicked"/.test(html), 'Final DOM does not prove iframe click delivery');
     requireOk(/data-events="pointerdown,mousedown,pointerup,mouseup,click"/.test(html), 'Final DOM has incomplete native event trace');
     requireOk(/data-target-reached="true"/.test(html), 'Final DOM does not prove the click was delivered inside the iframe document');
     const clickResult = path.join(artifacts, 'click-result.html');
     fs.copyFileSync(dump, clickResult);
-    // Make final.html reusable: it starts in the waiting state rather than
-    // opening with the result of the runner's own click already applied.
-    const interactiveHtml = html.replace(
-      /<output id="status"[^>]*>[\s\S]*?<\/output>/,
-      '<output id="status" data-state="loading">loading</output>'
-    ).replace('src="./iframe.html"', 'src="../../labs/iframe.html"');
-    fs.writeFileSync(dump, interactiveHtml, 'utf8');
+    fs.copyFileSync(path.join(root, 'labs', 'iframe.html'), path.join(artifacts, 'iframe-source.html'));
+    fs.writeFileSync(path.join(artifacts, 'iframe.html'), iframeHtml);
+    fs.copyFileSync(path.join(root, 'labs', 'app.css'), path.join(artifacts, 'app.css'));
+    // Write a separate reusable fixture, never reset the recorded result.
+    const replay = path.join(artifacts, 'replay.html');
+    fs.writeFileSync(replay, parentSource.replaceAll('__KOKO_RUN_ID_VALUE__', runId), 'utf8');
     log('summary', {
       result: 'PASS',
       scope: 'NATIVE_IFRAME_CLICK_ROUTING_ONLY',
@@ -189,7 +184,9 @@ async function main() {
       source: 'labs/iframe.html',
       finalHtml: dump,
       clickResult,
-      exportedIframe: path.join(artifacts, 'iframe.html'),
+      replayHtml: replay,
+      exportedIframeSource: path.join(artifacts, 'iframe.html'),
+      childRuntimeStateCaptured: false,
       coreLog: logFile,
     });
   } finally {
