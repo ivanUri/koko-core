@@ -157,3 +157,25 @@ build have not been executed in the authoring environment. The browser
 differential result is not verified. General mixed text and Parley
 fragment/baseline integration remain open, and the extra projection
 tree requires performance measurement before wider rollout.
+
+## Read-only layout diagnostics
+
+Use this opt-in trace with the repository's ordinary local CSS fixtures:
+
+```sh
+node scripts/dev-build.mjs --zig=/opt/homebrew/bin/zig
+KOKO_LAYOUT_DIAGNOSTICS=1 node bench/suites/layout-correctness.cjs --case inline-flow --allow-mismatches --output bench-results/inline-diagnostics.json
+```
+
+The runner captures the tagged stderr lines under
+`results[].koko.diagnostics` (maximum 2000 records per fixture, with
+total and truncation indicators). The trace reports mapper stages,
+parent/atomic candidacy, missing or unsupported property names,
+context rejection, projection group counts and committed inline box
+counts. It contains no DOM text, selectors, URLs, or coordinates.
+The diagnostic output does not change layout eligibility, geometry,
+fixture expectations or input handling. The report still compares
+the original geometry and CSSOM fields; allowing mismatches only
+changes the runner's mismatch exit status, not its recorded verdict.
+No trace is emitted by default. Native compilation and end-to-end
+execution of this diagnostic change have not yet been verified.
