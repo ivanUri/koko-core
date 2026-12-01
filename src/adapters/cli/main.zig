@@ -202,6 +202,7 @@ fn run(allocator: Allocator, main_arena: Allocator, process_args: std.process.Ar
                     .strip = opts.strip_mode,
                     .with_base = opts.with_base,
                     .with_frames = opts.with_frames,
+                    .frame_srcdoc = opts.frame_srcdoc,
                 },
                 .dump_html_file = opts.dump_html_file,
             };
