@@ -1585,55 +1585,6 @@ fn finalizeClientRect(self: *Element, frame: *Frame, rect: DOMRect) DOMRect {
 const LayoutSize = struct { width: f64, height: f64 };
 const LayoutOrigin = struct { top: f64, left: f64 };
 
-/// Size `html`/`body` in child browsing contexts to the hosting `<iframe>`.
-/// Uses attribute/stylesheet dimensions only — never `getBoundingClientRect`,
-/// which would re-enter layout while child root size is still resolving.
-fn hostingIframeClientSize(frame: *Frame) ?LayoutSize {
-    if (frame._hosting_iframe_layout_size) |cached| {
-        return .{ .width = cached.width, .height = cached.height };
-    }
-
-    const parent = frame.parent orelse return null;
-    const root = parent.document.asNode();
-    var stack: std.ArrayList(*Node) = .empty;
-    stack.append(frame.call_arena, root) catch return null;
-
-    while (stack.items.len > 0) {
-        const node = stack.pop() orelse break;
-        if (node.is(IFrame)) |iframe| {
-            if (iframe._window) |window| {
-                if (window._frame == frame) {
-                    const dims = iframe.asElement().getElementDimensions(parent);
-                    if (dims.width > 0 and dims.height > 0) {
-                        frame._hosting_iframe_layout_size = .{
-                            .width = dims.width,
-                            .height = dims.height,
-                        };
-                        return .{ .width = dims.width, .height = dims.height };
-                    }
-                }
-            }
-        }
-
-        if (node.is(Element)) |element| {
-            if (frame._element_shadow_roots.get(element)) |shadow_root| {
-                var shadow_child = shadow_root.asNode().lastChild();
-                while (shadow_child) |c| {
-                    stack.append(frame.call_arena, c) catch {};
-                    shadow_child = c.previousSibling();
-                }
-            }
-        }
-
-        var child = node.lastChild();
-        while (child) |c| {
-            stack.append(frame.call_arena, c) catch {};
-            child = c.previousSibling();
-        }
-    }
-    return null;
-}
-
 const LayoutPositionKind = enum { static, relative, absolute, fixed };
 
 fn layoutPositionKind(self: *Element, frame: *Frame) LayoutPositionKind {
@@ -1660,10 +1611,10 @@ fn offsetParentElement(self: *Element, frame: *Frame) ?*Element {
 }
 
 fn rootLayoutSize(frame: *Frame) LayoutSize {
-    const profile = frame.identityProfile();
+    const viewport = frame.windowProfile();
     return .{
-        .width = @floatFromInt(profile.window.inner_width),
-        .height = @floatFromInt(profile.window.inner_height),
+        .width = @floatFromInt(viewport.inner_width),
+        .height = @floatFromInt(viewport.inner_height),
     };
 }
 
@@ -1974,7 +1925,6 @@ fn resolveElementDimensions(self: *Element, frame: *Frame, depth: usize) LayoutS
 }
 
 fn rootLayoutSizeForHitTest(frame: *Frame) LayoutSize {
-    if (hostingIframeClientSize(frame)) |iframe_size| return iframe_size;
     return rootLayoutSize(frame);
 }
 
