@@ -19,6 +19,7 @@ Commands:
   surface-compare --expected <json> --actual <json> --output <json>
   tasks --report <json> --output <json>
   binding-cases --interface <name> --operation <name> --output <json>
+  binding-metadata --inventory <json> --output <json> [--zig <zig>]
   differential --suite <module> --output <json>
   gate --baseline <json> --current <json>
   wpt --command <runner> --test <id> [--arg <arg> ...]
@@ -66,6 +67,11 @@ if (command === "update-upstream") {
 } else if (command === "tasks") {
   const report = await readJson(required(options, "report"));
   await writeJson(required(options, "output"), generateTasks(report));
+} else if (command === "binding-metadata") {
+  const { generateBindingMetadata, renderZigMetadata } = await import("./webidl/binding-metadata.mjs");
+  const metadata = generateBindingMetadata(await readJson(required(options, "inventory")));
+  await writeJson(required(options, "output"), metadata);
+  if (options.zig) await writeText(options.zig, renderZigMetadata(metadata));
 } else if (command === "binding-cases") {
   const { generateBindingCases } = await import("./webidl/binding-cases.mjs");
   await writeJson(required(options, "output"), { schemaVersion: 1, kind: "webidl-binding-cases", cases: generateBindingCases({ interfaceName: required(options, "interface"), operationName: required(options, "operation"), fixtureExpression: options.fixture ?? "globalThis.__compatFixture" }) });

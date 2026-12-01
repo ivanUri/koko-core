@@ -87,25 +87,28 @@ function parseArguments(tokens) {
   const args = [];
   let cursor = 0;
   while (cursor < tokens.length) {
+    const extended = parseExtended(tokens, cursor);
+    cursor = extended.index;
     let optional = false;
     if (tokens[cursor]?.value === "optional") { optional = true; cursor += 1; }
     let variadic = false;
     const start = cursor;
-    let angle = 0;
-    while (cursor < tokens.length && (tokens[cursor].value !== "," || angle > 0)) {
-      if (tokens[cursor].value === "<") angle += 1;
-      if (tokens[cursor].value === ">") angle -= 1;
+    let depth = 0;
+    while (cursor < tokens.length && (tokens[cursor].value !== "," || depth > 0)) {
+      if (["<", "(", "[", "{"].includes(tokens[cursor].value)) depth += 1;
+      if ([">", ")", "]", "}"].includes(tokens[cursor].value)) depth -= 1;
       cursor += 1;
     }
     const part = tokens.slice(start, cursor);
-    if (part.at(-1)?.value === "...") { variadic = true; part.pop(); }
     const equal = part.findIndex((token) => token.value === "=");
     const beforeDefault = equal >= 0 ? part.slice(0, equal) : part;
-    const nameToken = beforeDefault.at(-1);
+    const nameToken = beforeDefault.pop();
+    if (beforeDefault.at(-1)?.value === "...") { variadic = true; beforeDefault.pop(); }
     if (!nameToken) break;
     args.push({
       name: nameToken.value,
-      type: joinTokens(beforeDefault.slice(0, -1)),
+      type: joinTokens(beforeDefault),
+      extendedAttributes: extended.attrs,
       optional,
       variadic,
       default: equal >= 0 ? joinTokens(part.slice(equal + 1)) : null,
@@ -118,7 +121,10 @@ function parseArguments(tokens) {
 function parseMember(tokens, file, source) {
   if (tokens.length === 0) return null;
   const raw = joinTokens(tokens);
-  const member = { raw, source: sourceRef(file, lineAt(source, tokens[0].start)) };
+  const extended = parseExtended(tokens, 0);
+  const member = { raw, extendedAttributes: extended.attrs, source: sourceRef(file, lineAt(source, tokens[0].start)) };
+  tokens = tokens.slice(extended.index);
+  if (!tokens.length) return null;
   let cursor = 0;
   const modifiers = new Set();
   while (["static", "readonly", "inherit", "required", "stringifier", "serializer", "getter", "setter", "deleter", "legacycaller", "async"].includes(tokens[cursor]?.value)) {
@@ -154,7 +160,14 @@ function parseMember(tokens, file, source) {
     const name = tokens.at(-1)?.value;
     return { ...member, kind: "attribute", name, type: joinTokens(tokens.slice(attributeIndex + 1, -1)), readonly: modifiers.has("readonly") };
   }
-  const open = tokens.findIndex((token) => token.value === "(");
+  // Locate the final top-level parameter list, not a union return type.
+  let open = -1;
+  let depth = 0;
+  for (let i = cursor; i < tokens.length; i++) {
+    if (tokens[i].value === "(" && depth === 0) open = i;
+    if (["(", "<", "["].includes(tokens[i].value)) depth++;
+    if ([")", ">", "]"].includes(tokens[i].value)) depth--;
+  }
   if (open >= 0) {
     const close = matching(tokens, open, "(", ")");
     const name = tokens[open - 1]?.value;
