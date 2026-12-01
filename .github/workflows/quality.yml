@@ -70,4 +70,5 @@ jobs:
       - name: Run benchmark unit tests
         run: npm run benchmark:test
       - name: Run compatibility framework unit tests
+        if: ${{ !cancelled() }}
         run: npm run compatibility:test

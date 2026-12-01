@@ -23,7 +23,11 @@ test("shadow fixture keeps a conditional geometry assertion and honest async met
   assert.match(source, /shadow: page\(script\(/);
   assert.match(source, /getBoundingClientRect\(\)\.width===37/);
   assert.match(source, /if\(r\.querySelector\('span'\)\.getBoundingClientRect\(\)\.width===37\)\{\"\+marker\+\"\}/);
-  assert.match(source, /const asyncWorkloads = new Set\(\["iframe", "worker", "messaging"\]\)/);
+  const workloads = source.match(/const asyncWorkloads = new Set\(\[(.*?)\]\)/)?.[1];
+  assert.ok(workloads, "explicit async workload set");
+  const names = JSON.parse("[" + workloads + "]");
+  for (const name of ["iframe", "worker", "messaging", "wasm", "observer"]) assert.ok(names.includes(name));
+  assert.ok(!names.includes("shadow"));
   assert.match(source, /settleMs: options\.settleMs/);
 });
 
