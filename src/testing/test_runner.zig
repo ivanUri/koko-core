@@ -248,6 +248,10 @@ const Runner = struct {
             Printer.fmt("\n", .{});
         }
 
+        if (self.env.filter != null and total_tests == 0) {
+            Printer.status(.fail, "No matching named tests completed; refusing a successful filtered run.\n", .{});
+            std.process.exit(1);
+        }
         std.process.exit(if (fail == 0) 0 else 1);
     }
 };
