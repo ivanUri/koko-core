@@ -99,10 +99,17 @@ function version(binary,args) {
   return r.status===0 ? r.stdout.trim() : null;
 }
 
+function layoutDiagnostics(stderr) {
+  const lines=String(stderr||'').split(/\r?\n/).filter(line=>line.startsWith('[koko-layout-diag] '));
+  const limit=2000;
+  return {lines:lines.slice(0,limit),total:lines.length,truncated:lines.length>limit};
+}
+
 async function runOne(engine, binary, url, spec, directory, timeoutMs) {
   const started=performance.now();
   try {
     let html;
+    let diagnostics;
     const common={cwd:root,timeout:timeoutMs,maxBuffer:8*1024*1024,killSignal:'SIGKILL'};
     if (engine==='chromium') {
       const profile=await fs.mkdtemp(path.join(directory,'chrome-'));
@@ -111,14 +118,16 @@ async function runOne(engine, binary, url, spec, directory, timeoutMs) {
     } else {
       const dump=path.join(directory,spec.id+'-koko.html');
       const wait='!!document.getElementById("layout-result")?.getAttribute("data-layout-report")';
-      await exec(binary,['fetch','--wait-until','load','--wait-ms','5000','--wait-script',wait,'--dump-html-file',dump,'--terminate-ms',String(timeoutMs-2000),url],common);
+      const r=await exec(binary,['fetch','--wait-until','load','--wait-ms','5000','--wait-script',wait,'--dump-html-file',dump,'--terminate-ms',String(timeoutMs-2000),url],common);
+      if (process.env.KOKO_LAYOUT_DIAGNOSTICS==='1') diagnostics=layoutDiagnostics(r.stderr);
       html=await fs.readFile(dump,'utf8');
     }
     const report=parseReport(html);
     validate(report,spec);
-    return {status:'ok',durationMs:Math.round(performance.now()-started),report};
+    return {status:'ok',durationMs:Math.round(performance.now()-started),report,...(diagnostics?{diagnostics}:{})};
   } catch(e) {
-    return {status:'error',durationMs:Math.round(performance.now()-started),message:String(e.message),stderr:String(e.stderr||'').slice(-4000)};
+    const diagnostics=engine==='koko'&&process.env.KOKO_LAYOUT_DIAGNOSTICS==='1'?layoutDiagnostics(e.stderr):undefined;
+    return {status:'error',durationMs:Math.round(performance.now()-started),message:String(e.message),stderr:String(e.stderr||'').slice(-4000),...(diagnostics?{diagnostics}:{})};
   }
 }
 
@@ -134,6 +143,8 @@ function selfTest() {
   assert.equal(compare({a:{style:{display:'block'}}},{a:{style:{display:'inline'}}})[0].reason,'computed-style');
   assert.equal(compare({x:10},{}).length,1);
   assert.equal(cases.length,new Set(cases.map(c=>c.id)).size);
+  assert.deepEqual(layoutDiagnostics('unrelated\n[koko-layout-diag] stage=compute inline_boxes=0\n'),{lines:['[koko-layout-diag] stage=compute inline_boxes=0'],total:1,truncated:false});
+  assert.deepEqual(layoutDiagnostics('unrelated'),{lines:[],total:0,truncated:false});
   for (const spec of cases) for (const match of documentFor(spec).matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(match[1]);
   for (const match of childDocument.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(match[1]);
   console.log('Layout correctness self-test PASS ('+cases.length+' fixtures)');
@@ -161,6 +172,7 @@ async function main() {
       const status=!comparable?'error':differences.length?'mismatch':'pass';
       report.results.push({case:spec.id,status,chromium:reference,koko:actual,differences});
       console.log(spec.id+': '+status+' ('+differences.length+' differences)');
+      if (actual.diagnostics) console.log('  layout diagnostics: '+actual.diagnostics.total+' records (see JSON report)');
       if (!comparable) console.log('  '+[reference.status==='error'?'Chromium: '+reference.message:null,actual.status==='error'?'Koko: '+actual.message:null].filter(Boolean).join(' | '));
     }
   } finally {
