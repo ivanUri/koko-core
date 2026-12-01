@@ -40,6 +40,22 @@ pub fn dispatchPointerClick(root_frame: *Frame, x: f64, y: f64) !void {
     try dispatchActivationOnTarget(hit);
 }
 
+/// Strict coordinate action for resolved DOM targets. Do not run the legacy
+/// activation search or reposition a click to a neighbouring element.
+pub fn dispatchVerifiedPointerClick(root_frame: *Frame, x: f64, y: f64, expected_frame: *Frame, expected_element: *Element) !void {
+    const hit = (try root_frame.hitTestForInput(x, y)) orelse return error.ElementObscured;
+    if (hit.frame != expected_frame or
+        (hit.element != expected_element and !expected_element.asNode().contains(hit.element.asNode())))
+        return error.ElementObscured;
+    root_frame._last_pointer_x = x;
+    root_frame._last_pointer_y = y;
+    hit.frame._last_pointer_x = hit.client_x;
+    hit.frame._last_pointer_y = hit.client_y;
+    try dispatchPointerOver(hit);
+    try dispatchPointerDown(hit);
+    try dispatchPointerUpAndClick(hit);
+}
+
 /// Activate a known element (MCP/CDP node click) without re-hit-testing.
 pub fn dispatchActivationOnElement(element: *Element, frame: *Frame) !void {
     const hit = makeHitForElement(element, frame);
