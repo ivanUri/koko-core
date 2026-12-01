@@ -38,6 +38,9 @@ pub fn build(b: *Build) !void {
     const explicit_deps_optimize = b.option(std.builtin.OptimizeMode, "deps-optimize", "Optimization mode for V8 and native libraries (defaults to Core mode)");
     const persistent_cargo = b.option(bool, "persistent-cargo", "Reuse a persistent Cargo target directory (requires Node.js)") orelse dev;
     const test_filter = b.option([]const u8, "test-filter", "Compile and run only tests matching this substring, plus test setup/teardown");
+    if (test_filter) |filter| {
+        if (filter.len == 0 or std.mem.indexOfScalar(u8, filter, '#') != null) return error.InvalidCompileTestFilter;
+    }
     const strict_prebuilt = b.option(bool, "strict-prebuilt-v8", "Require a matching hashed V8 ABI manifest for prebuilt archives") orelse false;
 
     const prebuilt_v8_path = b.option([]const u8, "prebuilt_v8_path", "Path to prebuilt libc_v8.a");
@@ -80,7 +83,11 @@ pub fn build(b: *Build) !void {
         const archive = prebuilt_v8_path orelse return error.StrictPrebuiltRequiresArchive;
         const verify = b.addSystemCommand(&.{"node"});
         verify.addFileArg(b.path("scripts/v8-prebuilt-profile.mjs"));
-        verify.addArgs(&.{ "verify", archive, snapshot_path orelse "-", @tagName(target.result.os.tag), @tagName(target.result.cpu.arch), @tagName(deps_optimize), b.fmt("{}", .{v8_enable_pointer_compression}), b.fmt("{}", .{enable_asan}), b.fmt("{}", .{enable_tsan}) });
+        verify.addArgs(&.{
+            "verify", archive, snapshot_path orelse "-",
+            @tagName(target.result.os.tag), @tagName(target.result.cpu.arch), @tagName(deps_optimize),
+            b.fmt("{}", .{v8_enable_pointer_compression}), b.fmt("{}", .{enable_asan}), b.fmt("{}", .{enable_tsan}),
+        });
         opts.step.dependOn(&verify.step);
         deps_step.dependOn(&verify.step);
     }
@@ -284,7 +291,13 @@ fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.Optimize
     if (persistent_cargo) {
         const run = b.addSystemCommand(&.{"node"});
         run.addFileArg(b.path("scripts/build-layout-cache.mjs"));
-        run.addArgs(&.{ b.pathFromRoot("src/core/layout/Cargo.toml"), b.pathFromRoot(".koko-cache/cargo-layout"), if (is_debug) "dev" else "release", @tagName(mod.resolved_target.?.result.os.tag), @tagName(mod.resolved_target.?.result.cpu.arch) });
+        run.addArgs(&.{
+            b.pathFromRoot("src/core/layout/Cargo.toml"),
+            b.pathFromRoot(".koko-cache/cargo-layout"),
+            if (is_debug) "dev" else "release",
+            @tagName(mod.resolved_target.?.result.os.tag),
+            @tagName(mod.resolved_target.?.result.cpu.arch),
+        });
         const archive = run.addOutputFileArg("libkoko_layout.a");
         // Cargo itself validates fingerprints, including compiler changes.
         // Always ask Cargo instead of trusting a stale outer Zig cache hit.
