@@ -23,6 +23,7 @@ const EventManager = @import("EventManager.zig");
 const ScriptManager = @import("ScriptManager.zig");
 const StyleEngine = @import("StyleEngine.zig").StyleEngine;
 const LayoutModule = @import("../layout/LayoutEngine.zig");
+const LayoutInvalidation = @import("../layout/LayoutInvalidation.zig");
 const LayoutEngine = LayoutModule.LayoutEngine;
 const LayoutGeometryAbi = LayoutModule.Geometry;
 const LayoutProperty = LayoutModule.Property;
@@ -768,6 +769,8 @@ _element_layout_cache: std.AutoHashMapUnmanaged(usize, struct {
     version: usize,
 }) = .empty,
 _layout_cache_dom_version: usize = 0,
+// Independent from the DOM collection version; styles may change without a tree mutation.
+_legacy_layout_revision: LayoutInvalidation.Revision = .{},
 
 // Layout hot-path cache (document position). Invalidated via version on domChanged.
 _layout_doc_position_cache: std.AutoHashMapUnmanaged(usize, f64) = .empty,
@@ -952,7 +955,7 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     if (self._style_engine_active) self.endStyleDocumentLifecycle();
 
     self._style_engine_generation +%= 1;
-    _ = self._layout_engine.reset();
+    self._legacy_layout_revision.invalidate();    _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
     self._layout_child_snapshots.clearRetainingCapacity();
     self._layout_child_snapshot_storage.clearRetainingCapacity();
@@ -983,7 +986,7 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
 fn endStyleDocumentLifecycle(self: *Frame) void {
     const document = self._style_engine_document orelse {
         self._style_engine_active = false;
-        _ = self._layout_engine.reset();
+        self._legacy_layout_revision.invalidate();        _ = self._layout_engine.reset();
         self._layout_node_handles.clearRetainingCapacity();
         self._layout_child_snapshots.clearRetainingCapacity();
         self._layout_child_snapshot_storage.clearRetainingCapacity();
@@ -1006,7 +1009,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     if (self._style_engine_hooks) |hooks| {
         hooks.document_detached(hooks.context, document, generation);
     }
-    _ = self._layout_engine.reset();
+    self._legacy_layout_revision.invalidate();    _ = self._layout_engine.reset();
     self._layout_node_handles.clearRetainingCapacity();
     self._layout_child_snapshots.clearRetainingCapacity();
     self._layout_child_snapshot_storage.clearRetainingCapacity();
@@ -1030,6 +1033,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
 
 /// Notify Stylo after the authoritative Zig DOM has changed.
 pub fn invalidateStyleEngine(self: *Frame, kind: StyleEngineInvalidation, node: ?*Node) void {
+    self._legacy_layout_revision.invalidate();
     _ = self._layout_engine.invalidate();
     self._layout_dirty = true;
     if (!self._style_engine_active or self._realm_state != .active) return;
@@ -6030,6 +6034,7 @@ pub fn finishTopLevelLayoutResolve(self: *Frame) void {
 /// → `setAttribute` → `domChanged` re-aligns `_layout_cache_dom_version` with
 /// `version` while the HashMap still holds the pre-mutation sizes.
 pub fn invalidateElementLayoutCache(self: *Frame) void {
+    self._legacy_layout_revision.invalidate();
     // Main-thread style path only (not worker). clearRetainingCapacity is OK here;
     // domChanged avoids it because workers raced HTTP/parser on SERP.
     self._element_layout_cache.clearRetainingCapacity();
