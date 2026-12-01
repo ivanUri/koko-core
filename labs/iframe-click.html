@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Koko native iframe click fixture</title>
+  <style>
+    body {
+      margin: 16px;
+      font: 14px sans-serif;
+    }
+
+    iframe {
+      display: block;
+      width: 302px;
+      height: 76px;
+      border: 0;
+      padding: 0;
+    }
+
+    #status {
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <output id="status" data-state="loading">loading</output>
+  <iframe id="captcha-frame" title="local iframe snapshot" src="./iframe.html"></iframe>
+  <script>window.__KOKO_RUN_ID__ = '__KOKO_RUN_ID_VALUE__';</script>
+  <script>
+    (() => {
+      const runId = window.__KOKO_RUN_ID__ || 'standalone';
+      const frame = document.getElementById('captcha-frame');
+      const status = document.getElementById('status');
+      const expected = ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'];
+
+      function fail(message) {
+        status.setAttribute('data-state', 'failed');
+        status.textContent = message;
+        status.setAttribute('data-error', message);
+      }
+
+      window.addEventListener('message', event => {
+        if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
+        const isReusableLabMessage = event.data?.kind === 'koko-lab-iframe-click';
+        if (!isReusableLabMessage && event.data?.id !== runId) return;
+        if (event.data.kind === 'iframe-snapshot-ready') {
+          status.setAttribute('data-state', 'ready');
+          status.textContent = 'iframe ready';
+          status.setAttribute('data-child-anchor', String(event.data.hasAnchor));
+          return;
+        }
+        if (event.data.kind !== 'iframe-snapshot-click' && !isReusableLabMessage) return;
+        const events = event.data.events || [];
+        const trace = events.map(item => item.type).join(',');
+        const valid = events.length === expected.length && events.every((item, index) =>
+          item.type === expected[index] && item.trusted === true
+        );
+        status.setAttribute('data-events', trace);
+        status.setAttribute('data-target-tag', event.data.targetTag || '');
+        status.setAttribute('data-target-id', event.data.targetId || '');
+        status.setAttribute('data-target-reached', String(event.data.insideDocument === true));
+        if (valid && event.data.insideDocument === true) {
+          status.setAttribute('data-state', 'clicked');
+          status.setAttribute('data-run', runId);
+          status.textContent = 'native click received inside iframe';
+        } else {
+          fail('invalid iframe event sequence');
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
