@@ -4,6 +4,7 @@ const std = @import("std");
 const Frame = @import("../Frame.zig");
 const SelectorEngine = @import("SelectorEngine.zig");
 const InputController = @import("../InputController.zig");
+const log = @import("../../../support/log.zig");
 
 pub const Rect = struct {
     left: f64,
@@ -31,6 +32,55 @@ pub const Rect = struct {
     }
 };
 
+const RejectionReason = enum {
+    invalid_element_rect,
+    invalid_host_rect,
+    missing_parent,
+    missing_host,
+    inaccessible_host_document,
+    missing_host_layout,
+    clipped_by_frame,
+    clipped_by_root,
+    invalid_projected_rect,
+    disabled_element,
+};
+
+const RejectionError = error{ ElementNotInteractable, StaleElement, LayoutUnavailable };
+
+fn rejectionError(reason: RejectionReason) RejectionError {
+    return switch (reason) {
+        .missing_parent, .missing_host, .inaccessible_host_document => error.StaleElement,
+        .missing_host_layout => error.LayoutUnavailable,
+        else => error.ElementNotInteractable,
+    };
+}
+
+const Diagnostic = struct {
+    rect: ?Rect = null,
+    parent_id: ?u32 = null,
+    viewport_width: ?u32 = null,
+    viewport_height: ?u32 = null,
+};
+
+/// Rejection diagnostics only: no additional DOM or layout reads, no change
+/// to actionability, browsing-context access or input dispatch.
+fn reject(reason: RejectionReason, frame: *const Frame, diagnostic: Diagnostic) RejectionError {
+    const rect = diagnostic.rect;
+    log.warn(.app, "selector action rejected", .{
+        .reason = reason,
+        .err = rejectionError(reason),
+        .frame_id = frame.frameId(),
+        .parent_frame_id = diagnostic.parent_id,
+        .left = @as(?f64, if (rect) |r| r.left else null),
+        .top = @as(?f64, if (rect) |r| r.top else null),
+        .right = @as(?f64, if (rect) |r| r.right else null),
+        .bottom = @as(?f64, if (rect) |r| r.bottom else null),
+        .viewport_width = diagnostic.viewport_width,
+        .viewport_height = diagnostic.viewport_height,
+    });
+    return rejectionError(reason);
+}
+
 pub const Geometry = struct {
     frame_id: u32,
     local: Rect,
@@ -54,27 +104,46 @@ fn geometryFor(root: *Frame, resolved: SelectorEngine.ResolvedElement) !Geometry
         .right = rect.getRight(),
         .bottom = rect.getBottom(),
     };
-    if (!local.valid()) return error.ElementNotInteractable;
+    if (!local.valid()) return reject(.invalid_element_rect, resolved.frame, .{ .rect = local });
     var projected = local;
     var visible = local;
     var child = resolved.frame;
     while (child != root) {
-        const parent = child.parent orelse return error.StaleElement;
-        const host = child.iframe orelse return error.StaleElement;
+        const parent = child.parent orelse return reject(.missing_parent, child, .{});
+        const host = child.iframe orelse return reject(.missing_host, child, .{ .parent_id = parent.frameId() });
         if (!host.asNode().isConnected() or host.getContentDocument(root) != child.document)
-            return error.StaleElement;
+            return reject(.inaccessible_host_document, child, .{ .parent_id = parent.frameId() });
         const host_rect = host.asElement().getBoundingClientRect(parent);
-        if (host_rect.getWidth() <= 0 or host_rect.getHeight() <= 0) return error.ElementNotInteractable;
-        const viewport = parent.iframeInputViewport(host.asElement()) orelse return error.LayoutUnavailable;
+        if (host_rect.getWidth() <= 0 or host_rect.getHeight() <= 0) return reject(.invalid_host_rect, child, .{
+            .parent_id = parent.frameId(),
+            .rect = .{
+                .left = host_rect.getLeft(),
+                .top = host_rect.getTop(),
+                .right = host_rect.getRight(),
+                .bottom = host_rect.getBottom(),
+            },
+        });
+        const viewport = parent.iframeInputViewport(host.asElement()) orelse
+            return reject(.missing_host_layout, child, .{ .parent_id = parent.frameId() });
         projected = projected.translated(viewport.left, viewport.top);
         visible = visible.clipped(viewport.width, viewport.height);
-        if (!visible.valid()) return error.ElementNotInteractable;
+        if (!visible.valid()) return reject(.clipped_by_frame, child, .{
+            .parent_id = parent.frameId(),
+            .rect = visible,
+            .viewport_width = viewport.width,
+            .viewport_height = viewport.height,
+        });
         visible = visible.translated(viewport.left, viewport.top);
         child = parent;
     }
     const profile = root.windowProfile();
     visible = visible.clipped(profile.inner_width, profile.inner_height);
-    if (!visible.valid() or !projected.valid()) return error.ElementNotInteractable;
+    if (!visible.valid()) return reject(.clipped_by_root, root, .{
+        .rect = visible,
+        .viewport_width = profile.inner_width,
+        .viewport_height = profile.inner_height,
+    });
+    if (!projected.valid()) return reject(.invalid_projected_rect, root, .{ .rect = projected });
     return .{ .frame_id = resolved.frame.frameId(), .local = local, .root = projected, .visible = visible };
 }
 
@@ -84,7 +153,7 @@ fn geometryFor(root: *Frame, resolved: SelectorEngine.ResolvedElement) !Geometry
 pub fn click(root: *Frame, handle: SelectorEngine.ElementHandle, opts: SelectorEngine.QueryOptions) !void {
     const resolved = try SelectorEngine.resolveHandle(root, handle, opts);
     if (resolved.element.getAttributeSafe(comptime .wrap("disabled")) != null)
-        return error.ElementNotInteractable;
+        return reject(.disabled_element, resolved.frame, .{});
     const geometry = try geometryFor(root, resolved);
     const x = geometry.visible.left + (geometry.visible.right - geometry.visible.left) / 2;
     const y = geometry.visible.top + (geometry.visible.bottom - geometry.visible.top) / 2;
@@ -92,6 +161,15 @@ pub fn click(root: *Frame, handle: SelectorEngine.ElementHandle, opts: SelectorE
     // into the synchronous input path.
     const current = try SelectorEngine.resolveHandle(root, handle, opts);
     try InputController.dispatchVerifiedPointerClick(root, x, y, current.frame, current.element);
+}
+
+test "ActionResolver: diagnostic reasons preserve existing action errors" {
+    try std.testing.expectEqual(error.ElementNotInteractable, rejectionError(.invalid_element_rect));
+    try std.testing.expectEqual(error.ElementNotInteractable, rejectionError(.clipped_by_frame));
+    try std.testing.expectEqual(error.ElementNotInteractable, rejectionError(.clipped_by_root));
+    try std.testing.expectEqual(error.ElementNotInteractable, rejectionError(.disabled_element));
+    try std.testing.expectEqual(error.StaleElement, rejectionError(.inaccessible_host_document));
+    try std.testing.expectEqual(error.LayoutUnavailable, rejectionError(.missing_host_layout));
 }
 
 test "ActionResolver: geometry translation and clipping" {
