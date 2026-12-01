@@ -317,6 +317,8 @@ pub fn Builder(comptime commands: anytype) type {
                 "--with_base",
                 "--with-frames",
                 "--with_frames",
+                "--frame-srcdoc",
+                "--frame_srcdoc",
             }) |heuristic| {
                 if (std.mem.eql(u8, cmd_str, heuristic)) {
                     return .fetch;
