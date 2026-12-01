@@ -1841,6 +1841,75 @@ mod tests {
     }
 
     #[test]
+    fn inline_live_projection_commits_normal_flow_and_discards_stale_boxes() {
+        unsafe {
+            let session = koko_layout_session_new();
+            assert!(!session.is_null());
+            let root = styled_node(session, "block", "200px", "auto", &[]);
+            let parent_style = [
+                ("float", "none"), ("writing-mode", "horizontal-tb"),
+                ("direction", "ltr"), ("text-align", "start"),
+                ("white-space", "normal"), ("line-height", "26px"),
+            ];
+            let paragraph = styled_node(session, "block", "100px", "auto", &parent_style);
+            let next = styled_node(session, "block", "100px", "14px", &[]);
+
+            // These are ordinary empty decorative inline boxes. The existing
+            // mapper still returns Unsupported; only the committed tree
+            // qualifies them for the new geometry path.
+            let mut atoms = Vec::new();
+            for (width, height, margin) in [("36px", "18px", "0px"), ("40px", "12px", "5px"), ("42px", "10px", "0px")] {
+                let handle = koko_layout_node_new(session);
+                let mut values = computed_properties("inline-block", width, height, "0");
+                values.extend([
+                    ("float", "none"), ("writing-mode", "horizontal-tb"),
+                    ("direction", "ltr"), ("vertical-align", "top"),
+                    ("margin-left", margin),
+                ].into_iter().map(|(name,value)| (name.to_owned(),value.to_owned())));
+                let abi = property_abi(&values);
+                assert_eq!(
+                    koko_layout_node_set_computed_style(session, handle, abi.as_ptr(), abi.len() as u64, 200.0, 200.0),
+                    KokoLayoutStatus::Unsupported
+                );
+                assert_eq!(koko_layout_has_inline_box(session, handle), 0);
+                atoms.push(handle);
+            }
+            let children = [paragraph, next];
+            assert_eq!(koko_layout_set_children(session, root, children.as_ptr(), children.len() as u64), KokoLayoutStatus::Ok);
+            assert_eq!(koko_layout_set_children(session, paragraph, atoms.as_ptr(), atoms.len() as u64), KokoLayoutStatus::Ok);
+            let measured = compute_geometry(session, root, &[paragraph, atoms[0], atoms[1], atoms[2], next]);
+            assert_eq!(measured[0].height, 52.0);
+            assert_eq!(measured[1].x, 0.0);
+            assert_eq!(measured[1].y, 0.0);
+            assert_eq!(measured[2].x, 41.0);
+            assert_eq!(measured[2].y, 0.0);
+            assert_eq!(measured[3].x, 0.0);
+            assert_eq!(measured[3].y, 26.0);
+            assert_eq!(measured[4].y, 52.0);
+            assert_eq!(koko_layout_has_inline_box(session, atoms[1]), 1);
+            let parent_id = (*session).node(paragraph).unwrap();
+            let canonical_children = (*session).tree.children(parent_id).unwrap();
+            assert_eq!(canonical_children, atoms.iter().map(|h| (*session).node(*h).unwrap()).collect::<Vec<_>>());
+
+            // The same node handles survive a width change and line rebuild.
+            let mut resized = computed_properties("block", "180px", "auto", "0");
+            resized.extend(parent_style.into_iter().map(|(name,value)| (name.to_owned(),value.to_owned())));
+            let abi = property_abi(&resized);
+            assert_eq!(koko_layout_node_set_computed_style(session, paragraph, abi.as_ptr(), abi.len() as u64, 200.0, 200.0), KokoLayoutStatus::Ok);
+            assert_eq!(koko_layout_has_inline_box(session, atoms[1]), 0);
+            let measured = compute_geometry(session, root, &[paragraph, next]);
+            assert_eq!(measured[0].height, 26.0);
+            assert_eq!(measured[1].y, 26.0);
+
+            assert_eq!(koko_layout_clear_inline_candidate(session, atoms[0]), KokoLayoutStatus::Ok);
+            let _ = compute_geometry(session, root, &[paragraph, next]);
+            assert_eq!(koko_layout_has_inline_box(session, atoms[1]), 0);
+            assert!((*session).inline_tree.is_none());
+            koko_layout_session_free(session);
+        }
+    }
+
+    #[test]
     fn formatting_session_plans_follow_live_child_order_and_mutations() {
         use formatting_tree::{Entry, Mode};
         unsafe {
