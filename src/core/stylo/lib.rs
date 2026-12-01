@@ -405,8 +405,12 @@ impl Engine {
             return false;
         }
         let mut current = node_id;
-        let mut seen = HashSet::new();
-        while current != 0 && seen.insert(current) {
+        // A parent chain cannot contain more distinct records than the
+        // sidecar store. Bound malformed/cyclic topology without allocating a
+        // HashSet for every candidate/mutation pair on the flush hot path.
+        let mut remaining = self.node_records.len().saturating_add(1);
+        while current != 0 && remaining != 0 {
+            remaining -= 1;
             if current == ancestor_id {
                 return true;
             }
@@ -428,8 +432,9 @@ impl Engine {
             return None;
         }
         let mut current = node_id;
-        let mut seen = HashSet::new();
-        while current != 0 && seen.insert(current) {
+        let mut remaining = self.node_records.len();
+        while current != 0 && remaining != 0 {
+            remaining -= 1;
             let record = self.node_records.get(&current)?;
             let parent_id = record.info.parent_id;
             if parent_id == 0 {
@@ -551,6 +556,18 @@ impl Engine {
         }
         let pending = std::mem::take(&mut self.pending_dom_invalidations);
         let removed_nodes = std::mem::take(&mut self.pending_removed_nodes);
+        // Document invalidation subsumes every candidate. Avoid building
+        // scope maps or walking topology for a full flush. Reclamation and
+        // revision advancement must still happen exactly once.
+        if self.computed_styles.is_empty()
+            || pending.values().any(|&kind| kind == DOM_INVALIDATION_DOCUMENT)
+        {
+            self.computed_styles.clear();
+            self.computed_style_revisions.clear();
+            self.reclaim_removed_records(&removed_nodes);
+            self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
+            return;
+        }
         // Scope topology is immutable during this batch. Resolve each mutation once.
         let mutation_scopes: HashMap<u64, Option<u64>> = pending.keys()
             .map(|&id| (id, self.known_scope_for_node(id)))
@@ -1900,6 +1917,47 @@ mod tests {
             engine.known_scope_for_node(2),
             engine.known_scope_for_node(11)
         );
+    }
+
+    #[test]
+    fn topology_walks_terminate_on_cycles_and_missing_records() {
+        let mut engine = Engine::new(callbacks());
+        engine.node_records.insert(
+            1,
+            synthetic_record(1, 2, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        engine.node_records.insert(
+            2,
+            synthetic_record(2, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        assert!(engine.node_is_descendant_of(1, 2));
+        assert!(!engine.node_is_descendant_of(1, 99));
+        assert_eq!(engine.known_scope_for_node(1), None);
+        engine.node_records.insert(
+            3,
+            synthetic_record(3, 99, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        assert!(engine.node_is_descendant_of(3, 99));
+        assert_eq!(engine.known_scope_for_node(3), None);
+    }
+
+    #[test]
+    fn empty_cache_document_flush_reclaims_and_advances_once() {
+        let mut engine = Engine::new(callbacks());
+        engine.node_records.insert(
+            9,
+            synthetic_record(9, 0, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        );
+        engine.pending_removed_nodes.insert(9);
+        engine.pending_dom_invalidations.insert(9, DOM_INVALIDATION_DOCUMENT);
+        let generation = engine.invalidation_generation;
+        engine.apply_pending_dom_invalidations();
+        assert!(engine.node_records.is_empty());
+        assert!(engine.pending_dom_invalidations.is_empty());
+        assert!(engine.pending_removed_nodes.is_empty());
+        assert_eq!(engine.invalidation_generation, generation.wrapping_add(1));
+        engine.apply_pending_dom_invalidations();
+        assert_eq!(engine.invalidation_generation, generation.wrapping_add(1));
     }
 
     #[test]
