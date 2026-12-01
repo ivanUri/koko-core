@@ -3607,7 +3607,6 @@ test "Element: fallback document position tracks live DOM order" {
     try std.testing.expectEqual(initial_position, calculateDocumentPosition(item.asNode(), frame));
 }
 
-
 test "GeometryEngine: shared DOM rect values and layout cache revision" {
     defer testing.reset();
     const frame = try testing.test_session.createPage();

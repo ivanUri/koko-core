@@ -1159,8 +1159,8 @@ fn appendLayoutProperties(
         std.mem.eql(u8, display, "inline flow-root"))
     {
         const inline_names = [_][]const u8{
-            "float", "writing-mode", "direction", "text-align",
-            "white-space", "line-height", "vertical-align",
+            "float",       "writing-mode", "direction",      "text-align",
+            "white-space", "line-height",  "vertical-align",
         };
         for (inline_names) |name| {
             const output = self._layout_property_buffer[0..];

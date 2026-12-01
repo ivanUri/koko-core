@@ -871,8 +871,9 @@ fn localIframeProject(parent: *Frame, host: *Element, x: f64, y: f64) !struct { 
     const px = rect.getLeft() + @as(f64, geometry.border_left) + @as(f64, geometry.padding_left) + x;
     const py = rect.getTop() + @as(f64, geometry.border_top) + @as(f64, geometry.padding_top) + y;
     std.debug.print("[iframe-test] project frame={d} rect=({d},{d},{d},{d}) border=({d},{d}) local=({d},{d}) parent=({d},{d})\n", .{
-        parent.frameId(), rect.getLeft(), rect.getTop(), rect.getWidth(), rect.getHeight(),
-        geometry.border_left, geometry.border_top, x, y, px, py,
+        parent.frameId(),     rect.getLeft(),      rect.getTop(), rect.getWidth(), rect.getHeight(),
+        geometry.border_left, geometry.border_top, x,             y,               px,
+        py,
     });
     try localIframeRequire(px >= rect.getLeft() and px < rect.getRight() and
         py >= rect.getTop() and py < rect.getBottom(), "projected point inside host");
@@ -882,7 +883,7 @@ fn localIframeProject(parent: *Frame, host: *Element, x: f64, y: f64) !struct { 
 fn localIframeCheckHit(frame: *Frame, x: f64, y: f64, target: *Element, stage: []const u8) !void {
     const hit = try frame.document.elementFromPoint(x, y, frame);
     std.debug.print("[iframe-test] {s} frame={d} point=({d},{d}) expected={s} actual={s}\n", .{
-        stage, frame.frameId(), x, y, @tagName(target.getTag()),
+        stage,                                         frame.frameId(), x, y, @tagName(target.getTag()),
         if (hit) |h| @tagName(h.getTag()) else "null",
     });
     try localIframeRequire(hit != null and hit.? == target, stage);
@@ -915,7 +916,7 @@ test "InputController: local iframe coordinate routing and native click" {
     const target_rect = target.getBoundingClientRect(child);
     const viewport = child.windowProfile();
     std.debug.print("\n[iframe-test] parent={d} child={d} viewport={d}x{d} target=({d},{d},{d},{d})\n", .{
-        frame.frameId(), child.frameId(), viewport.inner_width, viewport.inner_height,
+        frame.frameId(),       child.frameId(),      viewport.inner_width,   viewport.inner_height,
         target_rect.getLeft(), target_rect.getTop(), target_rect.getWidth(), target_rect.getHeight(),
     });
     try localIframeRequire(viewport.inner_width == 300 and viewport.inner_height == 180, "child content viewport");
