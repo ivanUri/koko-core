@@ -252,6 +252,7 @@ const Commands = cli.Builder(.{
             .{ .name = "dump", .type = ?DumpFormat, .validator = dumpValidator },
             .{ .name = "with_base", .type = bool },
             .{ .name = "with_frames", .type = bool },
+            .{ .name = "frame_srcdoc", .type = bool },
             .{ .name = "strip_mode", .type = dump.Opts.Strip, .default = dump.Opts.Strip{} },
             .{ .name = "wait_ms", .type = u32, .default = 5_000 },
             .{ .name = "wait_until", .type = ?WaitUntil },
@@ -1290,7 +1291,8 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\
         \\--with-base     Add a <base> tag in dump. Defaults to false.
         \\
-        \\--with-frames   Includes the contents of iframes. Defaults to false.
+        \\--with-frames   Includes raw iframe contents (legacy DOM inspection format).
+        \\--frame-srcdoc  Embeds loaded iframe DOM as sandboxed srcdoc for reopening HTML snapshots.
         \\
         \\--wait-ms       Wait time in milliseconds. Supersedes all other --wait
         \\                parameters.
