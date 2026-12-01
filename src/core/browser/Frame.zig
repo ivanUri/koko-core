@@ -9043,40 +9043,53 @@ pub fn hitTestForInput(self: *Frame, x: f64, y: f64) !?InputHit {
 }
 
 fn resolveInputHit(element: *Element, x: f64, y: f64, frame: *Frame) !?InputHit {
-    if (element.asNode().is(IFrame)) |iframe| {
-        const child_window = iframe._window orelse {
-            if (comptime IS_DEBUG) {
-                log.debug(.frame, "input hit iframe without child window", .{ .url = frame.url });
-            }
-            return .{ .element = element, .frame = frame, .client_x = x, .client_y = y };
-        };
-        const child_frame = child_window._frame;
-        // Internal input routing uses the browsing context directly. Do not
-        // gate on realmReadyForExternalObservers(), which only applies to the
-        // contentWindow/contentDocument accessors exposed to page script.
-        if (child_frame._load_state == .waiting or child_frame._load_state == .parsing) {
-            if (comptime IS_DEBUG) {
-                log.debug(.frame, "input hit child frame not ready", .{
-                    .parent_url = frame.url,
-                    .child_url = child_frame.url,
-                    .load_state = child_frame._load_state,
-                });
-            }
-            return .{ .element = element, .frame = frame, .client_x = x, .client_y = y };
-        }
+    if (try frame.inputHitInChild(element, x, y)) |hit| return hit;
+    return .{ .element = element, .frame = frame, .client_x = x, .client_y = y };
+}
 
-        const rect = element.getBoundingClientRectForVisible(frame);
-        const child_x = x - rect.getLeft();
-        const child_y = y - rect.getTop();
-
-        const child_target = (try child_frame.window._document.elementFromPoint(child_x, child_y, child_frame)) orelse {
-            return .{ .element = element, .frame = frame, .client_x = x, .client_y = y };
-        };
-
-        return try resolveInputHit(child_target, child_x, child_y, child_frame);
+/// Convert a point in the embedding document to the child content viewport.
+/// Both primary hit testing and activation use this single geometry path.
+pub fn inputHitInChild(self: *Frame, element: *Element, x: f64, y: f64) !?InputHit {
+    const iframe = element.asNode().is(IFrame) orelse return null;
+    const child_window = iframe._window orelse return null;
+    const child = child_window._frame;
+    if (child.parent != self or !element.asNode().isConnected()) return null;
+    if (!child.realmReadyForExternalObservers() or child.document.getDocumentElement() == null) {
+        log.debug(.frame, "input child realm unavailable", .{
+            .parent_id = self._frame_id,
+            .child_id = child._frame_id,
+            .load_state = child._load_state,
+        });
+        return null;
     }
 
-    return .{ .element = element, .frame = frame, .client_x = x, .client_y = y };
+    // A live document can receive input while subresources are still loading.
+    // Its load-state enum is not a measure of whether DOM input is available.
+    const rect = element.getBoundingClientRectForVisible(self);
+    const geometry = self.layoutGeometry(element.asNode()) orelse return null;
+    const left = rect.getLeft() + @as(f64, geometry.border_left) + @as(f64, geometry.padding_left);
+    const top = rect.getTop() + @as(f64, geometry.border_top) + @as(f64, geometry.padding_top);
+    const viewport = iframeContentViewport(geometry);
+    const child_x = x - left;
+    const child_y = y - top;
+    if (child_x < 0 or child_y < 0 or
+        child_x >= @as(f64, @floatFromInt(viewport.width)) or
+        child_y >= @as(f64, @floatFromInt(viewport.height)))
+    {
+        return null;
+    }
+
+    const hit = try child.hitTestForInput(child_x, child_y);
+    if (comptime IS_DEBUG) {
+        log.debug(.frame, "input child hit", .{
+            .parent_id = self._frame_id,
+            .child_id = child._frame_id,
+            .x = child_x,
+            .y = child_y,
+            .found = hit != null,
+        });
+    }
+    return hit;
 }
 
 pub fn triggerMouseClick(self: *Frame, x: f64, y: f64) !void {
