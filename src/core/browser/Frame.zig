@@ -767,6 +767,7 @@ _element_layout_cache: std.AutoHashMapUnmanaged(usize, struct {
     width: f64,
     height: f64,
     version: usize,
+    layout_revision: u64 = 0,
 }) = .empty,
 _layout_cache_dom_version: usize = 0,
 // Independent from the DOM collection version; styles may change without a tree mutation.
