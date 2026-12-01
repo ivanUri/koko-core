@@ -26,7 +26,7 @@ function send(method, params = {}, session = sessionId) {
   });
 }
 async function evaluate(expression) {
-  const result = await send('Runtime.evaluate', {expression, returnByValue: true});
+  const result = await send('Runtime.evaluate', {expression, returnByValue: true}).catch(error => { throw new Error(error.message + ' | expression: ' + expression.slice(0, 180)); });
   if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text || 'JS exception');
   return result.result?.value;
 }
@@ -84,7 +84,23 @@ async function main() {
     if (!b) return null;
     const r = f.getBoundingClientRect(), t = b.getBoundingClientRect();
     if (!r.width || !t.width) return null;
-    return {x:r.left+f.clientLeft+t.left+t.width/2,y:r.top+f.clientTop+t.top+t.height/2,rect:{left:r.left,top:r.top,width:r.width,height:r.height}};
+    const describe = v => ({type:typeof v,value:String(v)});
+    const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
+    const hit = f.contentDocument.elementFromPoint(cx, cy);
+    return {
+      x:r.left+f.clientLeft+cx,y:r.top+f.clientTop+cy,
+      rect:{left:r.left,top:r.top,width:r.width,height:r.height},
+      geometry:{
+        parentRect:{left:r.left,top:r.top,width:r.width,height:r.height},
+        childRect:{left:t.left,top:t.top,width:t.width,height:t.height},
+        clientLeft:describe(f.clientLeft),clientTop:describe(f.clientTop),
+        clientWidth:describe(f.clientWidth),clientHeight:describe(f.clientHeight),
+        childViewport:{width:describe(f.contentWindow?.innerWidth),height:describe(f.contentWindow?.innerHeight)},
+        childCenter:{x:describe(cx),y:describe(cy)},
+        childHit:hit?{tag:hit.tagName,tile:hit.getAttribute('data-lab-tile')}:null,
+        projected:{x:describe(r.left+f.clientLeft+cx),y:describe(r.top+f.clientTop+cy)}
+      }
+    };
   })()` : `(() => {
     const f = document.querySelector('.g-recaptcha iframe');
     if (!f) return null;
@@ -97,6 +113,8 @@ async function main() {
   const x = option('--x') === undefined ? point.x : Number(option('--x'));
   const y = option('--y') === undefined ? point.y : Number(option('--y'));
   const r = point.rect;
+  if (local) console.log('[geometry]', JSON.stringify(point.geometry, null, 2));
+  console.log('[candidate]', JSON.stringify({x,y,rect:r}));
   if (!Number.isFinite(x) || !Number.isFinite(y) || x < r.left || x >= r.left+r.width || y < r.top || y >= r.top+r.height) throw new Error('Click must be inside the local fixture iframe bounds.');
   console.log('[iframe]', point.rect, '[click]', {x,y});
   console.log('[top document hit]', await evaluate(`(() => {const e=document.elementFromPoint(${x},${y});return e?{tag:e.tagName,id:e.id}:null})()`));
