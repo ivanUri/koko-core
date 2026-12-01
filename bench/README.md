@@ -245,3 +245,34 @@ variant and compatibility-shim mode at runtime.
   optional regression-gate results. Concurrency reports also include
   pages/GB-RAM and pages/CPU-second efficiency signals.
 - Never publish ratios from different hosts, optimize modes, workloads, or success criteria as an A/B comparison.
+
+
+## Core CLI CSS layout correctness
+
+`node bench/suites/layout-correctness.cjs` compares the same deterministic
+loopback HTML/CSS documents in Koko Core's native `fetch` path and headless
+Chromium. It does not use CDP, perform input actions, or access live websites.
+Node.js and the two browser binaries are required; no new npm packages are needed.
+
+```sh
+node bench/suites/layout-correctness.cjs --self-test
+node bench/suites/layout-correctness.cjs --koko-bin zig-out/bin/koko
+node bench/suites/layout-correctness.cjs --case inline-flow
+```
+
+The suite covers box model, inline formatting, relative positioning, absolute
+containing blocks, percentages, display:none, flex, grid, style mutation,
+and a plain iframe viewport. Chrome is detected on PATH or in the standard
+macOS application directories; use `--chrome-bin` to override it.
+
+Each case records both raw observations and differences in a JSON file under
+`bench-results/` (override with `--output`). Numeric rectangle differences
+greater than 0.5 CSS px are mismatches; computed-style strings are compared
+exactly, so serialization differences are reported separately. Missing or
+incomplete observations are errors, not passes. Exit status is nonzero for
+mismatches and errors; `--allow-mismatches` permits collecting known
+mismatches without suppressing execution errors.
+
+This is a bounded read-only correctness probe, not a full CSS conformance or
+performance benchmark. In particular, inline fragments, transformed geometry,
+scroll containers, and browser-wide viewport parity require separate fixtures.
