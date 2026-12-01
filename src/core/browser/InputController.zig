@@ -17,7 +17,6 @@ const Timer = @import("../../support/timer.zig");
 const builtin = @import("builtin");
 
 const Element = @import("../dom/Element.zig");
-const IFrame = @import("../webapi/element/html/IFrame.zig");
 const Frame = @import("Frame.zig");
 const Node = @import("../dom/Node.zig");
 const interactive = @import("interactive.zig");
@@ -237,8 +236,11 @@ fn waitForActivationHit(root_frame: *Frame, x: f64, y: f64, timeout_ms: u32) !?F
 
 fn resolveHitOnce(root_frame: *Frame, x: f64, y: f64, fast: bool) !?Frame.InputHit {
     const raw = (try root_frame.hitTestForInput(x, y)) orelse return null;
-    const refined = try refineInputHit(raw, fast);
-    return refined;
+    // Once the coordinate hit test has entered a child browsing context,
+    // keep that exact target and local coordinates. The activation heuristic
+    // must not move a coordinate click to a different document or element.
+    if (raw.frame != root_frame or raw.element.getTag() == .iframe) return raw;
+    return try refineInputHit(raw, fast);
 }
 
 fn isActionableHit(hit: Frame.InputHit, root_frame: *Frame) bool {
@@ -282,15 +284,6 @@ fn refineInputHitDepth(hit: Frame.InputHit, fast: bool, depth: u8) !Frame.InputH
         return hit;
     }
 
-    if (findDescendantIframe(hit.element, hit.frame)) |iframe| {
-        return refineInputHitDepth(.{
-            .element = iframe,
-            .frame = hit.frame,
-            .client_x = hit.client_x,
-            .client_y = hit.client_y,
-        }, fast, depth);
-    }
-
     if (isActivationTarget(hit.element, hit.frame) and !isStructuralContainer(hit.element)) {
         return centerHitOnElement(hit);
     }
@@ -321,60 +314,10 @@ fn refineInputHitDepth(hit: Frame.InputHit, fast: bool, depth: u8) !Frame.InputH
     return hit;
 }
 
-fn findDescendantIframe(element: *Element, frame: *Frame) ?*Element {
-    const root = element.asNode();
-    var stack: std.ArrayList(*Node) = .empty;
-    stack.append(frame.call_arena, root) catch return null;
-
-    while (stack.items.len > 0) {
-        const node = stack.pop() orelse break;
-        if (node.is(Element)) |el| {
-            if (el.getTag() == .iframe) return el;
-
-            if (frame._element_shadow_roots.get(el)) |shadow_root| {
-                var shadow_child = shadow_root.asNode().lastChild();
-                while (shadow_child) |c| {
-                    stack.append(frame.call_arena, c) catch {};
-                    shadow_child = c.previousSibling();
-                }
-            }
-        }
-
-        var child = node.lastChild();
-        while (child) |c| {
-            stack.append(frame.call_arena, c) catch {};
-            child = c.previousSibling();
-        }
-    }
-    return null;
-}
-
 fn refineIframeHit(hit: Frame.InputHit) !?Frame.InputHit {
-    const iframe = hit.element.asNode().is(IFrame) orelse return null;
-    const child_window = iframe._window orelse return null;
-    const child_frame = child_window._frame;
-    if (child_frame._load_state == .waiting or child_frame._load_state == .parsing) {
-        return null;
-    }
-
-    const rect = hit.element.getActivationBoundingClientRect(hit.frame);
-    const child_x = hit.client_x - rect.getLeft();
-    const child_y = hit.client_y - rect.getTop();
-
-    // Match Frame.hitTestForInput / resolveInputHit — elementFromPoint pierces
-    // nested documents; heuristic activation search misses widget markup.
-    if (try child_frame.hitTestForInput(child_x, child_y)) |child_hit| {
-        return child_hit;
-    }
-    if (try findBestActivationTarget(child_frame, child_x, child_y)) |target| {
-        return centerHitOnElement(.{
-            .element = target,
-            .frame = child_frame,
-            .client_x = child_x,
-            .client_y = child_y,
-        });
-    }
-    return null;
+    // Never guess an iframe target using a different layout or search for
+    // arbitrary interactive descendants outside the coordinate hit.
+    return hit.frame.inputHitInChild(hit.element, hit.client_x, hit.client_y);
 }
 
 fn centerHitOnElement(hit: Frame.InputHit) Frame.InputHit {
@@ -856,4 +799,61 @@ test "InputController: refines html container to checkbox child" {
 
     try testing.expectEqualStrings("cb", hit.element.getAttributeSafe(comptime .wrap("id")).?);
     try testing.expect(isActivationTarget(hit.element, frame));
+}
+
+
+test "InputController: local iframe coordinate routing and native click" {
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+    const body = frame.document.is(Document.HTMLDocument).?.getBody().?;
+    try frame.parseHtmlAsChildren(body.asNode(),
+        \\<iframe id="host" style="display:block;width:300px;height:180px;border:4px solid black;padding:0;margin:20px" srcdoc="<!doctype html><style>body{margin:0}button{display:block;width:100px;height:40px;margin:16px}</style><button id='target' onclick='this.setAttribute(&quot;data-clicked&quot;,&quot;yes&quot;)'>Local button</button>"></iframe>
+    );
+    try runner.wait(.{ .ms = 1000 });
+    const host = frame.document.getElementById("host", frame) orelse return error.MissingHost;
+    const iframe = host.asNode().is(@import("../webapi/element/html/IFrame.zig")) orelse return error.MissingIframe;
+    const child_window = iframe._window orelse return error.MissingChildWindow;
+    const child = child_window._frame;
+    const target = child.document.getElementById("target", child) orelse return error.MissingChildTarget;
+
+    const host_rect = host.getBoundingClientRect(frame);
+    const host_geometry = frame.layoutGeometry(host.asNode()) orelse return error.MissingHostGeometry;
+    const target_rect = target.getBoundingClientRect(child);
+    const viewport = child.windowProfile();
+    try testing.expectEqual(@as(u32, 300), viewport.inner_width);
+    try testing.expectEqual(@as(u32, 180), viewport.inner_height);
+    const cx = target_rect.getLeft() + target_rect.getWidth() / 2;
+    const cy = target_rect.getTop() + target_rect.getHeight() / 2;
+    const x = host_rect.getLeft() + @as(f64, host_geometry.border_left) + @as(f64, host_geometry.padding_left) + cx;
+    const y = host_rect.getTop() + @as(f64, host_geometry.border_top) + @as(f64, host_geometry.padding_top) + cy;
+    std.debug.print("\n[iframe-test] parent={d} child={d} viewport={d}x{d} point=({d},{d}) child-point=({d},{d})\n", .{
+        frame.frameId(), child.frameId(), viewport.inner_width, viewport.inner_height, x, y, cx, cy,
+    });
+
+    const parent_hit = (try frame.document.elementFromPoint(x, y, frame)) orelse return error.NoParentHit;
+    std.debug.print("[iframe-test] parent-hit={s}\n", .{@tagName(parent_hit.getTag())});
+    try testing.expect(parent_hit == host);
+    const child_hit = (try child.document.elementFromPoint(cx, cy, child)) orelse return error.NoChildHit;
+    std.debug.print("[iframe-test] child-hit={s}\n", .{@tagName(child_hit.getTag())});
+    try testing.expect(child_hit == target);
+    const routed = (try frame.hitTestForInput(x, y)) orelse return error.NoRoutedHit;
+    std.debug.print("[iframe-test] routed-frame={d} tag={s} point=({d},{d})\n", .{
+        routed.frame.frameId(), @tagName(routed.element.getTag()), routed.client_x, routed.client_y,
+    });
+    try testing.expect(routed.frame == child);
+    try testing.expect(routed.element == target);
+    try testing.expectApproxEqAbs(cx, routed.client_x, 0.01);
+    try testing.expectApproxEqAbs(cy, routed.client_y, 0.01);
+
+    // Border and outside coordinates cannot enter the child context.
+    try testing.expect((try frame.inputHitInChild(host, host_rect.getLeft(), host_rect.getTop())) == null);
+    try testing.expect((try frame.inputHitInChild(host, host_rect.getRight() + 1, y)) == null);
+    try testing.expect(target.getAttributeSafe(comptime .wrap("data-clicked")) == null);
+    try dispatchPointerClick(frame, x, y);
+    const clicked = target.getAttributeSafe(comptime .wrap("data-clicked")) orelse return error.ChildClickNotDelivered;
+    std.debug.print("[iframe-test] child click callback={s}\n", .{clicked});
+    try testing.expectEqualStrings("yes", clicked);
 }
