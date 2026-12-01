@@ -55,6 +55,9 @@ _is_template_content: bool = false,
 // stale Rust style handles cannot alias a new document node.
 _stylo_frame_id: u32 = 0,
 _stylo_node_id: u32 = 0,
+// Core query handles use a separate, lazy identity, independent of style.
+_selector_frame_id: u32 = 0,
+_selector_node_id: u64 = 0,
 
 // Lookup for nodes that have a different owner document than frame.document
 pub const OwnerDocumentLookup = std.AutoHashMapUnmanaged(*Node, *Document);
