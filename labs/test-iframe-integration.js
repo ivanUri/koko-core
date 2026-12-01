@@ -89,6 +89,24 @@ const parentPage = '<!doctype html><html lang="vi"><meta charset="utf-8">' +
     document.body.appendChild(frame);
   }.toString() + ')(' + JSON.stringify(nonce) + ',' + JSON.stringify(successText) + ');</script></body></html>';
 
+// Offline test double only: returns JavaScript for the local callback fixture.
+// Does not load Google scripts, use tokens or perform real verification.
+function createLocalMockApi() {
+  return '(' + function () {
+    const container = document.querySelector('.g-recaptcha');
+    const button = document.createElement('button');
+    button.id = 'local-mock-confirm';
+    button.type = 'button';
+    button.textContent = 'Offline callback test';
+    button.addEventListener('click', event => {
+      if (!event.isTrusted) return;
+      window.onVerified();
+    });
+    container.appendChild(button);
+    window.onReady();
+  }.toString() + ')();';
+}
+
 const requests = [];
 const server = http.createServer((req, res) => {
   requests.push(req.url);
@@ -104,21 +122,7 @@ const server = http.createServer((req, res) => {
     if (mode === 'recaptcha') {
       body = fs.readFileSync(path.join(root, 'labs', 'api.js'));
     } else {
-      // Explicit offline test double: exercise the real page's callback and
-      // DOM state without a Google widget, token or network request.
-      body = '(' + function () {
-        const container = document.querySelector('.g-recaptcha');
-        const button = document.createElement('button');
-        button.id = 'local-mock-confirm';
-        button.type = 'button';
-        button.textContent = 'Offline callback test';
-        button.addEventListener('click', event => {
-          if (!event.isTrusted) return;
-          window.onVerified();
-        });
-        container.appendChild(button);
-        window.onReady();
-      }.toString() + ')();';
+      body = createLocalMockApi();
     }
   }
   if (req.method !== 'GET' || body === null) {
