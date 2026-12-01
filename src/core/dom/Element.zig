@@ -1685,6 +1685,7 @@ fn readLayoutCache(self: *Element, frame: *Frame) ?LayoutSize {
     if (frame._layout_cache_dom_version != frame.version) return null;
     const cached = frame._element_layout_cache.get(layoutCacheKey(self)) orelse return null;
     if (cached.version != frame.version) return null;
+    if (!frame._legacy_layout_revision.matches(cached.layout_revision)) return null;
     return .{ .width = cached.width, .height = cached.height };
 }
 
@@ -1697,6 +1698,7 @@ fn writeLayoutCache(self: *Element, frame: *Frame, size: LayoutSize) void {
         .width = size.width,
         .height = size.height,
         .version = frame.version,
+        .layout_revision = frame._legacy_layout_revision.value,
     };
 }
 
