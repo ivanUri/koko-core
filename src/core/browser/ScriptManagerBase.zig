@@ -1635,15 +1635,19 @@ pub const Script = struct {
         const State = struct {
             env: *js.Env,
             deadline_ms: u64,
-            cancel: std.atomic.Value(bool) = .init(false),
-            fired: std.atomic.Value(bool) = .init(false),
+            timeout_ms: u64,
+            mutex: std.Io.Mutex = .init,
+            condition: std.Io.Condition = .init,
+            cancel: bool = false,
+            fired: bool = false,
         };
 
         fn start(env: *js.Env, timeout_ms: u64) !ScriptEvalWatchdog {
             const state = try std.heap.c_allocator.create(State);
             state.* = .{
                 .env = env,
-                .deadline_ms = timeout_ms,
+                .deadline_ms = datetime.milliTimestamp(.monotonic) +| timeout_ms,
+                .timeout_ms = timeout_ms,
             };
             const thread = std.Thread.spawn(.{}, run, .{state}) catch |err| {
                 std.heap.c_allocator.destroy(state);
@@ -1653,16 +1657,25 @@ pub const Script = struct {
         }
 
         fn run(state: *State) void {
-            const step_ns: u64 = 50 * std.time.ns_per_ms;
-            var waited: u64 = 0;
-            while (waited < state.deadline_ms * std.time.ns_per_ms) {
-                if (state.cancel.load(.acquire)) return;
-                std.Io.sleep(@import("../../support/io.zig").get(), .fromNanoseconds(step_ns), .awake) catch {};
-                waited += step_ns;
+            const io = @import("../../support/io.zig").get();
+            {
+                state.mutex.lockUncancelable(io);
+                defer state.mutex.unlock(io);
+                while (!state.cancel) {
+                    const now = datetime.milliTimestamp(.monotonic);
+                    if (now >= state.deadline_ms) break;
+                    const remaining_ns = (state.deadline_ms - now) *| std.time.ns_per_ms;
+                    // Wake promptly on successful script completion. Recheck
+                    // the absolute deadline after a timeout or spurious wake.
+                    state.condition.waitTimeout(io, &state.mutex, .{ .duration = .{
+                        .raw = .fromNanoseconds(remaining_ns),
+                        .clock = .awake,
+                    } }) catch {};
+                }
+                if (state.cancel) return;
+                state.fired = true;
             }
-            if (state.cancel.load(.acquire)) return;
-            state.fired.store(true, .release);
-            log.warn(.js, "script eval watchdog terminate", .{ .ms = state.deadline_ms });
+            log.warn(.js, "script eval watchdog terminate", .{ .ms = state.timeout_ms });
             state.env.terminate();
         }
 
@@ -1670,15 +1683,20 @@ pub const Script = struct {
         fn stop(self: *ScriptEvalWatchdog) bool {
             var fired = false;
             if (self.state) |state| {
-                state.cancel.store(true, .release);
-                fired = state.fired.load(.acquire);
+                const io = @import("../../support/io.zig").get();
+                state.mutex.lockUncancelable(io);
+                state.cancel = true;
+                state.condition.signal(io);
+                state.mutex.unlock(io);
             }
             if (self.thread) |t| {
                 t.join();
             }
             if (self.state) |state| {
-                fired = fired or state.fired.load(.acquire);
-                state.env.cancelTerminate();
+                // The joined thread no longer accesses state or the isolate.
+                fired = state.fired;
+                // Do not clear another owner’s termination on a normal eval.
+                if (fired) state.env.cancelTerminate();
                 std.heap.c_allocator.destroy(state);
             }
             self.thread = null;
