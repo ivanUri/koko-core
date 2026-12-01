@@ -239,6 +239,7 @@ fn resolvedBoxSize(self: *const CSSStyleDeclaration, name: String, style_frame: 
 
     if (style_frame.layoutExtensionRequired(node)) return null;
     const geometry = style_frame.layoutGeometry(node) orelse return null;
+    if (style_frame._layout_projection_retry_pending) return null;
     const outer: f64 = if (axis_width) geometry.width else geometry.height;
     const edges: f64 = if (axis_width)
         @as(f64, geometry.border_left) + @as(f64, geometry.border_right) +
@@ -1309,4 +1310,8 @@ test "normalizePropertyValue: anchor() canonical order" {
         const result = try normalizePropertyValue(testing.arena_allocator, case[0], case[1]);
         try testing.expectEqual(case[2], result);
     }
+}
+
+test "WebApi: CSSOM resolved box dimensions" {
+    try testing.htmlRunner("css/resolved_box_size.html", .{});
 }
