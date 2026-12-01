@@ -21,6 +21,7 @@ mod parley_adapter;
 mod taffy_mapping;
 
 pub mod inline_layout;
+pub mod formatting_tree;
 
 // Experimental, measured-fragment projection; not part of live DOM geometry.
 pub mod inline_projection;
@@ -103,6 +104,7 @@ struct LayoutNodeContext {
     style: Style,
     text: Option<String>,
     text_style: parley_adapter::TextStyle,
+    formatting_kind: formatting_tree::Kind,
     children: Vec<NodeId>,
 }
 
@@ -254,6 +256,7 @@ impl Default for LayoutNodeContext {
             },
             text: None,
             text_style: parley_adapter::TextStyle::default(),
+            formatting_kind: formatting_tree::Kind::Unknown,
             children: Vec::new(),
         }
     }
@@ -455,6 +458,7 @@ pub struct LayoutSession {
     text_layout_context: LayoutContext,
     text_measure_cache: TextMeasureCache,
     handles: HashMap<u64, NodeId>,
+    formatting_revision: formatting_tree::Revision,
     next_handle: u64,
     batch_depth: u32,
     layout_ready: bool,
@@ -497,6 +501,7 @@ impl LayoutSession {
             text_layout_context: LayoutContext::new(),
             text_measure_cache: TextMeasureCache::new(),
             handles: HashMap::new(),
+            formatting_revision: formatting_tree::Revision::default(),
             next_handle: 1,
             batch_depth: 0,
             layout_ready: false,
@@ -517,6 +522,39 @@ impl LayoutSession {
 
     fn invalidate(&mut self) {
         self.layout_ready = false;
+        self.formatting_revision.invalidate();
+    }
+
+    /// Candidate formatting plan for an existing projected node. Uses
+    /// Taffy's actual child order rather than the projection skip cache.
+    /// NodeIds and revision are valid only within this LayoutSession.
+    /// The current geometry computation does not consume this plan yet.
+    pub fn formatting_plan(
+        &self,
+        handle: u64,
+    ) -> Result<(u64, formatting_tree::Plan<NodeId>), KokoLayoutStatus> {
+        let node = self.node(handle)?;
+        let parent_kind = self.tree.get_node_context(node)
+            .ok_or(KokoLayoutStatus::InternalError)?.formatting_kind;
+        let children = self.tree.children(node)
+            .map_err(|_| KokoLayoutStatus::InternalError)?;
+        let mut kinds = Vec::with_capacity(children.len());
+        for child in children {
+            let kind = self.tree.get_node_context(child)
+                .ok_or(KokoLayoutStatus::InternalError)?.formatting_kind;
+            kinds.push((child, kind));
+        }
+        Ok((self.formatting_revision.current(), formatting_tree::plan(parent_kind, &kinds)))
+    }
+
+    fn record_formatting_kind(&mut self, node: NodeId, kind: formatting_tree::Kind) {
+        if let Some(context) = self.tree.get_node_context_mut(node) {
+            if context.formatting_kind == kind {
+                return;
+            }
+            context.formatting_kind = kind;
+            self.invalidate();
+        }
     }
 
     fn node(&self, handle: u64) -> Result<NodeId, KokoLayoutStatus> {
@@ -987,7 +1025,7 @@ pub unsafe extern "C" fn koko_layout_session_reset(
         session.text_measure_cache.clear();
         session.next_handle = 1;
         session.batch_depth = 0;
-        session.layout_ready = false;
+        session.invalidate();
         KokoLayoutStatus::Ok
     })
 }
@@ -1048,6 +1086,14 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
             Ok(snapshot) => snapshot,
             Err(error) => return error,
         };
+        // Preserve the computed outer display even if the existing Taffy
+        // mapper does not yet support the associated formatting context.
+        // This metadata is not permission to publish unsupported geometry.
+        let kind = formatting_tree::Kind::from_computed(
+            snapshot.values.get("display").map(String::as_str).unwrap_or(""),
+            snapshot.values.get("position").map(String::as_str).unwrap_or(""),
+        );
+        session.record_formatting_kind(node, kind);
         let mapped = match taffy_mapping::LayoutStyle::from_computed(
             &snapshot,
             taffy_mapping::Viewport::new(viewport_width, viewport_height),
@@ -1160,11 +1206,13 @@ pub unsafe extern "C" fn koko_layout_node_set_text(
             Some(context) => context,
             None => return KokoLayoutStatus::InternalError,
         };
-        if context.text.as_deref() == Some(value) {
+        if context.text.as_deref() == Some(value)
+            && context.formatting_kind == formatting_tree::Kind::Text {
             session.text_skips = session.text_skips.wrapping_add(1);
             return KokoLayoutStatus::Ok;
         }
         context.text = Some(value.to_owned());
+        context.formatting_kind = formatting_tree::Kind::Text;
         session.text_updates = session.text_updates.wrapping_add(1);
         session.invalidate();
         KokoLayoutStatus::Ok
@@ -1664,6 +1712,46 @@ mod tests {
         );
         assert_eq!(count, nodes.len() as u64);
         geometry
+    }
+
+    #[test]
+    fn formatting_session_plans_follow_live_child_order_and_mutations() {
+        use formatting_tree::{Entry, Mode};
+        unsafe {
+            let session = koko_layout_session_new();
+            assert!(!session.is_null());
+            let root = styled_node(session, "block", "300px", "auto", &[]);
+            let block = styled_node(session, "block", "60px", "20px", &[]);
+            let text = koko_layout_node_new(session);
+            let content = b"ordinary text";
+            assert_eq!(
+                koko_layout_node_set_text(session, text, content.as_ptr(), content.len() as u64),
+                KokoLayoutStatus::Ok
+            );
+            let order = [text, block];
+            assert_eq!(
+                koko_layout_set_children(session, root, order.as_ptr(), order.len() as u64),
+                KokoLayoutStatus::Ok
+            );
+            let (revision, first) = (*session).formatting_plan(root).unwrap();
+            let text_node = (*session).node(text).unwrap();
+            let block_node = (*session).node(block).unwrap();
+            assert_eq!(first.mode, Mode::Block);
+            assert_eq!(first.entries, vec![
+                Entry::AnonymousInline(vec![text_node]), Entry::Box(block_node),
+            ]);
+
+            assert_eq!(koko_layout_node_free(session, block), KokoLayoutStatus::Ok);
+            let (next_revision, second) = (*session).formatting_plan(root).unwrap();
+            assert_ne!(revision, next_revision);
+            assert_eq!(second.mode, Mode::Inline);
+            assert_eq!(second.entries, vec![Entry::Box(text_node)]);
+
+            assert_eq!(koko_layout_session_reset(session), KokoLayoutStatus::Ok);
+            assert!((*session).formatting_plan(root).is_err());
+            assert_ne!((*session).formatting_revision.current(), next_revision);
+            koko_layout_session_free(session);
+        }
     }
 
     #[test]
