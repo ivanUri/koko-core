@@ -32,6 +32,72 @@ pub(super) struct ProjectedTree {
     pub atomic_nodes: HashSet<NodeId>,
 }
 
+// Opt-in read-only diagnostics. Never log DOM text, URLs, selectors or
+// geometry. Property names and opaque layout identities suffice to inspect
+// projection eligibility using local CSS fixtures.
+pub(super) fn diagnostics_enabled() -> bool {
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ENABLED.get_or_init(|| std::env::var("KOKO_LAYOUT_DIAGNOSTICS").as_deref() == Ok("1"))
+}
+
+pub(super) fn trace_style(
+    node: NodeId,
+    snapshot: &PropertySnapshot,
+    kind: formatting_tree::Kind,
+    accepted: bool,
+    stage: &str,
+) {
+    if !diagnostics_enabled() { return; }
+    if !matches!(kind, formatting_tree::Kind::Block | formatting_tree::Kind::AtomicInline) {
+        return;
+    }
+    let mut issues = Vec::new();
+    let mut check = |name: &str, ok: bool| {
+        if !ok {
+            issues.push(format!("{}:{}", name,
+                if prop(snapshot, name).is_some() { "unsupported" } else { "missing" }));
+        }
+    };
+    for (name, expected) in [
+        ("position", "static"), ("float", "none"),
+        ("writing-mode", "horizontal-tb"), ("direction", "ltr"),
+        ("overflow-x", "visible"), ("overflow-y", "visible"),
+        ("max-width", "none"), ("max-height", "none"),
+    ] {
+        check(name, prop(snapshot, name) == Some(expected));
+    }
+    for name in ["min-width", "min-height"] {
+        check(name, matches!(prop(snapshot, name), Some("auto" | "0px" | "0")));
+    }
+    check("width", px(snapshot, "width").is_some());
+    check("box-sizing", matches!(prop(snapshot, "box-sizing"), Some("content-box" | "border-box")));
+    for side in ["left", "right"] {
+        for name in [format!("padding-{side}"), format!("border-{side}-width")] {
+            check(&name, px(snapshot, &name).is_some());
+        }
+    }
+    if kind == formatting_tree::Kind::Block {
+        check("height", prop(snapshot, "height") == Some("auto"));
+        check("text-align", matches!(prop(snapshot, "text-align"), Some("start" | "left")));
+        check("white-space", matches!(prop(snapshot, "white-space"), Some("normal" | "nowrap")));
+        check("line-height", px(snapshot, "line-height").is_some());
+    } else {
+        check("height", px(snapshot, "height").is_some());
+        check("vertical-align", matches!(prop(snapshot, "vertical-align"), Some("top" | "bottom")));
+        for side in ["top", "bottom"] {
+            for name in [format!("padding-{side}"), format!("border-{side}-width")] {
+                check(&name, px(snapshot, &name).is_some());
+            }
+        }
+        for side in ["top", "right", "bottom", "left"] {
+            let name = format!("margin-{side}");
+            check(&name, px(snapshot, &name).is_some());
+        }
+    }
+    eprintln!("[koko-layout-diag] stage={} node={:?} kind={:?} accepted={} issues={}",
+        stage, node, kind, accepted, if issues.is_empty() { "none".to_owned() } else { issues.join(",") });
+}
+
 fn prop<'a>(snapshot: &'a PropertySnapshot, name: &str) -> Option<&'a str> {
     snapshot.values.get(name).map(|s| s.trim())
 }
@@ -153,23 +219,47 @@ pub(super) fn build(
             ancestor = next;
             remaining -= 1;
         }
-        if ancestor != root { continue; }
+        if ancestor != root {
+            if diagnostics_enabled() {
+                eprintln!("[koko-layout-diag] stage=context node={:?} result=rejected reason=unsupported_ancestry", node);
+            }
+            continue;
+        }
         let children = source.children(node).map_err(|_| ())?;
         if children.is_empty() { continue; }
 
         let mut boxes = Vec::with_capacity(children.len());
         for &child in &children {
-            let Some(context) = source.get_node_context(child) else { break; };
+            let Some(context) = source.get_node_context(child) else {
+                if diagnostics_enabled() {
+                    eprintln!("[koko-layout-diag] stage=context node={:?} result=rejected reason=missing_child_context", node);
+                }
+                break;
+            };
             if context.formatting_kind != formatting_tree::Kind::AtomicInline
                 || context.text.is_some() || !source.children(child).map_err(|_| ())?.is_empty() {
+                if diagnostics_enabled() {
+                    eprintln!("[koko-layout-diag] stage=context node={:?} result=rejected reason=unsupported_child_kind_or_content kind={:?}", node, context.formatting_kind);
+                }
                 break;
             }
-            let Some(atomic) = context.inline_atomic.as_ref() else { break; };
+            let Some(atomic) = context.inline_atomic.as_ref() else {
+                if diagnostics_enabled() {
+                    eprintln!("[koko-layout-diag] stage=context node={:?} result=rejected reason=child_candidate_absent child={:?}", node, child);
+                }
+                break;
+            };
             boxes.push((child, atomic.clone()));
         }
         if boxes.len() == children.len() {
+            if diagnostics_enabled() {
+                eprintln!("[koko-layout-diag] stage=context node={:?} result=accepted children={}", node, boxes.len());
+            }
             groups.push((node, parent.clone(), boxes));
         }
+    }
+    if diagnostics_enabled() {
+        eprintln!("[koko-layout-diag] stage=projection groups={}", groups.len());
     }
     if groups.is_empty() { return Ok(None); }
 
