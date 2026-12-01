@@ -155,7 +155,24 @@ test "ActionResolver: ordinary nested iframe button and native checkbox" {
     try std.testing.expect(geometry.root.left > geometry.local.left);
     try std.testing.expect(geometry.root.top > geometry.local.top);
 
+    // Ordinary local fixture: the child click schedules a message; the
+    // parent changes its DOM in a later task, not in the input dispatch.
+    try evalFixture(frame,
+        \\window.addEventListener('message', e => {
+        \\  if (e.origin !== location.origin || e.data !== 'local-action-complete') return;
+        \\  document.body.setAttribute('data-action-result', 'received');
+        \\});
+    );
+    try evalFixture(target.frame,
+        \\document.getElementById('action-button').addEventListener('click', () => {
+        \\  setTimeout(() => window.top.postMessage('local-action-complete', location.origin), 10);
+        \\});
+    );
     try click(frame, button, opts);
+    try runner.settleAfterAction(500);
+    // Read the actual live DOM through the existing selector API; do not
+    // inject a success marker or evaluate a polling predicate.
+    try std.testing.expect((try SelectorEngine.querySelector(frame, "body[data-action-result=received]", .{}, std.testing.allocator)) != null);
     try runner.waitForScript(
         \\document.getElementById('action-outer').contentDocument
         \\  .getElementById('action-inner').contentDocument
