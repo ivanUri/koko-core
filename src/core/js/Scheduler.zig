@@ -30,7 +30,14 @@ const Queue = std.PriorityQueue(Task, void, struct {
 
 const Scheduler = @This();
 
+// Keep ordinary priority preference, but yield to ready lower bands under
+// sustained load. Parser-only turns still never admit timer tasks.
+const max_priority_burst: u8 = 8;
+const max_queue_drain: u32 = 64;
+
 _sequence: u64,
+high_burst: u8 = 0,
+timer_burst: u8 = 0,
 allocator: std.mem.Allocator,
 /// Bumped by `reset`/`deinit` so an in-flight `run`/`runOne` stops after the
 /// current callback instead of peeking a freed PriorityQueue (about:blank
@@ -63,6 +70,8 @@ pub fn deinit(self: *Scheduler) void {
 
 pub fn reset(self: *Scheduler) void {
     self._generation +%= 1;
+    self.high_burst = 0;
+    self.timer_burst = 0;
     finalizeTasks(&self.low_priority);
     finalizeTasks(&self.high_priority);
     finalizeTasks(&self.timers);
@@ -153,16 +162,56 @@ pub fn runNonTimerTasks(self: *Scheduler) !void {
     try self.runQueue(&self.low_priority, now, gen);
 }
 
-/// Run at most one ready task (high priority first). Used for knitsail timer milestones.
+/// Run at most one ready task. Prefer high priority but allow ready timers
+/// and low-priority tasks to make progress when producers continually refill
+/// a higher band. FIFO order inside each queue is unchanged.
 pub fn runOne(self: *Scheduler) !bool {
     const gen = self._generation;
     const now = milliTimestamp(.monotonic);
-    if (try self.runOneFromQueue(&self.high_priority, now, gen)) return true;
-    if (self._generation != gen) return false;
-    if (try self.runOneFromQueue(&self.timers, now, gen)) return true;
-    if (self._generation != gen) return false;
-    if (try self.runOneFromQueue(&self.low_priority, now, gen)) return true;
-    return false;
+    const high_ready = queueHasReadyTask(&self.high_priority, now);
+    const timer_ready = queueHasReadyTask(&self.timers, now);
+    const low_ready = queueHasReadyTask(&self.low_priority, now);
+
+    // Only accumulate starvation debt while a lower band is actually ready.
+    if (!timer_ready and !low_ready) self.high_burst = 0;
+    if (!low_ready) self.timer_burst = 0;
+
+    const band: enum { high, timer, low } =
+        if (low_ready and (self.timer_burst >= max_priority_burst or
+            (self.high_burst >= max_priority_burst and !timer_ready)))
+            .low
+        else if (timer_ready and self.high_burst >= max_priority_burst)
+            .timer
+        else if (high_ready)
+            .high
+        else if (timer_ready)
+            .timer
+        else if (low_ready)
+            .low
+        else
+            return false;
+
+    const queue = switch (band) {
+        .high => &self.high_priority,
+        .timer => &self.timers,
+        .low => &self.low_priority,
+    };
+    const ran = try self.runOneFromQueue(queue, now, gen);
+    if (!ran or self._generation != gen) return false;
+    switch (band) {
+        .high => {
+            if (timer_ready or low_ready) self.high_burst = @min(self.high_burst + 1, max_priority_burst);
+        },
+        .timer => {
+            self.high_burst = 0;
+            if (low_ready) self.timer_burst = @min(self.timer_burst + 1, max_priority_burst);
+        },
+        .low => {
+            self.high_burst = 0;
+            self.timer_burst = 0;
+        },
+    }
+    return true;
 }
 
 pub fn runOneNonTimerTask(self: *Scheduler) !bool {
@@ -214,7 +263,10 @@ fn msToNextInQueue(queue: *Queue) ?u64 {
 
 fn runQueue(self: *Scheduler, queue: *Queue, now: u64, gen: u64) !void {
     _ = now;
-    while (self._generation == gen) {
+    var count: u32 = 0;
+    while (self._generation == gen and count < max_queue_drain) : (count += 1) {
+        // Bound a single drain so a self-replenishing producer cannot hold
+        // the host turn indefinitely or prevent the next priority band running.
         // A callback may enqueue a zero-delay task while this queue is being
         // drained. Re-read monotonic time so a task added after the initial
         // snapshot is not stranded until a later host turn (notably deferred
@@ -325,4 +377,62 @@ test "Scheduler: parser turns run non-timer task sources" {
 
     try scheduler.run();
     try std.testing.expect(state.timer_ran);
+}
+
+test "Scheduler: ready lower bands progress under high backlog" {
+    var scheduler = Scheduler.init(std.testing.allocator);
+    defer scheduler.deinit();
+
+    const Counter = struct {
+        value: usize = 0,
+        fn run(ctx: *anyopaque) !?u32 {
+            const self: *@This() = @ptrCast(@alignCast(ctx));
+            self.value += 1;
+            return null;
+        }
+    };
+    var high = Counter{};
+    var timer = Counter{};
+    var low = Counter{};
+    for (0..100) |_| try scheduler.add(&high, Counter.run, 0, .{});
+    for (0..10) |_| try scheduler.add(&timer, Counter.run, 0, .{ .source = .timer });
+    try scheduler.add(&low, Counter.run, 0, .{ .low_priority = true });
+
+    for (0..max_priority_burst) |_| try std.testing.expect(try scheduler.runOne());
+    try std.testing.expectEqual(@as(usize, max_priority_burst), high.value);
+    try std.testing.expectEqual(@as(usize, 0), timer.value);
+    try std.testing.expect(try scheduler.runOne());
+    try std.testing.expectEqual(@as(usize, 1), timer.value);
+
+    for (0..80) |_| {
+        if (low.value != 0) break;
+        try std.testing.expect(try scheduler.runOne());
+    }
+    try std.testing.expectEqual(@as(usize, 1), low.value);
+    try std.testing.expect(high.value < 100);
+}
+
+test "Scheduler: bulk drain yields with more ready high tasks" {
+    var scheduler = Scheduler.init(std.testing.allocator);
+    defer scheduler.deinit();
+
+    const Counter = struct {
+        value: usize = 0,
+        fn run(ctx: *anyopaque) !?u32 {
+            const self: *@This() = @ptrCast(@alignCast(ctx));
+            self.value += 1;
+            return null;
+        }
+    };
+    var high = Counter{};
+    var timer = Counter{};
+    for (0..max_queue_drain + 1) |_| try scheduler.add(&high, Counter.run, 0, .{});
+    try scheduler.add(&timer, Counter.run, 0, .{ .source = .timer });
+    try scheduler.run();
+    try std.testing.expectEqual(@as(usize, max_queue_drain), high.value);
+    try std.testing.expectEqual(@as(usize, 1), timer.value);
+    try std.testing.expect(scheduler.hasReadyTasks());
+    try scheduler.run();
+    try std.testing.expectEqual(@as(usize, max_queue_drain + 1), high.value);
+    try std.testing.expect(!scheduler.hasReadyTasks());
 }
