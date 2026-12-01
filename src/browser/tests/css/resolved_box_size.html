@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+html,body { margin:0; padding:0 }
+#container { width:280px; height:100px }
+#percent { width:50%; height:40%; padding:3px; border:2px solid black }
+#border { box-sizing:border-box; width:100px; height:40px; padding:3px; border:2px solid black }
+#auto { width:120px }
+#row { display:flex; width:200px; height:50px; gap:5px }
+#row > div { flex:0 0 70px; height:20px }
+#hidden { display:none; width:60px; height:40px }
+</style>
+<body id="pending">
+<div id="container"><div id="percent"></div></div>
+<div id="border"></div>
+<div id="auto"><div id="child" style="height:20px"></div></div>
+<div id="row"><div id="item"></div><div></div></div>
+<div id="hidden"></div>
+<output id="status" hidden></output>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.getElementById("status").textContent),
+};
+try {
+  const el = id => document.getElementById(id);
+  const expect = (id, property, expected) => {
+    const actual = getComputedStyle(el(id)).getPropertyValue(property);
+    if (actual !== expected) throw new Error(id + "." + property + ": expected " + expected + ", got " + actual);
+  };
+  expect("percent","width","140px");
+  expect("percent","height","40px");
+  expect("border","width","100px");
+  expect("border","height","40px");
+  expect("auto","height","20px");
+  expect("item","width","70px");
+  expect("hidden","width","60px");
+  expect("hidden","height","40px");
+  el("child").style.height = "45px";
+  expect("auto","height","45px");
+  el("container").style.width = "200px";
+  expect("percent","width","100px");
+  document.body.id = "pass";
+} catch (error) {
+  const elStatus = document.getElementById("status");
+  elStatus.textContent = String(error);
+  document.body.id = "fail";
+}
+</script>
