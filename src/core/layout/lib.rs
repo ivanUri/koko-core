@@ -1136,6 +1136,7 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
         ) {
             Ok(mapped) => mapped,
             Err(error) => {
+                inline_live::trace_style(node, &snapshot, kind, false, "style_mapper");
                 session.record_inline_candidate(node, None, None);
                 return mapping_status(error);
             }
@@ -1143,16 +1144,19 @@ pub unsafe extern "C" fn koko_layout_node_set_computed_style(
         let style = match to_taffy_style(mapped) {
             Ok(style) => style,
             Err(error) => {
+                inline_live::trace_style(node, &snapshot, kind, false, "taffy_mapper");
                 session.record_inline_candidate(node, None, None);
                 return error;
             }
         };
         if atomic_candidate {
             let atomic = inline_live::atomic(&snapshot, style);
+            inline_live::trace_style(node, &snapshot, kind, atomic.is_some(), "atomic_candidate");
             session.record_inline_candidate(node, None, atomic);
             return KokoLayoutStatus::Unsupported;
         }
         let parent = inline_live::parent(&snapshot, kind);
+        inline_live::trace_style(node, &snapshot, kind, parent.is_some(), "parent_candidate");
         session.record_inline_candidate(node, parent, None);
         let next_text_style = text_style_from_snapshot(&snapshot);
         let unchanged = session
@@ -1525,6 +1529,10 @@ pub unsafe extern "C" fn koko_layout_compute(
             return KokoLayoutStatus::InternalError;
         }
         session.layout_ready = true;
+        if inline_live::diagnostics_enabled() {
+            eprintln!("[koko-layout-diag] stage=compute result=committed inline_boxes={}",
+                session.inline_tree.as_ref().map_or(0, |tree| tree.atomic_nodes.len()));
+        }
         KokoLayoutStatus::Ok
     })
 }
