@@ -92,6 +92,8 @@ extern fn koko_layout_compute(
     viewport_width: f32,
     viewport_height: f32,
 ) StatusCode;
+extern fn koko_layout_has_inline_box(session: ?*const CSession, node: u64) u8;
+extern fn koko_layout_clear_inline_candidate(session: ?*CSession, node: u64) StatusCode;
 extern fn koko_layout_snapshot_batch(
     session: ?*const CSession,
     nodes: [*c]const u64,
@@ -323,6 +325,18 @@ pub const LayoutEngine = struct {
         if (!self.alive or node == 0) return .invalid_argument;
         const pointer: [*c]const u8 = if (text.len == 0) null else text.ptr;
         return Status.fromCode(koko_layout_node_set_text(self.session, node, pointer, text.len));
+    }
+
+    /// True only for a node participating in a committed inline formatting
+    /// context in the most recent successful layout computation.
+    pub fn hasInlineBox(self: *const LayoutEngine, node: u64) bool {
+        if (!self.alive or node == 0) return false;
+        return koko_layout_has_inline_box(self.session, node) != 0;
+    }
+
+    pub fn clearInlineCandidate(self: *LayoutEngine, node: u64) Status {
+        if (!self.alive or node == 0) return .invalid_argument;
+        return Status.fromCode(koko_layout_clear_inline_candidate(self.session, node));
     }
 
     pub fn snapshot(self: *const LayoutEngine, nodes: []const u64, output: []Geometry) Status {
