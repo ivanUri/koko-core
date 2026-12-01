@@ -1,11 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
-// Native Koko Core iframe-routing fixture.
-//
-// This loads the checked-in labs/iframe.html snapshot locally and verifies
-// that a native coordinate click reaches the child document. It deliberately
-// does not submit, solve, or claim verification for a real CAPTCHA.
+// Replay the existing offline HTML fixture without changing its source.
+// Tests local event delivery only, never CAPTCHA verification.
 const http = require('node:http');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
@@ -16,80 +13,45 @@ const root = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 const runId = randomBytes(12).toString('hex');
 const started = Date.now();
+const sequence = 'pointerdown,mousedown,pointerup,mouseup,click';
 
-function log(stage, details = {}) {
-  console.log('[' + new Date().toISOString() + ' +' + (Date.now() - started) + 'ms] [' + stage + '] ' + JSON.stringify(details));
-}
-
-function requireOk(condition, message) {
+function check(condition, message) {
   if (!condition) throw new Error(message);
 }
-
-function option(prefix, fallback) {
-  const value = args.find(arg => arg.startsWith(prefix));
-  return value ? value.slice(prefix.length) : fallback;
+function log(stage, data) {
+  console.log('[' + stage + ' +' + (Date.now() - started) + 'ms] ' + JSON.stringify(data));
 }
 
-const iframeSource = fs.readFileSync(path.join(root, 'labs', 'iframe.html'), 'utf8');
-const parentSource = fs.readFileSync(path.join(root, 'labs', 'iframe-click.html'), 'utf8');
-const iframeProbe = '<script>' +
-  '(' + function (id) {
-    const expected = ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'];
-    const events = [];
-    function report(kind, extra) {
-      parent.postMessage({ kind, id, ...extra }, location.origin);
-    }
-    for (const type of expected) {
-      document.addEventListener(type, event => {
-        events.push({ type: event.type, trusted: event.isTrusted === true });
-        if (type !== 'click') return;
-        report('iframe-snapshot-click', {
-          events,
-          insideDocument: event.view === window,
-          targetTag: event.target?.tagName || '',
-          targetId: event.target?.id || '',
-        });
-      }, true);
-    }
-    function reportReady() {
-      report('iframe-snapshot-ready', {
-        hasAnchor: !!document.getElementById('recaptcha-anchor'),
-      });
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reportReady, { once: true });
-    else reportReady();
-  }.toString() + ')(' + JSON.stringify(runId) + ');</script>';
-// Keep the checked-in snapshot as the source document. The probe is test-only
-// instrumentation in the HTTP response and is not written back to the file.
-const iframeHtml = Buffer.from(iframeSource.replace(/<body>/i, '<body>' + iframeProbe));
-const appCss = fs.readFileSync(path.join(root, 'labs', 'app.css'));
-const server = http.createServer((request, response) => {
+// Only serve these checked-in local files, byte for byte.
+// No injection, source substitutions, mock or external proxy.
+const routes = new Map([
+  ['/', ['iframe-click.html', 'text/html; charset=utf-8']],
+  ['/iframe-click.html', ['iframe-click.html', 'text/html; charset=utf-8']],
+  ['/iframe.html', ['iframe.html', 'text/html; charset=utf-8']],
+  ['/app.css', ['app.css', 'text/css; charset=utf-8']],
+]);
+const requests = new Set();
+const server = http.createServer((req, res) => {
+  const route = routes.get(req.url);
+  if (req.method !== 'GET' || !route) {
+    res.writeHead(404);
+    return res.end();
+  }
   let body;
-  let contentType = 'text/html; charset=utf-8';
-  if (request.method !== 'GET') {
-    response.writeHead(405);
-    return response.end();
+  try {
+    body = fs.readFileSync(path.join(root, 'labs', route[0]));
+  } catch (error) {
+    res.writeHead(500);
+    return res.end();
   }
-  if (request.url === '/') body = parentSource.replaceAll('__KOKO_RUN_ID_VALUE__', runId);
-  else if (request.url === '/iframe.html') body = iframeHtml;
-  else if (request.url === '/app.css') {
-    body = appCss;
-    contentType = 'text/css; charset=utf-8';
-  }
-  if (body === undefined) {
-    response.writeHead(404);
-    return response.end();
-  }
-  if (typeof body === 'string') body = Buffer.from(body, 'utf8');
-  response.writeHead(200, {
-    'Cache-Control': 'no-store',
-    'Content-Type': contentType,
+  requests.add(req.url);
+  res.writeHead(200, {
+    'Content-Type': route[1],
     'Content-Length': body.length,
-    // Keep the fixture local and deterministic. The snapshot's inline script
-    // is allowed to parse, but no network resource is needed for this test.
-    'Content-Security-Policy': "default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' data:; font-src 'self' data:; img-src 'self' data:; frame-src 'self'",
+    'Cache-Control': 'no-store',
+    'Content-Security-Policy': "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' data:; font-src 'self' data:; img-src 'self' data:; frame-src 'self'; connect-src 'none'; form-action 'none'",
   });
-  response.end(body);
+  res.end(body);
 });
 
 function listen() {
@@ -99,103 +61,95 @@ function listen() {
   });
 }
 
-function runCore(bin, command, logFile) {
+function runCore(bin, command) {
   return new Promise((resolve, reject) => {
     log('core.spawn', { bin, command });
-    const child = spawn(bin, command, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
-    let output = '';
-    const timeout = setTimeout(() => child.kill('SIGKILL'), 45000);
-    for (const stream of [child.stdout, child.stderr]) {
-      stream.on('data', chunk => {
-        const text = chunk.toString();
-        output += text;
-        process.stderr.write(text);
-      });
-    }
-    child.once('error', error => {
-      clearTimeout(timeout);
+    const proc = spawn(bin, command, { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      proc.kill('SIGKILL');
+    }, 45000);
+    proc.once('error', error => {
+      clearTimeout(timer);
       reject(error);
     });
-    child.once('close', (code, signal) => {
-      clearTimeout(timeout);
-      fs.writeFileSync(logFile, output, 'utf8');
-      resolve({ code, signal });
+    proc.once('close', (code, signal) => {
+      clearTimeout(timer);
+      resolve({ code, signal, timedOut });
     });
   });
 }
 
+function attrs(tag) {
+  const values = new Map();
+  for (const m of tag.replace(/^<[\w-]+/, '').replace(/>$/, '').matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+    values.set(m[1].toLowerCase(), m[2] ?? m[3] ?? m[4] ?? '');
+  }
+  return values;
+}
+
 async function main() {
   if (args.includes('--help')) {
-    console.log('Usage: node labs/test-iframe-snapshot-click.js [--bin=/absolute/path/to/koko]');
+    console.log('Usage: node labs/test-iframe-snapshot-click.js [--bin=/path/to/koko]');
     return;
   }
-  for (const arg of args) {
-    requireOk(arg.startsWith('--bin=') || arg === '--help', 'Unsupported option: ' + arg);
-  }
-  requireOk(fs.existsSync(path.join(root, 'labs', 'iframe.html')), 'Missing labs/iframe.html');
-  requireOk(fs.existsSync(path.join(root, 'labs', 'app.css')), 'Missing labs/app.css');
-  requireOk(fs.existsSync(path.join(root, 'labs', 'iframe-click.html')), 'Missing labs/iframe-click.html');
-  const bin = path.resolve(option('--bin=', process.env.KOKO_BIN || 'zig-out/bin/koko'));
-  requireOk(fs.existsSync(bin), 'Koko executable not found: ' + bin);
-
-  const artifacts = path.join(root, 'artifacts', 'iframe-snapshot-click-' + runId);
-  fs.mkdirSync(artifacts, { recursive: true });
-  const dump = path.join(artifacts, 'final.html');
-  const logFile = path.join(artifacts, 'core.log');
+  for (const arg of args) check(arg.startsWith('--bin=') && arg.length > 6, 'Unsupported option: ' + arg);
+  for (const [name] of routes.values()) check(fs.existsSync(path.join(root, 'labs', name)), 'Missing labs/' + name);
+  const bin = path.resolve(root, args.find(a => a.startsWith('--bin='))?.slice(6) || process.env.KOKO_BIN || 'zig-out/bin/koko');
+  check(fs.existsSync(bin), 'Core executable missing: ' + bin);
+  const dir = path.join(root, 'artifacts', 'iframe-snapshot-click-' + runId);
+  fs.mkdirSync(dir, { recursive: true });
+  const dump = path.join(dir, 'final.html');
 
   try {
     const port = await listen();
-    const url = 'http://127.0.0.1:' + port + '/';
-    log('fixture.ready', { url, source: 'labs/iframe.html', artifacts });
+    const url = 'http://127.0.0.1:' + port + '/iframe-click.html';
+    // Read-only observation of the page's existing local event report.
+    // Does not assign state, call callbacks or verify any challenge.
     const predicate = '(() => {' +
       'const s=document.getElementById("status");' +
       'return !!s && s.getAttribute("data-state")==="clicked" && ' +
-      's.getAttribute("data-run")===' + JSON.stringify(runId) + ' && ' +
-      's.getAttribute("data-events")==="pointerdown,mousedown,pointerup,mouseup,click" && ' +
+      's.getAttribute("data-events")===' + JSON.stringify(sequence) + ' && ' +
       's.getAttribute("data-target-reached")==="true";' +
       '})()';
-    const result = await runCore(bin, [
+    const exit = await runCore(bin, [
       'fetch', '--wait-until', 'load', '--wait-ms', '10000',
       '--wait-selector', '#captcha-frame', '--click-selector', '#captcha-frame',
       '--click-offset-x', '20', '--click-offset-y', '38',
-      '--wait-script', predicate, '--dump-html-file', dump,
+      '--wait-script', predicate, '--with-frames', '--dump-html-file', dump,
       '--terminate-ms', '30000', url,
-    ], logFile);
-    requireOk(result.code === 0 && !result.signal, 'Core did not complete successfully; inspect ' + logFile);
-    requireOk(fs.existsSync(dump), 'Final DOM snapshot missing: ' + dump);
-    // Preserve the Core's parent DOM exactly as returned. The copied child
-    // source is a replay fixture, not a captured runtime checkbox state.
+    ]);
+    log('core.exit', exit);
+    check(exit.code === 0 && !exit.signal && !exit.timedOut, 'Core did not complete the local click test');
+    check(requests.has('/iframe-click.html') && requests.has('/iframe.html'), 'Parent or child document was not requested');
+    check(fs.existsSync(dump), 'Missing Core HTML export');
+
+    // Inspect the actual Core export; never overwrite it or construct HTML.
     const html = fs.readFileSync(dump, 'utf8');
-    requireOk(/data-state="clicked"/.test(html), 'Final DOM does not prove iframe click delivery');
-    requireOk(/data-events="pointerdown,mousedown,pointerup,mouseup,click"/.test(html), 'Final DOM has incomplete native event trace');
-    requireOk(/data-target-reached="true"/.test(html), 'Final DOM does not prove the click was delivered inside the iframe document');
-    const clickResult = path.join(artifacts, 'click-result.html');
-    fs.copyFileSync(dump, clickResult);
-    fs.copyFileSync(path.join(root, 'labs', 'iframe.html'), path.join(artifacts, 'iframe-source.html'));
-    fs.writeFileSync(path.join(artifacts, 'iframe.html'), iframeHtml);
-    fs.copyFileSync(path.join(root, 'labs', 'app.css'), path.join(artifacts, 'app.css'));
-    // Write a separate reusable fixture, never reset the recorded result.
-    const replay = path.join(artifacts, 'replay.html');
-    fs.writeFileSync(replay, parentSource.replaceAll('__KOKO_RUN_ID_VALUE__', runId), 'utf8');
+    const status = [...html.matchAll(/<output\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.get('id') === 'status');
+    check(status && status.get('data-state') === 'clicked' &&
+      status.get('data-events') === sequence && status.get('data-target-reached') === 'true',
+      'Export does not prove local iframe event delivery');
+    const childStatus = [...html.matchAll(/<div\b[^>]*>/gi)].map(m => attrs(m[0])).find(a => a.get('id') === 'lab-click-status');
+    check(childStatus, 'Export is missing the existing child event report');
+    const target = childStatus.get('data-target');
     log('summary', {
       result: 'PASS',
-      scope: 'NATIVE_IFRAME_CLICK_ROUTING_ONLY',
+      scope: 'OFFLINE_IFRAME_EVENT_DELIVERY_ONLY',
+      childReportedTarget: target || null,
       captchaVerification: false,
-      source: 'labs/iframe.html',
       finalHtml: dump,
-      clickResult,
-      replayHtml: replay,
-      exportedIframeSource: path.join(artifacts, 'iframe.html'),
-      childRuntimeStateCaptured: false,
-      coreLog: logFile,
     });
+  } catch (error) {
+    log('summary', { result: 'FAIL', reason: error.message, finalHtml: fs.existsSync(dump) ? dump : null });
+    process.exitCode = 1;
   } finally {
     server.closeAllConnections?.();
     await new Promise(resolve => server.close(resolve));
   }
 }
-
 main().catch(error => {
-  log('summary', { result: 'FAIL', reason: error.message, stack: error.stack });
+  log('summary', { result: 'FAIL', reason: error.message });
   process.exitCode = 1;
 });
