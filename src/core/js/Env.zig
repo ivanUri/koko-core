@@ -1595,17 +1595,20 @@ const PrivateSymbols = struct {
 
     child_nodes: Private,
     children: Private,
+    options: Private,
 
     fn init(isolate: *v8.Isolate) PrivateSymbols {
         return .{
             .child_nodes = Private.init(isolate, "child_nodes"),
             .children = Private.init(isolate, "children"),
+            .options = Private.init(isolate, "options"),
         };
     }
 
     fn deinit(self: *PrivateSymbols) void {
         self.child_nodes.deinit();
         self.children.deinit();
+        self.options.deinit();
     }
 };
 
