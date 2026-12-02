@@ -35,31 +35,59 @@ jobs:
     needs: format
     # V8 14 requires a macOS 15+ SDK. macos-14 images can expose only SDK 14.x.
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       KOKO_DISABLE_TELEMETRY: "true"
       TEST_FAIL_FIRST: "true"
+      V8_ARCHIVE: ${{ github.workspace }}/.ci-v8/profile/obj/zig/libc_v8.a
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: mlugg/setup-zig@v2
         with:
           version: 0.16.0
+          cache-size-limit: 4096
           cache-key: ${{ hashFiles('build.zig', 'build.zig.zon', 'vendor/**') }}
       - name: Prepare Zig cache directories
         run: mkdir -p .zig-cache/tmp .koko-cache
-      - uses: actions/cache@v4
+      - name: Resolve V8 ABI cache key
+        id: v8-key
+        shell: bash
+        run: echo "key=$(bash scripts/ci-v8-cache.sh key)" >> "$GITHUB_OUTPUT"
+      - name: Restore exact V8 archive
+        id: v8-cache
+        uses: actions/cache/restore@v4
         with:
-          path: |
-            .koko-cache
-          key: koko-macos-15-arm64-v8-${{ hashFiles('build.zig', 'build.zig.zon', 'vendor/**') }}
-          restore-keys: |
-            koko-macos-15-arm64-v8-
+          path: .ci-v8/profile
+          key: ${{ steps.v8-key.outputs.key }}
+      - name: Build V8 archive on cache miss
+        if: steps.v8-cache.outputs.cache-hit != 'true'
+        run: bash scripts/ci-v8-cache.sh build
+      - name: Verify V8 ABI and archive checksum
+        run: bash scripts/ci-v8-cache.sh verify
+      # Save before compiling Koko, so later source/test failures do not
+      # discard a successful expensive V8 build.
+      - name: Save verified V8 archive
+        if: steps.v8-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .ci-v8/profile
+          key: ${{ steps.v8-key.outputs.key }}
       - name: Compile check
-        run: zig build check
+        run: >-
+          zig build check -Doptimize=Debug -Ddeps-optimize=Debug
+          -Dprebuilt_v8_path="$V8_ARCHIVE" -Dstrict-prebuilt-v8=true
+          -Dv8_enable_pointer_compression=true -Dv8_missing_shims=false
       - name: Run deterministic tests
-        run: zig build test
+        run: >-
+          zig build test -Doptimize=Debug -Ddeps-optimize=Debug
+          -Dprebuilt_v8_path="$V8_ARCHIVE" -Dstrict-prebuilt-v8=true
+          -Dv8_enable_pointer_compression=true -Dv8_missing_shims=false
 
   benchmark-unit-tests:
     name: Benchmark unit tests (Node 22)

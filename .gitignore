@@ -57,3 +57,5 @@ browser/profiles/assets/*session-cookies*
 .koko-user-data/
 dist/
 
+# Verified CI-only native V8 archive
+/.ci-v8/
