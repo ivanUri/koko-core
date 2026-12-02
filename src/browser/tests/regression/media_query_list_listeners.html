@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const list = matchMedia("(min-width: 1px)");
+  let calls = 0, propertyCalls = 0;
+  const cb = function (event) {
+    if (event.type !== "change" || event.target !== list) throw Error("event identity");
+    calls++;
+  };
+  list.addListener(cb);
+  list.addEventListener("change", cb);
+  list.onchange = () => propertyCalls++;
+  list.dispatchEvent(new Event("change"));
+  if (calls !== 1 || propertyCalls !== 1) throw Error("listener or deduplication");
+  list.removeListener(cb);
+  list.dispatchEvent(new Event("change"));
+  if (calls !== 1 || propertyCalls !== 2) throw Error("legacy remove");
+  list.addListener(cb);
+  list.removeEventListener("change", cb);
+  list.onchange = null;
+  list.dispatchEvent(new Event("change"));
+  if (calls !== 1 || propertyCalls !== 2) throw Error("modern remove");
+  document.body.id = "pass";
+} catch (e) { document.body.textContent = String(e); document.body.id = "fail"; }
+</script>

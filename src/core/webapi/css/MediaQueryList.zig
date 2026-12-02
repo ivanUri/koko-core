@@ -22,6 +22,7 @@ const MediaQueryList = @This();
 
 _proto: *EventTarget,
 _media: []const u8,
+_on_change: ?js.Function.Global = null,
 
 pub fn deinit(self: *MediaQueryList) void {
     _ = self;
@@ -59,8 +60,24 @@ pub fn getMatches(self: *const MediaQueryList, frame: *Frame) bool {
     return MediaQueryEval.matches(self._media, vp);
 }
 
-pub fn addListener(_: *const MediaQueryList, _: js.Function) void {}
-pub fn removeListener(_: *const MediaQueryList, _: js.Function) void {}
+// Legacy aliases share the real EventTarget listener registry, including
+// deduplication and removal by either the legacy or the modern API.
+// Automatic viewport/media change delivery is a separate lifecycle task.
+pub fn addListener(self: *MediaQueryList, callback: ?EventTarget.EventListenerCallback, exec: *js.Execution) !void {
+    try self._proto.addEventListener("change", callback, null, exec);
+}
+
+pub fn removeListener(self: *MediaQueryList, callback: ?EventTarget.EventListenerCallback, exec: *js.Execution) !void {
+    try self._proto.removeEventListener("change", callback, null, exec);
+}
+
+pub fn getOnChange(self: *const MediaQueryList) ?js.Function.Global {
+    return self._on_change;
+}
+
+pub fn setOnChange(self: *MediaQueryList, callback: ?js.Function.Global) void {
+    self._on_change = callback;
+}
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(MediaQueryList);
@@ -73,11 +90,16 @@ pub const JsApi = struct {
 
     pub const media = bridge.accessor(MediaQueryList.getMedia, null, .{});
     pub const matches = bridge.accessor(MediaQueryList.getMatches, null, .{});
-    pub const addListener = bridge.function(MediaQueryList.addListener, .{ .noop = true });
-    pub const removeListener = bridge.function(MediaQueryList.removeListener, .{ .noop = true });
+    pub const addListener = bridge.function(MediaQueryList.addListener, .{ .length = 1 });
+    pub const removeListener = bridge.function(MediaQueryList.removeListener, .{ .length = 1 });
+    pub const onchange = bridge.accessor(MediaQueryList.getOnChange, MediaQueryList.setOnChange, .{});
 };
 
 const testing = @import("../../../testing/testing.zig");
 test "WebApi: MediaQueryList" {
     try testing.htmlRunner("css/media_query_list.html", .{});
+}
+
+test "WebApi: MediaQueryList legacy listener aliases" {
+    try testing.htmlRunner("regression/media_query_list_listeners.html", .{});
 }

@@ -453,6 +453,10 @@ fn getDirectPropertyHandler(self: *EventManager, target: *EventTarget, event: *E
                 .handler = handler_type,
             });
         },
+        .media_query_list => |list| {
+            if (std.mem.eql(u8, event._type_string.str(), "change")) return list.getOnChange();
+            return null;
+        },
         else => return null,
     }
 }

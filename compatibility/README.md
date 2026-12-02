@@ -143,6 +143,14 @@ Wide interfaces use explicit member allowlists. Extended adds selected workers,
 storage, networking and graphics. Unselected APIs remain in the full report.
 Profile selection is product policy, not observed site usage or conformance.
 The profile hash is part of regression scope.
+
+For the native SPA batch, the HTML regression fixtures exercise observer
+options, shadow HTML replacement, dataset naming, reflected content attributes,
+URLSearchParams conversion, AbortSignal sequence validation, stream cancellation
+and MediaQueryList listener registration. Listener aliases and reflected HTML
+attributes do not imply full viewport change dispatch or network behavior.
+Run native tests in addition to the source baseline.
+
 Schema 4 recognizes escaped WebIDL identifiers, special operations, stringifiers
 and async iterables. Composite binding evidence is PARTIAL until verified by
 behavior tests. SPA profile v2 excludes selected non-essential proposals from
