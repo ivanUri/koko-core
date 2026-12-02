@@ -20,6 +20,12 @@ try {
   check(select.item(1) === opt && select.namedItem("new-option") === opt, "option add / lookup");
   select.remove(1);
   check(select.item(1) !== opt, "option remove");
+  const group = document.createElement("optgroup");
+  const nested = document.createElement("option");
+  nested.value = "nested"; group.append(nested); select.add(group);
+  check(nested.form === form && nested.index === 2 && select.length === 3 && select.item(2) === nested, "optgroup traversal");
+  select.selectedIndex = 2;
+  check(select.value === "nested", "nested selection");
   select.value = "missing";
   check(select.value === "" && select.selectedIndex === -1, "unmatched selection");
   document.body.id = "pass";

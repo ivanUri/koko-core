@@ -51,8 +51,8 @@ pub fn asConstNode(self: *const Select) *const Node {
 // and contributes no entry to a FormData set.
 pub fn effectiveOption(self: *const Select) ?*Option {
     var first_option: ?*Option = null;
-    var maybe_child = self.asConstNode().firstChild();
-    while (maybe_child) |child| : (maybe_child = child.nextSibling()) {
+    var iter = self.optionTree();
+    while (iter.next()) |child| {
         const option = child.is(Option) orelse continue;
         if (option.getDisabled()) continue;
         if (option.getSelected()) return option;
@@ -87,22 +87,14 @@ pub fn setValue(self: *Select, value: []const u8, frame: *Frame) !void {
 
 pub fn getSelectedIndex(self: *Select) i32 {
     var index: i32 = 0;
-    var has_options = false;
-    var iter = self.asNode().childrenIterator();
+    const selected = self.effectiveOption() orelse return -1;
+    var iter = self.optionTree();
     while (iter.next()) |child| {
         const option = child.is(Option) orelse continue;
-        has_options = true;
-        if (option.getSelected()) {
-            return index;
-        }
+        if (option == selected) return index;
         index += 1;
     }
-    // If selectedIndex was explicitly set and no option is selected, return -1
-    // If selectedIndex was never set, return 0 (first option implicitly selected) if we have options
-    if (self._selected_index_set) {
-        return -1;
-    }
-    return if (has_options) 0 else -1;
+    return -1;
 }
 
 pub fn setSelectedIndex(self: *Select, index: i32) !void {
@@ -111,15 +103,13 @@ pub fn setSelectedIndex(self: *Select, index: i32) !void {
 
     // Select option at given index
     // Note: This updates the current state (_selected), not the default state (attribute)
-    const is_multiple = self.getMultiple();
     var current_index: i32 = 0;
-    var iter = self.asNode().childrenIterator();
+    var iter = self.optionTree();
     while (iter.next()) |child| {
         const option = child.is(Option) orelse continue;
         if (current_index == index) {
             option._selected = true;
-        } else if (!is_multiple) {
-            // Only deselect others if not multiple
+        } else {
             option._selected = false;
         }
         current_index += 1;
@@ -244,6 +234,12 @@ pub fn resetState(self: *Select, frame: *Frame) void {
     frame.domChanged();
 }
 
+const TreeWalker = @import("../../../dom/TreeWalker.zig");
+
+fn optionTree(self: *const Select) TreeWalker.FullExcludeSelf.Elements {
+    return TreeWalker.FullExcludeSelf.Elements.init(@constCast(self.asConstNode()), .{});
+}
+
 fn optionIterator(self: *Select, frame: *Frame) collections.NodeLive(.tag) {
     return collections.NodeLive(.tag).init(self.asNode(), .option, frame);
 }
@@ -262,7 +258,7 @@ pub fn getOptions(self: *Select, frame: *Frame) !*collections.HTMLOptionsCollect
 
 pub fn getLength(self: *Select) u32 {
     var i: u32 = 0;
-    var it = self.asNode().childrenIterator();
+    var it = self.optionTree();
     while (it.next()) |child| {
         if (child.is(Option) != null) {
             i += 1;

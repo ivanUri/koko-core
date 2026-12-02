@@ -40,6 +40,29 @@ pub fn asNode(self: *Option) *Node {
     return self.asElement().asNode();
 }
 
+fn ownerSelect(self: *Option) ?*HtmlElement.Select {
+    var parent = self.asNode().parentNode();
+    while (parent) |node| : (parent = node.parentNode()) {
+        if (node.is(HtmlElement.Select)) |select| return select;
+    }
+    return null;
+}
+
+pub fn getForm(self: *Option, frame: *Frame) ?*HtmlElement.Form {
+    const select = self.ownerSelect() orelse return null;
+    return select.getForm(frame);
+}
+
+pub fn getIndex(self: *Option, frame: *Frame) !u32 {
+    const select = self.ownerSelect() orelse return 0;
+    const options = try select.getOptions(frame);
+    var index: u32 = 0;
+    while (index < options.length(frame)) : (index += 1) {
+        if (options.getAtIndex(index, frame) == self.asElement()) return index;
+    }
+    return 0;
+}
+
 pub fn getValue(self: *Option, frame: *Frame) []const u8 {
     // If value attribute exists, use that; otherwise use text content (stripped)
     if (self._value) |v| {
@@ -138,6 +161,8 @@ pub const JsApi = struct {
     pub const label = bridge.accessor(Option.getLabel, Option.setLabel, .{});
     pub const text = bridge.accessor(Option.getText, Option.setText, .{});
     pub const selected = bridge.accessor(Option.getSelected, Option.setSelected, .{});
+    pub const form = bridge.accessor(Option.getForm, null, .{});
+    pub const index = bridge.accessor(Option.getIndex, null, .{});
     pub const defaultSelected = bridge.accessor(Option.getDefaultSelected, Option.setDefaultSelected, .{});
     pub const disabled = bridge.accessor(Option.getDisabled, Option.setDisabled, .{});
     pub const name = bridge.accessor(Option.getName, Option.setName, .{});

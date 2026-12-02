@@ -18,6 +18,12 @@ try {
   check(name === "SyntaxError", "invalid editable");
   input.focus(); check(document.activeElement === input, "focus");
   input.blur(); check(document.activeElement !== input, "blur");
+  const host = document.createElement("div"); document.body.append(host);
+  const shadow = host.attachShadow({mode:"open"});
+  const inside = document.createElement("input"); shadow.append(inside);
+  inside.focus();
+  check(document.activeElement === host && shadow.activeElement === inside, "shadow focus retargeting");
+  inside.blur(); check(shadow.activeElement === null, "shadow blur");
   parent.style.position = "relative";
   check(input.offsetParent === parent, "offsetParent");
   parent.style.cssText = "position:relative;width:100px;height:100px;overflow:scroll";

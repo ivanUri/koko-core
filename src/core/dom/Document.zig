@@ -682,7 +682,12 @@ pub fn setCookie(self: *Document, cookie_str: []const u8, _: *Frame) ![]const u8
 
 pub fn getActiveElement(self: *Document) ?*Element {
     if (self._active_element) |el| {
-        return el;
+        var target = el;
+        const ShadowRoot = @import("../webapi/ShadowRoot.zig");
+        while (target.asNode().getRootNode(null).is(ShadowRoot)) |root| {
+            target = root._host;
+        }
+        return target;
     }
 
     // Default to body if it exists

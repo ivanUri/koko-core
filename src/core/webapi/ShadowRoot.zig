@@ -70,6 +70,17 @@ pub fn getHost(self: *const ShadowRoot) *Element {
     return self._host;
 }
 
+pub fn getActiveElement(self: *ShadowRoot) ?*Element {
+    const active = self._owner_frame.document._active_element orelse return null;
+    var target = active;
+    while (true) {
+        const root = target.asNode().getRootNode(null);
+        if (root == self.asNode()) return target;
+        const shadow = root.is(ShadowRoot) orelse return null;
+        target = shadow._host;
+    }
+}
+
 pub fn getInnerHTML(self: *ShadowRoot, frame: *Frame) ![]const u8 {
     var buf = std.Io.Writer.Allocating.init(frame.call_arena);
     const dump = @import("../browser/dump.zig");
@@ -232,6 +243,7 @@ pub const JsApi = struct {
     pub const mode = bridge.accessor(ShadowRoot.getMode, null, .{});
     pub const host = bridge.accessor(ShadowRoot.getHost, null, .{});
     pub const innerHTML = bridge.accessor(ShadowRoot.getInnerHTML, ShadowRoot.setInnerHTML, .{});
+    pub const activeElement = bridge.accessor(ShadowRoot.getActiveElement, null, .{});
     pub const getElementById = bridge.function(_getElementById, .{});
     fn _getElementById(self: *ShadowRoot, value_: ?js.Value, frame: *Frame) !?*Element {
         const value = value_ orelse return null;
