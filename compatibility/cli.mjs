@@ -11,7 +11,8 @@ function help() {
   return `Koko WebIDL compatibility framework
 
 Commands:
-  update-upstream
+  update-upstream [--only webref,wpt] [--locked]
+  baseline --input <idl-root> --output <directory> [--context Window]
   inventory webidl --input <idl-root> --source <name> --output <json>
   inventory koko --root <repo-root> --output <json>
   compare --expected <json> --actual <json> --output <json>
@@ -37,8 +38,12 @@ if (!command || command === "help" || options.help) { process.stdout.write(help(
 
 if (command === "update-upstream") {
   const { spawn } = await import("node:child_process");
-  const child = spawn(process.execPath, [new URL("./upstream/update.mjs", import.meta.url).pathname], { stdio: "inherit" });
+  const child = spawn(process.execPath, [new URL("./upstream/update.mjs", import.meta.url).pathname, ...argv], { stdio: "inherit" });
   child.once("exit", (code) => { process.exitCode = code ?? 1; });
+} else if (command === "baseline") {
+  const {buildBaseline}=await import("./baseline.mjs");
+  const result=await buildBaseline({root:resolve(options.root??process.cwd()),input:required(options,"input"),output:required(options,"output"),context:options.context??"Window",source:options.source??"webref"});
+  process.stdout.write(JSON.stringify(result,null,2)+"\n");
 } else if (command === "inventory") {
   const kind = positionals[0];
   const output = required(options, "output");

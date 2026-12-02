@@ -1,18 +1,25 @@
 import { readJson } from "../lib/io.mjs";
 
 export function evaluateGate(baseline, current) {
-  const baselineById = new Map((baseline.apis ?? []).map((api) => [api.id, api]));
-  const regressions = [];
-  for (const api of current.apis ?? []) {
-    const previous = baselineById.get(api.id);
-    if (previous && previous.status === "IMPLEMENTED_VERIFIED" && api.status !== previous.status) regressions.push({ id: api.id, from: previous.status, to: api.status });
+  const regressions=[];
+  function check(kind,before,after,protectedStatus) {
+    const currentById=new Map();
+    for(const item of after) {
+      if(!item.id||currentById.has(item.id)) throw new Error("Duplicate or missing "+kind+" id: "+item.id);
+      currentById.set(item.id,item);
+    }
+    for(const previous of before) {
+      if(previous.status!==protectedStatus) continue;
+      const next=currentById.get(previous.id);
+      if(!next||next.status!==protectedStatus) regressions.push({kind,id:previous.id,from:previous.status,to:next?.status??"NOT_REPORTED"});
+    }
   }
-  const baselineTests = new Map((baseline.tests ?? []).map((test) => [test.id, test]));
-  for (const test of current.tests ?? []) {
-    const previous = baselineTests.get(test.id);
-    if (previous?.status === "PASS" && test.status !== "PASS") regressions.push({ id: test.id, from: previous.status, to: test.status });
+  for(const key of ["inventorySchema","context","idlContentHash"]) {
+    if(baseline.metadata?.[key]!==undefined&&baseline.metadata[key]!==current.metadata?.[key]) regressions.push({kind:"baseline-scope",id:key,from:baseline.metadata[key],to:current.metadata?.[key]??null});
   }
-  return { pass: regressions.length === 0, regressions };
+  check("api",baseline.apis??[],current.apis??[],"IMPLEMENTED_VERIFIED");
+  check("test",baseline.tests??[],current.tests??[],"PASS");
+  return {pass:regressions.length===0,regressions};
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

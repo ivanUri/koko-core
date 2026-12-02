@@ -8,19 +8,22 @@ function actualInterface(actual, name) {
   return actual.interfaces?.find((item) => item.name === name) ?? actual.globals?.find((item) => item.name === name && item.present) ?? null;
 }
 
-function memberPresent(actual, member) {
-  const api = actualInterface(actual, member.interface);
-  if (!api || api.present === false) return false;
-  const staticMember = [...(api.members ?? []), ...(api.constructors ?? [])].find((candidate) => candidate.name === member.name);
-  if (staticMember) return true;
-  const descriptors = api.prototype?.descriptors ?? {};
-  const staticDescriptors = api.descriptors ?? {};
-  return Boolean((member.static ? staticDescriptors : descriptors)[member.name]);
-}
-
 function actualMember(actual, member) {
-  const api = actualInterface(actual, member.interface);
-  return [...(api?.members ?? []), ...(api?.constructors ?? [])].find((candidate) => candidate.name === member.name) ?? null;
+  const api=actualInterface(actual,member.interface);
+  return [...(api?.members??[]),...(api?.constructors??[])].find(candidate=>{
+    if(candidate.kind&&candidate.kind!==member.kind) return false;
+    if(member.kind==="constructor") return candidate.kind==="constructor"||candidate.name==="constructor";
+    if(candidate.name!==member.name) return false;
+    const isStatic=candidate.binding?.static??candidate.static;
+    return typeof isStatic!=="boolean"||isStatic===!!member.static;
+  })??null;
+}
+function memberPresent(actual,member) {
+  const api=actualInterface(actual,member.interface);
+  if(!api||api.present===false) return false;
+  if(actualMember(actual,member)) return true;
+  const descriptors=member.static?api.descriptors:api.prototype?.descriptors;
+  return Boolean(descriptors&&Object.hasOwn(descriptors,member.name));
 }
 
 function resultStatus({ present, verified, meaningful, unsupported = false, incorrect = false }) {
@@ -74,6 +77,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       }
       continue;
     }
+    const outOfScope=definition.applicable===false;
     const interfaceResult = {
       id: interfaceId,
       kind: "interface",
@@ -81,15 +85,16 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       category: definition.category,
       context: definition.context,
       source: definition.source,
-      status: definition.kind === "interface-mixin"
+      status: definition.kind === "interface-mixin" || outOfScope
         ? (unsupportedSet.has(interfaceId) ? "UNSUPPORTED_BY_DESIGN" : "NOT_APPLICABLE")
         : resultStatus({ present: Boolean(actualDef), verified: false, meaningful: Boolean(actualDef), unsupported: unsupportedSet.has(interfaceId) }),
-      presence: Boolean(actualDef), binding: "UNKNOWN", behavior: "UNKNOWN", coverage: "UNKNOWN",
+      presence: outOfScope||definition.kind==="interface-mixin"?null:Boolean(actualDef), binding: "UNKNOWN", behavior: "UNKNOWN", coverage: "UNKNOWN",
       evidence: { expected: definition.id, actual: actualDef?.source ?? null },
     };
     apis.push(interfaceResult);
     for (const member of membersFor(expected, definition.name)) {
       const behaviorResult = behaviorById.get(member.id);
+      const memberOutOfScope=outOfScope||member.applicable===false||definition.kind==="interface-mixin";
       const memberActual = memberPresent(actual, member);
       const implementation = actualMember(actual, member);
       const meaningful = actualDef?.stubMembers
@@ -103,7 +108,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
         category: member.category,
         context: member.context,
         source: member.source,
-        status: definition.kind === "interface-mixin"
+        status: memberOutOfScope
           ? (unsupportedSet.has(member.id) ? "UNSUPPORTED_BY_DESIGN" : "NOT_APPLICABLE")
           : resultStatus({
             present: memberActual,
@@ -112,10 +117,10 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
             incorrect: behaviorResult?.status === "FAIL",
             unsupported: unsupportedSet.has(member.id),
           }),
-        presence: memberActual,
+        presence: memberOutOfScope?null:memberActual,
         binding: behaviorResult?.binding ?? "UNKNOWN",
         behavior: behaviorResult?.status ?? "UNKNOWN",
-        coverage: behaviorResult ? "TESTED" : "UNTESTED",
+        coverage: memberOutOfScope?"UNKNOWN":behaviorResult&&["PASS","FAIL","TIMEOUT","CRASH"].includes(behaviorResult.status)?"TESTED":"UNTESTED",
         evidence: { expected: member.id, actual: memberActual ? definition.name : null },
       });
     }
@@ -138,6 +143,8 @@ export function buildReport({ expected, actual, behavior = [], tests = [], metad
   report.metrics = {
     api: {
       expected: apiCount,
+      comparable: report.apis.filter(a=>a.presence!==null&&a.status!=="NOT_APPLICABLE"&&a.status!=="UNSUPPORTED_BY_DESIGN").length,
+      notApplicable: report.apis.filter(a=>a.status==="NOT_APPLICABLE").length,
       byStatus: countBy(report.apis, "status"),
       presence: report.apis.filter((api) => api.presence).length,
       bindingCorrect: report.apis.filter((api) => api.binding === "PASS").length,
@@ -158,6 +165,11 @@ export function buildReport({ expected, actual, behavior = [], tests = [], metad
 }
 
 export function validateReport(report) {
-  for (const api of report.apis ?? []) if (!API_STATUSES.includes(api.status)) throw new Error(`Invalid API status ${api.status} for ${api.id}`);
+  const seen=new Set();
+  for(const api of report.apis??[]) {
+    if(!API_STATUSES.includes(api.status)) throw new Error("Invalid API status "+api.status);
+    if(!api.id||seen.has(api.id)) throw new Error("Duplicate or missing API id: "+api.id);
+    seen.add(api.id);
+  }
   return report;
 }

@@ -1,6 +1,13 @@
 import { readJson, writeJson } from "../lib/io.mjs";
 
-const priorityFor = (status) => ({ INCORRECT: "P0", MISSING: "P1", PARTIAL: "P1", STUB: "P1", IMPLEMENTED_UNVERIFIED: "P2", UNKNOWN: "P3" }[status] ?? "P3");
+// SPA-oriented initial policy; not measured website frequency.
+const core=new Set(["Window","Document","Node","Element","HTMLElement","Event","EventTarget","CustomEvent","MutationObserver","CustomElementRegistry","ShadowRoot","Request","Response","Headers","URL","URLSearchParams","History","Location","CSSStyleDeclaration"]);
+const secondary=new Set(["IntersectionObserver","ResizeObserver","ReadableStream","WritableStream","TransformStream","Storage","IDBFactory","Worker","SharedWorker","ServiceWorker","Cache","CacheStorage"]);
+function priorityFor(api) {
+  const name=api.interface??api.name.split(".")[0];
+  if(["INCORRECT","MISSING","PARTIAL","STUB"].includes(api.status)) return core.has(name)?"P0":secondary.has(name)?"P1":"P2";
+  return api.status==="IMPLEMENTED_UNVERIFIED"&&(core.has(name)||secondary.has(name))?"P2":"P3";
+}
 
 export function generateTasks(report) {
   const groups = new Map();
@@ -9,13 +16,14 @@ export function generateTasks(report) {
     const key = `${api.category ?? "OTHER"}/${api.interface ?? api.name.split(".")[0]}`;
     const task = groups.get(key) ?? { key, category: api.category ?? "OTHER", interface: api.interface ?? api.name.split(".")[0], apiIds: [], statuses: new Set(), sources: [], priority: "P3" };
     task.apiIds.push(api.id); task.statuses.add(api.status); if (api.source) task.sources.push(api.source);
-    if (["P0", "P1", "P2", "P3"].indexOf(priorityFor(api.status)) < ["P0", "P1", "P2", "P3"].indexOf(task.priority)) task.priority = priorityFor(api.status);
+    if (["P0", "P1", "P2", "P3"].indexOf(priorityFor(api)) < ["P0", "P1", "P2", "P3"].indexOf(task.priority)) task.priority = priorityFor(api);
     groups.set(key, task);
   }
-  return [...groups.values()].sort((a, b) => a.priority.localeCompare(b.priority) || a.key.localeCompare(b.key)).map((task, index) => ({
-    id: `compat-${String(index + 1).padStart(4, "0")}`,
+  return [...groups.values()].sort((a, b) => a.priority.localeCompare(b.priority) || a.key.localeCompare(b.key)).map(task => ({
+    id: "compat/"+task.key,
     title: `Improve ${task.interface} compatibility`,
     priority: task.priority,
+    priorityBasis: "spa-policy-v1",
     status: [...task.statuses].sort().join(","),
     category: task.category,
     interface: task.interface,

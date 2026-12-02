@@ -88,6 +88,31 @@ framework, DOM shape, or CSS class is used in production logic.
   executed by a suite module through `differential --suite`; the generator does
   not claim an API is correct merely because a probe file exists.
 
+## P0 semantic baseline
+
+Initialize only WebRef first (WPT is large):
+
+```sh
+node compatibility/cli.mjs update-upstream --only webref
+# Save the resulting upstream/manifest.json to reproduce this revision.
+node compatibility/cli.mjs update-upstream --only webref --locked
+node compatibility/cli.mjs baseline --input compatibility/upstream/webref/ed/idl \
+  --output compatibility/reports/webref-window
+```
+
+Use the actual IDL directory in the checkout if its layout differs.
+The baseline emits source inventories, semantic diagnostics, report, prioritized
+tasks and binding metadata. It is not a verified runtime coverage report.
+Context defaults to Window; use --context DedicatedWorker or SharedWorker
+for a separate inventory. Declared exposure is not proof of runtime registration.
+SecureContext is retained as metadata, not evaluated against an origin.
+Inventory schema 2 replaces positional member IDs with signature hashes.
+Regenerate old baselines before gating. Partial declarations and mixins are
+merged; inheritance chains and nested type descriptors are retained.
+Complex conversion rules and unsupported grammar still require review.
+No generated code is linked into the browser. A source scan is not a substitute
+for executing idlharness and WPT. Task priority is an initial SPA policy.
+
 ## Binding metadata and WPT adapter
 
 ```sh
