@@ -160,10 +160,10 @@ function parseMember(tokens, file, source) {
     const close = open >= 0 ? matching(tokens, open, "(", ")") : -1;
     return { ...member, kind: "constructor", name: "constructor", arguments: parseArguments(tokens.slice(open + 1, close)) };
   }
-  if (["iterable", "async", "maplike", "setlike"].includes(tokens[cursor]?.value) || raw.startsWith("async iterable")) {
+  if (["iterable", "async_iterable", "async", "maplike", "setlike"].includes(tokens[cursor]?.value) || raw.startsWith("async iterable")) {
     const open = tokens.findIndex((token) => token.value === "<");
     const close = open >= 0 ? matching(tokens, open, "<", ">") : -1;
-    const kind = modifiers.has("async") && tokens[cursor]?.value === "iterable" ? "async-iterable" : tokens[cursor]?.value;
+    const kind = tokens[cursor]?.value === "async_iterable" || (modifiers.has("async") && tokens[cursor]?.value === "iterable") ? "async-iterable" : tokens[cursor]?.value;
     const argsOpen = close >= 0 && tokens[close + 1]?.value === "(" ? close + 1 : -1;
     const argsClose = argsOpen >= 0 ? matching(tokens, argsOpen, "(", ")") : -1;
     return { ...member, kind, name: kind, type: open >= 0 ? joinTokens(tokens.slice(open + 1, close)) : null,

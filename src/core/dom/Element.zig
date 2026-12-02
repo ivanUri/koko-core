@@ -1601,6 +1601,13 @@ fn isPositionedAncestor(self: *Element, frame: *Frame) bool {
     return layoutPositionKind(self, frame) != .static;
 }
 
+pub fn getOffsetParent(self: *Element, frame: *Frame) ?*Element {
+    if (!self.asNode().isConnected() or self.isHiddenForLayout(frame)) return null;
+    if (self.getTag() == .body or self.getTag() == .html) return null;
+    if (styloPropertyEquals(self, "position", "fixed", frame)) return null;
+    return offsetParentElement(self, frame);
+}
+
 fn offsetParentElement(self: *Element, frame: *Frame) ?*Element {
     var current = self.asNode().parentElement();
     while (current) |el| {
@@ -2622,17 +2629,67 @@ pub fn setScrollTop(self: *Element, value: i32, frame: *Frame) !void {
 }
 
 pub fn getScrollLeft(self: *Element, frame: *Frame) u32 {
+    if (frame.document.getDocumentElement() == self) return frame.window.getScrollX();
     const pos = frame._element_scroll_positions.get(self) orelse return 0;
     return pos.x;
 }
 
 pub fn setScrollLeft(self: *Element, value: i32, frame: *Frame) !void {
+    if (frame.document.getDocumentElement() == self) {
+        return frame.window.scrollTo(.{ .x = value }, @intCast(frame.window.getScrollY()), frame);
+    }
     const gop = try frame._element_scroll_positions.getOrPut(frame.arena, self);
     if (!gop.found_existing) {
         gop.value_ptr.* = .{};
     }
     gop.value_ptr.x = @intCast(@max(0, value));
     frame.scheduleIntersectionChecks();
+}
+
+const ScrollOptions = struct {
+    top: ?f64 = null,
+    left: ?f64 = null,
+    behavior: []const u8 = "auto",
+};
+const ScrollArgument = union(enum) {
+    number: f64,
+    options: ScrollOptions,
+};
+
+fn scrollCoordinate(value: f64) i32 {
+    if (!std.math.isFinite(value)) return 0;
+    return @intFromFloat(@min(@max(0, value), @as(f64, @floatFromInt(std.math.maxInt(i32)))));
+}
+
+pub fn scrollTo(self: *Element, arg: ?ScrollArgument, y: ?f64, frame: *Frame) !void {
+    const x0: f64 = @floatFromInt(self.getScrollLeft(frame));
+    const y0: f64 = @floatFromInt(self.getScrollTop(frame));
+    const pos = arg orelse return;
+    const coords: ScrollOptions = switch (pos) {
+        .number => |x| .{ .left = x, .top = y orelse 0 },
+        .options => |o| o,
+    };
+    const x = scrollCoordinate(coords.left orelse x0);
+    const top = scrollCoordinate(coords.top orelse y0);
+    if (frame.document.getDocumentElement() == self) return frame.window.scrollTo(.{ .x = x }, top, frame);
+    try self.setScrollLeft(x, frame);
+    try self.setScrollTop(top, frame);
+}
+
+pub fn scrollBy(self: *Element, arg: ?ScrollArgument, y: ?f64, frame: *Frame) !void {
+    const pos = arg orelse return;
+    const coords: ScrollOptions = switch (pos) {
+        .number => |x| .{ .left = x, .top = y orelse 0 },
+        .options => |o| o,
+    };
+    const x0: f64 = @floatFromInt(self.getScrollLeft(frame));
+    const y0: f64 = @floatFromInt(self.getScrollTop(frame));
+    const dx = coords.left orelse 0;
+    const dy = coords.top orelse 0;
+    return self.scrollTo(.{ .options = .{
+        .left = x0 + (if (std.math.isFinite(dx)) dx else 0),
+        .top = y0 + (if (std.math.isFinite(dy)) dy else 0),
+    } }, null, frame);
 }
 
 pub fn getScrollHeight(self: *Element, frame: *Frame) f64 {
@@ -3488,6 +3545,9 @@ pub const JsApi = struct {
     pub const clientHeight = bridge.accessor(Element.getClientHeight, null, .{});
     pub const clientTop = bridge.accessor(Element.getClientTop, null, .{});
     pub const clientLeft = bridge.accessor(Element.getClientLeft, null, .{});
+    pub const scroll = bridge.function(Element.scrollTo, .{});
+    pub const scrollTo = bridge.function(Element.scrollTo, .{});
+    pub const scrollBy = bridge.function(Element.scrollBy, .{});
     pub const scrollTop = bridge.accessor(Element.getScrollTop, Element.setScrollTop, .{});
     pub const scrollLeft = bridge.accessor(Element.getScrollLeft, Element.setScrollLeft, .{});
     pub const scrollHeight = bridge.accessor(Element.getScrollHeight, null, .{});

@@ -471,16 +471,51 @@ pub fn getAccessKeyLabel(self: *HtmlElement) ?[]const u8 {
 //
 // "contenteditable" is 15 bytes — past the comptime SSO limit — so the
 // String wrap runs at runtime, mirroring the pattern in interactive.zig.
+fn contentEditableState(element: *Element) []const u8 {
+    const raw = element.getAttributeSafe(.wrap("contenteditable")) orelse return "inherit";
+    if (raw.len == 0 or std.ascii.eqlIgnoreCase(raw, "true")) return "true";
+    if (std.ascii.eqlIgnoreCase(raw, "false")) return "false";
+    if (std.ascii.eqlIgnoreCase(raw, "plaintext-only")) return "plaintext-only";
+    return "inherit";
+}
+
+pub fn getContentEditable(self: *HtmlElement) []const u8 {
+    return contentEditableState(self.asElement());
+}
+
+pub fn setContentEditable(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
+    if (std.ascii.eqlIgnoreCase(value, "inherit")) {
+        return self.asElement().removeAttribute(.wrap("contenteditable"), frame);
+    }
+    for ([_][]const u8{ "true", "false", "plaintext-only" }) |keyword| {
+        if (std.ascii.eqlIgnoreCase(value, keyword)) {
+            return self.asElement().setAttributeSafe(.wrap("contenteditable"), .wrap(keyword), frame);
+        }
+    }
+    return error.SyntaxError;
+}
+
 pub fn getIsContentEditable(self: *HtmlElement) bool {
     var current: ?*Element = self.asElement();
     while (current) |el| : (current = el.parentElement()) {
-        const raw = el.getAttributeSafe(.wrap("contenteditable")) orelse continue;
-        if (!std.ascii.eqlIgnoreCase(raw, "false")) {
-            log.info(.not_implemented, "IsContentEditable", .{});
-        }
-        break;
+        const state = contentEditableState(el);
+        if (std.mem.eql(u8, state, "inherit")) continue;
+        return !std.mem.eql(u8, state, "false");
     }
     return false;
+}
+
+pub fn focus(self: *HtmlElement, frame: *Frame) !void {
+    if (self.asElement().isDisabled()) return;
+    try self.asElement().focus(frame);
+}
+
+pub fn blur(self: *HtmlElement, frame: *Frame) !void {
+    try self.asElement().blur(frame);
+}
+
+pub fn getOffsetParent(self: *HtmlElement, frame: *Frame) ?*Element {
+    return self.asElement().getOffsetParent(frame);
 }
 
 pub fn getAttributeFunction(
@@ -1379,6 +1414,10 @@ pub const JsApi = struct {
     pub const hidden = bridge.accessor(HtmlElement.getHidden, HtmlElement.setHidden, .{});
     pub const autofocus = bridge.accessor(HtmlElement.getAutofocus, HtmlElement.setAutofocus, .{});
     pub const isContentEditable = bridge.accessor(HtmlElement.getIsContentEditable, null, .{});
+    pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });
+    pub const focus = bridge.function(HtmlElement.focus, .{});
+    pub const blur = bridge.function(HtmlElement.blur, .{});
+    pub const offsetParent = bridge.accessor(HtmlElement.getOffsetParent, null, .{});
     pub const lang = bridge.accessor(HtmlElement.getLang, HtmlElement.setLang, .{});
     pub const tabIndex = bridge.accessor(HtmlElement.getTabIndex, HtmlElement.setTabIndex, .{});
     pub const title = bridge.accessor(HtmlElement.getTitle, HtmlElement.setTitle, .{});
@@ -1531,4 +1570,8 @@ test "WebApi: HTMLElement.props" {
 }
 test "WebApi: HTMLElement.contenteditable" {
     try testing.htmlRunner("element/html/contenteditable.html", .{});
+}
+
+test "WebApi: SPA DOM interaction contracts" {
+    try testing.htmlRunner("regression/spa_dom_interaction.html", .{});
 }

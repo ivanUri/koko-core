@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+  const parent = document.createElement("div");
+  const input = document.createElement("input");
+  parent.append(input); document.body.append(parent);
+  parent.contentEditable = "true";
+  check(input.isContentEditable, "editable inheritance");
+  input.contentEditable = "false";
+  check(!input.isContentEditable, "editable override");
+  input.contentEditable = "inherit";
+  check(input.isContentEditable && !input.hasAttribute("contenteditable"), "inherit");
+  let name; try { input.contentEditable = "bad"; } catch(e) { name = e.name; }
+  check(name === "SyntaxError", "invalid editable");
+  input.focus(); check(document.activeElement === input, "focus");
+  input.blur(); check(document.activeElement !== input, "blur");
+  parent.style.position = "relative";
+  check(input.offsetParent === parent, "offsetParent");
+  parent.style.cssText = "position:relative;width:100px;height:100px;overflow:scroll";
+  const large = document.createElement("div");
+  large.style.cssText = "width:500px;height:500px"; parent.append(large);
+  parent.scrollTo({left: 10, top: 20});
+  parent.scrollBy(5, 6);
+  check(parent.scrollLeft === 15 && parent.scrollTop === 26, "scrollBy");
+  parent.scroll({top: 30});
+  check(parent.scrollLeft === 15 && parent.scrollTop === 30, "scroll preserves omitted axis");
+  const range = document.createRange(); range.selectNodeContents(parent);
+  check(range.commonAncestorContainer === parent, "commonAncestorContainer");
+  document.body.id = "pass";
+} catch(e) { document.body.textContent = String(e); document.body.id = "fail"; }
+</script>

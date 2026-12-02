@@ -56,7 +56,7 @@ export async function buildWebIDLInventory({ root, source = "unknown", category 
   }
   const resolved=resolveDefinitions({definitions,includes,source,context});
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     kind: "webidl-inventory",
     source,
     context,

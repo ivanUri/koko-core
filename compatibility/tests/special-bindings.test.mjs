@@ -12,7 +12,7 @@ test("escaped operation names, anonymous special operations, async iterable and 
     setter undefined (DOMString key, DOMString value);
     deleter undefined (DOMString key);
     getter DOMString item(unsigned long index);
-    async iterable<any>(optional boolean preventCancel = false);
+    async_iterable<any>(optional boolean preventCancel = false);
     stringifier;
   };`)[0].members;
   assert.deepEqual(d.map(m=>[m.kind,m.name]),[["operation","any"],["special-operation","getter"],["special-operation","setter"],["special-operation","deleter"],["operation","item"],["async-iterable","async-iterable"],["stringifier","toString"]]);
