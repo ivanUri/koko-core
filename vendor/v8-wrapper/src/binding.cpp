@@ -1,6 +1,8 @@
 // Based on https://github.com/denoland/rusty_v8/blob/main/src/binding.cc
 
 #include <cassert>
+#include <map>
+#include "include/cppgc/persistent.h"
 #include "include/libplatform/libplatform.h"
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
@@ -105,6 +107,32 @@ struct make_pod {
             V value_;
     };
 };
+
+// V8 15.8 allocates microtask queues on cppgc, not with operator new.
+// Root each queue owned by the C ABI on its isolate's owner thread.
+namespace {
+struct KokoMicrotaskRoot {
+    v8::Isolate* isolate;
+    cppgc::Persistent<v8::MicrotaskQueue> queue;
+    KokoMicrotaskRoot(v8::Isolate* owner, v8::MicrotaskQueue* value)
+        : isolate(owner), queue(value) {}
+};
+thread_local std::map<v8::MicrotaskQueue*, KokoMicrotaskRoot> koko_microtask_roots;
+
+void release_microtask_roots(v8::Isolate* isolate) {
+    for (auto it = koko_microtask_roots.begin(); it != koko_microtask_roots.end();) {
+        if (it->second.isolate == isolate) {
+            it = koko_microtask_roots.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
+// Default tags preserve the existing opaque-pointer C ABI.
+constexpr auto kKokoEmbedderTag = v8::kEmbedderDataTypeTagDefault;
+constexpr auto kKokoExternalTag = v8::kExternalPointerTypeTagDefault;
+}
 
 extern "C" {
 
@@ -286,7 +314,10 @@ v8::Isolate* v8__Isolate__New(const v8::Isolate::CreateParams& params) {
     return v8::Isolate::New(params);
 }
 
-void v8__Isolate__Dispose(v8::Isolate* isolate) { isolate->Dispose(); }
+void v8__Isolate__Dispose(v8::Isolate* isolate) {
+    release_microtask_roots(isolate);
+    isolate->Dispose();
+}
 
 void v8__Isolate__Enter(v8::Isolate* isolate) { isolate->Enter(); }
 
@@ -305,7 +336,12 @@ const v8::Context* v8__Isolate__GetIncumbentContext(v8::Isolate* isolate) {
 }
 
 int v8__Isolate__ContextDisposedNotification(v8::Isolate* isolate) {
-    return isolate->ContextDisposedNotification();
+    // Preserve the legacy integer C ABI. The new enum overload returns void.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    const int result = isolate->ContextDisposedNotification(true);
+#pragma clang diagnostic pop
+    return result;
 }
 
 size_t v8__Isolate__CreateParams__SIZEOF() {
@@ -446,11 +482,15 @@ bool v8__Isolate__HasPendingBackgroundTasks(v8::Isolate* self) {
 v8::MicrotaskQueue* v8__MicrotaskQueue__New(
         v8::Isolate* isolate,
         v8::MicrotasksPolicy policy) {
-    return v8::MicrotaskQueue::New(isolate, policy).release();
+    auto* queue = v8::MicrotaskQueue::New(isolate, policy);
+    koko_microtask_roots.try_emplace(queue, isolate, queue);
+    return queue;
 }
 
 void v8__MicrotaskQueue__DELETE(v8::MicrotaskQueue* self) {
-    delete self;
+    // Associated contexts must be detached or gone before releasing this root.
+    // cppgc owns the memory and calls the destructor.
+    koko_microtask_roots.erase(self);
 }
 
 void v8__MicrotaskQueue__PerformCheckpoint(
@@ -629,7 +669,9 @@ void v8__Context__Enter(const v8::Context& context) { ptr_to_local(&context)->En
 void v8__Context__Exit(const v8::Context& context) { ptr_to_local(&context)->Exit(); }
 
 v8::Isolate* v8__Context__GetIsolate(const v8::Context& self) {
-       return ptr_to_local(&self)->GetIsolate();
+    // Caller must enter the owning isolate.
+    (void)self;
+    return v8::Isolate::GetCurrent();
 }
 
 const v8::Object* v8__Context__Global(
@@ -653,14 +695,14 @@ void v8__Context__SetEmbedderData(
 void * v8__Context__GetAlignedPointerFromEmbedderData(
         const v8::Context* self,
         int idx) {
-    return ptr_to_local(self)->GetAlignedPointerFromEmbedderData(idx);
+    return ptr_to_local(self)->GetAlignedPointerFromEmbedderData(idx, kKokoEmbedderTag);
 }
 
 void v8__Context__SetAlignedPointerInEmbedderData(
         const v8::Context* self,
         int idx,
         void* ptr) {
-    ptr_to_local(self)->SetAlignedPointerInEmbedderData(idx, ptr);
+    ptr_to_local(self)->SetAlignedPointerInEmbedderData(idx, ptr, kKokoEmbedderTag);
 }
 
 int v8__Context__DebugContextId(const v8::Context& self) {
@@ -879,7 +921,8 @@ const v8::Data* v8__FixedArray__Get(
         const v8::FixedArray& self,
         const v8::Context& ctx,
         int idx) {
-    return local_to_ptr(ptr_to_local(&self)->Get(ptr_to_local(&ctx), idx));
+    (void)ctx;
+    return local_to_ptr(ptr_to_local(&self)->Get(idx));
 }
 
 // String
@@ -1309,7 +1352,7 @@ void v8__ObjectTemplate__SetNativeDataProperty__DEFAULT2(
         const v8::ObjectTemplate& self,
         const v8::Name& key,
         const v8::AccessorNameGetterCallback getter,
-        const v8::AccessorNameSetterCallback setter) {
+        const v8::AccessorNameSetterCallbackV2 setter) {
     ptr_to_local(&self)->SetNativeDataProperty(ptr_to_local(&key), getter, setter);
 }
 
@@ -1453,7 +1496,8 @@ void v8__Object__DefineOwnProperty(
 }
 
 v8::Isolate* v8__Object__GetIsolate(const v8::Object& self) {
-    return ptr_to_local(&self)->GetIsolate();
+    (void)self;
+    return v8::Isolate::GetCurrent();
 }
 
 const v8::Context* v8__Object__GetCreationContext(const v8::Object& self) {
@@ -1500,7 +1544,7 @@ const v8::Array* v8__Object__GetPropertyNames(
 
 const v8::Value* v8__Object__GetPrototype(
        const v8::Object& self) {
-  return local_to_ptr(ptr_to_local(&self)->GetPrototypeV2());
+  return local_to_ptr(ptr_to_local(&self)->GetPrototype());
 }
 
 void v8__Object__SetPrototype(
@@ -1508,20 +1552,20 @@ void v8__Object__SetPrototype(
         const v8::Context& ctx,
         const v8::Object& prototype,
         v8::Maybe<bool>* out) {
-  *out = ptr_to_local(&self)->SetPrototypeV2(ptr_to_local(&ctx), ptr_to_local(&prototype));
+  *out = ptr_to_local(&self)->SetPrototype(ptr_to_local(&ctx), ptr_to_local(&prototype));
 }
 
 void v8__Object__SetAlignedPointerInInternalField(
         const v8::Object* self,
         int idx,
         void* ptr) {
-    ptr_to_local(self)->SetAlignedPointerInInternalField(idx, ptr);
+    ptr_to_local(self)->SetAlignedPointerInInternalField(idx, ptr, kKokoEmbedderTag);
 }
 
 void * v8__Object__GetAlignedPointerFromInternalField(
         const v8::Object* self,
         int idx) {
-    return ptr_to_local(self)->GetAlignedPointerFromInternalField(idx);
+    return ptr_to_local(self)->GetAlignedPointerFromInternalField(idx, kKokoEmbedderTag);
 }
 
 void v8__Object__HasPrivate(
@@ -1634,7 +1678,8 @@ const v8::Object* v8__FunctionCallbackInfo__This(
 
 const v8::Value* v8__FunctionCallbackInfo__Data(
         const v8::FunctionCallbackInfo<v8::Value>& self) {
-    return local_to_ptr(self.Data());
+    auto data = self.DataV2();
+    return local_to_ptr(data.As<v8::Value>());
 }
 
 bool v8__FunctionCallbackInfo__IsConstructCall(
@@ -1662,12 +1707,15 @@ void v8__PropertyCallbackInfo__GetReturnValue(
 
 const v8::Object* v8__PropertyCallbackInfo__This(
         const v8::PropertyCallbackInfo<v8::Value>& self) {
-    return local_to_ptr(self.This());
+    // Holder is NOT generally the original JS receiver on inherited accessors.
+    // Audit receiver-sensitive WebIDL bindings before claiming runtime parity.
+    return local_to_ptr(self.Holder());
 }
 
 const v8::Value* v8__PropertyCallbackInfo__Data(
         const v8::PropertyCallbackInfo<v8::Value>& self) {
-    return local_to_ptr(self.Data());
+    auto data = self.DataV2();
+    return local_to_ptr(data.As<v8::Value>());
 }
 
 // PromiseRejectMessage
@@ -1870,10 +1918,10 @@ void v8__Function__SetName(
 const v8::External* v8__External__New(
         v8::Isolate* isolate,
         void* value) {
-    return local_to_ptr(v8::External::New(isolate, value));
+    return local_to_ptr(v8::External::New(isolate, value, kKokoExternalTag));
 }
 
-void* v8__External__Value(const v8::External& self) { return self.Value(); }
+void* v8__External__Value(const v8::External& self) { return self.Value(kKokoExternalTag); }
 
 // Symbol well-known
 

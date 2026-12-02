@@ -46,6 +46,7 @@ config("c_v8_config") {
     cflags += [
       "-fcolor-diagnostics",
       "-fansi-escape-codes",
+      "-ferror-limit=0",
     ]
   }
 }
