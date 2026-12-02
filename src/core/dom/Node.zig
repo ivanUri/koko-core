@@ -404,6 +404,28 @@ pub fn lookupNamespaceURI(self: *Node, prefix_arg: ?[]const u8, frame: *Frame) ?
     }
 }
 
+pub fn lookupPrefix(self: *Node, namespace_arg: ?[]const u8, frame: *Frame) ?[]const u8 {
+    const namespace = namespace_arg orelse return null;
+    if (namespace.len == 0) return null;
+
+    return switch (self._type) {
+        .element => |element| element.lookupPrefixForElement(namespace, frame),
+        .document => |document| if (document.getDocumentElement()) |element|
+            element.lookupPrefixForElement(namespace, frame)
+        else
+            null,
+        .attribute => |attribute| if (attribute.getOwnerElement()) |element|
+            element.lookupPrefixForElement(namespace, frame)
+        else
+            null,
+        .cdata => if (self.parentElement()) |element|
+            element.lookupPrefixForElement(namespace, frame)
+        else
+            null,
+        .document_fragment, .document_type => null,
+    };
+}
+
 pub fn isDefaultNamespace(self: *Node, namespace_arg: ?[]const u8, frame: *Frame) bool {
     const namespace: ?[]const u8 = if (namespace_arg) |ns| (if (ns.len == 0) null else ns) else null;
     const default_ns = self.lookupNamespaceURI(null, frame);
@@ -1261,6 +1283,7 @@ pub const JsApi = struct {
     pub const getRootNode = bridge.function(Node.getRootNode, .{});
     pub const isEqualNode = bridge.function(Node.isEqualNode, .{});
     pub const lookupNamespaceURI = bridge.function(Node.lookupNamespaceURI, .{});
+    pub const lookupPrefix = bridge.function(Node.lookupPrefix, .{});
     pub const isDefaultNamespace = bridge.function(Node.isDefaultNamespace, .{});
 
     fn _baseURI(self: *Node, frame: *const Frame) []const u8 {
