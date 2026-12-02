@@ -70,6 +70,17 @@ pub fn getHost(self: *const ShadowRoot) *Element {
     return self._host;
 }
 
+pub fn getInnerHTML(self: *ShadowRoot, frame: *Frame) ![]const u8 {
+    var buf = std.Io.Writer.Allocating.init(frame.call_arena);
+    const dump = @import("../browser/dump.zig");
+    try dump.children(self.asNode(), .{ .shadow = .skip }, &buf.writer, frame);
+    return buf.written();
+}
+
+pub fn setInnerHTML(self: *ShadowRoot, html: []const u8, frame: *Frame) !void {
+    try self._proto.setInnerHTML(html, frame);
+}
+
 pub fn getElementById(self: *ShadowRoot, id: []const u8, frame: *Frame) ?*Element {
     if (id.len == 0) {
         return null;
@@ -220,6 +231,7 @@ pub const JsApi = struct {
 
     pub const mode = bridge.accessor(ShadowRoot.getMode, null, .{});
     pub const host = bridge.accessor(ShadowRoot.getHost, null, .{});
+    pub const innerHTML = bridge.accessor(ShadowRoot.getInnerHTML, ShadowRoot.setInnerHTML, .{});
     pub const getElementById = bridge.function(_getElementById, .{});
     fn _getElementById(self: *ShadowRoot, value_: ?js.Value, frame: *Frame) !?*Element {
         const value = value_ orelse return null;
@@ -237,4 +249,8 @@ pub const JsApi = struct {
 const testing = @import("../../testing/testing.zig");
 test "WebApi: ShadowRoot" {
     try testing.htmlRunner("shadowroot", .{});
+}
+
+test "WebApi: essential SPA native bindings" {
+    try testing.htmlRunner("regression/spa_native_bindings.html", .{});
 }

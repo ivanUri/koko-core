@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const root = document.createElement("div");
+  const observer = new IntersectionObserver(() => {}, {root, rootMargin: "10px 20%", threshold: [1, 0.25, 0]});
+  if (observer.root !== root) throw Error("root identity");
+  if (observer.rootMargin !== "10px 20% 10px 20%") throw Error("rootMargin: " + observer.rootMargin);
+  if (JSON.stringify(observer.thresholds) !== "[0,0.25,1]") throw Error("thresholds: " + JSON.stringify(observer.thresholds));
+  const defaultObserver = new IntersectionObserver(() => {}, {threshold: []});
+  if (defaultObserver.root !== null || JSON.stringify(defaultObserver.thresholds) !== "[0]") throw Error("defaults");
+  const documentObserver = new IntersectionObserver(() => {}, {root: document});
+  if (documentObserver.root !== document) throw Error("document root");
+  let errorName = "";
+  try { new IntersectionObserver(() => {}, {threshold: [2]}); } catch (e) { errorName = e.name; }
+  if (errorName !== "RangeError") throw Error("invalid threshold: " + errorName);
+  errorName = "";
+  try { new IntersectionObserver(() => {}, {rootMargin: "bogus"}); } catch (e) { errorName = e.name; }
+  if (errorName !== "SyntaxError") throw Error("invalid margin: " + errorName);
+  document.body.id = "pass";
+} catch (e) { document.body.textContent = String(e); document.body.id = "fail"; }
+</script>

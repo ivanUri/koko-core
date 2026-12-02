@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const host = document.createElement("div");
+  host.dataset.Foo = "upper";
+  host.dataset.foo = "lower";
+  host.dataset.LongExampleName = "long";
+  if (host.getAttribute("data--foo") !== "upper" || host.getAttribute("data-foo") !== "lower" ||
+      host.getAttribute("data--long-example-name") !== "long" || host.dataset.Foo !== "upper") throw Error("dataset name conversion");
+  const root = host.attachShadow({mode: "open"});
+  root.innerHTML = "<span>one</span><b>two</b>";
+  if (!Object.getOwnPropertyDescriptor(ShadowRoot.prototype, "innerHTML")?.get) throw Error("shadow own accessor");
+  if (root.querySelector("span")?.textContent !== "one" || !root.innerHTML.includes("<b>two</b>")) throw Error("shadow serialization");
+  root.innerHTML = "<i>replacement</i>";
+  if (root.childNodes.length !== 1 || root.firstChild.localName !== "i") throw Error("shadow replacement");
+  const encoder = new TextEncoder();
+  if (encoder.encoding !== "utf-8") throw Error("encoding");
+  const descriptor = Object.getOwnPropertyDescriptor(TextEncoder.prototype, "encoding");
+  if (!descriptor?.get || descriptor.set !== undefined) throw Error("encoding descriptor");
+  document.body.id = "pass";
+} catch (e) { document.body.textContent = String(e); document.body.id = "fail"; }
+</script>

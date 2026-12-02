@@ -149,17 +149,17 @@ pub fn getInnerHTML(self: *DocumentFragment, writer: *std.Io.Writer, frame: *Fra
 pub fn setInnerHTML(self: *DocumentFragment, html: []const u8, frame: *Frame) !void {
     const parent = self.asNode();
 
-    frame.domChanged();
-    var it = parent.childrenIterator();
-    while (it.next()) |child| {
-        frame.removeNode(parent, child, .{ .will_be_reconnected = false });
+    const owner_frame = parent.ownerFrame(frame);
+    owner_frame.domChanged();
+    while (parent.firstChild()) |child| {
+        owner_frame.removeNode(parent, child, .{ .will_be_reconnected = false });
     }
 
     if (html.len == 0) {
         return;
     }
 
-    try frame.parseHtmlAsChildren(parent, html);
+    try owner_frame.parseHtmlAsChildren(parent, html);
 }
 
 pub fn cloneFragment(self: *DocumentFragment, deep: bool, frame: *Frame) !*Node {

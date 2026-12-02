@@ -50,13 +50,19 @@ _registered_frame: ?*Frame = null,
 _callback: js.Function.Temp,
 _observing: std.ArrayList(*Element) = .empty,
 _root: ?*Element = null,
-_root_margin: []const u8 = "0px",
+_root_node: ?*Node = null,
+_root_margin: []const u8 = "0px 0px 0px 0px",
 _threshold: []const f64 = &.{0.0},
 _pending_entries: std.ArrayList(*IntersectionObserverEntry) = .empty,
 // Store the last intersection ratio, not only a boolean. Threshold arrays
 // must generate callbacks when an element crosses an intermediate ratio while
 // remaining intersecting.
-_previous_states: std.AutoHashMapUnmanaged(*Element, f64) = .{},
+_previous_states: std.AutoHashMapUnmanaged(*Element, PreviousState) = .{},
+
+const PreviousState = struct {
+    ratio: f64,
+    is_intersecting: bool,
+};
 
 // Shared zero DOMRect to avoid repeated allocations for non-intersecting elements
 var zero_rect: DOMRect = .{
@@ -82,16 +88,20 @@ pub fn init(callback: js.Function.Temp, options: ?ObserverInit, frame: *Frame) !
     errdefer frame.releaseArena(arena);
 
     const opts = options orelse ObserverInit{};
-    const root_margin = if (opts.rootMargin) |rm| try arena.dupe(u8, rm) else "0px";
+    const root_margin = try normalizeRootMargin(arena, opts.rootMargin orelse "0px");
 
-    const threshold = switch (opts.threshold) {
+    const threshold: []f64 = switch (opts.threshold) {
         .scalar => |s| blk: {
             const arr = try arena.alloc(f64, 1);
             arr[0] = s;
             break :blk arr;
         },
-        .array => |arr| try arena.dupe(f64, arr),
+        .array => |arr| try arena.dupe(f64, if (arr.len == 0) &.{0.0} else arr),
     };
+    for (threshold) |value| {
+        if (!std.math.isFinite(value) or value < 0.0 or value > 1.0) return error.RangeError;
+    }
+    std.mem.sort(f64, threshold, {}, std.sort.asc(f64));
 
     const root: ?*Element = blk: {
         const root_opt = opts.root orelse break :blk null;
@@ -112,10 +122,23 @@ pub fn init(callback: js.Function.Temp, options: ?ObserverInit, frame: *Frame) !
         ._arena = arena,
         ._callback = callback,
         ._root = root,
+        ._root_node = opts.root,
         ._root_margin = root_margin,
         ._threshold = threshold,
     };
     return self;
+}
+
+pub fn getRoot(self: *const IntersectionObserver) ?*Node {
+    return self._root_node;
+}
+
+pub fn getRootMargin(self: *const IntersectionObserver) []const u8 {
+    return self._root_margin;
+}
+
+pub fn getThresholds(self: *const IntersectionObserver) []const f64 {
+    return self._threshold;
 }
 
 pub fn deinit(self: *IntersectionObserver, page: *Page) void {
@@ -276,7 +299,29 @@ fn calculateIntersection(
 const RootMargins = struct { top: f64, right: f64, bottom: f64, left: f64 };
 const MarginValue = struct { scalar: f64, percent: bool };
 
-fn parseRootMargin(value: []const u8, root_width: f64, root_height: f64) RootMargins {
+fn normalizeRootMargin(allocator: Allocator, value: []const u8) ![]const u8 {
+    var parts: [4][]const u8 = undefined;
+    var count: usize = 0;
+    var it = std.mem.tokenizeAny(u8, value, " \t\r\n\x0c");
+    while (it.next()) |token| {
+        if (count == parts.len) return error.SyntaxError;
+        const percent = std.mem.endsWith(u8, token, "%");
+        const px = token.len >= 2 and std.ascii.eqlIgnoreCase(token[token.len - 2 ..], "px");
+        if (!percent and !px) return error.SyntaxError;
+        const suffix_len: usize = if (percent) 1 else 2;
+        const number = std.fmt.parseFloat(f64, token[0 .. token.len - suffix_len]) catch return error.SyntaxError;
+        if (!std.math.isFinite(number)) return error.SyntaxError;
+        parts[count] = try std.fmt.allocPrint(allocator, "{d}{s}", .{ if (number == 0) @as(f64, 0) else number, if (percent) "%" else "px" });
+        count += 1;
+    }
+    if (count == 0) return "0px 0px 0px 0px";
+    if (count == 1) parts[1] = parts[0];
+    if (count <= 2) parts[2] = parts[0];
+    if (count <= 3) parts[3] = parts[1];
+    return std.mem.join(allocator, " ", &parts);
+}
+
+fn parseRootMargin(value: []const u8, root_width: f64, _: f64) RootMargins {
     var parsed: [4]MarginValue = .{
         .{ .scalar = 0.0, .percent = false },
         .{ .scalar = 0.0, .percent = false },
@@ -316,12 +361,10 @@ fn parseRootMargin(value: []const u8, root_width: f64, root_height: f64) RootMar
         parsed[3] = parsed[1];
     }
 
-    // Percentages are relative to the corresponding root dimension.  The
-    // parser stores unitless px values as-is and percentage values as ratios;
-    // this conversion keeps the geometry calculation allocation-free.
-    const top = if (parsed[0].percent) parsed[0].scalar * root_height else parsed[0].scalar;
+    // IntersectionObserver resolves all percentage margins against root width.
+    const top = if (parsed[0].percent) parsed[0].scalar * root_width else parsed[0].scalar;
     const right = if (parsed[1].percent) parsed[1].scalar * root_width else parsed[1].scalar;
-    const bottom = if (parsed[2].percent) parsed[2].scalar * root_height else parsed[2].scalar;
+    const bottom = if (parsed[2].percent) parsed[2].scalar * root_width else parsed[2].scalar;
     const left = if (parsed[3].percent) parsed[3].scalar * root_width else parsed[3].scalar;
     return .{ .top = top, .right = right, .bottom = bottom, .left = left };
 }
@@ -351,7 +394,8 @@ fn checkIntersection(self: *IntersectionObserver, target: *Element, frame: *Fram
     // The first observation always queues an entry, including the initial
     // non-intersecting state. Subsequent entries are emitted only when the
     // threshold state changes.
-    const crossed_threshold = if (was_ratio_opt) |was_ratio| blk: {
+    const crossed_threshold = if (was_ratio_opt) |previous| blk: {
+        const was_ratio = previous.ratio;
         var crossed = false;
         for (self._threshold) |threshold| {
             if ((was_ratio < threshold and current_ratio >= threshold) or
@@ -363,8 +407,8 @@ fn checkIntersection(self: *IntersectionObserver, target: *Element, frame: *Fram
         }
         break :blk crossed;
     } else false;
-    const changed_intersection = if (was_ratio_opt) |was_ratio|
-        ((was_ratio > 0.0) != data.is_intersecting)
+    const changed_intersection = if (was_ratio_opt) |previous|
+        (previous.is_intersecting != data.is_intersecting)
     else
         true;
     const should_report = changed_intersection or crossed_threshold;
@@ -407,7 +451,7 @@ fn checkIntersection(self: *IntersectionObserver, target: *Element, frame: *Fram
 
     // Always update the previous state, even if we didn't report
     // This ensures we can detect state changes on subsequent checks
-    try self._previous_states.put(self._arena, target, current_ratio);
+    try self._previous_states.put(self._arena, target, .{ .ratio = current_ratio, .is_intersecting = data.is_intersecting });
 }
 
 pub fn checkIntersections(self: *IntersectionObserver, frame: *Frame) !void {
@@ -532,7 +576,10 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(init, .{});
+    pub const constructor = bridge.constructor(init, .{ .dom_exception = true });
+    pub const root = bridge.accessor(IntersectionObserver.getRoot, null, .{});
+    pub const rootMargin = bridge.accessor(IntersectionObserver.getRootMargin, null, .{});
+    pub const thresholds = bridge.accessor(IntersectionObserver.getThresholds, null, .{});
 
     pub const observe = bridge.function(IntersectionObserver.observe, .{});
     pub const unobserve = bridge.function(IntersectionObserver.unobserve, .{});
@@ -551,4 +598,8 @@ test "WebApi: IntersectionObserver scroll checkpoint" {
 
 test "WebApi: IntersectionObserver callback may disconnect itself" {
     try testing.htmlRunner("regression/intersection_observer_callback_disconnect.html", .{});
+}
+
+test "WebApi: IntersectionObserver option contracts" {
+    try testing.htmlRunner("regression/intersection_observer_options.html", .{});
 }

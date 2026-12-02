@@ -22,6 +22,10 @@ pub fn init() TextEncoder {
     return .{};
 }
 
+pub fn getEncoding(_: *const TextEncoder) []const u8 {
+    return "utf-8";
+}
+
 pub fn encode(_: *const TextEncoder, v_: ?js.Value) !js.TypedArray(u8) {
     const v = v_ orelse return .{ .values = "" };
 
@@ -82,7 +86,7 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(TextEncoder.init, .{});
     pub const encode = bridge.function(TextEncoder.encode, .{ .as_typed_array = true });
     pub const encodeInto = bridge.function(TextEncoder.encodeInto, .{});
-    pub const encoding = bridge.property("utf-8", .{ .template = false });
+    pub const encoding = bridge.accessor(TextEncoder.getEncoding, null, .{});
 };
 
 const testing = @import("../../../testing/testing.zig");

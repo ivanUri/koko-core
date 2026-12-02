@@ -46,9 +46,9 @@ fn camelToKebab(arena: Allocator, camel: String) !String {
 
     // Calculate output length
     var output_len: usize = 5; // "data-"
-    for (camel_str, 0..) |c, i| {
+    for (camel_str) |c| {
         output_len += 1;
-        if (std.ascii.isUpper(c) and i > 0) output_len += 1; // extra char for '-'
+        if (std.ascii.isUpper(c)) output_len += 1;
     }
 
     if (output_len <= 12) {
@@ -57,12 +57,10 @@ fn camelToKebab(arena: Allocator, camel: String) !String {
         @memcpy(content[0..5], "data-");
         var idx: usize = 5;
 
-        for (camel_str, 0..) |c, i| {
+        for (camel_str) |c| {
             if (std.ascii.isUpper(c)) {
-                if (i > 0) {
-                    content[idx] = '-';
-                    idx += 1;
-                }
+                content[idx] = '-';
+                idx += 1;
                 content[idx] = std.ascii.toLower(c);
             } else {
                 content[idx] = c;
@@ -78,11 +76,9 @@ fn camelToKebab(arena: Allocator, camel: String) !String {
     try result.ensureTotalCapacity(arena, output_len);
     result.appendSliceAssumeCapacity("data-");
 
-    for (camel_str, 0..) |c, i| {
+    for (camel_str) |c| {
         if (std.ascii.isUpper(c)) {
-            if (i > 0) {
-                result.appendAssumeCapacity('-');
-            }
+            result.appendAssumeCapacity('-');
             result.appendAssumeCapacity(std.ascii.toLower(c));
         } else {
             result.appendAssumeCapacity(c);
