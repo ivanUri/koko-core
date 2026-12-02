@@ -47,6 +47,22 @@ window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState
   const consume = async s => {const r=s.getReader(); const out=[]; while(true){const x=await r.read();if(x.done)break;out.push(x.value);}r.releaseLock();return out.join();};
   const pair = await Promise.all([consume(a),consume(b)]);
   check(pair[0] === "1,2" && pair[1] === "1,2", "tee branches");
+  const iterated = ReadableStream.from([4,5]);
+  const seen = [];
+  for await (const value of iterated) seen.push(value);
+  check(seen.join() === "4,5" && !iterated.locked, "iterator completion unlock");
+  let earlyCancel;
+  const early = new ReadableStream({start(c){c.enqueue(1);}, cancel(reason){earlyCancel = reason;}});
+  const it = early.values();
+  await it.next(); await it.return("stop");
+  check(earlyCancel === "stop" && !early.locked, "iterator return cancels");
+  const ctl = new AbortController();
+  const abortReason = new Error("abort");
+  ctl.abort(abortReason);
+  const waiting = new ReadableStream();
+  const receiving = new WritableStream();
+  check(await rejected(waiting.pipeTo(receiving, {signal:ctl.signal}), abortReason), "preaborted pipe");
+  check(!waiting.locked && !receiving.locked, "aborted pipe unlock");
   document.body.id = "pass";
 })().catch(e => { document.body.textContent = String(e); document.body.id = "fail"; });
 </script>

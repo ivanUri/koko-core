@@ -1,15 +1,16 @@
 // Compiled as a function body in the stream's realm.
 return (async () => {
-  let abortHandler, aborted;
-  const abortPromise = signal == null ? null : new Promise((_, reject) => {
-    abortHandler = () => { aborted = true; reject(signal.reason); };
-    if (signal.aborted) abortHandler();
-    else signal.addEventListener("abort", abortHandler, {once: true});
-  });
+  let abortHandler, aborted, abortPromise;
   const race = p => abortPromise ? Promise.race([abortPromise, p]) : p;
   let phase = "read";
   try {
-    if (aborted) throw signal.reason;
+    if (signal != null) {
+      if (signal.aborted) { aborted = true; throw signal.reason; }
+      abortPromise = new Promise((_, reject) => {
+        abortHandler = () => { aborted = true; reject(signal.reason); };
+        signal.addEventListener("abort", abortHandler, {once: true});
+      });
+    }
     while (true) {
       phase = "read";
       const result = await race(reader.read());
@@ -27,8 +28,9 @@ return (async () => {
     await Promise.allSettled(cleanup);
     throw error;
   } finally {
-    if (abortHandler && signal) signal.removeEventListener("abort", abortHandler);
-    reader.releaseLock();
-    writer.releaseLock();
+    try { if (abortHandler && signal) signal.removeEventListener("abort", abortHandler); }
+    finally {
+      try { reader.releaseLock(); } finally { writer.releaseLock(); }
+    }
   }
 })();

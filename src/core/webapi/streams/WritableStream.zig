@@ -47,7 +47,7 @@ _closed_resolver: ?js.PromiseResolver.Global = null,
 _ready_resolver: ?js.PromiseResolver.Global = null,
 
 const Operation = struct {
-    kind: union(enum) { write: js.Value.Global, close },
+    kind: union(enum) { write: js.Value.Temp, close },
     resolver: js.PromiseResolver.Global,
 };
 
@@ -163,7 +163,9 @@ pub fn closeUnlocked(self: *WritableStream, exec: *const Execution) !js.Promise 
 pub fn writeForWriter(self: *WritableStream, chunk: js.Value, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
     if (self._state != .writable or self._close_queued) return local.rejectPromise(.{ .type_error = "Stream is not writable" });
-    return self.enqueue(.{ .write = try chunk.persist() }, exec);
+    const owned = try chunk.temp();
+    errdefer owned.release();
+    return self.enqueue(.{ .write = owned }, exec);
 }
 
 pub fn closeForWriter(self: *WritableStream, exec: *const Execution) !js.Promise {
@@ -189,7 +191,7 @@ fn advance(self: *WritableStream) !void {
     const op = self._pending.items[0];
     const result: js.Promise = switch (op.kind) {
         .write => |chunk| blk: {
-            const value = local.toLocal(chunk);
+            const value = chunk.local(local);
             if (self._transform_stream) |ts| break :blk try ts.transformWriteAsync(value, self._execution);
             if (self._write_fn) |callback| {
                 break :blk try local.resolvePromise(try local.toLocal(callback).call(js.Value, .{ value, self._controller }));
@@ -225,7 +227,7 @@ fn onFulfilled(self: *WritableStream) void {
                 local.toLocal(resolver).resolve("writer closed", {});
             }
         },
-        .write => {},
+        .write => |chunk| chunk.release(),
     }
     local.toLocal(op.resolver).resolve("sink operation complete", {});
     if (self._pending.items.len == 0) {
@@ -240,6 +242,7 @@ fn onFulfilled(self: *WritableStream) void {
 fn onRejected(self: *WritableStream, reason: js.Value) void {
     if (self._state != .writable) return;
     self._stored_error_value = reason.persist() catch null;
+    if (self._transform_stream) |ts| ts._readable._controller.doErrorValue(reason) catch {};
     self.failNative("Sink operation rejected");
 }
 
@@ -248,8 +251,15 @@ pub fn failNative(self: *WritableStream, message: []const u8) void {
     self._state = .errored;
     self._stored_error = message;
     self._running = false;
+    if (self._transform_stream) |ts| ts._readable._controller.doError(message) catch {};
     const local = self._execution.context.local orelse return;
-    for (self._pending.items) |op| self.rejectStored(local.toLocal(op.resolver));
+    for (self._pending.items) |op| {
+        switch (op.kind) {
+            .write => |chunk| chunk.release(),
+            .close => {},
+        }
+        self.rejectStored(local.toLocal(op.resolver));
+    }
     self._pending.clearRetainingCapacity();
     self.rejectWriterPromises();
 }

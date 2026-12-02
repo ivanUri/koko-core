@@ -31,7 +31,10 @@ function cancel(i, reason) {
   reasons[i] = reason;
   if (canceled[0] && canceled[1] && !ended) {
     ended = true;
-    reader.cancel(reasons).then(settleCancel, rejectCancel).finally(() => reader.releaseLock());
+    reader.cancel(reasons).then(
+      () => { reader.releaseLock(); settleCancel(); },
+      error => { reader.releaseLock(); rejectCancel(error); }
+    );
   }
   return cancellation;
 }

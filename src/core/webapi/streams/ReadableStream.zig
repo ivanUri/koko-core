@@ -125,8 +125,14 @@ pub fn releaseReader(self: *ReadableStream) void {
     self._reader = null;
 }
 
-pub fn getAsyncIterator(self: *ReadableStream, exec: *const Execution) !*AsyncIterator {
-    return AsyncIterator.init(self, exec);
+const IteratorOptions = struct { preventCancel: bool = false };
+
+pub fn getAsyncIterator(self: *ReadableStream, options_: ?IteratorOptions, exec: *const Execution) !js.Value {
+    const options = options_ orelse IteratorOptions{};
+    const reader = try self.getReader(exec);
+    errdefer reader.releaseLock();
+    const run = try exec.context.local.?.compileFunction(@embedFile("iterator.js"), &.{ "reader", "preventCancel" }, &.{});
+    return run.call(js.Value, .{ reader, options.preventCancel });
 }
 
 pub fn getLocked(self: *const ReadableStream) bool {
@@ -400,6 +406,7 @@ pub const JsApi = struct {
     pub const locked = bridge.accessor(ReadableStream.getLocked, null, .{});
     pub const tee = bridge.function(ReadableStream.tee, .{});
     pub const from = bridge.function(ReadableStream.from, .{ .static = true });
+    pub const values = bridge.function(ReadableStream.getAsyncIterator, .{});
     pub const symbol_async_iterator = bridge.iterator(ReadableStream.getAsyncIterator, .{ .async = true });
 };
 
