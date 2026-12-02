@@ -100,43 +100,43 @@ pub const Lifecycle = struct {
     }
 };
 
-const id: Identity = .{ .frameId = 1, .loaderId = 2, .epoch = 3 };
+const test_identity: Identity = .{ .frameId = 1, .loaderId = 2, .epoch = 3 };
 
 test "manual handoff expires and does not confirm access" {
     var lifecycle: Lifecycle = .{};
     const report = Engine.classify(.{ .document_interstitial = true, .navigation_started = true });
-    const started = try lifecycle.begin(id, id, report, 100, 50, true);
+    const started = try lifecycle.begin(test_identity, test_identity, report, 100, 50, true);
     try std.testing.expectEqual(State.awaiting_manual, started.state);
     try std.testing.expectEqual(@as(?u64, 50), started.remainingMs);
-    try std.testing.expectEqual(State.timed_out, lifecycle.snapshot(id, report, 150, true).state);
-    try std.testing.expectError(error.InvalidChallengeState, lifecycle.end(id, id, report, 150, true, false));
+    try std.testing.expectEqual(State.timed_out, lifecycle.snapshot(test_identity, report, 150, true).state);
+    try std.testing.expectError(error.InvalidChallengeState, lifecycle.end(test_identity, test_identity, report, 150, true, false));
 }
 
 test "manual acknowledgement is not verification and never overrides denial" {
     var lifecycle: Lifecycle = .{};
     const report = Engine.classify(.{ .document_interstitial = true });
-    _ = try lifecycle.begin(id, id, report, 100, 50, true);
-    const ended = try lifecycle.end(id, id, report, 110, true, false);
+    _ = try lifecycle.begin(test_identity, test_identity, report, 100, 50, true);
+    const ended = try lifecycle.end(test_identity, test_identity, report, 110, true, false);
     try std.testing.expectEqual(State.manual_ended, ended.state);
     try std.testing.expect(!ended.verificationConfirmed);
     const denied = Engine.classify(.{ .document_status = 429 });
-    try std.testing.expectEqual(State.rate_limited, lifecycle.snapshot(id, denied, 111, true).state);
+    try std.testing.expectEqual(State.rate_limited, lifecycle.snapshot(test_identity, denied, 111, true).state);
 }
 
 test "stale documents and cancellation cannot reactivate handoff" {
     var lifecycle: Lifecycle = .{};
     const report = Engine.classify(.{ .document_interstitial = true });
-    _ = try lifecycle.begin(id, id, report, 10, 100, true);
+    _ = try lifecycle.begin(test_identity, test_identity, report, 10, 100, true);
     const next: Identity = .{ .frameId = 1, .loaderId = 4, .epoch = 4 };
-    try std.testing.expectError(error.StaleDocument, lifecycle.end(next, id, report, 20, true, false));
+    try std.testing.expectError(error.StaleDocument, lifecycle.end(next, test_identity, report, 20, true, false));
     try std.testing.expectEqual(State.verification_required, lifecycle.snapshot(next, report, 20, true).state);
-    try std.testing.expectEqual(State.cancelled, (try lifecycle.end(id, id, report, 20, true, true)).state);
-    try std.testing.expectEqual(State.cancelled, lifecycle.snapshot(id, report, 20, false).state);
+    try std.testing.expectEqual(State.cancelled, (try lifecycle.end(test_identity, test_identity, report, 20, true, true)).state);
+    try std.testing.expectEqual(State.cancelled, lifecycle.snapshot(test_identity, report, 20, false).state);
 }
 
 test "denied documents and provider-only reports cannot begin handoff" {
     var lifecycle: Lifecycle = .{};
-    try std.testing.expectError(error.InvalidChallengeState, lifecycle.begin(id, id, Engine.classify(.{ .document_status = 403 }), 1, 100, true));
-    try std.testing.expectError(error.InvalidChallengeState, lifecycle.begin(id, id, Engine.classify(.{ .document_status = 429 }), 1, 100, true));
-    try std.testing.expectError(error.InvalidChallengeState, lifecycle.begin(id, id, Engine.classify(.{ .document_loaded = true, .navigation_started = true }), 1, 100, true));
+    try std.testing.expectError(error.InvalidChallengeState, lifecycle.begin(test_identity, test_identity, Engine.classify(.{ .document_status = 403 }), 1, 100, true));
+    try std.testing.expectError(error.InvalidChallengeState, lifecycle.begin(test_identity, test_identity, Engine.classify(.{ .document_status = 429 }), 1, 100, true));
+    try std.testing.expectError(error.InvalidChallengeState, lifecycle.begin(test_identity, test_identity, Engine.classify(.{ .document_loaded = true, .navigation_started = true }), 1, 100, true));
 }

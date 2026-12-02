@@ -48,10 +48,22 @@ pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMRect {
     return result;
 }
 
-pub fn setX(self: *DOMRect, value: f64) void { self._x = value; self._explicit_rect = true; }
-pub fn setY(self: *DOMRect, value: f64) void { self._y = value; self._explicit_rect = true; }
-pub fn setWidth(self: *DOMRect, value: f64) void { self._width = value; self._explicit_rect = true; }
-pub fn setHeight(self: *DOMRect, value: f64) void { self._height = value; self._explicit_rect = true; }
+pub fn setX(self: *DOMRect, value: f64) void {
+    self._x = value;
+    self._explicit_rect = true;
+}
+pub fn setY(self: *DOMRect, value: f64) void {
+    self._y = value;
+    self._explicit_rect = true;
+}
+pub fn setWidth(self: *DOMRect, value: f64) void {
+    self._width = value;
+    self._explicit_rect = true;
+}
+pub fn setHeight(self: *DOMRect, value: f64) void {
+    self._height = value;
+    self._explicit_rect = true;
+}
 
 pub fn getX(self: *const DOMRect) f64 {
     if (self._explicit_rect) return self._x;
@@ -59,18 +71,18 @@ pub fn getX(self: *const DOMRect) f64 {
 }
 
 pub fn getY(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return _y;
+    if (self._explicit_rect) return self._y;
     return self.getTop();
 }
 
 pub fn getWidth(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return _width;
+    if (self._explicit_rect) return self._width;
     if (self._emoji_dims) return self._width;
     return quantizeCoord(self._width);
 }
 
 pub fn getHeight(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return _height;
+    if (self._explicit_rect) return self._height;
     if (self._emoji_dims) return self._height;
     return quantizeCoord(self._height);
 }
