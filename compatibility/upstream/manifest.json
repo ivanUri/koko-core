@@ -1,43 +1,44 @@
 {
-  "schemaVersion": 1,
-  "status": "not-fetched",
-  "policy": "All generated inventories must record an immutable commit, browser version, build configuration, feature flags, and content hash. This manifest is intentionally uninitialized until update-upstream is run.",
-  "repositories": {
-    "webref": {
-      "url": "https://github.com/w3c/webref.git",
-      "ref": "main",
-      "commit": null,
-      "contentHash": null,
-      "checkout": "compatibility/upstream/webref"
-    },
-    "wpt": {
-      "url": "https://github.com/web-platform-tests/wpt.git",
-      "ref": "master",
-      "commit": null,
-      "contentHash": null,
-      "checkout": "compatibility/upstream/wpt"
-    },
-    "mdn-browser-compat-data": {
-      "url": "https://github.com/mdn/browser-compat-data.git",
-      "ref": "main",
-      "commit": null,
-      "contentHash": null,
-      "checkout": "compatibility/upstream/mdn-browser-compat-data"
-    },
-    "chromium-blink": {
-      "url": "https://chromium.googlesource.com/chromium/src.git",
-      "ref": "main",
-      "commit": null,
-      "contentHash": null,
-      "checkout": "compatibility/upstream/chromium-blink",
-      "optional": true,
-      "note": "Optional because a full Chromium checkout is large; normal runs should provide a smaller pinned Blink WebIDL artifact via --input."
-    }
-  },
   "chromium": {
     "browserVersion": null,
-    "revision": null,
     "buildConfiguration": null,
-    "featureFlags": []
-  }
+    "featureFlags": [],
+    "revision": null
+  },
+  "policy": "All generated inventories must record an immutable commit, browser version, build configuration, feature flags, and content hash. This manifest is intentionally uninitialized until update-upstream is run.",
+  "repositories": {
+    "chromium-blink": {
+      "checkout": "compatibility/upstream/chromium-blink",
+      "commit": null,
+      "contentHash": null,
+      "note": "Optional because a full Chromium checkout is large; normal runs should provide a smaller pinned Blink WebIDL artifact via --input.",
+      "optional": true,
+      "ref": "main",
+      "url": "https://chromium.googlesource.com/chromium/src.git"
+    },
+    "mdn-browser-compat-data": {
+      "checkout": "compatibility/upstream/mdn-browser-compat-data",
+      "commit": null,
+      "contentHash": null,
+      "ref": "main",
+      "url": "https://github.com/mdn/browser-compat-data.git"
+    },
+    "webref": {
+      "checkout": "compatibility/upstream/webref",
+      "commit": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
+      "contentHash": "sha256:e83a066bb1e7e051f7124da277d14e1ea106950b587c1b3aad4045c344444716",
+      "ref": "main",
+      "url": "https://github.com/w3c/webref.git"
+    },
+    "wpt": {
+      "checkout": "compatibility/upstream/wpt",
+      "commit": null,
+      "contentHash": null,
+      "ref": "master",
+      "url": "https://github.com/web-platform-tests/wpt.git"
+    }
+  },
+  "schemaVersion": 1,
+  "status": "partially-fetched",
+  "updatedAt": "2026-12-02T04:26:13.018Z"
 }
