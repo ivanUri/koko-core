@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  attempts: 0,
+  assertOk() {
+    if (document.body.id === "pass") return true;
+    if (++this.attempts > 80) throw new Error(document.body.textContent);
+    return false;
+  },
+};
+
+try {
+  const xmlns = "http://www.w3.org/2000/xmlns/";
+  const root = document.createElementNS("urn:root", "p:root");
+  root.setAttributeNS(xmlns, "xmlns:shared", "urn:shared");
+  const child = document.createElementNS("urn:child", "c:child");
+  root.appendChild(child);
+
+  const overridden = document.createElementNS("urn:other", "o:nested");
+  overridden.setAttributeNS(xmlns, "xmlns:shared", "urn:other");
+  child.appendChild(overridden);
+
+  const result = {
+    ownPrefix: root.lookupPrefix("urn:root") === "p",
+    childOwnPrefix: child.lookupPrefix("urn:child") === "c",
+    ancestorPrefix: child.lookupPrefix("urn:shared") === "shared",
+    ancestorElementPrefix: child.lookupPrefix("urn:root") === "p",
+    shadowedPrefix: overridden.lookupPrefix("urn:shared") === null,
+    overriddenPrefix: overridden.lookupPrefix("urn:other") !== null,
+    missingNamespace: child.lookupPrefix("urn:missing") === null,
+    emptyNamespace: child.lookupPrefix("") === null,
+    nullNamespace: child.lookupPrefix(null) === null,
+  };
+  document.body.textContent = JSON.stringify(result);
+  if (Object.values(result).every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>
