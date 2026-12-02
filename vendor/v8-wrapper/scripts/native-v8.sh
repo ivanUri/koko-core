@@ -2,6 +2,16 @@
 # Execute native build work in the maker phase, not the Zig configurer.
 set -euo pipefail
 root="$1"; depot_input="$2"; cache="$3"; version="$4"; revision="$5"; os="$6"; arch="$7"; profile="$8"
+# Zig may pass "." and "./zig-pkg/..." relative to its initial cwd.
+# Resolve them before changing cwd into the V8 checkout.
+root="$(cd "$root" && pwd -P)"
+depot_input="$(cd "$depot_input" && pwd -P)"
+for input in src/binding.cpp src/inspector.h build-tools/.gn build-tools/BUILD.gn; do
+  if [[ ! -f "$root/$input" ]]; then
+    echo "Missing wrapper input: $root/$input" >&2
+    exit 1
+  fi
+done
 shift 8
 debug="$1"; symbols="$2"; asan="$3"; tsan="$4"; sandbox="$5"; pc="$6"
 case "$(uname -s):$(uname -m):$os:$arch" in
