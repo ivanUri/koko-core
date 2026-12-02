@@ -32,6 +32,6 @@ export function assetName(p,mode) {
   return 'koko-v8-'+p.os+'-'+p.arch+'-'+mode+'.tar.xz';
 }
 export async function verify(root, archive, manifest, p, mode) {
-  const expected = {schema:2,...identity(root),...p,debug:mode==='debug',pointerCompression:true,asan:false,tsan:false,sandbox:false,snapshotSha256:null,archiveSha256:await sha256(archive)};
+  const expected = {schema:2,...identity(root),...p,debug:mode==='debug',pointerCompression:true,asan:false,tsan:false,sandbox:false,intl:true,icu4x:false,temporal:false,rust:false,snapshotSha256:null,archiveSha256:await sha256(archive)};
   for (const [key,value] of Object.entries(expected)) if(manifest[key]!==value) throw Error('V8 artifact mismatch: '+key);
 }

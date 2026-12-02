@@ -96,7 +96,11 @@ default_args = {
 
   icu_use_data_file = false
 
-  # requires rust toolchain
+  # V8 15.8 enables ICU4X by default. Keep the established ICU4C Intl
+  # implementation and do not require Chromium's Rust toolchain.
+  enable_rust = false
+  v8_enable_i18n_support = true
+  v8_enable_ecma402_icu4x = false
   v8_enable_temporal_support = false
 
   # build fails on some linux systems without this

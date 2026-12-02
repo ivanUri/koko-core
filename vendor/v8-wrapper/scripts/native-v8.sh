@@ -51,7 +51,7 @@ for pair in 'src/binding.cpp:binding.cpp' 'src/inspector.h:inspector.h' 'build-t
   if ! cmp -s "$from" "$to"; then cp "$from" "$to"; fi
 done
 out="out/$os/$profile"
-args="use_siso=true is_official_build=false is_debug=$debug symbol_level=$symbols is_asan=$asan is_tsan=$tsan v8_enable_sandbox=$sandbox v8_enable_pointer_compression=$pc"
+args="use_siso=true is_official_build=false is_debug=$debug symbol_level=$symbols is_asan=$asan is_tsan=$tsan v8_enable_sandbox=$sandbox v8_enable_pointer_compression=$pc enable_rust=false v8_enable_i18n_support=true v8_enable_ecma402_icu4x=false v8_enable_temporal_support=false"
 gn --root=. --root-target=//zig --dotfile=zig/.gn gen "$out" --args="$args"
 # Optional jobs cap for a memory-constrained developer Mac.
 if [[ -n "${KOKO_V8_JOBS:-}" ]]; then
