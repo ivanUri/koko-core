@@ -70,6 +70,8 @@ pub fn build(b: *std.Build) !void {
         .macos => {
             v8_module.addSystemFrameworkPath(b.graph.cwdRelativePath("/System/Library/Frameworks"));
             v8_module.linkFramework("CoreFoundation", .{});
+            // PartitionAlloc uses SecTask entitlement and code-signing APIs.
+            v8_module.linkFramework("Security", .{});
         },
         else => {},
     }
@@ -98,6 +100,7 @@ pub fn build(b: *std.Build) !void {
                 // v8 has a dependency, abseil-cpp, which, on Mac, uses CoreFoundation
                 tests.root_module.addSystemFrameworkPath(b.graph.cwdRelativePath("/System/Library/Frameworks"));
                 tests.root_module.linkFramework("CoreFoundation", .{});
+                tests.root_module.linkFramework("Security", .{});
             },
             else => {},
         }
