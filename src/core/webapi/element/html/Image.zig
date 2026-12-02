@@ -645,6 +645,14 @@ const ImageCompletionCallback = struct {
     }
 };
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const SizesReflection = AttributeReflection.String(Image, "sizes");
+const SrcsetReflection = AttributeReflection.String(Image, "srcset");
+const UseMapReflection = AttributeReflection.String(Image, "usemap");
+const IsMapReflection = AttributeReflection.Boolean(Image, "ismap");
+const DecodingReflection = AttributeReflection.Enumerated(Image, "decoding", &.{ "sync", "async", "auto" }, "auto");
+const FetchPriorityReflection = AttributeReflection.Enumerated(Image, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Image);
 
@@ -654,6 +662,13 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const sizes = bridge.accessor(SizesReflection.get, SizesReflection.set, .{});
+    pub const srcset = bridge.accessor(SrcsetReflection.get, SrcsetReflection.set, .{});
+    pub const useMap = bridge.accessor(UseMapReflection.get, UseMapReflection.set, .{});
+    pub const isMap = bridge.accessor(IsMapReflection.get, IsMapReflection.set, .{});
+    pub const decoding = bridge.accessor(DecodingReflection.get, DecodingReflection.set, .{});
+    pub const fetchPriority = bridge.accessor(FetchPriorityReflection.get, FetchPriorityReflection.set, .{});
 
     pub const constructor = bridge.constructor(Image.constructor, .{});
     pub const src = bridge.accessor(Image.getSrc, Image.setSrc, .{});

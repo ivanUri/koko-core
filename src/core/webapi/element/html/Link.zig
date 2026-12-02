@@ -561,6 +561,14 @@ const LinkErrorCallback = struct {
     }
 };
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const MediaReflection = AttributeReflection.String(Link, "media");
+const HreflangReflection = AttributeReflection.String(Link, "hreflang");
+const TypeReflection = AttributeReflection.String(Link, "type");
+const ImageSizesReflection = AttributeReflection.String(Link, "imagesizes");
+const ImageSrcsetReflection = AttributeReflection.String(Link, "imagesrcset");
+const FetchPriorityReflection = AttributeReflection.Enumerated(Link, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Link);
 
@@ -569,6 +577,13 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const media = bridge.accessor(MediaReflection.get, MediaReflection.set, .{});
+    pub const hreflang = bridge.accessor(HreflangReflection.get, HreflangReflection.set, .{});
+    pub const @"type" = bridge.accessor(TypeReflection.get, TypeReflection.set, .{});
+    pub const imageSizes = bridge.accessor(ImageSizesReflection.get, ImageSizesReflection.set, .{});
+    pub const imageSrcset = bridge.accessor(ImageSrcsetReflection.get, ImageSrcsetReflection.set, .{});
+    pub const fetchPriority = bridge.accessor(FetchPriorityReflection.get, FetchPriorityReflection.set, .{});
 
     pub const as = bridge.accessor(Link.getAs, Link.setAs, .{});
     pub const rel = bridge.accessor(Link.getRel, Link.setRel, .{});

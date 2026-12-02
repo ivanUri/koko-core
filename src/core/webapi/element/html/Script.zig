@@ -115,6 +115,9 @@ pub fn setInnerText(self: *Script, text: []const u8, frame: *Frame) !void {
     try self.asNode().setTextContent(text, frame);
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const FetchPriorityReflection = AttributeReflection.Enumerated(Script, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Script);
 
@@ -124,13 +127,15 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
+    pub const fetchPriority = bridge.accessor(FetchPriorityReflection.get, FetchPriorityReflection.set, .{});
+
     pub const src = bridge.accessor(Script.getSrc, Script.setSrc, .{});
     pub const @"defer" = bridge.accessor(Script.getDefer, Script.setDefer, .{});
     pub const async = bridge.accessor(Script.getAsync, Script.setAsync, .{});
     pub const @"type" = bridge.accessor(Script.getType, Script.setType, .{});
     pub const nonce = bridge.accessor(Script.getNonce, Script.setNonce, .{});
     pub const charset = bridge.accessor(Script.getCharset, Script.setCharset, .{});
-    pub const noModule = bridge.accessor(Script.getNoModule, null, .{});
+    pub const noModule = bridge.accessor(Script.getNoModule, AttributeReflection.Boolean(Script, "nomodule").set, .{});
     pub const innerText = bridge.accessor(_innerText, Script.setInnerText, .{});
     fn _innerText(self: *Script, frame: *const Frame) ![]const u8 {
         var buf = std.Io.Writer.Allocating.init(frame.call_arena);

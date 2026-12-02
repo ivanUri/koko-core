@@ -191,6 +191,11 @@ fn checkElementValidity(element: *Element, frame: *Frame) !bool {
     return true;
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const NoValidateReflection = AttributeReflection.Boolean(Form, "novalidate");
+const EnctypeReflection = AttributeReflection.Enumerated(Form, "enctype", &.{ "application/x-www-form-urlencoded", "multipart/form-data", "text/plain" }, "application/x-www-form-urlencoded");
+const EncodingReflection = AttributeReflection.Enumerated(Form, "enctype", &.{ "application/x-www-form-urlencoded", "multipart/form-data", "text/plain" }, "application/x-www-form-urlencoded");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Form);
     pub const Meta = struct {
@@ -198,6 +203,10 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const noValidate = bridge.accessor(NoValidateReflection.get, NoValidateReflection.set, .{});
+    pub const enctype = bridge.accessor(EnctypeReflection.get, EnctypeReflection.set, .{});
+    pub const encoding = bridge.accessor(EncodingReflection.get, EncodingReflection.set, .{});
 
     pub const name = bridge.accessor(Form.getName, Form.setName, .{});
     pub const method = bridge.accessor(Form.getMethod, Form.setMethod, .{});

@@ -1382,6 +1382,9 @@ fn uncheckRadioGroup(self: *Input, frame: *Frame) void {
     }
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const DirNameReflection = AttributeReflection.String(Input, "dirname");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Input);
 
@@ -1390,6 +1393,8 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const dirName = bridge.accessor(DirNameReflection.get, DirNameReflection.set, .{});
 
     /// Handles [LegacyNullToEmptyString]: null → "" per HTML spec.
     fn setValueFromJS(self: *Input, js_value: js.Value, frame: *Frame) !void {

@@ -1,0 +1,65 @@
+// Shared HTML content-attribute reflection. These helpers do not implement
+// network loading, permission policy, or element-specific algorithms.
+const std = @import("std");
+const Frame = @import("../../../browser/Frame.zig");
+
+pub fn String(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub fn get(self: *T) []const u8 {
+            return self.asElement().getAttributeSafe(comptime .wrap(name)) orelse "";
+        }
+        pub fn set(self: *T, value: []const u8, frame: *Frame) !void {
+            try self.asElement().setAttributeSafe(comptime .wrap(name), .wrap(value), frame);
+        }
+    };
+}
+
+pub fn Boolean(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub fn get(self: *T) bool {
+            return self.asElement().hasAttributeSafe(comptime .wrap(name));
+        }
+        pub fn set(self: *T, value: bool, frame: *Frame) !void {
+            if (value) {
+                try self.asElement().setAttributeSafe(comptime .wrap(name), .wrap(""), frame);
+            } else {
+                try self.asElement().removeAttribute(comptime .wrap(name), frame);
+            }
+        }
+    };
+}
+
+pub fn Enumerated(comptime T: type, comptime name: []const u8, comptime values: []const []const u8, comptime fallback: []const u8) type {
+    return struct {
+        pub fn get(self: *T) []const u8 {
+            const value = self.asElement().getAttributeSafe(comptime .wrap(name)) orelse return fallback;
+            for (values) |keyword| {
+                if (std.ascii.eqlIgnoreCase(value, keyword)) return keyword;
+            }
+            return fallback;
+        }
+        pub const set = String(T, name).set;
+    };
+}
+
+// HTML reflected unsigned long limited to positive values.
+pub fn PositiveInteger(comptime T: type, comptime name: []const u8, comptime fallback: u32) type {
+    return struct {
+        pub fn get(self: *T) u32 {
+            const raw = self.asElement().getAttributeSafe(comptime .wrap(name)) orelse return fallback;
+            var value = std.mem.trimStart(u8, raw, " \t\n\r\x0c");
+            if (value.len > 0 and value[0] == '+') value = value[1..];
+            var end: usize = 0;
+            while (end < value.len and std.ascii.isDigit(value[end])) : (end += 1) {}
+            if (end == 0) return fallback;
+            const parsed = std.fmt.parseInt(u32, value[0..end], 10) catch return fallback;
+            return if (parsed == 0 or parsed > std.math.maxInt(i32)) fallback else parsed;
+        }
+        pub fn set(self: *T, value: u32, frame: *Frame) !void {
+            if (value == 0) return error.IndexSizeError;
+            var buffer: [32]u8 = undefined;
+            const text = try std.fmt.bufPrint(&buffer, "{d}", .{if (value > std.math.maxInt(i32)) fallback else value});
+            try self.asElement().setAttributeSafe(comptime .wrap(name), .wrap(text), frame);
+        }
+    };
+}

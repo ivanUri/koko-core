@@ -223,6 +223,11 @@ fn getResolvedHref(self: *Anchor, frame: *Frame) !?[:0]const u8 {
     return try self.asNode().resolveURL(href, frame, .{});
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const DownloadReflection = AttributeReflection.String(Anchor, "download");
+const HreflangReflection = AttributeReflection.String(Anchor, "hreflang");
+const PingReflection = AttributeReflection.String(Anchor, "ping");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Anchor);
 
@@ -231,6 +236,10 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const download = bridge.accessor(DownloadReflection.get, DownloadReflection.set, .{});
+    pub const hreflang = bridge.accessor(HreflangReflection.get, HreflangReflection.set, .{});
+    pub const ping = bridge.accessor(PingReflection.get, PingReflection.set, .{});
 
     pub const href = bridge.accessor(Anchor.getHref, Anchor.setHref, .{});
     pub const target = bridge.accessor(Anchor.getTarget, Anchor.setTarget, .{});

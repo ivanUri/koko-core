@@ -393,6 +393,27 @@ pub fn suffersTooShort(self: *const TextArea) bool {
     return count < @as(usize, @intCast(min));
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const PlaceholderReflection = AttributeReflection.String(TextArea, "placeholder");
+const DirNameReflection = AttributeReflection.String(TextArea, "dirname");
+const ReadOnlyReflection = AttributeReflection.Boolean(TextArea, "readonly");
+const ColsReflection = AttributeReflection.PositiveInteger(TextArea, "cols", 20);
+const RowsReflection = AttributeReflection.PositiveInteger(TextArea, "rows", 2);
+const WrapReflection = AttributeReflection.Enumerated(TextArea, "wrap", &.{ "soft", "hard" }, "soft");
+
+pub fn getType(_: *const TextArea) []const u8 {
+    return "textarea";
+}
+
+pub fn getTextLength(self: *const TextArea) u32 {
+    var count: u32 = 0;
+    for (self.getValue()) |byte| {
+        if (byte & 0xc0 == 0x80) continue;
+        count += if (byte >= 0xf0) @as(u32, 2) else 1;
+    }
+    return count;
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(TextArea);
 
@@ -401,6 +422,15 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const @"type" = bridge.accessor(TextArea.getType, null, .{});
+    pub const textLength = bridge.accessor(TextArea.getTextLength, null, .{});
+    pub const placeholder = bridge.accessor(PlaceholderReflection.get, PlaceholderReflection.set, .{});
+    pub const dirName = bridge.accessor(DirNameReflection.get, DirNameReflection.set, .{});
+    pub const readOnly = bridge.accessor(ReadOnlyReflection.get, ReadOnlyReflection.set, .{});
+    pub const cols = bridge.accessor(ColsReflection.get, ColsReflection.set, .{ .dom_exception = true });
+    pub const rows = bridge.accessor(RowsReflection.get, RowsReflection.set, .{ .dom_exception = true });
+    pub const wrap = bridge.accessor(WrapReflection.get, WrapReflection.set, .{});
 
     pub const labels = bridge.accessor(TextArea.getLabels, null, .{});
     pub const willValidate = bridge.accessor(TextArea.getWillValidate, null, .{});
@@ -438,4 +468,8 @@ const testing = @import("../../../../testing/testing.zig");
 test "WebApi: HTML.TextArea" {
     try testing.htmlRunner("element/html/textarea.html", .{});
     try testing.htmlRunner("element/html/textarea-validity.html", .{});
+}
+
+test "WebApi: HTML content attribute reflection" {
+    try testing.htmlRunner("regression/html_attribute_reflection.html", .{});
 }

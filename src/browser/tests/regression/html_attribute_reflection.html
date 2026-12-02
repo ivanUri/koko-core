@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const check = (ok, label) => { if (!ok) throw Error(label); };
+  const reflect = (tag, prop, attr, value) => {
+    const el = document.createElement(tag);
+    el[prop] = value;
+    check(el.getAttribute(attr) === value && el[prop] === value, tag + "." + prop);
+    el.setAttribute(attr, "next");
+    check(el[prop] === "next", tag + "." + prop + " reverse");
+  };
+  reflect("a", "download", "download", "test.txt");
+  reflect("a", "hreflang", "hreflang", "vi");
+  reflect("img", "srcset", "srcset", "x.png 1x");
+  reflect("img", "sizes", "sizes", "100vw");
+  reflect("link", "media", "media", "screen");
+  reflect("link", "type", "type", "text/css");
+  reflect("iframe", "width", "width", "320");
+  reflect("textarea", "placeholder", "placeholder", "hello");
+  reflect("input", "dirName", "dirname", "direction");
+  const area = document.createElement("textarea");
+  check(area.type === "textarea" && area.cols === 20 && area.rows === 2, "textarea defaults");
+  area.rows = 4; area.cols = 50;
+  check(area.rows === 4 && area.getAttribute("cols") === "50", "positive integers");
+  area.readOnly = true;
+  check(area.hasAttribute("readonly"), "readOnly true");
+  area.readOnly = false;
+  check(!area.hasAttribute("readonly"), "readOnly false");
+  area.value = "a😀";
+  check(area.textLength === 3, "UTF16 textLength");
+  let name;
+  try { area.rows = 0; } catch (e) { name = e.name; }
+  check(name === "IndexSizeError", "rows range");
+  const image = document.createElement("img");
+  check(image.decoding === "auto" && image.fetchPriority === "auto", "image defaults");
+  image.decoding = "ASYNC";
+  check(image.decoding === "async" && image.getAttribute("decoding") === "ASYNC", "enum canonicalization");
+  image.isMap = true; check(image.hasAttribute("ismap"), "isMap");
+  const form = document.createElement("form");
+  form.encoding = "multipart/form-data";
+  check(form.enctype === "multipart/form-data", "encoding alias");
+  form.noValidate = true;
+  check(form.hasAttribute("novalidate"), "noValidate");
+  const script = document.createElement("script");
+  script.noModule = true; check(script.hasAttribute("nomodule"), "noModule");
+  document.body.id = "pass";
+} catch (e) { document.body.textContent = String(e); document.body.id = "fail"; }
+</script>

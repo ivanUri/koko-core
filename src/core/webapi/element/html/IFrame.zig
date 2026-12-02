@@ -187,6 +187,11 @@ pub fn setSrcdoc(self: *IFrame, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("srcdoc"), .wrap(value), frame);
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+const WidthReflection = AttributeReflection.String(IFrame, "width");
+const HeightReflection = AttributeReflection.String(IFrame, "height");
+const LoadingReflection = AttributeReflection.Enumerated(IFrame, "loading", &.{ "lazy", "eager" }, "eager");
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(IFrame);
 
@@ -195,6 +200,10 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const width = bridge.accessor(WidthReflection.get, WidthReflection.set, .{});
+    pub const height = bridge.accessor(HeightReflection.get, HeightReflection.set, .{});
+    pub const loading = bridge.accessor(LoadingReflection.get, LoadingReflection.set, .{});
 
     pub const src = bridge.accessor(IFrame.getSrc, IFrame.setSrc, .{});
     pub const srcdoc = bridge.accessor(IFrame.getSrcdoc, IFrame.setSrcdoc, .{});
