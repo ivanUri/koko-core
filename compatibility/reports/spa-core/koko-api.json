@@ -181,12 +181,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 493
+              "line": 494
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 493
+              "line": 494
             }
           }
         }
@@ -224,12 +224,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 500
+              "line": 501
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 500
+              "line": 501
             }
           }
         },
@@ -256,12 +256,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 494
+              "line": 495
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 494
+              "line": 495
             }
           }
         },
@@ -291,12 +291,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 502
+              "line": 503
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 502
+              "line": 503
             }
           }
         },
@@ -323,12 +323,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 496
+              "line": 497
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 496
+              "line": 497
             }
           }
         },
@@ -355,12 +355,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 495
+              "line": 496
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 495
+              "line": 496
             }
           }
         },
@@ -388,12 +388,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 497
+              "line": 498
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 497
+              "line": 498
             }
           }
         },
@@ -423,12 +423,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 501
+              "line": 502
             },
             "file": "src/core/webapi/AbortSignal.zig",
             "start": {
               "column": 9,
-              "line": 501
+              "line": 502
             }
           }
         }
@@ -452,12 +452,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 503
+          "line": 504
         },
         "file": "src/core/webapi/AbortSignal.zig",
         "start": {
           "column": 11,
-          "line": 480
+          "line": 481
         }
       }
     },
@@ -25042,12 +25042,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 133
+              "line": 129
             },
             "file": "src/core/webapi/element/DOMStringMap.zig",
             "start": {
               "column": 9,
-              "line": 133
+              "line": 129
             }
           }
         }
@@ -25070,12 +25070,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 134
+          "line": 130
         },
         "file": "src/core/webapi/element/DOMStringMap.zig",
         "start": {
           "column": 11,
-          "line": 124
+          "line": 120
         }
       }
     },
@@ -36134,6 +36134,38 @@
           "binding": {
             "deletable": true,
             "factory": "bridge.accessor",
+            "getter": "DownloadReflection.get",
+            "options": {},
+            "setter": "DownloadReflection.set",
+            "static": false,
+            "target": "DownloadReflection.get"
+          },
+          "declaredName": "download",
+          "id": "koko:member:src/core/webapi/element/html/Anchor.zig:Anchor.download",
+          "kind": "attribute",
+          "name": "download",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 95,
+              "line": 240
+            },
+            "file": "src/core/webapi/element/html/Anchor.zig",
+            "start": {
+              "column": 9,
+              "line": 240
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
             "getter": "Anchor.getHash",
             "options": {},
             "setter": "Anchor.setHash",
@@ -36153,12 +36185,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 247
+              "line": 256
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 247
+              "line": 256
             }
           }
         },
@@ -36185,12 +36217,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 242
+              "line": 251
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 242
+              "line": 251
             }
           }
         },
@@ -36217,12 +36249,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 243
+              "line": 252
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 243
+              "line": 252
             }
           }
         },
@@ -36249,12 +36281,44 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 235
+              "line": 244
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 235
+              "line": 244
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "HreflangReflection.get",
+            "options": {},
+            "setter": "HreflangReflection.set",
+            "static": false,
+            "target": "HreflangReflection.get"
+          },
+          "declaredName": "hreflang",
+          "id": "koko:member:src/core/webapi/element/html/Anchor.zig:Anchor.hreflang",
+          "kind": "attribute",
+          "name": "hreflang",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 95,
+              "line": 241
+            },
+            "file": "src/core/webapi/element/html/Anchor.zig",
+            "start": {
+              "column": 9,
+              "line": 241
             }
           }
         },
@@ -36281,12 +36345,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 237
+              "line": 246
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 237
+              "line": 246
             }
           }
         },
@@ -36313,12 +36377,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 238
+              "line": 247
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 238
+              "line": 247
             }
           }
         },
@@ -36345,12 +36409,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 241
+              "line": 250
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 241
+              "line": 250
             }
           }
         },
@@ -36377,12 +36441,44 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 245
+              "line": 254
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 245
+              "line": 254
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "PingReflection.get",
+            "options": {},
+            "setter": "PingReflection.set",
+            "static": false,
+            "target": "PingReflection.get"
+          },
+          "declaredName": "ping",
+          "id": "koko:member:src/core/webapi/element/html/Anchor.zig:Anchor.ping",
+          "kind": "attribute",
+          "name": "ping",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 83,
+              "line": 242
+            },
+            "file": "src/core/webapi/element/html/Anchor.zig",
+            "start": {
+              "column": 9,
+              "line": 242
             }
           }
         },
@@ -36409,12 +36505,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 244
+              "line": 253
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 244
+              "line": 253
             }
           }
         },
@@ -36441,12 +36537,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 239
+              "line": 248
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 239
+              "line": 248
             }
           }
         },
@@ -36473,12 +36569,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 248
+              "line": 257
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 248
+              "line": 257
             }
           }
         },
@@ -36507,12 +36603,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 251
+              "line": 260
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 251
+              "line": 260
             }
           }
         },
@@ -36539,12 +36635,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 246
+              "line": 255
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 246
+              "line": 255
             }
           }
         },
@@ -36571,12 +36667,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 236
+              "line": 245
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 236
+              "line": 245
             }
           }
         },
@@ -36603,12 +36699,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 250
+              "line": 259
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 250
+              "line": 259
             }
           }
         },
@@ -36636,12 +36732,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 252
+              "line": 261
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 252
+              "line": 261
             }
           }
         },
@@ -36668,12 +36764,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 249
+              "line": 258
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 249
+              "line": 258
             }
           }
         },
@@ -36700,12 +36796,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 240
+              "line": 249
             },
             "file": "src/core/webapi/element/html/Anchor.zig",
             "start": {
               "column": 9,
-              "line": 240
+              "line": 249
             }
           }
         }
@@ -36728,12 +36824,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 263
+          "line": 272
         },
         "file": "src/core/webapi/element/html/Anchor.zig",
         "start": {
           "column": 11,
-          "line": 226
+          "line": 231
         }
       }
     },
@@ -43876,12 +43972,12 @@
           "source": {
             "end": {
               "column": 98,
-              "line": 206
+              "line": 215
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 206
+              "line": 215
             }
           }
         },
@@ -43908,12 +44004,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 204
+              "line": 213
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 204
+              "line": 213
             }
           }
         },
@@ -43941,12 +44037,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 211
+              "line": 220
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 211
+              "line": 220
             }
           }
         },
@@ -43973,12 +44069,76 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 207
+              "line": 216
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 207
+              "line": 216
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "EncodingReflection.get",
+            "options": {},
+            "setter": "EncodingReflection.set",
+            "static": false,
+            "target": "EncodingReflection.get"
+          },
+          "declaredName": "encoding",
+          "id": "koko:member:src/core/webapi/element/html/Form.zig:Form.encoding",
+          "kind": "attribute",
+          "name": "encoding",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 95,
+              "line": 209
+            },
+            "file": "src/core/webapi/element/html/Form.zig",
+            "start": {
+              "column": 9,
+              "line": 209
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "EnctypeReflection.get",
+            "options": {},
+            "setter": "EnctypeReflection.set",
+            "static": false,
+            "target": "EnctypeReflection.get"
+          },
+          "declaredName": "enctype",
+          "id": "koko:member:src/core/webapi/element/html/Form.zig:Form.enctype",
+          "kind": "attribute",
+          "name": "enctype",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 92,
+              "line": 208
+            },
+            "file": "src/core/webapi/element/html/Form.zig",
+            "start": {
+              "column": 9,
+              "line": 208
             }
           }
         },
@@ -44005,12 +44165,12 @@
           "source": {
             "end": {
               "column": 67,
-              "line": 208
+              "line": 217
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 208
+              "line": 217
             }
           }
         },
@@ -44037,12 +44197,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 203
+              "line": 212
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 203
+              "line": 212
             }
           }
         },
@@ -44069,12 +44229,44 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 202
+              "line": 211
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 202
+              "line": 211
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "NoValidateReflection.get",
+            "options": {},
+            "setter": "NoValidateReflection.set",
+            "static": false,
+            "target": "NoValidateReflection.get"
+          },
+          "declaredName": "noValidate",
+          "id": "koko:member:src/core/webapi/element/html/Form.zig:Form.noValidate",
+          "kind": "attribute",
+          "name": "noValidate",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 101,
+              "line": 207
+            },
+            "file": "src/core/webapi/element/html/Form.zig",
+            "start": {
+              "column": 9,
+              "line": 207
             }
           }
         },
@@ -44102,12 +44294,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 212
+              "line": 221
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 212
+              "line": 221
             }
           }
         },
@@ -44137,12 +44329,12 @@
           "source": {
             "end": {
               "column": 95,
-              "line": 210
+              "line": 219
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 210
+              "line": 219
             }
           }
         },
@@ -44170,12 +44362,12 @@
           "source": {
             "end": {
               "column": 58,
-              "line": 209
+              "line": 218
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 209
+              "line": 218
             }
           }
         },
@@ -44202,12 +44394,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 205
+              "line": 214
             },
             "file": "src/core/webapi/element/html/Form.zig",
             "start": {
               "column": 9,
-              "line": 205
+              "line": 214
             }
           }
         }
@@ -44230,12 +44422,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 213
+          "line": 222
         },
         "file": "src/core/webapi/element/html/Form.zig",
         "start": {
           "column": 11,
-          "line": 194
+          "line": 199
         }
       }
     },
@@ -44483,12 +44675,12 @@
           "source": {
             "end": {
               "column": 115,
-              "line": 203
+              "line": 212
             },
             "file": "src/core/webapi/element/html/IFrame.zig",
             "start": {
               "column": 9,
-              "line": 203
+              "line": 212
             }
           }
         },
@@ -44515,12 +44707,76 @@
           "source": {
             "end": {
               "column": 83,
-              "line": 202
+              "line": 211
             },
             "file": "src/core/webapi/element/html/IFrame.zig",
             "start": {
               "column": 9,
-              "line": 202
+              "line": 211
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "HeightReflection.get",
+            "options": {},
+            "setter": "HeightReflection.set",
+            "static": false,
+            "target": "HeightReflection.get"
+          },
+          "declaredName": "height",
+          "id": "koko:member:src/core/webapi/element/html/IFrame.zig:IFrame.height",
+          "kind": "attribute",
+          "name": "height",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 89,
+              "line": 205
+            },
+            "file": "src/core/webapi/element/html/IFrame.zig",
+            "start": {
+              "column": 9,
+              "line": 205
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "LoadingReflection.get",
+            "options": {},
+            "setter": "LoadingReflection.set",
+            "static": false,
+            "target": "LoadingReflection.get"
+          },
+          "declaredName": "loading",
+          "id": "koko:member:src/core/webapi/element/html/IFrame.zig:IFrame.loading",
+          "kind": "attribute",
+          "name": "loading",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 92,
+              "line": 206
+            },
+            "file": "src/core/webapi/element/html/IFrame.zig",
+            "start": {
+              "column": 9,
+              "line": 206
             }
           }
         },
@@ -44547,12 +44803,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 201
+              "line": 210
             },
             "file": "src/core/webapi/element/html/IFrame.zig",
             "start": {
               "column": 9,
-              "line": 201
+              "line": 210
             }
           }
         },
@@ -44579,12 +44835,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 204
+              "line": 213
             },
             "file": "src/core/webapi/element/html/IFrame.zig",
             "start": {
               "column": 9,
-              "line": 204
+              "line": 213
             }
           }
         },
@@ -44611,12 +44867,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 199
+              "line": 208
             },
             "file": "src/core/webapi/element/html/IFrame.zig",
             "start": {
               "column": 9,
-              "line": 199
+              "line": 208
             }
           }
         },
@@ -44643,12 +44899,44 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 200
+              "line": 209
             },
             "file": "src/core/webapi/element/html/IFrame.zig",
             "start": {
               "column": 9,
-              "line": 200
+              "line": 209
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "WidthReflection.get",
+            "options": {},
+            "setter": "WidthReflection.set",
+            "static": false,
+            "target": "WidthReflection.get"
+          },
+          "declaredName": "width",
+          "id": "koko:member:src/core/webapi/element/html/IFrame.zig:IFrame.width",
+          "kind": "attribute",
+          "name": "width",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 86,
+              "line": 204
+            },
+            "file": "src/core/webapi/element/html/IFrame.zig",
+            "start": {
+              "column": 9,
+              "line": 204
             }
           }
         }
@@ -44671,12 +44959,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 205
+          "line": 214
         },
         "file": "src/core/webapi/element/html/IFrame.zig",
         "start": {
           "column": 11,
-          "line": 190
+          "line": 195
         }
       }
     },
@@ -44712,12 +45000,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 658
+              "line": 673
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 658
+              "line": 673
             }
           }
         }
@@ -44750,12 +45038,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 661
+              "line": 676
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 661
+              "line": 676
             }
           }
         },
@@ -44782,12 +45070,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 669
+              "line": 684
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 669
+              "line": 684
             }
           }
         },
@@ -44814,12 +45102,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 665
+              "line": 680
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 665
+              "line": 680
             }
           }
         },
@@ -44846,12 +45134,76 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 660
+              "line": 675
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 660
+              "line": 675
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "DecodingReflection.get",
+            "options": {},
+            "setter": "DecodingReflection.set",
+            "static": false,
+            "target": "DecodingReflection.get"
+          },
+          "declaredName": "decoding",
+          "id": "koko:member:src/core/webapi/element/html/Image.zig:Image.decoding",
+          "kind": "attribute",
+          "name": "decoding",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 95,
+              "line": 670
+            },
+            "file": "src/core/webapi/element/html/Image.zig",
+            "start": {
+              "column": 9,
+              "line": 670
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "FetchPriorityReflection.get",
+            "options": {},
+            "setter": "FetchPriorityReflection.set",
+            "static": false,
+            "target": "FetchPriorityReflection.get"
+          },
+          "declaredName": "fetchPriority",
+          "id": "koko:member:src/core/webapi/element/html/Image.zig:Image.fetchPriority",
+          "kind": "attribute",
+          "name": "fetchPriority",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 110,
+              "line": 671
+            },
+            "file": "src/core/webapi/element/html/Image.zig",
+            "start": {
+              "column": 9,
+              "line": 671
             }
           }
         },
@@ -44878,12 +45230,44 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 664
+              "line": 679
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 664
+              "line": 679
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "IsMapReflection.get",
+            "options": {},
+            "setter": "IsMapReflection.set",
+            "static": false,
+            "target": "IsMapReflection.get"
+          },
+          "declaredName": "isMap",
+          "id": "koko:member:src/core/webapi/element/html/Image.zig:Image.isMap",
+          "kind": "attribute",
+          "name": "isMap",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 86,
+              "line": 669
+            },
+            "file": "src/core/webapi/element/html/Image.zig",
+            "start": {
+              "column": 9,
+              "line": 669
             }
           }
         },
@@ -44910,12 +45294,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 666
+              "line": 681
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 666
+              "line": 681
             }
           }
         },
@@ -44942,12 +45326,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 662
+              "line": 677
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 662
+              "line": 677
             }
           }
         },
@@ -44974,12 +45358,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 668
+              "line": 683
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 668
+              "line": 683
             }
           }
         },
@@ -45006,12 +45390,44 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 667
+              "line": 682
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 667
+              "line": 682
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "SizesReflection.get",
+            "options": {},
+            "setter": "SizesReflection.set",
+            "static": false,
+            "target": "SizesReflection.get"
+          },
+          "declaredName": "sizes",
+          "id": "koko:member:src/core/webapi/element/html/Image.zig:Image.sizes",
+          "kind": "attribute",
+          "name": "sizes",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 86,
+              "line": 666
+            },
+            "file": "src/core/webapi/element/html/Image.zig",
+            "start": {
+              "column": 9,
+              "line": 666
             }
           }
         },
@@ -45038,12 +45454,76 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 659
+              "line": 674
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 659
+              "line": 674
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "SrcsetReflection.get",
+            "options": {},
+            "setter": "SrcsetReflection.set",
+            "static": false,
+            "target": "SrcsetReflection.get"
+          },
+          "declaredName": "srcset",
+          "id": "koko:member:src/core/webapi/element/html/Image.zig:Image.srcset",
+          "kind": "attribute",
+          "name": "srcset",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 89,
+              "line": 667
+            },
+            "file": "src/core/webapi/element/html/Image.zig",
+            "start": {
+              "column": 9,
+              "line": 667
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "UseMapReflection.get",
+            "options": {},
+            "setter": "UseMapReflection.set",
+            "static": false,
+            "target": "UseMapReflection.get"
+          },
+          "declaredName": "useMap",
+          "id": "koko:member:src/core/webapi/element/html/Image.zig:Image.useMap",
+          "kind": "attribute",
+          "name": "useMap",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 89,
+              "line": 668
+            },
+            "file": "src/core/webapi/element/html/Image.zig",
+            "start": {
+              "column": 9,
+              "line": 668
             }
           }
         },
@@ -45070,12 +45550,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 663
+              "line": 678
             },
             "file": "src/core/webapi/element/html/Image.zig",
             "start": {
               "column": 9,
-              "line": 663
+              "line": 678
             }
           }
         }
@@ -45099,12 +45579,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 670
+          "line": 685
         },
         "file": "src/core/webapi/element/html/Image.zig",
         "start": {
           "column": 11,
-          "line": 648
+          "line": 656
         }
       }
     },
@@ -45145,12 +45625,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 1411
+              "line": 1416
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1411
+              "line": 1416
             }
           }
         },
@@ -45177,12 +45657,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 1413
+              "line": 1418
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1413
+              "line": 1418
             }
           }
         },
@@ -45209,12 +45689,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1428
+              "line": 1433
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1428
+              "line": 1433
             }
           }
         },
@@ -45241,12 +45721,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1406
+              "line": 1411
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1406
+              "line": 1411
             }
           }
         },
@@ -45274,12 +45754,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 1432
+              "line": 1437
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1432
+              "line": 1437
             }
           }
         },
@@ -45306,12 +45786,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1407
+              "line": 1412
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1407
+              "line": 1412
             }
           }
         },
@@ -45338,12 +45818,44 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1405
+              "line": 1410
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1405
+              "line": 1410
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "DirNameReflection.get",
+            "options": {},
+            "setter": "DirNameReflection.set",
+            "static": false,
+            "target": "DirNameReflection.get"
+          },
+          "declaredName": "dirName",
+          "id": "koko:member:src/core/webapi/element/html/Input.zig:Input.dirName",
+          "kind": "attribute",
+          "name": "dirName",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 92,
+              "line": 1397
+            },
+            "file": "src/core/webapi/element/html/Input.zig",
+            "start": {
+              "column": 9,
+              "line": 1397
             }
           }
         },
@@ -45370,12 +45882,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 1408
+              "line": 1413
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1408
+              "line": 1413
             }
           }
         },
@@ -45404,12 +45916,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 1419
+              "line": 1424
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1419
+              "line": 1424
             }
           }
         },
@@ -45436,12 +45948,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 1418
+              "line": 1423
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1418
+              "line": 1423
             }
           }
         },
@@ -45468,12 +45980,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1421
+              "line": 1426
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1421
+              "line": 1426
             }
           }
         },
@@ -45500,12 +46012,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 1420
+              "line": 1425
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1420
+              "line": 1425
             }
           }
         },
@@ -45532,12 +46044,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 1425
+              "line": 1430
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1425
+              "line": 1430
             }
           }
         },
@@ -45566,12 +46078,12 @@
           "source": {
             "end": {
               "column": 111,
-              "line": 1414
+              "line": 1419
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1414
+              "line": 1419
             }
           }
         },
@@ -45598,12 +46110,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 1424
+              "line": 1429
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1424
+              "line": 1429
             }
           }
         },
@@ -45632,12 +46144,12 @@
           "source": {
             "end": {
               "column": 111,
-              "line": 1415
+              "line": 1420
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1415
+              "line": 1420
             }
           }
         },
@@ -45664,12 +46176,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 1427
+              "line": 1432
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1427
+              "line": 1432
             }
           }
         },
@@ -45696,12 +46208,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 1409
+              "line": 1414
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1409
+              "line": 1414
             }
           }
         },
@@ -45728,12 +46240,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1402
+              "line": 1407
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1402
+              "line": 1407
             }
           }
         },
@@ -45760,12 +46272,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1423
+              "line": 1428
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1423
+              "line": 1428
             }
           }
         },
@@ -45792,12 +46304,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1422
+              "line": 1427
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1422
+              "line": 1427
             }
           }
         },
@@ -45824,12 +46336,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 1412
+              "line": 1417
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1412
+              "line": 1417
             }
           }
         },
@@ -45857,12 +46369,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 1433
+              "line": 1438
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1433
+              "line": 1438
             }
           }
         },
@@ -45889,12 +46401,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 1410
+              "line": 1415
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1410
+              "line": 1415
             }
           }
         },
@@ -45922,12 +46434,12 @@
           "source": {
             "end": {
               "column": 59,
-              "line": 1435
+              "line": 1440
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1435
+              "line": 1440
             }
           }
         },
@@ -45954,12 +46466,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 1439
+              "line": 1444
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1439
+              "line": 1444
             }
           }
         },
@@ -45986,12 +46498,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1438
+              "line": 1443
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1438
+              "line": 1443
             }
           }
         },
@@ -46018,12 +46530,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1437
+              "line": 1442
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1437
+              "line": 1442
             }
           }
         },
@@ -46051,12 +46563,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 1434
+              "line": 1439
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1434
+              "line": 1439
             }
           }
         },
@@ -46086,12 +46598,12 @@
           "source": {
             "end": {
               "column": 104,
-              "line": 1440
+              "line": 1445
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1440
+              "line": 1445
             }
           }
         },
@@ -46118,12 +46630,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 1416
+              "line": 1421
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1416
+              "line": 1421
             }
           }
         },
@@ -46150,12 +46662,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 1417
+              "line": 1422
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1417
+              "line": 1422
             }
           }
         },
@@ -46182,12 +46694,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 1426
+              "line": 1431
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1426
+              "line": 1431
             }
           }
         },
@@ -46214,12 +46726,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 1403
+              "line": 1408
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1403
+              "line": 1408
             }
           }
         },
@@ -46246,12 +46758,12 @@
           "source": {
             "end": {
               "column": 90,
-              "line": 1431
+              "line": 1436
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1431
+              "line": 1436
             }
           }
         },
@@ -46278,12 +46790,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1430
+              "line": 1435
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1430
+              "line": 1435
             }
           }
         },
@@ -46312,12 +46824,12 @@
           "source": {
             "end": {
               "column": 99,
-              "line": 1404
+              "line": 1409
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1404
+              "line": 1409
             }
           }
         },
@@ -46344,12 +46856,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 1429
+              "line": 1434
             },
             "file": "src/core/webapi/element/html/Input.zig",
             "start": {
               "column": 9,
-              "line": 1429
+              "line": 1434
             }
           }
         }
@@ -46372,12 +46884,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 1441
+          "line": 1446
         },
         "file": "src/core/webapi/element/html/Input.zig",
         "start": {
           "column": 11,
-          "line": 1385
+          "line": 1388
         }
       }
     },
@@ -46639,12 +47151,12 @@
           "source": {
             "end": {
               "column": 65,
-              "line": 573
+              "line": 588
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 573
+              "line": 588
             }
           }
         },
@@ -46671,12 +47183,44 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 577
+              "line": 592
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 577
+              "line": 592
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "FetchPriorityReflection.get",
+            "options": {},
+            "setter": "FetchPriorityReflection.set",
+            "static": false,
+            "target": "FetchPriorityReflection.get"
+          },
+          "declaredName": "fetchPriority",
+          "id": "koko:member:src/core/webapi/element/html/Link.zig:Link.fetchPriority",
+          "kind": "attribute",
+          "name": "fetchPriority",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 110,
+              "line": 586
+            },
+            "file": "src/core/webapi/element/html/Link.zig",
+            "start": {
+              "column": 9,
+              "line": 586
             }
           }
         },
@@ -46703,12 +47247,140 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 575
+              "line": 590
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 575
+              "line": 590
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "HreflangReflection.get",
+            "options": {},
+            "setter": "HreflangReflection.set",
+            "static": false,
+            "target": "HreflangReflection.get"
+          },
+          "declaredName": "hreflang",
+          "id": "koko:member:src/core/webapi/element/html/Link.zig:Link.hreflang",
+          "kind": "attribute",
+          "name": "hreflang",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 95,
+              "line": 582
+            },
+            "file": "src/core/webapi/element/html/Link.zig",
+            "start": {
+              "column": 9,
+              "line": 582
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "ImageSizesReflection.get",
+            "options": {},
+            "setter": "ImageSizesReflection.set",
+            "static": false,
+            "target": "ImageSizesReflection.get"
+          },
+          "declaredName": "imageSizes",
+          "id": "koko:member:src/core/webapi/element/html/Link.zig:Link.imageSizes",
+          "kind": "attribute",
+          "name": "imageSizes",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 101,
+              "line": 584
+            },
+            "file": "src/core/webapi/element/html/Link.zig",
+            "start": {
+              "column": 9,
+              "line": 584
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "ImageSrcsetReflection.get",
+            "options": {},
+            "setter": "ImageSrcsetReflection.set",
+            "static": false,
+            "target": "ImageSrcsetReflection.get"
+          },
+          "declaredName": "imageSrcset",
+          "id": "koko:member:src/core/webapi/element/html/Link.zig:Link.imageSrcset",
+          "kind": "attribute",
+          "name": "imageSrcset",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 104,
+              "line": 585
+            },
+            "file": "src/core/webapi/element/html/Link.zig",
+            "start": {
+              "column": 9,
+              "line": 585
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "MediaReflection.get",
+            "options": {},
+            "setter": "MediaReflection.set",
+            "static": false,
+            "target": "MediaReflection.get"
+          },
+          "declaredName": "media",
+          "id": "koko:member:src/core/webapi/element/html/Link.zig:Link.media",
+          "kind": "attribute",
+          "name": "media",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 86,
+              "line": 581
+            },
+            "file": "src/core/webapi/element/html/Link.zig",
+            "start": {
+              "column": 9,
+              "line": 581
             }
           }
         },
@@ -46735,12 +47407,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 574
+              "line": 589
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 574
+              "line": 589
             }
           }
         },
@@ -46769,12 +47441,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 578
+              "line": 593
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 578
+              "line": 593
             }
           }
         },
@@ -46803,12 +47475,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 576
+              "line": 591
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 576
+              "line": 591
             }
           }
         },
@@ -46837,12 +47509,44 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 579
+              "line": 594
             },
             "file": "src/core/webapi/element/html/Link.zig",
             "start": {
               "column": 9,
-              "line": 579
+              "line": 594
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "TypeReflection.get",
+            "options": {},
+            "setter": "TypeReflection.set",
+            "static": false,
+            "target": "TypeReflection.get"
+          },
+          "declaredName": "type",
+          "id": "koko:member:src/core/webapi/element/html/Link.zig:Link.type",
+          "kind": "attribute",
+          "name": "type",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 86,
+              "line": 583
+            },
+            "file": "src/core/webapi/element/html/Link.zig",
+            "start": {
+              "column": 9,
+              "line": 583
             }
           }
         }
@@ -46865,12 +47569,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 597
+          "line": 612
         },
         "file": "src/core/webapi/element/html/Link.zig",
         "start": {
           "column": 11,
-          "line": 564
+          "line": 572
         }
       }
     },
@@ -49837,12 +50541,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 129
+              "line": 134
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 129
+              "line": 134
             }
           }
         },
@@ -49869,12 +50573,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 132
+              "line": 137
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 132
+              "line": 137
             }
           }
         },
@@ -49901,12 +50605,44 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 128
+              "line": 133
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 128
+              "line": 133
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "FetchPriorityReflection.get",
+            "options": {},
+            "setter": "FetchPriorityReflection.set",
+            "static": false,
+            "target": "FetchPriorityReflection.get"
+          },
+          "declaredName": "fetchPriority",
+          "id": "koko:member:src/core/webapi/element/html/Script.zig:Script.fetchPriority",
+          "kind": "attribute",
+          "name": "fetchPriority",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 110,
+              "line": 130
+            },
+            "file": "src/core/webapi/element/html/Script.zig",
+            "start": {
+              "column": 9,
+              "line": 130
             }
           }
         },
@@ -49933,12 +50669,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 134
+              "line": 139
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 134
+              "line": 139
             }
           }
         },
@@ -49948,7 +50684,7 @@
             "factory": "bridge.accessor",
             "getter": "Script.getNoModule",
             "options": {},
-            "setter": "null",
+            "setter": "AttributeReflection.Boolean(Script, \"nomodule\").set",
             "static": false,
             "target": "Script.getNoModule"
           },
@@ -49964,13 +50700,13 @@
           },
           "source": {
             "end": {
-              "column": 73,
-              "line": 133
+              "column": 120,
+              "line": 138
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 133
+              "line": 138
             }
           }
         },
@@ -49997,12 +50733,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 131
+              "line": 136
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 131
+              "line": 136
             }
           }
         },
@@ -50029,12 +50765,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 127
+              "line": 132
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 127
+              "line": 132
             }
           }
         },
@@ -50061,12 +50797,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 140
+              "line": 145
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 140
+              "line": 145
             }
           }
         },
@@ -50093,12 +50829,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 130
+              "line": 135
             },
             "file": "src/core/webapi/element/html/Script.zig",
             "start": {
               "column": 9,
-              "line": 130
+              "line": 135
             }
           }
         }
@@ -50121,12 +50857,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 146
+          "line": 151
         },
         "file": "src/core/webapi/element/html/Script.zig",
         "start": {
           "column": 11,
-          "line": 118
+          "line": 121
         }
       }
     },
@@ -51727,12 +52463,46 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 409
+              "line": 439
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 409
+              "line": 439
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "ColsReflection.get",
+            "options": {
+              "dom_exception": true
+            },
+            "setter": "ColsReflection.set",
+            "static": false,
+            "target": "ColsReflection.get"
+          },
+          "declaredName": "cols",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.cols",
+          "kind": "attribute",
+          "name": "cols",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 106,
+              "line": 431
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 431
             }
           }
         },
@@ -51759,12 +52529,44 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 414
+              "line": 444
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 414
+              "line": 444
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "DirNameReflection.get",
+            "options": {},
+            "setter": "DirNameReflection.set",
+            "static": false,
+            "target": "DirNameReflection.get"
+          },
+          "declaredName": "dirName",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.dirName",
+          "kind": "attribute",
+          "name": "dirName",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 92,
+              "line": 429
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 429
             }
           }
         },
@@ -51791,12 +52593,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 415
+              "line": 445
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 415
+              "line": 445
             }
           }
         },
@@ -51823,12 +52625,12 @@
           "source": {
             "end": {
               "column": 67,
-              "line": 420
+              "line": 450
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 420
+              "line": 450
             }
           }
         },
@@ -51855,12 +52657,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 405
+              "line": 435
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 405
+              "line": 435
             }
           }
         },
@@ -51889,12 +52691,12 @@
           "source": {
             "end": {
               "column": 117,
-              "line": 418
+              "line": 448
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 418
+              "line": 448
             }
           }
         },
@@ -51923,12 +52725,12 @@
           "source": {
             "end": {
               "column": 117,
-              "line": 419
+              "line": 449
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 419
+              "line": 449
             }
           }
         },
@@ -51955,12 +52757,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 416
+              "line": 446
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 416
+              "line": 446
             }
           }
         },
@@ -51987,12 +52789,76 @@
           "source": {
             "end": {
               "column": 118,
-              "line": 412
+              "line": 442
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 412
+              "line": 442
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "PlaceholderReflection.get",
+            "options": {},
+            "setter": "PlaceholderReflection.set",
+            "static": false,
+            "target": "PlaceholderReflection.get"
+          },
+          "declaredName": "placeholder",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.placeholder",
+          "kind": "attribute",
+          "name": "placeholder",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 104,
+              "line": 428
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 428
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "ReadOnlyReflection.get",
+            "options": {},
+            "setter": "ReadOnlyReflection.set",
+            "static": false,
+            "target": "ReadOnlyReflection.get"
+          },
+          "declaredName": "readOnly",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.readOnly",
+          "kind": "attribute",
+          "name": "readOnly",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 95,
+              "line": 430
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 430
             }
           }
         },
@@ -52020,12 +52886,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 410
+              "line": 440
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 410
+              "line": 440
             }
           }
         },
@@ -52052,12 +52918,46 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 417
+              "line": 447
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 417
+              "line": 447
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "RowsReflection.get",
+            "options": {
+              "dom_exception": true
+            },
+            "setter": "RowsReflection.set",
+            "static": false,
+            "target": "RowsReflection.get"
+          },
+          "declaredName": "rows",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.rows",
+          "kind": "attribute",
+          "name": "rows",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 106,
+              "line": 432
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 432
             }
           }
         },
@@ -52085,12 +52985,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 421
+              "line": 451
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 421
+              "line": 451
             }
           }
         },
@@ -52117,12 +53017,12 @@
           "source": {
             "end": {
               "column": 95,
-              "line": 425
+              "line": 455
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 425
+              "line": 455
             }
           }
         },
@@ -52149,12 +53049,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 424
+              "line": 454
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 424
+              "line": 454
             }
           }
         },
@@ -52181,12 +53081,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 423
+              "line": 453
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 423
+              "line": 453
             }
           }
         },
@@ -52214,12 +53114,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 411
+              "line": 441
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 411
+              "line": 441
             }
           }
         },
@@ -52249,6 +53149,70 @@
           "source": {
             "end": {
               "column": 107,
+              "line": 456
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 456
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "TextArea.getTextLength",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "TextArea.getTextLength"
+          },
+          "declaredName": "textLength",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.textLength",
+          "kind": "attribute",
+          "name": "textLength",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 79,
+              "line": 427
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 427
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "TextArea.getType",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "TextArea.getType"
+          },
+          "declaredName": "type",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.type",
+          "kind": "attribute",
+          "name": "type",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 70,
               "line": 426
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
@@ -52281,12 +53245,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 408
+              "line": 438
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 408
+              "line": 438
             }
           }
         },
@@ -52313,12 +53277,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 407
+              "line": 437
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 407
+              "line": 437
             }
           }
         },
@@ -52345,12 +53309,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 413
+              "line": 443
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 413
+              "line": 443
             }
           }
         },
@@ -52377,12 +53341,44 @@
           "source": {
             "end": {
               "column": 83,
-              "line": 406
+              "line": 436
             },
             "file": "src/core/webapi/element/html/TextArea.zig",
             "start": {
               "column": 9,
-              "line": 406
+              "line": 436
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "WrapReflection.get",
+            "options": {},
+            "setter": "WrapReflection.set",
+            "static": false,
+            "target": "WrapReflection.get"
+          },
+          "declaredName": "wrap",
+          "id": "koko:member:src/core/webapi/element/html/TextArea.zig:TextArea.wrap",
+          "kind": "attribute",
+          "name": "wrap",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 83,
+              "line": 433
+            },
+            "file": "src/core/webapi/element/html/TextArea.zig",
+            "start": {
+              "column": 9,
+              "line": 433
             }
           }
         }
@@ -52405,12 +53401,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 427
+          "line": 457
         },
         "file": "src/core/webapi/element/html/TextArea.zig",
         "start": {
           "column": 11,
-          "line": 396
+          "line": 417
         }
       }
     },
@@ -56526,7 +57522,9 @@
               "value": 1
             },
             "factory": "bridge.constructor",
-            "options": {},
+            "options": {
+              "dom_exception": true
+            },
             "target": "init"
           },
           "declaredName": "constructor",
@@ -56541,13 +57539,13 @@
           },
           "source": {
             "end": {
-              "column": 59,
-              "line": 535
+              "column": 82,
+              "line": 579
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 9,
-              "line": 535
+              "line": 579
             }
           }
         }
@@ -56581,12 +57579,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 539
+              "line": 586
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 9,
-              "line": 539
+              "line": 586
             }
           }
         },
@@ -56614,12 +57612,76 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 537
+              "line": 584
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 9,
-              "line": 537
+              "line": 584
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "IntersectionObserver.getRoot",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "IntersectionObserver.getRoot"
+          },
+          "declaredName": "root",
+          "id": "koko:member:src/core/webapi/IntersectionObserver.zig:IntersectionObserver.root",
+          "kind": "attribute",
+          "name": "root",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 79,
+              "line": 580
+            },
+            "file": "src/core/webapi/IntersectionObserver.zig",
+            "start": {
+              "column": 9,
+              "line": 580
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "IntersectionObserver.getRootMargin",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "IntersectionObserver.getRootMargin"
+          },
+          "declaredName": "rootMargin",
+          "id": "koko:member:src/core/webapi/IntersectionObserver.zig:IntersectionObserver.rootMargin",
+          "kind": "attribute",
+          "name": "rootMargin",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 91,
+              "line": 581
+            },
+            "file": "src/core/webapi/IntersectionObserver.zig",
+            "start": {
+              "column": 9,
+              "line": 581
             }
           }
         },
@@ -56647,12 +57709,44 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 540
+              "line": 587
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 9,
-              "line": 540
+              "line": 587
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "IntersectionObserver.getThresholds",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "IntersectionObserver.getThresholds"
+          },
+          "declaredName": "thresholds",
+          "id": "koko:member:src/core/webapi/IntersectionObserver.zig:IntersectionObserver.thresholds",
+          "kind": "attribute",
+          "name": "thresholds",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 91,
+              "line": 582
+            },
+            "file": "src/core/webapi/IntersectionObserver.zig",
+            "start": {
+              "column": 9,
+              "line": 582
             }
           }
         },
@@ -56680,12 +57774,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 538
+              "line": 585
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 9,
-              "line": 538
+              "line": 585
             }
           }
         }
@@ -56708,12 +57802,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 541
+          "line": 588
         },
         "file": "src/core/webapi/IntersectionObserver.zig",
         "start": {
           "column": 11,
-          "line": 526
+          "line": 570
         }
       }
     },
@@ -56754,12 +57848,12 @@
           "source": {
             "end": {
               "column": 116,
-              "line": 518
+              "line": 562
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 518
+              "line": 562
             }
           }
         },
@@ -56786,12 +57880,12 @@
           "source": {
             "end": {
               "column": 114,
-              "line": 521
+              "line": 565
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 521
+              "line": 565
             }
           }
         },
@@ -56818,12 +57912,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 519
+              "line": 563
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 519
+              "line": 563
             }
           }
         },
@@ -56850,12 +57944,12 @@
           "source": {
             "end": {
               "column": 108,
-              "line": 522
+              "line": 566
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 522
+              "line": 566
             }
           }
         },
@@ -56882,12 +57976,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 520
+              "line": 564
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 520
+              "line": 564
             }
           }
         },
@@ -56914,12 +58008,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 516
+              "line": 560
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 516
+              "line": 560
             }
           }
         },
@@ -56946,12 +58040,12 @@
           "source": {
             "end": {
               "column": 88,
-              "line": 517
+              "line": 561
             },
             "file": "src/core/webapi/IntersectionObserver.zig",
             "start": {
               "column": 13,
-              "line": 517
+              "line": 561
             }
           }
         }
@@ -56974,12 +58068,12 @@
       "source": {
         "end": {
           "column": 6,
-          "line": 523
+          "line": 567
         },
         "file": "src/core/webapi/IntersectionObserver.zig",
         "start": {
           "column": 15,
-          "line": 507
+          "line": 551
         }
       }
     },
@@ -59086,12 +60180,12 @@
         {
           "binding": {
             "arity": {
-              "source": "zig-signature",
+              "source": "binding-option",
               "value": 1
             },
             "factory": "bridge.function",
             "options": {
-              "noop": true
+              "length": 1
             },
             "static": false,
             "target": "MediaQueryList.addListener"
@@ -59101,20 +60195,20 @@
           "kind": "operation",
           "name": "addListener",
           "signals": {
-            "noop": true,
+            "noop": false,
             "notes": [],
             "unsupported": false,
             "wptOnly": false
           },
           "source": {
             "end": {
-              "column": 92,
-              "line": 76
+              "column": 91,
+              "line": 93
             },
             "file": "src/core/webapi/css/MediaQueryList.zig",
             "start": {
               "column": 9,
-              "line": 76
+              "line": 93
             }
           }
         },
@@ -59141,12 +60235,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 75
+              "line": 92
             },
             "file": "src/core/webapi/css/MediaQueryList.zig",
             "start": {
               "column": 9,
-              "line": 75
+              "line": 92
             }
           }
         },
@@ -59173,24 +60267,56 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 74
+              "line": 91
             },
             "file": "src/core/webapi/css/MediaQueryList.zig",
             "start": {
               "column": 9,
-              "line": 74
+              "line": 91
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "MediaQueryList.getOnChange",
+            "options": {},
+            "setter": "MediaQueryList.setOnChange",
+            "static": false,
+            "target": "MediaQueryList.getOnChange"
+          },
+          "declaredName": "onchange",
+          "id": "koko:member:src/core/webapi/css/MediaQueryList.zig:MediaQueryList.onchange",
+          "kind": "attribute",
+          "name": "onchange",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 103,
+              "line": 95
+            },
+            "file": "src/core/webapi/css/MediaQueryList.zig",
+            "start": {
+              "column": 9,
+              "line": 95
             }
           }
         },
         {
           "binding": {
             "arity": {
-              "source": "zig-signature",
+              "source": "binding-option",
               "value": 1
             },
             "factory": "bridge.function",
             "options": {
-              "noop": true
+              "length": 1
             },
             "static": false,
             "target": "MediaQueryList.removeListener"
@@ -59200,20 +60326,20 @@
           "kind": "operation",
           "name": "removeListener",
           "signals": {
-            "noop": true,
+            "noop": false,
             "notes": [],
             "unsupported": false,
             "wptOnly": false
           },
           "source": {
             "end": {
-              "column": 98,
-              "line": 77
+              "column": 97,
+              "line": 94
             },
             "file": "src/core/webapi/css/MediaQueryList.zig",
             "start": {
               "column": 9,
-              "line": 77
+              "line": 94
             }
           }
         }
@@ -59236,12 +60362,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 78
+          "line": 96
         },
         "file": "src/core/webapi/css/MediaQueryList.zig",
         "start": {
           "column": 11,
-          "line": 65
+          "line": 82
         }
       }
     },
@@ -77760,12 +78886,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 411
+              "line": 422
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 411
+              "line": 422
             }
           }
         }
@@ -77786,7 +78912,7 @@
             "factory": "bridge.function",
             "options": {},
             "static": false,
-            "target": "ReadableStream.cancel"
+            "target": "ReadableStream.cancelUnlocked"
           },
           "declaredName": "cancel",
           "id": "koko:member:src/core/webapi/streams/ReadableStream.zig:ReadableStream.cancel",
@@ -77800,13 +78926,13 @@
           },
           "source": {
             "end": {
-              "column": 68,
-              "line": 412
+              "column": 76,
+              "line": 423
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 412
+              "line": 423
             }
           }
         },
@@ -77834,12 +78960,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 413
+              "line": 424
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 413
+              "line": 424
             }
           }
         },
@@ -77866,12 +78992,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 416
+              "line": 427
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 416
+              "line": 427
             }
           }
         },
@@ -77899,12 +79025,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 414
+              "line": 425
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 414
+              "line": 425
             }
           }
         },
@@ -77932,12 +79058,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 415
+              "line": 426
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 415
+              "line": 426
             }
           }
         },
@@ -77962,12 +79088,12 @@
           "source": {
             "end": {
               "column": 108,
-              "line": 417
+              "line": 428
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 9,
-              "line": 417
+              "line": 428
             }
           }
         }
@@ -77990,12 +79116,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 418
+          "line": 429
         },
         "file": "src/core/webapi/streams/ReadableStream.zig",
         "start": {
           "column": 11,
-          "line": 402
+          "line": 413
         }
       }
     },
@@ -78041,12 +79167,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 450
+              "line": 461
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 13,
-              "line": 450
+              "line": 461
             }
           }
         },
@@ -78074,12 +79200,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 451
+              "line": 462
             },
             "file": "src/core/webapi/streams/ReadableStream.zig",
             "start": {
               "column": 13,
-              "line": 451
+              "line": 462
             }
           }
         }
@@ -78102,12 +79228,12 @@
       "source": {
         "end": {
           "column": 6,
-          "line": 452
+          "line": 463
         },
         "file": "src/core/webapi/streams/ReadableStream.zig",
         "start": {
           "column": 15,
-          "line": 441
+          "line": 452
         }
       }
     },
@@ -83882,12 +85008,12 @@
           "source": {
             "end": {
               "column": 125,
-              "line": 234
+              "line": 246
             },
             "file": "src/core/webapi/ShadowRoot.zig",
             "start": {
               "column": 9,
-              "line": 234
+              "line": 246
             }
           }
         },
@@ -83915,12 +85041,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 223
+              "line": 235
             },
             "file": "src/core/webapi/ShadowRoot.zig",
             "start": {
               "column": 9,
-              "line": 223
+              "line": 235
             }
           }
         },
@@ -83947,12 +85073,44 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 222
+              "line": 233
             },
             "file": "src/core/webapi/ShadowRoot.zig",
             "start": {
               "column": 9,
-              "line": 222
+              "line": 233
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "ShadowRoot.getInnerHTML",
+            "options": {},
+            "setter": "ShadowRoot.setInnerHTML",
+            "static": false,
+            "target": "ShadowRoot.getInnerHTML"
+          },
+          "declaredName": "innerHTML",
+          "id": "koko:member:src/core/webapi/ShadowRoot.zig:ShadowRoot.innerHTML",
+          "kind": "attribute",
+          "name": "innerHTML",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 98,
+              "line": 234
+            },
+            "file": "src/core/webapi/ShadowRoot.zig",
+            "start": {
+              "column": 9,
+              "line": 234
             }
           }
         },
@@ -83979,12 +85137,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 221
+              "line": 232
             },
             "file": "src/core/webapi/ShadowRoot.zig",
             "start": {
               "column": 9,
-              "line": 221
+              "line": 232
             }
           }
         }
@@ -84007,12 +85165,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 235
+          "line": 247
         },
         "file": "src/core/webapi/ShadowRoot.zig",
         "start": {
           "column": 11,
-          "line": 212
+          "line": 223
         }
       }
     },
@@ -89544,12 +90702,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 82
+              "line": 86
             },
             "file": "src/core/webapi/encoding/TextEncoder.zig",
             "start": {
               "column": 9,
-              "line": 82
+              "line": 86
             }
           }
         }
@@ -89587,12 +90745,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 83
+              "line": 87
             },
             "file": "src/core/webapi/encoding/TextEncoder.zig",
             "start": {
               "column": 9,
-              "line": 83
+              "line": 87
             }
           }
         },
@@ -89620,27 +90778,28 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 84
+              "line": 88
             },
             "file": "src/core/webapi/encoding/TextEncoder.zig",
             "start": {
               "column": 9,
-              "line": 84
+              "line": 88
             }
           }
         },
         {
           "binding": {
-            "factory": "bridge.property",
-            "options": {
-              "template": false
-            },
-            "target": "\"utf-8\"",
-            "value": "utf-8"
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "TextEncoder.getEncoding",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "TextEncoder.getEncoding"
           },
           "declaredName": "encoding",
           "id": "koko:member:src/core/webapi/encoding/TextEncoder.zig:TextEncoder.encoding",
-          "kind": "constant",
+          "kind": "attribute",
           "name": "encoding",
           "signals": {
             "noop": false,
@@ -89650,13 +90809,13 @@
           },
           "source": {
             "end": {
-              "column": 75,
-              "line": 85
+              "column": 78,
+              "line": 89
             },
             "file": "src/core/webapi/encoding/TextEncoder.zig",
             "start": {
               "column": 9,
-              "line": 85
+              "line": 89
             }
           }
         }
@@ -89680,12 +90839,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 86
+          "line": 90
         },
         "file": "src/core/webapi/encoding/TextEncoder.zig",
         "start": {
           "column": 11,
-          "line": 72
+          "line": 76
         }
       }
     },
@@ -93811,12 +94970,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 350
+              "line": 354
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 350
+              "line": 354
             }
           }
         }
@@ -93852,12 +95011,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 354
+              "line": 358
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 354
+              "line": 358
             }
           }
         },
@@ -93885,12 +95044,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 356
+              "line": 360
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 356
+              "line": 360
             }
           }
         },
@@ -93918,12 +95077,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 360
+              "line": 364
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 360
+              "line": 364
             }
           }
         },
@@ -93951,12 +95110,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 362
+              "line": 366
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 362
+              "line": 366
             }
           }
         },
@@ -93984,12 +95143,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 352
+              "line": 356
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 352
+              "line": 356
             }
           }
         },
@@ -94017,12 +95176,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 355
+              "line": 359
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 355
+              "line": 359
             }
           }
         },
@@ -94050,12 +95209,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 351
+              "line": 355
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 351
+              "line": 355
             }
           }
         },
@@ -94083,12 +95242,12 @@
           "source": {
             "end": {
               "column": 65,
-              "line": 358
+              "line": 362
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 358
+              "line": 362
             }
           }
         },
@@ -94116,12 +95275,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 353
+              "line": 357
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 353
+              "line": 357
             }
           }
         },
@@ -94148,12 +95307,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 357
+              "line": 361
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 357
+              "line": 361
             }
           }
         },
@@ -94181,12 +95340,12 @@
           "source": {
             "end": {
               "column": 65,
-              "line": 363
+              "line": 367
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 363
+              "line": 367
             }
           }
         },
@@ -94209,12 +95368,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 361
+              "line": 365
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 361
+              "line": 365
             }
           }
         },
@@ -94242,12 +95401,12 @@
           "source": {
             "end": {
               "column": 58,
-              "line": 365
+              "line": 369
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 365
+              "line": 369
             }
           }
         },
@@ -94275,12 +95434,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 359
+              "line": 363
             },
             "file": "src/core/webapi/net/URLSearchParams.zig",
             "start": {
               "column": 9,
-              "line": 359
+              "line": 363
             }
           }
         }
@@ -94303,12 +95462,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 371
+          "line": 375
         },
         "file": "src/core/webapi/net/URLSearchParams.zig",
         "start": {
           "column": 11,
-          "line": 341
+          "line": 345
         }
       }
     },
@@ -112427,7 +113586,7 @@
     }
   ],
   "kind": "koko-inventory",
-  "memberCount": 2832,
+  "memberCount": 2868,
   "root": "",
   "schemaVersion": 1,
   "source": "koko",

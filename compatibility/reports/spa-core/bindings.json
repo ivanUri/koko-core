@@ -118,36 +118,6 @@
     {
       "interface": "AbortSignal",
       "kind": "operation",
-      "length": 1,
-      "name": "_any",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "signals",
-              "optional": false,
-              "type": "sequence<AbortSignal>",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "AbortSignal"
-        }
-      ],
-      "static": true
-    },
-    {
-      "interface": "AbortSignal",
-      "kind": "operation",
       "length": 0,
       "name": "abort",
       "requiresManualReview": false,
@@ -170,6 +140,36 @@
           ],
           "readonly": false,
           "required": 0,
+          "returnType": "AbortSignal"
+        }
+      ],
+      "static": true
+    },
+    {
+      "interface": "AbortSignal",
+      "kind": "operation",
+      "length": 1,
+      "name": "any",
+      "requiresManualReview": true,
+      "signatures": [
+        {
+          "arguments": [
+            {
+              "default": null,
+              "extendedAttributes": [],
+              "name": "signals",
+              "optional": false,
+              "type": "sequence<AbortSignal>",
+              "variadic": false
+            }
+          ],
+          "extendedAttributes": [
+            {
+              "name": "NewObject"
+            }
+          ],
+          "readonly": false,
+          "required": 1,
           "returnType": "AbortSignal"
         }
       ],
@@ -677,82 +677,6 @@
       "interface": "CharacterData",
       "kind": "operation",
       "length": 1,
-      "name": "afterHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 1,
-      "name": "afterHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "(TrustedHTML or DOMString)",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 1,
       "name": "appendData",
       "requiresManualReview": false,
       "signatures": [
@@ -803,82 +727,6 @@
           ],
           "readonly": false,
           "required": 0,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 1,
-      "name": "beforeHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 1,
-      "name": "beforeHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "(TrustedHTML or DOMString)",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
           "returnType": "undefined"
         }
       ],
@@ -1054,268 +902,6 @@
     {
       "interface": "CharacterData",
       "kind": "operation",
-      "length": 1,
-      "name": "replaceWithHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 1,
-      "name": "replaceWithHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "(TrustedHTML or DOMString)",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamAfterHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamAfterHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamBeforeHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamBeforeHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamReplaceWithHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            },
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamReplaceWithHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            },
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CharacterData",
-      "kind": "operation",
       "length": 2,
       "name": "substringData",
       "requiresManualReview": false,
@@ -1443,23 +1029,6 @@
     },
     {
       "interface": "CustomElementRegistry",
-      "kind": "constructor",
-      "length": 0,
-      "name": "constructor",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 0,
-          "returnType": null
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CustomElementRegistry",
       "kind": "operation",
       "length": 2,
       "name": "define",
@@ -1526,62 +1095,6 @@
           "readonly": false,
           "required": 1,
           "returnType": "(CustomElementConstructor or undefined)"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CustomElementRegistry",
-      "kind": "operation",
-      "length": 1,
-      "name": "getName",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "constructor",
-              "optional": false,
-              "type": "CustomElementConstructor",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 1,
-          "returnType": "DOMString?"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "CustomElementRegistry",
-      "kind": "operation",
-      "length": 1,
-      "name": "initialize",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "root",
-              "optional": false,
-              "type": "Node",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
         }
       ],
       "static": false
@@ -4224,90 +3737,6 @@
       "static": false
     },
     {
-      "interface": "DOMStringMap",
-      "kind": "operation",
-      "length": 1,
-      "name": "DOMString",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "name",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 1,
-          "returnType": ""
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "DOMStringMap",
-      "kind": "operation",
-      "length": 1,
-      "name": "undefined",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "name",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "value",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 2,
-          "returnType": ""
-        },
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "name",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": ""
-        }
-      ],
-      "static": false
-    },
-    {
       "interface": "DOMTokenList",
       "kind": "attribute",
       "length": 0,
@@ -6745,40 +6174,6 @@
           "readonly": false,
           "required": 2,
           "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "EventTarget",
-      "kind": "operation",
-      "length": 1,
-      "name": "when",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "type",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "ObservableEventListenerOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 1,
-          "returnType": "Observable"
         }
       ],
       "static": false
@@ -9565,32 +8960,6 @@
     {
       "interface": "HTMLFormElement",
       "kind": "operation",
-      "length": 1,
-      "name": ")",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "name",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 1,
-          "returnType": "(RadioNodeList or Element"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "HTMLFormElement",
-      "kind": "operation",
       "length": 0,
       "name": "checkValidity",
       "requiresManualReview": false,
@@ -9601,32 +8970,6 @@
           "readonly": false,
           "required": 0,
           "returnType": "boolean"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "HTMLFormElement",
-      "kind": "operation",
-      "length": 1,
-      "name": "Element",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "index",
-              "optional": false,
-              "type": "unsigned long",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 1,
-          "returnType": ""
         }
       ],
       "static": false
@@ -14044,44 +13387,6 @@
       "static": false
     },
     {
-      "interface": "HTMLSelectElement",
-      "kind": "operation",
-      "length": 2,
-      "name": "undefined",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "index",
-              "optional": false,
-              "type": "unsigned long",
-              "variadic": false
-            },
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "option",
-              "optional": false,
-              "type": "HTMLOptionElement?",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 2,
-          "returnType": ""
-        }
-      ],
-      "static": false
-    },
-    {
       "interface": "HTMLSlotElement",
       "kind": "attribute",
       "length": 0,
@@ -15037,23 +14342,6 @@
       "interface": "IntersectionObserver",
       "kind": "attribute",
       "length": 0,
-      "name": "delay",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "long"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "IntersectionObserver",
-      "kind": "attribute",
-      "length": 0,
       "name": "root",
       "requiresManualReview": false,
       "signatures": [
@@ -15088,23 +14376,6 @@
       "interface": "IntersectionObserver",
       "kind": "attribute",
       "length": 0,
-      "name": "scrollMargin",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "DOMString"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "IntersectionObserver",
-      "kind": "attribute",
-      "length": 0,
       "name": "thresholds",
       "requiresManualReview": false,
       "signatures": [
@@ -15114,23 +14385,6 @@
           "readonly": true,
           "required": 0,
           "returnType": "FrozenArray<double>"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "IntersectionObserver",
-      "kind": "attribute",
-      "length": 0,
-      "name": "trackVisibility",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "boolean"
         }
       ],
       "static": false
@@ -20012,23 +19266,6 @@
       "interface": "Request",
       "kind": "attribute",
       "length": 0,
-      "name": "duplex",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "RequestDuplex"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Request",
-      "kind": "attribute",
-      "length": 0,
       "name": "headers",
       "requiresManualReview": false,
       "signatures": [
@@ -20059,40 +19296,6 @@
           "readonly": true,
           "required": 0,
           "returnType": "DOMString"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Request",
-      "kind": "attribute",
-      "length": 0,
-      "name": "isHistoryNavigation",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "boolean"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Request",
-      "kind": "attribute",
-      "length": 0,
-      "name": "isReloadNavigation",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "boolean"
         }
       ],
       "static": false
@@ -20212,23 +19415,6 @@
           "readonly": true,
           "required": 0,
           "returnType": "AbortSignal"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Request",
-      "kind": "attribute",
-      "length": 0,
-      "name": "targetAddressSpace",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "IPAddressSpace"
         }
       ],
       "static": false
@@ -20427,27 +19613,6 @@
           "readonly": false,
           "required": 0,
           "returnType": "Promise<USVString>"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Request",
-      "kind": "operation",
-      "length": 0,
-      "name": "textStream",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "ReadableStream"
         }
       ],
       "static": false
@@ -21717,40 +20882,6 @@
       "interface": "ShadowRoot",
       "kind": "attribute",
       "length": 0,
-      "name": "clonable",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "boolean"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "attribute",
-      "length": 0,
-      "name": "customElementRegistry",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "CustomElementRegistry?"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "attribute",
-      "length": 0,
       "name": "delegatesFocus",
       "requiresManualReview": false,
       "signatures": [
@@ -21760,27 +20891,6 @@
           "readonly": true,
           "required": 0,
           "returnType": "boolean"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "attribute",
-      "length": 0,
-      "name": "fullscreenElement",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [
-            {
-              "name": "LegacyLenientSetter"
-            }
-          ],
-          "readonly": true,
-          "required": 0,
-          "returnType": "Element?"
         }
       ],
       "static": false
@@ -21861,57 +20971,6 @@
       "interface": "ShadowRoot",
       "kind": "attribute",
       "length": 0,
-      "name": "pictureInPictureElement",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "Element?"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "attribute",
-      "length": 0,
-      "name": "pointerLockElement",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "Element?"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "attribute",
-      "length": 0,
-      "name": "serializable",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": true,
-          "required": 0,
-          "returnType": "boolean"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "attribute",
-      "length": 0,
       "name": "slotAssignment",
       "requiresManualReview": false,
       "signatures": [
@@ -21942,463 +21001,6 @@
           "readonly": true,
           "required": 0,
           "returnType": "StyleSheetList"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 1,
-      "name": "appendHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 1,
-      "name": "appendHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "(TrustedHTML or DOMString)",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "getAnimations",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 0,
-          "returnType": "sequence<Animation>"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "getHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "GetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 0,
-          "returnType": "DOMString"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 1,
-      "name": "prependHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 1,
-      "name": "prependHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "(TrustedHTML or DOMString)",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 1,
-      "name": "setHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "DOMString",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 1,
-      "name": "setHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "html",
-              "optional": false,
-              "type": "(TrustedHTML or DOMString)",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            }
-          ],
-          "readonly": false,
-          "required": 1,
-          "returnType": "undefined"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamAppendHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamAppendHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            },
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "CEReactions"
-            },
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamPrependHTML",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "SetHTMLOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ShadowRoot",
-      "kind": "operation",
-      "length": 0,
-      "name": "streamPrependHTMLUnsafe",
-      "requiresManualReview": true,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "(SetHTMLUnsafeOptions or TrustedHTMLParserOptions)",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [
-            {
-              "name": "NewObject"
-            }
-          ],
-          "readonly": false,
-          "required": 0,
-          "returnType": "WritableStream"
         }
       ],
       "static": false
@@ -23481,158 +22083,6 @@
           "readonly": false,
           "required": 0,
           "returnType": null
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Text",
-      "kind": "operation",
-      "length": 2,
-      "name": "convertPointFromNode",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "point",
-              "optional": false,
-              "type": "DOMPointInit",
-              "variadic": false
-            },
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "from",
-              "optional": false,
-              "type": "GeometryNode",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "ConvertCoordinateOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 2,
-          "returnType": "DOMPoint"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Text",
-      "kind": "operation",
-      "length": 2,
-      "name": "convertQuadFromNode",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "quad",
-              "optional": false,
-              "type": "DOMQuadInit",
-              "variadic": false
-            },
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "from",
-              "optional": false,
-              "type": "GeometryNode",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "ConvertCoordinateOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 2,
-          "returnType": "DOMQuad"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Text",
-      "kind": "operation",
-      "length": 2,
-      "name": "convertRectFromNode",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "rect",
-              "optional": false,
-              "type": "DOMRectReadOnly",
-              "variadic": false
-            },
-            {
-              "default": null,
-              "extendedAttributes": [],
-              "name": "from",
-              "optional": false,
-              "type": "GeometryNode",
-              "variadic": false
-            },
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "ConvertCoordinateOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 2,
-          "returnType": "DOMQuad"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "Text",
-      "kind": "operation",
-      "length": 0,
-      "name": "getBoxQuads",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "BoxQuadOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 0,
-          "returnType": "sequence<DOMQuad>"
         }
       ],
       "static": false
