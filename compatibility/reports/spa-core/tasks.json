@@ -896,8 +896,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 20,
-      "MISSING": 5
+      "IMPLEMENTED_UNVERIFIED": 21,
+      "MISSING": 4
     },
     "title": "Improve HTMLElement compatibility"
   },
@@ -993,269 +993,6 @@
       "MISSING": 1
     },
     "title": "Improve Location compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
-      "Node/attribute/baseURI/8c0e2dbbf3b032bce218c734",
-      "Node/attribute/childNodes/1215eaeb461787896be9d2db",
-      "Node/attribute/firstChild/e5d87e495a5c7e0b1a8785cc",
-      "Node/attribute/isConnected/6b00f6facd66a656590253cf",
-      "Node/attribute/lastChild/7de81f6fc714f2c1357f8673",
-      "Node/attribute/nextSibling/6e431b8a091332b1eac06b4a",
-      "Node/attribute/nodeName/44b18bec66ee63fb802e6d94",
-      "Node/attribute/nodeType/ca1264070632e47f7750bbe1",
-      "Node/attribute/nodeValue/e2e33d73bbe129acdbb10beb",
-      "Node/attribute/ownerDocument/5f55092aff0f261eb84ed09e",
-      "Node/attribute/parentElement/900f883dc85874286c1dc91d",
-      "Node/attribute/parentNode/dcb0239f14257f07a4ed6704",
-      "Node/attribute/previousSibling/1aaeb263e8f9ebaa1d4cc2ec",
-      "Node/attribute/textContent/8589f9a81d5edc738b671623",
-      "Node/constant/ATTRIBUTE_NODE/c130125bc609652b0da62183",
-      "Node/constant/CDATA_SECTION_NODE/d3c07cb7493e8af79a1ef986",
-      "Node/constant/COMMENT_NODE/4d9a54e32281e7830d1a01d1",
-      "Node/constant/DOCUMENT_FRAGMENT_NODE/9a794d2be98308373173dd19",
-      "Node/constant/DOCUMENT_NODE/0b0cf6e894941efe4e126188",
-      "Node/constant/DOCUMENT_POSITION_CONTAINED_BY/2715a45134910189aefb29cc",
-      "Node/constant/DOCUMENT_POSITION_CONTAINS/e07bf215b6f59639f322b070",
-      "Node/constant/DOCUMENT_POSITION_DISCONNECTED/88edfbe99f770687920cb1df",
-      "Node/constant/DOCUMENT_POSITION_FOLLOWING/6f3625bbb51ed61f0879f0be",
-      "Node/constant/DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC/f156bcba4d68010164cdd3d3",
-      "Node/constant/DOCUMENT_POSITION_PRECEDING/41a13a74e48c843843131f9d",
-      "Node/constant/DOCUMENT_TYPE_NODE/e6960171bed81f7a1873b3cd",
-      "Node/constant/ELEMENT_NODE/e17441a9356006082df67e38",
-      "Node/constant/ENTITY_NODE/03a609e877aba9b7717eb2f4",
-      "Node/constant/ENTITY_REFERENCE_NODE/2b2aad11c67cd84e722c5df1",
-      "Node/constant/NOTATION_NODE/639839389f82d81654dd6f9b",
-      "Node/constant/PROCESSING_INSTRUCTION_NODE/c5d56d2778fa7b2b04765e69",
-      "Node/constant/TEXT_NODE/cbd73eb7940391f0a0c2b354",
-      "Node/operation/appendChild/4200ae672e64c11caf1d9397",
-      "Node/operation/cloneNode/7d76c492bd9567eb55a357db",
-      "Node/operation/compareDocumentPosition/b20871b7c2097d7ea92be0a4",
-      "Node/operation/contains/41a8ab87039f265bd31867ea",
-      "Node/operation/getRootNode/7d2c2eec546569692e530945",
-      "Node/operation/hasChildNodes/ca4f7b730376b77dff931fd3",
-      "Node/operation/insertBefore/7f00736965c15a70b869df51",
-      "Node/operation/isDefaultNamespace/6eaf0d8072628ceb56158dde",
-      "Node/operation/isEqualNode/90a80ce746aaf1e96fbe1093",
-      "Node/operation/isSameNode/41111ce648400d68a4093f7e",
-      "Node/operation/lookupNamespaceURI/7f79cf1f0bb5c5251222256f",
-      "Node/operation/lookupPrefix/5559e2e10b4aca0fe5c1ee8b",
-      "Node/operation/normalize/68d5e6ab3821f3591eec28fe",
-      "Node/operation/removeChild/1c95b57f86444d702b4211a1",
-      "Node/operation/replaceChild/ca45da1b3c41387e0f5055bd",
-      "webref/interface/Node"
-    ],
-    "category": "DOM",
-    "dependencies": [],
-    "id": "compat/Node",
-    "interface": "Node",
-    "priority": "P0",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "dom.idl",
-        "line": 225
-      },
-      {
-        "file": "dom.idl",
-        "line": 233
-      },
-      {
-        "file": "dom.idl",
-        "line": 234
-      },
-      {
-        "file": "dom.idl",
-        "line": 227
-      },
-      {
-        "file": "dom.idl",
-        "line": 235
-      },
-      {
-        "file": "dom.idl",
-        "line": 237
-      },
-      {
-        "file": "dom.idl",
-        "line": 223
-      },
-      {
-        "file": "dom.idl",
-        "line": 222
-      },
-      {
-        "file": "dom.idl",
-        "line": 239
-      },
-      {
-        "file": "dom.idl",
-        "line": 228
-      },
-      {
-        "file": "dom.idl",
-        "line": 231
-      },
-      {
-        "file": "dom.idl",
-        "line": 230
-      },
-      {
-        "file": "dom.idl",
-        "line": 236
-      },
-      {
-        "file": "dom.idl",
-        "line": 240
-      },
-      {
-        "file": "dom.idl",
-        "line": 211
-      },
-      {
-        "file": "dom.idl",
-        "line": 213
-      },
-      {
-        "file": "dom.idl",
-        "line": 217
-      },
-      {
-        "file": "dom.idl",
-        "line": 220
-      },
-      {
-        "file": "dom.idl",
-        "line": 218
-      },
-      {
-        "file": "dom.idl",
-        "line": 251
-      },
-      {
-        "file": "dom.idl",
-        "line": 250
-      },
-      {
-        "file": "dom.idl",
-        "line": 247
-      },
-      {
-        "file": "dom.idl",
-        "line": 249
-      },
-      {
-        "file": "dom.idl",
-        "line": 252
-      },
-      {
-        "file": "dom.idl",
-        "line": 248
-      },
-      {
-        "file": "dom.idl",
-        "line": 219
-      },
-      {
-        "file": "dom.idl",
-        "line": 210
-      },
-      {
-        "file": "dom.idl",
-        "line": 215
-      },
-      {
-        "file": "dom.idl",
-        "line": 214
-      },
-      {
-        "file": "dom.idl",
-        "line": 221
-      },
-      {
-        "file": "dom.idl",
-        "line": 216
-      },
-      {
-        "file": "dom.idl",
-        "line": 212
-      },
-      {
-        "file": "dom.idl",
-        "line": 261
-      },
-      {
-        "file": "dom.idl",
-        "line": 243
-      },
-      {
-        "file": "dom.idl",
-        "line": 253
-      },
-      {
-        "file": "dom.idl",
-        "line": 254
-      },
-      {
-        "file": "dom.idl",
-        "line": 229
-      },
-      {
-        "file": "dom.idl",
-        "line": 232
-      },
-      {
-        "file": "dom.idl",
-        "line": 260
-      },
-      {
-        "file": "dom.idl",
-        "line": 258
-      },
-      {
-        "file": "dom.idl",
-        "line": 244
-      },
-      {
-        "file": "dom.idl",
-        "line": 245
-      },
-      {
-        "file": "dom.idl",
-        "line": 257
-      },
-      {
-        "file": "dom.idl",
-        "line": 256
-      },
-      {
-        "file": "dom.idl",
-        "line": 241
-      },
-      {
-        "file": "dom.idl",
-        "line": 263
-      },
-      {
-        "file": "dom.idl",
-        "line": 262
-      },
-      {
-        "file": "dom.idl",
-        "line": 209
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 47,
-      "MISSING": 1
-    },
-    "title": "Improve Node compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -4939,6 +4676,268 @@
       "MISSING": 3
     },
     "title": "Improve NamedNodeMap compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "Node/attribute/baseURI/8c0e2dbbf3b032bce218c734",
+      "Node/attribute/childNodes/1215eaeb461787896be9d2db",
+      "Node/attribute/firstChild/e5d87e495a5c7e0b1a8785cc",
+      "Node/attribute/isConnected/6b00f6facd66a656590253cf",
+      "Node/attribute/lastChild/7de81f6fc714f2c1357f8673",
+      "Node/attribute/nextSibling/6e431b8a091332b1eac06b4a",
+      "Node/attribute/nodeName/44b18bec66ee63fb802e6d94",
+      "Node/attribute/nodeType/ca1264070632e47f7750bbe1",
+      "Node/attribute/nodeValue/e2e33d73bbe129acdbb10beb",
+      "Node/attribute/ownerDocument/5f55092aff0f261eb84ed09e",
+      "Node/attribute/parentElement/900f883dc85874286c1dc91d",
+      "Node/attribute/parentNode/dcb0239f14257f07a4ed6704",
+      "Node/attribute/previousSibling/1aaeb263e8f9ebaa1d4cc2ec",
+      "Node/attribute/textContent/8589f9a81d5edc738b671623",
+      "Node/constant/ATTRIBUTE_NODE/c130125bc609652b0da62183",
+      "Node/constant/CDATA_SECTION_NODE/d3c07cb7493e8af79a1ef986",
+      "Node/constant/COMMENT_NODE/4d9a54e32281e7830d1a01d1",
+      "Node/constant/DOCUMENT_FRAGMENT_NODE/9a794d2be98308373173dd19",
+      "Node/constant/DOCUMENT_NODE/0b0cf6e894941efe4e126188",
+      "Node/constant/DOCUMENT_POSITION_CONTAINED_BY/2715a45134910189aefb29cc",
+      "Node/constant/DOCUMENT_POSITION_CONTAINS/e07bf215b6f59639f322b070",
+      "Node/constant/DOCUMENT_POSITION_DISCONNECTED/88edfbe99f770687920cb1df",
+      "Node/constant/DOCUMENT_POSITION_FOLLOWING/6f3625bbb51ed61f0879f0be",
+      "Node/constant/DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC/f156bcba4d68010164cdd3d3",
+      "Node/constant/DOCUMENT_POSITION_PRECEDING/41a13a74e48c843843131f9d",
+      "Node/constant/DOCUMENT_TYPE_NODE/e6960171bed81f7a1873b3cd",
+      "Node/constant/ELEMENT_NODE/e17441a9356006082df67e38",
+      "Node/constant/ENTITY_NODE/03a609e877aba9b7717eb2f4",
+      "Node/constant/ENTITY_REFERENCE_NODE/2b2aad11c67cd84e722c5df1",
+      "Node/constant/NOTATION_NODE/639839389f82d81654dd6f9b",
+      "Node/constant/PROCESSING_INSTRUCTION_NODE/c5d56d2778fa7b2b04765e69",
+      "Node/constant/TEXT_NODE/cbd73eb7940391f0a0c2b354",
+      "Node/operation/appendChild/4200ae672e64c11caf1d9397",
+      "Node/operation/cloneNode/7d76c492bd9567eb55a357db",
+      "Node/operation/compareDocumentPosition/b20871b7c2097d7ea92be0a4",
+      "Node/operation/contains/41a8ab87039f265bd31867ea",
+      "Node/operation/getRootNode/7d2c2eec546569692e530945",
+      "Node/operation/hasChildNodes/ca4f7b730376b77dff931fd3",
+      "Node/operation/insertBefore/7f00736965c15a70b869df51",
+      "Node/operation/isDefaultNamespace/6eaf0d8072628ceb56158dde",
+      "Node/operation/isEqualNode/90a80ce746aaf1e96fbe1093",
+      "Node/operation/isSameNode/41111ce648400d68a4093f7e",
+      "Node/operation/lookupNamespaceURI/7f79cf1f0bb5c5251222256f",
+      "Node/operation/lookupPrefix/5559e2e10b4aca0fe5c1ee8b",
+      "Node/operation/normalize/68d5e6ab3821f3591eec28fe",
+      "Node/operation/removeChild/1c95b57f86444d702b4211a1",
+      "Node/operation/replaceChild/ca45da1b3c41387e0f5055bd",
+      "webref/interface/Node"
+    ],
+    "category": "DOM",
+    "dependencies": [],
+    "id": "compat/Node",
+    "interface": "Node",
+    "priority": "P2",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "dom.idl",
+        "line": 225
+      },
+      {
+        "file": "dom.idl",
+        "line": 233
+      },
+      {
+        "file": "dom.idl",
+        "line": 234
+      },
+      {
+        "file": "dom.idl",
+        "line": 227
+      },
+      {
+        "file": "dom.idl",
+        "line": 235
+      },
+      {
+        "file": "dom.idl",
+        "line": 237
+      },
+      {
+        "file": "dom.idl",
+        "line": 223
+      },
+      {
+        "file": "dom.idl",
+        "line": 222
+      },
+      {
+        "file": "dom.idl",
+        "line": 239
+      },
+      {
+        "file": "dom.idl",
+        "line": 228
+      },
+      {
+        "file": "dom.idl",
+        "line": 231
+      },
+      {
+        "file": "dom.idl",
+        "line": 230
+      },
+      {
+        "file": "dom.idl",
+        "line": 236
+      },
+      {
+        "file": "dom.idl",
+        "line": 240
+      },
+      {
+        "file": "dom.idl",
+        "line": 211
+      },
+      {
+        "file": "dom.idl",
+        "line": 213
+      },
+      {
+        "file": "dom.idl",
+        "line": 217
+      },
+      {
+        "file": "dom.idl",
+        "line": 220
+      },
+      {
+        "file": "dom.idl",
+        "line": 218
+      },
+      {
+        "file": "dom.idl",
+        "line": 251
+      },
+      {
+        "file": "dom.idl",
+        "line": 250
+      },
+      {
+        "file": "dom.idl",
+        "line": 247
+      },
+      {
+        "file": "dom.idl",
+        "line": 249
+      },
+      {
+        "file": "dom.idl",
+        "line": 252
+      },
+      {
+        "file": "dom.idl",
+        "line": 248
+      },
+      {
+        "file": "dom.idl",
+        "line": 219
+      },
+      {
+        "file": "dom.idl",
+        "line": 210
+      },
+      {
+        "file": "dom.idl",
+        "line": 215
+      },
+      {
+        "file": "dom.idl",
+        "line": 214
+      },
+      {
+        "file": "dom.idl",
+        "line": 221
+      },
+      {
+        "file": "dom.idl",
+        "line": 216
+      },
+      {
+        "file": "dom.idl",
+        "line": 212
+      },
+      {
+        "file": "dom.idl",
+        "line": 261
+      },
+      {
+        "file": "dom.idl",
+        "line": 243
+      },
+      {
+        "file": "dom.idl",
+        "line": 253
+      },
+      {
+        "file": "dom.idl",
+        "line": 254
+      },
+      {
+        "file": "dom.idl",
+        "line": 229
+      },
+      {
+        "file": "dom.idl",
+        "line": 232
+      },
+      {
+        "file": "dom.idl",
+        "line": 260
+      },
+      {
+        "file": "dom.idl",
+        "line": 258
+      },
+      {
+        "file": "dom.idl",
+        "line": 244
+      },
+      {
+        "file": "dom.idl",
+        "line": 245
+      },
+      {
+        "file": "dom.idl",
+        "line": 257
+      },
+      {
+        "file": "dom.idl",
+        "line": 256
+      },
+      {
+        "file": "dom.idl",
+        "line": 241
+      },
+      {
+        "file": "dom.idl",
+        "line": 263
+      },
+      {
+        "file": "dom.idl",
+        "line": 262
+      },
+      {
+        "file": "dom.idl",
+        "line": 209
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 48
+    },
+    "title": "Improve Node compatibility"
   },
   {
     "acceptanceCriteria": [

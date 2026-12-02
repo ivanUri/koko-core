@@ -1,6 +1,6 @@
 # Koko Web Platform Compatibility Report
 
-Generated: 2026-12-02T05:26:29.947Z
+Generated: 2026-12-02T05:36:43.792Z
 Reference: webref
 Actual inventory: koko
 Product profile: spa-core
@@ -11,7 +11,7 @@ Source presence is not verified runtime behavior.
 | Dimension | Count |
 | --- | ---: |
 | Expected API entries | 1204 |
-| Present entries | 1040 |
+| Present entries | 1042 |
 | Comparable entries | 1204 |
 | Verified behavior | 0 |
 | Tested entries | 0 |
@@ -19,8 +19,8 @@ Source presence is not verified runtime behavior.
 
 ## API status
 
-- IMPLEMENTED_UNVERIFIED: 1032
-- MISSING: 164
+- IMPLEMENTED_UNVERIFIED: 1034
+- MISSING: 162
 - PARTIAL: 8
 
 ## Category status
@@ -28,10 +28,10 @@ Source presence is not verified runtime behavior.
 | Category | Expected | Verified | Missing | Incorrect |
 | --- | ---: | ---: | ---: | ---: |
 | CSSOM | 6 | 0 | 0 | 0 |
-| DOM | 381 | 0 | 26 | 0 |
+| DOM | 381 | 0 | 25 | 0 |
 | EVENTS | 61 | 0 | 6 | 0 |
 | FETCH | 55 | 0 | 0 | 0 |
-| OTHER | 666 | 0 | 127 | 0 |
+| OTHER | 666 | 0 | 126 | 0 |
 | STREAMS | 35 | 0 | 5 | 0 |
 
 ## Prioritized tasks
@@ -41,7 +41,6 @@ Source presence is not verified runtime behavior.
 - **P0** Improve Headers compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 9 API entries)
 - **P0** Improve HTMLElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 25 API entries)
 - **P0** Improve Location compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 14 API entries)
-- **P0** Improve Node compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 48 API entries)
 - **P0** Improve ShadowRoot compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
 - **P0** Improve URLSearchParams compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 12 API entries)
 - **P1** Improve ReadableStream compatibility (IMPLEMENTED_UNVERIFIED,MISSING,PARTIAL, 10 API entries)
@@ -80,6 +79,7 @@ Source presence is not verified runtime behavior.
 - **P2** Improve MouseEvent compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 25 API entries)
 - **P2** Improve MutationObserver compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
 - **P2** Improve NamedNodeMap compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 9 API entries)
+- **P2** Improve Node compatibility (IMPLEMENTED_UNVERIFIED, 48 API entries)
 - **P2** Improve NodeList compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 4 API entries)
 - **P2** Improve Request compatibility (IMPLEMENTED_UNVERIFIED, 24 API entries)
 - **P2** Improve ResizeObserver compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)

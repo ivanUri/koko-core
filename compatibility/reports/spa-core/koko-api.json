@@ -25904,12 +25904,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3531
+              "line": 3580
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3531
+              "line": 3580
             }
           }
         },
@@ -25937,12 +25937,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 3542
+              "line": 3591
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3542
+              "line": 3591
             }
           }
         },
@@ -25972,12 +25972,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 3528
+              "line": 3577
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3528
+              "line": 3577
             }
           }
         },
@@ -26004,12 +26004,12 @@
           "source": {
             "end": {
               "column": 146,
-              "line": 3493
+              "line": 3542
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3493
+              "line": 3542
             }
           }
         },
@@ -26036,12 +26036,12 @@
           "source": {
             "end": {
               "column": 117,
-              "line": 3450
+              "line": 3499
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3450
+              "line": 3499
             }
           }
         },
@@ -26068,12 +26068,12 @@
           "source": {
             "end": {
               "column": 135,
-              "line": 3451
+              "line": 3500
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3451
+              "line": 3500
             }
           }
         },
@@ -26100,12 +26100,12 @@
           "source": {
             "end": {
               "column": 135,
-              "line": 3452
+              "line": 3501
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3452
+              "line": 3501
             }
           }
         },
@@ -26132,12 +26132,12 @@
           "source": {
             "end": {
               "column": 165,
-              "line": 3453
+              "line": 3502
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3453
+              "line": 3502
             }
           }
         },
@@ -26164,12 +26164,12 @@
           "source": {
             "end": {
               "column": 111,
-              "line": 3454
+              "line": 3503
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3454
+              "line": 3503
             }
           }
         },
@@ -26196,12 +26196,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3455
+              "line": 3504
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3455
+              "line": 3504
             }
           }
         },
@@ -26228,12 +26228,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3456
+              "line": 3505
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3456
+              "line": 3505
             }
           }
         },
@@ -26260,12 +26260,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3457
+              "line": 3506
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3457
+              "line": 3506
             }
           }
         },
@@ -26292,12 +26292,12 @@
           "source": {
             "end": {
               "column": 135,
-              "line": 3458
+              "line": 3507
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3458
+              "line": 3507
             }
           }
         },
@@ -26324,12 +26324,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3459
+              "line": 3508
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3459
+              "line": 3508
             }
           }
         },
@@ -26356,12 +26356,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3460
+              "line": 3509
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3460
+              "line": 3509
             }
           }
         },
@@ -26388,12 +26388,12 @@
           "source": {
             "end": {
               "column": 134,
-              "line": 3494
+              "line": 3543
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3494
+              "line": 3543
             }
           }
         },
@@ -26420,12 +26420,12 @@
           "source": {
             "end": {
               "column": 132,
-              "line": 3461
+              "line": 3510
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3461
+              "line": 3510
             }
           }
         },
@@ -26452,12 +26452,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3462
+              "line": 3511
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3462
+              "line": 3511
             }
           }
         },
@@ -26484,12 +26484,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3463
+              "line": 3512
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3463
+              "line": 3512
             }
           }
         },
@@ -26516,12 +26516,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3464
+              "line": 3513
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3464
+              "line": 3513
             }
           }
         },
@@ -26548,12 +26548,12 @@
           "source": {
             "end": {
               "column": 117,
-              "line": 3465
+              "line": 3514
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3465
+              "line": 3514
             }
           }
         },
@@ -26580,12 +26580,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3466
+              "line": 3515
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3466
+              "line": 3515
             }
           }
         },
@@ -26612,12 +26612,12 @@
           "source": {
             "end": {
               "column": 135,
-              "line": 3467
+              "line": 3516
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3467
+              "line": 3516
             }
           }
         },
@@ -26644,12 +26644,12 @@
           "source": {
             "end": {
               "column": 114,
-              "line": 3468
+              "line": 3517
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3468
+              "line": 3517
             }
           }
         },
@@ -26676,12 +26676,12 @@
           "source": {
             "end": {
               "column": 114,
-              "line": 3469
+              "line": 3518
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3469
+              "line": 3518
             }
           }
         },
@@ -26708,12 +26708,12 @@
           "source": {
             "end": {
               "column": 111,
-              "line": 3470
+              "line": 3519
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3470
+              "line": 3519
             }
           }
         },
@@ -26740,12 +26740,12 @@
           "source": {
             "end": {
               "column": 114,
-              "line": 3471
+              "line": 3520
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3471
+              "line": 3520
             }
           }
         },
@@ -26772,12 +26772,12 @@
           "source": {
             "end": {
               "column": 126,
-              "line": 3472
+              "line": 3521
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3472
+              "line": 3521
             }
           }
         },
@@ -26804,12 +26804,12 @@
           "source": {
             "end": {
               "column": 144,
-              "line": 3473
+              "line": 3522
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3473
+              "line": 3522
             }
           }
         },
@@ -26836,12 +26836,12 @@
           "source": {
             "end": {
               "column": 132,
-              "line": 3474
+              "line": 3523
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3474
+              "line": 3523
             }
           }
         },
@@ -26868,12 +26868,12 @@
           "source": {
             "end": {
               "column": 132,
-              "line": 3475
+              "line": 3524
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3475
+              "line": 3524
             }
           }
         },
@@ -26900,12 +26900,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3476
+              "line": 3525
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3476
+              "line": 3525
             }
           }
         },
@@ -26932,12 +26932,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3477
+              "line": 3526
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3477
+              "line": 3526
             }
           }
         },
@@ -26964,12 +26964,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3478
+              "line": 3527
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3478
+              "line": 3527
             }
           }
         },
@@ -26996,12 +26996,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3479
+              "line": 3528
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3479
+              "line": 3528
             }
           }
         },
@@ -27028,12 +27028,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3480
+              "line": 3529
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3480
+              "line": 3529
             }
           }
         },
@@ -27060,12 +27060,12 @@
           "source": {
             "end": {
               "column": 144,
-              "line": 3481
+              "line": 3530
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3481
+              "line": 3530
             }
           }
         },
@@ -27092,12 +27092,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3482
+              "line": 3531
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3482
+              "line": 3531
             }
           }
         },
@@ -27124,12 +27124,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3483
+              "line": 3532
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3483
+              "line": 3532
             }
           }
         },
@@ -27156,12 +27156,12 @@
           "source": {
             "end": {
               "column": 135,
-              "line": 3484
+              "line": 3533
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3484
+              "line": 3533
             }
           }
         },
@@ -27188,12 +27188,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3485
+              "line": 3534
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3485
+              "line": 3534
             }
           }
         },
@@ -27220,12 +27220,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3486
+              "line": 3535
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3486
+              "line": 3535
             }
           }
         },
@@ -27252,12 +27252,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 3487
+              "line": 3536
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3487
+              "line": 3536
             }
           }
         },
@@ -27284,12 +27284,12 @@
           "source": {
             "end": {
               "column": 111,
-              "line": 3488
+              "line": 3537
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3488
+              "line": 3537
             }
           }
         },
@@ -27316,12 +27316,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3489
+              "line": 3538
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3489
+              "line": 3538
             }
           }
         },
@@ -27348,12 +27348,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3490
+              "line": 3539
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3490
+              "line": 3539
             }
           }
         },
@@ -27380,12 +27380,12 @@
           "source": {
             "end": {
               "column": 123,
-              "line": 3491
+              "line": 3540
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3491
+              "line": 3540
             }
           }
         },
@@ -27412,12 +27412,12 @@
           "source": {
             "end": {
               "column": 126,
-              "line": 3492
+              "line": 3541
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3492
+              "line": 3541
             }
           }
         },
@@ -27444,12 +27444,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3513
+              "line": 3562
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3513
+              "line": 3562
             }
           }
         },
@@ -27479,12 +27479,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 3514
+              "line": 3563
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3514
+              "line": 3563
             }
           }
         },
@@ -27511,12 +27511,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 3501
+              "line": 3550
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3501
+              "line": 3550
             }
           }
         },
@@ -27546,12 +27546,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 3530
+              "line": 3579
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3530
+              "line": 3579
             }
           }
         },
@@ -27579,12 +27579,12 @@
           "source": {
             "end": {
               "column": 57,
-              "line": 3568
+              "line": 3617
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3568
+              "line": 3617
             }
           }
         },
@@ -27612,12 +27612,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 3543
+              "line": 3592
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3543
+              "line": 3592
             }
           }
         },
@@ -27644,12 +27644,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 3536
+              "line": 3585
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3536
+              "line": 3585
             }
           }
         },
@@ -27680,12 +27680,12 @@
           "source": {
             "end": {
               "column": 111,
-              "line": 3566
+              "line": 3615
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3566
+              "line": 3615
             }
           }
         },
@@ -27712,12 +27712,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 3497
+              "line": 3546
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3497
+              "line": 3546
             }
           }
         },
@@ -27744,12 +27744,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 3496
+              "line": 3545
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3496
+              "line": 3545
             }
           }
         },
@@ -27776,12 +27776,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3545
+              "line": 3594
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3545
+              "line": 3594
             }
           }
         },
@@ -27808,12 +27808,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 3547
+              "line": 3596
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3547
+              "line": 3596
             }
           }
         },
@@ -27840,12 +27840,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 3546
+              "line": 3595
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3546
+              "line": 3595
             }
           }
         },
@@ -27872,12 +27872,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 3544
+              "line": 3593
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3544
+              "line": 3593
             }
           }
         },
@@ -27907,12 +27907,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 3540
+              "line": 3589
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3540
+              "line": 3589
             }
           }
         },
@@ -27940,12 +27940,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 3500
+              "line": 3549
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3500
+              "line": 3549
             }
           }
         },
@@ -27972,12 +27972,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 3498
+              "line": 3547
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3498
+              "line": 3547
             }
           }
         },
@@ -28004,12 +28004,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 3495
+              "line": 3544
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3495
+              "line": 3544
             }
           }
         },
@@ -28036,12 +28036,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 3532
+              "line": 3581
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3532
+              "line": 3581
             }
           }
         },
@@ -28069,12 +28069,12 @@
           "source": {
             "end": {
               "column": 59,
-              "line": 3567
+              "line": 3616
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3567
+              "line": 3616
             }
           }
         },
@@ -28102,12 +28102,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 3541
+              "line": 3590
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3541
+              "line": 3590
             }
           }
         },
@@ -28135,12 +28135,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 3504
+              "line": 3553
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3504
+              "line": 3553
             }
           }
         },
@@ -28168,12 +28168,12 @@
           "source": {
             "end": {
               "column": 83,
-              "line": 3510
+              "line": 3559
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3510
+              "line": 3559
             }
           }
         },
@@ -28201,12 +28201,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 3506
+              "line": 3555
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3506
+              "line": 3555
             }
           }
         },
@@ -28234,12 +28234,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 3505
+              "line": 3554
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3505
+              "line": 3554
             }
           }
         },
@@ -28267,12 +28267,12 @@
           "source": {
             "end": {
               "column": 96,
-              "line": 3560
+              "line": 3609
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3560
+              "line": 3609
             }
           }
         },
@@ -28300,12 +28300,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 3559
+              "line": 3608
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3559
+              "line": 3608
             }
           }
         },
@@ -28333,12 +28333,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 3563
+              "line": 3612
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3563
+              "line": 3612
             }
           }
         },
@@ -28366,12 +28366,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 3561
+              "line": 3610
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3561
+              "line": 3610
             }
           }
         },
@@ -28399,12 +28399,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 3562
+              "line": 3611
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3562
+              "line": 3611
             }
           }
         },
@@ -28432,12 +28432,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 3502
+              "line": 3551
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3502
+              "line": 3551
             }
           }
         },
@@ -28465,12 +28465,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 3503
+              "line": 3552
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3503
+              "line": 3552
             }
           }
         },
@@ -28497,12 +28497,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 3447
+              "line": 3496
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3447
+              "line": 3496
             }
           }
         },
@@ -28529,12 +28529,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3427
+              "line": 3476
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3427
+              "line": 3476
             }
           }
         },
@@ -28561,12 +28561,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3413
+              "line": 3462
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3413
+              "line": 3462
             }
           }
         },
@@ -28596,12 +28596,12 @@
           "source": {
             "end": {
               "column": 114,
-              "line": 3516
+              "line": 3565
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3516
+              "line": 3565
             }
           }
         },
@@ -28631,12 +28631,12 @@
           "source": {
             "end": {
               "column": 108,
-              "line": 3515
+              "line": 3564
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3515
+              "line": 3564
             }
           }
         },
@@ -28666,12 +28666,12 @@
           "source": {
             "end": {
               "column": 108,
-              "line": 3517
+              "line": 3566
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3517
+              "line": 3566
             }
           }
         },
@@ -28698,12 +28698,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 3533
+              "line": 3582
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3533
+              "line": 3582
             }
           }
         },
@@ -28730,12 +28730,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 3446
+              "line": 3495
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3446
+              "line": 3495
             }
           }
         },
@@ -28765,12 +28765,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 3537
+              "line": 3586
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3537
+              "line": 3586
             }
           }
         },
@@ -28797,12 +28797,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3411
+              "line": 3460
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3411
+              "line": 3460
             }
           }
         },
@@ -28829,12 +28829,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 3534
+              "line": 3583
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3534
+              "line": 3583
             }
           }
         },
@@ -28861,12 +28861,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3558
+              "line": 3607
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3558
+              "line": 3607
             }
           }
         },
@@ -28893,12 +28893,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 3556
+              "line": 3605
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3556
+              "line": 3605
             }
           }
         },
@@ -28925,12 +28925,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 3555
+              "line": 3604
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3555
+              "line": 3604
             }
           }
         },
@@ -28957,12 +28957,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 3557
+              "line": 3606
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3557
+              "line": 3606
             }
           }
         },
@@ -28989,12 +28989,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3420
+              "line": 3469
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3420
+              "line": 3469
             }
           }
         },
@@ -29021,12 +29021,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 3434
+              "line": 3483
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3434
+              "line": 3483
             }
           }
         },
@@ -29056,12 +29056,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 3529
+              "line": 3578
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3529
+              "line": 3578
             }
           }
         },
@@ -29088,12 +29088,12 @@
           "source": {
             "end": {
               "column": 99,
-              "line": 3535
+              "line": 3584
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3535
+              "line": 3584
             }
           }
         },
@@ -29123,12 +29123,12 @@
           "source": {
             "end": {
               "column": 98,
-              "line": 3538
+              "line": 3587
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3538
+              "line": 3587
             }
           }
         },
@@ -29158,12 +29158,12 @@
           "source": {
             "end": {
               "column": 104,
-              "line": 3539
+              "line": 3588
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3539
+              "line": 3588
             }
           }
         },
@@ -29191,12 +29191,12 @@
           "source": {
             "end": {
               "column": 61,
-              "line": 3527
+              "line": 3576
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3527
+              "line": 3576
             }
           }
         },
@@ -29224,12 +29224,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 3508
+              "line": 3557
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3508
+              "line": 3557
             }
           }
         },
@@ -29259,12 +29259,12 @@
           "source": {
             "end": {
               "column": 110,
-              "line": 3511
+              "line": 3560
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3511
+              "line": 3560
             }
           }
         },
@@ -29294,12 +29294,12 @@
           "source": {
             "end": {
               "column": 102,
-              "line": 3525
+              "line": 3574
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3525
+              "line": 3574
             }
           }
         },
@@ -29329,12 +29329,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 3526
+              "line": 3575
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3526
+              "line": 3575
             }
           }
         },
@@ -29361,12 +29361,12 @@
           "source": {
             "end": {
               "column": 99,
-              "line": 3449
+              "line": 3498
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3449
+              "line": 3498
             }
           }
         },
@@ -29394,12 +29394,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 3548
+              "line": 3597
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3548
+              "line": 3597
             }
           }
         },
@@ -29427,12 +29427,12 @@
           "source": {
             "end": {
               "column": 65,
-              "line": 3550
+              "line": 3599
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3550
+              "line": 3599
             }
           }
         },
@@ -29459,12 +29459,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 3553
+              "line": 3602
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3553
+              "line": 3602
             }
           }
         },
@@ -29492,12 +29492,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 3569
+              "line": 3618
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3569
+              "line": 3618
             }
           }
         },
@@ -29525,12 +29525,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 3570
+              "line": 3619
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3570
+              "line": 3619
             }
           }
         },
@@ -29557,12 +29557,12 @@
           "source": {
             "end": {
               "column": 95,
-              "line": 3552
+              "line": 3601
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3552
+              "line": 3601
             }
           }
         },
@@ -29590,12 +29590,12 @@
           "source": {
             "end": {
               "column": 65,
-              "line": 3549
+              "line": 3598
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3549
+              "line": 3598
             }
           }
         },
@@ -29622,12 +29622,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 3551
+              "line": 3600
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3551
+              "line": 3600
             }
           }
         },
@@ -29654,12 +29654,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 3554
+              "line": 3603
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3554
+              "line": 3603
             }
           }
         },
@@ -29689,12 +29689,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 3436
+              "line": 3485
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3436
+              "line": 3485
             }
           }
         },
@@ -29722,12 +29722,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 3507
+              "line": 3556
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3507
+              "line": 3556
             }
           }
         },
@@ -29757,12 +29757,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 3441
+              "line": 3490
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3441
+              "line": 3490
             }
           }
         },
@@ -29789,12 +29789,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 3512
+              "line": 3561
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3512
+              "line": 3561
             }
           }
         },
@@ -29821,12 +29821,12 @@
           "source": {
             "end": {
               "column": 77,
-              "line": 3448
+              "line": 3497
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3448
+              "line": 3497
             }
           }
         },
@@ -29853,12 +29853,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 3499
+              "line": 3548
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3499
+              "line": 3548
             }
           }
         },
@@ -29885,12 +29885,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 3407
+              "line": 3456
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3407
+              "line": 3456
             }
           }
         },
@@ -29920,12 +29920,12 @@
           "source": {
             "end": {
               "column": 102,
-              "line": 3509
+              "line": 3558
             },
             "file": "src/core/dom/Element.zig",
             "start": {
               "column": 9,
-              "line": 3509
+              "line": 3558
             }
           }
         }
@@ -29949,12 +29949,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 3571
+          "line": 3620
         },
         "file": "src/core/dom/Element.zig",
         "start": {
           "column": 11,
-          "line": 3397
+          "line": 3446
         }
       }
     },
@@ -39846,12 +39846,12 @@
           "source": {
             "end": {
               "column": 96,
-              "line": 1402
+              "line": 1415
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1402
+              "line": 1415
             }
           }
         }
@@ -39884,12 +39884,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1424
+              "line": 1438
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1424
+              "line": 1438
             }
           }
         },
@@ -39918,12 +39918,12 @@
           "source": {
             "end": {
               "column": 117,
-              "line": 1425
+              "line": 1439
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1425
+              "line": 1439
             }
           }
         },
@@ -39950,12 +39950,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1415
+              "line": 1428
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1415
+              "line": 1428
             }
           }
         },
@@ -39983,12 +39983,12 @@
           "source": {
             "end": {
               "column": 61,
-              "line": 1419
+              "line": 1433
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1419
+              "line": 1433
             }
           }
         },
@@ -40016,12 +40016,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 1411
+              "line": 1424
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1411
+              "line": 1424
             }
           }
         },
@@ -40050,12 +40050,12 @@
           "source": {
             "end": {
               "column": 141,
-              "line": 1417
+              "line": 1430
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1417
+              "line": 1430
             }
           }
         },
@@ -40082,12 +40082,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 1428
+              "line": 1442
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1428
+              "line": 1442
             }
           }
         },
@@ -40114,12 +40114,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1413
+              "line": 1426
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1413
+              "line": 1426
             }
           }
         },
@@ -40147,12 +40147,12 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 1418
+              "line": 1432
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1418
+              "line": 1432
             }
           }
         },
@@ -40179,12 +40179,44 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1414
+              "line": 1427
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1414
+              "line": 1427
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "HtmlElement.getInert",
+            "options": {},
+            "setter": "HtmlElement.setInert",
+            "static": false,
+            "target": "HtmlElement.getInert"
+          },
+          "declaredName": "inert",
+          "id": "koko:member:src/core/webapi/element/Html.zig:HtmlElement.inert",
+          "kind": "attribute",
+          "name": "inert",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 88,
+              "line": 1431
+            },
+            "file": "src/core/webapi/element/Html.zig",
+            "start": {
+              "column": 9,
+              "line": 1431
             }
           }
         },
@@ -40211,12 +40243,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 1404
+              "line": 1417
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1404
+              "line": 1417
             }
           }
         },
@@ -40246,12 +40278,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1410
+              "line": 1423
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1410
+              "line": 1423
             }
           }
         },
@@ -40278,12 +40310,12 @@
           "source": {
             "end": {
               "column": 96,
-              "line": 1416
+              "line": 1429
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1416
+              "line": 1429
             }
           }
         },
@@ -40310,12 +40342,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 1421
+              "line": 1435
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1421
+              "line": 1435
             }
           }
         },
@@ -40342,12 +40374,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 1432
+              "line": 1446
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1432
+              "line": 1446
             }
           }
         },
@@ -40374,12 +40406,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1430
+              "line": 1444
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1430
+              "line": 1444
             }
           }
         },
@@ -40406,12 +40438,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 1420
+              "line": 1434
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1420
+              "line": 1434
             }
           }
         },
@@ -40438,12 +40470,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 1429
+              "line": 1443
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1429
+              "line": 1443
             }
           }
         },
@@ -40470,12 +40502,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 1431
+              "line": 1445
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1431
+              "line": 1445
             }
           }
         },
@@ -40502,12 +40534,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1434
+              "line": 1448
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1434
+              "line": 1448
             }
           }
         },
@@ -40534,12 +40566,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 1435
+              "line": 1449
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1435
+              "line": 1449
             }
           }
         },
@@ -40566,12 +40598,12 @@
           "source": {
             "end": {
               "column": 115,
-              "line": 1436
+              "line": 1450
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1436
+              "line": 1450
             }
           }
         },
@@ -40598,12 +40630,12 @@
           "source": {
             "end": {
               "column": 133,
-              "line": 1437
+              "line": 1451
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1437
+              "line": 1451
             }
           }
         },
@@ -40630,12 +40662,12 @@
           "source": {
             "end": {
               "column": 121,
-              "line": 1438
+              "line": 1452
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1438
+              "line": 1452
             }
           }
         },
@@ -40662,12 +40694,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1439
+              "line": 1453
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1439
+              "line": 1453
             }
           }
         },
@@ -40694,12 +40726,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1440
+              "line": 1454
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1440
+              "line": 1454
             }
           }
         },
@@ -40726,12 +40758,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1441
+              "line": 1455
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1441
+              "line": 1455
             }
           }
         },
@@ -40758,12 +40790,12 @@
           "source": {
             "end": {
               "column": 115,
-              "line": 1442
+              "line": 1456
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1442
+              "line": 1456
             }
           }
         },
@@ -40790,12 +40822,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1443
+              "line": 1457
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1443
+              "line": 1457
             }
           }
         },
@@ -40822,12 +40854,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1444
+              "line": 1458
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1444
+              "line": 1458
             }
           }
         },
@@ -40854,12 +40886,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1445
+              "line": 1459
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1445
+              "line": 1459
             }
           }
         },
@@ -40886,12 +40918,12 @@
           "source": {
             "end": {
               "column": 121,
-              "line": 1446
+              "line": 1460
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1446
+              "line": 1460
             }
           }
         },
@@ -40918,12 +40950,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1447
+              "line": 1461
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1447
+              "line": 1461
             }
           }
         },
@@ -40950,12 +40982,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1448
+              "line": 1462
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1448
+              "line": 1462
             }
           }
         },
@@ -40982,12 +41014,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1449
+              "line": 1463
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1449
+              "line": 1463
             }
           }
         },
@@ -41014,12 +41046,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1450
+              "line": 1464
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1450
+              "line": 1464
             }
           }
         },
@@ -41046,12 +41078,12 @@
           "source": {
             "end": {
               "column": 175,
-              "line": 1451
+              "line": 1465
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1451
+              "line": 1465
             }
           }
         },
@@ -41078,12 +41110,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1452
+              "line": 1466
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1452
+              "line": 1466
             }
           }
         },
@@ -41110,12 +41142,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1453
+              "line": 1467
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1453
+              "line": 1467
             }
           }
         },
@@ -41142,12 +41174,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 1454
+              "line": 1468
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1454
+              "line": 1468
             }
           }
         },
@@ -41174,12 +41206,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1455
+              "line": 1469
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1455
+              "line": 1469
             }
           }
         },
@@ -41206,12 +41238,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1456
+              "line": 1470
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1456
+              "line": 1470
             }
           }
         },
@@ -41238,12 +41270,12 @@
           "source": {
             "end": {
               "column": 88,
-              "line": 1457
+              "line": 1471
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1457
+              "line": 1471
             }
           }
         },
@@ -41270,12 +41302,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1458
+              "line": 1472
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1458
+              "line": 1472
             }
           }
         },
@@ -41302,12 +41334,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1459
+              "line": 1473
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1459
+              "line": 1473
             }
           }
         },
@@ -41334,12 +41366,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1460
+              "line": 1474
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1460
+              "line": 1474
             }
           }
         },
@@ -41366,12 +41398,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1461
+              "line": 1475
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1461
+              "line": 1475
             }
           }
         },
@@ -41398,12 +41430,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1462
+              "line": 1476
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1462
+              "line": 1476
             }
           }
         },
@@ -41430,12 +41462,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1463
+              "line": 1477
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1463
+              "line": 1477
             }
           }
         },
@@ -41462,12 +41494,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1464
+              "line": 1478
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1464
+              "line": 1478
             }
           }
         },
@@ -41494,12 +41526,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1465
+              "line": 1479
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1465
+              "line": 1479
             }
           }
         },
@@ -41526,12 +41558,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1466
+              "line": 1480
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1466
+              "line": 1480
             }
           }
         },
@@ -41558,12 +41590,12 @@
           "source": {
             "end": {
               "column": 121,
-              "line": 1467
+              "line": 1481
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1467
+              "line": 1481
             }
           }
         },
@@ -41590,12 +41622,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1468
+              "line": 1482
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1468
+              "line": 1482
             }
           }
         },
@@ -41622,12 +41654,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1469
+              "line": 1483
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1469
+              "line": 1483
             }
           }
         },
@@ -41654,12 +41686,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1470
+              "line": 1484
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1470
+              "line": 1484
             }
           }
         },
@@ -41686,12 +41718,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1471
+              "line": 1485
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1471
+              "line": 1485
             }
           }
         },
@@ -41718,12 +41750,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1472
+              "line": 1486
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1472
+              "line": 1486
             }
           }
         },
@@ -41750,12 +41782,12 @@
           "source": {
             "end": {
               "column": 127,
-              "line": 1473
+              "line": 1487
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1473
+              "line": 1487
             }
           }
         },
@@ -41782,12 +41814,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 1474
+              "line": 1488
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1474
+              "line": 1488
             }
           }
         },
@@ -41814,12 +41846,12 @@
           "source": {
             "end": {
               "column": 130,
-              "line": 1475
+              "line": 1489
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1475
+              "line": 1489
             }
           }
         },
@@ -41846,12 +41878,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1476
+              "line": 1490
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1476
+              "line": 1490
             }
           }
         },
@@ -41878,12 +41910,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1477
+              "line": 1491
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1477
+              "line": 1491
             }
           }
         },
@@ -41910,12 +41942,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1478
+              "line": 1492
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1478
+              "line": 1492
             }
           }
         },
@@ -41942,12 +41974,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1479
+              "line": 1493
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1479
+              "line": 1493
             }
           }
         },
@@ -41974,12 +42006,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1480
+              "line": 1494
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1480
+              "line": 1494
             }
           }
         },
@@ -42006,12 +42038,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1481
+              "line": 1495
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1481
+              "line": 1495
             }
           }
         },
@@ -42038,12 +42070,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 1482
+              "line": 1496
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1482
+              "line": 1496
             }
           }
         },
@@ -42070,12 +42102,12 @@
           "source": {
             "end": {
               "column": 121,
-              "line": 1483
+              "line": 1497
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1483
+              "line": 1497
             }
           }
         },
@@ -42102,12 +42134,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1484
+              "line": 1498
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1484
+              "line": 1498
             }
           }
         },
@@ -42134,12 +42166,12 @@
           "source": {
             "end": {
               "column": 133,
-              "line": 1485
+              "line": 1499
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1485
+              "line": 1499
             }
           }
         },
@@ -42166,12 +42198,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1486
+              "line": 1500
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1486
+              "line": 1500
             }
           }
         },
@@ -42198,12 +42230,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1487
+              "line": 1501
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1487
+              "line": 1501
             }
           }
         },
@@ -42230,12 +42262,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1488
+              "line": 1502
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1488
+              "line": 1502
             }
           }
         },
@@ -42262,12 +42294,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1489
+              "line": 1503
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1489
+              "line": 1503
             }
           }
         },
@@ -42294,12 +42326,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1490
+              "line": 1504
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1490
+              "line": 1504
             }
           }
         },
@@ -42326,12 +42358,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1491
+              "line": 1505
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1491
+              "line": 1505
             }
           }
         },
@@ -42358,12 +42390,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1492
+              "line": 1506
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1492
+              "line": 1506
             }
           }
         },
@@ -42390,12 +42422,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1493
+              "line": 1507
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1493
+              "line": 1507
             }
           }
         },
@@ -42422,12 +42454,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1494
+              "line": 1508
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1494
+              "line": 1508
             }
           }
         },
@@ -42454,12 +42486,12 @@
           "source": {
             "end": {
               "column": 118,
-              "line": 1495
+              "line": 1509
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1495
+              "line": 1509
             }
           }
         },
@@ -42486,12 +42518,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1496
+              "line": 1510
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1496
+              "line": 1510
             }
           }
         },
@@ -42518,12 +42550,12 @@
           "source": {
             "end": {
               "column": 115,
-              "line": 1497
+              "line": 1511
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1497
+              "line": 1511
             }
           }
         },
@@ -42550,12 +42582,12 @@
           "source": {
             "end": {
               "column": 115,
-              "line": 1498
+              "line": 1512
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1498
+              "line": 1512
             }
           }
         },
@@ -42582,12 +42614,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1499
+              "line": 1513
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1499
+              "line": 1513
             }
           }
         },
@@ -42614,12 +42646,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 1500
+              "line": 1514
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1500
+              "line": 1514
             }
           }
         },
@@ -42646,12 +42678,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1501
+              "line": 1515
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1501
+              "line": 1515
             }
           }
         },
@@ -42678,12 +42710,12 @@
           "source": {
             "end": {
               "column": 127,
-              "line": 1502
+              "line": 1516
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1502
+              "line": 1516
             }
           }
         },
@@ -42710,12 +42742,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1503
+              "line": 1517
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1503
+              "line": 1517
             }
           }
         },
@@ -42742,12 +42774,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1504
+              "line": 1518
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1504
+              "line": 1518
             }
           }
         },
@@ -42774,12 +42806,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 1505
+              "line": 1519
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1505
+              "line": 1519
             }
           }
         },
@@ -42806,12 +42838,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1506
+              "line": 1520
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1506
+              "line": 1520
             }
           }
         },
@@ -42838,12 +42870,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1507
+              "line": 1521
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1507
+              "line": 1521
             }
           }
         },
@@ -42870,12 +42902,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1508
+              "line": 1522
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1508
+              "line": 1522
             }
           }
         },
@@ -42902,12 +42934,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1509
+              "line": 1523
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1509
+              "line": 1523
             }
           }
         },
@@ -42934,12 +42966,12 @@
           "source": {
             "end": {
               "column": 148,
-              "line": 1510
+              "line": 1524
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1510
+              "line": 1524
             }
           }
         },
@@ -42966,12 +42998,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1511
+              "line": 1525
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1511
+              "line": 1525
             }
           }
         },
@@ -42998,12 +43030,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1512
+              "line": 1526
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1512
+              "line": 1526
             }
           }
         },
@@ -43030,12 +43062,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1513
+              "line": 1527
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1513
+              "line": 1527
             }
           }
         },
@@ -43062,12 +43094,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 1514
+              "line": 1528
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1514
+              "line": 1528
             }
           }
         },
@@ -43094,12 +43126,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1515
+              "line": 1529
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1515
+              "line": 1529
             }
           }
         },
@@ -43126,12 +43158,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 1516
+              "line": 1530
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1516
+              "line": 1530
             }
           }
         },
@@ -43158,12 +43190,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1517
+              "line": 1531
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1517
+              "line": 1531
             }
           }
         },
@@ -43190,12 +43222,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1518
+              "line": 1532
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1518
+              "line": 1532
             }
           }
         },
@@ -43222,12 +43254,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1519
+              "line": 1533
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1519
+              "line": 1533
             }
           }
         },
@@ -43254,12 +43286,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 1520
+              "line": 1534
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1520
+              "line": 1534
             }
           }
         },
@@ -43286,12 +43318,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1525
+              "line": 1539
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1525
+              "line": 1539
             }
           }
         },
@@ -43318,12 +43350,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1521
+              "line": 1535
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1521
+              "line": 1535
             }
           }
         },
@@ -43350,12 +43382,12 @@
           "source": {
             "end": {
               "column": 103,
-              "line": 1522
+              "line": 1536
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1522
+              "line": 1536
             }
           }
         },
@@ -43382,12 +43414,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 1523
+              "line": 1537
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1523
+              "line": 1537
             }
           }
         },
@@ -43414,12 +43446,12 @@
           "source": {
             "end": {
               "column": 109,
-              "line": 1524
+              "line": 1538
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1524
+              "line": 1538
             }
           }
         },
@@ -43446,12 +43478,12 @@
           "source": {
             "end": {
               "column": 127,
-              "line": 1526
+              "line": 1540
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1526
+              "line": 1540
             }
           }
         },
@@ -43478,12 +43510,12 @@
           "source": {
             "end": {
               "column": 118,
-              "line": 1527
+              "line": 1541
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1527
+              "line": 1541
             }
           }
         },
@@ -43510,12 +43542,12 @@
           "source": {
             "end": {
               "column": 118,
-              "line": 1528
+              "line": 1542
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1528
+              "line": 1542
             }
           }
         },
@@ -43542,12 +43574,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 1529
+              "line": 1543
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1529
+              "line": 1543
             }
           }
         },
@@ -43574,12 +43606,12 @@
           "source": {
             "end": {
               "column": 115,
-              "line": 1530
+              "line": 1544
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1530
+              "line": 1544
             }
           }
         },
@@ -43606,12 +43638,12 @@
           "source": {
             "end": {
               "column": 100,
-              "line": 1531
+              "line": 1545
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1531
+              "line": 1545
             }
           }
         },
@@ -43638,12 +43670,12 @@
           "source": {
             "end": {
               "column": 94,
-              "line": 1532
+              "line": 1546
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1532
+              "line": 1546
             }
           }
         },
@@ -43670,12 +43702,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1427
+              "line": 1441
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1427
+              "line": 1441
             }
           }
         },
@@ -43702,12 +43734,12 @@
           "source": {
             "end": {
               "column": 97,
-              "line": 1422
+              "line": 1436
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1422
+              "line": 1436
             }
           }
         },
@@ -43734,12 +43766,12 @@
           "source": {
             "end": {
               "column": 88,
-              "line": 1423
+              "line": 1437
             },
             "file": "src/core/webapi/element/Html.zig",
             "start": {
               "column": 9,
-              "line": 1423
+              "line": 1437
             }
           }
         }
@@ -43762,12 +43794,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 1533
+          "line": 1547
         },
         "file": "src/core/webapi/element/Html.zig",
         "start": {
           "column": 11,
-          "line": 1393
+          "line": 1406
         }
       }
     },
@@ -67611,12 +67643,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1247
+              "line": 1269
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1247
+              "line": 1269
             }
           }
         },
@@ -67642,12 +67674,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 1199
+              "line": 1221
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1199
+              "line": 1221
             }
           }
         },
@@ -67674,12 +67706,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 1269
+              "line": 1292
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1269
+              "line": 1292
             }
           }
         },
@@ -67705,12 +67737,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 1201
+              "line": 1223
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1201
+              "line": 1223
             }
           }
         },
@@ -67741,12 +67773,12 @@
           "source": {
             "end": {
               "column": 112,
-              "line": 1248
+              "line": 1270
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1248
+              "line": 1270
             }
           }
         },
@@ -67776,12 +67808,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 1259
+              "line": 1281
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1259
+              "line": 1281
             }
           }
         },
@@ -67807,12 +67839,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1205
+              "line": 1227
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1205
+              "line": 1227
             }
           }
         },
@@ -67840,12 +67872,12 @@
           "source": {
             "end": {
               "column": 92,
-              "line": 1260
+              "line": 1282
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1260
+              "line": 1282
             }
           }
         },
@@ -67873,12 +67905,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 1253
+              "line": 1275
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1253
+              "line": 1275
             }
           }
         },
@@ -67904,12 +67936,12 @@
           "source": {
             "end": {
               "column": 83,
-              "line": 1208
+              "line": 1230
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1208
+              "line": 1230
             }
           }
         },
@@ -67935,12 +67967,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 1206
+              "line": 1228
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1206
+              "line": 1228
             }
           }
         },
@@ -67966,12 +67998,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 1215
+              "line": 1237
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1215
+              "line": 1237
             }
           }
         },
@@ -67997,12 +68029,12 @@
           "source": {
             "end": {
               "column": 89,
-              "line": 1214
+              "line": 1236
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1214
+              "line": 1236
             }
           }
         },
@@ -68028,12 +68060,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 1211
+              "line": 1233
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1211
+              "line": 1233
             }
           }
         },
@@ -68059,12 +68091,12 @@
           "source": {
             "end": {
               "column": 90,
-              "line": 1213
+              "line": 1235
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1213
+              "line": 1235
             }
           }
         },
@@ -68090,12 +68122,12 @@
           "source": {
             "end": {
               "column": 104,
-              "line": 1216
+              "line": 1238
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1216
+              "line": 1238
             }
           }
         },
@@ -68121,12 +68153,12 @@
           "source": {
             "end": {
               "column": 90,
-              "line": 1212
+              "line": 1234
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1212
+              "line": 1234
             }
           }
         },
@@ -68152,12 +68184,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 1207
+              "line": 1229
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1207
+              "line": 1229
             }
           }
         },
@@ -68183,12 +68215,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1198
+              "line": 1220
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1198
+              "line": 1220
             }
           }
         },
@@ -68214,12 +68246,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 1203
+              "line": 1225
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1203
+              "line": 1225
             }
           }
         },
@@ -68245,12 +68277,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 1202
+              "line": 1224
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1202
+              "line": 1224
             }
           }
         },
@@ -68277,12 +68309,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1241
+              "line": 1263
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1241
+              "line": 1263
             }
           }
         },
@@ -68310,12 +68342,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 1261
+              "line": 1283
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1261
+              "line": 1283
             }
           }
         },
@@ -68343,12 +68375,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1251
+              "line": 1273
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1251
+              "line": 1273
             }
           }
         },
@@ -68378,12 +68410,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 1256
+              "line": 1278
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1256
+              "line": 1278
             }
           }
         },
@@ -68410,12 +68442,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 1249
+              "line": 1271
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1249
+              "line": 1271
             }
           }
         },
@@ -68443,12 +68475,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1264
+              "line": 1287
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1264
+              "line": 1287
             }
           }
         },
@@ -68476,12 +68508,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 1262
+              "line": 1284
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1262
+              "line": 1284
             }
           }
         },
@@ -68509,12 +68541,12 @@
           "source": {
             "end": {
               "column": 66,
-              "line": 1252
+              "line": 1274
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1252
+              "line": 1274
             }
           }
         },
@@ -68541,12 +68573,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 1242
+              "line": 1264
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1242
+              "line": 1264
             }
           }
         },
@@ -68574,12 +68606,45 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1263
+              "line": 1285
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1263
+              "line": 1285
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "zig-signature",
+              "value": 0
+            },
+            "factory": "bridge.function",
+            "options": {},
+            "static": false,
+            "target": "Node.lookupPrefix"
+          },
+          "declaredName": "lookupPrefix",
+          "id": "koko:member:src/core/dom/Node.zig:Node.lookupPrefix",
+          "kind": "operation",
+          "name": "lookupPrefix",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 70,
+              "line": 1286
+            },
+            "file": "src/core/dom/Node.zig",
+            "start": {
+              "column": 9,
+              "line": 1286
             }
           }
         },
@@ -68606,12 +68671,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 1243
+              "line": 1265
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1243
+              "line": 1265
             }
           }
         },
@@ -68638,12 +68703,12 @@
           "source": {
             "end": {
               "column": 24,
-              "line": 1222
+              "line": 1244
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1218
+              "line": 1240
             }
           }
         },
@@ -68670,12 +68735,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 1223
+              "line": 1245
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1223
+              "line": 1245
             }
           }
         },
@@ -68702,12 +68767,12 @@
           "source": {
             "end": {
               "column": 86,
-              "line": 1255
+              "line": 1277
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1255
+              "line": 1277
             }
           }
         },
@@ -68735,12 +68800,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 1258
+              "line": 1280
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1258
+              "line": 1280
             }
           }
         },
@@ -68766,12 +68831,12 @@
           "source": {
             "end": {
               "column": 74,
-              "line": 1209
+              "line": 1231
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1209
+              "line": 1231
             }
           }
         },
@@ -68798,12 +68863,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 1250
+              "line": 1272
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1250
+              "line": 1272
             }
           }
         },
@@ -68830,12 +68895,12 @@
           "source": {
             "end": {
               "column": 78,
-              "line": 1246
+              "line": 1268
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1246
+              "line": 1268
             }
           }
         },
@@ -68862,12 +68927,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 1245
+              "line": 1267
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1245
+              "line": 1267
             }
           }
         },
@@ -68894,12 +68959,12 @@
           "source": {
             "end": {
               "column": 82,
-              "line": 1244
+              "line": 1266
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1244
+              "line": 1266
             }
           }
         },
@@ -68925,12 +68990,12 @@
           "source": {
             "end": {
               "column": 87,
-              "line": 1204
+              "line": 1226
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1204
+              "line": 1226
             }
           }
         },
@@ -68960,12 +69025,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 1254
+              "line": 1276
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1254
+              "line": 1276
             }
           }
         },
@@ -68995,12 +69060,12 @@
           "source": {
             "end": {
               "column": 93,
-              "line": 1257
+              "line": 1279
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1257
+              "line": 1279
             }
           }
         },
@@ -69026,12 +69091,12 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 1200
+              "line": 1222
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1200
+              "line": 1222
             }
           }
         },
@@ -69058,12 +69123,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 1225
+              "line": 1247
             },
             "file": "src/core/dom/Node.zig",
             "start": {
               "column": 9,
-              "line": 1225
+              "line": 1247
             }
           }
         }
@@ -69087,12 +69152,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 1270
+          "line": 1293
         },
         "file": "src/core/dom/Node.zig",
         "start": {
           "column": 11,
-          "line": 1188
+          "line": 1210
         }
       }
     },
@@ -114288,7 +114353,7 @@
     }
   ],
   "kind": "koko-inventory",
-  "memberCount": 2887,
+  "memberCount": 2889,
   "root": "",
   "schemaVersion": 1,
   "source": "koko",
