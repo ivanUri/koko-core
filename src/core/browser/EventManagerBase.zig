@@ -24,7 +24,7 @@ const EventTarget = @import("../webapi/EventTarget.zig");
 const log = @import("../../support/log.zig");
 const String = @import("../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const EventKey = struct {
     event_target: usize,
@@ -199,7 +199,7 @@ pub fn invokeListenerString(
     source: []const u8,
     context: []const u8,
 ) void {
-    const str = arena.dupeZ(u8, source) catch |err| {
+    const str = std.fmt.allocPrintSentinel(arena, "{s}", .{source}, 0) catch |err| {
         log.warn(.event, "listener string dup failed", .{ .err = err, .context = context });
         return;
     };

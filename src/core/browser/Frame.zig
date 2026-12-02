@@ -95,7 +95,7 @@ const String = @import("../../support/string.zig").String;
 const IFrame = Element.Html.IFrame;
 const IFrameSandbox = @import("IFrameSandbox.zig");
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 // Complete inputs consumed by the Rust Stylo -> Taffy mapper. Keeping this
 // list centralized prevents layout from reparsing declarations or silently
@@ -659,7 +659,7 @@ _speech_remote_load_scheduled: bool = false,
 _speech_remote_ready: bool = false,
 _speech_voices: []?*@import("../webapi/speech/SpeechSynthesis.zig").SpeechSynthesisVoice = &.{},
 
-_offline_audio_pending: [8]?*anyopaque = .{null} ** 8,
+_offline_audio_pending: [8]?*anyopaque = @splat(null),
 _offline_audio_pending_len: u8 = 0,
 _offline_audio_flush_queued: bool = false,
 
@@ -3550,7 +3550,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     const is_srcdoc = opts.iframe_srcdoc != null and self.iframe != null and std.mem.eql(u8, request_url, "about:srcdoc");
 
     if (is_about_blank or is_blob or is_srcdoc) {
-        self.url = if (is_about_blank) "about:blank" else try self.arena.dupeZ(u8, request_url);
+        self.url = if (is_about_blank) "about:blank" else try std.fmt.allocPrintSentinel(self.arena, "{s}", .{request_url}, 0);
 
         // even though this might be the same _data_ as `default_location`, we
         // have to do this to make sure window.location is at a unique _address_.
@@ -3586,7 +3586,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         if (is_srcdoc) {
             const markup = opts.iframe_srcdoc.?;
             const parent = self.parent.?;
-            self.fallback_base_url = try self.arena.dupeZ(u8, parent.base());
+            self.fallback_base_url = try std.fmt.allocPrintSentinel(self.arena, "{s}", .{parent.base()}, 0);
             const parse_arena = try self.getArena(.medium, "Frame.srcdocNavigation");
             defer self.releaseArena(parse_arena);
             var parser = Parser.init(parse_arena, self.document.asNode(), self);
@@ -3694,7 +3694,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         .reason = opts.reason,
         .method = opts.method,
         .body = if (opts.body) |b| try self.arena.dupe(u8, b) else null,
-        .header = if (opts.header) |h| try self.arena.dupeZ(u8, h) else null,
+        .header = if (opts.header) |h| try std.fmt.allocPrintSentinel(self.arena, "{s}", .{h}, 0) else null,
     };
 
     const use_chrome_transport = nav_plan.use_external_transport;
@@ -3917,7 +3917,7 @@ pub fn findNamedChildWindow(self: *Frame, name: []const u8) ?*@import("../webapi
 fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url: []const u8, opts: NavigateOpts, nt: Navigation) !void {
     const resolved_url, const is_about_blank = blk: {
         if (URL.isCompleteHTTPUrl(request_url)) {
-            break :blk .{ try arena.dupeZ(u8, request_url), false };
+            break :blk .{ try std.fmt.allocPrintSentinel(arena, "{s}", .{request_url}, 0), false };
         }
 
         if (opts.iframe_srcdoc != null and std.mem.eql(u8, request_url, "about:srcdoc")) {
@@ -3969,7 +3969,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
         !std.mem.eql(u8, target.url, resolved_url))
     {
         const old_url = target.url;
-        target.url = try target.arena.dupeZ(u8, resolved_url);
+        target.url = try std.fmt.allocPrintSentinel(target.arena, "{s}", .{resolved_url}, 0);
         // Location has stable identity for the lifetime of a Window. Keep JS
         // references live while updating the URL owned by this context.
         target.window._location._url = try @import("../webapi/URL.zig").init(
@@ -5021,7 +5021,7 @@ fn frameHeaderDoneCallback(response: HttpClient.Response) !bool {
     const response_url = response.url();
     if (std.mem.eql(u8, response_url, self.url) == false) {
         // would be different than self.url in the case of a redirect
-        self.url = try self.arena.dupeZ(u8, response_url);
+        self.url = try std.fmt.allocPrintSentinel(self.arena, "{s}", .{response_url}, 0);
         const url_origin = try URL.getOrigin(self.arena, self.url);
         try self.applySandboxOrigin(url_origin);
     }
@@ -5575,7 +5575,7 @@ fn retryPendingRootNavigation(self: *Frame) bool {
     const kind: NavigationKind = session.navigation._current_navigation_kind orelse .{ .push = null };
 
     // Snapshot inputs before discardPendingPage frees the pending frame arena.
-    const url_copy = session.arena.dupeZ(u8, self.url) catch |err| {
+    const url_copy = std.fmt.allocPrintSentinel(session.arena, "{s}", .{self.url}, 0) catch |err| {
         log.warn(.frame, "navigate retry url dup", .{ .err = err, .url = self.url });
         return false;
     };
@@ -5584,7 +5584,7 @@ fn retryPendingRootNavigation(self: *Frame) bool {
         return false;
     } else null;
     const header_copy: ?[:0]const u8 = if (no.header) |h| blk: {
-        const dup = session.arena.dupeZ(u8, h) catch |err| {
+        const dup = std.fmt.allocPrintSentinel(session.arena, "{s}", .{h}, 0) catch |err| {
             log.warn(.frame, "navigate retry header dup", .{ .err = err });
             return false;
         };
@@ -5962,7 +5962,7 @@ pub fn iframeAddedCallback(self: *Frame, iframe: *IFrame) !void {
     // This mirrors the srcdoc path above and deliberately does not follow a
     // later <base> mutation in the embedding Document.
     if (std.mem.eql(u8, src, "about:blank")) {
-        new_frame.fallback_base_url = try new_frame.arena.dupeZ(u8, self.base());
+        new_frame.fallback_base_url = try std.fmt.allocPrintSentinel(new_frame.arena, "{s}", .{self.base()}, 0);
     }
 
     const url = blk: {
@@ -9655,7 +9655,7 @@ pub fn insertText(self: *Frame, v: []const u8) !void {
     }
 }
 
-fn asUint(comptime string: anytype) std.meta.Int(
+fn asUint(comptime string: anytype) @Int(
     .unsigned,
     @bitSizeOf(@TypeOf(string.*)) - 8, // (- 8) to exclude sentinel 0
 ) {
@@ -9796,7 +9796,7 @@ test "Frame: static module wait exits when V8 execution is terminated" {
     defer testing.test_session.removePage();
 
     const manager = &frame._script_manager.base;
-    const url = try manager.allocator.dupeZ(u8, "https://example.test/pending-module.js");
+    const url = try std.fmt.allocPrintSentinel(manager.allocator, "{s}", .{"https://example.test/pending-module.js"}, 0);
     const entry = try manager.imported_modules.getOrPut(manager.allocator, url);
     try testing.expect(!entry.found_existing);
     entry.key_ptr.* = url;

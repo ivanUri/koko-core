@@ -23,7 +23,7 @@ const Part = Selector.Part;
 const Segment = Selector.Segment;
 const Combinator = Selector.Combinator;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Parser = @This();
 
@@ -1116,7 +1116,7 @@ fn attributeValue(self: *Parser, arena: Allocator) ![]const u8 {
     return arena.dupe(u8, value);
 }
 
-fn asUint(comptime string: anytype) std.meta.Int(
+fn asUint(comptime string: anytype) @Int(
     .unsigned,
     @bitSizeOf(@TypeOf(string.*)) - 8, // (- 8) to exclude sentinel 0
 ) {

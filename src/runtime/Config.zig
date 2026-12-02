@@ -1006,10 +1006,10 @@ pub const HttpHeaders = struct {
         const user_agent_header = try std.fmt.allocPrintSentinel(allocator, "User-Agent: {s}", .{user_agent}, 0);
         errdefer allocator.free(user_agent_header);
 
-        const sec_ch_ua_header = try allocator.dupeZ(u8, profile.persona.network.sec_ch_ua);
+        const sec_ch_ua_header = try std.fmt.allocPrintSentinel(allocator, "{s}", .{profile.persona.network.sec_ch_ua}, 0);
         errdefer allocator.free(sec_ch_ua_header);
 
-        const accept_language_header = try allocator.dupeZ(u8, profile.persona.network.accept_language);
+        const accept_language_header = try std.fmt.allocPrintSentinel(allocator, "{s}", .{profile.persona.network.accept_language}, 0);
         errdefer allocator.free(accept_language_header);
 
         const proxy_bearer_header: ?[:0]const u8 = if (config.proxyBearerToken()) |token|
@@ -1173,12 +1173,12 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\
         \\--log-level     The log level: debug, info, warn, error or fatal.
         \\                Defaults to
-    ++ (if (builtin.mode == .Debug) " info." else "warn.") ++
+    ++ (if (builtin.optimize == .debug) " info." else "warn.") ++
         \\
         \\
         \\--log-format    The log format: pretty or logfmt.
         \\                Defaults to
-    ++ (if (builtin.mode == .Debug) " pretty." else " logfmt.") ++
+    ++ (if (builtin.optimize == .debug) " pretty." else " logfmt.") ++
         \\
         \\
         \\--log-filter-scopes
@@ -1487,7 +1487,7 @@ pub fn validateUserAgent(ua: []const u8, allow_mozilla: bool) !void {
         }
     }
 
-    if (!allow_mozilla and std.ascii.indexOfIgnoreCase(ua, "mozilla") != null) {
+    if (!allow_mozilla and std.ascii.findIgnoreCase(ua, "mozilla") != null) {
         return error.Reserved;
     }
 }

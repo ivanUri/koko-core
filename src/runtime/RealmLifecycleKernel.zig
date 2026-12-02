@@ -81,7 +81,7 @@ pub const TraceEvent = enum {
 
 pub fn trace(event: TraceEvent, frame_id: u32, epoch: ?Epoch, timer_id: ?u32) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = @tagName(event),
         .frame_id = frame_id,
@@ -110,7 +110,7 @@ pub fn traceJsEntry(
     source: TaskSource,
 ) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = if (accept) "js.entry.accept" else "js.entry.reject",
         .frame_id = frame_id,
@@ -123,7 +123,7 @@ pub fn traceJsEntry(
 
 pub fn tracePromiseSchedule(frame_id: u32, epoch: Epoch, source: TaskSource) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = "promise.schedule",
         .frame_id = frame_id,
@@ -134,7 +134,7 @@ pub fn tracePromiseSchedule(frame_id: u32, epoch: Epoch, source: TaskSource) voi
 
 pub fn tracePromiseDropStale(frame_id: u32, scheduled_epoch: Epoch, current_epoch: Epoch, source: TaskSource) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = "promise.drop_stale",
         .frame_id = frame_id,
@@ -146,7 +146,7 @@ pub fn tracePromiseDropStale(frame_id: u32, scheduled_epoch: Epoch, current_epoc
 
 pub fn traceMicrotaskCheckpoint(comptime begin: bool, frame_id: u32, epoch: Epoch, state: State) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = if (begin) "microtask.checkpoint.begin" else "microtask.checkpoint.end",
         .frame_id = frame_id,
@@ -163,7 +163,7 @@ pub fn traceMicrotaskDropStale(
     source: TaskSource,
 ) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = "microtask.drop_stale",
         .frame_id = frame_id,
@@ -176,7 +176,7 @@ pub fn traceMicrotaskDropStale(
 
 pub fn traceMo(comptime tag: []const u8, frame_id: u32, scheduled_epoch: ?Epoch, current_epoch: Epoch, state: State) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = tag,
         .frame_id = frame_id,
@@ -188,7 +188,7 @@ pub fn traceMo(comptime tag: []const u8, frame_id: u32, scheduled_epoch: ?Epoch,
 
 pub fn traceCeCallback(comptime tag: []const u8, frame_id: u32, epoch: Epoch, state: State) void {
     if (!trace_enabled) return;
-    if (comptime builtin.mode != .Debug) return;
+    if (comptime builtin.optimize != .debug) return;
     log.debug(.frame, "realm.lifecycle", .{
         .event = tag,
         .frame_id = frame_id,

@@ -566,7 +566,7 @@ pub const ServiceWorker = struct {
     }
 
     pub fn postMessage(self: *ServiceWorker, message: js.Value, _: *Frame) void {
-        if (builtin.mode == .Debug) {
+        if (builtin.optimize == .debug) {
             log.err(.browser, "SERVICE_WORKER_POST_MESSAGE", .{});
         }
         _ = self;

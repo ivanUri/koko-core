@@ -427,7 +427,7 @@ pub fn applyUserAgentOverlay(
 
     const allocator = profile.arena.allocator();
     const candidate = if (explicit) |ua|
-        try allocator.dupeZ(u8, ua)
+        try std.fmt.allocPrintSentinel(allocator, "{s}", .{ua}, 0)
     else
         try std.fmt.allocPrintSentinel(
             allocator,
@@ -492,7 +492,7 @@ fn fromEmbedded(name: ?[]const u8) !LoadedProfile {
 
     const allocator = profile.arena.allocator();
     profile.id = try allocator.dupe(u8, "koko");
-    const user_agent = try allocator.dupeZ(u8, src.user_agent_fallback);
+    const user_agent = try std.fmt.allocPrintSentinel(allocator, "{s}", .{src.user_agent_fallback}, 0);
     const brands = try allocator.alloc(Brand, 1);
     brands[0] = .{ .brand = "Koko", .version = "1" };
     const transport_target = TransportProfile.Target.chrome146;
@@ -511,7 +511,7 @@ fn fromEmbedded(name: ?[]const u8) !LoadedProfile {
             .accept_language = try buildAcceptLanguage(allocator, src.languages),
             .prefers_color_scheme = "light",
             .transport_target = transport_target,
-            .impersonate = try allocator.dupeZ(u8, transport_target.curlImpersonate()),
+            .impersonate = try std.fmt.allocPrintSentinel(allocator, "{s}", .{transport_target.curlImpersonate()}, 0),
         },
         .features = BrowserPersona.FeatureMatrix.forIdentity(
             BrowserFamily.inferFromUserAgent(user_agent),
@@ -593,7 +593,7 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
     else
         &.{};
 
-    const user_agent = try allocator.dupeZ(u8, doc.navigator.userAgent);
+    const user_agent = try std.fmt.allocPrintSentinel(allocator, "{s}", .{doc.navigator.userAgent}, 0);
     const brands = try allocator.alloc(Brand, doc.userAgentData.brands.len);
     for (doc.userAgentData.brands, 0..) |brand, i| {
         brands[i] = .{
@@ -610,7 +610,7 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         doc.navigator.userAgent,
     );
 
-    const impersonate = try allocator.dupeZ(u8, transport_target.curlImpersonate());
+    const impersonate = try std.fmt.allocPrintSentinel(allocator, "{s}", .{transport_target.curlImpersonate()}, 0);
 
     profile.plugins = if (doc.plugins.len > 0)
         try parsePlugins(allocator, doc.plugins)
@@ -1263,7 +1263,7 @@ fn validateAntidetect(
     browser_family: BrowserFamily,
 ) !void {
     if (mode != .antidetect) return;
-    if (std.ascii.indexOfIgnoreCase(user_agent, "mozilla/") == null) return error.InvalidProfile;
+    if (std.ascii.findIgnoreCase(user_agent, "mozilla/") == null) return error.InvalidProfile;
     switch (browser_family) {
         .chrome => {
             var has_chrome_brand = false;

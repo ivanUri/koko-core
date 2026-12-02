@@ -21,7 +21,7 @@ const WritableStream = @import("WritableStream.zig");
 
 const log = @import("../../../support/log.zig");
 const Execution = js.Execution;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 pub fn registerTypes() []const type {
     return &.{

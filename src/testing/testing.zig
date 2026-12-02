@@ -76,8 +76,8 @@ pub fn expectEqual(expected: anytype, actual: anytype) !void {
             }
         },
         .@"struct" => |structType| {
-            inline for (structType.fields) |field| {
-                try expectEqual(@field(expected, field.name), @field(actual, field.name));
+            inline for (structType.field_names) |name| {
+                try expectEqual(@field(expected, name), @field(actual, name));
             }
             return;
         },
@@ -100,9 +100,9 @@ pub fn expectEqual(expected: anytype, actual: anytype) !void {
             const actualTag = @as(Tag, actual);
             try expectEqual(expectedTag, actualTag);
 
-            inline for (std.meta.fields(@TypeOf(actual))) |fld| {
-                if (std.mem.eql(u8, fld.name, @tagName(actualTag))) {
-                    try expectEqual(@field(expected, fld.name), @field(actual, fld.name));
+            inline for (@typeInfo(@TypeOf(actual)).@"union".field_names) |name| {
+                if (std.mem.eql(u8, name, @tagName(actualTag))) {
+                    try expectEqual(@field(expected, name), @field(actual, name));
                     return;
                 }
             }
@@ -724,7 +724,7 @@ fn testHTTPHandler(req: *std.http.Server.Request) !void {
     }
 
     if (std.mem.eql(u8, path, "/xhr")) {
-        return req.respond("1234567890" ** 10, .{
+        return req.respond(@as([100]u8, @splat('1'))[0..], .{
             .extra_headers = &.{
                 .{ .name = "Content-Type", .value = "text/html; charset=utf-8" },
             },

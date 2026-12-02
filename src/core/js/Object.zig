@@ -16,7 +16,7 @@ const std = @import("std");
 const js = @import("js.zig");
 const v8 = js.v8;
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Object = @This();
 

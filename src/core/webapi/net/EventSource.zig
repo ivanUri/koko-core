@@ -30,7 +30,7 @@ const MessageEvent = @import("../event/MessageEvent.zig");
 
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 // https://html.spec.whatwg.org/multipage/server-sent-events.html
 const EventSource = @This();
@@ -352,7 +352,7 @@ fn httpHeaderDoneCallback(response: HttpClient.Response) !bool {
     if (!nested) ctx.localScope(&owned_scope);
     defer if (!nested) owned_scope.deinit();
 
-    const final_url = try self._arena.dupeZ(u8, response.url());
+    const final_url = try std.fmt.allocPrintSentinel(self._arena, "{s}", .{response.url()}, 0);
     self._event_origin = (URL.getOrigin(self._arena, final_url) catch null) orelse "";
 
     // https://html.spec.whatwg.org/multipage/server-sent-events.html#announce-the-connection

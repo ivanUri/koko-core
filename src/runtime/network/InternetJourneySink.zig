@@ -8,6 +8,7 @@ const builtin = @import("builtin");
 const http = @import("http.zig");
 const datetime = @import("../../support/datetime.zig");
 const runtime_io = @import("../../support/io.zig");
+const repeat = @import("../../support/repeat.zig");
 
 const Self = @This();
 
@@ -480,11 +481,11 @@ fn isTextContent(content_type: ?[]const u8, content_encoding: ?[]const u8) bool 
     _ = content_encoding;
     const value = content_type orelse return false;
     return std.ascii.startsWithIgnoreCase(value, "text/") or
-        std.ascii.indexOfIgnoreCase(value, "json") != null or
-        std.ascii.indexOfIgnoreCase(value, "javascript") != null or
-        std.ascii.indexOfIgnoreCase(value, "xml") != null or
-        std.ascii.indexOfIgnoreCase(value, "css") != null or
-        std.ascii.indexOfIgnoreCase(value, "svg") != null;
+        std.ascii.findIgnoreCase(value, "json") != null or
+        std.ascii.findIgnoreCase(value, "javascript") != null or
+        std.ascii.findIgnoreCase(value, "xml") != null or
+        std.ascii.findIgnoreCase(value, "css") != null or
+        std.ascii.findIgnoreCase(value, "svg") != null;
 }
 
 pub fn emitBrowserStage(
@@ -968,7 +969,8 @@ fn systemStageForBrowserStage(stage: []const u8) []const u8 {
 }
 
 test "InternetJourneySink decoded size is the retained body, not the wire size" {
-    const decoded = observedResponseSize(334, "x" ** 577);
+    const body = repeat.comptimeRepeat("x", 577);
+    const decoded = observedResponseSize(334, body[0..]);
     try std.testing.expectEqual(@as(u64, 334), decoded.transferred_bytes);
     try std.testing.expectEqual(@as(?u64, 577), decoded.uncompressed_bytes);
     try std.testing.expectEqual(@as(?u64, 577), decoded.memory_bytes);

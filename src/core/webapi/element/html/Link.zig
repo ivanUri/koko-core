@@ -169,7 +169,7 @@ fn fetchStylesheet(self: *Link, frame: *Frame, href: []const u8) !void {
     errdefer if (caller_owns_scratch) frame.releaseArena(scratch);
 
     const resolved = try URL.resolve(scratch, frame.base(), href, .{ .encoding = frame.charset });
-    const owned_url = try frame.arena.dupeZ(u8, resolved);
+    const owned_url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{resolved}, 0);
 
     if (self._stylesheet_loading) {
         if (self._stylesheet_url) |previous| {
@@ -363,7 +363,7 @@ fn fetchPreloadImage(self: *Link, frame: *Frame, href: []const u8) !void {
     errdefer if (caller_owns_scratch) frame.releaseArena(scratch);
 
     const resolved = try URL.resolve(scratch, frame.base(), href, .{ .encoding = frame.charset });
-    const owned_url = try frame.arena.dupeZ(u8, resolved);
+    const owned_url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{resolved}, 0);
     const preload_key = try frame.imagePreloadKey(
         frame.arena,
         owned_url,

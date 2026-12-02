@@ -107,7 +107,7 @@ fn searchInResource(cmd: *CDP.Command) !void {
         const found = if (params.caseSensitive)
             std.mem.indexOf(u8, line, params.query) != null
         else
-            std.ascii.indexOfIgnoreCase(line, params.query) != null;
+            std.ascii.findIgnoreCase(line, params.query) != null;
         if (found) try matches.append(cmd.arena, .{
             .lineNumber = line_number,
             .lineContent = line,

@@ -15,7 +15,7 @@
 const std = @import("std");
 
 const Pool = @import("Pool.zig");
-pub const c = @cImport(@cInclude("sqlite3.h"));
+pub const c = @import("c_sqlite");
 
 const log = @import("../../../support/log.zig");
 const Allocator = std.mem.Allocator;

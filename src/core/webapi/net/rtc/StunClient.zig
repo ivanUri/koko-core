@@ -30,10 +30,7 @@ const net = @import("../../../../support/net.zig");
 const builtin = @import("builtin");
 
 // BoringSSL HMAC — already linked via build.zig (boringssl-zig dep).
-const c = @cImport({
-    @cInclude("openssl/hmac.h");
-    @cInclude("openssl/sha.h");
-});
+const c = @import("c_openssl");
 
 pub const STUN_MAGIC_COOKIE: u32 = 0x2112_A442;
 

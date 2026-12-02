@@ -264,7 +264,7 @@ pub const SharedWorkerRuntime = struct {
         errdefer session.releaseArena(arena);
 
         const identity_key = try arena.dupe(u8, params.identity_key);
-        const resolved_url = try arena.dupeZ(u8, params.resolved_url);
+        const resolved_url = try std.fmt.allocPrintSentinel(arena, "{s}", .{params.resolved_url}, 0);
         const name = try arena.dupe(u8, params.name);
 
         const self = try arena.create(SharedWorkerRuntime);

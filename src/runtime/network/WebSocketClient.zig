@@ -26,7 +26,7 @@ const TlsIo = @import("TlsIo.zig");
 const H2WsSession = @import("H2WsSession.zig");
 
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 const invalid_socket: posix.socket_t = -1;
 
 pub const FrameType = enum {
@@ -753,17 +753,14 @@ fn resolveAddress(allocator: Allocator, host: []const u8, port: u16) !net.Addres
     // Literal IPv4/IPv6 (e.g. 127.0.0.1, ::1, [2001:db8::1]) bypass getaddrinfo.
     if (net.Address.parseIp(clean, port)) |addr| return addr else |_| {}
 
-    const c = @cImport({
-        @cInclude("netdb.h");
-        @cInclude("sys/socket.h");
-    });
+    const c = @import("c_netdb");
 
-    const host_z = try allocator.dupeZ(u8, clean);
+    const host_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{clean}, 0);
     defer allocator.free(host_z);
 
     var port_buf: [16]u8 = undefined;
     const port_slice = try std.fmt.bufPrint(&port_buf, "{d}", .{port});
-    const port_z = try allocator.dupeZ(u8, port_slice);
+    const port_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{port_slice}, 0);
     defer allocator.free(port_z);
 
     var hints: c.struct_addrinfo = std.mem.zeroes(c.struct_addrinfo);

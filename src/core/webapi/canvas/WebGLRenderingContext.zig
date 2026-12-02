@@ -183,12 +183,12 @@ pub const Extension = union(enum) {
     /// Reified enum type from the fields of this union.
     const Kind = blk: {
         const info = @typeInfo(Extension).@"union";
-        const fields = info.fields;
+        const fields = info.field_names;
         const TagInt = std.math.IntFittingRange(0, if (fields.len == 0) 0 else fields.len - 1);
         var field_names: [fields.len][]const u8 = undefined;
         var field_values: [fields.len]TagInt = undefined;
-        for (fields, 0..) |field, i| {
-            field_names[i] = field.name;
+        for (fields, 0..) |name, i| {
+            field_names[i] = name;
             field_values[i] = @intCast(i);
         }
 
@@ -203,9 +203,9 @@ pub const Extension = union(enum) {
         const kvs = comptime build_kvs: {
             const T = Extension.Kind;
             const EnumKV = struct { []const u8, T };
-            var kvs_array: [@typeInfo(T).@"enum".fields.len]EnumKV = undefined;
-            for (@typeInfo(T).@"enum".fields, 0..) |enumField, i| {
-                kvs_array[i] = .{ enumField.name, @field(T, enumField.name) };
+            var kvs_array: [@typeInfo(T).@"enum".field_names.len]EnumKV = undefined;
+            for (@typeInfo(T).@"enum".field_names, 0..) |enum_name, i| {
+                kvs_array[i] = .{ enum_name, @field(T, enum_name) };
             }
             break :build_kvs kvs_array[0..];
         };

@@ -33,7 +33,7 @@ const v8 = js.v8;
 const log = @import("../../support/log.zig");
 const Caller = js.Caller;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 // Loosely maps to a Browser Page or Worker.
 const Context = @This();
@@ -593,7 +593,7 @@ pub fn module(self: *Context, comptime want_result: bool, local: *const js.Local
                 }
             } else {
                 // first time seeing this
-                const owned_key = try arena.dupeZ(u8, url);
+                const owned_key = try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0);
                 gop.key_ptr.* = owned_key;
                 gop.value_ptr.* = .{};
             }
@@ -602,7 +602,7 @@ pub fn module(self: *Context, comptime want_result: bool, local: *const js.Local
         const owned_url = if (cacheable) blk_url: {
             const key = gop.key_ptr.*;
             break :blk_url key.ptr[0..key.len :0];
-        } else try arena.dupeZ(u8, url);
+        } else try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0);
         if (cacheable and !gop.found_existing) {
             gop.key_ptr.* = owned_url;
         }
@@ -790,7 +790,7 @@ fn postCompileModule(self: *Context, mod: js.Module, url: [:0]const u8, local: *
         );
         const nested_gop = try self.module_cache.getOrPut(self.arena, normalized_specifier);
         if (!nested_gop.found_existing) {
-            const owned_specifier = try self.arena.dupeZ(u8, normalized_specifier);
+            const owned_specifier = try std.fmt.allocPrintSentinel(self.arena, "{s}", .{normalized_specifier}, 0);
             nested_gop.key_ptr.* = owned_specifier;
             nested_gop.value_ptr.* = .{};
             nested_gop.value_ptr.state = .fetching;
@@ -1124,7 +1124,7 @@ fn _dynamicModuleCallback(self: *Context, specifier: [:0]const u8, referrer: []c
         const key = gop.key_ptr.*;
         break :blk key.ptr[0..key.len :0];
     } else blk: {
-        const key = try self.arena.dupeZ(u8, specifier);
+        const key = try std.fmt.allocPrintSentinel(self.arena, "{s}", .{specifier}, 0);
         gop.key_ptr.* = key;
         gop.value_ptr.* = .{};
         break :blk key;

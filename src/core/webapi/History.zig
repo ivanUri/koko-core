@@ -92,7 +92,7 @@ pub fn pushState(self: *History, state: js.Value, _: ?[]const u8, _url: ?[]const
     const url = if (_url) |u|
         try @import("../browser/URL.zig").resolve(arena, frame.base(), u, .{ .always_dupe = true })
     else
-        try arena.dupeZ(u8, frame.url);
+        try std.fmt.allocPrintSentinel(arena, "{s}", .{frame.url}, 0);
 
     if (!canRewriteUrl(frame, url)) return error.SecurityError;
 
@@ -108,7 +108,7 @@ pub fn replaceState(self: *History, state: js.Value, _: ?[]const u8, _url: ?[]co
     const url = if (_url) |u|
         try @import("../browser/URL.zig").resolve(arena, frame.base(), u, .{ .always_dupe = true })
     else
-        try arena.dupeZ(u8, frame.url);
+        try std.fmt.allocPrintSentinel(arena, "{s}", .{frame.url}, 0);
 
     if (!canRewriteUrl(frame, url)) return error.SecurityError;
 

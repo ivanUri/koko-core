@@ -1,8 +1,6 @@
 const std = @import("std");
 
-const c = @cImport({
-    @cInclude("zlib.h");
-});
+const c = @import("c_zlib");
 
 pub const Format = enum {
     gzip,

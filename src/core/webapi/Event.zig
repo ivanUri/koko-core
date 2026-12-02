@@ -24,6 +24,20 @@ const EventTarget = @import("EventTarget.zig");
 const String = @import("../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
 
+const OptionField = struct {
+    name: []const u8,
+    type: type,
+    attrs: std.builtin.Type.Struct.FieldAttributes,
+};
+
+fn optionFields(comptime info: std.builtin.Type.Struct) [info.field_names.len]OptionField {
+    var result: [info.field_names.len]OptionField = undefined;
+    inline for (info.field_names, info.field_types, info.field_attrs, 0..) |name, field_type, attrs, i| {
+        result[i] = .{ .name = name, .type = field_type, .attrs = attrs };
+    }
+    return result;
+}
+
 pub const Event = @This();
 
 pub const _prototype_root = true;
@@ -416,36 +430,32 @@ pub fn populateFromOptions(self: *Event, opts: anytype) void {
 }
 
 pub fn inheritOptions(comptime T: type, comptime additions: anytype) type {
-    var all_fields: []const std.builtin.Type.StructField = &.{};
+    var all_fields: []const OptionField = &.{};
 
     if (@hasField(T, "_proto")) {
-        const t_fields = @typeInfo(T).@"struct".fields;
+        const t_fields = @typeInfo(T).@"struct";
 
-        inline for (t_fields) |field| {
-            if (std.mem.eql(u8, field.name, "_proto")) {
-                const ProtoType = @typeInfo(field.type).pointer.child;
+        inline for (t_fields.field_names, t_fields.field_types) |name, field_type| {
+            if (std.mem.eql(u8, name, "_proto")) {
+                const ProtoType = @typeInfo(field_type).pointer.child;
                 if (@hasDecl(ProtoType, "Options")) {
                     const parent_options = @typeInfo(ProtoType.Options);
-                    all_fields = all_fields ++ parent_options.@"struct".fields;
+                    all_fields = all_fields ++ optionFields(parent_options.@"struct");
                 }
             }
         }
     }
 
     const additions_info = @typeInfo(additions);
-    all_fields = all_fields ++ additions_info.@"struct".fields;
+    all_fields = all_fields ++ optionFields(additions_info.@"struct");
 
     var field_names: [all_fields.len][]const u8 = undefined;
     var field_types: [all_fields.len]type = undefined;
-    var field_attrs: [all_fields.len]std.builtin.Type.StructField.Attributes = undefined;
+    var field_attrs: [all_fields.len]std.builtin.Type.Struct.FieldAttributes = undefined;
     for (all_fields, 0..) |field, i| {
         field_names[i] = field.name;
         field_types[i] = field.type;
-        field_attrs[i] = .{
-            .@"comptime" = field.is_comptime,
-            .@"align" = field.alignment,
-            .default_value_ptr = field.default_value_ptr,
-        };
+        field_attrs[i] = field.attrs;
     }
     return @Struct(.auto, null, &field_names, &field_types, &field_attrs);
 }

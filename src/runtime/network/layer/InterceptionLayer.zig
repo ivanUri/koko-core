@@ -17,7 +17,7 @@ const builtin = @import("builtin");
 const assert = @import("../../../support/assert.zig").assert;
 const log = @import("../../../support/log.zig");
 
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const http = @import("../http.zig");
 const Client = @import("../../../core/browser/HttpClient.zig").Client;

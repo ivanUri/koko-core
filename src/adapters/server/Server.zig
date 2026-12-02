@@ -25,6 +25,7 @@ const ResourceController = @import("../../runtime/ResourceController.zig");
 const ResourceSampler = @import("../../runtime/ResourceSampler.zig");
 
 const log = @import("../../support/log.zig");
+const repeat = @import("../../support/repeat.zig");
 const net = @import("../../support/net.zig");
 const io = @import("../../support/io.zig");
 const posix = @import("../../support/posix.zig");
@@ -583,7 +584,8 @@ test "Client: http invalid request" {
     var c = try createTestClient();
     defer c.deinit();
 
-    const res = try c.httpRequest("GET /over/9000 HTTP/1.1\r\n" ++ "Header: " ++ ("a" ** 4100) ++ "\r\n\r\n");
+    const oversized_header = repeat.comptimeRepeat("a", 4100);
+    const res = try c.httpRequest("GET /over/9000 HTTP/1.1\r\n" ++ "Header: " ++ oversized_header ++ "\r\n\r\n");
     try testing.expectEqual("HTTP/1.1 413 \r\n" ++
         "Connection: Close\r\n" ++
         "Content-Length: 17\r\n\r\n" ++

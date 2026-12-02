@@ -14,6 +14,7 @@
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
+const repeat = @import("repeat.zig");
 
 const M = @This();
 
@@ -316,7 +317,7 @@ pub const Global = struct {
     str: String,
 };
 
-fn asUint(comptime string: anytype) std.meta.Int(
+fn asUint(comptime string: anytype) @Int(
     .unsigned,
     @bitSizeOf(@TypeOf(string.*)) - 8, // (- 8) to exclude sentinel 0
 ) {
@@ -332,11 +333,11 @@ fn asUint(comptime string: anytype) std.meta.Int(
 test "String" {
     const testing = std.testing;
     const other_short = try String.init(undefined, "other_short", .{});
-    const other_long = try String.init(testing.allocator, "other_long" ** 100, .{});
+    const other_long = try String.init(testing.allocator, repeat.comptimeRepeat("other_long", 100), .{});
     defer other_long.deinit(testing.allocator);
 
     inline for (0..100) |i| {
-        const input = "a" ** i;
+        const input = repeat.comptimeRepeat("a", i);
         const str = try String.init(testing.allocator, input, .{});
         defer str.deinit(testing.allocator);
 
@@ -348,7 +349,7 @@ test "String" {
         try testing.expectEqual(false, str.eqlSlice("other_short"));
 
         try testing.expectEqual(false, str.eql(other_long));
-        try testing.expectEqual(false, str.eqlSlice("other_long" ** 100));
+        try testing.expectEqual(false, str.eqlSlice(repeat.comptimeRepeat("other_long", 100)));
     }
 }
 

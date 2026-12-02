@@ -18,9 +18,7 @@ const std = @import("std");
 const posix = std.posix;
 const Timer = @import("../../support/timer.zig");
 
-const ssl_c = @cImport({
-    @cInclude("boringssl_zig_compat.h");
-});
+const ssl_c = @import("c_openssl");
 
 const TlsIo = @This();
 
@@ -61,7 +59,7 @@ pub fn init(hostname: []const u8, socket: posix.socket_t, verify_peer: bool) !Tl
 
     if (ssl_c.SSL_set_fd(ssl, @intCast(socket)) != 1) return error.SslInitFailed;
 
-    const host_z = try std.heap.c_allocator.dupeZ(u8, hostname);
+    const host_z = try std.fmt.allocPrintSentinel(std.heap.c_allocator, "{s}", .{hostname}, 0);
     defer std.heap.c_allocator.free(host_z);
     _ = ssl_c.SSL_set_tlsext_host_name(ssl, host_z.ptr);
 

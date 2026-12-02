@@ -28,7 +28,7 @@ const v8 = js.v8;
 const log = @import("../../support/log.zig");
 const ArenaAllocator = std.heap.ArenaAllocator;
 const CALL_ARENA_RETAIN = 1024 * 16;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Caller = @This();
 
@@ -220,7 +220,7 @@ fn _getIndex(comptime T: type, local: *const Local, func: anytype, idx: u32, inf
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = idx;
-    if (@typeInfo(F).@"fn".params.len == 3) {
+    if (@typeInfo(F).@"fn".param_types.len == 3) {
         @field(args, "2") = getGlobalArg(@TypeOf(args.@"2"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -247,7 +247,7 @@ fn _getNamedIndex(comptime T: type, local: *const Local, func: anytype, name: *c
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = try nameToString(local, @TypeOf(args.@"1"), name);
-    if (@typeInfo(F).@"fn".params.len == 3) {
+    if (@typeInfo(F).@"fn".param_types.len == 3) {
         @field(args, "2") = getGlobalArg(@TypeOf(args.@"2"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -289,7 +289,7 @@ fn _setIndex(comptime T: type, local: *const Local, func: anytype, idx: u32, js_
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = idx;
     @field(args, "2") = try local.jsValueToZig(@TypeOf(@field(args, "2")), js_value);
-    if (@typeInfo(F).@"fn".params.len == 4) {
+    if (@typeInfo(F).@"fn".param_types.len == 4) {
         @field(args, "3") = getGlobalArg(@TypeOf(args.@"3"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -302,7 +302,7 @@ fn _setNamedIndex(comptime T: type, local: *const Local, func: anytype, name: *c
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = try nameToString(local, @TypeOf(args.@"1"), name);
     @field(args, "2") = try local.jsValueToZig(@TypeOf(@field(args, "2")), js_value);
-    if (@typeInfo(F).@"fn".params.len == 4) {
+    if (@typeInfo(F).@"fn".param_types.len == 4) {
         @field(args, "3") = getGlobalArg(@TypeOf(args.@"3"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -328,7 +328,7 @@ fn _deleteIndex(comptime T: type, local: *const Local, func: anytype, idx: u32, 
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = idx;
-    if (@typeInfo(F).@"fn".params.len == 3) {
+    if (@typeInfo(F).@"fn".param_types.len == 3) {
         @field(args, "2") = getGlobalArg(@TypeOf(args.@"2"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -354,7 +354,7 @@ fn _deleteNamedIndex(comptime T: type, local: *const Local, func: anytype, name:
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = try nameToString(local, @TypeOf(args.@"1"), name);
-    if (@typeInfo(F).@"fn".params.len == 3) {
+    if (@typeInfo(F).@"fn".param_types.len == 3) {
         @field(args, "2") = getGlobalArg(@TypeOf(args.@"2"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -390,7 +390,7 @@ fn resolveIndexValue(comptime T: type, local: *const Local, func: anytype, idx: 
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = idx;
-    if (@typeInfo(F).@"fn".params.len == 3) {
+    if (@typeInfo(F).@"fn".param_types.len == 3) {
         @field(args, "2") = getGlobalArg(@TypeOf(args.@"2"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -419,7 +419,7 @@ fn resolveNamedIndexValue(comptime T: type, local: *const Local, func: anytype, 
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
     @field(args, "1") = try nameToString(local, @TypeOf(args.@"1"), name);
-    if (@typeInfo(F).@"fn".params.len == 3) {
+    if (@typeInfo(F).@"fn".param_types.len == 3) {
         @field(args, "2") = getGlobalArg(@TypeOf(args.@"2"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -487,7 +487,7 @@ fn _getEnumerator(comptime T: type, local: *const Local, func: anytype, info: Pr
     const F = @TypeOf(func);
     var args: ParameterTypes(F) = undefined;
     @field(args, "0") = try resolveIndexedReceiver(T, info, opts);
-    if (@typeInfo(F).@"fn".params.len == 2) {
+    if (@typeInfo(F).@"fn".param_types.len == 2) {
         @field(args, "1") = getGlobalArg(@TypeOf(args.@"1"), local.ctx);
     }
     const ret = @call(.auto, func, args);
@@ -728,11 +728,11 @@ fn serializeFunctionArgs(local: *const Local, info: FunctionCallbackInfo) ![]con
 // Takes a function, and returns a tuple for its argument. Used when we
 // @call a function
 fn ParameterTypes(comptime F: type) type {
-    const params = @typeInfo(F).@"fn".params;
+    const params = @typeInfo(F).@"fn".param_types;
     var field_types: [params.len]type = undefined;
 
     inline for (params, 0..) |param, i| {
-        field_types[i] = param.type.?;
+        field_types[i] = param.?;
     }
 
     return @Tuple(&field_types);
@@ -947,9 +947,9 @@ pub const Function = struct {
     }
 
     fn staticMethodSkipsReceiver(comptime F: type, comptime T: type) bool {
-        const params = @typeInfo(F).@"fn".params;
+        const params = @typeInfo(F).@"fn".param_types;
         if (params.len == 0) return false;
-        const PT = params[0].type orelse return false;
+        const PT = params[0] orelse return false;
         return isTypeReceiver(PT, T);
     }
 
@@ -1097,7 +1097,7 @@ pub const Function = struct {
 fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: FunctionCallbackInfo) !ParameterTypes(F) {
     var args: ParameterTypes(F) = undefined;
 
-    const params = @typeInfo(F).@"fn".params[offset..];
+    const params = @typeInfo(F).@"fn".param_types[offset..];
     // Except for the constructor, the first parameter is always `self`
     // This isn't something we'll bind from JS, so skip it.
     const params_to_map = blk: {
@@ -1108,7 +1108,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
         // If the last parameter is Frame/Page/Session/Execution, set it from
         // context and exclude it from our params slice, because we don't want
         // to bind it to a JS argument.
-        const LastParamType = params[params.len - 1].type.?;
+        const LastParamType = params[params.len - 1].?;
         if (comptime isFrame(LastParamType) or isPage(LastParamType) or isExecution(LastParamType) or isSession(LastParamType)) {
             @field(args, tupleFieldName(params.len - 1 + offset)) = getGlobalArg(LastParamType, local.ctx);
             break :blk params[0 .. params.len - 1];
@@ -1132,7 +1132,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
         // is a slice AND the corresponding javascript parameter is
         // NOT an an array, then we'll treat it as a variadic.
 
-        const last_parameter_type = params_to_map[params_to_map.len - 1].type.?;
+        const last_parameter_type = params_to_map[params_to_map.len - 1].?;
         const last_parameter_type_info = @typeInfo(last_parameter_type);
         if (last_parameter_type_info == .pointer and last_parameter_type_info.pointer.size == .slice) {
             const slice_type = last_parameter_type_info.pointer.child;
@@ -1162,16 +1162,16 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
             }
         }
 
-        if (comptime isFrame(param.type.?)) {
+        if (comptime isFrame(param.?)) {
             @compileError("Frame must be the last parameter: " ++ @typeName(F));
-        } else if (comptime isPage(param.type.?)) {
+        } else if (comptime isPage(param.?)) {
             @compileError("Page must be the last parameter: " ++ @typeName(F));
-        } else if (comptime isExecution(param.type.?)) {
+        } else if (comptime isExecution(param.?)) {
             @compileError("Execution must be the last parameter: " ++ @typeName(F));
-        } else if (comptime isSession(param.type.?)) {
+        } else if (comptime isSession(param.?)) {
             @compileError("Session must be the last parameter: " ++ @typeName(F));
         } else if (i >= js_parameter_count) {
-            if (@typeInfo(param.type.?) != .optional) {
+            if (@typeInfo(param.?) != .optional) {
                 return error.InvalidArgument;
             }
             @field(args, tupleFieldName(field_index)) = null;
@@ -1183,7 +1183,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
             // to the right DOMException. Compared by name because the per-
             // type instantiation of jsValueToZig may not include such errors
             // in its inferred error set.
-            @field(args, tupleFieldName(field_index)) = local.jsValueToZig(param.type.?, js_val) catch |err| {
+            @field(args, tupleFieldName(field_index)) = local.jsValueToZig(param.?, js_val) catch |err| {
                 const DOMException = @import("../dom/DOMException.zig");
                 if (DOMException.fromError(err) != null) {
                     // I don't love this. But we have [a few] cases when trying to

@@ -16,11 +16,9 @@ const std = @import("std");
 const builtin = @import("builtin");
 const build_config = @import("build_config");
 
-const c = @cImport({
-    @cInclude("curl/curl.h");
-});
+const c = @import("c_curl");
 
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 pub const Curl = c.CURL;
 pub const CurlM = c.CURLM;
@@ -877,7 +875,7 @@ pub fn curl_easy_setopt(easy: *Curl, comptime option: CurlOption, value: anytype
                 .null => null,
                 .@"fn" => |info| struct {
                     fn cb(buffer: [*c]u8, count: usize, len: usize, user: ?*anyopaque) callconv(.c) usize {
-                        const user_arg = if (@typeInfo(info.params[3].type.?) == .optional)
+                        const user_arg = if (@typeInfo(info.param_types[3].?) == .optional)
                             user
                         else
                             user orelse unreachable;
@@ -893,7 +891,7 @@ pub fn curl_easy_setopt(easy: *Curl, comptime option: CurlOption, value: anytype
                 .null => null,
                 .@"fn" => |info| struct {
                     fn cb(buffer: [*c]u8, count: usize, len: usize, user: ?*anyopaque) callconv(.c) usize {
-                        const user_arg = if (@typeInfo(info.params[3].type.?) == .optional)
+                        const user_arg = if (@typeInfo(info.param_types[3].?) == .optional)
                             user
                         else
                             user orelse unreachable;

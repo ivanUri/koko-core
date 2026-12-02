@@ -21,9 +21,7 @@ const WsConnection = @import("WsConnection.zig");
 
 const Allocator = std.mem.Allocator;
 
-const ng = @cImport({
-    @cInclude("nghttp2/nghttp2.h");
-});
+const ng = @import("c_nghttp2");
 
 pub const H2WsSession = @This();
 

@@ -43,7 +43,7 @@ pub fn asNode(self: *Custom) *Node {
 }
 
 pub fn invokeConnectedCallback(self: *Custom, frame: *Frame) void {
-    if (comptime builtin.mode == .Debug) {
+    if (comptime builtin.optimize == .debug) {
         std.debug.assert(frame.realmState() != .dead);
     }
     // Only invoke if we haven't already called it while connected
@@ -57,7 +57,7 @@ pub fn invokeConnectedCallback(self: *Custom, frame: *Frame) void {
 }
 
 pub fn invokeDisconnectedCallback(self: *Custom, frame: *Frame) void {
-    if (comptime builtin.mode == .Debug) {
+    if (comptime builtin.optimize == .debug) {
         std.debug.assert(frame.realmState() != .dead);
     }
     // Only invoke if we haven't already called it while disconnected
@@ -175,7 +175,7 @@ pub fn invokeAttributeChangedCallbackOnElement(element: *Element, name: String, 
 fn invokeCallbackOnElement(element: *Element, definition: *CustomElementDefinition, comptime callback_name: [:0]const u8, args: anytype, frame: *Frame) void {
     _ = definition;
 
-    if (comptime builtin.mode == .Debug) {
+    if (comptime builtin.optimize == .debug) {
         std.debug.assert(frame.realmState() != .dead);
     }
 
@@ -254,7 +254,7 @@ fn invokeCallback(self: *Custom, comptime callback_name: [:0]const u8, args: any
         return;
     }
 
-    if (comptime builtin.mode == .Debug) {
+    if (comptime builtin.optimize == .debug) {
         std.debug.assert(frame.realmState() != .dead);
     }
 

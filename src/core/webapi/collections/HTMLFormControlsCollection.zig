@@ -20,7 +20,7 @@ const NodeList = @import("NodeList.zig");
 const RadioNodeList = @import("RadioNodeList.zig");
 const HTMLCollection = @import("HTMLCollection.zig");
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const HTMLFormControlsCollection = @This();
 

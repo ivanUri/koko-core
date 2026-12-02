@@ -19,10 +19,10 @@ pub const Policy = enum {
 };
 
 pub fn sanitizeReferrerUrl(allocator: Allocator, referrer_url: []const u8) ![:0]const u8 {
-    const ref_z = try allocator.dupeZ(u8, referrer_url);
+    const ref_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{referrer_url}, 0);
     if (!std.mem.startsWith(u8, ref_z, "http")) {
         const hash_end = std.mem.indexOfScalar(u8, ref_z, '#') orelse ref_z.len;
-        return try allocator.dupeZ(u8, ref_z[0..hash_end]);
+        return try std.fmt.allocPrintSentinel(allocator, "{s}", .{ref_z[0..hash_end]}, 0);
     }
 
     const protocol = URL.getProtocol(ref_z);
@@ -40,7 +40,7 @@ pub fn computeReferer(
     request_url: []const u8,
 ) !?[:0]const u8 {
     const ref_z = try sanitizeReferrerUrl(allocator, referrer_url);
-    const req_z = try allocator.dupeZ(u8, request_url);
+    const req_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{request_url}, 0);
     return switch (policy) {
         .no_referrer => null,
         .origin => blk: {
@@ -50,7 +50,7 @@ pub fn computeReferer(
         },
         .@"same-origin" => blk: {
             if (!originsMatch(allocator, ref_z, req_z)) return null;
-            break :blk try allocator.dupeZ(u8, ref_z);
+            break :blk try std.fmt.allocPrintSentinel(allocator, "{s}", .{ref_z}, 0);
         },
         .@"origin-when-cross-origin" => blk: {
             if (!originsMatch(allocator, ref_z, req_z)) {
@@ -58,9 +58,9 @@ pub fn computeReferer(
                 const o = origin orelse return null;
                 break :blk try std.fmt.allocPrintSentinel(allocator, "{s}/", .{o}, 0);
             }
-            break :blk try allocator.dupeZ(u8, ref_z);
+            break :blk try std.fmt.allocPrintSentinel(allocator, "{s}", .{ref_z}, 0);
         },
-        .@"strict-origin-when-cross-origin" => try allocator.dupeZ(u8, ref_z),
+        .@"strict-origin-when-cross-origin" => try std.fmt.allocPrintSentinel(allocator, "{s}", .{ref_z}, 0),
     };
 }
 

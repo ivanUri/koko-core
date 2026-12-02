@@ -19,7 +19,7 @@ const js = @import("../js/js.zig");
 
 const EventTarget = @import("EventTarget.zig");
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Key = struct {
     target: *EventTarget,
@@ -166,10 +166,10 @@ pub const Handler = enum(u7) {
 };
 
 const typeToHandler = std.StaticStringMap(Handler).initComptime(blk: {
-    const fields = std.meta.fields(Handler);
-    var entries: [fields.len]struct { []const u8, Handler } = undefined;
-    for (fields, 0..) |field, i| {
-        entries[i] = .{ field.name[2..], @enumFromInt(field.value) };
+    const info = @typeInfo(Handler).@"enum";
+    var entries: [info.field_names.len]struct { []const u8, Handler } = undefined;
+    for (info.field_names, info.field_values, 0..) |name, value, i| {
+        entries[i] = .{ name[2..], @enumFromInt(value) };
     }
     break :blk entries;
 });

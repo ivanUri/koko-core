@@ -41,9 +41,7 @@ const log = @import("../../../../support/log.zig");
 const RtcEventQueue = @import("../../../../runtime/network/RtcEventQueue.zig");
 const DtlsTransport = @import("DtlsTransport.zig");
 
-const usrsctp = @cImport({
-    @cInclude("usrsctp.h");
-});
+const usrsctp = @import("c_usrsctp");
 
 const SctpTransport = @This();
 

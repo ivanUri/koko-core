@@ -33,7 +33,7 @@ comptime {
 pub const FsCache = @This();
 
 dir: std.Io.Dir,
-locks: [LOCK_STRIPES]sync.Mutex = .{sync.Mutex{}} ** LOCK_STRIPES,
+locks: [LOCK_STRIPES]sync.Mutex = @splat(.{}),
 
 const CacheMetadataJson = struct {
     version: usize,

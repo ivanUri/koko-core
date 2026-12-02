@@ -634,9 +634,9 @@ pub fn zigValueToJs(self: *const Local, value: anytype, comptime opts: CallOpts)
 
             if (s.is_tuple) {
                 // return the tuple struct as an array
-                var js_arr = self.newArray(@intCast(s.fields.len));
-                inline for (s.fields, 0..) |f, i| {
-                    if (try js_arr.set(@intCast(i), @field(value, f.name), opts) == false) {
+                var js_arr = self.newArray(@intCast(s.field_names.len));
+                inline for (s.field_names, 0..) |name, i| {
+                    if (try js_arr.set(@intCast(i), @field(value, name), opts) == false) {
                         return error.FailedToCreateArray;
                     }
                 }
@@ -644,8 +644,8 @@ pub fn zigValueToJs(self: *const Local, value: anytype, comptime opts: CallOpts)
             }
 
             const js_obj = self.newObject();
-            inline for (s.fields) |f| {
-                if (try js_obj.set(f.name, @field(value, f.name), opts) == false) {
+            inline for (s.field_names) |name| {
+                if (try js_obj.set(name, @field(value, name), opts) == false) {
                     return error.CreateObjectFailure;
                 }
             }
@@ -656,9 +656,9 @@ pub fn zigValueToJs(self: *const Local, value: anytype, comptime opts: CallOpts)
                 return self.zigJsonToJs(value);
             }
             if (un.tag_type) |UnionTagType| {
-                inline for (un.fields) |field| {
-                    if (value == @field(UnionTagType, field.name)) {
-                        return self.zigValueToJs(@field(value, field.name), opts);
+                inline for (un.field_names) |name| {
+                    if (value == @field(UnionTagType, name)) {
+                        return self.zigValueToJs(@field(value, name), opts);
                     }
                 }
                 unreachable;
@@ -836,13 +836,13 @@ pub fn jsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !T {
             // compatible with. A compatible field has higher precedence
             // than a coercible, but still isn't a perfect match.
             var compatible_index: ?usize = null;
-            inline for (u.fields, 0..) |field, i| {
-                switch (try self.probeJsValueToZig(field.type, js_val)) {
-                    .value => |v| return @unionInit(T, field.name, v),
+            inline for (u.field_names, u.field_types, 0..) |name, field_type, i| {
+                switch (try self.probeJsValueToZig(field_type, js_val)) {
+                    .value => |v| return @unionInit(T, name, v),
                     .ok => {
                         // a perfect match like above case, except the probing
                         // didn't get the value for us.
-                        return @unionInit(T, field.name, try self.jsValueToZig(field.type, js_val));
+                        return @unionInit(T, name, try self.jsValueToZig(field_type, js_val));
                     },
                     .coerce => if (coerce_index == null) {
                         coerce_index = i;
@@ -856,9 +856,9 @@ pub fn jsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !T {
 
             // We didn't find a perfect match.
             const closest = compatible_index orelse coerce_index orelse return error.InvalidArgument;
-            inline for (u.fields, 0..) |field, i| {
+            inline for (u.field_names, u.field_types, 0..) |name, field_type, i| {
                 if (i == closest) {
-                    return @unionInit(T, field.name, try self.jsValueToZig(field.type, js_val));
+                    return @unionInit(T, name, try self.jsValueToZig(field_type, js_val));
                 }
             }
             unreachable;
@@ -974,19 +974,21 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
             const js_obj = js_val.toObject();
 
             var value: T = undefined;
-            inline for (@typeInfo(T).@"struct".fields) |field| {
-                const name = field.name;
+            const info = @typeInfo(T).@"struct";
+            inline for (info.field_names, 0..) |name, field_index| {
+                const field_type = info.field_types[field_index];
+                const field_attrs = info.field_attrs[field_index];
                 const key = isolate.initStringHandle(name);
                 const prop = try js_obj.get(key);
                 if (prop.isUndefined()) {
-                    if (@typeInfo(field.type) == .optional) {
+                    if (@typeInfo(field_type) == .optional) {
                         @field(value, name) = null;
                     } else {
-                        const dflt = field.defaultValue() orelse return null;
+                        const dflt = field_attrs.defaultValue(field_type) orelse return null;
                         @field(value, name) = dflt;
                     }
                 } else {
-                    @field(value, name) = try self.jsValueToZig(field.type, prop);
+                    @field(value, name) = try self.jsValueToZig(field_type, prop);
                 }
             }
 
@@ -1412,17 +1414,17 @@ pub fn resolveValue(value: anytype) Resolved {
     }
 
     const U = @typeInfo(@TypeOf(value._type)).@"union";
-    inline for (U.fields) |field| {
-        if (value._type == @field(U.tag_type.?, field.name)) {
-            const child = switch (@typeInfo(field.type)) {
-                .pointer => @field(value._type, field.name),
-                .@"struct" => &@field(value._type, field.name),
+    inline for (U.field_names, U.field_types) |name, field_type| {
+        if (value._type == @field(U.tag_type.?, name)) {
+            const child = switch (@typeInfo(field_type)) {
+                .pointer => @field(value._type, name),
+                .@"struct" => &@field(value._type, name),
                 .void => {
                     // Unusual case, but the Event (and maybe others) can be
                     // returned as-is. In that case, it has a dummy void type.
                     return resolveT(T, value);
                 },
-                else => @compileError(@typeName(field.type) ++ " has an unsupported _type field"),
+                else => @compileError(@typeName(field_type) ++ " has an unsupported _type field"),
             };
             return resolveValue(child);
         }
@@ -1772,8 +1774,8 @@ pub fn ToLocalReturnType(comptime T: type) type {
     if (@typeInfo(T) == .optional) {
         const GlobalType = @typeInfo(T).optional.child;
         const struct_info = @typeInfo(GlobalType).@"struct";
-        inline for (struct_info.decls) |decl| {
-            if (std.mem.eql(u8, decl.name, "local")) {
+        inline for (struct_info.decl_names) |name| {
+            if (std.mem.eql(u8, name, "local")) {
                 const Fn = @TypeOf(@field(GlobalType, "local"));
                 const fn_info = @typeInfo(Fn).@"fn";
                 return ?fn_info.return_type.?;
@@ -1782,8 +1784,8 @@ pub fn ToLocalReturnType(comptime T: type) type {
         @compileError("Type does not have local method");
     } else {
         const struct_info = @typeInfo(T).@"struct";
-        inline for (struct_info.decls) |decl| {
-            if (std.mem.eql(u8, decl.name, "local")) {
+        inline for (struct_info.decl_names) |name| {
+            if (std.mem.eql(u8, name, "local")) {
                 const Fn = @TypeOf(@field(T, "local"));
                 const fn_info = @typeInfo(Fn).@"fn";
                 return fn_info.return_type.?;
@@ -1865,7 +1867,7 @@ pub const Scope = struct {
 
     pub fn deinit(self: *Scope) void {
         if (self.ctx) |ctx| {
-            if (comptime @import("builtin").mode == .Debug)
+            if (comptime @import("builtin").optimize == .debug)
                 std.debug.assert(ctx.active_scope_depth > 0);
             if (ctx.active_scope_depth > 0) ctx.active_scope_depth -= 1;
             self.ctx = null;

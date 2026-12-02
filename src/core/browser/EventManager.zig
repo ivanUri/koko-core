@@ -32,7 +32,7 @@ pub const RegisterOptions = EventManagerBase.RegisterOptions;
 pub const Callback = EventManagerBase.Callback;
 pub const Listener = EventManagerBase.Listener;
 
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 pub const EventManager = @This();
 

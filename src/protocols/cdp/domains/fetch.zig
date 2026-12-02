@@ -375,7 +375,7 @@ fn continueRequest(cmd: *CDP.Command) !void {
     const arena = request.params.arena;
     // Update the request with the new parameters
     if (params.url) |url| {
-        request.params.url = try arena.dupeZ(u8, url);
+        request.params.url = try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0);
     }
     if (params.method) |method| {
         request.params.method = std.meta.stringToEnum(http.Method, method) orelse return error.InvalidParams;

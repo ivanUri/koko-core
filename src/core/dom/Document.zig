@@ -39,7 +39,7 @@ pub const HTMLDocument = @import("../webapi/HTMLDocument.zig");
 
 const log = @import("../../support/log.zig");
 const String = @import("../../support/string.zig").String;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Document = @This();
 
@@ -1144,7 +1144,7 @@ pub fn open(self: *Document, executing: *Frame) !*Document {
             break :blk executing.js.getIncumbent().url;
         };
         if (!std.mem.eql(u8, frame.url, entry_url)) {
-            frame.url = try frame.arena.dupeZ(u8, entry_url);
+            frame.url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{entry_url}, 0);
             frame.window._location = try Location.init(frame.url, frame);
         }
         // Prefer frame.url over a stale document._url (DOMImplementation blank).

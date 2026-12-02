@@ -264,9 +264,9 @@ pub fn create(alloc: Allocator, config: Config) !*RTCPeerConnection {
         ._remote_sdp = null,
         ._session_id = now,
         ._session_version = 1,
-        ._channels = [_]?*RTCDataChannel{null} ** MAX_CHANNELS,
+        ._channels = @splat(null),
         ._next_js_channel_id = 1,
-        ._pending_channels = [_]?PendingChannel{null} ** MAX_CHANNELS,
+        ._pending_channels = @splat(null),
         ._pending_count = 0,
         .handlers = .{},
         ._stun_addr = stun_addr,
@@ -740,17 +740,14 @@ fn resolveStunAddress(alloc: Allocator, host: []const u8, port: u16) ?net.Addres
     const parsed = net.Address.parseIp(host, port) catch null;
     if (parsed) |addr| return addr;
 
-    const c = @cImport({
-        @cInclude("netdb.h");
-        @cInclude("sys/socket.h");
-    });
+    const c = @import("c_netdb");
 
-    const host_z = alloc.dupeZ(u8, host) catch return null;
+    const host_z = std.fmt.allocPrintSentinel(alloc, "{s}", .{host}, 0) catch return null;
     defer alloc.free(host_z);
 
     var port_buf: [16]u8 = undefined;
     const port_slice = std.fmt.bufPrint(&port_buf, "{d}", .{port}) catch return null;
-    const port_z = alloc.dupeZ(u8, port_slice) catch return null;
+    const port_z = std.fmt.allocPrintSentinel(alloc, "{s}", .{port_slice}, 0) catch return null;
     defer alloc.free(port_z);
 
     var hints: c.struct_addrinfo = std.mem.zeroes(c.struct_addrinfo);

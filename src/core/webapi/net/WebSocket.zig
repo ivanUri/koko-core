@@ -33,7 +33,7 @@ const MessageEvent = @import("../event/MessageEvent.zig");
 
 const log = @import("../../../support/log.zig");
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const WebSocket = @This();
 

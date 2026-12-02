@@ -34,7 +34,7 @@ const log = @import("../../../support/log.zig");
 const Execution = js.Execution;
 const RealmLifecycleKernel = @import("../../../runtime/RealmLifecycleKernel.zig");
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const XMLHttpRequest = @This();
 _rc: RC(u8) = .{},
@@ -545,7 +545,7 @@ fn httpHeaderDoneCallback(response: HttpClient.Response) !bool {
         self._response_len = cl;
         try self._response_data.ensureTotalCapacity(self._arena, cl);
     }
-    self._response_url = try self._arena.dupeZ(u8, response.url());
+    self._response_url = try std.fmt.allocPrintSentinel(self._arena, "{s}", .{response.url()}, 0);
 
     const exec = self._exec;
     if (!canDispatchXhrEvents(self, exec)) {

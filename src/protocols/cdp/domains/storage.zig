@@ -144,7 +144,7 @@ pub fn setCdpCookie(cookie_jar: *CookieJar, param: CdpCookie) !void {
     const source_url = param.url orelse "https://localhost/";
     const partitioned = param.partitionKey != null;
     const top_level_url: ?[:0]const u8 = blk: {
-        if (param.partitionKey) |pk| break :blk try a.dupeZ(u8, pk.topLevelSite);
+        if (param.partitionKey) |pk| break :blk try std.fmt.allocPrintSentinel(a, "{s}", .{pk.topLevelSite}, 0);
         if (param.url) |u| break :blk u;
         break :blk null;
     };

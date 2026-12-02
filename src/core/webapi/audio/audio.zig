@@ -798,7 +798,7 @@ pub const AudioBuffer = struct {
     _sample_rate: f64,
     _data: []f32,
     _array_buffer: ?js.v8.Global = null,
-    _channel_views: [8]?js.v8.Global = [_]?js.v8.Global{null} ** 8,
+    _channel_views: [8]?js.v8.Global = @splat(null),
 
     pub fn constructor(arg0: js.Value, arg1: ?js.Value, arg2: ?js.Value, frame: *Frame) !*AudioBuffer {
         var channels: u32 = 1;

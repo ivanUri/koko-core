@@ -23,7 +23,7 @@ const GenericIterator = @import("../collections/iterator.zig").Entry;
 const String = @import("../../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 pub fn registerTypes() []const type {
     return &.{

@@ -113,7 +113,7 @@ fn parsePrelude(text: []const u8) ParsedPrelude {
     rest = layer.rest;
     var media = rest;
     var supports_text: []const u8 = "";
-    if (std.ascii.indexOfIgnoreCase(rest, "supports(")) |supports_start| {
+    if (std.ascii.findIgnoreCase(rest, "supports(")) |supports_start| {
         media = std.mem.trim(u8, rest[0..supports_start], &std.ascii.whitespace);
         const start = supports_start + "supports(".len;
         if (std.mem.lastIndexOfScalar(u8, rest, ')')) |close| {

@@ -120,10 +120,9 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     // semantics. Do not log user-supplied scripts or selector contents here.
     const diagnostic_started = @import("support/datetime.zig").milliTimestamp(.monotonic);
     var diagnostic_stage: []const u8 = "document_wait";
-    errdefer |err| {
+    errdefer {
         log.warn(.app, "fetch stage failed", .{
             .stage = diagnostic_stage,
-            .err = err,
             .elapsed_ms = @import("support/datetime.zig").milliTimestamp(.monotonic) -| diagnostic_started,
             .wait_ms = opts.wait_ms,
         });
@@ -235,10 +234,11 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     });
     const challenge = dump_frame.challengeSnapshot();
     const Provider = @import("core/challenge/Detector.zig").Provider;
-    inline for (std.meta.fields(Provider)) |field| {
-        const bits = challenge.evidence[field.value];
+    const provider_info = @typeInfo(Provider).@"enum";
+    inline for (provider_info.field_names, provider_info.field_values) |name, value| {
+        const bits = challenge.evidence[value];
         if (bits != 0) log.info(.app, "challenge provider observed", .{
-            .provider = field.name,
+            .provider = name,
             .iframe = (bits & 1) != 0,
             .script = (bits & 2) != 0,
             .navigation = (bits & 4) != 0,

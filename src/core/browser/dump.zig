@@ -19,7 +19,7 @@ const IFrame = @import("../webapi/element/html/IFrame.zig");
 const Style = @import("../webapi/element/html/Style.zig");
 const CSSStyleRule = @import("../webapi/css/CSSStyleRule.zig");
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 pub const Opts = struct {
     with_base: bool = false,

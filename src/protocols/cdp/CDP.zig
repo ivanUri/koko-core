@@ -41,7 +41,7 @@ const Allocator = std.mem.Allocator;
 
 pub const URL_BASE = "chrome://newtab/";
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const TargetIdGen = Incrementing(u32, "TID");
 const SessionIdGen = Incrementing(u32, "SID");

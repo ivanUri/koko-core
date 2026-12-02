@@ -51,10 +51,11 @@ pub const Report = struct {
 pub fn classify(observation: Observation) Report {
     var providers: [9]ProviderEvidence = undefined;
     var observed = false;
-    inline for (std.meta.fields(detection.Provider)) |field| {
-        const bits = observation.detector.evidence[field.value];
-        providers[field.value] = .{
-            .provider = @enumFromInt(field.value),
+    const provider_info = @typeInfo(detection.Provider).@"enum";
+    inline for (provider_info.field_values) |value| {
+        const bits = observation.detector.evidence[value];
+        providers[value] = .{
+            .provider = @enumFromInt(value),
             .iframe = (bits & 1) != 0,
             .script = (bits & 2) != 0,
             .navigation = (bits & 4) != 0,

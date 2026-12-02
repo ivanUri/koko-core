@@ -1507,7 +1507,7 @@ fn getLayoutPropertyValue(self: *Element, property_name: []const u8, frame: *Fra
 
 fn parseRotateDegrees(transform: []const u8) ?f64 {
     const needle = "rotate(";
-    const start = std.ascii.indexOfIgnoreCase(transform, needle) orelse return null;
+    const start = std.ascii.findIgnoreCase(transform, needle) orelse return null;
     const rotate_args = transform[start + needle.len ..];
     var end: usize = 0;
     while (end < rotate_args.len and rotate_args[end] != ')') : (end += 1) {}
@@ -3626,19 +3626,20 @@ pub const Build = struct {
     // Calls `func_name` with `args` on the most specific type where it is
     // implement. This could be on the Element itself.
     pub fn call(self: *const Element, comptime func_name: []const u8, args: anytype) !bool {
-        inline for (@typeInfo(Element.Type).@"union".fields) |f| {
-            if (@field(Element.Type, f.name) == self._type) {
+        const info = @typeInfo(Element.Type).@"union";
+        inline for (info.field_names, info.field_types) |name, field_type| {
+            if (@field(Element.Type, name) == self._type) {
                 // The inner type implements this function. Call it and we're done.
-                const S = reflect.Struct(f.type);
+                const S = reflect.Struct(field_type);
                 if (@hasDecl(S, "Build")) {
                     if (@hasDecl(S.Build, "call")) {
-                        const sub = @field(self._type, f.name);
+                        const sub = @field(self._type, name);
                         return S.Build.call(sub, func_name, args);
                     }
 
                     // The inner type implements this function. Call it and we're done.
-                    if (@hasDecl(f.type, func_name)) {
-                        return @call(.auto, @field(f.type, func_name), args);
+                    if (@hasDecl(field_type, func_name)) {
+                        return @call(.auto, @field(field_type, func_name), args);
                     }
                 }
             }

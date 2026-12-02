@@ -26,7 +26,7 @@ const Element = @import("../dom/Element.zig");
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const ScriptManager = @This();
 

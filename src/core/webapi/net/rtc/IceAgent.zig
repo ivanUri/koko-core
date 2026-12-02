@@ -50,14 +50,8 @@ const StunClient = @import("StunClient.zig");
 const RtcEventQueue = @import("../../../../runtime/network/RtcEventQueue.zig");
 
 const IceAgent = @This();
-const net_c = @cImport({
-    @cInclude("ifaddrs.h");
-    @cInclude("net/if.h");
-    if (builtin.os.tag == .macos) {
-        @cInclude("sys/ioctl.h");
-        @cInclude("netinet6/in6_var.h");
-    }
-});
+const net_c = @import("c_net");
+const c_ssl = @import("c_openssl");
 
 fn FixedList(comptime T: type, comptime capacity: usize) type {
     return struct {
@@ -508,7 +502,14 @@ fn isTemporaryIpv6(ifname: [*:0]u8, sin6: *const posix.sockaddr.in6) bool {
     const name = std.mem.span(ifname);
     const name_len = @min(name.len, req.ifr_name.len - 1);
     @memcpy(req.ifr_name[0..name_len], name[0..name_len]);
-    req.ifr_ifru.ifru_addr = @bitCast(sin6.*);
+    req.ifr_ifru.ifru_addr = .{
+        .sin6_len = sin6.len,
+        .sin6_family = sin6.family,
+        .sin6_port = sin6.port,
+        .sin6_flowinfo = sin6.flowinfo,
+        .sin6_addr = .{ .__u6_addr = .{ .__u6_addr8 = sin6.addr } },
+        .sin6_scope_id = sin6.scope_id,
+    };
 
     if (net_c.ioctl(sock, net_c.SIOCGIFAFLAG_IN6, &req) != 0) return false;
     const flags = req.ifr_ifru.ifru_flags6;
@@ -810,9 +811,6 @@ fn writeXorMappedAddress(buf: []u8, pos: usize, addr: net.Address, tid: *const [
 }
 
 fn computeHmacSha1ForResponse(msg: []const u8, key: []const u8, out: *[20]u8) void {
-    const c_ssl = @cImport({
-        @cInclude("openssl/hmac.h");
-    });
     var md_len: c_uint = 20;
     _ = c_ssl.HMAC(c_ssl.EVP_sha1(), key.ptr, @intCast(key.len), msg.ptr, @intCast(msg.len), out, &md_len);
 }
@@ -979,8 +977,8 @@ test "proxy network policy completes ICE without direct candidates" {
     var agent = try IceAgent.init(
         alloc,
         &events,
-        [_]u8{'u'} ** 8,
-        [_]u8{'p'} ** 24,
+        @as([8]u8, @splat('u')),
+        @as([24]u8, @splat('p')),
         .controlling,
         false,
     );
@@ -1006,8 +1004,8 @@ test "proxy policy never emits a synthetic candidate" {
     var agent = try IceAgent.init(
         alloc,
         &events,
-        [_]u8{'u'} ** 8,
-        [_]u8{'p'} ** 24,
+        @as([8]u8, @splat('u')),
+        @as([24]u8, @splat('p')),
         .controlling,
         false,
     );

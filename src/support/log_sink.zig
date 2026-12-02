@@ -95,7 +95,7 @@ const Sink = struct {
     allocator: std.mem.Allocator,
     run_dir: []const u8,
     base_dir: []const u8,
-    channel_files: [@typeInfo(Channel).@"enum".fields.len]?std.Io.File = .{null} ** @typeInfo(Channel).@"enum".fields.len,
+    channel_files: [@typeInfo(Channel).@"enum".field_names.len]?std.Io.File = @splat(null),
     js_console: ?std.Io.File = null,
     js_engine: ?std.Io.File = null,
     js_calls: ?std.Io.File = null,
@@ -202,8 +202,8 @@ const Sink = struct {
             self.js_calls = try openFile(p);
         }
 
-        inline for (@typeInfo(Channel).@"enum".fields) |f| {
-            const ch: Channel = @enumFromInt(f.value);
+        inline for (@typeInfo(Channel).@"enum".field_values) |value| {
+            const ch: Channel = @enumFromInt(value);
             const path = try std.fs.path.join(allocator, &.{ run_dir, ch.tag(), "all.log" });
             defer allocator.free(path);
             self.channel_files[channelIndex(ch)] = try openFile(path);

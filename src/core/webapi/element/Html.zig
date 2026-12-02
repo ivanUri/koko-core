@@ -95,7 +95,7 @@ pub const Unknown = @import("html/Unknown.zig");
 pub const Marquee = @import("html/Marquee.zig");
 
 const log = @import("../../../support/log.zig");
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const HtmlElement = @This();
 
@@ -187,13 +187,14 @@ pub const Type = union(enum) {
 };
 
 pub fn is(self: *HtmlElement, comptime T: type) ?*T {
-    inline for (@typeInfo(Type).@"union".fields) |f| {
-        if (@field(Type, f.name) == self._type) {
-            if (f.type == T) {
-                return &@field(self._type, f.name);
+    const info = @typeInfo(Type).@"union";
+    inline for (info.field_names, info.field_types) |name, field_type| {
+        if (@field(Type, name) == self._type) {
+            if (field_type == T) {
+                return &@field(self._type, name);
             }
-            if (f.type == *T) {
-                return @field(self._type, f.name);
+            if (field_type == *T) {
+                return @field(self._type, name);
             }
         }
     }
@@ -1586,10 +1587,11 @@ pub const Build = struct {
     // Calls `func_name` with `args` on the most specific type where it is
     // implement. This could be on the HtmlElement itself.
     pub fn call(self: *const HtmlElement, comptime func_name: []const u8, args: anytype) !bool {
-        inline for (@typeInfo(HtmlElement.Type).@"union".fields) |f| {
-            if (@field(HtmlElement.Type, f.name) == self._type) {
+        const info = @typeInfo(HtmlElement.Type).@"union";
+        inline for (info.field_names, info.field_types) |name, field_type| {
+            if (@field(HtmlElement.Type, name) == self._type) {
                 // The inner type implements this function. Call it and we're done.
-                const S = reflect.Struct(f.type);
+                const S = reflect.Struct(field_type);
                 if (@hasDecl(S, "Build")) {
                     if (@hasDecl(S.Build, func_name)) {
                         try @call(.auto, @field(S.Build, func_name), args);

@@ -38,7 +38,7 @@ const log = @import("../../support/log.zig");
 const Timer = @import("../../support/timer.zig");
 const JsApis = bridge.JsApis;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 /// Sources from which runMicrotasks can be called.
 /// Used for debugging microtask checkpoint reentry issues.
@@ -909,7 +909,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
         // pending. Nested PerformCheckpoint (even host-gated) × yb drain × timer
         // storms UAF/segfault on fingerprint playground (microtask.reentry spam).
         self.checkpoint_pending = true;
-        if (builtin.mode == .Debug) {
+        if (builtin.optimize == .debug) {
             // Rate-limit: one log line per outer turn is enough; flooding stderr
             // during agent collection hid the real fault and slowed Debug builds.
             log.debug(.frame, "microtask.reentry", .{
@@ -924,7 +924,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
         return;
     }
 
-    if (builtin.mode == .Debug) {
+    if (builtin.optimize == .debug) {
         log.debug(.frame, "microtask.checkpoint.begin", .{
             .source = @tagName(source),
         });
@@ -1000,7 +1000,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
             checkpoint_passes += 1;
             RealmLifecycleKernel.traceMicrotaskCheckpoint(true, frame_id, epoch, st);
             v8.v8__MicrotaskQueue__PerformCheckpoint(ctx.microtask_queue, v8_isolate);
-            if (builtin.mode == .Debug) {
+            if (builtin.optimize == .debug) {
                 log.debug(.frame, "microtask.checkpoint.done", .{
                     .frame_id = frame_id,
                     .checkpoint_passes = checkpoint_passes,
@@ -1044,7 +1044,7 @@ test "only the outer macrotask checkpoint may pump schedulers" {
 }
 
 fn flushPendingIdentityRemovals(self: *Env) void {
-    var flushed_pages: [8]?*@import("../browser/Page.zig") = .{null} ** 8;
+    var flushed_pages: [8]?*@import("../browser/Page.zig") = @splat(null);
     var flushed_count: usize = 0;
     for (self.contexts[0..self.context_count]) |ctx| {
         const page = ctx.page;

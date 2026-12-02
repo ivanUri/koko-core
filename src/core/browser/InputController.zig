@@ -27,7 +27,7 @@ const String = @import("../../support/string.zig").String;
 const HumanInput = @import("HumanInput.zig");
 const WheelEvent = @import("../webapi/event/WheelEvent.zig");
 
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const primary_button_mask: u16 = 1;
 const default_ready_timeout_ms: u32 = 15_000;

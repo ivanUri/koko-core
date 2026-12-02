@@ -21,7 +21,7 @@ const Element = @import("../dom/Element.zig");
 pub const AttributeIterator = h5e.AttributeIterator;
 
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 const log = @import("../../support/log.zig");
 
 fn assert(ok: bool, comptime msg: []const u8, args: anytype) void {

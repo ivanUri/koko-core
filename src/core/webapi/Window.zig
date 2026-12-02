@@ -55,7 +55,7 @@ const ModelContext = @import("ModelContext.zig");
 const global_event_handlers = @import("global_event_handlers.zig");
 
 const log = @import("../../support/log.zig");
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const Allocator = std.mem.Allocator;
 

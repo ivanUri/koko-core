@@ -223,7 +223,7 @@ fn sliceFrom(self: *const Tokenizer, start_pos: usize) []const u8 {
 // over ASCII bytes (excluding newlines), or UTF-8 sequence
 // leaders (excluding leaders for 4-byte sequences).
 fn advance(self: *Tokenizer, n: usize) void {
-    if (builtin.mode == .Debug) {
+    if (builtin.optimize == .debug) {
         // Each byte must either be an ASCII byte or a sequence leader,
         // but not a 4-byte leader; also newlines are rejected.
         for (0..n) |i| {

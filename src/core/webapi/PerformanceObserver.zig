@@ -87,10 +87,10 @@ pub fn observe(
     // Update entries.
     var interests: u16 = 0;
     for (entry_types) |entry_type| {
-        const fields = @typeInfo(Performance.Entry.Type.Enum).@"enum".fields;
-        inline for (fields) |field| {
-            if (std.mem.eql(u8, field.name, entry_type)) {
-                const flag = @as(u16, 1) << @as(u16, field.value);
+        const info = @typeInfo(Performance.Entry.Type.Enum).@"enum";
+        inline for (info.field_names, info.field_values) |name, value| {
+            if (std.mem.eql(u8, name, entry_type)) {
+                const flag = @as(u16, 1) << @as(u16, @intCast(value));
                 interests |= flag;
             }
         }

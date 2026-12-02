@@ -36,7 +36,7 @@ const log = @import("../../support/log.zig");
 const String = @import("../../support/string.zig").String;
 const assert = std.debug.assert;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 // Shared across all frames of a Page.
 const Factory = @This();
@@ -521,9 +521,10 @@ fn unionInit(comptime T: type, value: anytype) T {
 // This only works because we never have a union with a field S and another
 // field *S.
 fn unionFieldName(comptime T: type, comptime V: type) []const u8 {
-    inline for (@typeInfo(T).@"union".fields) |field| {
-        if (reflect.Struct(field.type) == reflect.Struct(V)) {
-            return field.name;
+    const info = @typeInfo(T).@"union";
+    inline for (info.field_names, info.field_types) |name, field_type| {
+        if (reflect.Struct(field_type) == reflect.Struct(V)) {
+            return name;
         }
     }
     @compileError(@typeName(V) ++ " is not a valid type for " ++ @typeName(T) ++ ".type");

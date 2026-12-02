@@ -23,7 +23,7 @@ const JsApis = bridge.JsApis;
 const PageJsApis = bridge.PageJsApis;
 const WorkerJsApis = bridge.WorkerJsApis;
 const SharedWorkerJsApis = bridge.SharedWorkerJsApis;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Snapshot = @This();
 
@@ -349,9 +349,9 @@ fn countExternalReferences() comptime_int {
             count += 1;
         }
 
-        const declarations = @typeInfo(JsApi).@"struct".decls;
-        inline for (declarations) |d| {
-            const value = @field(JsApi, d.name);
+        const declarations = @typeInfo(JsApi).@"struct".field_names;
+        inline for (declarations) |name| {
+            const value = @field(JsApi, name);
             const T = @TypeOf(value);
             if (T == bridge.Accessor) {
                 if (value.wpt_only) continue;
@@ -419,9 +419,9 @@ fn collectExternalReferences() [countExternalReferences()]isize {
             idx += 1;
         }
 
-        const declarations = @typeInfo(JsApi).@"struct".decls;
-        inline for (declarations) |d| {
-            const value = @field(JsApi, d.name);
+        const declarations = @typeInfo(JsApi).@"struct".field_names;
+        inline for (declarations) |name| {
+            const value = @field(JsApi, name);
             const T = @TypeOf(value);
             if (T == bridge.Accessor) {
                 if (value.wpt_only) continue;
@@ -497,8 +497,7 @@ fn countInternalFields(comptime JsApi: type) u8 {
     var last_used_id = 0;
     var cache_count: u8 = 0;
 
-    inline for (@typeInfo(JsApi).@"struct".decls) |d| {
-        const name: [:0]const u8 = d.name;
+    inline for (@typeInfo(JsApi).@"struct".field_names) |name| {
         const value = @field(JsApi, name);
         const definition = @TypeOf(value);
 
@@ -547,9 +546,9 @@ pub fn illegalConstructorCallback(raw_info: ?*const v8.FunctionCallbackInfo) cal
 
 // Helper to check if a JsApi has a NamedIndexed handler (public for reuse)
 fn hasNamedIndexedGetter(comptime JsApi: type) bool {
-    const declarations = @typeInfo(JsApi).@"struct".decls;
-    inline for (declarations) |d| {
-        const value = @field(JsApi, d.name);
+    const declarations = @typeInfo(JsApi).@"struct".field_names;
+    inline for (declarations) |name| {
+        const value = @field(JsApi, name);
         const T = @TypeOf(value);
         if (T == bridge.NamedIndexed) {
             return true;
@@ -620,11 +619,10 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
     const own_properties = @hasDecl(JsApi.Meta, "own_properties") and JsApi.Meta.own_properties;
     const member_template = if (own_properties) instance else prototype;
 
-    const declarations = @typeInfo(JsApi).@"struct".decls;
+    const declarations = @typeInfo(JsApi).@"struct".field_names;
     var has_named_index_getter = false;
 
-    inline for (declarations) |d| {
-        const name: [:0]const u8 = d.name;
+    inline for (declarations) |name| {
         const value = @field(JsApi, name);
         const definition = @TypeOf(value);
 

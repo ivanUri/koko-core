@@ -150,14 +150,15 @@ const KokoEvent = struct {
         try writer.objectField("event");
         try writer.write(@tagName(std.meta.activeTag(self.event)));
 
-        inline for (@typeInfo(telemetry.Event).@"union".fields) |union_field| {
-            if (self.event == @field(telemetry.Event, union_field.name)) {
-                const inner = @field(self.event, union_field.name);
+        const event_info = @typeInfo(telemetry.Event).@"union";
+        inline for (event_info.field_names) |name| {
+            if (self.event == @field(telemetry.Event, name)) {
+                const inner = @field(self.event, name);
                 const TI = @typeInfo(@TypeOf(inner));
                 if (TI == .@"struct") {
-                    inline for (TI.@"struct".fields) |field| {
-                        try writer.objectField(field.name);
-                        try writer.write(@field(inner, field.name));
+                    inline for (TI.@"struct".field_names) |field_name| {
+                        try writer.objectField(field_name);
+                        try writer.write(@field(inner, field_name));
                     }
                 }
             }

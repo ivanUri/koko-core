@@ -34,7 +34,7 @@ const log = @import("../../../support/log.zig");
 const Execution = js.Execution;
 const Frame = @import("../../browser/Frame.zig");
 const RealmLifecycleKernel = @import("../../../runtime/RealmLifecycleKernel.zig");
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Fetch = @This();
 
@@ -100,7 +100,7 @@ pub fn init(input: Input, options: ?InitOpts, exec: *const Execution) !js.Promis
     const method_name = request._method;
     const http_method = request.httpMethod();
     const custom_method: ?[:0]const u8 = if (std.meta.stringToEnum(http.Method, method_name) == null)
-        try exec.call_arena.dupeZ(u8, method_name)
+        try std.fmt.allocPrintSentinel(exec.call_arena, "{s}", .{method_name}, 0)
     else
         null;
 
@@ -111,7 +111,7 @@ pub fn init(input: Input, options: ?InitOpts, exec: *const Execution) !js.Promis
         .request_headers = req_headers,
         .referrer = try arena.dupe(u8, request._referrer),
         .referrer_policy = try arena.dupe(u8, request._referrer_policy),
-        .referrer_source_url = try arena.dupeZ(u8, exec.url.*),
+        .referrer_source_url = try std.fmt.allocPrintSentinel(arena, "{s}", .{exec.url.*}, 0),
         .body_content_type = request._body_content_type,
         .fetch_mode = @tagName(request._mode),
         .credentials_mode = @tagName(request._credentials),
@@ -124,7 +124,7 @@ pub fn init(input: Input, options: ?InitOpts, exec: *const Execution) !js.Promis
         ._exec = exec,
         ._task_owner = exec.captureTaskOwner(),
         ._buf = .empty,
-        ._url = try arena.dupeZ(u8, request._url),
+        ._url = try std.fmt.allocPrintSentinel(arena, "{s}", .{request._url}, 0),
         ._resolver = try resolver.persist(),
         ._response = response,
         ._owns_response = true,
@@ -557,7 +557,7 @@ fn handleBlobUrl(request: *Request, resolver: js.PromiseResolver, exec: *const E
 
     const response = try Response.init(null, .{ .status = 200 }, exec);
     response._body = .{ .bytes = try response._arena.dupe(u8, blob._slice) };
-    response._url = try response._arena.dupeZ(u8, url);
+    response._url = try std.fmt.allocPrintSentinel(response._arena, "{s}", .{url}, 0);
     response._type = .basic;
 
     const content_type = try Blob.validateMimeType(response._arena, blob._mime, true);

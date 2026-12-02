@@ -49,7 +49,7 @@ fn _resolve(self: PromiseResolver, comptime source: []const u8, value: anytype) 
     const local = self.local;
     const env = local.ctx.env;
 
-    if (builtin.mode == .Debug) {
+    if (builtin.optimize == .debug) {
         log.info(.browser, "promise.resolve", .{
             .source = source,
             .checkpoint_active = env.checkpoint_active,
@@ -128,7 +128,7 @@ fn _reject(self: PromiseResolver, comptime source: []const u8, value: anytype) !
     const local = self.local;
     const env = local.ctx.env;
 
-    if (builtin.mode == .Debug) {
+    if (builtin.optimize == .debug) {
         log.info(.browser, "promise.reject", .{
             .source = source,
             .checkpoint_active = env.checkpoint_active,

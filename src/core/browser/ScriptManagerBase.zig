@@ -35,7 +35,7 @@ const datetime = @import("../../support/datetime.zig");
 const runtime_io = @import("../../support/io.zig");
 const String = @import("../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 const JS_CALL_LOG_ENV = "KOKO_JS_CALL_LOG";
 
 fn jsCallLogEnabled() bool {
@@ -533,7 +533,7 @@ pub fn preloadImport(self: *ScriptManagerBase, url: [:0]const u8, referrer: []co
             if (!self.owner.cspAllowsStaticModuleImport(url)) {
                 const gop = try self.imported_modules.getOrPut(self.allocator, url);
                 if (!gop.found_existing) {
-                    const owned_url = try self.allocator.dupeZ(u8, url);
+                    const owned_url = try std.fmt.allocPrintSentinel(self.allocator, "{s}", .{url}, 0);
                     gop.key_ptr.* = owned_url;
                     gop.value_ptr.* = .{ .state = .err };
                 }
@@ -562,7 +562,7 @@ pub fn preloadImport(self: *ScriptManagerBase, url: [:0]const u8, referrer: []co
         return;
     }
     errdefer _ = self.imported_modules.remove(url);
-    const owned_url = try self.allocator.dupeZ(u8, url);
+    const owned_url = try std.fmt.allocPrintSentinel(self.allocator, "{s}", .{url}, 0);
     gop.key_ptr.* = owned_url;
     errdefer if (self.imported_modules.fetchRemove(owned_url)) |kv| {
         freeImportedModuleKey(self.allocator, kv.key);

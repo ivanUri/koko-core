@@ -18,7 +18,7 @@ const builtin = @import("builtin");
 const runtime_io = @import("io.zig");
 const sink = @import("log_sink.zig");
 
-const is_debug = builtin.mode == .Debug;
+const is_debug = builtin.optimize == .debug;
 
 pub const Channel = sink.Channel;
 pub const ChannelLevels = sink.ChannelLevels;
@@ -63,7 +63,7 @@ pub fn enabled(comptime scope: Scope, level: Level) bool {
         return false;
     }
 
-    if (comptime builtin.mode == .Debug) {
+    if (comptime builtin.optimize == .debug) {
         for (opts.filter_scopes) |fs| {
             if (fs == scope) {
                 return false;
@@ -219,14 +219,15 @@ fn logToFileWithContext(comptime scope: Scope, level: Level, comptime msg: []con
 }
 
 fn logLogfmtFields(data: anytype, writer: *std.Io.Writer, redact: bool) !void {
-    inline for (@typeInfo(@TypeOf(data)).@"struct".fields) |f| {
-        const value = @field(data, f.name);
+    const struct_info = @typeInfo(@TypeOf(data)).@"struct";
+    inline for (struct_info.field_names) |name| {
+        const value = @field(data, name);
         if (std.meta.hasMethod(@TypeOf(value), "logFmt")) {
-            try value.logFmt(f.name, LogFormatWriter{ .writer = writer });
+            try value.logFmt(name, LogFormatWriter{ .writer = writer });
         } else {
-            const key = " " ++ f.name ++ "=";
+            const key = " " ++ name ++ "=";
             try writer.writeAll(key);
-            if (redact and sink.shouldRedactField(f.name)) {
+            if (redact and sink.shouldRedactField(name)) {
                 try writer.writeAll("[REDACTED]");
             } else {
                 try writeValue(.logfmt, value, writer);
@@ -258,10 +259,11 @@ fn logLogFmtPrefix(comptime scope: Scope, level: Level, comptime msg: []const u8
 
 fn logPretty(comptime scope: Scope, level: Level, comptime msg: []const u8, data: anytype, writer: *std.Io.Writer) !void {
     try logPrettyPrefix(scope, level, msg, writer);
-    inline for (@typeInfo(@TypeOf(data)).@"struct".fields) |f| {
-        const key = "      " ++ f.name ++ " = ";
+    const struct_info = @typeInfo(@TypeOf(data)).@"struct";
+    inline for (struct_info.field_names) |name| {
+        const key = "      " ++ name ++ " = ";
         try writer.writeAll(key);
-        try writeValue(.pretty, @field(data, f.name), writer);
+        try writeValue(.pretty, @field(data, name), writer);
         try writer.writeByte('\n');
     }
     try writer.writeByte('\n');

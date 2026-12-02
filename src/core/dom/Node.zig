@@ -1296,20 +1296,21 @@ pub const Build = struct {
     // Calls `func_name` with `args` on the most specific type where it is
     // implement. This could be on the Node itself (as a last-resort);
     pub fn call(self: *const Node, comptime func_name: []const u8, args: anytype) !void {
-        inline for (@typeInfo(Node.Type).@"union".fields) |f| {
+        const info = @typeInfo(Node.Type).@"union";
+        inline for (info.field_names, info.field_types) |name, field_type| {
             // The inner type has its own "call" method. Defer to it.
-            if (@field(Node.Type, f.name) == self._type) {
-                const S = reflect.Struct(f.type);
+            if (@field(Node.Type, name) == self._type) {
+                const S = reflect.Struct(field_type);
                 if (@hasDecl(S, "Build")) {
                     if (@hasDecl(S.Build, "call")) {
-                        const sub = @field(self._type, f.name);
+                        const sub = @field(self._type, name);
                         if (try S.Build.call(sub, func_name, args)) {
                             return;
                         }
                     }
                     // The inner type implements this function. Call it and we're done.
                     if (@hasDecl(S, func_name)) {
-                        return @call(.auto, @field(f.type, func_name), args);
+                        return @call(.auto, @field(field_type, func_name), args);
                     }
                 }
             }

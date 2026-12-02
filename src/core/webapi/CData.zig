@@ -265,13 +265,14 @@ pub fn asNode(self: *CData) *Node {
 }
 
 pub fn is(self: *CData, comptime T: type) ?*T {
-    inline for (@typeInfo(Type).@"union".fields) |f| {
-        if (@field(Type, f.name) == self._type) {
-            if (f.type == T) {
-                return &@field(self._type, f.name);
+    const info = @typeInfo(Type).@"union";
+    inline for (info.field_names, info.field_types) |name, field_type| {
+        if (@field(Type, name) == self._type) {
+            if (field_type == T) {
+                return &@field(self._type, name);
             }
-            if (f.type == *T) {
-                return @field(self._type, f.name);
+            if (field_type == *T) {
+                return @field(self._type, name);
             }
         }
     }

@@ -129,6 +129,14 @@ pub fn Builder(comptime commands: anytype) type {
     return struct {
         const Self = @This();
 
+        const OptionField = struct {
+            name: []const u8,
+            type: type,
+            default_value_ptr: *const anyopaque,
+            is_comptime: bool,
+            alignment: usize,
+        };
+
         /// Enum type for provided commands.
         pub const Enum = blk: {
             const TagInt = std.math.IntFittingRange(0, commands.len);
@@ -143,8 +151,8 @@ pub fn Builder(comptime commands: anytype) type {
         };
 
         /// Creates an array of `StructField` out of given options.
-        fn optionsToStructFields(comptime options: anytype) [options.len]std.builtin.Type.StructField {
-            var fields: [options.len]std.builtin.Type.StructField = undefined;
+        fn optionsToStructFields(comptime options: anytype) [options.len]OptionField {
+            var fields: [options.len]OptionField = undefined;
 
             inline for (options, 0..) |option, j| {
                 // Whether prefer `ArrayList` for the option.
@@ -205,7 +213,9 @@ pub fn Builder(comptime commands: anytype) type {
 
         /// Union type for provided commands.
         pub const Union = blk: {
-            var union_fields: [commands.len]std.builtin.Type.UnionField = undefined;
+            var field_names: [commands.len][]const u8 = undefined;
+            var field_types: [commands.len]type = undefined;
+            var field_attrs: [commands.len]std.builtin.Type.Union.FieldAttributes = undefined;
             for (commands, 0..) |command, i| {
                 const Command = @TypeOf(command);
                 const options = command.options;
@@ -216,7 +226,7 @@ pub fn Builder(comptime commands: anytype) type {
                     else
                         .{}) ++
                     (if (@hasField(Command, "positional"))
-                        [1]std.builtin.Type.StructField{
+                        [1]OptionField{
                             .{
                                 .name = command.positional.name,
                                 .type = command.positional.type,
@@ -228,30 +238,23 @@ pub fn Builder(comptime commands: anytype) type {
                     else
                         .{});
 
-                var field_names: [fields.len][]const u8 = undefined;
-                var field_types: [fields.len]type = undefined;
-                var field_attrs: [fields.len]std.builtin.Type.StructField.Attributes = undefined;
+                var option_field_names: [fields.len][]const u8 = undefined;
+                var option_field_types: [fields.len]type = undefined;
+                var option_field_attrs: [fields.len]std.builtin.Type.Struct.FieldAttributes = undefined;
                 for (fields, 0..) |field, j| {
-                    field_names[j] = field.name;
-                    field_types[j] = field.type;
-                    field_attrs[j] = .{
+                    option_field_names[j] = field.name;
+                    option_field_types[j] = field.type;
+                    option_field_attrs[j] = .{
                         .@"comptime" = field.is_comptime,
                         .@"align" = field.alignment,
                         .default_value_ptr = field.default_value_ptr,
                     };
                 }
-                const T = @Struct(.auto, null, &field_names, &field_types, &field_attrs);
+                const T = @Struct(.auto, null, &option_field_names, &option_field_types, &option_field_attrs);
 
-                union_fields[i] = .{ .name = command.name, .type = T, .alignment = @alignOf(T) };
-            }
-
-            var field_names: [union_fields.len][]const u8 = undefined;
-            var field_types: [union_fields.len]type = undefined;
-            var field_attrs: [union_fields.len]std.builtin.Type.UnionField.Attributes = undefined;
-            for (union_fields, 0..) |field, i| {
-                field_names[i] = field.name;
-                field_types[i] = field.type;
-                field_attrs[i] = .{ .@"align" = field.alignment };
+                field_names[i] = command.name;
+                field_types[i] = T;
+                field_attrs[i] = .{ .@"align" = @alignOf(T) };
             }
             break :blk @Union(.auto, Enum, &field_names, &field_types, &field_attrs);
         };
@@ -415,7 +418,7 @@ pub fn Builder(comptime commands: anytype) type {
             // Parse by type.
             return switch (option_info) {
                 .int => |int| {
-                    const Int = std.meta.Int(int.signedness, int.bits);
+                    const Int = @Int(int.signedness, int.bits);
 
                     const str = args.next() orelse return error.MissingArgument;
                     const v = std.fmt.parseInt(Int, str, 10) catch |err| {
@@ -444,14 +447,14 @@ pub fn Builder(comptime commands: anytype) type {
 
                         // DupeZ branch.
                         if (comptime pointer.sentinel()) |sentinel| {
-                            const buf = try allocator.alignedAlloc(u8, .fromByteUnits(pointer.alignment orelse @alignOf(pointer.child)), str.len + 1);
+                            const buf = try allocator.alignedAlloc(u8, .fromByteUnits(pointer.attrs.@"align" orelse @alignOf(pointer.child)), str.len + 1);
                             @memcpy(buf[0..str.len], str);
                             buf[str.len] = sentinel;
                             break :blk buf[0..str.len :sentinel];
                         }
 
                         // Dupe branch.
-                        const buf = try allocator.alignedAlloc(u8, .fromByteUnits(pointer.alignment orelse @alignOf(pointer.child)), str.len);
+                        const buf = try allocator.alignedAlloc(u8, .fromByteUnits(pointer.attrs.@"align" orelse @alignOf(pointer.child)), str.len);
                         @memcpy(buf, str);
                         break :blk buf;
                     };
@@ -485,14 +488,14 @@ pub fn Builder(comptime commands: anytype) type {
                         outer: while (it.next()) |part| {
                             const trimmed = std.mem.trim(u8, part, &std.ascii.whitespace);
 
-                            inline for (_struct.fields) |f| {
-                                assert(f.type == bool, "packed fields must be bool", .{
+                            inline for (_struct.field_names, 0..) |name, field_index| {
+                                assert(_struct.field_types[field_index] == bool, "packed fields must be bool", .{
                                     .option = option.name,
-                                    .field = f.name,
+                                    .field = name,
                                 });
 
-                                if (std.mem.eql(u8, trimmed, @as([]const u8, f.name))) {
-                                    @field(target, f.name) = true;
+                                if (std.mem.eql(u8, trimmed, @as([]const u8, name))) {
+                                    @field(target, name) = true;
                                     continue :outer;
                                 }
                             }
@@ -627,7 +630,7 @@ pub fn Builder(comptime commands: anytype) type {
                             const v = blk: {
                                 // DupeZ branch.
                                 if (comptime pointer.sentinel()) |sentinel| {
-                                    const alignment = pointer.alignment orelse @alignOf(pointer.child);
+                                    const alignment = pointer.attrs.@"align" orelse @alignOf(pointer.child);
                                     const buf = try allocator.alignedAlloc(u8, .fromByteUnits(alignment), str.len + 1);
                                     @memcpy(buf[0..str.len], str);
                                     buf[str.len] = sentinel;
@@ -635,7 +638,7 @@ pub fn Builder(comptime commands: anytype) type {
                                 }
 
                                 // Dupe branch.
-                                const alignment = pointer.alignment orelse @alignOf(pointer.child);
+                                const alignment = pointer.attrs.@"align" orelse @alignOf(pointer.child);
                                 const buf = try allocator.alignedAlloc(u8, .fromByteUnits(alignment), str.len);
                                 @memcpy(buf, str);
                                 break :blk buf;

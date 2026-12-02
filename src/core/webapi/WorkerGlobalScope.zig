@@ -48,7 +48,7 @@ const DOMException = @import("../dom/DOMException.zig");
 const v8 = JS.v8;
 
 const builtin = @import("builtin");
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const log = @import("../../support/log.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
@@ -1204,7 +1204,7 @@ fn evalImportedScript(
 
 fn importScript(self: *WorkerGlobalScope, arena: Allocator, url: [:0]const u8, caller_site: ImportScriptCallerSite) !void {
     const resolved_url: [:0]const u8 = if (std.mem.startsWith(u8, url, "blob:") or std.mem.startsWith(u8, url, "data:"))
-        try arena.dupeZ(u8, url)
+        try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0)
     else
         try URL.resolve(arena, self.url, url, .{});
 

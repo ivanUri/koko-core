@@ -50,7 +50,7 @@ fn trimTrailingUrlInput(path: []const u8) []const u8 {
 
 fn removeTabsAndNewlines(allocator: Allocator, input: []const u8) ![:0]const u8 {
     if (std.mem.indexOfAny(u8, input, "\t\n\r") == null) {
-        return try allocator.dupeZ(u8, input);
+        return try std.fmt.allocPrintSentinel(allocator, "{s}", .{input}, 0);
     }
     var buf = try std.ArrayList(u8).initCapacity(allocator, input.len);
     for (input) |c| {
@@ -64,7 +64,7 @@ fn removeTabsAndNewlines(allocator: Allocator, input: []const u8) ![:0]const u8 
 pub fn preprocessInput(allocator: Allocator, input: []const u8) ![:0]const u8 {
     const no_crlf = try removeTabsAndNewlines(allocator, input);
     const trimmed = trimTrailingUrlInput(trimLeadingUrlInput(no_crlf));
-    var path: [:0]const u8 = try allocator.dupeZ(u8, trimmed);
+    var path: [:0]const u8 = try std.fmt.allocPrintSentinel(allocator, "{s}", .{trimmed}, 0);
 
     // Fragment/query-only references keep backslashes (WPT: #\\ against a base).
     // Opaque schemes (sc:\../) also keep backslashes.
@@ -91,7 +91,7 @@ pub fn preprocessAbsoluteInput(allocator: Allocator, input: []const u8) ![:0]con
     const path = try preprocessInput(allocator, input);
     const stripped = stripLeadingGarbageBeforeScheme(path);
     const trimmed = trimTrailingUrlInput(stripped);
-    const normalized_input = try allocator.dupeZ(u8, trimmed);
+    const normalized_input = try std.fmt.allocPrintSentinel(allocator, "{s}", .{trimmed}, 0);
     return normalizeSpecialSchemeForm(allocator, normalized_input);
 }
 
@@ -99,7 +99,7 @@ pub fn resolve(allocator: Allocator, base: [:0]const u8, source_path: anytype, o
     const PT = @TypeOf(source_path);
 
     const needs_dupe = comptime !isNullTerminated(PT);
-    var path: [:0]const u8 = if (needs_dupe or opts.always_dupe) try allocator.dupeZ(u8, source_path) else source_path;
+    var path: [:0]const u8 = if (needs_dupe or opts.always_dupe) try std.fmt.allocPrintSentinel(allocator, "{s}", .{source_path}, 0) else source_path;
     path = try preprocessInput(allocator, path);
 
     if (base.len == 0) {
@@ -162,7 +162,7 @@ pub fn resolve(allocator: Allocator, base: [:0]const u8, source_path: anytype, o
 
     if (path.len == 0) {
         if (opts.always_dupe) {
-            const dupe = try allocator.dupeZ(u8, base);
+            const dupe = try std.fmt.allocPrintSentinel(allocator, "{s}", .{base}, 0);
             return processResolved(allocator, dupe, opts);
         }
         return processResolved(allocator, base, opts);
@@ -620,8 +620,8 @@ fn hasExplicitHierarchicalPath(url: []const u8) bool {
 }
 
 fn shortenPathname(allocator: Allocator, pathname: []const u8) ![]const u8 {
-    if (pathname.len == 0) return try allocator.dupeZ(u8, "/");
-    if (pathname.len == 1 and pathname[0] == '/') return try allocator.dupeZ(u8, "/");
+    if (pathname.len == 0) return try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0);
+    if (pathname.len == 1 and pathname[0] == '/') return try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0);
 
     var segments: std.ArrayList([]const u8) = .empty;
     defer segments.deinit(allocator);
@@ -872,7 +872,7 @@ fn parseIpv6AddressBytes(input: []const u8) ?[16]u8 {
         return null;
     if (std.Io.net.Ip6Address.parse(input, 0)) |ip6| return ip6.bytes else |_| {}
 
-    var pieces: [8]u16 = .{0} ** 8;
+    var pieces: [8]u16 = @splat(0);
     var piece_index: usize = 0;
     var compress: ?usize = null;
     var pointer: usize = 0;
@@ -1109,7 +1109,7 @@ fn canonicalizeSchemeSlashHref(allocator: Allocator, url: [:0]const u8) ![:0]con
     const shortened = try shortenPathname(allocator, raw_path);
     const pathname_short = if (shortened.len == 2 and std.mem.eql(u8, shortened, "//") and
         !std.mem.startsWith(u8, raw_path, "//"))
-        try allocator.dupeZ(u8, "/")
+        try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0)
     else
         shortened;
     const search = if (query_start) |qs| url[qs .. fragment_start orelse url.len] else @as([]const u8, "");
@@ -1151,12 +1151,12 @@ fn canonicalizeHref(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
         try percentEncodeHost(allocator, getHost(idn_url));
     const pathname_raw = getPathname(idn_url);
     const pathname_short = if (!hasExplicitHierarchicalPath(idn_url)) blk: {
-        if (is_special) break :blk try allocator.dupeZ(u8, "/");
+        if (is_special) break :blk try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0);
         break :blk "";
     } else if (!is_special) blk: {
-        break :blk try allocator.dupeZ(u8, pathname_raw);
+        break :blk try std.fmt.allocPrintSentinel(allocator, "{s}", .{pathname_raw}, 0);
     } else if (pathname_raw.len == 1 and pathname_raw[0] == '/')
-        try allocator.dupeZ(u8, "/")
+        try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0)
     else
         try shortenPathname(allocator, pathname_raw);
     const encoded_path = if (pathname_short.len == 0)
@@ -1419,12 +1419,12 @@ pub fn canParse(url_: ?[]const u8, base_: ?[]const u8) bool {
     const allocator = fba.allocator();
 
     if (url.len == 0) {
-        const base_z = allocator.dupeZ(u8, base) catch return false;
+        const base_z = std.fmt.allocPrintSentinel(allocator, "{s}", .{base}, 0) catch return false;
         return isValidBaseURL(base_z);
     }
 
     const base_z: [:0]const u8 = if (base.len > 0)
-        allocator.dupeZ(u8, base) catch return false
+        std.fmt.allocPrintSentinel(allocator, "{s}", .{base}, 0) catch return false
     else
         "";
 
@@ -1876,7 +1876,7 @@ fn getHashSerialized(raw: []const u8) []const u8 {
 /// Returns `url` without its fragment (Fetch response URL serialization).
 pub fn withoutFragment(allocator: Allocator, url: []const u8) ![:0]const u8 {
     const end = std.mem.indexOfScalar(u8, url, '#') orelse url.len;
-    return try allocator.dupeZ(u8, url[0..end]);
+    return try std.fmt.allocPrintSentinel(allocator, "{s}", .{url[0..end]}, 0);
 }
 
 pub fn getOrigin(allocator: Allocator, raw: [:0]const u8) !?[]const u8 {
@@ -1886,7 +1886,7 @@ pub fn getOrigin(allocator: Allocator, raw: [:0]const u8) !?[]const u8 {
         if (!std.mem.startsWith(u8, inner, "http://") and !std.mem.startsWith(u8, inner, "https://")) {
             return null;
         }
-        const inner_z = try allocator.dupeZ(u8, inner);
+        const inner_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{inner}, 0);
         return getOrigin(allocator, inner_z);
     }
 
@@ -1996,21 +1996,21 @@ pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocato
         const ok = std.ascii.isAlphanumeric(c) or c == '+' or c == '-' or c == '.';
         if (!ok) {
             // invalid scheme → no-op
-            return allocator.dupeZ(u8, current);
+            return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
         }
     }
     const scheme_raw = trimmed[0..end];
     if (scheme_raw.len == 0) {
         // empty scheme (including empty string after strip) → no-op
-        return allocator.dupeZ(u8, current);
+        return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     }
     if (!std.ascii.isAlphabetic(scheme_raw[0])) {
-        return allocator.dupeZ(u8, current);
+        return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     }
 
     // 3) lowercase ASCII scheme + colon
     var scheme_buf: [64]u8 = undefined;
-    if (scheme_raw.len >= scheme_buf.len) return allocator.dupeZ(u8, current);
+    if (scheme_raw.len >= scheme_buf.len) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     for (scheme_raw, 0..) |c, idx| {
         scheme_buf[idx] = if (c >= 'A' and c <= 'Z') c + 32 else c;
     }
@@ -2025,7 +2025,7 @@ pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocato
 
     // cannot-be-a-base-URL: special scheme switch is a no-op; non-special rewrites scheme.
     if (isCannotBeABase(current)) {
-        if (new_is_special) return allocator.dupeZ(u8, current);
+        if (new_is_special) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
         return buildOpaqueUrl(allocator, protocol, pathname, search, hash);
     }
 
@@ -2035,7 +2035,7 @@ pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocato
         const host = getHost(current);
         const empty_or_localhost = host.len == 0 or std.ascii.eqlIgnoreCase(host, "localhost");
         if (empty_or_localhost and new_is_special and !std.ascii.eqlIgnoreCase(protocol, "file:")) {
-            return allocator.dupeZ(u8, current);
+            return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
         }
     }
 
@@ -2046,7 +2046,7 @@ pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocato
         const password = getPassword(current);
         const port = getPort(current);
         if (username.len > 0 or password.len > 0 or port.len > 0) {
-            return allocator.dupeZ(u8, current);
+            return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
         }
     }
 
@@ -2055,7 +2055,7 @@ pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocato
 }
 
 pub fn setHost(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return allocator.dupeZ(u8, current);
+    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     const protocol = getProtocol(current);
     const pathname = getPathname(current);
     const search = getSearch(current);
@@ -2086,7 +2086,7 @@ pub fn setHost(current: [:0]const u8, value: []const u8, allocator: Allocator) !
 }
 
 pub fn setHostname(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return allocator.dupeZ(u8, current);
+    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     const current_port = getPort(current);
     const new_host = if (current_port.len > 0)
         try std.fmt.allocPrint(allocator, "{s}:{s}", .{ value, current_port })
@@ -2097,7 +2097,7 @@ pub fn setHostname(current: [:0]const u8, value: []const u8, allocator: Allocato
 }
 
 pub fn setPort(current: [:0]const u8, value: ?[]const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return allocator.dupeZ(u8, current);
+    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     const hostname = getHostname(current);
     const protocol = getProtocol(current);
     const pathname = getPathname(current);
@@ -2123,7 +2123,7 @@ pub fn setPort(current: [:0]const u8, value: ?[]const u8, allocator: Allocator) 
 }
 
 pub fn setPathname(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return allocator.dupeZ(u8, current);
+    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     const protocol = getProtocol(current);
     const host = getHost(current);
     const search = getSearch(current);
@@ -2183,7 +2183,7 @@ pub fn setHash(current: [:0]const u8, value: []const u8, allocator: Allocator) !
 }
 
 pub fn setUsername(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return allocator.dupeZ(u8, current);
+    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     const protocol = getProtocol(current);
     const host = getHost(current);
     const pathname = getPathname(current);
@@ -2196,7 +2196,7 @@ pub fn setUsername(current: [:0]const u8, value: []const u8, allocator: Allocato
 }
 
 pub fn setPassword(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return allocator.dupeZ(u8, current);
+    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
     const protocol = getProtocol(current);
     const host = getHost(current);
     const pathname = getPathname(current);
@@ -2244,7 +2244,7 @@ fn buildUrlWithUserInfo(
 
 pub fn concatQueryString(arena: Allocator, url: []const u8, query_string: []const u8) ![:0]const u8 {
     if (query_string.len == 0) {
-        return arena.dupeZ(u8, url);
+        return std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0);
     }
 
     var buf: std.ArrayList(u8) = .empty;

@@ -19,7 +19,7 @@ const Execution = @import("Execution.zig");
 const JsEntryGate = @import("JsEntryGate.zig");
 
 const EventLoop = @This();
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 pub const SpinBudget = struct {
     /// Max scheduler.runOne iterations per spin() call.

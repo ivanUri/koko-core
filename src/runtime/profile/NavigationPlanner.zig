@@ -53,26 +53,26 @@ pub fn navigationPlan(
 
 fn defaultPlan(allocator: Allocator, ctx: NavigationContext) !NavigationPlan {
     return .{
-        .effective_url = try allocator.dupeZ(u8, ctx.request_url),
+        .effective_url = try std.fmt.allocPrintSentinel(allocator, "{s}", .{ctx.request_url}, 0),
         .referer = try defaultReferer(allocator, ctx),
         .prior_origin = ctx.prior_origin,
     };
 }
 
 fn defaultReferer(allocator: Allocator, ctx: NavigationContext) !?[:0]const u8 {
-    if (ctx.referer) |ref| return try allocator.dupeZ(u8, ref);
+    if (ctx.referer) |ref| return try std.fmt.allocPrintSentinel(allocator, "{s}", .{ref}, 0);
     if (std.mem.startsWith(u8, ctx.prior_url, "http") and
         !std.mem.eql(u8, ctx.prior_url, ctx.request_url))
     {
-        return try allocator.dupeZ(u8, ctx.prior_url);
+        return try std.fmt.allocPrintSentinel(allocator, "{s}", .{ctx.prior_url}, 0);
     }
     return null;
 }
 
 fn defaultRefererFromPlan(allocator: Allocator, prior_url: []const u8, effective_url: []const u8, referer: ?[]const u8) !?[:0]const u8 {
-    if (referer) |ref| return try allocator.dupeZ(u8, ref);
+    if (referer) |ref| return try std.fmt.allocPrintSentinel(allocator, "{s}", .{ref}, 0);
     if (std.mem.startsWith(u8, prior_url, "http") and !std.mem.eql(u8, prior_url, effective_url)) {
-        return try allocator.dupeZ(u8, prior_url);
+        return try std.fmt.allocPrintSentinel(allocator, "{s}", .{prior_url}, 0);
     }
     return null;
 }
@@ -96,7 +96,7 @@ fn applyPolicy(allocator: Allocator, policy: *const PolicyRegistry.SitePolicy, c
         }
     }
     if (!effective_url_owned) {
-        effective_url = try allocator.dupeZ(u8, ctx.request_url);
+        effective_url = try std.fmt.allocPrintSentinel(allocator, "{s}", .{ctx.request_url}, 0);
     }
 
     var prior_origin = ctx.prior_origin;
@@ -181,7 +181,7 @@ fn urlContainsAny(url: []const u8, needles: []const []const u8) bool {
 fn appendQueryParamIfMissing(allocator: Allocator, url: []const u8, name: []const u8) ![:0]const u8 {
     const marker = try std.fmt.allocPrint(allocator, "{s}=", .{name});
     defer allocator.free(marker);
-    if (std.mem.indexOf(u8, url, marker) != null) return try allocator.dupeZ(u8, url);
+    if (std.mem.indexOf(u8, url, marker) != null) return try std.fmt.allocPrintSentinel(allocator, "{s}", .{url}, 0);
 
     var rand: [16]u8 = undefined;
     runtime_io.get().random(&rand);
@@ -195,7 +195,7 @@ fn appendQueryParamIfMissing(allocator: Allocator, url: []const u8, name: []cons
 }
 
 fn searchQOnlyReferer(allocator: Allocator, url: []const u8) ![:0]const u8 {
-    const q_pos = std.mem.indexOf(u8, url, "q=") orelse return try allocator.dupeZ(u8, url);
+    const q_pos = std.mem.indexOf(u8, url, "q=") orelse return try std.fmt.allocPrintSentinel(allocator, "{s}", .{url}, 0);
     const q_start = q_pos + 2;
     const q_end = std.mem.indexOfPos(u8, url, q_start, "&") orelse url.len;
     const base_end = std.mem.indexOfScalar(u8, url, '?') orelse url.len;

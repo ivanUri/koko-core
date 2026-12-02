@@ -365,7 +365,7 @@ fn startImageLoad(self: *Image, frame: *Frame) !void {
     var caller_owns_scratch = true;
     errdefer if (caller_owns_scratch) frame.releaseArena(scratch);
     const resolved = try URL.resolve(scratch, frame.base(), src, .{ .encoding = frame.charset });
-    const owned_url = try frame.arena.dupeZ(u8, resolved);
+    const owned_url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{resolved}, 0);
 
     if (self._loading) {
         if (self._load_url) |prev| {

@@ -284,7 +284,7 @@ fn clickSelector(cmd: anytype) !void {
     };
     const params = (try cmd.params(Params)) orelse return error.InvalidParam;
     const bc = cmd.browser_context orelse return error.NoBrowserContext;
-    const selector_z = try cmd.arena.dupeZ(u8, params.selector);
+    const selector_z = try std.fmt.allocPrintSentinel(cmd.arena, "{s}", .{params.selector}, 0);
     const actions = @import("../../../core/browser/actions.zig");
     const node = actions.waitForActionableSelector(
         selector_z,
@@ -308,7 +308,7 @@ fn fillSelector(cmd: anytype) !void {
     };
     const params = (try cmd.params(Params)) orelse return error.InvalidParam;
     const bc = cmd.browser_context orelse return error.NoBrowserContext;
-    const selector_z = try cmd.arena.dupeZ(u8, params.selector);
+    const selector_z = try std.fmt.allocPrintSentinel(cmd.arena, "{s}", .{params.selector}, 0);
     const actions = @import("../../../core/browser/actions.zig");
     const node = actions.waitForActionableSelector(
         selector_z,
@@ -330,7 +330,7 @@ fn selectOptionSelector(cmd: anytype) !void {
     };
     const params = (try cmd.params(Params)) orelse return error.InvalidParam;
     const bc = cmd.browser_context orelse return error.NoBrowserContext;
-    const selector_z = try cmd.arena.dupeZ(u8, params.selector);
+    const selector_z = try std.fmt.allocPrintSentinel(cmd.arena, "{s}", .{params.selector}, 0);
     const actions = @import("../../../core/browser/actions.zig");
     const node = actions.waitForActionableSelector(
         selector_z,
@@ -506,7 +506,7 @@ fn waitForSelector(cmd: anytype) !void {
     _ = bc.session.currentFrame() orelse return error.FrameNotLoaded;
 
     const timeout_ms = params.timeout orelse 5000;
-    const selector_z = try cmd.arena.dupeZ(u8, params.selector);
+    const selector_z = try std.fmt.allocPrintSentinel(cmd.arena, "{s}", .{params.selector}, 0);
 
     const node = @import("../../../core/browser/actions.zig").waitForSelector(selector_z, timeout_ms, bc.session) catch |err| {
         if (err == error.InvalidSelector) return error.InvalidParam;

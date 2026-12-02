@@ -33,16 +33,7 @@ const Allocator = std.mem.Allocator;
 const log = @import("../../../../support/log.zig");
 const RtcEventQueue = @import("../../../../runtime/network/RtcEventQueue.zig");
 
-const ssl_c = @cImport({
-    @cInclude("boringssl_zig_compat.h");
-    @cInclude("openssl/bio.h");
-    @cInclude("openssl/x509.h");
-    @cInclude("openssl/evp.h");
-    @cInclude("openssl/rsa.h");
-    @cInclude("openssl/ec.h");
-    @cInclude("openssl/err.h");
-    @cInclude("openssl/sha.h");
-});
+const ssl_c = @import("c_openssl");
 
 const DtlsTransport = @This();
 

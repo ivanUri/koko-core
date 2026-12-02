@@ -123,11 +123,11 @@ pub const Key = union(enum) {
 
     pub fn fromString(allocator: std.mem.Allocator, str: []const u8) !Key {
         const key_type_info = @typeInfo(Key);
-        inline for (key_type_info.@"union".fields) |field| {
-            if (comptime std.mem.eql(u8, field.name, "standard")) continue;
+        inline for (key_type_info.@"union".field_names) |name| {
+            if (comptime std.mem.eql(u8, name, "standard")) continue;
 
-            if (std.mem.eql(u8, field.name, str)) {
-                return @unionInit(Key, field.name, {});
+            if (std.mem.eql(u8, name, str)) {
+                return @unionInit(Key, name, {});
             }
         }
 

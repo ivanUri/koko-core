@@ -32,7 +32,7 @@ const log = @import("../../support/log.zig");
 const posix = std.posix;
 const Allocator = std.mem.Allocator;
 const ArenaAllocator = std.heap.ArenaAllocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 pub const Method = http.Method;
 pub const Headers = http.Headers;
@@ -356,7 +356,7 @@ pub fn setIdentityOverride(
     ua: []const u8,
     accept_language: ?[]const u8,
 ) !void {
-    const override = try self.allocator.dupeZ(u8, ua);
+    const override = try std.fmt.allocPrintSentinel(self.allocator, "{s}", .{ua}, 0);
     errdefer self.allocator.free(override);
     const header = try std.fmt.allocPrintSentinel(self.allocator, "User-Agent: {s}", .{ua}, 0);
     errdefer self.allocator.free(header);
@@ -1186,7 +1186,7 @@ fn completeChromeJob(client: *Client, job: *ChromeJob, doc: GoogleChromeTranspor
     const arena = job.req.params.arena;
     const body = try arena.dupe(u8, doc.body);
     const content_type = try arena.dupe(u8, doc.content_type);
-    const final_url = try arena.dupeZ(u8, doc.final_url);
+    const final_url = try std.fmt.allocPrintSentinel(arena, "{s}", .{doc.final_url}, 0);
     const headers = try arena.alloc(http.Header, 1);
     headers[0] = .{ .name = "content-type", .value = content_type };
 
@@ -1245,7 +1245,7 @@ const SyncContext = struct {
         self.status = response.status().?;
         const response_url = response.url();
         if (response_url.len > 0) {
-            self.final_url = try self.allocator.dupeZ(u8, response_url);
+            self.final_url = try std.fmt.allocPrintSentinel(self.allocator, "{s}", .{response_url}, 0);
         }
         if (response.contentType()) |ct| {
             self.content_type = try self.allocator.dupe(u8, ct);
@@ -2885,7 +2885,7 @@ pub const Transfer = struct {
         const req = &transfer.req;
         const conn = transfer._conn.?;
         const arena = transfer.req.params.arena;
-        const prior_url = try arena.dupeZ(u8, transfer.url);
+        const prior_url = try std.fmt.allocPrintSentinel(arena, "{s}", .{transfer.url}, 0);
 
         transfer._redirect_count += 1;
         if (transfer._redirect_count > transfer.client.network.config.httpMaxRedirects()) {

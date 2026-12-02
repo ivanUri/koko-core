@@ -93,7 +93,7 @@ fn reflect(comptime Inner: type, comptime field: ?[]const u8) Reflect {
     const R = fn_info.return_type.?;
     const has_error_return = @typeInfo(R) == .error_union;
     // The executor type is the last parameter of inner.next (after self)
-    const Executor = fn_info.params[1].type.?;
+    const Executor = fn_info.param_types[1].?;
     return .{
         .has_error_return = has_error_return,
         .ValueType = ValueType(unwrapOptional(unwrapError(R)), field),
@@ -120,9 +120,10 @@ fn unwrapOptional(comptime T: type) type {
 
 fn ValueType(comptime R: type, comptime field_: ?[]const u8) type {
     const field = field_ orelse return R;
-    inline for (@typeInfo(R).@"struct".fields) |f| {
-        if (comptime std.mem.eql(u8, f.name, field)) {
-            return f.type;
+    const info = @typeInfo(R).@"struct";
+    inline for (info.field_names, 0..) |name, i| {
+        if (comptime std.mem.eql(u8, name, field)) {
+            return info.field_types[i];
         }
     }
     @compileError("Unknown EntryIterator field " ++ @typeName(R) ++ "." ++ field);

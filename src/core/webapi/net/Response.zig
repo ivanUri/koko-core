@@ -578,7 +578,7 @@ pub fn makeRedirect(url: []const u8, status: ?u16, exec: *const Execution) !*Res
 
     const response = try init(null, .{ .status = st }, exec);
     response._type = .opaqueredirect;
-    response._url = try response._arena.dupeZ(u8, resolved);
+    response._url = try std.fmt.allocPrintSentinel(response._arena, "{s}", .{resolved}, 0);
     try response._headers.set("Location", resolved, exec);
     return response;
 }
@@ -622,7 +622,7 @@ pub fn clone(self: *const Response, exec: *const Execution) !*Response {
         .stream => .empty, // TODO: implement stream tee for proper cloning
     };
     const status_text = try arena.dupe(u8, self._status_text);
-    const url = try arena.dupeZ(u8, self._url);
+    const url = try std.fmt.allocPrintSentinel(arena, "{s}", .{self._url}, 0);
 
     const cloned = try arena.create(Response);
     cloned.* = .{

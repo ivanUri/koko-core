@@ -199,7 +199,7 @@ pub fn invertSelf(self: *DOMMatrix) *DOMMatrix {
     if (RO.invertMatrix(p._m)) |v| {
         p._m = v;
     } else {
-        p._m = .{std.math.nan(f64)} ** 16;
+        p._m = @splat(std.math.nan(f64));
         p._is_2d = false;
     }
     return self;

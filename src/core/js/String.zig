@@ -16,7 +16,7 @@ const std = @import("std");
 const js = @import("js.zig");
 
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const v8 = js.v8;
 

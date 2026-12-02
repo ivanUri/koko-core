@@ -156,6 +156,7 @@ pub fn build(b: *Build) !void {
 
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
     linkStbImageWrite(b, koko_module);
+    try addCImportModules(b, koko_module, target, optimize);
 
     // Check compilation
     const check = b.step("check", "Check if koko compiles");
@@ -1375,6 +1376,79 @@ fn linkStbImageWrite(b: *Build, mod: *Build.Module) void {
 
     // Add include path for the header
     mod.addIncludePath(b.path("vendor"));
+}
+
+fn addCImportModules(b: *Build, mod: *Build.Module, target: Build.ResolvedTarget, optimize: std.lang.Optimize) !void {
+    const zlib = b.dependency("zlib", .{});
+    const curl = b.dependency("curl", .{});
+    const idna = b.dependency("libidn2", .{});
+    const nghttp2 = b.dependency("nghttp2", .{});
+    const usrsctp = b.dependency("usrsctp", .{});
+    const sqlite = b.dependency("sqlite3", .{}).builder.dependency("sqlite3", .{});
+    const boringssl = b.dependency("boringssl-zig", .{}).builder.dependency("ssl", .{});
+
+    const c_zlib = addTranslateCImport(b, mod, "c_zlib", b.path("src/c/zlib.h"), target, optimize);
+    c_zlib.addIncludePath(zlib.path(""));
+
+    const c_curl = addTranslateCImport(b, mod, "c_curl", b.path("src/c/curl.h"), target, optimize);
+    if (hasCurlImpersonate(b, target.result.os.tag)) {
+        c_curl.addIncludePath(b.path(if (target.result.os.tag == .macos) curl_impersonate_macos_include else curl_impersonate_linux_include));
+    } else {
+        c_curl.addIncludePath(curl.path("include"));
+    }
+    c_curl.addIncludePath(curl.path("lib"));
+
+    const c_idna = addTranslateCImport(b, mod, "c_idna", b.path("src/c/idna.h"), target, optimize);
+    c_idna.addIncludePath(b.path("vendor/libidn2"));
+    c_idna.addIncludePath(idna.path("lib"));
+    c_idna.addIncludePath(idna.path("unistring"));
+
+    const c_net = addTranslateCImport(b, mod, "c_net", b.path("src/c/net.h"), target, optimize);
+    _ = c_net;
+    const c_netdb = addTranslateCImport(b, mod, "c_netdb", b.path("src/c/netdb.h"), target, optimize);
+    _ = c_netdb;
+
+    const c_openssl = addTranslateCImport(b, mod, "c_openssl", b.path("src/c/openssl.h"), target, optimize);
+    c_openssl.addIncludePath(b.path("vendor"));
+    c_openssl.addIncludePath(boringssl.path("include"));
+
+    const c_usrsctp = addTranslateCImport(b, mod, "c_usrsctp", b.path("src/c/usrsctp.h"), target, optimize);
+    c_usrsctp.addIncludePath(usrsctp.path("usrsctplib"));
+    c_usrsctp.addCFlags(&.{ "-D__Userspace__", "-DSCTP_PROCESS_LEVEL_LOCKS", "-DSCTP_SIMPLE_ALLOCATOR", "-DUSE_SCTP_SHA1" });
+
+    const c_nghttp2 = addTranslateCImport(b, mod, "c_nghttp2", b.path("src/c/nghttp2.h"), target, optimize);
+    c_nghttp2.addIncludePath(nghttp2.path("lib/includes"));
+    const nghttp2_config = b.addConfigHeader(.{
+        .include_path = "nghttp2ver.h",
+        .style = .{ .cmake = nghttp2.path("lib/includes/nghttp2/nghttp2ver.h.in") },
+    }, .{
+        .PACKAGE_VERSION = "1.68.90",
+        .PACKAGE_VERSION_NUM = 0x016890,
+    });
+    c_nghttp2.addConfigHeader(nghttp2_config);
+
+    const c_sqlite = addTranslateCImport(b, mod, "c_sqlite", b.path("src/c/sqlite.h"), target, optimize);
+    c_sqlite.addIncludePath(sqlite.path(""));
+
+    const c_stb = addTranslateCImport(b, mod, "c_stb", b.path("vendor/stb_image_write.h"), target, optimize);
+    c_stb.addIncludePath(b.path("vendor"));
+}
+
+fn addTranslateCImport(
+    b: *Build,
+    mod: *Build.Module,
+    name: []const u8,
+    source: Build.LazyPath,
+    target: Build.ResolvedTarget,
+    optimize: std.lang.Optimize,
+) *Build.Step.TranslateC {
+    const translate_c = b.addTranslateC(.{
+        .root_source_file = source,
+        .target = target,
+        .optimize = optimize,
+    });
+    mod.addImport(name, translate_c.createModule());
+    return translate_c;
 }
 
 /// Helper function to run git commands and return stdout

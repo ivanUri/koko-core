@@ -61,7 +61,7 @@ pub const Plugin = struct {
         // Production behavior is derived from the current persona UA and its
         // platform-specific key; it never selects a frozen browser capture.
         const validation = if (runtime_io.getenv("KOKO_X_BROWSER_VALIDATION")) |override|
-            try allocator.dupeZ(u8, override)
+            try std.fmt.allocPrintSentinel(allocator, "{s}", .{override}, 0)
         else
             try validationToken(allocator, &self.config, user_agent);
         errdefer allocator.free(validation);
@@ -190,7 +190,7 @@ pub fn validationToken(allocator: Allocator, config: *const Config, user_agent: 
     var out_buf: [32]u8 = undefined;
     const encoded = out_buf[0..enc.calcSize(digest.len)];
     _ = enc.encode(encoded, &digest);
-    return try allocator.dupeZ(u8, encoded);
+    return try std.fmt.allocPrintSentinel(allocator, "{s}", .{encoded}, 0);
 }
 
 const testing = @import("../../../testing/testing.zig");

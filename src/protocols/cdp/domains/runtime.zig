@@ -47,7 +47,7 @@ pub fn processMessage(cmd: *CDP.Command) !void {
 
 fn sendInspector(cmd: *CDP.Command, action: anytype) !void {
     // save script in file at debug mode
-    if (builtin.mode == .Debug) {
+    if (builtin.optimize == .debug) {
         try logInspector(cmd, action);
     }
 

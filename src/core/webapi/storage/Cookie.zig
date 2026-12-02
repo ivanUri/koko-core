@@ -15,6 +15,7 @@ const std = @import("std");
 const datetime = @import("../../../support/datetime.zig");
 
 const URL = @import("../../browser/URL.zig");
+const repeat = @import("../../../support/repeat.zig");
 const DateTime = @import("../../../support/datetime.zig").DateTime;
 const public_suffix_list = @import("../../../data/public_suffix_list.zig").lookup;
 
@@ -752,7 +753,7 @@ pub const Jar = struct {
         const tl = top_level_url orelse url;
         if (isThirdPartyContext(tl, url)) {
             // Peek for Partitioned before full parse to avoid work on blocked cookies.
-            if (std.ascii.indexOfIgnoreCase(set_cookie, "partitioned") == null) {
+            if (std.ascii.findIgnoreCase(set_cookie, "partitioned") == null) {
                 return;
             }
         }
@@ -1089,7 +1090,7 @@ test "Jar: add limit" {
         .domain = "kokoio.com",
         .path = "/",
         .expires = null,
-        .value = "v" ** 4096 ++ "v",
+        .value = repeat.comptimeRepeat("v", 4096) ++ "v",
     }, now, true));
 
     // generate unique names.
@@ -1097,7 +1098,7 @@ test "Jar: add limit" {
         @setEvalBranchQuota(max_jar_size);
         var result: [max_jar_size][]const u8 = undefined;
         for (0..max_jar_size) |i| {
-            result[i] = "v" ** i;
+            result[i] = std.fmt.allocPrintSentinel(testing.allocator, "{s}", .{repeat.comptimeRepeat("v", i)}, 0) catch unreachable;
         }
         break :blk result;
     };
@@ -1648,33 +1649,33 @@ test "Cookie: parse domain" {
 }
 
 test "Cookie: parse limit" {
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "v" ** 4097 ++ ";domain=kokoio.com");
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "n" ** 4097 ++ "=1;domain=kokoio.com");
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "n=1" ++ "v" ** 4096 ++ ";domain=kokoio.com");
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "v" ** 4097 ++ ";domain=kokoio.com");
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("v", 4097) ++ ";domain=kokoio.com");
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("n", 4097) ++ "=1;domain=kokoio.com");
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "n=1" ++ repeat.comptimeRepeat("v", 4096) ++ ";domain=kokoio.com");
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("v", 4097) ++ ";domain=kokoio.com");
     // WPT /cookies/size/name-and-value.html
-    try expectCookie(.{ .name = "t" ** 2048, .value = "1" ** 2048, .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "t" ** 2048 ++ "=" ++ "1" ** 2048);
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "t" ** 4097 ++ "=1");
-    try expectCookie(.{ .name = "t" ** 4096, .value = "", .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "t" ** 4096 ++ "=");
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "t" ** 4097 ++ "=");
-    try expectCookie(.{ .name = "t", .value = "1" ** 4095, .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "t=" ++ "1" ** 4095);
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "t=" ++ "1" ** 4096);
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "t" ** 4096 ++ "=1");
-    try expectCookie(.{ .name = "", .value = "1" ** 4096, .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "=" ++ "1" ** 4096);
-    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "=" ++ "1" ** 4097);
+    try expectCookie(.{ .name = repeat.comptimeRepeat("t", 2048), .value = repeat.comptimeRepeat("1", 2048), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", repeat.comptimeRepeat("t", 2048) ++ "=" ++ repeat.comptimeRepeat("1", 2048));
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("t", 4097) ++ "=1");
+    try expectCookie(.{ .name = repeat.comptimeRepeat("t", 4096), .value = "", .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", repeat.comptimeRepeat("t", 4096) ++ "=");
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("t", 4097) ++ "=");
+    try expectCookie(.{ .name = "t", .value = repeat.comptimeRepeat("1", 4095), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "t=" ++ repeat.comptimeRepeat("1", 4095));
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "t=" ++ repeat.comptimeRepeat("1", 4096));
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("t", 4096) ++ "=1");
+    try expectCookie(.{ .name = "", .value = repeat.comptimeRepeat("1", 4096), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "=" ++ repeat.comptimeRepeat("1", 4096));
+    try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "=" ++ repeat.comptimeRepeat("1", 4097));
 
-    const large_name_value = "t" ** 2048 ++ "=" ++ "1" ** 2048;
-    const large_attrs = large_name_value ++ "; domain=" ++ "a" ** 1020 ++ ".com; domain=" ++ "a" ** 1020 ++ ".com; domain=" ++ "a" ** 1020 ++ ".com; domain=" ++ "a" ** 1020 ++ ".com; domain=kokoio.com";
+    const large_name_value = repeat.comptimeRepeat("t", 2048) ++ "=" ++ repeat.comptimeRepeat("1", 2048);
+    const large_attrs = large_name_value ++ "; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=kokoio.com";
     try expectCookie(.{
-        .name = "t" ** 2048,
-        .value = "1" ** 2048,
+        .name = repeat.comptimeRepeat("t", 2048),
+        .value = repeat.comptimeRepeat("1", 2048),
         .path = "/",
         .domain = ".kokoio.com",
     }, "http://kokoio.com/", large_attrs);
 
     // WPT /cookies/value/value.html combined name+value budget.
-    try expectAttribute(.{ .name = "test", .value = "11" ++ "a" ** 4090 }, null, "test=11" ++ "a" ** 4090);
-    try expectError(error.CookieSizeExceeded, null, "test=12" ++ "a" ** 4091);
+    try expectAttribute(.{ .name = "test", .value = "11" ++ repeat.comptimeRepeat("a", 4090) }, null, "test=11" ++ repeat.comptimeRepeat("a", 4090));
+    try expectError(error.CookieSizeExceeded, null, "test=12" ++ repeat.comptimeRepeat("a", 4091));
 }
 
 test "Cookie: sanitizeHttpSetCookie" {
@@ -1752,14 +1753,14 @@ fn expectAttribute(expected: anytype, url_: ?[:0]const u8, set_cookie: []const u
     var cookie = try Cookie.parse(testing.allocator, url_ orelse test_url, set_cookie);
     defer cookie.deinit();
 
-    inline for (@typeInfo(@TypeOf(expected)).@"struct".fields) |f| {
-        if (comptime std.mem.eql(u8, f.name, "expires")) {
+    inline for (@typeInfo(@TypeOf(expected)).@"struct".field_names) |name| {
+        if (comptime std.mem.eql(u8, name, "expires")) {
             switch (@typeInfo(@TypeOf(expected.expires))) {
                 .int, .comptime_int => try testing.expectDelta(@as(f64, @floatFromInt(expected.expires)), cookie.expires, 1.0),
                 else => try testing.expectDelta(expected.expires, cookie.expires, 1.0),
             }
         } else {
-            try testing.expectEqual(@field(expected, f.name), @field(cookie, f.name));
+            try testing.expectEqual(@field(expected, name), @field(cookie, name));
         }
     }
 }

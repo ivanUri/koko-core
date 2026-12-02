@@ -30,7 +30,7 @@ const BroadcastChannel = @import("../webapi/broadcast_channel.zig").BroadcastCha
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 // A Page is the container for a root Frame and all of its descendants
 // (nested iframes). It owns the resources that share the lifetime of the root

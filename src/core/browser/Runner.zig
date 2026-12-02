@@ -25,7 +25,7 @@ const Node = @import("../dom/Node.zig");
 const Selector = @import("../webapi/selector/Selector.zig");
 
 const log = @import("../../support/log.zig");
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const Runner = @This();
 

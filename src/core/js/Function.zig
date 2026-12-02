@@ -133,10 +133,10 @@ fn _tryCallWithThis(self: *const Function, comptime T: type, this: anytype, args
 
     const js_args: []const *const v8.Value = switch (@typeInfo(@TypeOf(aargs))) {
         .@"struct" => |s| blk: {
-            const fields = s.fields;
+            const fields = s.field_names;
             var js_args: [fields.len]*const v8.Value = undefined;
-            inline for (fields, 0..) |f, i| {
-                js_args[i] = (try local.zigValueToJs(@field(aargs, f.name), .{})).handle;
+            inline for (fields, 0..) |name, i| {
+                js_args[i] = (try local.zigValueToJs(@field(aargs, name), .{})).handle;
             }
             const cargs: [fields.len]*const v8.Value = js_args;
             break :blk &cargs;

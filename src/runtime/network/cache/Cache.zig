@@ -250,7 +250,7 @@ pub fn tryCache(
     };
 
     return .{
-        .url = try arena.dupeZ(u8, url),
+        .url = try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0),
         .content_type = if (content_type) |ct| try arena.dupe(u8, ct) else "application/octet-stream",
         .status = status,
         .stored_at = timestamp,

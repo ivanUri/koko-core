@@ -22,7 +22,7 @@ const Allocator = std.mem.Allocator;
 
 const CONTEXT_GROUP_ID = 1;
 const CLIENT_TRUST_LEVEL = 1;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 // Inspector exists for the lifetime of the Isolate/Env. 1 Isolate = 1 Inspector.
 // It combines the v8.Inspector and the v8.InspectorClientImpl. The v8.InspectorClientImpl

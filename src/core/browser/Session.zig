@@ -39,7 +39,7 @@ const log = @import("../../support/log.zig");
 const FingerprintSeed = @import("../../runtime/profile/FingerprintSeed.zig");
 const ArenaPool = App.ArenaPool;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 // A Session represents a browsing context group (cookie jar, session storage,
 // navigation history) within a Browser. It hosts one Page at a time — the

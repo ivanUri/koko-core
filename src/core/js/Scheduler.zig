@@ -17,7 +17,7 @@ const builtin = @import("builtin");
 const milliTimestamp = @import("../../support/datetime.zig").milliTimestamp;
 
 const log = @import("../../support/log.zig");
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 const Queue = std.PriorityQueue(Task, void, struct {
     fn compare(_: void, a: Task, b: Task) std.math.Order {

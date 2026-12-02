@@ -35,7 +35,7 @@ const MessagePort = @import("MessagePort.zig");
 const log = @import("../../support/log.zig");
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Worker = @This();
 

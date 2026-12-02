@@ -619,7 +619,7 @@ pub fn inverse(self: *const DOMMatrixReadOnly, page: *Page) !*DOMMatrix {
         return DOMMatrix.create(v, self._is_2d, page);
     }
     // Non-invertible matrices become all-NaN with is2D = false.
-    return DOMMatrix.create(.{std.math.nan(f64)} ** 16, false, page);
+    return DOMMatrix.create(@as([16]f64, @splat(std.math.nan(f64))), false, page);
 }
 
 pub fn toFloat32Array(self: *const DOMMatrixReadOnly, exec: *const js.Execution) !js.TypedArray(f32) {

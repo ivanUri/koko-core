@@ -7,9 +7,7 @@ const WritableStream = @import("WritableStream.zig");
 const TransformStream = @import("TransformStream.zig");
 
 const Execution = js.Execution;
-const c = @cImport({
-    @cInclude("zlib.h");
-});
+const c = @import("c_zlib");
 
 const DecompressionStream = @This();
 

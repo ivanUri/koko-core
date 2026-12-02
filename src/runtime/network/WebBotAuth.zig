@@ -245,10 +245,7 @@ test "signRequest: adds headers with correct names" {
     ;
     const pkey = try parsePemPrivateKey(pem);
 
-    const directory_url = try allocator.dupeZ(
-        u8,
-        "https://example.com/.well-known/http-message-signatures-directory",
-    );
+    const directory_url = try std.fmt.allocPrintSentinel(allocator, "{s}", .{"https://example.com/.well-known/http-message-signatures-directory"}, 0);
 
     var auth = WebBotAuth{
         .pkey = pkey,

@@ -62,7 +62,7 @@ pub fn parseLine(allocator: Allocator, line: []const u8) ![:0]u8 {
         for (supported_schemes) |scheme| {
             if (std.mem.startsWith(u8, line, scheme)) {
                 if (containsAsciiWhitespace(line) or line.len == scheme.len) return Error.InvalidProxyLine;
-                return allocator.dupeZ(u8, line);
+                return std.fmt.allocPrintSentinel(allocator, "{s}", .{line}, 0);
             }
         }
         return Error.UnsupportedProxyScheme;

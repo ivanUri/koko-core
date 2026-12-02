@@ -34,7 +34,7 @@ fn TelemetryT(comptime P: type) type {
 
         pub fn init(app: *App, run_mode: Config.RunMode) !Self {
             const disabled = isDisabled();
-            if (builtin.mode != .Debug and builtin.is_test == false) {
+            if (builtin.optimize != .debug and builtin.is_test == false) {
                 log.info(.telemetry, "telemetry status", .{ .disabled = disabled });
             }
 

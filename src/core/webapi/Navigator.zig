@@ -283,7 +283,7 @@ pub fn sendBeacon(_: *const Navigator, url_val: js.Value, data_val: ?js.Value, f
     const arena = frame.arena;
     const url_input = try url_val.toStringSlice();
     const resolved = try URL.resolve(arena, frame.url, url_input, .{});
-    const url = try arena.dupeZ(u8, resolved);
+    const url = try std.fmt.allocPrintSentinel(arena, "{s}", .{resolved}, 0);
 
     var body: ?[]const u8 = null;
     var content_type: ?[]const u8 = null;

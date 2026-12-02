@@ -14,9 +14,7 @@
 
 const std = @import("std");
 
-const c = @cImport({
-    @cInclude("idn2.h");
-});
+const c = @import("c_idna");
 
 const Allocator = std.mem.Allocator;
 pub const Error = error{Idna} || Allocator.Error;
@@ -37,7 +35,7 @@ pub fn needsAscii(host: []const u8) bool {
 /// IDNA 2008 with non-transitional processing — the algorithm WHATWG URL
 /// invokes as "domain to ASCII". Returns an allocator-owned slice.
 fn toAsciiWithFlags(allocator: Allocator, host: []const u8, flags: c_int) Error![]u8 {
-    const host_z = try allocator.dupeZ(u8, host);
+    const host_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{host}, 0);
     defer allocator.free(host_z);
 
     var out_ptr: [*c]u8 = undefined;

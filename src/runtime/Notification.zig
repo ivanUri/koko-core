@@ -351,9 +351,10 @@ pub fn dispatch(self: *Notification, comptime event: EventType, data: ArgType(ev
 
 // Given an event type enum, returns the type of arg the event emits
 fn ArgType(comptime event: Notification.EventType) type {
-    inline for (std.meta.fields(Notification.Events)) |f| {
-        if (std.mem.eql(u8, f.name, @tagName(event))) {
-            return f.type;
+    const info = @typeInfo(Notification.Events).@"union";
+    inline for (info.field_names, info.field_types) |name, field_type| {
+        if (std.mem.eql(u8, name, @tagName(event))) {
+            return field_type;
         }
     }
     unreachable;

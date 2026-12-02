@@ -26,7 +26,7 @@ type_buf: [127]u8 = @splat(0),
 sub_type_buf: [127]u8 = @splat(0),
 
 /// String "UTF-8" continued by null characters.
-const default_charset = .{ 'U', 'T', 'F', '-', '8' } ++ .{0} ** 36;
+const default_charset = .{ 'U', 'T', 'F', '-', '8' } ++ @as([36]u8, @splat(0));
 const default_charset_len = 5;
 
 /// Mime with unknown Content-Type, empty params and empty charset.
@@ -321,7 +321,7 @@ pub fn sniff(body: []const u8) ?Mime {
             // UTF-16 big-endian BOM
             return .{
                 .content_type = .{ .text_plain = {} },
-                .charset = .{ 'U', 'T', 'F', '-', '1', '6', 'B', 'E' } ++ .{0} ** 33,
+                .charset = .{ 'U', 'T', 'F', '-', '1', '6', 'B', 'E' } ++ @as([33]u8, @splat(0)),
                 .charset_len = 8,
                 .is_default_charset = false,
             };
@@ -330,7 +330,7 @@ pub fn sniff(body: []const u8) ?Mime {
             // UTF-16 little-endian BOM
             return .{
                 .content_type = .{ .text_plain = {} },
-                .charset = .{ 'U', 'T', 'F', '-', '1', '6', 'L', 'E' } ++ .{0} ** 33,
+                .charset = .{ 'U', 'T', 'F', '-', '1', '6', 'L', 'E' } ++ @as([33]u8, @splat(0)),
                 .charset_len = 8,
                 .is_default_charset = false,
             };

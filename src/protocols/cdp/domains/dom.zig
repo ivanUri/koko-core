@@ -785,14 +785,14 @@ fn getContentQuads(cmd: *CDP.Command) !void {
     const Text = @import("../../../core/webapi/cdata/Text.zig");
     if (node.dom.is(Text)) |text| {
         if (text.getWholeText().len == 0) {
-            const empty_quad: Quad = .{0} ** 8;
+            const empty_quad: Quad = @splat(0);
             return cmd.sendResult(.{ .quads = &.{empty_quad} }, .{});
         }
         if (text._proto.asNode().parentElement()) |parent_el| {
             const quad = rectToQuad(parent_el.getBoundingClientRect(frame));
             return cmd.sendResult(.{ .quads = &.{quad} }, .{});
         }
-        const empty_quad: Quad = .{0} ** 8;
+        const empty_quad: Quad = @splat(0);
         return cmd.sendResult(.{ .quads = &.{empty_quad} }, .{});
     }
 

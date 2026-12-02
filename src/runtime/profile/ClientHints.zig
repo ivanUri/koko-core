@@ -17,8 +17,8 @@ pub fn processAcceptHeaders(
     while (iter.next()) |hdr| {
         if (!std.ascii.eqlIgnoreCase(hdr.name, "accept-ch")) continue;
         const value = hdr.value;
-        if (std.ascii.indexOfIgnoreCase(value, "sec-ch-ua") != null or
-            std.ascii.indexOfIgnoreCase(value, "sec-ch-prefers") != null)
+        if (std.ascii.findIgnoreCase(value, "sec-ch-ua") != null or
+            std.ascii.findIgnoreCase(value, "sec-ch-prefers") != null)
         {
             const key = try arena.dupe(u8, origin);
             try origins.put(arena, key, {});

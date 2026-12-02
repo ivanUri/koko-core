@@ -16,9 +16,7 @@ const PixelBuffer = @import("PixelBuffer.zig").PixelBuffer;
 
 // C interface to stb_image_write
 // Implementation is in vendor/stb_image_write_impl.c
-const c = @cImport({
-    @cInclude("../../../vendor/stb_image_write.h");
-});
+const c = @import("c_stb");
 
 /// Encode a pixel buffer to PNG format.
 /// Returns PNG data as a byte slice allocated with the given allocator.

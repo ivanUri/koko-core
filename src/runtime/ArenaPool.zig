@@ -23,7 +23,7 @@ const ScaleMetrics = @import("ScaleMetrics.zig");
 
 const ArenaPool = @This();
 
-const IS_DEBUG = builtin.mode == .Debug;
+const IS_DEBUG = builtin.optimize == .debug;
 
 pub const BucketSize = enum { tiny, small, medium, large };
 

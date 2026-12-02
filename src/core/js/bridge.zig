@@ -24,7 +24,7 @@ const Caller = @import("../js/Caller.zig");
 const Context = @import("../js/Context.zig");
 const TaggedOpaque = @import("../js/TaggedOpaque.zig");
 
-const IS_DEBUG = @import("builtin").mode == .Debug;
+const IS_DEBUG = @import("builtin").optimize == .debug;
 
 pub fn Builder(comptime T: type) type {
     return struct {
@@ -241,9 +241,9 @@ pub const Function = struct {
         const Session = @import("../browser/Session.zig");
 
         var count: usize = 0;
-        var params = @typeInfo(T).@"fn".params;
+        const params = @typeInfo(T).@"fn".param_types;
         for (params[start..]) |p| { // start at 1, skip self
-            const PT = p.type.?;
+            const PT = p.?;
             if (PT == *Frame or PT == *const Frame) {
                 break;
             }

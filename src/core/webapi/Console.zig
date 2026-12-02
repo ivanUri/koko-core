@@ -17,7 +17,7 @@ const builtin = @import("builtin");
 
 const logger = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;
-const is_debug = builtin.mode == .Debug;
+const is_debug = builtin.optimize == .debug;
 
 const Console = @This();
 

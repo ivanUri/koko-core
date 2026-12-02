@@ -229,7 +229,7 @@ fn parseResponse(allocator: Allocator, stdout: []const u8) !Document {
         try decoder.decode(decoded, b64);
         break :blk decoded;
     };
-    const final_url = try allocator.dupeZ(u8, parsed.finalUrl orelse "");
+    const final_url = try std.fmt.allocPrintSentinel(allocator, "{s}", .{parsed.finalUrl orelse ""}, 0);
     const content_type = try allocator.dupe(u8, parsed.contentType orelse "text/html; charset=UTF-8");
 
     return .{

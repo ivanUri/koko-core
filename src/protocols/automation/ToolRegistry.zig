@@ -186,13 +186,14 @@ pub fn validate(comptime definitions: []const Definition) void {
         }
     }
 
-    inline for (std.meta.fields(Action)) |field| {
-        const action: Action = @enumFromInt(field.value);
+    const action_info = @typeInfo(Action).@"enum";
+    inline for (action_info.field_names, action_info.field_values) |name, value| {
+        const action: Action = @enumFromInt(value);
         var found = false;
         inline for (definitions) |definition| {
             if (definition.action == action) found = true;
         }
-        if (!found) @compileError("canonical automation action is not exposed: " ++ field.name);
+        if (!found) @compileError("canonical automation action is not exposed: " ++ name);
     }
 }
 

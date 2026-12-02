@@ -19,6 +19,7 @@ const Allocator = std.mem.Allocator;
 const ArenaAllocator = std.heap.ArenaAllocator;
 
 const log = @import("../../support/log.zig");
+const repeat = @import("../../support/repeat.zig");
 const assert = @import("../../support/assert.zig").assert;
 const nanoTimestamp = @import("../../support/datetime.zig").nanoTimestamp;
 const Config = @import("../Config.zig");
@@ -433,7 +434,7 @@ pub fn sendJSON(self: *WsConnection, message: anytype, opts: std.json.Stringify.
     var aw = try std.Io.Writer.Allocating.initCapacity(allocator, 512);
 
     // reserve space for the maximum possible header
-    try aw.writer.writeAll(&[_]u8{0} ** 10);
+    try aw.writer.writeAll(&@as([10]u8, @splat(0)));
     try std.json.Stringify.value(message, opts, &aw.writer);
     const framed = fillWebsocketHeader(aw.toArrayList());
     return self.send(framed);
@@ -703,7 +704,7 @@ pub fn upgrade(self: *WsConnection, request: []u8) !void {
         } else if (std.mem.eql(u8, name, "connection")) {
             // find if connection header has upgrade in it, example header:
             // Connection: keep-alive, Upgrade
-            if (std.ascii.indexOfIgnoreCase(value, "upgrade") == null) {
+            if (std.ascii.findIgnoreCase(value, "upgrade") == null) {
                 return error.InvalidConnectionHeader;
             }
             required_headers |= 4;
@@ -913,7 +914,9 @@ const testing = std.testing;
 
 test "mask" {
     var buf: [4000]u8 = undefined;
-    const messages = [_][]const u8{ "1234", "1234" ** 99, "1234" ** 999 };
+    const message_99 = repeat.comptimeRepeat("1234", 99);
+    const message_999 = repeat.comptimeRepeat("1234", 999);
+    const messages = [_][]const u8{ "1234", message_99[0..], message_999[0..] };
     for (messages) |message| {
         // we need the message to be mutable since mask operates in-place
         const payload = buf[0..message.len];

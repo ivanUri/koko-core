@@ -44,7 +44,7 @@ pub fn init(url: [:0]const u8, base_: ?[:0]const u8, exec: *const Execution) !*U
 
     if (url.len == 0) {
         const base = base_ orelse return error.TypeError;
-        const base_z = try arena.dupeZ(u8, base);
+        const base_z = try std.fmt.allocPrintSentinel(arena, "{s}", .{base}, 0);
         if (!U.isValidBaseURL(base_z)) return error.TypeError;
         return exec._factory.create(URL{
             ._raw = base_z,
@@ -62,7 +62,7 @@ pub fn init(url: [:0]const u8, base_: ?[:0]const u8, exec: *const Execution) !*U
         if (url_is_absolute and !U.shouldResolveAgainstBase(url_processed, b)) {
             break :blk "";
         }
-        const base_z = try arena.dupeZ(u8, b);
+        const base_z = try std.fmt.allocPrintSentinel(arena, "{s}", .{b}, 0);
         if (!U.isValidParserBase(base_z)) return error.TypeError;
         break :blk base_z;
     } else blk: {
@@ -295,10 +295,10 @@ pub fn parse(url_: ?[]const u8, base_: ?[]const u8, exec: *const Execution) !?*U
     const arena = exec.arena;
 
     const raw: [:0]const u8 = if (url.len == 0)
-        try arena.dupeZ(u8, base)
+        try std.fmt.allocPrintSentinel(arena, "{s}", .{base}, 0)
     else blk: {
         const base_z: [:0]const u8 = if (base.len > 0)
-            try arena.dupeZ(u8, base)
+            try std.fmt.allocPrintSentinel(arena, "{s}", .{base}, 0)
         else
             "";
         break :blk try resolve(arena, base_z, url, .{ .always_dupe = true });

@@ -515,13 +515,13 @@ fn doReload(cmd: *CDP.Command) !void {
     // we free the old frame's arena. Replaying the same HTTP
     // method on reload matches Chrome's F5 behavior — POST navigations
     // re-submit, GET navigations re-fetch.
-    const reload_url = try cmd.arena.dupeZ(u8, frame.url);
+    const reload_url = try std.fmt.allocPrintSentinel(cmd.arena, "{s}", .{frame.url}, 0);
     const prev_nav = frame._navigated_options;
     const prev_body: ?[]const u8, const prev_header: ?[:0]const u8 = blk: {
         const p = prev_nav orelse break :blk .{ null, null };
         break :blk .{
             if (p.body) |b| try cmd.arena.dupe(u8, b) else null,
-            if (p.header) |h| try cmd.arena.dupeZ(u8, h) else null,
+            if (p.header) |h| try std.fmt.allocPrintSentinel(cmd.arena, "{s}", .{h}, 0) else null,
         };
     };
 

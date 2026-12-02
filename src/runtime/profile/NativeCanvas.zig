@@ -67,8 +67,8 @@ pub fn fillText(
     if (comptime builtin.os.tag != .macos) return error.UnsupportedPlatform;
 
     const parsed = parseFont(font);
-    const family_z = try frame.call_arena.dupeZ(u8, parsed.family);
-    const text_z = try frame.call_arena.dupeZ(u8, text);
+    const family_z = try std.fmt.allocPrintSentinel(frame.call_arena, "{s}", .{parsed.family}, 0);
+    const text_z = try std.fmt.allocPrintSentinel(frame.call_arena, "{s}", .{text}, 0);
 
     const ok = koko_canvas_fill_text(
         buffer.pixels.ptr,
