@@ -35,6 +35,20 @@ pub const Frame = struct {
         return self.internal_frame.challengeReport();
     }
 
+    pub const ChallengeLifecycle = @import("../core/challenge/Lifecycle.zig");
+
+    pub fn challengeLifecycle(self: *const Frame) ChallengeLifecycle.Snapshot {
+        return self.internal_frame.challengeLifecycleSnapshot();
+    }
+
+    pub fn beginManualVerification(self: *Frame, identity: ChallengeLifecycle.Identity, timeout_ms: u32) !ChallengeLifecycle.Snapshot {
+        return self.internal_frame.beginManualVerification(identity, timeout_ms);
+    }
+
+    pub fn endManualVerification(self: *Frame, identity: ChallengeLifecycle.Identity, cancel: bool) !ChallengeLifecycle.Snapshot {
+        return self.internal_frame.endManualVerification(identity, cancel);
+    }
+
     pub fn deinit(self: *Frame) void {
         self.allocator.destroy(self);
     }

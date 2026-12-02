@@ -373,6 +373,7 @@ pub const BUF_SIZE = 1024;
 const Frame = @This();
 const Challenge = @import("../challenge/Detector.zig");
 const ChallengeEngine = @import("../challenge/Engine.zig");
+const ChallengeLifecycle = @import("../challenge/Lifecycle.zig");
 
 /// Document-scoped CSS.registerProperty state. The browsing context owns this
 /// registry so CSS namespace wrappers and computed-style reads observe the
@@ -800,6 +801,7 @@ challenge_detector: Challenge.Detector = .{},
 challenge_document_status: ?u16 = null,
 challenge_document_interstitial: bool = false,
 challenge_navigation_started: bool = false,
+challenge_lifecycle: ChallengeLifecycle.Lifecycle = .{},
 _active_iframe_sandbox: IFrameSandbox.Flags = .{},
 /// True while firing unload/pagehide for this frame (or ancestors). Navigations
 /// started from unload handlers must be ignored (HTML navigating-across-documents).
@@ -3422,6 +3424,26 @@ pub fn challengeReport(self: *const Frame) ChallengeEngine.Report {
     });
 }
 
+fn challengeIdentity(self: *const Frame) ChallengeLifecycle.Identity {
+    return .{ .frameId = self._frame_id, .loaderId = self._loader_id, .epoch = self.realmEpoch() };
+}
+
+fn challengeLifecycleActive(self: *const Frame) bool {
+    return self._realm_state != .dead and self._realm_state != .draining and !self.isGoingAway();
+}
+
+pub fn challengeLifecycleSnapshot(self: *const Frame) ChallengeLifecycle.Snapshot {
+    return self.challenge_lifecycle.snapshot(self.challengeIdentity(), self.challengeReport(), milliTimestamp(.monotonic), self.challengeLifecycleActive());
+}
+
+pub fn beginManualVerification(self: *Frame, expected: ChallengeLifecycle.Identity, timeout_ms: u32) !ChallengeLifecycle.Snapshot {
+    return self.challenge_lifecycle.begin(self.challengeIdentity(), expected, self.challengeReport(), milliTimestamp(.monotonic), timeout_ms, self.challengeLifecycleActive());
+}
+
+pub fn endManualVerification(self: *Frame, expected: ChallengeLifecycle.Identity, cancel: bool) !ChallengeLifecycle.Snapshot {
+    return self.challenge_lifecycle.end(self.challengeIdentity(), expected, self.challengeReport(), milliTimestamp(.monotonic), self.challengeLifecycleActive(), cancel);
+}
+
 pub fn topLevelUrl(self: *const Frame) [:0]const u8 {
     var frame: *const Frame = self;
     while (frame.parent) |parent| {
@@ -3473,6 +3495,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     self.challenge_document_status = null;
     self.challenge_document_interstitial = false;
     self.challenge_navigation_started = true;
+    self.challenge_lifecycle.reset();
     self.challenge_detector.observe(request_url, .navigation);
     self._active_iframe_sandbox = if (self.iframe) |iframe| IFrameSandbox.parse(iframe) else .{};
     if (self.parent) |parent| {

@@ -32,6 +32,8 @@ pub fn processMessage(cmd: *CDP.Command) !void {
         getNodeDetails,
         getStructuredData,
         getChallengeStatus,
+        beginManualVerification,
+        endManualVerification,
         detectForms,
         clickNode,
         fillNode,
@@ -54,6 +56,8 @@ pub fn processMessage(cmd: *CDP.Command) !void {
         .getNodeDetails => return getNodeDetails(cmd),
         .getStructuredData => return getStructuredData(cmd),
         .getChallengeStatus => return getChallengeStatus(cmd),
+        .beginManualVerification => return beginManualVerification(cmd),
+        .endManualVerification => return endManualVerification(cmd),
         .detectForms => return detectForms(cmd),
         .clickNode => return clickNode(cmd),
         .fillNode => return fillNode(cmd),
@@ -198,7 +202,35 @@ fn getStructuredData(cmd: anytype) !void {
 fn getChallengeStatus(cmd: anytype) !void {
     const bc = cmd.browser_context orelse return error.NoBrowserContext;
     const frame = bc.session.currentFrame() orelse return error.FrameNotLoaded;
-    return cmd.sendResult(.{ .challenge = frame.challengeReport() }, .{});
+    return cmd.sendResult(.{ .challenge = frame.challengeReport(), .lifecycle = frame.challengeLifecycleSnapshot() }, .{});
+}
+
+// Host bookkeeping only. Neither command interacts with a page or retries a
+// request. A manual acknowledgement does not establish successful verification.
+const ChallengeIdentity = @import("../../../core/challenge/Lifecycle.zig").Identity;
+
+fn beginManualVerification(cmd: anytype) !void {
+    const Params = struct {
+        identity: ChallengeIdentity,
+        timeoutMs: u32 = 120_000,
+    };
+    const params = (try cmd.params(Params)) orelse return error.InvalidParam;
+    const bc = cmd.browser_context orelse return error.NoBrowserContext;
+    const frame = bc.session.currentFrame() orelse return error.FrameNotLoaded;
+    const snapshot = frame.beginManualVerification(params.identity, params.timeoutMs) catch return error.InvalidParam;
+    return cmd.sendResult(.{ .lifecycle = snapshot }, .{});
+}
+
+fn endManualVerification(cmd: anytype) !void {
+    const Params = struct {
+        identity: ChallengeIdentity,
+        cancel: bool = false,
+    };
+    const params = (try cmd.params(Params)) orelse return error.InvalidParam;
+    const bc = cmd.browser_context orelse return error.NoBrowserContext;
+    const frame = bc.session.currentFrame() orelse return error.FrameNotLoaded;
+    const snapshot = frame.endManualVerification(params.identity, params.cancel) catch return error.InvalidParam;
+    return cmd.sendResult(.{ .lifecycle = snapshot }, .{});
 }
 
 fn detectForms(cmd: anytype) !void {
