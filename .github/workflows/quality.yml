@@ -57,7 +57,11 @@ jobs:
       - name: Resolve V8 ABI cache key
         id: v8-key
         shell: bash
-        run: echo "key=$(bash scripts/ci-v8-cache.sh key)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          key="$(bash scripts/ci-v8-cache.sh key)"
+          test -n "$key"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
       - name: Restore exact V8 archive
         id: v8-cache
         uses: actions/cache/restore@v4
