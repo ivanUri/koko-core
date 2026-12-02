@@ -1189,6 +1189,14 @@ pub fn focus(self: *Element, frame: *Frame) !void {
         return;
     }
 
+    // An inert HTML subtree must not receive programmatic focus.
+    var ancestor: ?*Node = self.asNode();
+    while (ancestor) |node| : (ancestor = node._parent) {
+        if (node.is(Element)) |element| {
+            if (element.getAttributeSafe(comptime .wrap("inert")) != null) return;
+        }
+    }
+
     const FocusEvent = @import("../webapi/event/FocusEvent.zig");
 
     const new_target = self.asEventTarget();
