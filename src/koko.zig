@@ -116,6 +116,18 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     };
 
     var runner = try session.runner(.{});
+    // Track the stage of CLI failures without changing any wait or action
+    // semantics. Do not log user-supplied scripts or selector contents here.
+    const diagnostic_started = @import("support/datetime.zig").milliTimestamp(.monotonic);
+    var diagnostic_stage: []const u8 = "document_wait";
+    errdefer |err| {
+        log.warn(.app, "fetch stage failed", .{
+            .stage = diagnostic_stage,
+            .err = err,
+            .elapsed_ms = @import("support/datetime.zig").milliTimestamp(.monotonic) -| diagnostic_started,
+            .wait_ms = opts.wait_ms,
+        });
+    }
     var progress: ?ProgressSnapshot = if (opts.dump_html_file) |path| .{
         .path = path,
         .dump = opts.dump,
@@ -131,12 +143,14 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     };
     log.debug(.app, "fetch wait start", .{ .url = url, .wait_ms = opts.wait_ms, .wait_until = opts.wait_until });
     const wait_outcome = try runner.waitWithOutcome(.{ .ms = opts.wait_ms, .until = opts.wait_until });
-    log.debug(.app, "fetch lifecycle outcome", .{ .url = url, .outcome = wait_outcome, .until = opts.wait_until });
+    log.info(.app, "fetch lifecycle outcome", .{ .outcome = wait_outcome, .until = opts.wait_until });
+    diagnostic_stage = "background_observation";
     if (opts.observe_ms > 0) {
         log.debug(.app, "fetch background observe start", .{ .url = url, .observe_ms = opts.observe_ms });
         try runner.pumpFor(opts.observe_ms);
         log.debug(.app, "fetch background observe done", .{ .url = url });
     }
+    diagnostic_stage = "lazy_expansion";
     if (opts.expand_lazy) {
         log.debug(.app, "fetch expand lazy start", .{ .url = url, .max_scrolls = opts.max_scrolls, .settle_ms = opts.scroll_settle_ms });
         try runner.expandLazy(.{
@@ -145,25 +159,32 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         });
         log.debug(.app, "fetch expand lazy done", .{ .url = url });
     }
+    diagnostic_stage = "active_document";
     const active_frame = session.currentFrame() orelse return error.SessionNotAvailable;
     log.debug(.app, "fetch wait done", .{ .url = url, .frame_url = active_frame.url });
+    diagnostic_stage = "selector_wait";
     if (opts.wait_selector) |selector| {
         log.debug(.app, "fetch wait selector start", .{ .url = url, .selector = selector, .wait_ms = opts.wait_ms });
         _ = try runner.waitForSelector(selector, opts.wait_ms);
         log.debug(.app, "fetch wait selector done", .{ .url = url, .selector = selector });
     }
+    diagnostic_stage = "deep_selector_wait";
     if (opts.wait_selector_deep) |selector| {
         _ = try runner.waitForSelectorDeep(selector, opts.wait_ms);
     }
+    diagnostic_stage = "deep_action_lookup";
     if (opts.click_selector_deep) |selector| {
         const handle = try runner.waitForSelectorDeep(selector, opts.wait_ms);
         const root_frame = session.currentFrame() orelse return error.SessionNotAvailable;
+        diagnostic_stage = "deep_action";
         try ActionResolver.click(root_frame, handle, .{ .scope = .same_origin_frames });
         log.info(.app, "fetch core selector action", .{ .frame_id = handle.frame_id, .node_id = handle.node_id });
     }
+    diagnostic_stage = "action_lookup";
     if (opts.click_selector) |selector| {
         log.debug(.app, "fetch click start", .{ .url = url, .selector = selector });
         const el = try runner.waitForSelector(selector, opts.wait_ms);
+        diagnostic_stage = "action";
         try el.scrollIntoViewIfNeeded(true, active_frame);
         const rect = el.getBoundingClientRect(active_frame);
         const x = rect.getLeft() + @as(f64, @floatFromInt(opts.click_offset_x));
@@ -180,16 +201,19 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         try active_frame.triggerMouseClick(x, y);
         log.debug(.app, "fetch click done", .{ .url = url, .selector = selector });
     }
+    diagnostic_stage = "action_settle";
     if (opts.click_selector != null or opts.click_selector_deep != null) {
         log.debug(.app, "fetch post action settle", .{ .ms = opts.action_settle_ms });
         try runner.settleAfterAction(opts.action_settle_ms);
     }
+    diagnostic_stage = "script_wait";
     if (opts.wait_script) |script| {
         log.debug(.app, "fetch wait script start", .{ .url = url, .wait_ms = opts.wait_ms });
         try runner.waitForScript(script, opts.wait_ms);
         log.debug(.app, "fetch wait script done", .{ .url = url });
     }
 
+    diagnostic_stage = "snapshot_export";
     if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
 
     // Snapshot browser-owned storage after all requested waits/actions have

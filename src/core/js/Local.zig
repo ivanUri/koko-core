@@ -256,6 +256,7 @@ fn compileClassic(self: *const Local, src: []const u8, name: ?[]const u8, cache_
                     .name = name orelse "anonymous",
                     .exception = caught.exception,
                     .line = caught.line,
+                    .phase = "compile",
                 });
                 self.emitScriptRuntimeError(name, caught);
             }
@@ -295,7 +296,19 @@ fn compileClassic(self: *const Local, src: []const u8, name: ?[]const u8, cache_
                         .name = name orelse "anonymous",
                         .exception = caught.exception,
                         .line = caught.line,
+                        .phase = "execute",
+                        .frame_id = self.ctx.global.frame._frame_id,
+                        .loader_id = self.ctx.global.frame._loader_id,
+                        .realm_epoch = self.ctx.global.frame.realmEpoch(),
                     });
+                    // Stack traces can contain application data. Keep them at
+                    // debug level, and cap the log size without changing JS.
+                    if (caught.stack) |stack| {
+                        log.debug(.frame, "Script exception stack", .{
+                            .frame_id = self.ctx.global.frame._frame_id,
+                            .stack = stack[0..@min(stack.len, 4096)],
+                        });
+                    }
                     self.emitScriptRuntimeError(name, caught);
                 }
             }
