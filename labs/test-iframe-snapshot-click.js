@@ -5,226 +5,85 @@ const http = require('node:http');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { randomBytes } = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
-const runId = randomBytes(12).toString('hex');
-const started = Date.now();
+const expected = 'Đã nhận click trong iframe (lab; chưa xác minh CAPTCHA)';
 
-// Disk-backed offline snapshot diagnostics. No automated widget interaction.
-// For native click regressions on ordinary HTML, run test-iframe-integration.js.
-// ==================== CONFIG ====================
-
-const CONFIG = {
-  bin: 'zig-out/bin/koko',
-  page: '/iframe-click.html',
-  waitMs: 10000,
-  terminateMs: 30000,
-  processTimeoutMs: 45000,
-};
-
-// =================================================
-
-const routes = new Map([
-  ['/iframe-click.html', 'iframe-click.html'],
-  ['/iframe.html', 'iframe.html'],
-  ['/app.css', 'app.css'],
-]);
-
-function check(condition, message) {
-  if (!condition) throw new Error(message);
-}
-
-function log(stage, data) {
-  console.log(
-    `[${stage} +${Date.now() - started}ms]`,
-    JSON.stringify(data)
-  );
-}
-
-const requests = new Map();
 const server = http.createServer((req, res) => {
-  const file = routes.get(req.url);
-
-  if (req.method !== 'GET' || !file) {
-    res.writeHead(404);
-    return res.end();
-  }
+  const file = req.url === '/iframe-click.html' ? 'iframe-click.html'
+    : req.url === '/recaptcha.html' ? 'recaptcha.html'
+      : req.url === '/iframe.html' ? 'iframe.html'
+        : req.url === '/app.css' ? 'app.css' : null;
+  if (req.method !== 'GET' || !file) return res.writeHead(404).end();
 
   try {
-    const body = fs.readFileSync(
-      path.join(root, 'labs', file)
-    );
-
+    const body = fs.readFileSync(path.join(root, 'labs', file));
     res.writeHead(200, {
-      'Content-Type': file.endsWith('.css')
-        ? 'text/css; charset=utf-8'
-        : 'text/html; charset=utf-8',
+      'Content-Type': file.endsWith('.js') ? 'application/javascript; charset=utf-8'
+        : file.endsWith('.css') ? 'text/css; charset=utf-8'
+          : 'text/html; charset=utf-8',
       'Content-Length': body.length,
       'Cache-Control': 'no-store',
-      'Content-Security-Policy':
-        "default-src 'self' data:; " +
-        "script-src 'self' 'unsafe-inline'; " +
-        "style-src 'self' 'unsafe-inline' data:; " +
-        "frame-src 'self'; " +
-        "connect-src 'none'; " +
-        "form-action 'none'",
     });
-
-    requests.set(req.url, (requests.get(req.url) || 0) + 1);
-    log('fixture.served', { route: req.url, file, bytes: body.length });
     res.end(body);
-
-  } catch (error) {
-    log('server.error', {
-      file,
-      message: error.message,
-    });
-
-    res.writeHead(500);
-    res.end();
+  } catch {
+    res.writeHead(500).end();
   }
 });
 
-function listen() {
-  return new Promise((resolve, reject) => {
-    server.once('error', reject);
+const listen = () => new Promise((resolve, reject) => {
+  server.once('error', reject);
+  server.listen(0, '127.0.0.1', () => resolve(server.address().port));
+});
 
-    server.listen(0, '127.0.0.1', () => {
-      resolve(server.address().port);
-    });
-  });
-}
+const run = (bin, args) => new Promise((resolve, reject) => {
+  const child = spawn(bin, args, { cwd: root, stdio: 'inherit' });
+  child.once('error', reject);
+  child.once('close', (code, signal) => resolve({ code, signal }));
+});
 
-function runCore(bin, command) {
-  return new Promise((resolve, reject) => {
-    log('core.spawn', { bin, command });
-
-    const proc = spawn(bin, command, {
-      cwd: root,
-      stdio: ['ignore', 'inherit', 'inherit'],
-    });
-
-    let timedOut = false;
-
-    const timer = setTimeout(() => {
-      timedOut = true;
-      proc.kill('SIGKILL');
-    }, CONFIG.processTimeoutMs);
-
-    proc.once('error', error => {
-      clearTimeout(timer);
-      reject(error);
-    });
-
-    proc.once('close', (code, signal) => {
-      clearTimeout(timer);
-
-      resolve({
-        code,
-        signal,
-        timedOut,
-      });
-    });
-  });
+async function exportRecaptcha(bin, port) {
+  const dump = path.join(root, 'artifacts', 'recaptcha-export-' + Date.now(), 'final.html');
+  fs.mkdirSync(path.dirname(dump), { recursive: true });
+  const result = await run(bin, [
+    'fetch', '--wait-until', 'load', '--wait-ms', '10000',
+    '--click-selector-deep', '#rc-anchor-container',
+    '--frame-srcdoc',
+    '--dump-html-file', dump, '--terminate-ms', '30000',
+    `http://127.0.0.1:${port}/recaptcha.html`,
+  ]);
+  if (result.code !== 0 || result.signal) throw new Error('reCAPTCHA export failed');
+  console.log(JSON.stringify({ result: 'RECAPTCHA_EXPORT_COMPLETED', finalHtml: dump }));
 }
 
 async function main() {
-  const bin = path.resolve(root, process.env.KOKO_BIN || CONFIG.bin);
-  for (const file of routes.values()) {
-    check(fs.statSync(path.join(root, 'labs', file)).isFile(), 'Invalid fixture: ' + file);
-  }
+  const bin = path.resolve(root, process.env.KOKO_BIN || 'zig-out/bin/koko');
+  if (!fs.existsSync(bin)) throw new Error('Core executable missing: ' + bin);
 
-  check(
-    fs.existsSync(bin),
-    'Core executable missing: ' + bin
-  );
-
-  const dir = path.join(
-    root,
-    'artifacts',
-    'iframe-snapshot-click-' + runId
-  );
-
-  fs.mkdirSync(dir, { recursive: true });
-
-  const dump = path.join(dir, 'final.html');
+  const dump = path.join(root, 'artifacts', 'iframe-snapshot-click-' + Date.now(), 'final.html');
+  fs.mkdirSync(path.dirname(dump), { recursive: true });
 
   try {
     const port = await listen();
-
-    const url =
-      `http://127.0.0.1:${port}${CONFIG.page}`;
-
-    log('test.start', {
-      url,
-      scope: 'disk-backed-snapshot-diagnostics',
-    });
-
-    const exit = await runCore(bin, [
-      'fetch',
-
-      '--wait-until', 'load',
-      '--wait-ms', String(CONFIG.waitMs),
-
-      '--frame-srcdoc',
-      '--strip-mode', 'js',
-
-      '--dump-html-file', dump,
-      '--terminate-ms', String(CONFIG.terminateMs),
-
-      url,
+    if (process.argv.includes('--recaptcha-export')) return await exportRecaptcha(bin, port);
+    const result = await run(bin, [
+      'fetch', '--wait-until', 'load', '--wait-ms', '10000',
+      '--click-selector-deep', '#rc-anchor-container',
+      '--frame-srcdoc', '--strip-mode', 'js',
+      '--dump-html-file', dump, '--terminate-ms', '30000',
+      `http://127.0.0.1:${port}/iframe-click.html`,
     ]);
+    if (result.code !== 0 || result.signal) throw new Error('Core fetch failed');
 
-    log('core.exit', exit);
-
-    check(
-      exit.code === 0 &&
-      !exit.signal &&
-      !exit.timedOut,
-      'Core snapshot export failed'
-    );
-
-    check(
-      fs.existsSync(dump),
-      'Missing Core HTML export'
-    );
-
-    check(requests.has('/iframe-click.html'), 'Parent fixture not served');
-    check(requests.has('/iframe.html'), 'Child fixture not served');
     const html = fs.readFileSync(dump, 'utf8');
-    check(html.trim().length > 0, 'Empty Core HTML export');
-    log('summary', {
-      result: 'EXPORT_COMPLETED',
-      scope: 'disk-backed-snapshot-diagnostics',
-      clickTested: false,
-      requests: Object.fromEntries(requests),
-      finalHtml: dump,
-      bytes: Buffer.byteLength(html),
-    });
-
-  } catch (error) {
-    log('summary', {
-      result: 'FAIL',
-      reason: error.message,
-      finalHtml: fs.existsSync(dump) ? dump : null,
-    });
-
-    process.exitCode = 1;
-
+    if (!html.includes(expected)) throw new Error('Expected iframe click text is missing');
+    console.log(JSON.stringify({ result: 'PASS', finalHtml: dump, expected }));
   } finally {
-    server.closeAllConnections?.();
-
-    if (server.listening) await new Promise(resolve => {
-      server.close(resolve);
-    });
+    if (server.listening) await new Promise(resolve => server.close(resolve));
   }
 }
 
 main().catch(error => {
-  log('error', {
-    message: error.message,
-  });
-
+  console.error(JSON.stringify({ result: 'FAIL', reason: error.message }));
   process.exitCode = 1;
 });
