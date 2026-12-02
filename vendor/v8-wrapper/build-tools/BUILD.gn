@@ -10,9 +10,11 @@ static_library("c_v8") {
     "//:v8",
     "//:v8_libbase",
     "//:v8_libplatform",
-    # Internal V8 headers now include wasm-value.h -> fp16.h.
-    # The upstream target exports src/include via public_configs.
-    "//third_party/fp16:fp16",
+    # The bridge consumes private V8 headers (api.h, debug-interface.h).
+    # In V8 15.8 this target exports FP16, SIMDUTF, ICU and other
+    # internal-header dependencies through its public_deps.
+    "//:v8_internal_headers",
+    "//:v8_abseil",
   ]
   configs -= [
     "//build/config/compiler:default_init_stack_vars",
