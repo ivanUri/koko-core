@@ -915,7 +915,7 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
             return try obj.persist();
         },
 
-        js.Promise.Global, js.Promise.Temp => {
+        js.Promise, js.Promise.Global, js.Promise.Temp => {
             if (!js_val.isPromise()) {
                 return null;
             }
@@ -924,6 +924,7 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
                 .handle = @ptrCast(js_val.handle),
             };
             return switch (T) {
+                js.Promise => js_promise,
                 js.Promise.Temp => try js_promise.temp(),
                 js.Promise.Global => try js_promise.persist(),
                 else => unreachable,

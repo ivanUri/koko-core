@@ -448,7 +448,7 @@ pub fn getDraggable(self: *HtmlElement) bool {
     }
     return switch (element.getTag()) {
         .img => true,
-        .a => element.hasAttributeSafe(.wrap("href")),
+        .anchor => element.hasAttributeSafe(.wrap("href")),
         else => false,
     };
 }
