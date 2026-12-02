@@ -176,6 +176,10 @@ pub fn callPullIfNeeded(self: *ReadableStream) !void {
     }
 
     self._pulling = true;
+    errdefer {
+        self._pulling = false;
+        self._pull_again = false;
+    }
 
     const exec = self._execution;
     if (comptime IS_DEBUG) {
@@ -221,9 +225,15 @@ fn shouldCallPull(self: *const ReadableStream) bool {
     return desired_size > 0;
 }
 
+pub fn cancelUnlocked(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution) !js.Promise {
+    if (self.getLocked()) return exec.context.local.?.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+    return self.cancel(reason, exec);
+}
+
 pub fn cancel(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
 
+    if (self._state == .errored) return local.rejectPromise(.{ .type_error = "Stream errored" });
     if (self._state != .readable) {
         if (self._cancel) |c| {
             if (c.resolver) |r| {
@@ -268,6 +278,7 @@ pub fn cancel(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution
         local.toLocal(r).resolve("stream cancelled", result);
     }
     self._controller._pending_reads.clearRetainingCapacity();
+    self.notifyClosed(exec);
     resolver.resolve("ReadableStream.cancel", {});
     return resolver.promise();
 }
@@ -409,7 +420,7 @@ pub const JsApi = struct {
     };
 
     pub const constructor = bridge.constructor(ReadableStream.init, .{});
-    pub const cancel = bridge.function(ReadableStream.cancel, .{});
+    pub const cancel = bridge.function(ReadableStream.cancelUnlocked, .{});
     pub const getReader = bridge.function(ReadableStream.getReader, .{});
     pub const pipeThrough = bridge.function(ReadableStream.pipeThrough, .{});
     pub const pipeTo = bridge.function(ReadableStream.pipeTo, .{});
@@ -455,4 +466,8 @@ pub const AsyncIterator = struct {
 const testing = @import("../../../testing/testing.zig");
 test "WebApi: ReadableStream" {
     try testing.htmlRunner("streams/readable_stream.html", .{});
+}
+
+test "WebApi: SPA network contracts" {
+    try testing.htmlRunner("regression/spa_network_contracts.html", .{});
 }

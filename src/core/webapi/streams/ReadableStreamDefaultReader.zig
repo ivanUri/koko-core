@@ -102,8 +102,8 @@ pub fn cancel(self: *ReadableStreamDefaultReader, reason_: ?[]const u8, exec: *c
         return exec.context.local.?.rejectPromise(.{ .type_error = "Reader has been released" });
     };
 
-    self.releaseLock();
-
+    // Cancelling a reader does not release its lock. The stream remains
+    // locked until releaseLock() is explicitly called.
     return stream.cancel(reason_, exec);
 }
 

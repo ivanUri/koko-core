@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  const check = (ok, label) => { if (!ok) throw Error(label); };
+  check(new URLSearchParams(123).toString() === "123=", "primitive init");
+  check(new URLSearchParams(null).toString() === "null=", "null init");
+  check(new URLSearchParams(undefined).toString() === "", "undefined init");
+  const params = new URLSearchParams([[1, false], ["k", 42]]);
+  check(params.get("1") === "false" && params.get("k") === "42", "sequence conversion");
+  let rejected = false;
+  try { AbortSignal.any([AbortSignal.abort("first"), {}]); } catch (e) { rejected = e.name === "TypeError"; }
+  check(rejected, "convert all signals");
+  const first = new AbortController();
+  const second = new AbortController();
+  const composite = AbortSignal.any([first.signal, second.signal]);
+  second.abort("done");
+  check(composite.aborted && composite.reason === "done", "abort propagation");
+  let cancelCount = 0;
+  const stream = new ReadableStream({cancel() { cancelCount++; }});
+  const reader = stream.getReader();
+  const closed = reader.closed;
+  let lockedReject = false;
+  try { await stream.cancel(); } catch (e) { lockedReject = e.name === "TypeError"; }
+  check(lockedReject && cancelCount === 0, "public cancel locked");
+  await reader.cancel();
+  await closed;
+  check(stream.locked && cancelCount === 1, "reader cancellation retains lock");
+  check((await reader.read()).done, "read after cancel");
+  reader.releaseLock();
+  check(!stream.locked, "explicit release");
+  document.body.id = "pass";
+})().catch(e => { document.body.textContent = String(e); document.body.id = "fail"; });
+</script>

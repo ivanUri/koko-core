@@ -69,10 +69,10 @@ pub fn init(init_val: ?js.Value, exec: *const Execution) !*URLSearchParams {
             // normalizer is null, so frame won't be used
             break :blk try KeyValueList.fromJsObject(arena, obj, null, exec.buf);
         }
-        if (js_val.isString()) |js_str| {
-            break :blk try paramsFromString(arena, try js_str.toSliceWithAlloc(arena), exec.buf, .from_string);
-        }
-        return error.InvalidArgument;
+        if (js_val.isUndefined()) break :blk .empty;
+        if (js_val.isSymbol()) return error.TypeError;
+        // Non-object arguments select the USVString arm of the IDL union.
+        break :blk try paramsFromString(arena, try js_val.toStringSliceWithAlloc(arena), exec.buf, .from_string);
     } else .empty;
 
     return exec._factory.create(URLSearchParams{
@@ -242,8 +242,10 @@ fn getBySymbol(obj: js.Object, local: *const js.Local, symbol: *const js.v8.Symb
 fn hasIterator(obj: js.Object, exec: *const Execution) !bool {
     const local = exec.context.local orelse return false;
     const iterator_sym = js.v8.v8__Symbol__GetIterator(local.isolate.handle).?;
-    const val = getBySymbol(obj, local, iterator_sym) catch return false;
-    return val.isFunction();
+    const val = try getBySymbol(obj, local, iterator_sym);
+    if (val.isNullOrUndefined()) return false;
+    if (!val.isFunction()) return error.TypeError;
+    return true;
 }
 
 fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Execution) !KeyValueList {
@@ -253,12 +255,14 @@ fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Executi
     if (!iter_method.isFunction()) return error.InvalidArgument;
 
     const iter_fn = js.Function{ .local = local, .handle = @ptrCast(iter_method.handle) };
-    const iter_val = try iter_fn.callWithThis(js.Value, obj, .{});
+    const iter_val = try iter_fn.callWithThisRethrow(js.Value, obj, .{});
+    if (!iter_val.isObject()) return error.TypeError;
     const iter_obj = iter_val.toObject();
 
     var params = KeyValueList.init();
     while (true) {
         const step = try iter_obj.callMethod(js.Value, "next", .{});
+        if (!step.isObject()) return error.TypeError;
         const step_obj = step.toObject();
         const done_val = try step_obj.get("done");
         if (done_val.isTrue()) break;
@@ -271,7 +275,7 @@ fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Executi
 
         const name_val = try pair.get(0);
         const val_val = try pair.get(1);
-        if (name_val.isString() == null or val_val.isString() == null) return error.TypeError;
+        if (name_val.isSymbol() or val_val.isSymbol()) return error.TypeError;
 
         try params.append(allocator, try (try name_val.toString()).toSliceWithAlloc(allocator), try (try val_val.toString()).toSliceWithAlloc(allocator));
     }
@@ -300,7 +304,7 @@ fn paramsFromArray(allocator: Allocator, array: js.Array) !KeyValueList {
 
         const name_val = try as_array.get(0);
         const value_val = try as_array.get(1);
-        if (name_val.isString() == null or value_val.isString() == null) return error.TypeError;
+        if (name_val.isSymbol() or value_val.isSymbol()) return error.TypeError;
 
         params._entries.appendAssumeCapacity(.{
             .name = try name_val.toSSOWithAlloc(allocator),

@@ -358,29 +358,30 @@ pub fn createAborted(reason: ?js.Value, exec: *const Execution) !*AbortSignal {
 
 pub fn createAny(signals_val: js.Value.Temp, exec: *const Execution) !*AbortSignal {
     const local = exec.context.local.?;
-    const composite = try init(exec);
-    composite._dependent = true;
-
     const val = signals_val.local(local);
     if (!val.isArray()) return error.TypeError;
     const arr = val.toArray();
     const len = arr.len();
 
-    var seen: std.AutoHashMapUnmanaged(usize, void) = .{};
-    var linked_sources: std.AutoHashMapUnmanaged(usize, void) = .{};
-    var i: usize = 0;
-    while (i < len) : (i += 1) {
+    // Convert every sequence element before creating links or considering
+    // aborted sources. An invalid later element must still throw TypeError.
+    const sources = try exec.call_arena.alloc(*AbortSignal, len);
+    for (sources, 0..) |*slot, i| {
         const item = try arr.get(@intCast(i));
-        const source = try local.jsValueToZig(*AbortSignal, item);
-        const key = @intFromPtr(source);
-        if (seen.contains(key)) continue;
-        try seen.put(exec.arena, key, {});
+        slot.* = local.jsValueToZig(*AbortSignal, item) catch return error.TypeError;
+    }
 
+    const composite = try init(exec);
+    composite._dependent = true;
+    for (sources) |source| {
         if (source._aborted) {
             try composite.abortWithReason(try copyReason(source._reason, exec), exec);
             return composite;
         }
+    }
 
+    var linked_sources: std.AutoHashMapUnmanaged(usize, void) = .{};
+    for (sources) |source| {
         try linkToSourceSignals(composite, source, exec, &linked_sources);
     }
 
