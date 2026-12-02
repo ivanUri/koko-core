@@ -439,6 +439,37 @@ pub fn lookupNamespaceURIForElement(self: *Element, prefix: ?[]const u8, frame: 
     return parent.lookupNamespaceURIForElement(prefix, frame);
 }
 
+/// DOM namespace prefix lookup. Only return prefixes that still resolve
+/// to the requested namespace at this element (shadowed declarations must
+/// not leak from ancestors).
+pub fn lookupPrefixForElement(self: *Element, namespace: []const u8, frame: *Frame) ?[]const u8 {
+    if (self.getNamespaceUri(frame)) |own_namespace| {
+        if (std.mem.eql(u8, own_namespace, namespace)) {
+            if (self._prefix()) |prefix| {
+                if (self.lookupNamespaceURIForElement(prefix, frame)) |resolved| {
+                    if (std.mem.eql(u8, resolved, namespace)) return prefix;
+                }
+            }
+        }
+    }
+
+    if (self._attributes) |attributes| {
+        var iterator = attributes.iterator();
+        while (iterator.next()) |attr| {
+            const name = attr._name.str();
+            if (!std.mem.startsWith(u8, name, "xmlns:") or name.len <= "xmlns:".len) continue;
+            if (!std.mem.eql(u8, attr._value.str(), namespace)) continue;
+            const prefix = name["xmlns:".len..];
+            if (self.lookupNamespaceURIForElement(prefix, frame)) |resolved| {
+                if (std.mem.eql(u8, resolved, namespace)) return prefix;
+            }
+        }
+    }
+
+    const parent = self.asNode().parentElement() orelse return null;
+    return parent.lookupPrefixForElement(namespace, frame);
+}
+
 fn _prefix(self: *const Element) ?[]const u8 {
     const name = self.getTagNameLower();
     if (std.mem.indexOfPos(u8, name, 0, ":")) |pos| {
