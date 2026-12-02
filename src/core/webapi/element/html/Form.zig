@@ -27,6 +27,7 @@ pub const TextArea = @import("TextArea.zig");
 
 const Form = @This();
 _proto: *HtmlElement,
+_resetting: bool = false,
 
 pub fn asHtmlElement(self: *Form) *HtmlElement {
     return self._proto;
@@ -117,6 +118,30 @@ pub fn setAcceptCharset(self: *Form, value: []const u8, frame: *Frame) !void {
 pub fn getLength(self: *Form, frame: *Frame) !u32 {
     const elements = try self.getElements(frame);
     return elements.length(frame);
+}
+
+pub fn reset(self: *Form, frame: *Frame) !void {
+    if (self._resetting) return;
+    self._resetting = true;
+    defer self._resetting = false;
+
+    const Event = @import("../../Event.zig");
+    const event = try Event.initTrusted(comptime .wrap("reset"), .{ .bubbles = true, .cancelable = true }, frame._page);
+    event.acquireRef();
+    defer _ = event.releaseRef(frame._page);
+    try frame._event_manager.dispatch(self.asElement().asEventTarget(), event);
+    if (event._prevent_default) return;
+
+    var iter = self.iterator(frame);
+    while (iter.next()) |element| {
+        if (element.is(Input)) |input| {
+            try input.resetState(frame);
+        } else if (element.is(TextArea)) |area| {
+            area.resetState(frame);
+        } else if (element.is(Select)) |select| {
+            select.resetState(frame);
+        }
+    }
 }
 
 pub fn submit(self: *Form, frame: *Frame) !void {
@@ -216,6 +241,7 @@ pub const JsApi = struct {
     pub const elements = bridge.accessor(Form.getElements, null, .{});
     pub const length = bridge.accessor(Form.getLength, null, .{});
     pub const submit = bridge.function(Form.submit, .{});
+    pub const reset = bridge.function(Form.reset, .{});
     pub const requestSubmit = bridge.function(Form.requestSubmit, .{ .dom_exception = true });
     pub const checkValidity = bridge.function(Form.checkValidity, .{});
     pub const reportValidity = bridge.function(Form.reportValidity, .{});
@@ -225,4 +251,8 @@ const testing = @import("../../../../testing/testing.zig");
 test "WebApi: HTML.Form" {
     try testing.htmlRunner("element/html/form.html", .{});
     try testing.htmlRunner("element/html/form-validity.html", .{});
+}
+
+test "WebApi: SPA form control contracts" {
+    try testing.htmlRunner("regression/spa_form_controls.html", .{});
 }

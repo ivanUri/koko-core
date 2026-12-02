@@ -91,6 +91,14 @@ pub fn setValue(self: *TextArea, value: []const u8, frame: *Frame) !void {
     self._value = owned;
 }
 
+pub fn resetState(self: *TextArea, frame: *Frame) void {
+    self._value = null;
+    self._selection_start = 0;
+    self._selection_end = 0;
+    self._selection_direction = .none;
+    frame.domChanged();
+}
+
 pub fn getDefaultValue(self: *const TextArea) []const u8 {
     const node = self.asConstNode();
     if (node.firstChild()) |child| {

@@ -176,6 +176,17 @@ pub fn setValue(self: *Input, value: []const u8, frame: *Frame) !void {
     }
 }
 
+pub fn resetState(self: *Input, frame: *Frame) !void {
+    self._value = if (self._default_value) |value| try self.sanitizeValue(true, value, frame) else null;
+    self._checked = self._default_checked;
+    self._checked_dirty = false;
+    self._files = null;
+    self._selection_start = 0;
+    self._selection_end = 0;
+    self._selection_direction = .none;
+    frame.domChanged();
+}
+
 pub fn getDefaultValue(self: *const Input) []const u8 {
     return self._default_value orelse "";
 }

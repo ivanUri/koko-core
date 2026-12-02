@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+  const form = document.createElement("form");
+  form.innerHTML = '<input name="x" value="original"><input type="checkbox" checked><textarea>initial</textarea><select><option value="a">A</option><option value="b" selected>B</option></select>';
+  document.body.append(form);
+  const input = form.querySelector('input[name=x]'), cb = form.querySelector('[type=checkbox]'), area = form.querySelector('textarea'), select = form.querySelector('select');
+  input.value = "edited"; cb.checked = false; area.value = "edited"; select.value = "a";
+  form.addEventListener("reset", e => e.preventDefault(), {once:true});
+  form.reset();
+  check(input.value === "edited" && !cb.checked && area.value === "edited", "prevent reset");
+  form.reset();
+  check(input.value === "original" && cb.checked && area.value === "initial" && select.value === "b", "form defaults");
+  const opt = document.createElement("option"); opt.id="new-option"; opt.value="c"; opt.textContent="C";
+  select.add(opt, 1);
+  check(select.item(1) === opt && select.namedItem("new-option") === opt, "option add / lookup");
+  select.remove(1);
+  check(select.item(1) !== opt, "option remove");
+  select.value = "missing";
+  check(select.value === "" && select.selectedIndex === -1, "unmatched selection");
+  document.body.id = "pass";
+} catch(e) { document.body.textContent = String(e); document.body.id = "fail"; }
+</script>

@@ -58,6 +58,7 @@ pub fn effectiveOption(self: *const Select) ?*Option {
         if (option.getSelected()) return option;
         if (first_option == null) first_option = option;
     }
+    if (self._selected_index_set or self.getMultiple()) return null;
     return first_option;
 }
 
@@ -71,12 +72,17 @@ pub fn getValue(self: *Select, frame: *Frame) []const u8 {
 pub fn setValue(self: *Select, value: []const u8, frame: *Frame) !void {
     // Find option with matching value and select it
     // Note: This updates the current state (_selected), not the default state (attribute)
-    // Setting value always deselects all others, even for multiple selects
-    var iter = self.asNode().childrenIterator();
+    // Setting value selects the first match and deselects every other option.
+    self._selected_index_set = true;
+    var found = false;
+    var iter = self.optionIterator(frame);
     while (iter.next()) |child| {
         const option = child.is(Option) orelse continue;
-        option._selected = std.mem.eql(u8, option.getValue(frame), value);
+        const selected = !found and std.mem.eql(u8, option.getValue(frame), value);
+        option._selected = selected;
+        if (selected) found = true;
     }
+    frame.domChanged();
 }
 
 pub fn getSelectedIndex(self: *Select) i32 {
@@ -192,9 +198,59 @@ pub fn setRequired(self: *Select, required: bool, frame: *Frame) !void {
     }
 }
 
+pub fn item(self: *Select, index: u32, frame: *Frame) !?*Element {
+    return (try self.getOptions(frame)).getAtIndex(index, frame);
+}
+
+pub fn namedItem(self: *Select, name: []const u8, frame: *Frame) !?*Element {
+    return (try self.getOptions(frame)).getByName(name, frame);
+}
+
+const OptionBefore = union(enum) {
+    element: *Element,
+    index: i32,
+};
+
+pub fn add(self: *Select, element: *Element, before: ?OptionBefore, frame: *Frame) !void {
+    if (element.is(Option) == null and element.is(HtmlElement.OptGroup) == null) return error.TypeError;
+    const reference: ?*Element = if (before) |b| switch (b) {
+        .element => |el| el,
+        .index => |index| if (index >= 0) try self.item(@intCast(index), frame) else null,
+    } else null;
+    const parent = if (reference) |el| blk: {
+        var ancestor = el.asNode().parentNode();
+        while (ancestor) |node| : (ancestor = node.parentNode()) {
+            if (node == self.asNode()) break :blk el.asNode().parentNode().?;
+        }
+        return error.NotFound;
+    } else self.asNode();
+    _ = try parent.insertBefore(element.asNode(), if (reference) |el| el.asNode() else null, frame);
+}
+
+pub fn remove(self: *Select, index: ?i32, frame: *Frame) !void {
+    if (index) |i| {
+        if (i < 0) return;
+        if (try self.item(@intCast(i), frame)) |el| el.remove(frame);
+    } else self.asElement().remove(frame);
+}
+
+pub fn resetState(self: *Select, frame: *Frame) void {
+    self._selected_index_set = false;
+    var iter = self.optionIterator(frame);
+    while (iter.next()) |el| {
+        const option = el.is(Option) orelse continue;
+        option._selected = option._default_selected;
+    }
+    frame.domChanged();
+}
+
+fn optionIterator(self: *Select, frame: *Frame) collections.NodeLive(.tag) {
+    return collections.NodeLive(.tag).init(self.asNode(), .option, frame);
+}
+
 pub fn getOptions(self: *Select, frame: *Frame) !*collections.HTMLOptionsCollection {
-    // For options, we use the child_tag mode to filter only <option> elements
-    const node_live = collections.NodeLive(.child_tag).init(self.asNode(), .option, frame);
+    // Include options nested in optgroup elements.
+    const node_live = self.optionIterator(frame);
     const html_collection = try node_live.runtimeGenericWrap(frame);
 
     // Create and return HTMLOptionsCollection
@@ -324,7 +380,11 @@ pub const JsApi = struct {
     pub const disabled = bridge.accessor(Select.getDisabled, Select.setDisabled, .{});
     pub const name = bridge.accessor(Select.getName, Select.setName, .{});
     pub const required = bridge.accessor(Select.getRequired, Select.setRequired, .{});
-    pub const options = bridge.accessor(Select.getOptions, null, .{});
+    pub const options = bridge.accessor(Select.getOptions, null, .{ .cache = .{ .private = "options" } });
+    pub const item = bridge.function(Select.item, .{});
+    pub const namedItem = bridge.function(Select.namedItem, .{});
+    pub const add = bridge.function(Select.add, .{ .dom_exception = true });
+    pub const remove = bridge.function(Select.remove, .{ .dom_exception = true });
     pub const selectedOptions = bridge.accessor(Select.getSelectedOptions, null, .{});
     pub const form = bridge.accessor(Select.getForm, null, .{});
     pub const size = bridge.accessor(Select.getSize, Select.setSize, .{});
