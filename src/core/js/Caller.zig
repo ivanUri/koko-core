@@ -555,8 +555,9 @@ fn handleIndexedReturn(comptime T: type, comptime F: type, comptime with_value: 
 }
 
 fn isInErrorSet(err: anyerror, comptime T: type) bool {
-    inline for (@typeInfo(T).error_set.?) |e| {
-        if (err == @field(anyerror, e.name)) return true;
+    const error_names = @typeInfo(T).error_set.error_names orelse &.{};
+    inline for (error_names) |name| {
+        if (err == @field(anyerror, name)) return true;
     }
     return false;
 }

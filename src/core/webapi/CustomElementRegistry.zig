@@ -294,7 +294,7 @@ pub fn whenDefined(self: *CustomElementRegistry, name: []const u8, frame: *Frame
     const gop = try self._when_defined.getOrPut(frame.arena, name);
     if (!gop.found_existing) {
         gop.key_ptr.* = try frame.dupeString(name);
-        gop.value_ptr.* = .{ .items = &.{}, .capacity = 0 };
+        gop.value_ptr.* = .empty;
     }
     try gop.value_ptr.append(frame.arena, persisted);
 
