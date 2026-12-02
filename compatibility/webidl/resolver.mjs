@@ -28,10 +28,25 @@ export function resolveDefinitions({ definitions, includes, source, context }) {
     merged.push({...base,id:stableId([source,base.kind,base.name]),partial:false,context,exposure,
       applicable:exposedIn(exposure,context),sources:group.map(d=>d.source),members:ownMembers});
   }
-  const byName=new Map(merged.filter(d=>d.kind!=="interface-mixin").map(d=>[d.name,d]));
+  // Legacy and current specifications can reuse a name across declaration
+  // kinds. Do not let a typedef overwrite an interface in the type graph.
+  const byName=new Map();
+  const interfaces=new Map();
+  const declarationsByName=new Map();
+  for (const d of merged) {
+    const declarations=declarationsByName.get(d.name)??[];
+    declarations.push(d);
+    declarationsByName.set(d.name,declarations);
+    if (d.kind==="interface") interfaces.set(d.name,d);
+    if (d.kind==="interface-mixin") continue;
+    if (!byName.has(d.name)||d.kind==="interface") byName.set(d.name,d);
+  }
+  for (const [name,declarations] of declarationsByName) {
+    if (declarations.length>1) diagnostics.push({kind:"conflicting-declaration-kinds",name,kinds:declarations.map(d=>d.kind).sort(),sources:declarations.flatMap(d=>d.sources)});
+  }
   const mixins=new Map(merged.filter(d=>d.kind==="interface-mixin").map(d=>[d.name,d]));
   for (const include of includes) {
-    const target=byName.get(include.target), mixin=mixins.get(include.mixin);
+    const target=interfaces.get(include.target), mixin=mixins.get(include.mixin);
     if (!target||!mixin) { diagnostics.push({kind:"unresolved-include",...include}); continue; }
     for (const member of mixin.members) {
       const exposure=exposureOf(member.extendedAttributes,member.exposure.contexts===null?{...target.exposure,secureContext:target.exposure.secureContext||member.exposure.secureContext}:member.exposure);
@@ -44,7 +59,7 @@ export function resolveDefinitions({ definitions, includes, source, context }) {
     while(parent) {
       if (seen.has(parent)) { diagnostics.push({kind:"inheritance-cycle",name:d.name,parent}); break; }
       chain.push(parent); seen.add(parent);
-      const ancestor=byName.get(parent);
+      const ancestor=merged.find(candidate=>candidate.name===parent&&candidate.kind===d.kind)??byName.get(parent);
       if (!ancestor) { diagnostics.push({kind:"unresolved-parent",name:d.name,parent}); break; }
       parent=ancestor.inherited;
     }
@@ -56,7 +71,9 @@ export function resolveDefinitions({ definitions, includes, source, context }) {
         diagnostics.push({kind:"duplicate-member-signature",name:d.name,member:m.name??m.kind,sources:[unique.get(key).source,m.source]});
         continue;
       }
-      const id=stableId([d.name,m.kind,m.name??"anonymous",digest(key)]);
+      // Preserve existing interface member IDs; qualify other owners by kind.
+      const owner=d.kind==="interface"?[d.name]:[d.kind,d.name];
+      const id=stableId([...owner,m.kind,m.name??"anonymous",digest(key)]);
       unique.set(key,{...m,id,interface:d.name,interfaceId:d.id,category:d.category,context,
         applicable:exposedIn(m.exposure,context),typeDescriptor:describeType(m.type??m.returnType,byName),
         arguments:(m.arguments??[]).map(a=>({...a,typeDescriptor:describeType(a.type,byName)}))});

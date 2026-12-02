@@ -21,3 +21,31 @@ test("report excludes Worker-only interfaces in Window scope",()=>{
   assert.equal(generateTasks(report).find(t=>t.interface==="Element").priority,"P0");
   assert.equal(generateTasks(report).some(t=>t.interface==="WorkerOnly"),false);
 });
+
+test("report joins declaration owners when legacy typedef shares interface name",()=>{
+  const expected={source:"fixture",...resolveDefinitions({
+    definitions:parseWebIDL(`[Exposed=Window] interface DOMImplementation {
+      [NewObject] XMLDocument createDocument(DOMString? namespace, [LegacyNullToEmptyString] DOMString qualifiedName, optional DocumentType? doctype = null);
+    };
+    typedef dom::DOMImplementation DOMImplementation;
+    interface Child : DOMImplementation {};`),
+    includes:[],source:"fixture",context:"Window"
+  })};
+  const report=validateReport(buildReport({expected,actual:{source:"koko",interfaces:[]}}));
+  const operations=report.apis.filter(a=>a.name==="DOMImplementation.createDocument");
+  assert.equal(operations.length,1);
+  assert.equal(operations[0].id,"DOMImplementation/operation/createDocument/e824148773002ff8180cf4c5");
+  assert.equal(operations[0].status,"MISSING");
+  assert.equal(expected.definitions.find(d=>d.name==="Child").inheritanceChain[0],"DOMImplementation");
+  assert.ok(expected.diagnostics.some(d=>d.kind==="conflicting-declaration-kinds"&&d.name==="DOMImplementation"));
+});
+test("same-name declarations with members retain separate globally unique IDs",()=>{
+  const expected={source:"fixture",...resolveDefinitions({
+    definitions:parseWebIDL("interface Same { undefined f(); }; namespace Same { undefined f(); };"),
+    includes:[],source:"fixture",context:"Window"
+  })};
+  assert.equal(new Set(expected.members.map(m=>m.id)).size,2);
+  const report=validateReport(buildReport({expected,actual:{source:"koko",interfaces:[]}}));
+  assert.equal(report.apis.filter(a=>a.name==="Same.f").length,2);
+  assert.equal(new Set(report.apis.map(a=>a.id)).size,report.apis.length);
+});

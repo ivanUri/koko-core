@@ -106,8 +106,10 @@ tasks and binding metadata. It is not a verified runtime coverage report.
 Context defaults to Window; use --context DedicatedWorker or SharedWorker
 for a separate inventory. Declared exposure is not proof of runtime registration.
 SecureContext is retained as metadata, not evaluated against an origin.
-Inventory schema 2 replaces positional member IDs with signature hashes.
-Regenerate old baselines before gating. Partial declarations and mixins are
+Inventory schema 3 preserves signature-based interface member IDs and qualifies
+other declaration kinds to avoid collisions in aggregated WebRef. Reports join
+members to their declaration IDs, not display names. Conflicting declaration
+kinds are reported as semantic diagnostics. Regenerate old baselines before gating. Partial declarations and mixins are
 merged; inheritance chains and nested type descriptors are retained.
 Complex conversion rules and unsupported grammar still require review.
 No generated code is linked into the browser. A source scan is not a substitute

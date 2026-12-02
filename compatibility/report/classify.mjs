@@ -1,7 +1,12 @@
 import { API_STATUSES, CATEGORIES, countBy, emptyCompatibilityReport, stableId } from "../lib/model.mjs";
 
-function membersFor(inventory, interfaceName) {
-  return inventory.members.filter((member) => member.interface === interfaceName);
+function membersFor(inventory, definition) {
+  // Different declaration kinds can share a name in the aggregated WebRef
+  // corpus (e.g. modern DOMImplementation and a legacy DOM-Style typedef).
+  // Match the declaration owner, not the display name.
+  if (definition.id) return inventory.members.filter(member => member.interfaceId === definition.id);
+  // Legacy hand-authored inventories may lack declaration identifiers.
+  return inventory.members.filter(member => !member.interfaceId && member.interface === definition.name);
 }
 
 function actualInterface(actual, name) {
@@ -58,7 +63,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
         coverage: "UNKNOWN",
         evidence: { expected: definition.id, actual: null, reason: "Type conversion inventory is not available from JsApi registration alone" },
       });
-      for (const member of membersFor(expected, definition.name)) {
+      for (const member of membersFor(expected, definition)) {
         apis.push({
           id: member.id,
           kind: member.kind,
@@ -92,7 +97,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       evidence: { expected: definition.id, actual: actualDef?.source ?? null },
     };
     apis.push(interfaceResult);
-    for (const member of membersFor(expected, definition.name)) {
+    for (const member of membersFor(expected, definition)) {
       const behaviorResult = behaviorById.get(member.id);
       const memberOutOfScope=outOfScope||member.applicable===false||definition.kind==="interface-mixin";
       const memberActual = memberPresent(actual, member);
