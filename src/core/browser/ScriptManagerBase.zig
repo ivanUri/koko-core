@@ -1663,7 +1663,7 @@ pub const Script = struct {
                 // Zig 0.16 supports timed Event waits, not Condition waits.
                 // Event is sticky: completion before wait cannot be lost.
                 state.completed.waitTimeout(io, .{ .duration = .{
-                    .raw = .fromMilliseconds(state.deadline_ms - now),
+                    .raw = .fromMilliseconds(@intCast(@min(state.deadline_ms - now, std.math.maxInt(i64)))),
                     .clock = .awake,
                 } }) catch {};
             }

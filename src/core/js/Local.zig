@@ -269,7 +269,8 @@ fn compileClassic(self: *const Local, src: []const u8, name: ?[]const u8, cache_
         const accepted = if (cached_data) |data| !data.rejected else false;
         if (!accepted) {
             cache.remove(self.ctx.env.allocator, key);
-            if (v8.koko_v8_create_classic_code_cache(v8_script)) |data| {
+            if (v8.koko_v8_create_classic_code_cache(v8_script)) |raw_data| {
+                const data: *v8.ScriptCompilerCachedData = @ptrCast(raw_data);
                 defer v8.v8__ScriptCompiler__CachedData__DELETE(data);
                 if (data.length > 0 and data.data != null) {
                     cache.put(self.ctx.env.allocator, key, data.data[0..@intCast(data.length)]) catch {};
