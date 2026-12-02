@@ -1,0 +1,52 @@
+<!doctype html>
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+(async () => {
+  const check = (ok, label) => { if (!ok) throw Error(label); };
+  const rejected = async (p, reason) => { try { await p; } catch (e) { return e === reason; } return false; };
+  let pulls = 0;
+  const source = new ReadableStream({async pull(c) {
+    await Promise.resolve();
+    if (++pulls === 3) c.close(); else c.enqueue(pulls);
+  }}, {highWaterMark:0});
+  const reader = source.getReader();
+  check((await reader.read()).value === 1, "zero HWM pull");
+  check((await reader.read()).value === 2, "async pull");
+  check((await reader.read()).done, "async close");
+  reader.releaseLock();
+  const error = new Error("source rejection");
+  const bad = new ReadableStream({pull() { return Promise.reject(error); }});
+  check(await rejected(bad.getReader().read(), error), "pull rejection identity");
+  let output = [];
+  let release;
+  const gate = new Promise(resolve => {release = resolve;});
+  const sink = new WritableStream({async write(v) { await gate; output.push(v); }, close(){output.push("close");}});
+  const writer = sink.getWriter();
+  const first = writer.write(1), second = writer.write(2), close = writer.close();
+  check(output.length === 0, "write awaits sink");
+  release();
+  await Promise.all([first, second, close]);
+  check(output.join() === "1,2,close", "serialized writes");
+  await writer.closed;
+  writer.releaseLock();
+  const received = [];
+  const input = ReadableStream.from([undefined, 2, Promise.resolve(3)]);
+  const dest = new WritableStream({async write(v){await Promise.resolve(); received.push(v);}});
+  const pipe = input.pipeTo(dest);
+  check(input.locked && dest.locked, "pipe locks");
+  await pipe;
+  check(received.length === 3 && received[0] === undefined && received[2] === 3, "pipe preserves chunks");
+  check(!input.locked && !dest.locked, "pipe unlocks");
+  let canceled;
+  const fail = new Error("sink");
+  const failing = new ReadableStream({start(c){c.enqueue(1);}, cancel(reason){canceled = reason;}});
+  check(await rejected(failing.pipeTo(new WritableStream({write(){return Promise.reject(fail);}})), fail), "pipe rejection");
+  check(canceled === fail, "pipe cancels source");
+  const [a,b] = ReadableStream.from([1,2]).tee();
+  const consume = async s => {const r=s.getReader(); const out=[]; while(true){const x=await r.read();if(x.done)break;out.push(x.value);}r.releaseLock();return out.join();};
+  const pair = await Promise.all([consume(a),consume(b)]);
+  check(pair[0] === "1,2" && pair[1] === "1,2", "tee branches");
+  document.body.id = "pass";
+})().catch(e => { document.body.textContent = String(e); document.body.id = "fail"; });
+</script>

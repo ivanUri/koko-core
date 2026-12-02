@@ -43,12 +43,14 @@ _execution: *const Execution,
 _reader: ?*ReadableStreamDefaultReader,
 _controller: *ReadableStreamDefaultController,
 _stored_error: ?[]const u8,
+_stored_error_value: ?js.Value.Global = null,
 /// HTML Streams close-requested flag. A close request does not transition the
 /// stream to `closed` until every queued chunk has been consumed.
 _close_requested: bool = false,
 _closed_resolver: ?js.PromiseResolver.Global = null,
 _pull_fn: ?js.Function.Global = null,
 _pulling: bool = false,
+_started: bool = true,
 _pull_again: bool = false,
 _cancel: ?Cancel = null,
 
@@ -78,18 +80,20 @@ pub fn init(src_: ?UnderlyingSource, strategy_: ?QueueingStrategy, exec: *const 
     self._controller = try ReadableStreamDefaultController.init(self, strategy.highWaterMark, exec);
 
     if (src_) |src| {
-        if (src.start) |start| {
-            try start.call(void, .{self._controller});
-        }
-
         if (src.cancel) |callback| {
             self._cancel = .{
                 .callback = callback,
             };
         }
 
-        if (src.pull) |pull| {
-            self._pull_fn = pull;
+        self._pull_fn = src.pull;
+        if (src.start) |start| {
+            self._started = false;
+            const local = exec.context.local.?;
+            const result = try start.call(js.Value, .{self._controller});
+            const promise = try local.resolvePromise(result);
+            _ = try promise.thenAndCatch(local.newCallback(onStartFulfilled, self), local.newCallback(onStartRejected, self));
+        } else {
             try self.callPullIfNeeded();
         }
     }
@@ -109,7 +113,7 @@ pub fn initWithData(data: []const u8, exec: *const Execution) !*ReadableStream {
 
 pub fn getReader(self: *ReadableStream, exec: *const Execution) !*ReadableStreamDefaultReader {
     if (self.getLocked()) {
-        return error.ReaderLocked;
+        return error.TypeError;
     }
 
     const reader = try ReadableStreamDefaultReader.init(self, exec);
@@ -136,7 +140,7 @@ pub fn getClosedPromise(self: *ReadableStream, exec: *const Execution) !js.Promi
     }
     return switch (self._state) {
         .closed => local.resolvePromise(.{}),
-        .errored => local.rejectPromise(.{ .type_error = "Stream errored" }),
+        .errored => self.rejectedPromise(local),
         .readable => blk: {
             var resolver = local.createPromiseResolver();
             self._closed_resolver = try resolver.persist();
@@ -160,9 +164,23 @@ pub fn notifyErrored(self: *ReadableStream, exec: *const Execution) void {
         var ls: js.Local.Scope = undefined;
         exec.context.localScope(&ls);
         defer ls.deinit();
-        ls.toLocal(r).rejectError("stream errored", .{ .type_error = "Stream errored" });
+        self.rejectStored(ls.toLocal(r));
         self._closed_resolver = null;
     }
+}
+
+pub fn rejectStored(self: *ReadableStream, resolver: js.PromiseResolver) void {
+    if (self._stored_error_value) |reason| {
+        resolver.reject("stream error", resolver.local.toLocal(reason));
+    } else {
+        resolver.rejectError("stream error", .{ .type_error = self._stored_error orelse "Stream errored" });
+    }
+}
+
+pub fn rejectedPromise(self: *ReadableStream, local: *const js.Local) js.Promise {
+    const resolver = local.createPromiseResolver();
+    self.rejectStored(resolver);
+    return resolver.promise();
 }
 
 pub fn callPullIfNeeded(self: *ReadableStream) !void {
@@ -189,51 +207,71 @@ pub fn callPullIfNeeded(self: *ReadableStream) !void {
         }
     }
 
-    {
-        const func = self._pull_fn orelse return;
+    const func = self._pull_fn orelse return;
+    var ls: js.Local.Scope = undefined;
+    exec.context.localScope(&ls);
+    defer ls.deinit();
+    const local = &ls.local;
+    const result = local.toLocal(func).call(js.Value, .{self._controller}) catch {
+        self._pulling = false;
+        self._pull_again = false;
+        return self._controller.doError("Source pull failed");
+    };
+    const promise = try local.resolvePromise(result);
+    _ = try promise.thenAndCatch(local.newCallback(onPullFulfilled, self), local.newCallback(onPullRejected, self));
+}
 
-        var ls: js.Local.Scope = undefined;
-        exec.context.localScope(&ls);
-        defer ls.deinit();
+fn onStartFulfilled(self: *ReadableStream) void {
+    self._started = true;
+    self.callPullIfNeeded() catch {
+        self._controller.doError("Source pull failed") catch {};
+    };
+}
 
-        // Call the pull function
-        // Note: In a complete implementation, we'd handle the promise returned by pull
-        // and set _pulling = false when it resolves
-        try ls.toLocal(func).call(void, .{self._controller});
-    }
+fn onStartRejected(self: *ReadableStream, reason: js.Value) void {
+    self._controller.doErrorValue(reason) catch {};
+}
 
+fn onPullFulfilled(self: *ReadableStream) void {
     self._pulling = false;
-
-    // If pull was requested again while we were pulling, pull again
     if (self._pull_again) {
         self._pull_again = false;
-        try self.callPullIfNeeded();
+        self.callPullIfNeeded() catch {
+            self._controller.doError("Source pull failed") catch {};
+        };
     }
+}
+
+fn onPullRejected(self: *ReadableStream, reason: js.Value) void {
+    self._pulling = false;
+    self._pull_again = false;
+    self._controller.doErrorValue(reason) catch {};
 }
 
 fn shouldCallPull(self: *const ReadableStream) bool {
     if (self._state != .readable) {
         return false;
     }
-    if (self._close_requested) return false;
+    if (self._close_requested or !self._started) return false;
 
     if (self._pull_fn == null) {
         return false;
     }
 
+    if (self._controller._pending_reads.items.len != 0) return true;
     const desired_size = self._controller.getDesiredSize() orelse return false;
     return desired_size > 0;
 }
 
-pub fn cancelUnlocked(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution) !js.Promise {
+pub fn cancelUnlocked(self: *ReadableStream, reason: ?js.Value, exec: *const Execution) !js.Promise {
     if (self.getLocked()) return exec.context.local.?.rejectPromise(.{ .type_error = "ReadableStream is locked" });
     return self.cancel(reason, exec);
 }
 
-pub fn cancel(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution) !js.Promise {
+pub fn cancel(self: *ReadableStream, reason: ?js.Value, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
 
-    if (self._state == .errored) return local.rejectPromise(.{ .type_error = "Stream errored" });
+    if (self._state == .errored) return self.rejectedPromise(local);
     if (self._state != .readable) {
         if (self._cancel) |c| {
             if (c.resolver) |r| {
@@ -257,15 +295,7 @@ pub fn cancel(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution
         break :blk temp;
     };
 
-    // Execute the cancel callback if provided
-    if (c.callback) |cb| {
-        if (reason) |r| {
-            try local.toLocal(cb).call(void, .{r});
-        } else {
-            try local.toLocal(cb).call(void, .{});
-        }
-    }
-
+    // Close before invoking user code, so reentrant cancellation is safe.
     self._state = .closed;
     self._close_requested = false;
     self._controller._queue.clearRetainingCapacity();
@@ -279,130 +309,73 @@ pub fn cancel(self: *ReadableStream, reason: ?[]const u8, exec: *const Execution
     }
     self._controller._pending_reads.clearRetainingCapacity();
     self.notifyClosed(exec);
-    resolver.resolve("ReadableStream.cancel", {});
+    if (c.callback) |cb| {
+        const func = local.toLocal(cb);
+        const value = (if (reason) |r| func.call(js.Value, .{r}) else func.call(js.Value, .{})) catch {
+            resolver.rejectError("ReadableStream.cancel", .{ .type_error = "Source cancel failed" });
+            return resolver.promise();
+        };
+        // V8 adopts returned promises/thenables.
+        resolver.resolve("ReadableStream.cancel", value);
+    } else {
+        resolver.resolve("ReadableStream.cancel", {});
+    }
     return resolver.promise();
 }
 
-/// pipeThrough(transform) — pipes this readable stream through a transform stream,
-/// returning the readable side. `transform` is a JS object with `readable` and `writable` properties.
+// JS orchestration is compiled in the current realm, and uses the native
+// reader/writer implementations. No global prototype replacement is needed.
 const PipeTransform = struct {
     writable: *WritableStream,
     readable: *ReadableStream,
 };
 
-pub fn pipeThrough(self: *ReadableStream, transform: PipeTransform, exec: *const Execution) !*ReadableStream {
-    if (self.getLocked()) {
-        return error.ReaderLocked;
-    }
+const PipeOptions = struct {
+    preventClose: bool = false,
+    preventAbort: bool = false,
+    preventCancel: bool = false,
+    signal: ?js.Value = null,
+};
 
-    // Start async piping from this stream to the writable side
-    try PipeState.startPipe(self, transform.writable, null, exec);
+pub fn pipeThrough(self: *ReadableStream, transform: PipeTransform, options: ?PipeOptions, exec: *const Execution) !*ReadableStream {
+    if (self.getLocked() or transform.writable.getLocked()) return error.TypeError;
+    const promise = try self.pipeTo(transform.writable, options, exec);
+    const local = exec.context.local.?;
+    const ignore = try local.compileFunction("return undefined;", &.{}, &.{});
+    _ = try promise.thenAndCatch(ignore, ignore);
     return transform.readable;
 }
 
-/// pipeTo(writable) — pipes this readable stream to a writable stream.
-/// Returns a promise that resolves when piping is complete.
-pub fn pipeTo(self: *ReadableStream, destination: *WritableStream, exec: *const Execution) !js.Promise {
-    if (self.getLocked()) {
-        return exec.context.local.?.rejectPromise(.{ .type_error = "ReadableStream is locked" });
-    }
-
+pub fn pipeTo(self: *ReadableStream, destination: *WritableStream, options_: ?PipeOptions, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
-    var pipe_resolver = local.createPromiseResolver();
-    const promise = pipe_resolver.promise();
-    const persisted_resolver = try pipe_resolver.persist();
-
-    try PipeState.startPipe(self, destination, persisted_resolver, exec);
-    return promise;
+    if (self.getLocked() or destination.getLocked()) return local.rejectPromise(.{ .type_error = "Stream is locked" });
+    const options = options_ orelse PipeOptions{};
+    const reader = try self.getReader(exec);
+    errdefer reader.releaseLock();
+    const writer = try destination.getWriter(exec);
+    errdefer writer.releaseLock();
+    const run = try local.compileFunction(
+        @embedFile("pipe.js"),
+        &.{ "reader", "writer", "preventClose", "preventAbort", "preventCancel", "signal" },
+        &.{},
+    );
+    return run.call(js.Promise, .{ reader, writer, options.preventClose, options.preventAbort, options.preventCancel, options.signal });
 }
 
-/// State for an async pipe operation.
-const PipeState = struct {
-    execution: *const Execution,
-    reader: *ReadableStreamDefaultReader,
-    writable: *WritableStream,
-    resolver: ?js.PromiseResolver.Global,
+pub fn tee(self: *ReadableStream, exec: *const Execution) !js.Value {
+    if (self.getLocked()) return error.TypeError;
+    const local = exec.context.local.?;
+    const reader = try self.getReader(exec);
+    errdefer reader.releaseLock();
+    const run = try local.compileFunction(@embedFile("tee.js"), &.{"reader"}, &.{});
+    return run.call(js.Value, .{reader});
+}
 
-    fn startPipe(
-        stream: *ReadableStream,
-        writable: *WritableStream,
-        resolver: ?js.PromiseResolver.Global,
-        exec: *const Execution,
-    ) !void {
-        const reader = try stream.getReader(exec);
-        const state = try exec.arena.create(PipeState);
-        state.* = .{
-            .execution = exec,
-            .reader = reader,
-            .writable = writable,
-            .resolver = resolver,
-        };
-        try state.pumpRead();
-    }
-
-    fn pumpRead(state: *PipeState) !void {
-        const exec = state.execution;
-        const local = exec.context.local.?;
-
-        // Call reader.read() which returns a Promise
-        const read_promise = try state.reader.read(exec);
-
-        // Create JS callback functions for .then() and .catch()
-        const then_fn = local.newCallback(onReadFulfilled, state);
-        const catch_fn = local.newCallback(onReadRejected, state);
-
-        _ = read_promise.thenAndCatch(then_fn, catch_fn) catch {
-            state.finish(local);
-        };
-    }
-
-    const ReadData = struct {
-        done: bool,
-        value: js.Value,
-    };
-    fn onReadFulfilled(self: *PipeState, data_: ?ReadData) void {
-        const exec = self.execution;
-        const local = exec.context.local.?;
-        const data = data_ orelse {
-            return self.finish(local);
-        };
-
-        if (data.done) {
-            // Stream is finished, close the writable side
-            self.writable.closeStream(exec) catch {};
-            self.reader.releaseLock();
-            if (self.resolver) |r| {
-                local.toLocal(r).resolve("pipeTo complete", {});
-            }
-            return;
-        }
-
-        const value = data.value;
-        if (value.isUndefined()) {
-            return self.finish(local);
-        }
-
-        self.writable.writeChunk(value, exec) catch {
-            return self.finish(local);
-        };
-
-        // Continue reading the next chunk
-        self.pumpRead() catch {
-            self.finish(local);
-        };
-    }
-
-    fn onReadRejected(self: *PipeState) void {
-        self.finish(self.execution.context.local.?);
-    }
-
-    fn finish(self: *PipeState, local: *const js.Local) void {
-        self.reader.releaseLock();
-        if (self.resolver) |r| {
-            local.toLocal(r).resolve("pipe finished", {});
-        }
-    }
-};
+pub fn from(iterable: js.Value, exec: *const Execution) !js.Value {
+    const local = exec.context.local.?;
+    const run = try local.compileFunction(@embedFile("from.js"), &.{"iterable"}, &.{});
+    return run.callRethrow(js.Value, .{iterable});
+}
 
 const Cancel = struct {
     callback: ?js.Function.Global = null,
@@ -425,6 +398,8 @@ pub const JsApi = struct {
     pub const pipeThrough = bridge.function(ReadableStream.pipeThrough, .{});
     pub const pipeTo = bridge.function(ReadableStream.pipeTo, .{});
     pub const locked = bridge.accessor(ReadableStream.getLocked, null, .{});
+    pub const tee = bridge.function(ReadableStream.tee, .{});
+    pub const from = bridge.function(ReadableStream.from, .{ .static = true });
     pub const symbol_async_iterator = bridge.iterator(ReadableStream.getAsyncIterator, .{ .async = true });
 };
 
@@ -470,4 +445,8 @@ test "WebApi: ReadableStream" {
 
 test "WebApi: SPA network contracts" {
     try testing.htmlRunner("regression/spa_network_contracts.html", .{});
+}
+
+test "WebApi: SPA stream engine" {
+    try testing.htmlRunner("regression/spa_stream_engine.html", .{});
 }

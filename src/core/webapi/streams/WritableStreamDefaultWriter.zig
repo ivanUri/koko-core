@@ -42,9 +42,7 @@ pub fn write(self: *WritableStreamDefaultWriter, chunk: js.Value, exec: *const E
         return local.rejectPromise(.{ .type_error = "Stream is not writable" });
     }
 
-    try stream.writeChunk(chunk, exec);
-
-    return local.resolvePromise(.{});
+    return stream.writeForWriter(chunk, exec);
 }
 
 pub fn close(self: *WritableStreamDefaultWriter, exec: *const Execution) !js.Promise {
@@ -67,7 +65,7 @@ pub fn abort(self: *WritableStreamDefaultWriter, reason: ?js.Value, exec: *const
 
 pub fn releaseLock(self: *WritableStreamDefaultWriter) void {
     if (self._stream) |stream| {
-        stream._writer = null;
+        stream.releaseWriter();
         self._stream = null;
     }
 }
@@ -78,25 +76,21 @@ pub fn getClosed(self: *WritableStreamDefaultWriter, exec: *const Execution) !js
         return local.rejectPromise(.{ .type_error = "Writer has been released" });
     };
 
-    if (stream._state == .closed) {
-        return local.resolvePromise(.{});
-    }
-
-    return local.resolvePromise(.{});
+    return stream.getClosedPromise(exec);
 }
 
 pub fn getDesiredSize(self: *const WritableStreamDefaultWriter) ?i32 {
     const stream = self._stream orelse return null;
     return switch (stream._state) {
-        .writable => 1,
+        .writable => if (stream._close_queued) 0 else 1 - @as(i32, @intCast(@min(stream._pending.items.len, 2147483647))),
         .closed => 0,
         .errored => null,
     };
 }
 
 pub fn getReady(self: *WritableStreamDefaultWriter, exec: *const Execution) !js.Promise {
-    _ = self;
-    return exec.context.local.?.resolvePromise(.{});
+    const stream = self._stream orelse return exec.context.local.?.rejectPromise(.{ .type_error = "Writer has been released" });
+    return stream.getReadyPromise(exec);
 }
 
 pub const JsApi = struct {

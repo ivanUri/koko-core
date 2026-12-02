@@ -64,8 +64,7 @@ pub fn read(self: *ReadableStreamDefaultReader, exec: *const Execution) !js.Prom
     };
 
     if (stream._state == .errored) {
-        //const err = stream._stored_error orelse "Stream errored";
-        return local.rejectPromise(.{ .type_error = "Stream errored" });
+        return stream.rejectedPromise(local);
     }
 
     if (stream._controller.dequeue()) |chunk| {
@@ -85,7 +84,11 @@ pub fn read(self: *ReadableStreamDefaultReader, exec: *const Execution) !js.Prom
     }
 
     // No data, but not closed. We need to queue the read for any future data
-    return stream._controller.addPendingRead();
+    const pending = try stream._controller.addPendingRead();
+    stream.callPullIfNeeded() catch {
+        try stream._controller.doError("Source pull failed");
+    };
+    return pending;
 }
 
 pub fn getClosed(self: *ReadableStreamDefaultReader, exec: *const Execution) !js.Promise {
@@ -97,12 +100,28 @@ pub fn getClosed(self: *ReadableStreamDefaultReader, exec: *const Execution) !js
 
 pub fn releaseLock(self: *ReadableStreamDefaultReader) void {
     if (self._stream) |stream| {
+        const local = self._execution.context.local orelse {
+            stream.releaseReader();
+            self._stream = null;
+            return;
+        };
+        // Detach before settling promises so a subsequent reader cannot
+        // inherit pending requests owned by the released reader.
         stream.releaseReader();
+        self._stream = null;
+        for (stream._controller._pending_reads.items) |resolver| {
+            local.toLocal(resolver).rejectError("reader released", .{ .type_error = "Reader has been released" });
+        }
+        stream._controller._pending_reads.clearRetainingCapacity();
+        if (stream._closed_resolver) |resolver| {
+            stream._closed_resolver = null;
+            local.toLocal(resolver).rejectError("reader released", .{ .type_error = "Reader has been released" });
+        }
         self._stream = null;
     }
 }
 
-pub fn cancel(self: *ReadableStreamDefaultReader, reason_: ?[]const u8, exec: *const Execution) !js.Promise {
+pub fn cancel(self: *ReadableStreamDefaultReader, reason_: ?js.Value, exec: *const Execution) !js.Promise {
     const stream = self._stream orelse {
         return exec.context.local.?.rejectPromise(.{ .type_error = "Reader has been released" });
     };

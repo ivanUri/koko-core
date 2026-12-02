@@ -83,7 +83,8 @@ fn enqueueInternal(self: *ReadableStreamDefaultController, chunk: Chunk, owned: 
     const exec = self._execution;
     if (self._pending_reads.items.len == 0) {
         const queued_chunk = if (owned) chunk else try chunk.dupe(self._arena);
-        return self._queue.append(self._arena, queued_chunk);
+        try self._queue.append(self._arena, queued_chunk);
+        return self._stream.callPullIfNeeded();
     }
 
     // I know, this is ouch! But we expect to have very few (if any)
@@ -99,6 +100,7 @@ fn enqueueInternal(self: *ReadableStreamDefaultController, chunk: Chunk, owned: 
     defer ls.deinit();
 
     ls.toLocal(resolver).resolve("stream enqueue", result);
+    try self._stream.callPullIfNeeded();
 }
 
 /// Enqueue a raw JS value, preserving its type (number, bool, object, etc.).
@@ -112,7 +114,7 @@ pub fn enqueueValue(self: *ReadableStreamDefaultController, value: js.Value) !vo
     if (self._pending_reads.items.len == 0) {
         const persisted = try value.persist();
         try self._queue.append(self._arena, .{ .js_value = persisted });
-        return;
+        return self._stream.callPullIfNeeded();
     }
 
     const resolver = self._pending_reads.orderedRemove(0);
@@ -127,6 +129,7 @@ pub fn enqueueValue(self: *ReadableStreamDefaultController, value: js.Value) !vo
     defer ls.deinit();
 
     ls.toLocal(resolver).resolve("stream enqueue value", result);
+    try self._stream.callPullIfNeeded();
 }
 
 pub fn close(self: *ReadableStreamDefaultController) !void {
@@ -161,12 +164,20 @@ fn finishClose(self: *ReadableStreamDefaultController) !void {
     self._stream.notifyClosed(exec);
 }
 
+pub fn doErrorValue(self: *ReadableStreamDefaultController, value: js.Value) !void {
+    if (self._stream._state != .readable) return;
+    self._stream._stored_error_value = try value.persist();
+    return self.doError("Stream errored");
+}
+
 pub fn doError(self: *ReadableStreamDefaultController, err: []const u8) !void {
     if (self._stream._state != .readable) {
         return;
     }
 
     self._stream._state = .errored;
+    self._stream._close_requested = false;
+    self._queue.clearRetainingCapacity();
     self._stream._stored_error = try self._arena.dupe(u8, err);
 
     const exec = self._execution;
@@ -184,7 +195,7 @@ pub fn doError(self: *ReadableStreamDefaultController, err: []const u8) !void {
     defer ls.deinit();
 
     for (self._pending_reads.items) |resolver| {
-        ls.toLocal(resolver).rejectError("stream error", .{ .type_error = err });
+        self._stream.rejectStored(ls.toLocal(resolver));
     }
     self._pending_reads.clearRetainingCapacity();
     self._stream.notifyErrored(exec);
@@ -232,6 +243,6 @@ pub const JsApi = struct {
 
     pub const enqueue = bridge.function(ReadableStreamDefaultController.enqueueValue, .{});
     pub const close = bridge.function(ReadableStreamDefaultController.close, .{});
-    pub const @"error" = bridge.function(ReadableStreamDefaultController.doError, .{});
+    pub const @"error" = bridge.function(ReadableStreamDefaultController.doErrorValue, .{});
     pub const desiredSize = bridge.accessor(ReadableStreamDefaultController.getDesiredSize, null, .{});
 };

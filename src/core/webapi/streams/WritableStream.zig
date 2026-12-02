@@ -12,6 +12,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+const std = @import("std");
 const js = @import("../../js/js.zig");
 
 const WritableStreamDefaultWriter = @import("WritableStreamDefaultWriter.zig");
@@ -36,6 +37,19 @@ _write_fn: ?js.Function.Global,
 _close_fn: ?js.Function.Global,
 _abort_fn: ?js.Function.Global = null,
 _transform_stream: ?*TransformStream,
+_execution: *const Execution,
+_pending: std.ArrayList(Operation) = .empty,
+_running: bool = false,
+_started: bool = true,
+_close_queued: bool = false,
+_stored_error_value: ?js.Value.Global = null,
+_closed_resolver: ?js.PromiseResolver.Global = null,
+_ready_resolver: ?js.PromiseResolver.Global = null,
+
+const Operation = struct {
+    kind: union(enum) { write: js.Value.Global, close },
+    resolver: js.PromiseResolver.Global,
+};
 
 const UnderlyingSink = struct {
     start: ?js.Function = null,
@@ -48,6 +62,7 @@ const UnderlyingSink = struct {
 pub fn init(sink_: ?UnderlyingSink, exec: *const Execution) !*WritableStream {
     const self = try exec._factory.create(WritableStream{
         ._state = .writable,
+        ._execution = exec,
         ._writer = null,
         ._controller = undefined,
         ._stored_error = null,
@@ -59,12 +74,16 @@ pub fn init(sink_: ?UnderlyingSink, exec: *const Execution) !*WritableStream {
     self._controller = try WritableStreamDefaultController.init(self, exec);
 
     if (sink_) |sink| {
-        if (sink.start) |start| {
-            try start.call(void, .{self._controller});
-        }
         self._write_fn = sink.write;
         self._close_fn = sink.close;
         self._abort_fn = sink.abort;
+        if (sink.start) |start| {
+            self._started = false;
+            const local = exec.context.local.?;
+            const result = try start.call(js.Value, .{self._controller});
+            const promise = try local.resolvePromise(result);
+            _ = try promise.thenAndCatch(local.newCallback(onStartFulfilled, self), local.newCallback(onRejected, self));
+        }
     }
 
     return self;
@@ -73,6 +92,7 @@ pub fn init(sink_: ?UnderlyingSink, exec: *const Execution) !*WritableStream {
 pub fn initForTransform(transform_stream: *TransformStream, exec: *const Execution) !*WritableStream {
     const self = try exec._factory.create(WritableStream{
         ._state = .writable,
+        ._execution = exec,
         ._writer = null,
         ._controller = undefined,
         ._stored_error = null,
@@ -87,7 +107,7 @@ pub fn initForTransform(transform_stream: *TransformStream, exec: *const Executi
 
 pub fn getWriter(self: *WritableStream, exec: *const Execution) !*WritableStreamDefaultWriter {
     if (self.getLocked()) {
-        return error.WriterLocked;
+        return error.TypeError;
     }
 
     const writer = try WritableStreamDefaultWriter.init(self, exec);
@@ -140,22 +160,159 @@ pub fn closeUnlocked(self: *WritableStream, exec: *const Execution) !js.Promise 
     return self.closeForWriter(exec);
 }
 
+pub fn writeForWriter(self: *WritableStream, chunk: js.Value, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._state != .writable or self._close_queued) return local.rejectPromise(.{ .type_error = "Stream is not writable" });
+    return self.enqueue(.{ .write = try chunk.persist() }, exec);
+}
+
 pub fn closeForWriter(self: *WritableStream, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
-    if (self._state != .writable) return local.rejectPromise(.{ .type_error = "Stream is not writable" });
-    if (self._transform_stream != null) {
-        self.closeStream(exec) catch return local.rejectPromise(.{ .type_error = "Stream close failed" });
-        return local.resolvePromise(.{});
+    if (self._state != .writable or self._close_queued) return local.rejectPromise(.{ .type_error = "Stream is not writable" });
+    self._close_queued = true;
+    errdefer self._close_queued = false;
+    return self.enqueue(.close, exec);
+}
+
+fn enqueue(self: *WritableStream, kind: @FieldType(Operation, "kind"), exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    const resolver = local.createPromiseResolver();
+    try self._pending.append(exec.arena, .{ .kind = kind, .resolver = try resolver.persist() });
+    self.advance() catch self.failNative("Sink operation failed");
+    return resolver.promise();
+}
+
+fn advance(self: *WritableStream) !void {
+    if (!self._started or self._running or self._state != .writable or self._pending.items.len == 0) return;
+    self._running = true;
+    const local = self._execution.context.local.?;
+    const op = self._pending.items[0];
+    const result: js.Promise = switch (op.kind) {
+        .write => |chunk| blk: {
+            const value = local.toLocal(chunk);
+            if (self._transform_stream) |ts| break :blk try ts.transformWriteAsync(value, self._execution);
+            if (self._write_fn) |callback| {
+                break :blk try local.resolvePromise(try local.toLocal(callback).call(js.Value, .{ value, self._controller }));
+            }
+            break :blk try local.resolvePromise(.{});
+        },
+        .close => blk: {
+            if (self._transform_stream) |ts| break :blk try ts.transformCloseAsync(self._execution);
+            if (self._close_fn) |callback| {
+                break :blk try local.resolvePromise(try local.toLocal(callback).call(js.Value, .{}));
+            }
+            break :blk try local.resolvePromise(.{});
+        },
+    };
+    _ = try result.thenAndCatch(local.newCallback(onFulfilled, self), local.newCallback(onRejected, self));
+}
+
+fn onStartFulfilled(self: *WritableStream) void {
+    self._started = true;
+    self.advance() catch self.failNative("Sink operation failed");
+}
+
+fn onFulfilled(self: *WritableStream) void {
+    if (!self._running or self._pending.items.len == 0 or self._state != .writable) return;
+    const local = self._execution.context.local.?;
+    const op = self._pending.orderedRemove(0);
+    self._running = false;
+    switch (op.kind) {
+        .close => {
+            self._state = .closed;
+            if (self._closed_resolver) |resolver| {
+                self._closed_resolver = null;
+                local.toLocal(resolver).resolve("writer closed", {});
+            }
+        },
+        .write => {},
     }
-    self._state = .closed;
-    if (self._close_fn) |callback| {
-        const value = local.toLocal(callback).call(js.Value, .{}) catch {
-            self._state = .errored;
-            return local.rejectPromise(.{ .type_error = "Sink close failed" });
-        };
-        return local.resolvePromise(value);
+    local.toLocal(op.resolver).resolve("sink operation complete", {});
+    if (self._pending.items.len == 0) {
+        if (self._ready_resolver) |resolver| {
+            self._ready_resolver = null;
+            local.toLocal(resolver).resolve("writer ready", {});
+        }
     }
-    return local.resolvePromise(.{});
+    self.advance() catch self.failNative("Sink operation failed");
+}
+
+fn onRejected(self: *WritableStream, reason: js.Value) void {
+    if (self._state != .writable) return;
+    self._stored_error_value = reason.persist() catch null;
+    self.failNative("Sink operation rejected");
+}
+
+pub fn failNative(self: *WritableStream, message: []const u8) void {
+    if (self._state != .writable) return;
+    self._state = .errored;
+    self._stored_error = message;
+    self._running = false;
+    const local = self._execution.context.local orelse return;
+    for (self._pending.items) |op| self.rejectStored(local.toLocal(op.resolver));
+    self._pending.clearRetainingCapacity();
+    self.rejectWriterPromises();
+}
+
+fn rejectStored(self: *WritableStream, resolver: js.PromiseResolver) void {
+    if (self._stored_error_value) |reason| {
+        resolver.reject("sink error", resolver.local.toLocal(reason));
+    } else {
+        resolver.rejectError("sink error", .{ .type_error = self._stored_error orelse "Stream errored" });
+    }
+}
+
+pub fn rejectWriterPromises(self: *WritableStream) void {
+    const local = self._execution.context.local orelse return;
+    if (self._closed_resolver) |resolver| {
+        self._closed_resolver = null;
+        self.rejectStored(local.toLocal(resolver));
+    }
+    if (self._ready_resolver) |resolver| {
+        self._ready_resolver = null;
+        self.rejectStored(local.toLocal(resolver));
+    }
+}
+
+pub fn releaseWriter(self: *WritableStream) void {
+    self._writer = null;
+    const local = self._execution.context.local orelse return;
+    if (self._closed_resolver) |resolver| {
+        self._closed_resolver = null;
+        local.toLocal(resolver).rejectError("writer released", .{ .type_error = "Writer has been released" });
+    }
+    if (self._ready_resolver) |resolver| {
+        self._ready_resolver = null;
+        local.toLocal(resolver).rejectError("writer released", .{ .type_error = "Writer has been released" });
+    }
+}
+
+pub fn getClosedPromise(self: *WritableStream, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._state == .closed) return local.resolvePromise(.{});
+    if (self._state == .errored) {
+        const resolver = local.createPromiseResolver();
+        self.rejectStored(resolver);
+        return resolver.promise();
+    }
+    if (self._closed_resolver) |resolver| return local.toLocal(resolver).promise();
+    const resolver = local.createPromiseResolver();
+    self._closed_resolver = try resolver.persist();
+    return resolver.promise();
+}
+
+pub fn getReadyPromise(self: *WritableStream, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._state == .errored) {
+        const resolver = local.createPromiseResolver();
+        self.rejectStored(resolver);
+        return resolver.promise();
+    }
+    if (self._state == .closed or self._pending.items.len == 0) return local.resolvePromise(.{});
+    if (self._ready_resolver) |resolver| return local.toLocal(resolver).promise();
+    const resolver = local.createPromiseResolver();
+    self._ready_resolver = try resolver.persist();
+    return resolver.promise();
 }
 
 pub fn abortUnlocked(self: *WritableStream, reason: ?js.Value, exec: *const Execution) !js.Promise {
@@ -166,8 +323,8 @@ pub fn abortUnlocked(self: *WritableStream, reason: ?js.Value, exec: *const Exec
 pub fn abortForWriter(self: *WritableStream, reason: ?js.Value, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
     if (self._state != .writable) return local.resolvePromise(.{});
-    self._state = .errored;
-    self._stored_error = "Stream aborted";
+    if (reason) |value| self._stored_error_value = try value.persist();
+    self.failNative("Stream aborted");
     if (self._transform_stream) |ts| {
         try ts._readable._controller.doError("Stream aborted");
     }

@@ -102,8 +102,43 @@ pub fn transformWrite(self: *TransformStream, chunk: js.Value, exec: *const Exec
 
         try ls.toLocal(transform_fn).call(void, .{ chunk, self._controller });
     } else {
-        try self._readable._controller.enqueue(.{ .string = try chunk.toStringSlice() });
+        try self._readable._controller.enqueueValue(chunk);
     }
+}
+
+pub fn transformWriteAsync(self: *TransformStream, chunk: js.Value, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._controller._zig_transform_fn) |zig_fn| {
+        try zig_fn(self._controller, chunk);
+    } else if (self._controller._transform_fn) |callback| {
+        return local.resolvePromise(try local.toLocal(callback).call(js.Value, .{ chunk, self._controller }));
+    } else {
+        try self._readable._controller.enqueueValue(chunk);
+    }
+    return local.resolvePromise(.{});
+}
+
+pub fn transformCloseAsync(self: *TransformStream, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._controller._zig_flush_fn) |zig_fn| {
+        try zig_fn(self._controller);
+    } else if (self._controller._flush_fn) |callback| {
+        const promise = try local.resolvePromise(try local.toLocal(callback).call(js.Value, .{self._controller}));
+        return promise.thenAndCatch(local.newCallback(onFlushFulfilled, self), local.newCallback(onFlushRejected, self));
+    }
+    try self._readable._controller.close();
+    return local.resolvePromise(.{});
+}
+
+fn onFlushFulfilled(self: *TransformStream) !void {
+    try self._readable._controller.close();
+}
+
+fn onFlushRejected(self: *TransformStream, reason: js.Value) !js.Promise {
+    try self._readable._controller.doErrorValue(reason);
+    const resolver = reason.local.createPromiseResolver();
+    resolver.reject("transform flush", reason);
+    return resolver.promise();
 }
 
 pub fn transformClose(self: *TransformStream, exec: *const Execution) !void {
