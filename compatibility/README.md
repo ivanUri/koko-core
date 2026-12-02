@@ -143,6 +143,11 @@ Wide interfaces use explicit member allowlists. Extended adds selected workers,
 storage, networking and graphics. Unselected APIs remain in the full report.
 Profile selection is product policy, not observed site usage or conformance.
 The profile hash is part of regression scope.
+Schema 5 also parses the literal `async_iterable` syntax used by Streams.
+The next SPA batch exercises form reset, numeric number/range controls,
+select/optgroup operations, shadow focus retargeting and reader/writer locks.
+Calendar input conversions, full scrolling semantics and asynchronous stream
+algorithms still require independent conformance work.
 
 For the native SPA batch, the HTML regression fixtures exercise observer
 options, shadow HTML replacement, dataset naming, reflected content attributes,

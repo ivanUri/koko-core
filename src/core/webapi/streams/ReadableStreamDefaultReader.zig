@@ -24,6 +24,11 @@ const ReadableStreamDefaultReader = @This();
 _stream: ?*ReadableStream,
 _execution: *const Execution,
 
+pub fn construct(stream: *ReadableStream, exec: *const Execution) !*ReadableStreamDefaultReader {
+    if (stream.getLocked()) return error.TypeError;
+    return stream.getReader(exec);
+}
+
 pub fn init(stream: *ReadableStream, exec: *const Execution) !*ReadableStreamDefaultReader {
     return exec._factory.create(ReadableStreamDefaultReader{
         ._stream = stream,
@@ -116,6 +121,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
+    pub const constructor = bridge.constructor(ReadableStreamDefaultReader.construct, .{});
     pub const read = bridge.function(ReadableStreamDefaultReader.read, .{});
     pub const cancel = bridge.function(ReadableStreamDefaultReader.cancel, .{});
     pub const releaseLock = bridge.function(ReadableStreamDefaultReader.releaseLock, .{});

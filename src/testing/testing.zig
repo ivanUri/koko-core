@@ -474,6 +474,13 @@ fn runWebApiTest(test_file: [:0]const u8) !void {
             frame.js.localScope(&ls);
             defer ls.deinit();
             ls.local.eval("testing.printTimeoutState()", "testing.printTimeoutState()") catch {};
+            // CI may disable console logging. Always emit the fixture's
+            // failure state instead of reporting only a generic timeout.
+            if (ls.local.exec("String(document.body?.textContent ?? '')", "testing.timeoutState()")) |value| {
+                if (value.toStringSliceWithAlloc(arena_allocator)) |state| {
+                    std.debug.print("{s}: timeout state: {s}\n", .{ test_file, state[0..@min(state.len, 4096)] });
+                } else |_| {}
+            } else |_| {}
             return error.TestTimedOut;
         }
         wait_ms -= @intCast(ms_elapsed);

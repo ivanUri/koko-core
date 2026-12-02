@@ -34,6 +34,21 @@ window.testing = {
   check((await reader.read()).done, "read after cancel");
   reader.releaseLock();
   check(!stream.locked, "explicit release");
+  const readable = new ReadableStream();
+  const constructedReader = new ReadableStreamDefaultReader(readable);
+  check(readable.locked, "reader constructor acquires lock");
+  let duplicate;
+  try { new ReadableStreamDefaultReader(readable); } catch (e) { duplicate = e.name; }
+  check(duplicate === "TypeError", "duplicate reader constructor");
+  constructedReader.releaseLock();
+  const writable = new WritableStream();
+  const constructedWriter = new WritableStreamDefaultWriter(writable);
+  check(writable.locked, "writer constructor acquires lock");
+  duplicate = undefined;
+  try { new WritableStreamDefaultWriter(writable); } catch (e) { duplicate = e.name; }
+  check(duplicate === "TypeError", "duplicate writer constructor");
+  constructedWriter.releaseLock();
+  check(!writable.locked, "writer release");
   document.body.id = "pass";
 })().catch(e => { document.body.textContent = String(e); document.body.id = "fail"; });
 </script>

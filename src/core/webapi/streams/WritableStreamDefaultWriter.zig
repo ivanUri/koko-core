@@ -21,6 +21,11 @@ const WritableStreamDefaultWriter = @This();
 
 _stream: ?*WritableStream,
 
+pub fn construct(stream: *WritableStream, exec: *const Execution) !*WritableStreamDefaultWriter {
+    if (stream.getLocked()) return error.TypeError;
+    return stream.getWriter(exec);
+}
+
 pub fn init(stream: *WritableStream, exec: *const Execution) !*WritableStreamDefaultWriter {
     return exec._factory.create(WritableStreamDefaultWriter{
         ._stream = stream,
@@ -100,6 +105,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
+    pub const constructor = bridge.constructor(WritableStreamDefaultWriter.construct, .{});
     pub const write = bridge.function(WritableStreamDefaultWriter.write, .{});
     pub const close = bridge.function(WritableStreamDefaultWriter.close, .{});
     pub const releaseLock = bridge.function(WritableStreamDefaultWriter.releaseLock, .{});

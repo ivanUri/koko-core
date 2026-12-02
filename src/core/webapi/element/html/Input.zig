@@ -176,6 +176,63 @@ pub fn setValue(self: *Input, value: []const u8, frame: *Frame) !void {
     }
 }
 
+// Numeric states share the existing HTML floating-point parser and value
+// sanitizer. Date/time conversion and stepping need a separate calendar model.
+fn supportsNumericValue(self: *const Input) bool {
+    return self._input_type == .number or self._input_type == .range;
+}
+
+fn parseNumeric(value: []const u8) ?f64 {
+    if (!isValidFloatingPoint(value)) return null;
+    return std.fmt.parseFloat(f64, value) catch null;
+}
+
+pub fn getValueAsNumber(self: *const Input) f64 {
+    if (!self.supportsNumericValue()) return std.math.nan(f64);
+    return parseNumeric(self.getValue()) orelse std.math.nan(f64);
+}
+
+pub fn setValueAsNumber(self: *Input, value: f64, frame: *Frame) !void {
+    if (std.math.isInf(value)) return error.TypeError;
+    if (!self.supportsNumericValue()) return error.InvalidStateError;
+    if (std.math.isNan(value)) return self.setValue("", frame);
+    return self.setValue(try formatFloat(frame.call_arena, value), frame);
+}
+
+fn stepNumeric(self: *Input, count: i64, frame: *Frame) !void {
+    if (!self.supportsNumericValue()) return error.InvalidStateError;
+    if (std.mem.eql(u8, self.getStep(), "any")) return error.InvalidStateError;
+    if (count == 0) return;
+    const parsed_step = parseNumeric(self.getStep()) orelse 1;
+    const step = if (parsed_step > 0) parsed_step else 1;
+    const minimum = parseNumeric(self.getMin()) orelse if (self._input_type == .range) @as(f64, 0) else -std.math.inf(f64);
+    const maximum = parseNumeric(self.getMax()) orelse if (self._input_type == .range) @as(f64, 100) else std.math.inf(f64);
+    if (minimum > maximum) return;
+    const base = parseNumeric(self.getMin()) orelse parseNumeric(self.getDefaultValue()) orelse 0;
+    const original = parseNumeric(self.getValue());
+    const value = original orelse 0;
+    const ratio = (value - base) / step;
+    if (!std.math.isFinite(ratio)) return;
+    const nearest = @round(ratio);
+    const aligned = @abs(ratio - nearest) <= 1e-9;
+    const delta: f64 = @floatFromInt(count);
+    var index = if (aligned) nearest + delta else if (count > 0) @ceil(ratio) + delta - 1 else @floor(ratio) + delta + 1;
+    if (std.math.isFinite(minimum)) index = @max(index, @ceil((minimum - base) / step - 1e-9));
+    if (std.math.isFinite(maximum)) index = @min(index, @floor((maximum - base) / step + 1e-9));
+    const candidate = base + index * step;
+    if (!std.math.isFinite(candidate) or candidate < minimum - 1e-9 or candidate > maximum + 1e-9) return;
+    if (original != null and ((count > 0 and candidate < value) or (count < 0 and candidate > value))) return;
+    try self.setValueAsNumber(candidate, frame);
+}
+
+pub fn stepUp(self: *Input, count: ?i32, frame: *Frame) !void {
+    return self.stepNumeric(count orelse 1, frame);
+}
+
+pub fn stepDown(self: *Input, count: ?i32, frame: *Frame) !void {
+    return self.stepNumeric(-@as(i64, count orelse 1), frame);
+}
+
 pub fn resetState(self: *Input, frame: *Frame) !void {
     self._value = if (self._default_value) |value| try self.sanitizeValue(true, value, frame) else null;
     self._checked = self._default_checked;
@@ -1418,6 +1475,9 @@ pub const JsApi = struct {
     pub const onselectionchange = bridge.accessor(Input.getOnSelectionChange, Input.setOnSelectionChange, .{});
     pub const @"type" = bridge.accessor(Input.getType, Input.setType, .{});
     pub const value = bridge.accessor(Input.getValue, setValueFromJS, .{ .dom_exception = true });
+    pub const valueAsNumber = bridge.accessor(Input.getValueAsNumber, Input.setValueAsNumber, .{ .dom_exception = true });
+    pub const stepUp = bridge.function(Input.stepUp, .{ .dom_exception = true });
+    pub const stepDown = bridge.function(Input.stepDown, .{ .dom_exception = true });
     pub const defaultValue = bridge.accessor(Input.getDefaultValue, Input.setDefaultValue, .{});
     pub const checked = bridge.accessor(Input.getChecked, Input.setChecked, .{});
     pub const defaultChecked = bridge.accessor(Input.getDefaultChecked, Input.setDefaultChecked, .{});
