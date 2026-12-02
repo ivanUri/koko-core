@@ -138,7 +138,7 @@ const Runner = struct {
             }
 
             current_test = friendly_name;
-            std.testing.allocator_instance = .{};
+            std.testing.allocator_instance = .init(std.heap.page_allocator, .{});
             const result = t.func();
             current_test = null;
 
@@ -149,7 +149,7 @@ const Runner = struct {
             const ns_taken = slowest.endTiming(friendly_name, is_unnamed_test);
             ns_duration += ns_taken;
 
-            if (std.testing.allocator_instance.deinit() == .leak) {
+            if (std.testing.allocator_instance.deinit() > 0) {
                 leak += 1;
                 Printer.status(.fail, "\n{s}\n\"{s}\" - Memory Leak\n{s}\n", .{ BORDER, friendly_name, BORDER });
             }
