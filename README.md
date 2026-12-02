@@ -241,6 +241,17 @@ run the standard non-incremental test before trusting behavior. The incremental
 CLI is installed under `.koko-cache/incremental-install/`, not `zig-out/`.
 LLVM object emission and final linking may still dominate rebuild time.
 
+### Koko V8 binary distribution (experimental)
+
+The standalone [koko-v8](https://github.com/ivanUri/koko-v8) repository builds the exact wrapper and packages native archives. Once its first tested release is published and the producer commit in `scripts/koko-v8-lock.json` matches, use:
+
+```sh
+node scripts/build-with-v8.mjs dev
+node scripts/build-with-v8.mjs --mode=debug test
+```
+
+The command downloads only the pinned release profile, verifies the checksum, exact wrapper fingerprint, version, revision, producer commit and ABI fields, then links the archive through the existing strict prebuilt path. Until a matching release exists it fails explicitly; ordinary `zig build` still uses the local source wrapper. The lock must be updated together with any ABI-changing wrapper changes. No external snapshot or sanitizer profile is distributed yet.
+
 ### Verified prebuilt V8
 
 This migration branch pins V8 15.8.62.87. Rebuild V8 archives and regenerate

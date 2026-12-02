@@ -127,6 +127,15 @@ pub fn build(b: *std.Build) !void {
 
     b.getInstallStep().dependOn(build_step);
 
+    // Zig 0.17: translate the C header into an explicit module.
+    const translated = b.addTranslateC(.{
+        .root_source_file = b.path("src/binding.h"),
+        .target = target,
+        .optimize = optimize,
+    });
+    translated.addIncludePath(b.path("src"));
+    const c_module = translated.createModule();
+
     // the module we export as a library
     const v8_module = b.addModule("v8", .{
         .root_source_file = b.path("src/v8.zig"),
@@ -137,6 +146,7 @@ pub fn build(b: *std.Build) !void {
     });
     v8_module.addIncludePath(b.path("src"));
     v8_module.addImport("default_exports", build_opts.createModule());
+    v8_module.addImport("v8_c", c_module);
     v8_module.addObjectFile(built_v8.libc_v8_path);
 
     switch (target.result.os.tag) {
@@ -149,7 +159,7 @@ pub fn build(b: *std.Build) !void {
 
     {
         const test_module = b.createModule(.{
-            .root_source_file = b.path("src/v8.zig"),
+            .root_source_file = b.path("src/test.zig"),
             .target = target,
             .optimize = optimize,
             .link_libc = true,
@@ -161,6 +171,7 @@ pub fn build(b: *std.Build) !void {
             .root_module = test_module,
         });
         tests.root_module.addImport("default_exports", build_opts.createModule());
+        tests.root_module.addImport("v8_c", c_module);
 
         tests.root_module.addObjectFile(built_v8.libc_v8_path);
         tests.root_module.addIncludePath(b.path("src"));

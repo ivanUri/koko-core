@@ -1,9 +1,7 @@
 const std = @import("std");
 const t = std.testing;
 
-pub const c = @cImport({
-    @cInclude("binding.h");
-});
+pub const c = @import("v8_c");
 
 pub const Intercepted = struct {
     pub const No = 0;
@@ -2802,7 +2800,7 @@ pub const Json = struct {
 };
 
 inline fn ptrCastAlign(comptime Ptr: type, ptr: anytype) Ptr {
-    const alignment = @typeInfo(Ptr).Pointer.alignment;
+    const alignment = @typeInfo(Ptr).pointer.alignment;
     if (alignment == 0) {
         return @as(Ptr, @ptrCast(ptr));
     } else {

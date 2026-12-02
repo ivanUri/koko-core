@@ -51,7 +51,7 @@ test {
     defer t.allocator.free(res);
 
     std.log.info("{s}", .{res});
-    try t.expectEqualStrings(res, "Hello, World! 🍏🍓1");
+    try t.expectEqualStrings("Hello, World! 🍏🍓1", res);
 }
 
 pub fn valueToRawUtf8Alloc(alloc: std.mem.Allocator, isolate: v8.Isolate, ctx: v8.Context, val: v8.Value) []const u8 {

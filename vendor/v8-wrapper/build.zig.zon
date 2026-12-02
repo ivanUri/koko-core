@@ -14,7 +14,7 @@
     .paths = .{
         "src/",
         "build-tools/",
-        "README",
+        "README.md",
         "LICENSE",
         "build.zig",
         "build.zig.zon",
