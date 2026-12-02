@@ -3,6 +3,7 @@ const t = std.testing;
 const v8 = @import("v8.zig");
 
 test {
+    try v8.verifyAbi();
     // Based on https://chromium.googlesource.com/v8/v8/+/branch-heads/6.8/samples/hello-world.cc
 
     const platform = v8.Platform.initDefault(0, true);

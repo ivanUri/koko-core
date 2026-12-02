@@ -522,6 +522,9 @@ const v8::Data* v8__Isolate__GetDataFromSnapshotOnce(v8::Isolate *self, size_t i
     return local_to_ptr(maybe.ToLocalChecked());
 }
 
+size_t v8__HandleScope__SIZEOF() { return sizeof(v8::HandleScope); }
+size_t v8__ScriptOrigin__SIZEOF() { return sizeof(v8::ScriptOrigin); }
+
 size_t v8__HeapStatistics__SIZEOF() {
     return sizeof(v8::HeapStatistics);
 }

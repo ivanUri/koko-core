@@ -2812,16 +2812,31 @@ pub fn setDcheckFunction(func: fn (file: [*c]const u8, line: c_int, msg: [*c]con
     c.v8__base__SetDcheckFunction(func);
 }
 
+// Run this before constructing any mirrored C++ storage.
+pub fn verifyAbi() !void {
+    const checks = .{
+        .{ "CreateParams", c.v8__Isolate__CreateParams__SIZEOF(), @sizeOf(c.CreateParams) },
+        .{ "HandleScope", c.v8__HandleScope__SIZEOF(), @sizeOf(c.HandleScope) },
+        .{ "ScriptOrigin", c.v8__ScriptOrigin__SIZEOF(), @sizeOf(c.ScriptOrigin) },
+        .{ "TryCatch", c.v8__TryCatch__SIZEOF(), @sizeOf(c.TryCatch) },
+        .{ "PromiseRejectMessage", c.v8__PromiseRejectMessage__SIZEOF(), @sizeOf(c.PromiseRejectMessage) },
+        .{ "ScriptCompilerSource", c.v8__ScriptCompiler__Source__SIZEOF(), @sizeOf(c.ScriptCompilerSource) },
+        .{ "ScriptCompilerCachedData", c.v8__ScriptCompiler__CachedData__SIZEOF(), @sizeOf(c.ScriptCompilerCachedData) },
+        .{ "CompilationDetails", c.v8__ScriptCompiler__CompilationDetails__SIZEOF(), @sizeOf(c.CompilationDetails) },
+        .{ "HeapStatistics", c.v8__HeapStatistics__SIZEOF(), @sizeOf(c.HeapStatistics) },
+    };
+    var mismatch = false;
+    inline for (checks) |check| {
+        if (check[1] != check[2]) {
+            std.debug.print("V8 ABI mismatch {s}: native={d}, Zig={d}\n", .{ check[0], check[1], check[2] });
+            mismatch = true;
+        }
+    }
+    if (mismatch) return error.V8AbiMismatch;
+}
+
 test "Internals." {
-    // Verify struct sizes.
-    const eq = t.expectEqual;
-    try eq(c.v8__Isolate__CreateParams__SIZEOF(), @sizeOf(c.CreateParams));
-    try eq(c.v8__TryCatch__SIZEOF(), @sizeOf(c.TryCatch));
-    try eq(c.v8__PromiseRejectMessage__SIZEOF(), @sizeOf(c.PromiseRejectMessage));
-    try eq(c.v8__ScriptCompiler__Source__SIZEOF(), @sizeOf(c.ScriptCompilerSource));
-    try eq(c.v8__ScriptCompiler__CachedData__SIZEOF(), @sizeOf(c.ScriptCompilerCachedData));
-    try eq(c.v8__ScriptCompiler__CompilationDetails__SIZEOF(), @sizeOf(c.CompilationDetails));
-    try eq(c.v8__HeapStatistics__SIZEOF(), @sizeOf(c.HeapStatistics));
+    try verifyAbi();
 }
 
 // Inspector

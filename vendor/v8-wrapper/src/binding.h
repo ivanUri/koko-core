@@ -308,6 +308,7 @@ typedef struct HeapStatistics {
     size_t number_of_detached_contexts;
     size_t total_global_handles_size;
     size_t used_global_handles_size;
+    uint64_t total_allocated_bytes;
 } HeapStatistics;
 void v8__Isolate__GetHeapStatistics(
     Isolate* self,
@@ -351,9 +352,6 @@ typedef struct CreateParams {
     SharedPtr array_buffer_allocator_shared;
     const intptr_t* external_references;
     bool allow_atomics_wait;
-    bool only_terminate_in_safe_scope;
-    int embedder_wrapper_type_index;
-    int embedder_wrapper_object_index;
     void* fatal_error_callback;
     void* oom_error_callback;
     void* cpp_heap;
@@ -406,6 +404,7 @@ typedef struct HandleScope {
     InternalAddress* prev_next_;
     InternalAddress* prev_limit_;
 } HandleScope;
+usize v8__HandleScope__SIZEOF();
 void v8__HandleScope__CONSTRUCT(HandleScope* buf, Isolate* isolate);
 void v8__HandleScope__DESTRUCT(HandleScope* scope);
 
@@ -1156,6 +1155,7 @@ typedef struct ScriptOrigin {
     Value* source_map_url_;
     void* host_defined_options_;
 } ScriptOrigin;
+usize v8__ScriptOrigin__SIZEOF();
 void v8__ScriptOrigin__CONSTRUCT(ScriptOrigin* buf, const Value* resource_name);
 void v8__ScriptOrigin__CONSTRUCT2(
     ScriptOrigin* buf,
