@@ -8,7 +8,7 @@ test("WebIDL inventory preserves definitions, overload shape, exposure, and incl
   assert.equal(inventory.definitions.find((definition) => definition.name === "EventPhase").kind, "enum");
   assert.equal(inventory.definitions.find((definition) => definition.name === "EventType").kind, "typedef");
   assert.deepEqual(inventory.includes, [{ mixin: "GlobalEventHandlers", target: "EventTarget", source: { file: "core.idl", line: 19 } }]);
-  assert.equal(inventory.members.find((member) => member.id === "Event/attribute/bubbles/2").readonly, true);
+  assert.equal(inventory.members.find((member) => member.interface === "Event" && member.name === "bubbles").readonly, true);
   assert.equal(inventory.members.find((member) => member.interface === "EventTarget" && member.name === "onclick").includedFrom, "GlobalEventHandlers");
 });
 
@@ -17,6 +17,7 @@ test("parser handles partial interfaces, callback interfaces, dictionaries, unio
   const definitions = parseWebIDL(source, "inline.idl");
   const child = definitions.find((definition) => definition.name === "Child");
   assert.equal(child.partial, true);
+  assert.deepEqual(child.extendedAttributes.find(a=>a.name==="Exposed").values,["Window","Worker"]);
   assert.equal(child.inherited, "Parent");
   assert.equal(child.members.find((member) => member.kind === "iterable").type, "DOMString");
   assert.equal(definitions.find((definition) => definition.kind === "callback-interface").inherited, "EventTarget");

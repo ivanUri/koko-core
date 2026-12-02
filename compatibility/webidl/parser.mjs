@@ -7,8 +7,8 @@ function lineAt(source, offset) {
 }
 
 function stripComments(source) {
-  return source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "))
-    .replace(/\/\/[^\n]*/g, (comment) => " ".repeat(comment.length));
+  return source.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,
+    (part) => part.startsWith("/") ? part.replace(/[^\n]/g, " ") : part);
 }
 
 function tokenize(source) {
@@ -73,9 +73,23 @@ function parseExtended(tokens, index) {
       const close = matching(tokens, cursor, "(", ")");
       attr.arguments = joinTokens(tokens.slice(cursor + 1, close));
       cursor = close + 1;
-    } else if (["=", "["] .includes(tokens[cursor]?.value)) {
-      attr.value = tokens[cursor + 1]?.value ?? null;
-      cursor += tokens[cursor].value === "[" ? 3 : 2;
+    } else if (tokens[cursor]?.value === "=") {
+      cursor++;
+      if (tokens[cursor]?.value === "(") {
+        const close = matching(tokens, cursor, "(", ")");
+        if (close < 0 || close > end) throw new Error("Unclosed extended attribute value list");
+        attr.values = tokens.slice(cursor + 1, close).filter(t => t.value !== ",").map(t => t.value);
+        attr.value = joinTokens(tokens.slice(cursor, close + 1));
+        cursor = close + 1;
+      } else {
+        attr.value = tokens[cursor++]?.value ?? null;
+        if (tokens[cursor]?.value === "(") {
+          const close = matching(tokens, cursor, "(", ")");
+          if (close < 0 || close > end) throw new Error("Unclosed extended attribute arguments");
+          attr.arguments = joinTokens(tokens.slice(cursor + 1, close));
+          cursor = close + 1;
+        }
+      }
     }
     attrs.push(attr);
     if (tokens[cursor]?.value === ",") cursor += 1;
@@ -133,9 +147,10 @@ function parseMember(tokens, file, source) {
   member.static = modifiers.has("static");
   member.modifiers = [...modifiers].sort();
   if (tokens[cursor]?.value === "const") {
-    const name = tokens[cursor + 2]?.value;
     const equal = tokens.findIndex((token) => token.value === "=");
-    return { ...member, kind: "constant", name, type: tokens[cursor + 1]?.value ?? "", value: equal >= 0 ? joinTokens(tokens.slice(equal + 1)) : null };
+    const end = equal >= 0 ? equal : tokens.length;
+    const name = tokens[end - 1]?.value;
+    return { ...member, kind: "constant", name, type: joinTokens(tokens.slice(cursor + 1, end - 1)), value: equal >= 0 ? joinTokens(tokens.slice(equal + 1)) : null };
   }
   if (tokens[cursor]?.value === "constructor") {
     const open = tokens.findIndex((token) => token.value === "(");
@@ -212,6 +227,7 @@ export function parseWebIDL(source, file = "inline.webidl") {
       if (tokens[cursor]?.value === ":") cursor += 2;
       const open = tokens.findIndex((token, index) => index >= cursor && token.value === "{");
       const close = open >= 0 ? matching(tokens, open, "{", "}") : -1;
+      if (close < 0) throw new Error("Unclosed callback interface in " + file);
       definitions.push({ kind: "callback-interface", name, partial, inherited, members: parseMembers(tokens.slice(open + 1, close), file, source), extendedAttributes: extended.attrs, source: sourceRef(file, lineAt(source, startToken.start)) });
       cursor = close + 1;
       continue;
@@ -223,7 +239,9 @@ export function parseWebIDL(source, file = "inline.webidl") {
       const equals = tokens.findIndex((token, index) => index > cursor + 1 && token.value === "=");
       const equal = tokens.findIndex((token, index) => index >= close && token.value === "=");
       definitions.push({ kind: "callback", name, returnType: joinTokens(tokens.slice(equals >= 0 ? equals + 1 : cursor + 2, open)), arguments: parseArguments(tokens.slice(open + 1, close)), default: equal >= 0 ? tokens[equal + 1]?.value : null, extendedAttributes: extended.attrs, source: sourceRef(file, lineAt(source, startToken.start)) });
-      cursor = tokens.findIndex((token, index) => index > close && token.value === ";") + 1;
+      const semi = tokens.findIndex((token, index) => index > close && token.value === ";");
+      if (open < 0 || close < 0 || semi < 0) throw new Error("Invalid callback in " + file);
+      cursor = semi + 1;
       continue;
     }
     const keyword = tokens[cursor]?.value;
@@ -236,6 +254,7 @@ export function parseWebIDL(source, file = "inline.webidl") {
       const name = tokens[cursor + 1]?.value;
       const open = tokens.findIndex((token, index) => index > cursor && token.value === "{");
       const close = open >= 0 ? matching(tokens, open, "{", "}") : -1;
+      if (close < 0) throw new Error("Unclosed enum in " + file);
       const values = tokens.slice(open + 1, close).filter((token) => token.value !== ",").map((token) => token.value.replace(/^['"]|['"]$/g, ""));
       definitions.push({ kind: "enum", name, values, extendedAttributes: extended.attrs, source: sourceRef(file, lineAt(source, startToken.start)) });
       cursor = close + 1;
@@ -243,6 +262,7 @@ export function parseWebIDL(source, file = "inline.webidl") {
     }
     if (keyword === "typedef") {
       const semi = tokens.findIndex((token, index) => index > cursor && token.value === ";");
+      if (semi < 0) throw new Error("Unterminated typedef in " + file);
       const part = tokens.slice(cursor + 1, semi);
       definitions.push({ kind: "typedef", name: part.at(-1)?.value, type: joinTokens(part.slice(0, -1)), extendedAttributes: extended.attrs, source: sourceRef(file, lineAt(source, startToken.start)) });
       cursor = semi + 1;
@@ -255,6 +275,7 @@ export function parseWebIDL(source, file = "inline.webidl") {
     if (tokens[afterName]?.value === ":") { inherited = tokens[afterName + 1]?.value ?? null; afterName += 2; }
     const open = tokens.findIndex((token, index) => index >= afterName && token.value === "{");
     const close = open >= 0 ? matching(tokens, open, "{", "}") : -1;
+    if (close < 0) throw new Error("Unclosed " + keyword + " in " + file);
     definitions.push({ kind: mixin ? "interface-mixin" : keyword, name, partial, inherited, members: parseMembers(tokens.slice(open + 1, close), file, source), extendedAttributes: extended.attrs, source: sourceRef(file, lineAt(source, startToken.start)) });
     cursor = close + 1;
     if (!mixin && tokens[cursor]?.value === "includes") cursor += 1;

@@ -1,7 +1,10 @@
 import { readdir } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { parseWebIDLFile } from "./parser.mjs";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { stableId } from "../lib/model.mjs";
+import { resolveDefinitions } from "./resolver.mjs";
 
 async function idlFiles(root) {
   const result = [];
@@ -32,10 +35,6 @@ function categoryFor(file, override) {
   return "OTHER";
 }
 
-function memberId(definition, member, overload = 0) {
-  return stableId([definition.name, member.kind, member.name, String(overload)]);
-}
-
 export async function buildWebIDLInventory({ root, source = "unknown", category = null, context = "Window" }) {
   const absoluteRoot = resolve(root);
   const files = await idlFiles(absoluteRoot);
@@ -48,39 +47,23 @@ export async function buildWebIDLInventory({ root, source = "unknown", category 
     source: { ...definition.source, file: relative(absoluteRoot, join(absoluteRoot, definition.source.file)) },
   })));
   const includes = parsed.flatMap((file) => file.includes.map((include) => ({ ...include, source: { ...include.source, file: file.file } })));
-  const mixins = new Map(definitions.filter((definition) => definition.kind === "interface-mixin").map((definition) => [definition.name, definition]));
-  const members = [];
-  for (const definition of definitions) {
-    for (const [index, member] of (definition.members ?? []).entries()) {
-      members.push({
-        ...member,
-        id: memberId(definition, member, index),
-        interface: definition.name,
-        interfaceId: definition.id,
-        category: definition.category,
-        context: definition.context,
-        source: member.source ?? definition.source,
-      });
-    }
+  if (!files.length) throw new Error("No .idl files found at " + absoluteRoot);
+  const hash=createHash("sha256");
+  for (const file of files) {
+    hash.update(relative(absoluteRoot,file).split("\\").join("/")+"\0");
+    hash.update(await readFile(file));
+    hash.update("\0");
   }
-  for (const include of includes) {
-    const mixin = mixins.get(include.mixin);
-    if (!mixin) continue;
-    for (const [index, member] of (mixin.members ?? []).entries()) {
-      members.push({ ...member, id: memberId({ name: include.target }, member, index), interface: include.target, interfaceId: stableId([source, "interface", include.target]), includedFrom: include.mixin, category: categoryFor(include.source.file, category), context, source: include.source });
-    }
-  }
-  definitions.sort((a, b) => a.id.localeCompare(b.id));
-  members.sort((a, b) => a.id.localeCompare(b.id));
+  const resolved=resolveDefinitions({definitions,includes,source,context});
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: "webidl-inventory",
     source,
     context,
     root: relative(process.cwd(), absoluteRoot),
+    contentHash: "sha256:"+hash.digest("hex"),
     files: parsed.map((file) => file.file).sort(),
-    definitions,
-    members,
+    ...resolved,
     includes: includes.sort((a, b) => `${a.target}/${a.mixin}`.localeCompare(`${b.target}/${b.mixin}`)),
   };
 }
