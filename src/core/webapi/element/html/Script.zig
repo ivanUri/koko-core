@@ -119,6 +119,7 @@ const AttributeReflection = @import("AttributeReflection.zig");
 const FetchPriorityReflection = AttributeReflection.Enumerated(Script, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
 pub const JsApi = struct {
+    pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Script).get, AttributeReflection.ReferrerPolicy(Script).set, .{});
     pub const bridge = js.Bridge(Script);
 
     pub const Meta = struct {

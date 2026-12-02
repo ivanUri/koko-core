@@ -570,6 +570,7 @@ const ImageSrcsetReflection = AttributeReflection.String(Link, "imagesrcset");
 const FetchPriorityReflection = AttributeReflection.Enumerated(Link, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
 pub const JsApi = struct {
+    pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Link).get, AttributeReflection.ReferrerPolicy(Link).set, .{});
     pub const bridge = js.Bridge(Link);
 
     pub const Meta = struct {

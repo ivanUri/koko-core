@@ -360,7 +360,10 @@ pub fn suffersValueMissing(self: *const Select) bool {
     return false;
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+
 pub const JsApi = struct {
+    pub const autocomplete = bridge.accessor(AttributeReflection.String(Select, "autocomplete").get, AttributeReflection.String(Select, "autocomplete").set, .{});
     pub const bridge = js.Bridge(Select);
 
     pub const Meta = struct {

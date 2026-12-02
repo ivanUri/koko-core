@@ -39,6 +39,41 @@ try {
   number.step = "any";
   let stepError; try { number.stepUp(); } catch (e) { stepError = e.name; }
   check(stepError === "InvalidStateError", "step any");
+  const submit = document.createElement("button");
+  for (const control of [submit, input]) {
+    check(control.formAction === document.URL, "default formAction");
+    check(control.formMethod === "" && control.formEnctype === "", "missing overrides");
+    control.formMethod = "POST";
+    check(control.getAttribute("formmethod") === "POST" && control.formMethod === "post", "method reflection");
+    control.formEnctype = "multipart/form-data";
+    check(control.formEnctype === "multipart/form-data", "enctype reflection");
+    control.formAction = "https://example.invalid/submit";
+    check(control.formAction === "https://example.invalid/submit", "action reflection");
+    control.formTarget = "_blank";
+    check(control.getAttribute("formtarget") === "_blank", "target reflection");
+    control.formNoValidate = true;
+    check(control.hasAttribute("formnovalidate"), "novalidate set");
+    control.formNoValidate = false;
+    check(!control.hasAttribute("formnovalidate"), "novalidate clear");
+  }
+  check(form.autocomplete === "on", "form autocomplete default");
+  form.autocomplete = "OFF";
+  check(form.autocomplete === "off", "form autocomplete enum");
+  form.rel = "noopener";
+  check(form.relList.contains("noopener"), "form relList");
+  form.relList.add("noreferrer");
+  check(form.rel.includes("noreferrer"), "live form relList");
+  for (const control of [area, select]) {
+    control.autocomplete = "off";
+    check(control.getAttribute("autocomplete") === "off", "autocomplete reflection");
+  }
+  for (const tag of ["a", "img", "link", "script", "iframe"]) {
+    const element = document.createElement(tag);
+    element.referrerPolicy = "NO-REFERRER";
+    check(element.referrerPolicy === "no-referrer", tag + " referrer policy");
+    element.referrerPolicy = "invalid";
+    check(element.referrerPolicy === "", tag + " invalid referrer policy");
+  }
   document.body.id = "pass";
 } catch(e) { document.body.textContent = String(e); document.body.id = "fail"; }
 </script>

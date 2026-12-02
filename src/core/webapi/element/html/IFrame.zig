@@ -193,6 +193,7 @@ const HeightReflection = AttributeReflection.String(IFrame, "height");
 const LoadingReflection = AttributeReflection.Enumerated(IFrame, "loading", &.{ "lazy", "eager" }, "eager");
 
 pub const JsApi = struct {
+    pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(IFrame).get, AttributeReflection.ReferrerPolicy(IFrame).set, .{});
     pub const bridge = js.Bridge(IFrame);
 
     pub const Meta = struct {

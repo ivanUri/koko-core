@@ -229,6 +229,7 @@ const HreflangReflection = AttributeReflection.String(Anchor, "hreflang");
 const PingReflection = AttributeReflection.String(Anchor, "ping");
 
 pub const JsApi = struct {
+    pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Anchor).get, AttributeReflection.ReferrerPolicy(Anchor).set, .{});
     pub const bridge = js.Bridge(Anchor);
 
     pub const Meta = struct {

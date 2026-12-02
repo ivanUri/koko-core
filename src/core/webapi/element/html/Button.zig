@@ -164,7 +164,14 @@ pub fn hasCustomValidity(self: *const Button) bool {
     return self._custom_validity != null;
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+
 pub const JsApi = struct {
+    pub const formTarget = bridge.accessor(AttributeReflection.String(Button, "formtarget").get, AttributeReflection.String(Button, "formtarget").set, .{});
+    pub const formNoValidate = bridge.accessor(AttributeReflection.Boolean(Button, "formnovalidate").get, AttributeReflection.Boolean(Button, "formnovalidate").set, .{});
+    pub const formEnctype = bridge.accessor(AttributeReflection.FormEnctype(Button).get, AttributeReflection.FormEnctype(Button).set, .{});
+    pub const formMethod = bridge.accessor(AttributeReflection.FormMethod(Button).get, AttributeReflection.FormMethod(Button).set, .{});
+    pub const formAction = bridge.accessor(AttributeReflection.FormAction(Button).get, AttributeReflection.FormAction(Button).set, .{});
     pub const bridge = js.Bridge(Button);
 
     pub const Meta = struct {

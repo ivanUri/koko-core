@@ -221,7 +221,19 @@ const NoValidateReflection = AttributeReflection.Boolean(Form, "novalidate");
 const EnctypeReflection = AttributeReflection.Enumerated(Form, "enctype", &.{ "application/x-www-form-urlencoded", "multipart/form-data", "text/plain" }, "application/x-www-form-urlencoded");
 const EncodingReflection = AttributeReflection.Enumerated(Form, "enctype", &.{ "application/x-www-form-urlencoded", "multipart/form-data", "text/plain" }, "application/x-www-form-urlencoded");
 
+pub fn getRelList(self: *Form, frame: *Frame) !*collections.DOMTokenList {
+    return self.asElement().getRelList(frame);
+}
+
+pub fn setRelList(self: *Form, value: @import("../../../../support/string.zig").String, frame: *Frame) !void {
+    const list = try self.getRelList(frame);
+    try list.setValue(value, frame);
+}
+
 pub const JsApi = struct {
+    pub const relList = bridge.accessor(Form.getRelList, Form.setRelList, .{});
+    pub const rel = bridge.accessor(AttributeReflection.String(Form, "rel").get, AttributeReflection.String(Form, "rel").set, .{});
+    pub const autocomplete = bridge.accessor(AttributeReflection.Enumerated(Form, "autocomplete", &.{ "on", "off" }, "on").get, AttributeReflection.Enumerated(Form, "autocomplete", &.{ "on", "off" }, "on").set, .{});
     pub const bridge = js.Bridge(Form);
     pub const Meta = struct {
         pub const name = "HTMLFormElement";

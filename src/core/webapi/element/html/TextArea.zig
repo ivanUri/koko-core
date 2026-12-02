@@ -423,6 +423,7 @@ pub fn getTextLength(self: *const TextArea) u32 {
 }
 
 pub const JsApi = struct {
+    pub const autocomplete = bridge.accessor(AttributeReflection.String(TextArea, "autocomplete").get, AttributeReflection.String(TextArea, "autocomplete").set, .{});
     pub const bridge = js.Bridge(TextArea);
 
     pub const Meta = struct {

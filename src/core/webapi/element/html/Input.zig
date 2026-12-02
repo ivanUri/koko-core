@@ -1454,6 +1454,12 @@ const AttributeReflection = @import("AttributeReflection.zig");
 const DirNameReflection = AttributeReflection.String(Input, "dirname");
 
 pub const JsApi = struct {
+    pub const useMap = bridge.accessor(AttributeReflection.String(Input, "usemap").get, AttributeReflection.String(Input, "usemap").set, .{});
+    pub const formTarget = bridge.accessor(AttributeReflection.String(Input, "formtarget").get, AttributeReflection.String(Input, "formtarget").set, .{});
+    pub const formNoValidate = bridge.accessor(AttributeReflection.Boolean(Input, "formnovalidate").get, AttributeReflection.Boolean(Input, "formnovalidate").set, .{});
+    pub const formEnctype = bridge.accessor(AttributeReflection.FormEnctype(Input).get, AttributeReflection.FormEnctype(Input).set, .{});
+    pub const formMethod = bridge.accessor(AttributeReflection.FormMethod(Input).get, AttributeReflection.FormMethod(Input).set, .{});
+    pub const formAction = bridge.accessor(AttributeReflection.FormAction(Input).get, AttributeReflection.FormAction(Input).set, .{});
     pub const bridge = js.Bridge(Input);
 
     pub const Meta = struct {

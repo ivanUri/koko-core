@@ -66,3 +66,32 @@ pub fn PositiveInteger(comptime T: type, comptime name: []const u8, comptime fal
         }
     };
 }
+
+// URL reflection for submit controls: an absent or empty formaction uses
+// the owning document URL, not the associated form's action attribute.
+pub fn FormAction(comptime T: type) type {
+    return struct {
+        pub fn get(self: *T, frame: *Frame) ![]const u8 {
+            const element = self.asElement();
+            const owner = element.asNode().ownerFrame(frame);
+            const value = element.getAttributeSafe(.wrap("formaction")) orelse return owner.url;
+            if (value.len == 0) return owner.url;
+            return element.asNode().resolveURL(value, owner, .{});
+        }
+        pub const set = String(T, "formaction").set;
+    };
+}
+
+// The known-values reflection differs from submission defaults: absent or
+// unknown keywords return the empty string for submit button overrides.
+pub fn FormMethod(comptime T: type) type {
+    return Enumerated(T, "formmethod", &.{ "get", "post", "dialog" }, "");
+}
+
+pub fn FormEnctype(comptime T: type) type {
+    return Enumerated(T, "formenctype", &.{ "application/x-www-form-urlencoded", "multipart/form-data", "text/plain" }, "");
+}
+
+pub fn ReferrerPolicy(comptime T: type) type {
+    return Enumerated(T, "referrerpolicy", &.{ "", "no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url" }, "");
+}

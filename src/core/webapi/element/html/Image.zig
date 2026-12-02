@@ -654,6 +654,7 @@ const DecodingReflection = AttributeReflection.Enumerated(Image, "decoding", &.{
 const FetchPriorityReflection = AttributeReflection.Enumerated(Image, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
 pub const JsApi = struct {
+    pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Image).get, AttributeReflection.ReferrerPolicy(Image).set, .{});
     pub const bridge = js.Bridge(Image);
 
     pub const Meta = struct {
