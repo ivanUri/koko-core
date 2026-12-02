@@ -153,8 +153,22 @@ fn maybeEmitProgress(self: *Runner) void {
     hook.callback(hook.context, self.frame);
 }
 
+pub const WaitOutcome = enum {
+    completed,
+    budget_exhausted,
+    terminated,
+    terminal,
+    cdp_socket,
+};
+
+/// Legacy callers retain best-effort snapshot semantics. Callers that report
+/// lifecycle evidence should use waitWithOutcome and inspect the result.
 pub fn wait(self: *Runner, opts: WaitOpts) !void {
-    _ = try self._wait(false, opts);
+    _ = try self.waitWithOutcome(opts);
+}
+
+pub fn waitWithOutcome(self: *Runner, opts: WaitOpts) !WaitOutcome {
+    return self._wait(false, opts);
 }
 
 pub const CDPWaitResult = enum {
@@ -162,7 +176,10 @@ pub const CDPWaitResult = enum {
     cdp_socket,
 };
 pub fn waitCDP(self: *Runner, opts: WaitOpts) !CDPWaitResult {
-    return self._wait(true, opts);
+    return switch (try self._wait(true, opts)) {
+        .cdp_socket => .cdp_socket,
+        else => .done,
+    };
 }
 
 /// Keep servicing the page for a bounded observation window after a lifecycle
@@ -259,15 +276,10 @@ pub fn expandLazy(self: *Runner, opts: ExpandLazyOpts) !void {
     }
 }
 
-fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !CDPWaitResult {
+fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
     var timer = try Timer.start();
     var done_confirmations: u8 = 0;
     if (opts.until == .domstable) self.dom_stability.reset();
-
-    const tick_opts = TickOpts{
-        .ms = 200,
-        .until = opts.until,
-    };
 
     // Periodic V8 GC hint during long waits. V8 is otherwise only nudged on
     // session/page teardown (Browser.zig, Page.zig), so a page that stays
@@ -282,7 +294,7 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !CDPWaitResult {
         // A host deadline is an operation-level cancellation, not merely a V8
         // evaluation interruption. Finish the wait so callers can serialize the
         // last committed document and then run normal ownership-safe teardown.
-        if (self.session.browser.isHostTerminationRequested()) return .done;
+        if (self.session.browser.isHostTerminationRequested()) return .terminated;
 
         if (gc_hint_timer.read() >= gc_hint_period_ns) {
             gc_hint_timer.reset();
@@ -300,8 +312,10 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !CDPWaitResult {
         // navigation latency for any page that issues fetch() from JS.
         self.session.drainDeferredCommit();
 
-        const tick_result = self._tick(is_cdp, tick_opts) catch |err| {
-            if (self.session.browser.isHostTerminationRequested()) return .done;
+        const elapsed_before_tick = timer.read() / std.time.ns_per_ms;
+        const remaining: u32 = @intCast(@as(u64, opts.ms) -| elapsed_before_tick);
+        const tick_result = self._tick(is_cdp, .{ .ms = @min(remaining, 200), .until = opts.until }) catch |err| {
+            if (self.session.browser.isHostTerminationRequested()) return .terminated;
             switch (err) {
                 error.JsError => {}, // already logged (with hopefully more context)
                 else => log.err(.browser, "session wait", .{
@@ -331,18 +345,34 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !CDPWaitResult {
                     self.session.browser.env.runMicrotasks(.macrotask_loop);
                     break :blk 5;
                 }
-                return .done;
+                const live_frame = self.session.pendingOrCurrentFrame() orelse return .terminal;
+                return if (live_frame._parse_state == .complete) .completed else .terminal;
             },
             .cdp_socket => if (comptime is_cdp) return .cdp_socket else unreachable,
         };
         if (tick_result != .done) done_confirmations = 0;
 
-        const ms_elapsed: u32 = @intCast(timer.read() / std.time.ns_per_ms);
+        const ms_elapsed = timer.read() / std.time.ns_per_ms;
         if (ms_elapsed >= opts.ms) {
-            return .done;
+            if (!is_cdp) {
+                if (self.session.pendingOrCurrentFrame()) |live_frame| {
+                    log.debug(.app, "fetch lifecycle budget exhausted", .{
+                        .until = opts.until,
+                        .elapsed_ms = ms_elapsed,
+                        .parse_state = std.meta.activeTag(live_frame._parse_state),
+                        .load_state = live_frame._load_state,
+                        .pending_loads = live_frame._pending_loads,
+                        .script_pending = live_frame._script_manager.base.hasPendingJsWork(),
+                        .http_activity = HostIdle.totalHttpActivity(self.http_client),
+                        .ready_host_work = js.EventLoop.hasReadyWork(&live_frame.js.execution),
+                    });
+                }
+            }
+            return .budget_exhausted;
         }
-        if (next_ms > 0) {
-            Timer.sleepNanoseconds(std.time.ns_per_ms * next_ms);
+        const sleep_ms = @min(@as(u64, next_ms), @as(u64, opts.ms) - ms_elapsed);
+        if (sleep_ms > 0) {
+            Timer.sleepNanoseconds(std.time.ns_per_ms * sleep_ms);
         }
     }
 }
@@ -632,18 +662,18 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
                 ),
             };
 
-            // Lifecycle milestones are boundaries, not host-idle conditions.
-            // In particular, DOMContentLoaded must be observable even when a
-            // page has a long-lived dev HMR socket, recurring timer, or a
-            // MessagePort task queued behind the document. Waiting for
-            // `immediate_host_work` here turns a valid DCL result into a
-            // deadline timeout and prevents callers from receiving the
-            // lifecycle evidence they requested.
+            // Load and DCL are document milestones, not host-idle conditions.
+            // Their handlers have run by this boundary. Background tasks must
+            // not pin the wait; conversely host idleness cannot synthesize an
+            // event the document has not actually reached.
             const milestone_complete = switch (opts.until) {
-                .domcontentloaded => met,
+                .domcontentloaded, .load => met,
                 else => met and !immediate_host_work,
             };
-            const allow_fully_idle_shortcut = opts.until != .domstable;
+            const allow_fully_idle_shortcut = switch (opts.until) {
+                .domcontentloaded, .load, .domstable => false,
+                else => true,
+            };
             if (milestone_complete or (is_done and allow_fully_idle_shortcut)) {
                 // `done` is full idle, so V8 background tasks are part of the
                 // milestone. DOMContentLoaded and load return without draining:
@@ -958,6 +988,21 @@ test "Runner: wait milestone domcontentloaded returns while a timer is scheduled
     try testing.expectEqualStrings("article", try elementText(frame, "#content"));
 }
 
+test "Runner: static inline script dispatches DCL and load before budget" {
+    defer testing.reset();
+    const frame = try testing.pageTest("runner/wait_load_boundary.html", .{ .wait_until_done = false });
+    defer frame._session.removePage();
+
+    var runner = try frame._session.runner(.{});
+    try testing.expectEqual(WaitOutcome.completed, try runner.waitWithOutcome(.{ .ms = 2_000, .until = .load }));
+    try testing.expect(try evaluateWaitScript(frame, "document.readyState === 'complete' && window.marks.dcl === 1 && window.marks.load === 1"));
+    try testing.expectEqualStrings("loaded", try elementText(frame, "#content"));
+    // Delayed SPA work is not a load blocker, but an explicit wait still
+    // pumps the page until that work has completed.
+    try runner.waitForScript("window.marks.hydrated === true", 2_000);
+    try testing.expect(try evaluateWaitScript(frame, "window.marks.load === 1"));
+}
+
 test "Runner: wait milestone domstable ignores a recurring timer" {
     defer testing.reset();
     const frame = try testing.pageTest("runner/wait_timer.html", .{ .wait_until_done = false });
@@ -982,7 +1027,7 @@ test "Runner: wait milestone done stays open while a timer is scheduled" {
 
     var runner = try frame._session.runner(.{});
     const timer = try Timer.start();
-    try runner.wait(.{ .ms = 800, .until = .done });
+    try testing.expectEqual(WaitOutcome.budget_exhausted, try runner.waitWithOutcome(.{ .ms = 800, .until = .done }));
 
     // isFullyIdle is false for the life of the interval, so this wait uses
     // the budget and still returns. Returning at DOMContentLoaded would be

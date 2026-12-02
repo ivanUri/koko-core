@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>#content { width: 240px; height: 120px; }</style>
+<body>
+  <main id="content">article</main>
+  <script>
+    window.marks = { dcl: 0, load: 0, hydrated: false };
+    document.addEventListener('DOMContentLoaded', () => { window.marks.dcl++; });
+    window.addEventListener('load', () => {
+      window.marks.load++;
+      document.getElementById('content').textContent = 'loaded';
+      setInterval(() => {}, 30);
+      setTimeout(() => { window.marks.hydrated = true; }, 120);
+    });
+  </script>
+</body>

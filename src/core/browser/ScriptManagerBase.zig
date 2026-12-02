@@ -923,7 +923,9 @@ pub fn pumpDocumentLifecycle(self: *ScriptManagerBase, frame: *Frame) void {
         }
     }
 
-    if (!self.static_scripts_done or !frame.isDocumentParsing()) return;
+    // The parser-running predicate becomes false once tokenization completes.
+    // The document can still owe DCL/load after that point.
+    if (!self.static_scripts_done or (frame._load_state != .parsing and frame._load_state != .load)) return;
     // Always try to make progress; also service CDP between hops (P0 navigate).
     self.client.serviceInboundCdpIfReadable();
     self.evaluatePendingWhenCentral();
@@ -932,17 +934,20 @@ pub fn pumpDocumentLifecycle(self: *ScriptManagerBase, frame: *Frame) void {
 /// Resume after nested/unsafe; never silent-drop.
 pub fn evaluatePendingWhenCentral(self: *ScriptManagerBase) void {
     if (self.shutdown) return;
-    // Owe DCL when parse+static done, defer heads not incomplete, and load
-    // state still parsing (tailHook not applied yet).
-    const owe_dcl =
-        self.static_scripts_done and
-        self.tail_hook != null and
-        !self.hasIncompleteLifecycleScripts() and
-        self.owner.parentFrame().isDocumentParsing();
+    // The deferred callback clears its queued flag before calling here.
+    // Even an empty script queue needs the lifecycle tail after parsing.
+    // Do not use isDocumentParsing(): it tracks tokenizer activity, not
+    // whether the document has actually dispatched DOMContentLoaded.
+    const owe_tail = if (self.static_scripts_done and self.tail_hook != null and self.defer_scripts.first == null) switch (self.owner) {
+        .frame => |frame| frame._load_state == .parsing or
+            (frame._load_state == .load and !frame._script_manager.frame_notified_of_completion and
+                self.async_scripts.first == null and self.pending_element_callbacks == 0),
+        .worker => false,
+    } else false;
     const need =
         self.evaluate_pending or
         self.hasPendingEvaluateWork() or
-        owe_dcl;
+        owe_tail;
     if (!need) return;
     if (self.is_evaluating) {
         self.evaluate_pending = true;

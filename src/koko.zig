@@ -130,7 +130,8 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         });
     };
     log.debug(.app, "fetch wait start", .{ .url = url, .wait_ms = opts.wait_ms, .wait_until = opts.wait_until });
-    try runner.wait(.{ .ms = opts.wait_ms, .until = opts.wait_until });
+    const wait_outcome = try runner.waitWithOutcome(.{ .ms = opts.wait_ms, .until = opts.wait_until });
+    log.debug(.app, "fetch lifecycle outcome", .{ .url = url, .outcome = wait_outcome, .until = opts.wait_until });
     if (opts.observe_ms > 0) {
         log.debug(.app, "fetch background observe start", .{ .url = url, .observe_ms = opts.observe_ms });
         try runner.pumpFor(opts.observe_ms);
@@ -217,6 +218,7 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     // serialize this final DOM to a sidecar file for consumers that need both
     // HTML and Markdown from the same browser run.
     if (opts.dump_html_file) |path| {
+        log.debug(.app, "fetch sidecar start", .{ .url = url });
         const process_io = io.get();
         const file = try std.Io.Dir.cwd().createFile(process_io, path, .{ .truncate = true });
         defer file.close(process_io);
@@ -231,6 +233,7 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         dom_snapshot_opts.shadow = .skip;
         try dump.root(dump_frame.document, dom_snapshot_opts, &file_writer.interface, dump_frame);
         try file_writer.interface.flush();
+        log.debug(.app, "fetch sidecar done", .{ .url = url });
     }
 
     const writer = opts.writer orelse return;

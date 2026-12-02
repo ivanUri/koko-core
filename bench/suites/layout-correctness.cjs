@@ -116,12 +116,14 @@ function layoutDiagnostics(stderr) {
 // Koko logfmt timestamps are epoch milliseconds. Only use the explicit
 // native app phase markers; an absent marker is unknown, not zero.
 function fetchTimings(stderr, durationMs) {
-  const labels=['fetch create page','fetch navigate start','fetch navigate submitted','fetch wait start','fetch wait done','fetch wait script start','fetch wait script done','fetch dump start','fetch dump done'];
+  const labels=['fetch create page','fetch navigate start','fetch navigate submitted','fetch wait start','fetch wait done','fetch wait script start','fetch wait script done','fetch lifecycle outcome','fetch lifecycle budget exhausted','fetch sidecar start','fetch sidecar done','fetch dump start','fetch dump done'];
   const marks={};
   const lines=[];
+  let lifecycleOutcome=null;
   for (const line of String(stderr||'').split(/\r?\n/)) {
     const match=line.match(/^\$time=(\d+)\s+\$scope=app\s+\$level=debug\s+\$msg="([^"]+)"/);
     if (!match||!labels.includes(match[2])) continue;
+    if (match[2]==='fetch lifecycle outcome') lifecycleOutcome=line.match(/\boutcome=([a-z_]+)/)?.[1]??null;
     if (marks[match[2]]===undefined) marks[match[2]]=Number(match[1]);
     if (lines.length<30) lines.push(line);
   }
@@ -129,15 +131,18 @@ function fetchTimings(stderr, durationMs) {
     const a=marks[start], b=marks[end];
     return Number.isFinite(a)&&Number.isFinite(b)&&b>=a?b-a:null;
   }
-  const observedMs=delta('fetch create page','fetch dump done');
+  const dumpStart=marks['fetch sidecar start']===undefined?'fetch dump start':'fetch sidecar start';
+  const dumpDone=marks['fetch sidecar done']===undefined?'fetch dump done':'fetch sidecar done';
+  const observedMs=delta('fetch create page',dumpDone);
   return {
     source:'koko-logfmt-epoch-ms',
+    lifecycleOutcome,
     pageCreationMs:delta('fetch create page','fetch navigate start'),
     navigationSubmitMs:delta('fetch navigate start','fetch navigate submitted'),
     lifecycleWaitMs:delta('fetch wait start','fetch wait done'),
     waitScriptMs:delta('fetch wait script start','fetch wait script done'),
-    preDumpMs:delta('fetch wait script done','fetch dump start'),
-    serializationMs:delta('fetch dump start','fetch dump done'),
+    preDumpMs:delta('fetch wait script done',dumpStart),
+    serializationMs:delta(dumpStart,dumpDone),
     observedMs,
     // Includes startup, teardown, subprocess and report processing; not an
     // isolated startup or teardown measurement. Clock skew may invalidate it.
@@ -213,6 +218,13 @@ function selfTest() {
   assert.equal(timing.outsideObservedMs,165);
   assert.equal(timing.navigationSubmitMs,null);
   assert.equal(fetchTimings('',100).lifecycleWaitMs,null);
+  const sidecar=fetchTimings([
+    '$time=100 $scope=app $level=debug $msg="fetch lifecycle outcome" outcome=completed',
+    '$time=110 $scope=app $level=debug $msg="fetch sidecar start"',
+    '$time=115 $scope=app $level=debug $msg="fetch sidecar done"'
+  ].join('\n'),100);
+  assert.equal(sidecar.lifecycleOutcome,'completed');
+  assert.equal(sidecar.serializationMs,5);
   console.log('Layout correctness self-test PASS ('+cases.length+' fixtures)');
 }
 
@@ -241,7 +253,7 @@ async function main() {
       console.log(spec.id+': '+status+' ('+differences.length+' differences)');
       function printTiming(result, verdict) {
         const t=result.timings||{};
-        console.log('  wait='+result.waitMs+'ms '+verdict+' total='+result.durationMs+'ms lifecycle='+(t.lifecycleWaitMs??'n/a')+'ms script='+(t.waitScriptMs??'n/a')+'ms dump='+(t.serializationMs??'n/a')+'ms outside='+(t.outsideObservedMs??'n/a')+'ms');
+        console.log('  wait='+result.waitMs+'ms '+verdict+' total='+result.durationMs+'ms lifecycle='+(t.lifecycleWaitMs??'n/a')+'ms outcome='+(t.lifecycleOutcome??'n/a')+' script='+(t.waitScriptMs??'n/a')+'ms dump='+(t.serializationMs??'n/a')+'ms outside='+(t.outsideObservedMs??'n/a')+'ms');
       }
       printTiming(actual,status);
       if (opts.waitSweep) {
