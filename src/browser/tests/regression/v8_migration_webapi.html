@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const div = document.createElement("div");
+  const span = document.createElement("span");
+  span.id = "migration-item";
+  div.appendChild(span);
+  document.body.appendChild(div);
+  const collection = div.children;
+  const inherited = Object.create(collection);
+  const getTag = Object.getOwnPropertyDescriptor(Element.prototype, "tagName").get;
+  let rejected = false;
+  try { getTag.call({}); } catch (error) { rejected = error instanceof TypeError; }
+  const checks = [
+    typeof window.navigator === "object",
+    window.document === document,
+    document.querySelector("#migration-item") === span,
+    collection.length === 1,
+    collection[0] === span,
+    inherited[0] === span,
+    collection.namedItem("migration-item") === span,
+    getTag.call(span) === "SPAN",
+    rejected,
+    typeof fetch === "function",
+    typeof Worker === "function",
+  ];
+  Promise.resolve().then(() => {
+    document.body.textContent = JSON.stringify(checks);
+    if (checks.every(Boolean)) document.body.id = "pass";
+  });
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

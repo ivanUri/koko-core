@@ -54,6 +54,7 @@ external_references: [countExternalReferences()]isize,
 owns_data: bool = false,
 
 pub fn load() !Snapshot {
+    try @import("v8").verifyAbi();
     if (loadEmbedded()) |snapshot| {
         return snapshot;
     }
@@ -112,6 +113,7 @@ fn isValid(self: Snapshot) bool {
 }
 
 pub fn create() !Snapshot {
+    try @import("v8").verifyAbi();
     var external_references = collectExternalReferences();
 
     var params: v8.CreateParams = undefined;
@@ -349,7 +351,7 @@ fn countExternalReferences() comptime_int {
             count += 1;
         }
 
-        const declarations = @typeInfo(JsApi).@"struct".field_names;
+        const declarations = @typeInfo(JsApi).@"struct".decl_names;
         inline for (declarations) |name| {
             const value = @field(JsApi, name);
             const T = @TypeOf(value);
@@ -419,7 +421,7 @@ fn collectExternalReferences() [countExternalReferences()]isize {
             idx += 1;
         }
 
-        const declarations = @typeInfo(JsApi).@"struct".field_names;
+        const declarations = @typeInfo(JsApi).@"struct".decl_names;
         inline for (declarations) |name| {
             const value = @field(JsApi, name);
             const T = @TypeOf(value);
@@ -490,6 +492,8 @@ fn collectExternalReferences() [countExternalReferences()]isize {
         }
     }
 
+    std.debug.assert(idx + 1 == references.len);
+    std.debug.assert(references[idx] == 0);
     return references;
 }
 
@@ -497,7 +501,7 @@ fn countInternalFields(comptime JsApi: type) u8 {
     var last_used_id = 0;
     var cache_count: u8 = 0;
 
-    inline for (@typeInfo(JsApi).@"struct".field_names) |name| {
+    inline for (@typeInfo(JsApi).@"struct".decl_names) |name| {
         const value = @field(JsApi, name);
         const definition = @TypeOf(value);
 
@@ -546,7 +550,7 @@ pub fn illegalConstructorCallback(raw_info: ?*const v8.FunctionCallbackInfo) cal
 
 // Helper to check if a JsApi has a NamedIndexed handler (public for reuse)
 fn hasNamedIndexedGetter(comptime JsApi: type) bool {
-    const declarations = @typeInfo(JsApi).@"struct".field_names;
+    const declarations = @typeInfo(JsApi).@"struct".decl_names;
     inline for (declarations) |name| {
         const value = @field(JsApi, name);
         const T = @TypeOf(value);
@@ -619,7 +623,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
     const own_properties = @hasDecl(JsApi.Meta, "own_properties") and JsApi.Meta.own_properties;
     const member_template = if (own_properties) instance else prototype;
 
-    const declarations = @typeInfo(JsApi).@"struct".field_names;
+    const declarations = @typeInfo(JsApi).@"struct".decl_names;
     var has_named_index_getter = false;
 
     inline for (declarations) |name| {
@@ -785,4 +789,13 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
             v8.v8__ObjectTemplate__SetNamedHandler(instance, &configuration);
         }
     }
+}
+
+// Guard against accidentally iterating instance fields instead of declarations.
+test "V8 migration: WebAPI declaration registration" {
+    const Window = @import("../webapi/Window.zig");
+    const HTMLCollection = @import("../webapi/collections/HTMLCollection.zig");
+    try std.testing.expect(countInternalFields(Window.JsApi) >= 3);
+    try std.testing.expect(hasNamedIndexedGetter(HTMLCollection.JsApi));
+    try std.testing.expect(countExternalReferences() > JsApis.len);
 }

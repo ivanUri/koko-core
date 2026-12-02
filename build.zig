@@ -1392,10 +1392,14 @@ fn addCImportModules(b: *Build, mod: *Build.Module, target: Build.ResolvedTarget
 
     const c_curl = addTranslateCImport(b, mod, "c_curl", b.path("src/c/curl.h"), target, optimize);
     if (hasCurlImpersonate(b, target.result.os.tag)) {
-        c_curl.addIncludePath(b.path(if (target.result.os.tag == .macos) curl_impersonate_macos_include else curl_impersonate_linux_include));
-    } else {
-        c_curl.addIncludePath(curl.path("include"));
+        const include = if (target.result.os.tag == .macos or
+            !fileExists(b, curl_impersonate_linux_include ++ "/curl/curl.h"))
+            curl_impersonate_macos_include
+        else
+            curl_impersonate_linux_include;
+        c_curl.addIncludePath(b.path(include));
     }
+    c_curl.addIncludePath(curl.path("include"));
     c_curl.addIncludePath(curl.path("lib"));
 
     const c_idna = addTranslateCImport(b, mod, "c_idna", b.path("src/c/idna.h"), target, optimize);

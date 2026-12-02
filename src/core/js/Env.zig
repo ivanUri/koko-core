@@ -110,6 +110,8 @@ isolate: js.Isolate,
 
 contexts: [64]*Context,
 context_count: usize,
+// Stable weak Global storage: V8 clears its slot in place on collection.
+queue_lifetimes: ?*QueueLifetime = null,
 
 // just kept around because we need to free it on deinit
 isolate_params: *v8.CreateParams,
@@ -144,6 +146,12 @@ termination_requested: std.atomic.Value(bool) = .init(false),
 classic_code_cache: @import("ClassicCodeCache.zig") = .{},
 scheduler_pump_depth: u8 = 0,
 macrotask_run_depth: u8 = 0,
+
+const QueueLifetime = struct {
+    next: ?*QueueLifetime,
+    context: v8.Global,
+    queue: *v8.MicrotaskQueue,
+};
 
 pub const InitOpts = struct {
     with_inspector: bool = false,
@@ -199,6 +207,7 @@ test "bounded V8 stack budget stays inside the worker stack" {
 }
 
 pub fn init(app: *App, opts: InitOpts) !Env {
+    try @import("v8").verifyAbi();
     if (comptime IS_DEBUG) {
         comptime {
             // V8 requirement for any data using SetAlignedPointerInInternalField
@@ -320,6 +329,13 @@ pub fn deinit(self: *Env) void {
 
     self.classic_code_cache.deinit(allocator);
     self.waitForBackgroundTasks();
+    // Reset weak handles before freeing their stable storage. The C bridge
+    // releases any remaining queue roots during isolate disposal.
+    while (self.queue_lifetimes) |entry| {
+        self.queue_lifetimes = entry.next;
+        v8.v8__Global__Reset(&entry.context);
+        allocator.destroy(entry);
+    }
     self.isolate.exit();
     self.isolate.deinit();
     v8.v8__ArrayBuffer__Allocator__DELETE(self.isolate_params.array_buffer_allocator.?);
@@ -353,6 +369,8 @@ const ContextKind = enum {
 
 fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: ContextKind) !*Context {
     const is_frame = comptime @TypeOf(global) == *Frame;
+    if (self.context_count >= self.contexts.len) return error.TooManyContexts;
+    self.reapCollectedQueues();
 
     const context_arena = try self.app.arena_pool.acquire(.medium, params.debug_name);
     errdefer self.app.arena_pool.release(context_arena);
@@ -363,8 +381,11 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
     defer hs.deinit();
 
     // Create a per-context microtask queue for isolation
-    const microtask_queue = v8.v8__MicrotaskQueue__New(isolate.handle, v8.kExplicit).?;
-    errdefer v8.v8__MicrotaskQueue__DELETE(microtask_queue);
+    const lifetime = try self.allocator.create(QueueLifetime);
+    const microtask_queue = v8.v8__MicrotaskQueue__New(isolate.handle, v8.kExplicit) orelse {
+        self.allocator.destroy(lifetime);
+        return error.MicrotaskQueueCreationFailed;
+    };
 
     // Restore the context from the snapshot (0 = Page, 1 = DedicatedWorker, 2 = SharedWorker)
     const snapshot_index: u32 = switch (kind) {
@@ -376,11 +397,23 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         .global_template = null,
         .global_object = null,
         .microtask_queue = microtask_queue,
-    }).?;
+    }) orelse {
+        v8.v8__MicrotaskQueue__DELETE(microtask_queue);
+        self.allocator.destroy(lifetime);
+        return error.ContextCreationFailed;
+    };
+
+    // V8 15.8 requires the queue root until the associated context is gone
+    // or detached. A weak Global observes actual collection, not Zig teardown.
+    lifetime.* = .{ .next = self.queue_lifetimes, .context = undefined, .queue = microtask_queue };
+    v8.v8__Global__New(isolate.handle, v8_context, &lifetime.context);
+    v8.v8__Global__SetWeak(&lifetime.context);
+    self.queue_lifetimes = lifetime;
 
     // Create the v8::Context and wrap it in a v8::Global
     var context_global: v8.Global = undefined;
     v8.v8__Global__New(isolate.handle, v8_context, &context_global);
+    errdefer v8.v8__Global__Reset(&context_global);
 
     // Get the global object for the context
     const global_obj = v8.v8__Context__Global(v8_context).?;
@@ -404,6 +437,7 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         .subtype = null,
     };
     v8.v8__Object__SetAlignedPointerInInternalField(global_obj, 0, tao);
+    errdefer v8.v8__Object__SetAlignedPointerInInternalField(global_obj, 0, null);
 
     const context_id = self.context_id;
     self.context_id = context_id + 1;
@@ -459,9 +493,7 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
     v8.v8__Context__SetAlignedPointerInEmbedderData(v8_context, 1, @ptrCast(context));
 
     const count = self.context_count;
-    if (count >= self.contexts.len) {
-        return error.TooManyContexts;
-    }
+    std.debug.assert(count < self.contexts.len);
     self.contexts[count] = context;
     self.context_count = count + 1;
 
@@ -1356,11 +1388,28 @@ pub fn runIdleTasks(self: *const Env) void {
 // any contexts which have been freed.
 // This GC is very aggressive. Use memoryPressureNotification for less
 // aggressive GC passes.
+// Only release a queue root after V8 has cleared the associated weak handle.
+// No V8 callbacks run here and no new Local handles keep dead contexts alive.
+fn reapCollectedQueues(self: *Env) void {
+    if (self.checkpoint_active or self.anyContextOnV8Stack()) return;
+    var link = &self.queue_lifetimes;
+    while (link.*) |entry| {
+        if (entry.context.data_ptr == 0) {
+            link.* = entry.next;
+            v8.v8__MicrotaskQueue__DELETE(entry.queue);
+            self.allocator.destroy(entry);
+        } else {
+            link = &entry.next;
+        }
+    }
+}
+
 pub fn lowMemoryNotification(self: *Env) void {
     var handle_scope: js.HandleScope = undefined;
     handle_scope.init(self.isolate);
     defer handle_scope.deinit();
     self.isolate.lowMemoryNotification();
+    self.reapCollectedQueues();
 }
 
 // V8 doesn't immediately free memory associated with
@@ -1376,6 +1425,7 @@ pub fn memoryPressureNotification(self: *Env, level: Isolate.MemoryPressureLevel
     handle_scope.init(self.isolate);
     defer handle_scope.deinit();
     self.isolate.memoryPressureNotification(level);
+    self.reapCollectedQueues();
 }
 
 pub fn dumpMemoryStats(self: *Env) void {

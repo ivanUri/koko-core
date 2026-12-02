@@ -299,8 +299,9 @@ pub fn deinit(self: *Context) void {
     // realm. A detached/stale iframe can no longer be entered, but it must
     // still release them exactly once.
     defer self.page.releaseOrigin(self.origin);
+    // Env owns the queue root until V8 actually collects the Context. Reset
+    // only our strong Global here; surviving JS references may still use it.
     defer v8.v8__Global__Reset(&self.handle);
-    defer v8.v8__MicrotaskQueue__DELETE(self.microtask_queue);
 
     for (self.global_modules.items) |*global| {
         v8.v8__Global__Reset(global);

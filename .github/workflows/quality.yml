@@ -36,13 +36,12 @@ jobs:
   check-and-test:
     name: Check and test (macOS arm64)
     needs: format
-    # V8 14 requires a macOS 15+ SDK. macos-14 images can expose only SDK 14.x.
+    # Match the published macOS arm64 V8 release profile.
     runs-on: macos-15
     timeout-minutes: 180
     env:
       KOKO_DISABLE_TELEMETRY: "true"
       TEST_FAIL_FIRST: "true"
-      V8_ARCHIVE: ${{ github.workspace }}/.ci-v8/profile/obj/zig/libc_v8.a
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,44 +56,14 @@ jobs:
           cache-key: ${{ hashFiles('build.zig', 'build.zig.zon', 'vendor/**') }}
       - name: Prepare Zig cache directories
         run: mkdir -p .zig-cache/tmp .koko-cache
-      - name: Resolve V8 ABI cache key
-        id: v8-key
-        shell: bash
-        run: |
-          set -euo pipefail
-          key="$(bash scripts/ci-v8-cache.sh key)"
-          test -n "$key"
-          echo "key=$key" >> "$GITHUB_OUTPUT"
-      - name: Restore exact V8 archive
-        id: v8-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: .ci-v8/profile
-          key: ${{ steps.v8-key.outputs.key }}
-      - name: Build V8 archive on cache miss
-        if: steps.v8-cache.outputs.cache-hit != 'true'
-        run: bash scripts/ci-v8-cache.sh build
-      - name: Verify V8 ABI and archive checksum
-        run: bash scripts/ci-v8-cache.sh verify
-      # Save before compiling Koko, so later source/test failures do not
-      # discard a successful expensive V8 build.
-      - name: Save verified V8 archive
-        if: steps.v8-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: .ci-v8/profile
-          key: ${{ steps.v8-key.outputs.key }}
+      - name: Verify pinned V8 release
+        run: node scripts/build-with-v8.mjs verify
       - name: Compile check
-        run: >-
-          zig build check -Doptimize=debug -Ddeps-optimize=debug
-          -Dprebuilt_v8_path="$V8_ARCHIVE" -Dstrict-prebuilt-v8=true
-          -Dv8_enable_pointer_compression=true -Dv8_missing_shims=false
+        run: node scripts/build-with-v8.mjs check
+      - name: Build executable
+        run: node scripts/build-with-v8.mjs dev
       - name: Run deterministic tests
-        run: >-
-          zig build test -Doptimize=debug -Ddeps-optimize=debug
-          -Dprebuilt_v8_path="$V8_ARCHIVE" -Dstrict-prebuilt-v8=true
-          -Dv8_enable_pointer_compression=true -Dv8_missing_shims=false
+        run: node scripts/build-with-v8.mjs test
 
   benchmark-unit-tests:
     name: Benchmark unit tests (Node 22)

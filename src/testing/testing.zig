@@ -574,6 +574,10 @@ test "tests:beforeAll" {
     wg.wait();
 }
 
+test "V8 migration: WebAPI registration and receiver smoke" {
+    try htmlRunner("regression/v8_migration_webapi.html", .{});
+}
+
 test "resource policy: no-images completes without an image transfer" {
     defer reset();
     const previous = test_config.mode.serve.resource_policy;

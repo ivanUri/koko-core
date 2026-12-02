@@ -142,9 +142,7 @@ const Runner = struct {
             const result = t.func();
             current_test = null;
 
-            if (webapi_html_test_mode and self.subtests.items.len == 0) {
-                continue;
-            }
+            const no_matching_subtests = webapi_html_test_mode and self.subtests.items.len == 0;
 
             const ns_taken = slowest.endTiming(friendly_name, is_unnamed_test);
             ns_duration += ns_taken;
@@ -152,6 +150,10 @@ const Runner = struct {
             if (std.testing.allocator_instance.deinit() > 0) {
                 leak += 1;
                 Printer.status(.fail, "\n{s}\n\"{s}\" - Memory Leak\n{s}\n", .{ BORDER, friendly_name, BORDER });
+            }
+
+            if (no_matching_subtests) {
+                if (result) |_| continue else |_| {}
             }
 
             if (result) |_| {
