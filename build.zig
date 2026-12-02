@@ -418,11 +418,12 @@ const curl_impersonate_linux_include = "vendor/curl-impersonate/linux/include";
 // Zig 0.17 removed Build.pathFromRoot. Keep root-relative paths explicit
 // when passing them as strings to child processes or dependency options.
 fn rootPath(b: *Build, rel: []const u8) []const u8 {
-    return std.fs.path.join(b.allocator, &.{ b.build_root.path orelse ".", rel }) catch @panic("OOM");
+    return b.root.joinString(b.allocator, rel) catch @panic("OOM");
 }
 
 fn fileExists(b: *Build, rel: []const u8) bool {
-    b.build_root.handle.access(b.graph.io, rel, .{}) catch return false;
+    b.dependOnFileMetadata(b.path(rel));
+    b.root.access(b.graph.io, rel, .{}) catch return false;
     return true;
 }
 
@@ -863,10 +864,10 @@ fn renderUnistringHeader(b: *Build, dep: *Build.Dependency, name: []const u8) *B
     const in_rel = b.fmt("unistring/{s}.in.h", .{name});
     const out_name = b.fmt("{s}.h", .{name});
     const lazy = dep.path(in_rel);
-    const path = lazy.getPath3(b, null);
-
-    const file = path.root_dir.handle.openFile(b.graph.io, path.sub_path, .{}) catch |e| {
-        std.debug.panic("openFile {s}: {s}", .{ path.sub_path, @errorName(e) });
+    // The source package is already resolved; LazyPath itself stays deferred.
+    b.dependOnFileContents(lazy);
+    const file = dep.builder.root.openFile(b.graph.io, in_rel, .{}) catch |e| {
+        std.debug.panic("openFile {s}: {s}", .{ in_rel, @errorName(e) });
     };
     defer file.close(b.graph.io);
     var file_reader = file.readerStreaming(b.graph.io, &.{});
@@ -948,7 +949,8 @@ fn buildCurl(
 
     const byte_size = struct {
         fn it(b2: *std.Build, target2: Build.ResolvedTarget, name: []const u8, comptime ctype: std.Target.CType) []const u8 {
-            const size = target2.result.cTypeByteSize(ctype);
+            const size = target2.result.cTypeByteSize(ctype) orelse
+                std.debug.panic("unsupported C type size: {s} on {s}", .{ @tagName(ctype), @tagName(target2.result.cpu.arch) });
             return std.fmt.allocPrint(b2.allocator, "#define SIZEOF_{s} {d}", .{ name, size }) catch @panic("OOM");
         }
     }.it;
