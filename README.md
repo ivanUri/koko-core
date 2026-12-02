@@ -243,6 +243,10 @@ LLVM object emission and final linking may still dominate rebuild time.
 
 ### Verified prebuilt V8
 
+This migration branch pins V8 15.8.62.87. Rebuild V8 archives and regenerate
+snapshots from that revision; do not reuse 14.0.365.4 artifacts. See
+[V8 migration status](V8_158_MIGRATION.md).
+
 For artifacts from a trusted producer, record the real build profile once at
 production time. Example for an Apple Silicon release archive with matching
 external snapshot and pointer compression on:
@@ -264,8 +268,9 @@ The manifest checks the pinned V8 version, target OS/arch, debug ABI profile,
 pointer compression, sanitizer/sandbox configuration and archive/snapshot
 hashes. It binds the producer's declared metadata to bytes; it is not a
 signature or an independent binary ABI inspector. Never generate metadata for
-an archive whose origin/profile you do not know. Existing non-strict prebuilt
-usage remains supported.
+an archive whose origin/profile you do not know. Strict verification is now
+the default for supplied archives; `-Dstrict-prebuilt-v8=false` is an explicit,
+unsafe opt-out for controlled debugging only. Old schema-1 manifests are rejected.
 
 ### Measure build performance
 

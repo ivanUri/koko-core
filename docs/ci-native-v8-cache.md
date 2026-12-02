@@ -1,7 +1,7 @@
 # Native quality CI: V8 archive cache
 
 The macOS arm64 Quality job retains the original Debug runtime checks and uses
-a separate source-build step for V8 14.0.365.4. On a cold run it compiles the
+a separate source-build step for V8 15.8.62.87. On a cold run it compiles the
 wrapper with the same Debug GN profile (pointer compression on, ASAN/TSAN and
 sandbox off), records a SHA-256 ABI sidecar, and saves just the archive,
 profile args.gn and sidecar before compiling Koko. The V8 source checkout and

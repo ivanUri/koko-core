@@ -149,8 +149,8 @@ Cơ chế cache hai tầng trong `vendor/v8-wrapper/build.zig`:
 
 - `cache_root` mặc định `.lp-cache`, nhưng `build.zig` gốc luôn override
   bằng `b.pathFromRoot(".koko-cache")` → mọi artifact V8 nằm dưới
-  `.koko-cache/v8-14.0.365.4/` và `.koko-cache/depot_tools-14.0.365.4/`
-  (version hiện tại `V8_VERSION = "14.0.365.4"` — hardcode trong
+  `.koko-cache/v8-15.8.62.87/` và `.koko-cache/depot_tools-15.8.62.87/`
+  (version hiện tại `V8_VERSION = "15.8.62.87"` — hardcode trong
   `vendor/v8-wrapper/build.zig`).
 - **`bootstrapDepotTools`**: kiểm tra marker file
   `.koko-cache/depot_tools-<ver>/.bootstrap-complete`. Nếu tồn tại → in
@@ -180,7 +180,7 @@ Cơ chế cache hai tầng trong `vendor/v8-wrapper/build.zig`:
   release `zig-v8-fork`, không cần depot_tools/V8 source tại tất cả).
 
 **Kích thước thực tế quan sát**: `.koko-cache/` ~**8.9GB** (gồm
-`depot_tools-14.0.365.4/` và `v8-14.0.365.4/` — chứa toàn bộ Chromium
+`depot_tools-15.8.62.87/` và `v8-15.8.62.87/` — chứa toàn bộ Chromium
 depot_tools + V8 source tree + object files build). Đây không phải cache có
 thể xóa tùy tiện (xem mục 7).
 
@@ -493,7 +493,7 @@ server (`serve`), không phải để dev/test.
    `/usr/local/bin/zig`. Chọn arch (`x86_64`/`aarch64`) theo
    `$TARGETPLATFORM` (hỗ trợ multi-arch Docker build).
 6. Tải **V8 prebuilt** (`libc_v8.a`) từ GitHub release riêng của Koko
-   (`koko-io/zig-v8-fork`, tag `ZIG_V8=v0.4.4`, ứng với `V8=14.0.365.4`) —
+   (`koko-io/zig-v8-fork`, tag `ZIG_V8=v0.4.4`, ứng với `V8=15.8.62.87`) —
    đây chính là con đường `-Dprebuilt_v8_path` (mục 4a), **hoàn toàn bỏ qua
    depot_tools/V8-from-source** để build Docker image nhanh và không cần
    `.koko-cache` 8.9GB.

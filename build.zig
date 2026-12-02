@@ -43,9 +43,8 @@ pub fn build(b: *Build) !void {
     if (test_filter) |filter| {
         if (filter.len == 0 or std.mem.indexOfScalar(u8, filter, '#') != null) return error.InvalidCompileTestFilter;
     }
-    const strict_prebuilt = b.option(bool, "strict-prebuilt-v8", "Require a matching hashed V8 ABI manifest for prebuilt archives") orelse false;
-
     const prebuilt_v8_path = b.option([]const u8, "prebuilt_v8_path", "Path to prebuilt libc_v8.a");
+    const strict_prebuilt = b.option(bool, "strict-prebuilt-v8", "Require a matching hashed V8 ABI manifest for prebuilt archives (default when supplied)") orelse (prebuilt_v8_path != null);
     const snapshot_path = b.option([]const u8, "snapshot_path", "Path to v8 snapshot");
     const version = resolveVersion(b);
     var stdout = std.Io.File.stdout().writerStreaming(b.graph.io, &.{});

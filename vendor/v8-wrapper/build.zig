@@ -1,6 +1,8 @@
 const std = @import("std");
 
-const V8_VERSION: []const u8 = "14.0.365.4";
+// Chrome 158 stable branch; pin an immutable upstream revision, not branch HEAD.
+const V8_VERSION: []const u8 = "15.8.62.87";
+const V8_REVISION: []const u8 = "83c15b5eaa4150e2ea9151923c0cb917be0e5d2a";
 
 const LazyPath = std.Build.LazyPath;
 
@@ -96,7 +98,7 @@ pub fn build(b: *std.Build) !void {
 
     const prebuilt_v8_path = b.option([]const u8, "prebuilt_v8_path", "Path to prebuilt libc_v8.a");
 
-    const v8_dir = b.fmt("{s}/v8-{s}", .{ cache_root, V8_VERSION });
+    const v8_dir = b.fmt("{s}/v8-{s}-{s}", .{ cache_root, V8_VERSION, V8_REVISION[0..12] });
     const depot_tools_dir = b.fmt("{s}/depot_tools-{s}", .{ cache_root, V8_VERSION });
 
     const built_v8 = if (prebuilt_v8_path) |path| blk: {
@@ -335,7 +337,7 @@ fn bootstrapV8(
         \\  }},
         \\]
         \\
-    , .{V8_VERSION});
+    , .{V8_REVISION});
 
     const write_gclient = b.addSystemCommand(&.{ "sh", "-c" });
     write_gclient.addArg(b.fmt("echo '{s}' > {s}/.gclient", .{ gclient_content, v8_dir }));
@@ -372,6 +374,11 @@ fn bootstrapV8(
     addDepotToolsToPath(gclient_sync, depot_tools_dir);
     gclient_sync.step.dependOn(&write_gclient_args.step);
 
+    // Refuse to build from a different checkout even if gclient succeeds.
+    const verify_revision = b.addSystemCommand(&.{ "sh", "-c", "test \"$(git rev-parse HEAD)\" = \"$1\"", "verify-v8-revision", V8_REVISION });
+    verify_revision.setCwd(.{ .cwd_relative = v8_dir });
+    verify_revision.step.dependOn(&gclient_sync.step);
+
     // Run clang update
     const clang_update = b.addSystemCommand(&.{
         getDepotToolExePath(b, depot_tools_dir, "python-bin/python3"),
@@ -379,7 +386,7 @@ fn bootstrapV8(
     });
     clang_update.setCwd(.{ .cwd_relative = v8_dir });
     addDepotToolsToPath(clang_update, depot_tools_dir);
-    clang_update.step.dependOn(&gclient_sync.step);
+    clang_update.step.dependOn(&verify_revision.step);
 
     // Create marker file
     const create_marker = b.addSystemCommand(&.{ "touch", marker_file });

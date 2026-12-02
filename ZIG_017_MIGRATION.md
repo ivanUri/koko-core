@@ -1,6 +1,6 @@
 # Zig 0.17.1 migration (experimental)
 
-Base: `28717598216e1f083392e5a62f3e35dbd9a33d48` (Zig 0.16.0). Do not merge until validation passes. V8 revision, native dependency versions, and package hashes are intentionally unchanged.
+Base: `28717598216e1f083392e5a62f3e35dbd9a33d48` (Zig 0.16.0). Do not merge until validation passes. The first commit retained V8. A separate commit on this branch now pins V8 15.8.62.87 at the user's request; see [V8 migration](V8_158_MIGRATION.md). Other native dependency versions and package hashes remain unchanged.
 
 ## Initial changes
 

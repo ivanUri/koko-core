@@ -16,9 +16,10 @@ async function main() {
   }
   const wrapper = readFileSync(new URL('../vendor/v8-wrapper/build.zig',import.meta.url),'utf8');
   const version = wrapper.match(/const V8_VERSION:[^=]+=[ \t]*"([^"]+)"/)?.[1];
-  if (!version) fail('V8 version not found');
+  const revision = wrapper.match(/const V8_REVISION:[^=]+=[ \t]*"([0-9a-f]{40})"/)?.[1];
+  if (!version || !revision) fail('V8 version or immutable revision not found');
   const metadata = {
-    schema: 1, version, os, arch,
+    schema: 2, version, revision, os, arch,
     debug: optimize === 'Debug', pointerCompression: pc === 'true',
     asan: asan === 'true', tsan: tsan === 'true', sandbox: tsan === 'true',
     archiveSha256: await sha256(archive),

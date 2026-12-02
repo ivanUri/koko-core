@@ -5,6 +5,12 @@
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
 #include "include/v8.h"
+#include "include/v8-version.h"
+
+// These bindings depend on public and internal V8 ABI details. Reject stale headers.
+static_assert(V8_MAJOR_VERSION == 15 && V8_MINOR_VERSION == 8 &&
+              V8_BUILD_NUMBER == 62 && V8_PATCH_LEVEL == 87,
+              "Koko V8 bindings require V8 15.8.62.87");
 #include "src/api/api.h"
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/v8-string-conversions.h"
