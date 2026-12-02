@@ -16,15 +16,17 @@ const std = @import("std");
 const builtin = @import("builtin");
 
 const koko_version = std.SemanticVersion.parse(@import("build.zig.zon").version) catch unreachable;
-const min_zig_version = std.SemanticVersion.parse(@import("build.zig.zon").minimum_zig_version) catch unreachable;
+// The build API and native bindings are validated against one Zig release.
+const required_zig_version = std.SemanticVersion.parse(@import("build.zig.zon").minimum_zig_version) catch unreachable;
 
 const Build = blk: {
-    if (builtin.zig_version.order(min_zig_version) == .lt) {
+    if (builtin.zig_version.order(required_zig_version) != .eq) {
         const message = std.fmt.comptimePrint(
-            \\Zig version is too old:
+            \\Unsupported Zig version for Koko:
             \\  current Zig version: {f}
-            \\  minimum Zig version: {f}
-        , .{ builtin.zig_version, min_zig_version });
+            \\  required Zig version: {f}
+            \\Select this version in your IDE or PATH, then retry.
+        , .{ builtin.zig_version, required_zig_version });
         @compileError(message);
     } else {
         break :blk std.Build;
