@@ -201,6 +201,14 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     application_snapshot_emitted = true;
 
     const dump_frame = session.currentFrame() orelse return error.SessionNotAvailable;
+    const report = dump_frame.challengeReport();
+    log.info(.app, "challenge status", .{
+        .status = @tagName(report.status),
+        .http_status = report.httpStatus,
+        .recommendation = @tagName(report.recommendation),
+        .document_loaded = report.documentLoaded,
+        .blocking_confirmed = report.blockingConfirmed,
+    });
     const challenge = dump_frame.challengeSnapshot();
     const Provider = @import("core/challenge/Detector.zig").Provider;
     inline for (std.meta.fields(Provider)) |field| {

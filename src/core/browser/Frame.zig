@@ -372,6 +372,7 @@ pub const BUF_SIZE = 1024;
 
 const Frame = @This();
 const Challenge = @import("../challenge/Detector.zig");
+const ChallengeEngine = @import("../challenge/Engine.zig");
 
 /// Document-scoped CSS.registerProperty state. The browsing context owns this
 /// registry so CSS namespace wrappers and computed-style reads observe the
@@ -796,6 +797,9 @@ _parent_notified: bool = false,
 _parent_load_released: bool = false,
 _detach_pending: bool = false,
 challenge_detector: Challenge.Detector = .{},
+challenge_document_status: ?u16 = null,
+challenge_document_interstitial: bool = false,
+challenge_navigation_started: bool = false,
 _active_iframe_sandbox: IFrameSandbox.Flags = .{},
 /// True while firing unload/pagehide for this frame (or ancestors). Navigations
 /// started from unload handlers must be ignored (HTML navigating-across-documents).
@@ -3406,6 +3410,18 @@ pub fn challengeSnapshot(self: *const Frame) Challenge.Detector {
     return result;
 }
 
+/// Snapshot only the current document's response status, while aggregating
+/// passive provider evidence across its active frame tree.
+pub fn challengeReport(self: *const Frame) ChallengeEngine.Report {
+    return ChallengeEngine.classify(.{
+        .detector = self.challengeSnapshot(),
+        .document_status = self.challenge_document_status,
+        .document_interstitial = self.challenge_document_interstitial,
+        .navigation_started = self.challenge_navigation_started,
+        .document_loaded = self._load_state == .load or self._load_state == .complete,
+    });
+}
+
 pub fn topLevelUrl(self: *const Frame) [:0]const u8 {
     var frame: *const Frame = self;
     while (frame.parent) |parent| {
@@ -3454,6 +3470,9 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     const session = self._session;
     try self.swapActiveDocument();
     self.challenge_detector = .{};
+    self.challenge_document_status = null;
+    self.challenge_document_interstitial = false;
+    self.challenge_navigation_started = true;
     self.challenge_detector.observe(request_url, .navigation);
     self._active_iframe_sandbox = if (self.iframe) |iframe| IFrameSandbox.parse(iframe) else .{};
     if (self.parent) |parent| {
@@ -5022,6 +5041,11 @@ fn frameHeaderDoneCallback(response: HttpClient.Response) !bool {
         self.completePendingCdpNavigateFailureMsg("net::ERR_EMPTY_RESPONSE");
         return false;
     }
+    self.challenge_document_status = status;
+    self.challenge_detector.observe(response_url, .navigation);
+    var final_document: Challenge.Detector = .{};
+    final_document.observe(response_url, .navigation);
+    self.challenge_document_interstitial = final_document.google_interstitial_observed;
     if (status < 200 or status > 299) {
         // Navigable error document (403 challenge, 404, 5xx HTML, …).
         log.info(.frame, "navigate non-2xx document", .{

@@ -31,6 +31,10 @@ pub const Frame = struct {
         _ = self;
     }
 
+    pub fn challengeStatus(self: *const Frame) @import("../core/challenge/Engine.zig").Report {
+        return self.internal_frame.challengeReport();
+    }
+
     pub fn deinit(self: *Frame) void {
         self.allocator.destroy(self);
     }

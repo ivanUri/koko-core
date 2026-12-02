@@ -31,6 +31,7 @@ pub fn processMessage(cmd: *CDP.Command) !void {
         getInteractiveElements,
         getNodeDetails,
         getStructuredData,
+        getChallengeStatus,
         detectForms,
         clickNode,
         fillNode,
@@ -52,6 +53,7 @@ pub fn processMessage(cmd: *CDP.Command) !void {
         .getInteractiveElements => return getInteractiveElements(cmd),
         .getNodeDetails => return getNodeDetails(cmd),
         .getStructuredData => return getStructuredData(cmd),
+        .getChallengeStatus => return getChallengeStatus(cmd),
         .detectForms => return detectForms(cmd),
         .clickNode => return clickNode(cmd),
         .fillNode => return fillNode(cmd),
@@ -189,6 +191,14 @@ fn getStructuredData(cmd: anytype) !void {
     return cmd.sendResult(.{
         .structuredData = data,
     }, .{});
+}
+
+// Read-only diagnostics: this command never navigates, interacts with the
+// page, or marks a verification as successfully completed.
+fn getChallengeStatus(cmd: anytype) !void {
+    const bc = cmd.browser_context orelse return error.NoBrowserContext;
+    const frame = bc.session.currentFrame() orelse return error.FrameNotLoaded;
+    return cmd.sendResult(.{ .challenge = frame.challengeReport() }, .{});
 }
 
 fn detectForms(cmd: anytype) !void {

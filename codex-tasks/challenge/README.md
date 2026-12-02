@@ -9,3 +9,9 @@ Detector.zig uses fixed-size provider evidence bits and exact domain boundaries.
 
 ## Follow-up
 Added passive Google /sorry navigation evidence in Detector and a standalone host-side lifecycle with epoch, deadline, cancellation and explicit completion tests in bench/common. Not yet wired into the native navigation runner. Validate via zig build test -Doptimize=ReleaseFast and node --test bench/common/challenge-lifecycle.test.mjs. Native diagnostics must expose interstitial evidence separately from provider bits. For local testing use synthetic pages with explicit host-confirmed completion, never third-party challenge automation. Generic computer vision remains a separate optional project; do not load captcha assets into Core.
+
+## Native structured report (phase 1)
+
+Core now exposes a passive, versioned report through `Koko.getChallengeStatus`, the public Frame wrapper, and fetch diagnostics. The report distinguishes unobserved documents, provider presence, likely verification, HTTP denial and rate limiting. The top-level response status is not inherited from iframes; historical provider observations do not establish a blocked document. No extra requests or page interaction are performed. The report contains no URLs, secrets, response bodies, or tokens. A completed observation with no detected evidence is not proof that the site has no challenge. Manual verification remains a host responsibility; rate limits and access denials must be respected. Existing host lifecycle remains separate. Model assets are not loaded into the native engine.
+
+Run the pure Zig tests for `src/core/challenge/Engine.zig` and existing detector, then run native build and integration tests with local synthetic fixtures. The native CDP endpoint is a polling snapshot, not an event subscription or a verification-completion protocol.
