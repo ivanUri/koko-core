@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  attempts: 0,
+  assertOk() {
+    if (document.body.id === "pass") return true;
+    if (++this.attempts > 80) throw new Error(document.body.textContent);
+    return false;
+  },
+};
+try {
+  const outside = document.createElement("button");
+  const container = document.createElement("div");
+  const inside = document.createElement("button");
+  container.appendChild(inside);
+  document.body.append(outside, container);
+
+  outside.focus();
+  const baseline = document.activeElement === outside;
+  container.inert = true;
+  const propertyReflectsAttribute = container.inert && container.hasAttribute("inert");
+  inside.focus();
+  const blockedByInertAncestor = document.activeElement === outside;
+  container.inert = false;
+  const removalReflects = !container.inert && !container.hasAttribute("inert");
+  inside.focus();
+  const focusRestored = document.activeElement === inside;
+  inside.inert = true;
+  outside.focus();
+  inside.focus();
+  const blockedOnElement = document.activeElement === outside;
+
+  const result = { baseline, propertyReflectsAttribute, blockedByInertAncestor, removalReflects, focusRestored, blockedOnElement };
+  document.body.textContent = JSON.stringify(result);
+  if (Object.values(result).every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>
