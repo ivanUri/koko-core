@@ -427,6 +427,19 @@ pub fn setDir(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
     try self.asElement().setDir(value, frame);
 }
 
+/// HTML inert property: reflects the presence of the inert content attribute.
+pub fn getInert(self: *HtmlElement) bool {
+    return self.asElement().hasAttributeSafe(comptime .wrap("inert"));
+}
+
+pub fn setInert(self: *HtmlElement, value: bool, frame: *Frame) !void {
+    if (value) {
+        try self.asElement().setAttributeSafe(comptime .wrap("inert"), .wrap(""), frame);
+    } else {
+        try self.asElement().removeAttribute(comptime .wrap("inert"), frame);
+    }
+}
+
 pub fn getLang(self: *HtmlElement) []const u8 {
     return self.asElement().getAttributeSafe(comptime .wrap("lang")) orelse "";
 }
@@ -1415,6 +1428,7 @@ pub const JsApi = struct {
     pub const autofocus = bridge.accessor(HtmlElement.getAutofocus, HtmlElement.setAutofocus, .{});
     pub const isContentEditable = bridge.accessor(HtmlElement.getIsContentEditable, null, .{});
     pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });
+    pub const inert = bridge.accessor(HtmlElement.getInert, HtmlElement.setInert, .{});
     pub const focus = bridge.function(HtmlElement.focus, .{});
     pub const blur = bridge.function(HtmlElement.blur, .{});
     pub const offsetParent = bridge.accessor(HtmlElement.getOffsetParent, null, .{});
