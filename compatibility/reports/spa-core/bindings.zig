@@ -815,7 +815,6 @@ pub const bindings = [_]Binding{
     .{ .interface = "Range", .name = "surroundContents", .kind = "operation", .is_static = false, .length = 1, .manual_review = false },
     .{ .interface = "ReadableStream", .name = "locked", .kind = "attribute", .is_static = false, .length = 0, .manual_review = false },
     .{ .interface = "ReadableStream", .name = "constructor", .kind = "constructor", .is_static = false, .length = 0, .manual_review = false },
-    .{ .interface = "ReadableStream", .name = ">", .kind = "operation", .is_static = false, .length = 0, .manual_review = false },
     .{ .interface = "ReadableStream", .name = "cancel", .kind = "operation", .is_static = false, .length = 0, .manual_review = false },
     .{ .interface = "ReadableStream", .name = "from", .kind = "operation", .is_static = true, .length = 1, .manual_review = true },
     .{ .interface = "ReadableStream", .name = "getReader", .kind = "operation", .is_static = false, .length = 0, .manual_review = false },

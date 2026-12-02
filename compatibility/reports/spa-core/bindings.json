@@ -18889,32 +18889,6 @@
       "interface": "ReadableStream",
       "kind": "operation",
       "length": 0,
-      "name": ">",
-      "requiresManualReview": false,
-      "signatures": [
-        {
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "ReadableStreamIteratorOptions",
-              "variadic": false
-            }
-          ],
-          "extendedAttributes": [],
-          "readonly": false,
-          "required": 0,
-          "returnType": "async_iterable<any"
-        }
-      ],
-      "static": false
-    },
-    {
-      "interface": "ReadableStream",
-      "kind": "operation",
-      "length": 0,
       "name": "cancel",
       "requiresManualReview": false,
       "signatures": [

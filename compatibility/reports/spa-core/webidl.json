@@ -39834,6 +39834,51 @@
       "members": [
         {
           "applicable": true,
+          "arguments": [
+            {
+              "default": "{ }",
+              "extendedAttributes": [],
+              "name": "options",
+              "optional": true,
+              "type": "ReadableStreamIteratorOptions",
+              "typeDescriptor": {
+                "kind": "dictionary",
+                "name": "ReadableStreamIteratorOptions",
+                "nullable": false
+              },
+              "variadic": false
+            }
+          ],
+          "category": "STREAMS",
+          "context": "Window",
+          "exposure": {
+            "contexts": [
+              "*"
+            ],
+            "secureContext": false
+          },
+          "extendedAttributes": [],
+          "id": "ReadableStream/async-iterable/async-iterable/67ea15221e288ea705dbd380",
+          "interface": "ReadableStream",
+          "interfaceId": "webref/interface/ReadableStream",
+          "kind": "async-iterable",
+          "modifiers": [],
+          "name": "async-iterable",
+          "raw": "async_iterable<any>(optional ReadableStreamIteratorOptions options={ })",
+          "source": {
+            "file": "streams.idl",
+            "line": 20
+          },
+          "static": false,
+          "type": "any",
+          "typeDescriptor": {
+            "kind": "builtin",
+            "name": "any",
+            "nullable": false
+          }
+        },
+        {
+          "applicable": true,
           "arguments": [],
           "category": "STREAMS",
           "context": "Window",
@@ -39918,51 +39963,6 @@
           },
           "static": false,
           "typeDescriptor": null
-        },
-        {
-          "applicable": true,
-          "arguments": [
-            {
-              "default": "{ }",
-              "extendedAttributes": [],
-              "name": "options",
-              "optional": true,
-              "type": "ReadableStreamIteratorOptions",
-              "typeDescriptor": {
-                "kind": "dictionary",
-                "name": "ReadableStreamIteratorOptions",
-                "nullable": false
-              },
-              "variadic": false
-            }
-          ],
-          "category": "STREAMS",
-          "context": "Window",
-          "exposure": {
-            "contexts": [
-              "*"
-            ],
-            "secureContext": false
-          },
-          "extendedAttributes": [],
-          "id": "ReadableStream/operation/>/97a89ed19fa160446b9fb499",
-          "interface": "ReadableStream",
-          "interfaceId": "webref/interface/ReadableStream",
-          "kind": "operation",
-          "modifiers": [],
-          "name": ">",
-          "raw": "async_iterable<any>(optional ReadableStreamIteratorOptions options={ })",
-          "returnType": "async_iterable<any",
-          "source": {
-            "file": "streams.idl",
-            "line": 20
-          },
-          "static": false,
-          "typeDescriptor": {
-            "kind": "unresolved",
-            "name": "async_iterable<any",
-            "nullable": false
-          }
         },
         {
           "applicable": true,
@@ -98925,6 +98925,51 @@
     },
     {
       "applicable": true,
+      "arguments": [
+        {
+          "default": "{ }",
+          "extendedAttributes": [],
+          "name": "options",
+          "optional": true,
+          "type": "ReadableStreamIteratorOptions",
+          "typeDescriptor": {
+            "kind": "dictionary",
+            "name": "ReadableStreamIteratorOptions",
+            "nullable": false
+          },
+          "variadic": false
+        }
+      ],
+      "category": "STREAMS",
+      "context": "Window",
+      "exposure": {
+        "contexts": [
+          "*"
+        ],
+        "secureContext": false
+      },
+      "extendedAttributes": [],
+      "id": "ReadableStream/async-iterable/async-iterable/67ea15221e288ea705dbd380",
+      "interface": "ReadableStream",
+      "interfaceId": "webref/interface/ReadableStream",
+      "kind": "async-iterable",
+      "modifiers": [],
+      "name": "async-iterable",
+      "raw": "async_iterable<any>(optional ReadableStreamIteratorOptions options={ })",
+      "source": {
+        "file": "streams.idl",
+        "line": 20
+      },
+      "static": false,
+      "type": "any",
+      "typeDescriptor": {
+        "kind": "builtin",
+        "name": "any",
+        "nullable": false
+      }
+    },
+    {
+      "applicable": true,
       "arguments": [],
       "category": "STREAMS",
       "context": "Window",
@@ -99009,51 +99054,6 @@
       },
       "static": false,
       "typeDescriptor": null
-    },
-    {
-      "applicable": true,
-      "arguments": [
-        {
-          "default": "{ }",
-          "extendedAttributes": [],
-          "name": "options",
-          "optional": true,
-          "type": "ReadableStreamIteratorOptions",
-          "typeDescriptor": {
-            "kind": "dictionary",
-            "name": "ReadableStreamIteratorOptions",
-            "nullable": false
-          },
-          "variadic": false
-        }
-      ],
-      "category": "STREAMS",
-      "context": "Window",
-      "exposure": {
-        "contexts": [
-          "*"
-        ],
-        "secureContext": false
-      },
-      "extendedAttributes": [],
-      "id": "ReadableStream/operation/>/97a89ed19fa160446b9fb499",
-      "interface": "ReadableStream",
-      "interfaceId": "webref/interface/ReadableStream",
-      "kind": "operation",
-      "modifiers": [],
-      "name": ">",
-      "raw": "async_iterable<any>(optional ReadableStreamIteratorOptions options={ })",
-      "returnType": "async_iterable<any",
-      "source": {
-        "file": "streams.idl",
-        "line": 20
-      },
-      "static": false,
-      "typeDescriptor": {
-        "kind": "unresolved",
-        "name": "async_iterable<any",
-        "nullable": false
-      }
     },
     {
       "applicable": true,
@@ -111826,6 +111826,6 @@
     "selectedMembers": 1124
   },
   "root": "compatibility/upstream/webref/ed/idl",
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "source": "webref"
 }

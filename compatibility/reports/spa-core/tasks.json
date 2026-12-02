@@ -680,8 +680,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 61,
-      "MISSING": 8
+      "IMPLEMENTED_UNVERIFIED": 67,
+      "MISSING": 2
     },
     "title": "Improve Element compatibility"
   },
@@ -896,8 +896,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 16,
-      "MISSING": 9
+      "IMPLEMENTED_UNVERIFIED": 20,
+      "MISSING": 5
     },
     "title": "Improve HTMLElement compatibility"
   },
@@ -1325,8 +1325,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 5,
-      "MISSING": 5
+      "IMPLEMENTED_UNVERIFIED": 6,
+      "MISSING": 4
     },
     "title": "Improve ShadowRoot compatibility"
   },
@@ -1420,9 +1420,9 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
+      "ReadableStream/async-iterable/async-iterable/67ea15221e288ea705dbd380",
       "ReadableStream/attribute/locked/2ecb23b1a0e5f09719fe2819",
       "ReadableStream/constructor/constructor/96c0831a555b280a710c986b",
-      "ReadableStream/operation/>/97a89ed19fa160446b9fb499",
       "ReadableStream/operation/cancel/e68d04e60742a220ced85e00",
       "ReadableStream/operation/from/1aa10734ac010bd39385d060",
       "ReadableStream/operation/getReader/3750eef501ebcef75c5f30f6",
@@ -1440,15 +1440,15 @@
     "sources": [
       {
         "file": "streams.idl",
+        "line": 20
+      },
+      {
+        "file": "streams.idl",
         "line": 12
       },
       {
         "file": "streams.idl",
         "line": 8
-      },
-      {
-        "file": "streams.idl",
-        "line": 20
       },
       {
         "file": "streams.idl",
@@ -1479,10 +1479,11 @@
         "line": 7
       }
     ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
+    "status": "IMPLEMENTED_UNVERIFIED,MISSING,PARTIAL",
     "statusCounts": {
       "IMPLEMENTED_UNVERIFIED": 7,
-      "MISSING": 3
+      "MISSING": 2,
+      "PARTIAL": 1
     },
     "title": "Improve ReadableStream compatibility"
   },
@@ -2993,8 +2994,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 15,
-      "MISSING": 7
+      "IMPLEMENTED_UNVERIFIED": 16,
+      "MISSING": 6
     },
     "title": "Improve HTMLFormElement compatibility"
   },
@@ -3677,8 +3678,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 39,
-      "MISSING": 28
+      "IMPLEMENTED_UNVERIFIED": 42,
+      "MISSING": 25
     },
     "title": "Improve HTMLInputElement compatibility"
   },
@@ -3883,8 +3884,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 7,
-      "MISSING": 3
+      "IMPLEMENTED_UNVERIFIED": 9,
+      "MISSING": 1
     },
     "title": "Improve HTMLOptionElement compatibility"
   },
@@ -4169,8 +4170,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 20,
-      "MISSING": 9
+      "IMPLEMENTED_UNVERIFIED": 25,
+      "MISSING": 4
     },
     "title": "Improve HTMLSelectElement compatibility"
   },
@@ -4981,237 +4982,6 @@
       "PARTIAL": 1
     },
     "title": "Improve NodeList compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
-      "Range/attribute/commonAncestorContainer/e875ce6f822fb960bc90ea99",
-      "Range/constant/END_TO_END/5b44e9cf88b8b2662ded75c8",
-      "Range/constant/END_TO_START/369262615b0f299b6cad7c19",
-      "Range/constant/START_TO_END/cfa6ffaad9a5145bdff3a86f",
-      "Range/constant/START_TO_START/4a7310f0cc68723469d7a0ad",
-      "Range/constructor/constructor/c673147d718f8052da3d52a5",
-      "Range/operation/cloneContents/1c4b15fa6fdb149e68fde419",
-      "Range/operation/cloneRange/1ae0c92311326405b076ff90",
-      "Range/operation/collapse/79413dec0c008a97716b138b",
-      "Range/operation/compareBoundaryPoints/0edc3f99a6cdcfd601ea549f",
-      "Range/operation/comparePoint/5b031b5327c7ee05e9aa8654",
-      "Range/operation/createContextualFragment/95679df8e3df273e5ba81ffc",
-      "Range/operation/deleteContents/841168f5729b884ce31a9a36",
-      "Range/operation/detach/a1a5020a5b78f61a2805a148",
-      "Range/operation/extractContents/16820771703d0bfd462571e3",
-      "Range/operation/getBoundingClientRect/437820f2d6f42c13be0fa0ae",
-      "Range/operation/getClientRects/c8c80fe735e9ae41477e7811",
-      "Range/operation/insertNode/00add431ce68b2afe6651e99",
-      "Range/operation/intersectsNode/cef90f8be29611c4410b0165",
-      "Range/operation/isPointInRange/f124a81267f9b93c48d3a7f7",
-      "Range/operation/selectNode/ecb818f222c52535522fde39",
-      "Range/operation/selectNodeContents/d10a831cc58dac52a11282d8",
-      "Range/operation/setEnd/242b65d73ac876b6ef55feba",
-      "Range/operation/setEndAfter/46acef0ea3fc583577138826",
-      "Range/operation/setEndBefore/0fae3fa7ba562af8559c84a7",
-      "Range/operation/setStart/174e623de5c4ded979baae5e",
-      "Range/operation/setStartAfter/1a0576ee0a01f90f04176d14",
-      "Range/operation/setStartBefore/8985fcb36ab1904b7741ab46",
-      "Range/operation/surroundContents/d091c2af33e0de97b3d086b8",
-      "Range/stringifier/toString/0fb0f99afb188c1a2cbf20d1",
-      "webref/interface/Range"
-    ],
-    "category": "DOM",
-    "dependencies": [],
-    "id": "compat/Range",
-    "interface": "Range",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "dom.idl",
-        "line": 513
-      },
-      {
-        "file": "dom.idl",
-        "line": 527
-      },
-      {
-        "file": "dom.idl",
-        "line": 528
-      },
-      {
-        "file": "dom.idl",
-        "line": 526
-      },
-      {
-        "file": "dom.idl",
-        "line": 525
-      },
-      {
-        "file": "dom.idl",
-        "line": 511
-      },
-      {
-        "file": "dom.idl",
-        "line": 533
-      },
-      {
-        "file": "dom.idl",
-        "line": 537
-      },
-      {
-        "file": "dom.idl",
-        "line": 521
-      },
-      {
-        "file": "dom.idl",
-        "line": 529
-      },
-      {
-        "file": "dom.idl",
-        "line": 541
-      },
-      {
-        "file": "html.idl",
-        "line": 2465
-      },
-      {
-        "file": "dom.idl",
-        "line": 531
-      },
-      {
-        "file": "dom.idl",
-        "line": 538
-      },
-      {
-        "file": "dom.idl",
-        "line": 532
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 163
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 162
-      },
-      {
-        "file": "dom.idl",
-        "line": 534
-      },
-      {
-        "file": "dom.idl",
-        "line": 543
-      },
-      {
-        "file": "dom.idl",
-        "line": 540
-      },
-      {
-        "file": "dom.idl",
-        "line": 522
-      },
-      {
-        "file": "dom.idl",
-        "line": 523
-      },
-      {
-        "file": "dom.idl",
-        "line": 516
-      },
-      {
-        "file": "dom.idl",
-        "line": 520
-      },
-      {
-        "file": "dom.idl",
-        "line": 519
-      },
-      {
-        "file": "dom.idl",
-        "line": 515
-      },
-      {
-        "file": "dom.idl",
-        "line": 518
-      },
-      {
-        "file": "dom.idl",
-        "line": 517
-      },
-      {
-        "file": "dom.idl",
-        "line": 535
-      },
-      {
-        "file": "dom.idl",
-        "line": 545
-      },
-      {
-        "file": "dom.idl",
-        "line": 510
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 30,
-      "MISSING": 1
-    },
-    "title": "Improve Range compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
-      "ReadableStreamDefaultReader/attribute/closed/be1e949142d38286a3873881",
-      "ReadableStreamDefaultReader/constructor/constructor/2248d4793dfd7fcb4e8f03e4",
-      "ReadableStreamDefaultReader/operation/cancel/e68d04e60742a220ced85e00",
-      "ReadableStreamDefaultReader/operation/read/941b82bccd42fd8dd191ae70",
-      "ReadableStreamDefaultReader/operation/releaseLock/5047763a4081680c620ca64b",
-      "webref/interface/ReadableStreamDefaultReader"
-    ],
-    "category": "STREAMS",
-    "dependencies": [],
-    "id": "compat/ReadableStreamDefaultReader",
-    "interface": "ReadableStreamDefaultReader",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "streams.idl",
-        "line": 64
-      },
-      {
-        "file": "streams.idl",
-        "line": 71
-      },
-      {
-        "file": "streams.idl",
-        "line": 66
-      },
-      {
-        "file": "streams.idl",
-        "line": 73
-      },
-      {
-        "file": "streams.idl",
-        "line": 74
-      },
-      {
-        "file": "streams.idl",
-        "line": 70
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 5,
-      "MISSING": 1
-    },
-    "title": "Improve ReadableStreamDefaultReader compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -6379,8 +6149,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 7,
-      "MISSING": 2
+      "IMPLEMENTED_UNVERIFIED": 8,
+      "MISSING": 1
     },
     "title": "Improve WritableStreamDefaultWriter compatibility"
   },
@@ -7532,6 +7302,235 @@
       "IMPLEMENTED_UNVERIFIED": 10
     },
     "title": "Improve Performance compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "Range/attribute/commonAncestorContainer/e875ce6f822fb960bc90ea99",
+      "Range/constant/END_TO_END/5b44e9cf88b8b2662ded75c8",
+      "Range/constant/END_TO_START/369262615b0f299b6cad7c19",
+      "Range/constant/START_TO_END/cfa6ffaad9a5145bdff3a86f",
+      "Range/constant/START_TO_START/4a7310f0cc68723469d7a0ad",
+      "Range/constructor/constructor/c673147d718f8052da3d52a5",
+      "Range/operation/cloneContents/1c4b15fa6fdb149e68fde419",
+      "Range/operation/cloneRange/1ae0c92311326405b076ff90",
+      "Range/operation/collapse/79413dec0c008a97716b138b",
+      "Range/operation/compareBoundaryPoints/0edc3f99a6cdcfd601ea549f",
+      "Range/operation/comparePoint/5b031b5327c7ee05e9aa8654",
+      "Range/operation/createContextualFragment/95679df8e3df273e5ba81ffc",
+      "Range/operation/deleteContents/841168f5729b884ce31a9a36",
+      "Range/operation/detach/a1a5020a5b78f61a2805a148",
+      "Range/operation/extractContents/16820771703d0bfd462571e3",
+      "Range/operation/getBoundingClientRect/437820f2d6f42c13be0fa0ae",
+      "Range/operation/getClientRects/c8c80fe735e9ae41477e7811",
+      "Range/operation/insertNode/00add431ce68b2afe6651e99",
+      "Range/operation/intersectsNode/cef90f8be29611c4410b0165",
+      "Range/operation/isPointInRange/f124a81267f9b93c48d3a7f7",
+      "Range/operation/selectNode/ecb818f222c52535522fde39",
+      "Range/operation/selectNodeContents/d10a831cc58dac52a11282d8",
+      "Range/operation/setEnd/242b65d73ac876b6ef55feba",
+      "Range/operation/setEndAfter/46acef0ea3fc583577138826",
+      "Range/operation/setEndBefore/0fae3fa7ba562af8559c84a7",
+      "Range/operation/setStart/174e623de5c4ded979baae5e",
+      "Range/operation/setStartAfter/1a0576ee0a01f90f04176d14",
+      "Range/operation/setStartBefore/8985fcb36ab1904b7741ab46",
+      "Range/operation/surroundContents/d091c2af33e0de97b3d086b8",
+      "Range/stringifier/toString/0fb0f99afb188c1a2cbf20d1",
+      "webref/interface/Range"
+    ],
+    "category": "DOM",
+    "dependencies": [],
+    "id": "compat/Range",
+    "interface": "Range",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "dom.idl",
+        "line": 513
+      },
+      {
+        "file": "dom.idl",
+        "line": 527
+      },
+      {
+        "file": "dom.idl",
+        "line": 528
+      },
+      {
+        "file": "dom.idl",
+        "line": 526
+      },
+      {
+        "file": "dom.idl",
+        "line": 525
+      },
+      {
+        "file": "dom.idl",
+        "line": 511
+      },
+      {
+        "file": "dom.idl",
+        "line": 533
+      },
+      {
+        "file": "dom.idl",
+        "line": 537
+      },
+      {
+        "file": "dom.idl",
+        "line": 521
+      },
+      {
+        "file": "dom.idl",
+        "line": 529
+      },
+      {
+        "file": "dom.idl",
+        "line": 541
+      },
+      {
+        "file": "html.idl",
+        "line": 2465
+      },
+      {
+        "file": "dom.idl",
+        "line": 531
+      },
+      {
+        "file": "dom.idl",
+        "line": 538
+      },
+      {
+        "file": "dom.idl",
+        "line": 532
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 163
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 162
+      },
+      {
+        "file": "dom.idl",
+        "line": 534
+      },
+      {
+        "file": "dom.idl",
+        "line": 543
+      },
+      {
+        "file": "dom.idl",
+        "line": 540
+      },
+      {
+        "file": "dom.idl",
+        "line": 522
+      },
+      {
+        "file": "dom.idl",
+        "line": 523
+      },
+      {
+        "file": "dom.idl",
+        "line": 516
+      },
+      {
+        "file": "dom.idl",
+        "line": 520
+      },
+      {
+        "file": "dom.idl",
+        "line": 519
+      },
+      {
+        "file": "dom.idl",
+        "line": 515
+      },
+      {
+        "file": "dom.idl",
+        "line": 518
+      },
+      {
+        "file": "dom.idl",
+        "line": 517
+      },
+      {
+        "file": "dom.idl",
+        "line": 535
+      },
+      {
+        "file": "dom.idl",
+        "line": 545
+      },
+      {
+        "file": "dom.idl",
+        "line": 510
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 31
+    },
+    "title": "Improve Range compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "ReadableStreamDefaultReader/attribute/closed/be1e949142d38286a3873881",
+      "ReadableStreamDefaultReader/constructor/constructor/2248d4793dfd7fcb4e8f03e4",
+      "ReadableStreamDefaultReader/operation/cancel/e68d04e60742a220ced85e00",
+      "ReadableStreamDefaultReader/operation/read/941b82bccd42fd8dd191ae70",
+      "ReadableStreamDefaultReader/operation/releaseLock/5047763a4081680c620ca64b",
+      "webref/interface/ReadableStreamDefaultReader"
+    ],
+    "category": "STREAMS",
+    "dependencies": [],
+    "id": "compat/ReadableStreamDefaultReader",
+    "interface": "ReadableStreamDefaultReader",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "streams.idl",
+        "line": 64
+      },
+      {
+        "file": "streams.idl",
+        "line": 71
+      },
+      {
+        "file": "streams.idl",
+        "line": 66
+      },
+      {
+        "file": "streams.idl",
+        "line": 73
+      },
+      {
+        "file": "streams.idl",
+        "line": 74
+      },
+      {
+        "file": "streams.idl",
+        "line": 70
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 6
+    },
+    "title": "Improve ReadableStreamDefaultReader compatibility"
   },
   {
     "acceptanceCriteria": [

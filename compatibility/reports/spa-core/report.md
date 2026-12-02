@@ -1,6 +1,6 @@
 # Koko Web Platform Compatibility Report
 
-Generated: 2026-12-02T05:04:55.837Z
+Generated: 2026-12-02T05:26:29.947Z
 Reference: webref
 Actual inventory: koko
 Product profile: spa-core
@@ -11,7 +11,7 @@ Source presence is not verified runtime behavior.
 | Dimension | Count |
 | --- | ---: |
 | Expected API entries | 1204 |
-| Present entries | 1014 |
+| Present entries | 1040 |
 | Comparable entries | 1204 |
 | Verified behavior | 0 |
 | Tested entries | 0 |
@@ -19,20 +19,20 @@ Source presence is not verified runtime behavior.
 
 ## API status
 
-- IMPLEMENTED_UNVERIFIED: 1007
-- MISSING: 190
-- PARTIAL: 7
+- IMPLEMENTED_UNVERIFIED: 1032
+- MISSING: 164
+- PARTIAL: 8
 
 ## Category status
 
 | Category | Expected | Verified | Missing | Incorrect |
 | --- | ---: | ---: | ---: | ---: |
 | CSSOM | 6 | 0 | 0 | 0 |
-| DOM | 381 | 0 | 34 | 0 |
+| DOM | 381 | 0 | 26 | 0 |
 | EVENTS | 61 | 0 | 6 | 0 |
 | FETCH | 55 | 0 | 0 | 0 |
-| OTHER | 666 | 0 | 142 | 0 |
-| STREAMS | 35 | 0 | 8 | 0 |
+| OTHER | 666 | 0 | 127 | 0 |
+| STREAMS | 35 | 0 | 5 | 0 |
 
 ## Prioritized tasks
 
@@ -44,7 +44,7 @@ Source presence is not verified runtime behavior.
 - **P0** Improve Node compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 48 API entries)
 - **P0** Improve ShadowRoot compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
 - **P0** Improve URLSearchParams compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 12 API entries)
-- **P1** Improve ReadableStream compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
+- **P1** Improve ReadableStream compatibility (IMPLEMENTED_UNVERIFIED,MISSING,PARTIAL, 10 API entries)
 - **P1** Improve WritableStream compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 6 API entries)
 - **P2** Improve Attr compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 8 API entries)
 - **P2** Improve Blob compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
@@ -81,8 +81,6 @@ Source presence is not verified runtime behavior.
 - **P2** Improve MutationObserver compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
 - **P2** Improve NamedNodeMap compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 9 API entries)
 - **P2** Improve NodeList compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 4 API entries)
-- **P2** Improve Range compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 31 API entries)
-- **P2** Improve ReadableStreamDefaultReader compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 6 API entries)
 - **P2** Improve Request compatibility (IMPLEMENTED_UNVERIFIED, 24 API entries)
 - **P2** Improve ResizeObserver compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
 - **P2** Improve Response compatibility (IMPLEMENTED_UNVERIFIED, 22 API entries)
@@ -111,6 +109,8 @@ Source presence is not verified runtime behavior.
 - **P3** Improve Navigator compatibility (IMPLEMENTED_UNVERIFIED, 16 API entries)
 - **P3** Improve NodeIterator compatibility (IMPLEMENTED_UNVERIFIED, 9 API entries)
 - **P3** Improve Performance compatibility (IMPLEMENTED_UNVERIFIED, 10 API entries)
+- **P3** Improve Range compatibility (IMPLEMENTED_UNVERIFIED, 31 API entries)
+- **P3** Improve ReadableStreamDefaultReader compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
 - **P3** Improve ResizeObserverEntry compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
 - **P3** Improve TextDecoder compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
 - **P3** Improve TextEncoder compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
