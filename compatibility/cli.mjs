@@ -12,7 +12,7 @@ function help() {
 
 Commands:
   update-upstream [--only webref,wpt] [--locked]
-  baseline --input <idl-root> --output <directory> [--context Window]
+  baseline --input <idl-root> --output <directory> [--context Window] [--profile full|spa-core|spa-extended]
   inventory webidl --input <idl-root> --source <name> --output <json>
   inventory koko --root <repo-root> --output <json>
   compare --expected <json> --actual <json> --output <json>
@@ -42,7 +42,7 @@ if (command === "update-upstream") {
   child.once("exit", (code) => { process.exitCode = code ?? 1; });
 } else if (command === "baseline") {
   const {buildBaseline}=await import("./baseline.mjs");
-  const result=await buildBaseline({root:resolve(options.root??process.cwd()),input:required(options,"input"),output:required(options,"output"),context:options.context??"Window",source:options.source??"webref"});
+  const result=await buildBaseline({root:resolve(options.root??process.cwd()),input:required(options,"input"),output:required(options,"output"),context:options.context??"Window",source:options.source??"webref",profile:options.profile??"full"});
   process.stdout.write(JSON.stringify(result,null,2)+"\n");
 } else if (command === "inventory") {
   const kind = positionals[0];

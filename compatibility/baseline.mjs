@@ -7,13 +7,15 @@ import {generateTasks} from "./tasks/generate.mjs";
 import {renderMarkdown} from "./report/render.mjs";
 import {generateBindingMetadata,renderZigMetadata} from "./webidl/binding-metadata.mjs";
 import {writeJson,writeText,readJson} from "./lib/io.mjs";
+import {selectProfile} from "./profile/spa.mjs";
 
 function git(root,args) {
   return execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:8*1024*1024}).trim();
 }
-export async function buildBaseline({root,input,output,context="Window",source="webref"}) {
+export async function buildBaseline({root,input,output,context="Window",source="webref",profile="full"}) {
   const inputPath=resolve(root,input),out=resolve(root,output);
-  const expected=await buildWebIDLInventory({root:inputPath,source,context});
+  const full=await buildWebIDLInventory({root:inputPath,source,context});
+  const expected=selectProfile(full,profile);
   let upstreamRevision=null,upstreamDirty=null,lockMatches=null;
   try {
     upstreamRevision=git(inputPath,["rev-parse","HEAD"]);
@@ -25,7 +27,7 @@ export async function buildBaseline({root,input,output,context="Window",source="
   } catch { /* non-Git sources may not have upstream provenance */ }
   if(source==="webref"&&lockMatches!==true) throw new Error("WebRef requires a clean checkout matching upstream manifest; run update-upstream first");
   const actual=await buildKokoInventory({root});
-  const metadata={scope:"source-inventory-only",context,upstreamRevision,upstreamDirty,lockMatches,idlContentHash:expected.contentHash,kokoCommit:git(root,["rev-parse","HEAD"]),kokoDirty:!!git(root,["status","--porcelain","--untracked-files=no"]),runtimeVerified:false,inventorySchema:expected.schemaVersion};
+  const metadata={scope:"source-inventory-only",context,profile,profileHash:expected.profileHash??null,profileScope:expected.profileScope??null,upstreamRevision,upstreamDirty,lockMatches,idlContentHash:expected.contentHash,kokoCommit:git(root,["rev-parse","HEAD"]),kokoDirty:!!git(root,["status","--porcelain","--untracked-files=no"]),runtimeVerified:false,inventorySchema:expected.schemaVersion};
   const report=validateReport(buildReport({expected,actual,metadata}));
   report.tasks=generateTasks(report);
   const bindings=generateBindingMetadata(expected);

@@ -14,7 +14,7 @@ export function evaluateGate(baseline, current) {
       if(!next||next.status!==protectedStatus) regressions.push({kind,id:previous.id,from:previous.status,to:next?.status??"NOT_REPORTED"});
     }
   }
-  for(const key of ["inventorySchema","context","idlContentHash"]) {
+  for(const key of ["inventorySchema","context","idlContentHash","profile","profileHash"]) {
     if(baseline.metadata?.[key]!==undefined&&baseline.metadata[key]!==current.metadata?.[key]) regressions.push({kind:"baseline-scope",id:key,from:baseline.metadata[key],to:current.metadata?.[key]??null});
   }
   check("api",baseline.apis??[],current.apis??[],"IMPLEMENTED_VERIFIED");

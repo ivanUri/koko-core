@@ -128,3 +128,18 @@ emit an explicit matching JSON-line verdict (`id`, `status`, optional
 `subtests`), or mozlog test_end/test_status events. A successful process exit
 alone never counts as PASS. WPT checkout, test server and actual engine
 adapter are still external prerequisites.
+
+## SPA product profiles
+
+Generate a product-scoped baseline without overwriting the full inventory:
+
+```sh
+node compatibility/cli.mjs baseline --input compatibility/upstream/webref/ed/idl --profile spa-core --output compatibility/reports/spa-core
+node compatibility/cli.mjs baseline --input compatibility/upstream/webref/ed/idl --profile spa-extended --output compatibility/reports/spa-extended
+```
+
+Core focuses on DOM, navigation, events, CSSOM, network, streams and observers.
+Wide interfaces use explicit member allowlists. Extended adds selected workers,
+storage, networking and graphics. Unselected APIs remain in the full report.
+Profile selection is product policy, not observed site usage or conformance.
+The profile hash is part of regression scope.
