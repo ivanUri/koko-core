@@ -57,12 +57,16 @@ _related_target: ?*EventTarget = null,
 _screen_x: f64,
 _screen_y: f64,
 _shift_key: bool,
+_movement_x: f64 = 0,
+_movement_y: f64 = 0,
 
 pub const MouseEventOptions = struct {
     screenX: f64 = 0.0,
     screenY: f64 = 0.0,
     clientX: f64 = 0.0,
     clientY: f64 = 0.0,
+    movementX: f64 = 0.0,
+    movementY: f64 = 0.0,
     ctrlKey: bool = false,
     shiftKey: bool = false,
     altKey: bool = false,
@@ -103,6 +107,8 @@ fn initWithTrusted(arena: Allocator, typ: String, _opts: ?Options, trusted: bool
             ._screen_y = opts.screenY,
             ._client_x = opts.clientX,
             ._client_y = opts.clientY,
+            ._movement_x = opts.movementX,
+            ._movement_y = opts.movementY,
             ._ctrl_key = opts.ctrlKey,
             ._shift_key = opts.shiftKey,
             ._alt_key = opts.altKey,
@@ -246,7 +252,12 @@ pub fn initMouseEvent(
     self._meta_key = meta_key orelse false;
     self._button = std.enums.fromInt(MouseButton, button orelse 0) orelse return error.TypeError;
     self._related_target = related_target;
+    self._movement_x = 0;
+    self._movement_y = 0;
 }
+
+pub fn getMovementX(self: *const MouseEvent) f64 { return self._movement_x; }
+pub fn getMovementY(self: *const MouseEvent) f64 { return self._movement_y; }
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(MouseEvent);
@@ -263,6 +274,8 @@ pub const JsApi = struct {
     pub const buttons = bridge.accessor(getButtons, null, .{});
     pub const clientX = bridge.accessor(getClientX, null, .{});
     pub const clientY = bridge.accessor(getClientY, null, .{});
+    pub const movementX = bridge.accessor(getMovementX, null, .{});
+    pub const movementY = bridge.accessor(getMovementY, null, .{});
     pub const ctrlKey = bridge.accessor(getCtrlKey, null, .{});
     pub const metaKey = bridge.accessor(getMetaKey, null, .{});
     pub const offsetX = bridge.property(0.0, .{ .template = false });

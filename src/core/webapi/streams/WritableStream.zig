@@ -34,6 +34,7 @@ _controller: *WritableStreamDefaultController,
 _stored_error: ?[]const u8,
 _write_fn: ?js.Function.Global,
 _close_fn: ?js.Function.Global,
+_abort_fn: ?js.Function.Global = null,
 _transform_stream: ?*TransformStream,
 
 const UnderlyingSink = struct {
@@ -63,6 +64,7 @@ pub fn init(sink_: ?UnderlyingSink, exec: *const Execution) !*WritableStream {
         }
         self._write_fn = sink.write;
         self._close_fn = sink.close;
+        self._abort_fn = sink.abort;
     }
 
     return self;
@@ -132,6 +134,50 @@ pub fn closeStream(self: *WritableStream, exec: *const Execution) !void {
     }
 }
 
+// Public operations must reject while a writer owns the stream.
+pub fn closeUnlocked(self: *WritableStream, exec: *const Execution) !js.Promise {
+    if (self.getLocked()) return exec.context.local.?.rejectPromise(.{ .type_error = "WritableStream is locked" });
+    return self.closeForWriter(exec);
+}
+
+pub fn closeForWriter(self: *WritableStream, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._state != .writable) return local.rejectPromise(.{ .type_error = "Stream is not writable" });
+    if (self._transform_stream != null) {
+        self.closeStream(exec) catch return local.rejectPromise(.{ .type_error = "Stream close failed" });
+        return local.resolvePromise(.{});
+    }
+    self._state = .closed;
+    if (self._close_fn) |callback| {
+        const value = local.toLocal(callback).call(js.Value, .{}) catch {
+            self._state = .errored;
+            return local.rejectPromise(.{ .type_error = "Sink close failed" });
+        };
+        return local.resolvePromise(value);
+    }
+    return local.resolvePromise(.{});
+}
+
+pub fn abortUnlocked(self: *WritableStream, reason: ?js.Value, exec: *const Execution) !js.Promise {
+    if (self.getLocked()) return exec.context.local.?.rejectPromise(.{ .type_error = "WritableStream is locked" });
+    return self.abortForWriter(reason, exec);
+}
+
+pub fn abortForWriter(self: *WritableStream, reason: ?js.Value, exec: *const Execution) !js.Promise {
+    const local = exec.context.local.?;
+    if (self._state != .writable) return local.resolvePromise(.{});
+    self._state = .errored;
+    self._stored_error = "Stream aborted";
+    if (self._transform_stream) |ts| {
+        try ts._readable._controller.doError("Stream aborted");
+    }
+    if (self._abort_fn) |callback| {
+        const value = (if (reason) |r| local.toLocal(callback).call(js.Value, .{r}) else local.toLocal(callback).call(js.Value, .{})) catch return local.rejectPromise(.{ .type_error = "Sink abort failed" });
+        return local.resolvePromise(value);
+    }
+    return local.resolvePromise(.{});
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(WritableStream);
 
@@ -143,6 +189,8 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(WritableStream.init, .{});
     pub const getWriter = bridge.function(WritableStream.getWriter, .{});
+    pub const close = bridge.function(WritableStream.closeUnlocked, .{});
+    pub const @"abort" = bridge.function(WritableStream.abortUnlocked, .{});
     pub const locked = bridge.accessor(WritableStream.getLocked, null, .{});
 };
 

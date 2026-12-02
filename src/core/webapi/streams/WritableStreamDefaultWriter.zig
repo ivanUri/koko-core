@@ -57,9 +57,12 @@ pub fn close(self: *WritableStreamDefaultWriter, exec: *const Execution) !js.Pro
         return local.rejectPromise(.{ .type_error = "Stream is not writable" });
     }
 
-    try stream.closeStream(exec);
+    return stream.closeForWriter(exec);
+}
 
-    return local.resolvePromise(.{});
+pub fn abort(self: *WritableStreamDefaultWriter, reason: ?js.Value, exec: *const Execution) !js.Promise {
+    const stream = self._stream orelse return exec.context.local.?.rejectPromise(.{ .type_error = "Writer has been released" });
+    return stream.abortForWriter(reason, exec);
 }
 
 pub fn releaseLock(self: *WritableStreamDefaultWriter) void {
@@ -108,6 +111,7 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(WritableStreamDefaultWriter.construct, .{});
     pub const write = bridge.function(WritableStreamDefaultWriter.write, .{});
     pub const close = bridge.function(WritableStreamDefaultWriter.close, .{});
+    pub const @"abort" = bridge.function(WritableStreamDefaultWriter.abort, .{});
     pub const releaseLock = bridge.function(WritableStreamDefaultWriter.releaseLock, .{});
     pub const closed = bridge.accessor(WritableStreamDefaultWriter.getClosed, null, .{});
     pub const ready = bridge.accessor(WritableStreamDefaultWriter.getReady, null, .{});

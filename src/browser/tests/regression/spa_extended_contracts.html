@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+(async () => {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+  const rect = DOMRect.fromRect({x: 5, y: 6, width: -3, height: -2});
+  check(rect.x === 5 && rect.left === 2 && rect.right === 5 && rect.bottom === 6, "negative rect");
+  rect.width = 10; check(rect.right === 15, "mutable rect");
+  check(DOMRectReadOnly.fromRect().width === 0, "default rect");
+  const e = new MouseEvent("mousemove", {movementX: 7, movementY: -2});
+  check(e.movementX === 7 && e.movementY === -2, "movement");
+  const host = document.createElement("div"); document.body.append(host);
+  const root = host.attachShadow({mode:"open"}); root.innerHTML = "<slot></slot>";
+  const text = document.createTextNode("hello"); host.append(text);
+  check(text.assignedSlot === root.querySelector("slot"), "text slot");
+  host.translate = false; const child = document.createElement("div"); host.append(child);
+  check(!child.translate, "inherited translate"); child.translate = true; check(child.translate, "explicit translate");
+  const img = document.createElement("img"); check(img.draggable, "image draggable"); img.draggable = false; check(!img.draggable, "draggable reflection");
+  let closed = false, aborted;
+  const w = new WritableStream({close() { closed = true; }});
+  const writer = w.getWriter(); let locked = false; try { await w.close(); } catch(e) { locked = e instanceof TypeError; }
+  check(locked && !closed, "locked close"); await writer.close(); check(closed, "sink close");
+  const w2 = new WritableStream({abort(reason) { aborted = reason; }}); await w2.abort("test"); check(aborted === "test", "sink abort");
+  const w3 = new WritableStream({abort(reason) { aborted = reason; }}); await w3.getWriter().abort("writer"); check(aborted === "writer", "writer abort");
+  document.body.id = "pass";
+})().catch(e => {document.body.textContent = String(e); document.body.id = "fail";});
+</script>

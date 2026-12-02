@@ -440,6 +440,40 @@ pub fn setInert(self: *HtmlElement, value: bool, frame: *Frame) !void {
     }
 }
 
+pub fn getDraggable(self: *HtmlElement) bool {
+    const element = self.asElement();
+    if (element.getAttributeSafe(.wrap("draggable"))) |value| {
+        if (std.ascii.eqlIgnoreCase(value, "true")) return true;
+        if (std.ascii.eqlIgnoreCase(value, "false")) return false;
+    }
+    return switch (element.getTag()) {
+        .img => true,
+        .a => element.hasAttributeSafe(.wrap("href")),
+        else => false,
+    };
+}
+
+pub fn setDraggable(self: *HtmlElement, value: bool, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(.wrap("draggable"), .wrap(if (value) "true" else "false"), frame);
+}
+
+pub fn getTranslate(self: *HtmlElement) bool {
+    var current: ?*Node = self.asElement().asNode();
+    while (current) |node| : (current = node._parent) {
+        if (node.is(Element)) |element| {
+            if (element.getAttributeSafe(.wrap("translate"))) |value| {
+                if (value.len == 0 or std.ascii.eqlIgnoreCase(value, "yes")) return true;
+                if (std.ascii.eqlIgnoreCase(value, "no")) return false;
+            }
+        }
+    }
+    return true;
+}
+
+pub fn setTranslate(self: *HtmlElement, value: bool, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(.wrap("translate"), .wrap(if (value) "yes" else "no"), frame);
+}
+
 pub fn getLang(self: *HtmlElement) []const u8 {
     return self.asElement().getAttributeSafe(comptime .wrap("lang")) orelse "";
 }
@@ -1429,6 +1463,8 @@ pub const JsApi = struct {
     pub const isContentEditable = bridge.accessor(HtmlElement.getIsContentEditable, null, .{});
     pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });
     pub const inert = bridge.accessor(HtmlElement.getInert, HtmlElement.setInert, .{});
+    pub const draggable = bridge.accessor(HtmlElement.getDraggable, HtmlElement.setDraggable, .{});
+    pub const translate = bridge.accessor(HtmlElement.getTranslate, HtmlElement.setTranslate, .{});
     pub const focus = bridge.function(HtmlElement.focus, .{});
     pub const blur = bridge.function(HtmlElement.blur, .{});
     pub const offsetParent = bridge.accessor(HtmlElement.getOffsetParent, null, .{});
@@ -1592,4 +1628,9 @@ test "WebApi: HTMLElement.inert focus" {
 
 test "WebApi: SPA DOM interaction contracts" {
     try testing.htmlRunner("regression/spa_dom_interaction.html", .{});
+}
+
+const spa_contract_testing = @import("../../../testing/testing.zig");
+test "WebApi: SPA extended contracts" {
+    try spa_contract_testing.htmlRunner("regression/spa_extended_contracts.html", .{});
 }

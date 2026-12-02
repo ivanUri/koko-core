@@ -58,6 +58,11 @@ pub fn splitText(self: *Text, offset: usize, frame: *Frame) !*Text {
     return new_text;
 }
 
+pub fn getAssignedSlot(self: *Text, frame: *Frame) ?*@import("../element/html/Slot.zig") {
+    const node = self._proto.asNode();
+    return node.ownerFrame(frame).getTextAssignedSlot(node);
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Text);
 
@@ -70,5 +75,6 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(Text.init, .{});
     pub const wholeText = bridge.accessor(Text.getWholeText, null, .{});
+    pub const assignedSlot = bridge.accessor(Text.getAssignedSlot, null, .{});
     pub const splitText = bridge.function(Text.splitText, .{ .dom_exception = true });
 };

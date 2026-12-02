@@ -903,7 +903,10 @@ pub fn getShadowRoot(self: *Element, frame: *Frame) ?*ShadowRoot {
 }
 
 pub fn getAssignedSlot(self: *Element, frame: *Frame) ?*Html.Slot {
-    return frame._element_assigned_slots.get(self);
+    const owner = self.asNode().ownerFrame(frame);
+    const slot = owner._element_assigned_slots.get(self) orelse return null;
+    const root = slot.asNode().getRootNode(null).is(ShadowRoot) orelse return null;
+    return if (root._mode == .closed) null else slot;
 }
 
 pub fn attachShadow(self: *Element, mode_str: []const u8, frame: *Frame) !*ShadowRoot {

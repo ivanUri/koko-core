@@ -29,6 +29,15 @@ pub fn fromDomRect(rect: DOMRect, frame: *Frame) !*DOMRectReadOnly {
     return init(rect._x, rect._y, rect._width, rect._height, frame);
 }
 
+const RectInit = struct { x: f64 = 0, y: f64 = 0, width: f64 = 0, height: f64 = 0 };
+
+pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMRectReadOnly {
+    const rect = rect_ orelse RectInit{};
+    const result = try init(rect.x, rect.y, rect.width, rect.height, frame);
+    result._skip_quantize = true;
+    return result;
+}
+
 pub fn getX(self: *const DOMRectReadOnly) f64 {
     if (self._skip_quantize) return self._x;
     return self.getLeft();
@@ -68,10 +77,12 @@ pub fn getLeft(self: *const DOMRectReadOnly) f64 {
 }
 
 pub fn getRight(self: *const DOMRectReadOnly) f64 {
+    if (self._skip_quantize) return if (self._width < 0) self._x else self._x + self._width;
     return self.getLeft() + self.getWidth();
 }
 
 pub fn getBottom(self: *const DOMRectReadOnly) f64 {
+    if (self._skip_quantize) return if (self._height < 0) self._y else self._y + self._height;
     return self.getTop() + self.getHeight();
 }
 
@@ -85,6 +96,7 @@ pub const JsApi = struct {
     };
 
     pub const constructor = bridge.constructor(DOMRectReadOnly.init, .{});
+    pub const fromRect = bridge.function(DOMRectReadOnly.fromRect, .{ .static = true });
     pub const x = bridge.accessor(DOMRectReadOnly.getX, null, .{});
     pub const y = bridge.accessor(DOMRectReadOnly.getY, null, .{});
     pub const width = bridge.accessor(DOMRectReadOnly.getWidth, null, .{});

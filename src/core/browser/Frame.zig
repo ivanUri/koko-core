@@ -8546,6 +8546,23 @@ fn updateElementAssignedSlot(self: *Frame, element: *Element) void {
     }
 }
 
+pub fn getTextAssignedSlot(self: *Frame, node: *Node) ?*Element.Html.Slot {
+    const parent = node._parent orelse return null;
+    const host = parent.is(Element) orelse return null;
+    const root = self._element_shadow_roots.get(host) orelse return null;
+    if (root._mode == .closed) return null;
+    var manual = self._manual_slot_assignments.iterator();
+    while (manual.next()) |entry| {
+        if (entry.key_ptr.*.asNode().getRootNode(null) != root.asNode()) continue;
+        for (entry.value_ptr.*) |assigned| {
+            if (assigned == node) return entry.key_ptr.*;
+        }
+    }
+    const slot = findMatchingSlot(root.asNode(), "") orelse return null;
+    if (self.getManualSlotAssignment(slot) != null) return null;
+    return slot;
+}
+
 fn findMatchingSlot(node: *Node, slot_name: []const u8) ?*Element.Html.Slot {
     // Check if this node is a matching slot
     if (node.is(Element)) |el| {
@@ -9464,6 +9481,9 @@ pub fn submitForm(self: *Frame, submitter_: ?*Element, form_: ?*Element.Html.For
     };
 
     if (submit_opts.fire_event) {
+        const skip_validation = form_element.hasAttributeSafe(.wrap("novalidate")) or
+            (if (submit_button) |s| s.hasAttributeSafe(.wrap("formnovalidate")) else false);
+        if (!skip_validation and !try form.checkValidity(self)) return;
         // Per HTML spec "submit a form element" algorithm: SubmitEvent.submitter
         // must be null when the submitter is the form itself, which is what
         // Form.requestSubmit() passes when called with no submitter argument.

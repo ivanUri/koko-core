@@ -59,6 +59,8 @@ fn initWithTrusted(typ: []const u8, _opts: ?Options, trusted: bool, frame: *Fram
             ._screen_y = opts.screenY,
             ._client_x = opts.clientX,
             ._client_y = opts.clientY,
+            ._movement_x = opts.movementX,
+            ._movement_y = opts.movementY,
             ._ctrl_key = opts.ctrlKey,
             ._shift_key = opts.shiftKey,
             ._alt_key = opts.altKey,
