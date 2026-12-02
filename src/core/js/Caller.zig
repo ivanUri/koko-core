@@ -555,7 +555,7 @@ fn handleIndexedReturn(comptime T: type, comptime F: type, comptime with_value: 
 }
 
 fn isInErrorSet(err: anyerror, comptime T: type) bool {
-    const error_names = @typeInfo(T).error_set.error_names orelse &.{};
+    const error_names = @typeInfo(T).error_set.error_names orelse return true;
     inline for (error_names) |name| {
         if (err == @field(anyerror, name)) return true;
     }
@@ -1207,4 +1207,11 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
     }
 
     return args;
+}
+
+test "isInErrorSet handles finite and global error sets" {
+    try std.testing.expect(isInErrorSet(error.NotHandled, anyerror));
+    try std.testing.expect(isInErrorSet(error.NotHandled, error{NotHandled}));
+    try std.testing.expect(!isInErrorSet(error.NotHandled, error{Other}));
+    try std.testing.expect(!isInErrorSet(error.NotHandled, error{}));
 }

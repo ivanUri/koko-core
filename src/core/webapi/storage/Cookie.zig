@@ -1093,22 +1093,16 @@ test "Jar: add limit" {
         .value = repeat.comptimeRepeat("v", 4096) ++ "v",
     }, now, true));
 
-    // generate unique names.
-    const names = comptime blk: {
-        @setEvalBranchQuota(max_jar_size);
-        var result: [max_jar_size][]const u8 = undefined;
-        for (0..max_jar_size) |i| {
-            result[i] = std.fmt.allocPrintSentinel(testing.allocator, "{s}", .{repeat.comptimeRepeat("v", i)}, 0) catch unreachable;
-        }
-        break :blk result;
-    };
+    // Unique names are prefixes of a single immutable buffer. Cookie names
+    // are slices, not C strings, so no sentinel or comptime allocator is needed.
+    const names = repeat.comptimeRepeat("v", max_jar_size);
 
     // test the max number limit
     var i: usize = 0;
     while (i < max_jar_size) : (i += 1) {
         const c = Cookie{
             .arena = std.heap.ArenaAllocator.init(testing.allocator),
-            .name = names[i],
+            .name = names[0..i],
             .domain = "kokoio.com",
             .path = "/",
             .expires = null,
@@ -1654,21 +1648,21 @@ test "Cookie: parse limit" {
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "n=1" ++ repeat.comptimeRepeat("v", 4096) ++ ";domain=kokoio.com");
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("v", 4097) ++ ";domain=kokoio.com");
     // WPT /cookies/size/name-and-value.html
-    try expectCookie(.{ .name = repeat.comptimeRepeat("t", 2048), .value = repeat.comptimeRepeat("1", 2048), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", repeat.comptimeRepeat("t", 2048) ++ "=" ++ repeat.comptimeRepeat("1", 2048));
+    try expectCookie(.{ .name = &repeat.comptimeRepeat("t", 2048), .value = &repeat.comptimeRepeat("1", 2048), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", repeat.comptimeRepeat("t", 2048) ++ "=" ++ repeat.comptimeRepeat("1", 2048));
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("t", 4097) ++ "=1");
-    try expectCookie(.{ .name = repeat.comptimeRepeat("t", 4096), .value = "", .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", repeat.comptimeRepeat("t", 4096) ++ "=");
+    try expectCookie(.{ .name = &repeat.comptimeRepeat("t", 4096), .value = "", .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", repeat.comptimeRepeat("t", 4096) ++ "=");
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("t", 4097) ++ "=");
-    try expectCookie(.{ .name = "t", .value = repeat.comptimeRepeat("1", 4095), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "t=" ++ repeat.comptimeRepeat("1", 4095));
+    try expectCookie(.{ .name = "t", .value = &repeat.comptimeRepeat("1", 4095), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "t=" ++ repeat.comptimeRepeat("1", 4095));
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "t=" ++ repeat.comptimeRepeat("1", 4096));
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", repeat.comptimeRepeat("t", 4096) ++ "=1");
-    try expectCookie(.{ .name = "", .value = repeat.comptimeRepeat("1", 4096), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "=" ++ repeat.comptimeRepeat("1", 4096));
+    try expectCookie(.{ .name = "", .value = &repeat.comptimeRepeat("1", 4096), .path = "/", .domain = "kokoio.com" }, "http://kokoio.com/", "=" ++ repeat.comptimeRepeat("1", 4096));
     try expectError(error.CookieSizeExceeded, "http://kokoio.com/", "=" ++ repeat.comptimeRepeat("1", 4097));
 
     const large_name_value = repeat.comptimeRepeat("t", 2048) ++ "=" ++ repeat.comptimeRepeat("1", 2048);
     const large_attrs = large_name_value ++ "; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=" ++ repeat.comptimeRepeat("a", 1020) ++ ".com; domain=kokoio.com";
     try expectCookie(.{
-        .name = repeat.comptimeRepeat("t", 2048),
-        .value = repeat.comptimeRepeat("1", 2048),
+        .name = &repeat.comptimeRepeat("t", 2048),
+        .value = &repeat.comptimeRepeat("1", 2048),
         .path = "/",
         .domain = ".kokoio.com",
     }, "http://kokoio.com/", large_attrs);

@@ -498,40 +498,38 @@ fn collectExternalReferences() [countExternalReferences()]isize {
 }
 
 fn countInternalFields(comptime JsApi: type) u8 {
-    var last_used_id = 0;
-    var cache_count: u8 = 0;
+    return comptime blk: {
+        @setEvalBranchQuota(10_000);
+        // Slot zero belongs to TaggedOpaque. Validate that cache slots
+        // are unique and contiguous without depending on declaration order.
+        var used: [256]bool = @splat(false);
+        var cache_count: usize = 0;
+        var highest: usize = 0;
 
-    inline for (@typeInfo(JsApi).@"struct".decl_names) |name| {
-        const value = @field(JsApi, name);
-        const definition = @TypeOf(value);
-
-        switch (definition) {
-            inline bridge.Accessor, bridge.Function => {
-                const cache = value.cache orelse continue;
-                if (cache != .internal) {
-                    continue;
-                }
-                // We assert that they are declared in-order. This isn't necessary
-                // but I don't want to do anything fancy to look for gaps or
-                // duplicates.
-                const internal_id = cache.internal;
-                if (internal_id != last_used_id + 1) {
-                    @compileError(@typeName(JsApi) ++ "." ++ name ++ " has a non-monotonic cache index");
-                }
-                last_used_id = internal_id;
-                cache_count += 1; // this is just last_used, but it's more explicit this way
-            },
-            else => {},
+        for (@typeInfo(JsApi).@"struct".decl_names) |name| {
+            const value = @field(JsApi, name);
+            switch (@TypeOf(value)) {
+                inline bridge.Accessor, bridge.Function => {
+                    const cache = value.cache orelse continue;
+                    if (cache != .internal) continue;
+                    const id: usize = cache.internal;
+                    if (id == 0 or id >= used.len or used[id]) {
+                        @compileError(@typeName(JsApi) ++ "." ++ name ++ " has an invalid or duplicate internal cache index");
+                    }
+                    used[id] = true;
+                    cache_count += 1;
+                    highest = @max(highest, id);
+                },
+                else => {},
+            }
         }
-    }
 
-    if (@hasDecl(JsApi.Meta, "empty_with_no_proto")) {
-        return cache_count;
-    }
-
-    // we need cache_count internal fields, + 1 for the TAO pointer (the v8 -> Zig)
-    // mapping) itself.
-    return cache_count + 1;
+        if (highest != cache_count) {
+            @compileError(@typeName(JsApi) ++ " has non-contiguous internal cache indices");
+        }
+        const tagged_slots: usize = if (@hasDecl(JsApi.Meta, "empty_with_no_proto")) 0 else 1;
+        break :blk @intCast(cache_count + tagged_slots);
+    };
 }
 
 // Shared illegal constructor callback for types without explicit constructors
