@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-02T20-35-20-148Z",
+  "groups": [
+    {
+      "suite": "startup",
+      "workload": "first-document",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "navigation",
+      "workload": "small",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "navigation",
+      "workload": "medium",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "navigation",
+      "workload": "dynamic",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "navigation",
+      "workload": "heavy",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "session-lifecycle",
+      "workload": "create-and-dispose",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "idle-memory",
+      "workload": "1-sessions",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    },
+    {
+      "suite": "idle-memory",
+      "workload": "2-sessions",
+      "baseline": "koko-cdp",
+      "attempts": 1,
+      "successes": 0,
+      "failures": 1,
+      "metrics": {},
+      "successRate": 0
+    }
+  ]
+}

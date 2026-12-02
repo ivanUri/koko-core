@@ -1,0 +1,23 @@
+Koko benchmark 2026-12-02T20-38-42-610Z
+Raw: /Users/huydev/Desktop/koko-base/koko-core/bench/logs/2026-12-03-bench/direct-smoke-fixed-results/raw/2026-12-02T20-38-42-610Z.jsonl
+
+startup
+  startup/first-document koko-cdp #1: ok
+
+navigation
+  navigation/small koko-cdp #1: ok
+  navigation/medium koko-cdp #1: ok
+  navigation/dynamic koko-cdp #1: ok
+  navigation/heavy koko-cdp #1: ok
+
+session-lifecycle
+  session-lifecycle/create-and-dispose koko-cdp #1: ok
+
+idle-memory
+  idle-memory/1-sessions koko-cdp #1: ok
+  idle-memory/2-sessions koko-cdp #1: ok
+
+Report: /Users/huydev/Desktop/koko-base/koko-core/bench/logs/2026-12-03-bench/direct-smoke-fixed-results/report.md
+Summary: /Users/huydev/Desktop/koko-base/koko-core/bench/logs/2026-12-03-bench/direct-smoke-fixed-results/summary/2026-12-02T20-38-42-610Z.json
+
+exit_code=0

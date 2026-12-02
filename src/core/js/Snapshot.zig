@@ -27,6 +27,27 @@ const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Snapshot = @This();
 
+// V8 15.8 adds experimental indexed-handler callbacks between `descriptor`
+// and `data`. Keep the bridge layout compatible when passing this configuration
+// directly to the C++ wrapper.
+const IndexedPropertyHandlerConfiguration = extern struct {
+    getter: v8.IndexedPropertyGetterCallback,
+    setter: v8.IndexedPropertySetterCallback,
+    query: v8.IndexedPropertyQueryCallback,
+    deleter: v8.IndexedPropertyDeleterCallback,
+    enumerator: v8.IndexedPropertyEnumeratorCallback,
+    definer: v8.IndexedPropertyDefinerCallback,
+    descriptor: v8.IndexedPropertyDescriptorCallback,
+    index_of: ?*const anyopaque = null,
+    iterable_to_list: ?*const anyopaque = null,
+    data: ?*const v8.Value,
+    flags: v8.PropertyHandlerFlags,
+};
+
+fn setIndexedHandler(template: ?*const v8.ObjectTemplate, configuration: IndexedPropertyHandlerConfiguration) void {
+    v8.v8__ObjectTemplate__SetIndexedHandler(template, @ptrCast(&configuration));
+}
+
 const embedded_snapshot_blob = if (@import("build_config").snapshot_path) |path| @embedFile(path) else "";
 
 // When creating our Snapshot, we use local function templates for every Zig type.
@@ -239,7 +260,7 @@ fn createSnapshotContext(
             .data = null,
             .flags = v8.kOnlyInterceptStrings | v8.kNonMasking,
         });
-        v8.v8__ObjectTemplate__SetIndexedHandler(global_template, &.{
+        setIndexedHandler(global_template, .{
             .getter = @import("../webapi/Window.zig").JsApi.index.getter,
             .setter = null,
             .query = null,
@@ -695,7 +716,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                 }
             },
             bridge.Indexed => {
-                var configuration: v8.IndexedPropertyHandlerConfiguration = .{
+                const configuration: IndexedPropertyHandlerConfiguration = .{
                     .getter = value.getter,
                     .enumerator = value.enumerator,
                     .setter = value.setter,
@@ -706,7 +727,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                     .data = null,
                     .flags = 0,
                 };
-                v8.v8__ObjectTemplate__SetIndexedHandler(instance, &configuration);
+                setIndexedHandler(instance, configuration);
             },
             bridge.NamedIndexed => {
                 var configuration: v8.NamedPropertyHandlerConfiguration = .{

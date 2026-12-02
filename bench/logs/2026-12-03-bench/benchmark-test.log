@@ -1,0 +1,263 @@
+
+> benchmark:test
+> node --test bench/tests/*.test.mjs bench/common/*.test.mjs
+
+TAP version 13
+# Subtest: challenge waits for explicit host completion
+ok 1 - challenge waits for explicit host completion
+  ---
+  duration_ms: 0.557292
+  type: 'test'
+  ...
+# Subtest: timeout and stale epochs cannot complete new navigation
+ok 2 - timeout and stale epochs cannot complete new navigation
+  ---
+  duration_ms: 0.070166
+  type: 'test'
+  ...
+# Subtest: widget presence is not a blocked navigation
+ok 3 - widget presence is not a blocked navigation
+  ---
+  duration_ms: 0.890625
+  type: 'test'
+  ...
+# Subtest: widget presence does not imply blocking
+ok 4 - widget presence does not imply blocking
+  ---
+  duration_ms: 3.731417
+  type: 'test'
+  ...
+# Subtest: HTTP denial alone is not CAPTCHA
+ok 5 - HTTP denial alone is not CAPTCHA
+  ---
+  duration_ms: 0.275125
+  type: 'test'
+  ...
+# Subtest: multiple providers
+ok 6 - multiple providers
+  ---
+  duration_ms: 0.400666
+  type: 'test'
+  ...
+# Subtest: provider evidence does not claim a subtype
+ok 7 - provider evidence does not claim a subtype
+  ---
+  duration_ms: 1.08325
+  type: 'test'
+  ...
+# Subtest: challenge prompt remains unconfirmed
+ok 8 - challenge prompt remains unconfirmed
+  ---
+  duration_ms: 0.116166
+  type: 'test'
+  ...
+# Subtest: script bodies are not treated as resource evidence
+ok 9 - script bodies are not treated as resource evidence
+  ---
+  duration_ms: 0.083125
+  type: 'test'
+  ...
+# Subtest: unobserved failures are counted
+ok 10 - unobserved failures are counted
+  ---
+  duration_ms: 0.084541
+  type: 'test'
+  ...
+# Subtest: Google unusual traffic is reported without claiming verification
+ok 11 - Google unusual traffic is reported without claiming verification
+  ---
+  duration_ms: 0.075708
+  type: 'test'
+  ...
+# Subtest: Google sorry URL is passive evidence
+ok 12 - Google sorry URL is passive evidence
+  ---
+  duration_ms: 0.305166
+  type: 'test'
+  ...
+# Subtest: live evidence normalizes structured errors and diagnostics
+ok 13 - live evidence normalizes structured errors and diagnostics
+  ---
+  duration_ms: 2.019834
+  type: 'test'
+  ...
+# Subtest: evidence reports create their directory and escape untrusted fields
+ok 14 - evidence reports create their directory and escape untrusted fields
+  ---
+  duration_ms: 19.294625
+  type: 'test'
+  ...
+# Subtest: equal baseline passes
+ok 15 - equal baseline passes
+  ---
+  duration_ms: 1.936834
+  type: 'test'
+  ...
+# Subtest: slower p95 fails
+ok 16 - slower p95 fails
+  ---
+  duration_ms: 0.329375
+  type: 'test'
+  ...
+# Subtest: correctness regression fails
+ok 17 - correctness regression fails
+  ---
+  duration_ms: 1.009042
+  type: 'test'
+  ...
+# Subtest: missing metrics cannot pass
+ok 18 - missing metrics cannot pass
+  ---
+  duration_ms: 0.149917
+  type: 'test'
+  ...
+# Subtest: different attempt counts cannot pass strict gate
+ok 19 - different attempt counts cannot pass strict gate
+  ---
+  duration_ms: 0.087542
+  type: 'test'
+  ...
+# Subtest: duplicate identities rejected
+ok 20 - duplicate identities rejected
+  ---
+  duration_ms: 1.044458
+  type: 'test'
+  ...
+# Subtest: direct-core exposes a reproducible async completion policy
+ok 21 - direct-core exposes a reproducible async completion policy
+  ---
+  duration_ms: 76.193917
+  type: 'test'
+  ...
+# Subtest: shadow fixture keeps a conditional geometry assertion and honest async metadata
+ok 22 - shadow fixture keeps a conditional geometry assertion and honest async metadata
+  ---
+  duration_ms: 0.320333
+  type: 'test'
+  ...
+# Subtest: correctness-marker failures retain returned HTML evidence
+ok 23 - correctness-marker failures retain returned HTML evidence
+  ---
+  duration_ms: 0.13275
+  type: 'test'
+  ...
+# Subtest: parseArgs supplies bounded-pool defaults and accepts extra fetch args
+ok 24 - parseArgs supplies bounded-pool defaults and accepts extra fetch args
+  ---
+  duration_ms: 2.193
+  type: 'test'
+  ...
+# Subtest: loadUrls rejects non-http schemes
+ok 25 - loadUrls rejects non-http schemes
+  ---
+  duration_ms: 11.324792
+  type: 'test'
+  ...
+# Subtest: pool isolates slots, preserves result order, and enforces timeout
+ok 26 - pool isolates slots, preserves result order, and enforces timeout
+  ---
+  duration_ms: 112.389917
+  type: 'test'
+  ...
+# Subtest: repeated invocations under the same profile parent do not share storage
+ok 27 - repeated invocations under the same profile parent do not share storage
+  ---
+  duration_ms: 84.781542
+  type: 'test'
+  ...
+# Layout correctness self-test PASS (10 fixtures)
+# Subtest: layout correctness fixtures, wait sweep and timing parser
+ok 28 - layout correctness fixtures, wait sweep and timing parser
+  ---
+  duration_ms: 2.524042
+  type: 'test'
+  ...
+# Subtest: probe report is self-describing and writes a reproducible artifact
+ok 29 - probe report is self-describing and writes a reproducible artifact
+  ---
+  duration_ms: 138.863375
+  type: 'test'
+  ...
+# Subtest: process tree sampler reads the current Linux/macOS process
+not ok 30 - process tree sampler reads the current Linux/macOS process
+  ---
+  duration_ms: 7.634709
+  type: 'test'
+  location: '/Users/huydev/Desktop/koko-base/koko-core/bench/tests/process-tree.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'ps failed: spawnSync ps EPERM'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readProcessTable (file:///Users/huydev/Desktop/koko-base/koko-core/bench/common/process-tree.mjs:12:11)
+    processTreeSnapshot (file:///Users/huydev/Desktop/koko-base/koko-core/bench/common/process-tree.mjs:55:17)
+    TestContext.<anonymous> (file:///Users/huydev/Desktop/koko-base/koko-core/bench/tests/process-tree.test.mjs:6:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: regression helper compares deterministic metrics and excludes real sites
+ok 31 - regression helper compares deterministic metrics and excludes real sites
+  ---
+  duration_ms: 1.7605
+  type: 'test'
+  ...
+# Subtest: regression helper reports a deterministic violation
+ok 32 - regression helper reports a deterministic violation
+  ---
+  duration_ms: 0.210208
+  type: 'test'
+  ...
+# Subtest: standalone gate writes reports and returns a failing exit code
+ok 33 - standalone gate writes reports and returns a failing exit code
+  ---
+  duration_ms: 40.449708
+  type: 'test'
+  ...
+# Subtest: standalone gate returns inconclusive when no deterministic group matches
+ok 34 - standalone gate returns inconclusive when no deterministic group matches
+  ---
+  duration_ms: 0.342083
+  type: 'test'
+  ...
+# Subtest: report renders a Koko-only run without a Chromium reference
+ok 35 - report renders a Koko-only run without a Chromium reference
+  ---
+  duration_ms: 2.517959
+  type: 'test'
+  ...
+# Subtest: report renders decomposed cold-start stages
+ok 36 - report renders decomposed cold-start stages
+  ---
+  duration_ms: 0.179125
+  type: 'test'
+  ...
+# Subtest: describe returns deterministic percentiles
+ok 37 - describe returns deterministic percentiles
+  ---
+  duration_ms: 1.303375
+  type: 'test'
+  ...
+# Subtest: summary excludes warmups from statistics and retains measured failures
+ok 38 - summary excludes warmups from statistics and retains measured failures
+  ---
+  duration_ms: 0.716084
+  type: 'test'
+  ...
+# Subtest: summary preserves per-session VMS metrics for scale regression gates
+ok 39 - summary preserves per-session VMS metrics for scale regression gates
+  ---
+  duration_ms: 0.647833
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 38
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.326458
+
+exit_code=1

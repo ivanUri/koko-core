@@ -1,0 +1,339 @@
+[koko-v8] verified /Users/huydev/Desktop/koko-base/koko-core/.koko-cache/prebuilt-v8/v0.1.0/b1dd66f857c91b70cbf1858fc301c8ac4e1ac69a/256f511475399f233f84795714564beae0d150f2803079bc44b660077aa727ec/macos-aarch64-release/libc_v8.a
+Koko 1.0.3
+[v8-profile] verified /Users/huydev/Desktop/koko-base/koko-core/.koko-cache/prebuilt-v8/v0.1.0/b1dd66f857c91b70cbf1858fc301c8ac4e1ac69a/256f511475399f233f84795714564beae0d150f2803079bc44b660077aa727ec/macos-aarch64-release/libc_v8.a.abi.json
+[layout-cache] /Users/huydev/Desktop/koko-base/koko-core/.koko-cache/cargo-layout/4af625ab262b220b25b6 target=aarch64-apple-darwin profile=release
+warning: variants `UserAgent`, `User`, and `Author` are never constructed
+   --> /Users/huydev/Desktop/koko-base/koko-core/.koko-cache/cargo-layout/4af625ab262b220b25b6/aarch64-apple-darwin/release/build/koko-layout/d13b79786c2daf07/out/stylo_bridge.rs:130:5
+    |
+129 | pub enum StyloStylesheetOrigin {
+    |          --------------------- variants in this enum
+130 |     UserAgent = 0,
+    |     ^^^^^^^^^
+131 |     User = 1,
+    |     ^^^^
+132 |     Author = 2,
+    |     ^^^^^^
+    |
+    = note: `StyloStylesheetOrigin` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `generation`, `selector_count`, and `declaration_count` are never used
+   --> /Users/huydev/Desktop/koko-base/koko-core/.koko-cache/cargo-layout/4af625ab262b220b25b6/aarch64-apple-darwin/release/build/koko-layout/d13b79786c2daf07/out/stylo_stylist_store.rs:130:19
+    |
+ 94 | impl StylistStore {
+    | ----------------- methods in this implementation
+...
+130 |     pub(crate) fn generation(&self) -> u64 {
+    |                   ^^^^^^^^^^
+...
+158 |     pub(crate) fn selector_count(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^
+...
+162 |     pub(crate) fn declaration_count(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^
+
+warning: associated constants `THIN` and `BLACK` are never used
+  --> ../stylo/parley_adapter.rs:75:15
+   |
+74 | impl FontWeight {
+   | --------------- associated constants in this implementation
+75 |     pub const THIN: Self = Self(100);
+   |               ^^^^
+...
+78 |     pub const BLACK: Self = Self(900);
+   |               ^^^^^
+
+warning: associated function `new` is never used
+   --> ../stylo/parley_adapter.rs:102:18
+    |
+ 99 | impl FontStretch {
+    | ---------------- associated function in this implementation
+...
+102 |     pub const fn new(percent: u16) -> Self {
+    |                  ^^^
+
+warning: methods `preserves_newlines`, `collapses_spaces`, and `allows_wrapping` are never used
+   --> ../stylo/parley_adapter.rs:134:18
+    |
+133 | impl WhiteSpaceMode {
+    | ------------------- methods in this implementation
+134 |     pub const fn preserves_newlines(self) -> bool {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+138 |     pub const fn collapses_spaces(self) -> bool {
+    |                  ^^^^^^^^^^^^^^^^
+...
+142 |     pub const fn allows_wrapping(self) -> bool {
+    |                  ^^^^^^^^^^^^^^^
+
+warning: struct `FontQuery` is never constructed
+   --> ../stylo/parley_adapter.rs:207:12
+    |
+207 | pub struct FontQuery {
+    |            ^^^^^^^^^
+
+warning: struct `FontId` is never constructed
+   --> ../stylo/parley_adapter.rs:236:12
+    |
+236 | pub struct FontId(pub u64);
+    |            ^^^^^^
+
+warning: enum `FontSource` is never used
+   --> ../stylo/parley_adapter.rs:239:10
+    |
+239 | pub enum FontSource {
+    |          ^^^^^^^^^^
+
+warning: struct `FontMatch` is never constructed
+   --> ../stylo/parley_adapter.rs:247:12
+    |
+247 | pub struct FontMatch {
+    |            ^^^^^^^^^
+
+warning: struct `FontDiscovery` is never constructed
+   --> ../stylo/parley_adapter.rs:259:12
+    |
+259 | pub struct FontDiscovery {
+    |            ^^^^^^^^^^^^^
+
+warning: enum `UnicodeScript` is never used
+   --> ../stylo/parley_adapter.rs:265:10
+    |
+265 | pub enum UnicodeScript {
+    |          ^^^^^^^^^^^^^
+
+warning: struct `AnalysisRun` is never constructed
+   --> ../stylo/parley_adapter.rs:284:12
+    |
+284 | pub struct AnalysisRun {
+    |            ^^^^^^^^^^^
+
+warning: struct `TextAnalysis` is never constructed
+   --> ../stylo/parley_adapter.rs:294:12
+    |
+294 | pub struct TextAnalysis {
+    |            ^^^^^^^^^^^^
+
+warning: struct `ShapeRequest` is never constructed
+   --> ../stylo/parley_adapter.rs:299:12
+    |
+299 | pub struct ShapeRequest {
+    |            ^^^^^^^^^^^^
+
+warning: struct `Glyph` is never constructed
+   --> ../stylo/parley_adapter.rs:307:12
+    |
+307 | pub struct Glyph {
+    |            ^^^^^
+
+warning: struct `ShapedRun` is never constructed
+   --> ../stylo/parley_adapter.rs:320:12
+    |
+320 | pub struct ShapedRun {
+    |            ^^^^^^^^^
+
+warning: struct `ShapedText` is never constructed
+   --> ../stylo/parley_adapter.rs:332:12
+    |
+332 | pub struct ShapedText {
+    |            ^^^^^^^^^^
+
+warning: struct `LineBreakRequest` is never constructed
+   --> ../stylo/parley_adapter.rs:340:12
+    |
+340 | pub struct LineBreakRequest {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: struct `LineBox` is never constructed
+   --> ../stylo/parley_adapter.rs:348:12
+    |
+348 | pub struct LineBox {
+    |            ^^^^^^^
+
+warning: struct `LayoutResult` is never constructed
+   --> ../stylo/parley_adapter.rs:362:12
+    |
+362 | pub struct LayoutResult {
+    |            ^^^^^^^^^^^^
+
+warning: enum `CacheState` is never used
+   --> ../stylo/parley_adapter.rs:371:10
+    |
+371 | pub enum CacheState {
+    |          ^^^^^^^^^^
+
+warning: struct `MeasureResult` is never constructed
+   --> ../stylo/parley_adapter.rs:377:12
+    |
+377 | pub struct MeasureResult {
+    |            ^^^^^^^^^^^^^
+
+warning: trait `ParleyBackend` is never used
+   --> ../stylo/parley_adapter.rs:390:11
+    |
+390 | pub trait ParleyBackend {
+    |           ^^^^^^^^^^^^^
+
+warning: variants `InvalidWidth`, `InvalidLayout`, and `Backend` are never constructed
+   --> ../stylo/parley_adapter.rs:429:5
+    |
+427 | pub enum AdapterErrorKind {
+    |          ---------------- variants in this enum
+428 |     InvalidScalar,
+429 |     InvalidWidth,
+    |     ^^^^^^^^^^^^
+430 |     InvalidLayout,
+    |     ^^^^^^^^^^^^^
+431 |     Backend,
+    |     ^^^^^^^
+    |
+    = note: `AdapterErrorKind` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: struct `AdapterError` is never constructed
+   --> ../stylo/parley_adapter.rs:435:12
+    |
+435 | pub struct AdapterError<E> {
+    |            ^^^^^^^^^^^^
+
+warning: associated functions `invalid` and `backend` are never used
+   --> ../stylo/parley_adapter.rs:442:8
+    |
+441 | impl<E> AdapterError<E> {
+    | ----------------------- associated functions in this implementation
+442 |     fn invalid(kind: AdapterErrorKind, message: impl Into<String>) -> Self {
+    |        ^^^^^^^
+...
+450 |     fn backend(error: E) -> Self
+    |        ^^^^^^^
+
+warning: struct `MeasureKey` is never constructed
+   --> ../stylo/parley_adapter.rs:471:8
+    |
+471 | struct MeasureKey {
+    |        ^^^^^^^^^^
+
+warning: struct `LayoutCache` is never constructed
+   --> ../stylo/parley_adapter.rs:477:8
+    |
+477 | struct LayoutCache {
+    |        ^^^^^^^^^^^
+
+warning: associated items `new`, `get`, `insert`, `touch`, `clear`, and `len` are never used
+   --> ../stylo/parley_adapter.rs:484:8
+    |
+483 | impl LayoutCache {
+    | ---------------- associated items in this implementation
+484 |     fn new(capacity: usize) -> Self {
+    |        ^^^
+...
+492 |     fn get(&mut self, key: &MeasureKey) -> Option<LayoutResult> {
+    |        ^^^
+...
+498 |     fn insert(&mut self, key: MeasureKey, value: LayoutResult) {
+    |        ^^^^^^
+...
+515 |     fn touch(&mut self, key: &MeasureKey) {
+    |        ^^^^^
+...
+520 |     fn clear(&mut self) {
+    |        ^^^^^
+...
+525 |     fn len(&self) -> usize {
+    |        ^^^
+
+warning: struct `ParleyAdapter` is never constructed
+   --> ../stylo/parley_adapter.rs:534:12
+    |
+534 | pub struct ParleyAdapter<B> {
+    |            ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> ../stylo/parley_adapter.rs:541:12
+    |
+540 | impl<B> ParleyAdapter<B> {
+    | ------------------------ associated items in this implementation
+541 |     pub fn new(backend: B, cache_capacity: usize) -> Self {
+    |            ^^^
+...
+549 |     pub fn backend(&self) -> &B {
+    |            ^^^^^^^
+...
+553 |     pub fn backend_mut(&mut self) -> &mut B {
+    |            ^^^^^^^^^^^
+...
+557 |     pub fn generation(&self) -> u64 {
+    |            ^^^^^^^^^^
+...
+564 |     pub fn invalidate(&mut self) -> u64 {
+    |            ^^^^^^^^^^
+...
+570 |     pub fn clear_cache(&mut self) {
+    |            ^^^^^^^^^^^
+...
+574 |     pub fn cache_len(&self) -> usize {
+    |            ^^^^^^^^^
+
+warning: methods `discover_fonts`, `analyze`, `shape`, and `measure` are never used
+   --> ../stylo/parley_adapter.rs:580:12
+    |
+579 | impl<B: ParleyBackend> ParleyAdapter<B> {
+    | --------------------------------------- methods in this implementation
+580 |     pub fn discover_fonts(
+    |            ^^^^^^^^^^^^^^
+...
+590 |     pub fn analyze(
+    |            ^^^^^^^
+...
+605 |     pub fn shape(
+    |            ^^^^^
+...
+625 |     pub fn measure(
+    |            ^^^^^^^
+
+warning: function `validate_analysis` is never used
+   --> ../stylo/parley_adapter.rs:777:4
+    |
+777 | fn validate_analysis(text: &str, analysis: &TextAnalysis) -> Result<(), &'static str> {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: function `validate_shaped_text` is never used
+   --> ../stylo/parley_adapter.rs:794:4
+    |
+794 | fn validate_shaped_text(text: &str, shaped: &ShapedText) -> Result<(), &'static str> {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_layout` is never used
+   --> ../stylo/parley_adapter.rs:822:4
+    |
+822 | fn validate_layout(text: &str, layout: &LayoutResult) -> Result<(), &'static str> {
+    |    ^^^^^^^^^^^^^^^
+
+warning: associated constant `ZERO` is never used
+  --> ../stylo/taffy_mapping.rs:81:15
+   |
+80 | impl Length {
+   | ----------- associated constant in this implementation
+81 |     pub const ZERO: Self = Self::Px(0.0);
+   |               ^^^^
+
+warning: `koko-layout` (lib) generated 36 warnings
+warning: unused dependency `tikv-jemalloc-ctl`
+  --> Cargo.toml:25:1
+   |
+25 | tikv-jemalloc-ctl = { version = "0.6.1", features = ["stats"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `tikv-jemalloc-ctl`
+warning: unused dependency `tikv-jemallocator`
+  --> Cargo.toml:24:1
+   |
+24 | tikv-jemallocator = { version = "0.6.1", features = ["stats"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `tikv-jemallocator`
+warning: `koko-layout` (manifest) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.36s
+[layout-cache] unchanged archive; preserved Zig input
+
+exit_code=0

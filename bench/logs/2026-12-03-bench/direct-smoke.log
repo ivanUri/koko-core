@@ -1,0 +1,79 @@
+Koko benchmark 2026-12-02T20-35-20-148Z
+Raw: /Users/huydev/Desktop/koko-base/koko-core/bench/logs/2026-12-03-bench/direct-smoke-results/raw/2026-12-02T20-35-20-148Z.jsonl
+
+startup
+  startup/first-document koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:51393/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-FtlJ0O/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+
+navigation
+  navigation/small koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:52520/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-O4BQx7/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+  navigation/medium koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:52520/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-O4BQx7/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+  navigation/dynamic koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:52520/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-O4BQx7/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+  navigation/heavy koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:52520/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-O4BQx7/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+
+session-lifecycle
+  session-lifecycle/create-and-dispose koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:53648/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-BzeL2p/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+
+idle-memory
+  idle-memory/1-sessions koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:54781/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-5XojSo/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+  idle-memory/2-sessions koko-cdp #1: FAIL Koko did not become ready: Timed out waiting for http://127.0.0.1:55925/json/version: fetch failed
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-benchmark-gvdK0I/Default
+      fingerprint = koko
+
+Segmentation fault at address 0x8
+Cannot print stack trace: stack tracing is disabled
+
+
+Report: /Users/huydev/Desktop/koko-base/koko-core/bench/logs/2026-12-03-bench/direct-smoke-results/report.md
+Summary: /Users/huydev/Desktop/koko-base/koko-core/bench/logs/2026-12-03-bench/direct-smoke-results/summary/2026-12-02T20-35-20-148Z.json
+
+exit_code=0

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-02T20:35:20.167Z",
+  "host": {
+    "platform": "darwin",
+    "release": "24.3.0",
+    "architecture": "arm64",
+    "cpuModel": "Apple M1",
+    "logicalCpuCount": 8,
+    "totalMemoryBytes": 17179869184
+  },
+  "toolchain": {
+    "node": "v22.19.0",
+    "zig": "0.17.1"
+  },
+  "koko": {
+    "gitCommit": "c9c3e7b6ed2dad8deda91ea51634034a85023173",
+    "gitDirty": true,
+    "optimize": "unknown",
+    "buildLabel": null,
+    "binary": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "binarySizeBytes": 127533560,
+    "binaryModifiedAt": "2026-12-02T19:39:13.369Z",
+    "binarySha256": "c04c1ae6ad631c4aa3266ffb9d2585b687abc7799068c47e691a4f726c9d0a66"
+  },
+  "chromium": {
+    "binary": null,
+    "version": null
+  },
+  "lightpanda": {
+    "binary": null,
+    "version": null,
+    "binarySizeBytes": null,
+    "binaryModifiedAt": null,
+    "binarySha256": null
+  },
+  "benchmarkOptions": {
+    "suites": [
+      "startup",
+      "navigation",
+      "session-lifecycle",
+      "idle-memory"
+    ],
+    "baselines": [
+      "koko-cdp"
+    ],
+    "warmup": 0,
+    "iterations": 1,
+    "memoryWarmup": 0,
+    "memoryIterations": 1,
+    "densities": [
+      1,
+      2
+    ],
+    "activeSessions": 0,
+    "concurrencyWarmup": 0,
+    "concurrencyIterations": 1,
+    "longRunWarmup": 1,
+    "longRunIterations": 3,
+    "httpMaxConcurrent": null,
+    "httpMaxHostOpen": null,
+    "resourcePolicy": "full",
+    "lightpandaEnableExternalStylesheets": false,
+    "cdpMaxConnections": 64,
+    "cdpMaxPendingConnections": 128,
+    "cdpThreadStackMb": 4,
+    "regressionAgainst": null,
+    "regressionThresholdPct": 10,
+    "regressionMode": "warn",
+    "timeoutMs": 30000,
+    "idleSettleMs": 50,
+    "memorySampling": {
+      "samples": 2,
+      "intervalMs": 25
+    },
+    "realSiteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites.json",
+    "realSiteWarmup": 0,
+    "realSiteIterations": 1,
+    "realSiteTimeoutMs": 45000,
+    "realSites": []
+  }
+}
