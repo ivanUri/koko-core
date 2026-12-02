@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const parent = document.createElement("div");
+  parent.append(document.createElement("a"), document.createElement("b"));
+  const list = parent.childNodes;
+  const receiver = {};
+  let calls = 0;
+  list.forEach(function (node, index, collection) {
+    "use strict";
+    if (this !== receiver || collection !== list || node !== list[index]) throw Error("callback arguments");
+    calls++;
+    parent.append(document.createElement("i"));
+  }, receiver);
+  if (calls !== 2) throw Error("initial length not captured");
+  list.forEach(function () {
+    "use strict";
+    if (this !== undefined) throw Error("default this");
+  });
+  list.forEach(function () {
+    "use strict";
+    if (this !== 7) throw Error("primitive this");
+  }, 7);
+  const sentinel = new Error("sentinel");
+  let caught;
+  try { list.forEach(() => { throw sentinel; }); } catch (e) { caught = e; }
+  if (caught !== sentinel) throw Error("callback exception not propagated");
+  document.body.id = "pass";
+} catch (error) { document.body.textContent = String(error); document.body.id = "fail"; }
+</script>

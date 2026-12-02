@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const e = document.createElement("div");
+  const token = "a\u000bb"; // vertical tab is not DOM ASCII whitespace
+  e.classList.add(token);
+  if (!e.classList.contains(token) || e.classList.length !== 1) throw Error("vertical tab rejected");
+  e.classList.remove(token);
+  if (e.classList.length !== 0) throw Error("remove");
+  for (const separator of [" ", "\t", "\r", "\n", "\f"]) {
+    let caught;
+    try { e.classList.add("a" + separator + "b"); } catch (error) { caught = error.name; }
+    if (caught !== "InvalidCharacterError") throw Error("accepted ASCII whitespace");
+  }
+  document.body.id = "pass";
+} catch (error) { document.body.textContent = String(error); document.body.id = "fail"; }
+</script>

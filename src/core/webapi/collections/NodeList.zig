@@ -25,8 +25,6 @@ const RadioNodeList = @import("RadioNodeList.zig");
 const SelectorList = @import("../selector/List.zig");
 const NodeLive = @import("node_live.zig").NodeLive;
 
-const log = @import("../../../support/log.zig");
-
 const NodeList = @This();
 
 _data: union(enum) {
@@ -91,16 +89,15 @@ pub fn entries(self: *NodeList, frame: *Frame) !*EntryIterator {
     return .init(.{ .list = self }, frame);
 }
 
-pub fn forEach(self: *NodeList, cb: js.Function, frame: *Frame) !void {
-    var i: i32 = 0;
-    while (true) : (i += 1) {
-        const node = try self.getAtIndex(@intCast(i), frame) orelse return;
-
-        var caught: js.TryCatch.Caught = undefined;
-        cb.tryCall(void, .{ node, i, self }, &caught) catch {
-            log.debug(.js, "forEach callback", .{ .caught = caught, .source = "nodelist" });
-            return;
-        };
+pub fn forEach(self: *NodeList, cb: js.Function, this_arg: ?js.Value, frame: *Frame) !void {
+    // Value iterable forEach follows Array.prototype.forEach: capture the
+    // initial length, skip disappeared indices, and propagate callback errors.
+    const local = cb.local;
+    const receiver = this_arg orelse js.Value{ .local = local, .handle = local.isolate.initUndefined() };
+    const len = try self.length(frame);
+    for (0..len) |i| {
+        const node = try self.getAtIndex(i, frame) orelse continue;
+        try cb.callWithThisRethrow(void, receiver, .{ node, i, self });
     }
 }
 
@@ -167,3 +164,8 @@ pub const JsApi = struct {
         return arr;
     }
 };
+
+const testing = @import("../../../testing/testing.zig");
+test "WebApi: NodeList forEach callback semantics" {
+    try testing.htmlRunner("regression/nodelist_foreach_semantics.html", .{});
+}

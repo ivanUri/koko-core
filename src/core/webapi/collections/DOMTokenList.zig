@@ -253,7 +253,7 @@ fn validateToken(token: []const u8) !void {
     if (token.len == 0) {
         return error.SyntaxError;
     }
-    if (std.mem.indexOfAny(u8, token, &std.ascii.whitespace) != null) {
+    if (std.mem.indexOfAny(u8, token, WHITESPACE) != null) {
         return error.InvalidCharacterError;
     }
 }
@@ -315,3 +315,8 @@ pub const JsApi = struct {
     // (installed in Env.installDomTokenListArrayPrototypeShim for WPT).
     pub const @"[]" = bridge.indexed(DOMTokenList.item, null, .{ .null_as_undefined = true });
 };
+
+const testing = @import("../../../testing/testing.zig");
+test "WebApi: DOMTokenList ASCII whitespace" {
+    try testing.htmlRunner("regression/domtokenlist_ascii_whitespace.html", .{});
+}
