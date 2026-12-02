@@ -443,10 +443,14 @@ pub fn lookupNamespaceURIForElement(self: *Element, prefix: ?[]const u8, frame: 
 /// to the requested namespace at this element (shadowed declarations must
 /// not leak from ancestors).
 pub fn lookupPrefixForElement(self: *Element, namespace: []const u8, frame: *Frame) ?[]const u8 {
+    return self.lookupPrefixForElementScoped(self, namespace, frame);
+}
+
+fn lookupPrefixForElementScoped(self: *Element, requester: *Element, namespace: []const u8, frame: *Frame) ?[]const u8 {
     if (self.getNamespaceUri(frame)) |own_namespace| {
         if (std.mem.eql(u8, own_namespace, namespace)) {
             if (self._prefix()) |prefix| {
-                if (self.lookupNamespaceURIForElement(prefix, frame)) |resolved| {
+                if (requester.lookupNamespaceURIForElement(prefix, frame)) |resolved| {
                     if (std.mem.eql(u8, resolved, namespace)) return prefix;
                 }
             }
@@ -460,14 +464,14 @@ pub fn lookupPrefixForElement(self: *Element, namespace: []const u8, frame: *Fra
             if (!std.mem.startsWith(u8, name, "xmlns:") or name.len <= "xmlns:".len) continue;
             if (!std.mem.eql(u8, attr._value.str(), namespace)) continue;
             const prefix = name["xmlns:".len..];
-            if (self.lookupNamespaceURIForElement(prefix, frame)) |resolved| {
+            if (requester.lookupNamespaceURIForElement(prefix, frame)) |resolved| {
                 if (std.mem.eql(u8, resolved, namespace)) return prefix;
             }
         }
     }
 
     const parent = self.asNode().parentElement() orelse return null;
-    return parent.lookupPrefixForElement(namespace, frame);
+    return parent.lookupPrefixForElementScoped(requester, namespace, frame);
 }
 
 fn _prefix(self: *const Element) ?[]const u8 {
