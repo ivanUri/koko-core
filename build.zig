@@ -76,7 +76,9 @@ pub fn build(b: *Build) !void {
         "Compile Linux compatibility shims for V8 symbols absent from older prebuilt archives",
     ) orelse (prebuilt_v8_path != null);
     if (prebuilt_v8_path) |path| {
-        try validatePrebuiltV8Profile(b, path, v8_enable_pointer_compression);
+        // Strict verification handles downloaded archives and their sidecars.
+        // The legacy GN path probe is only for non-strict source-tree archives.
+        if (!strict_prebuilt) try validatePrebuiltV8Profile(b, path, v8_enable_pointer_compression);
     }
     opts.addOption(bool, "v8_enable_pointer_compression", v8_enable_pointer_compression);
     opts.addOption(bool, "v8_missing_shims", v8_missing_shims);
@@ -130,7 +132,7 @@ pub fn build(b: *Build) !void {
         try linkWebRtc(b, mod, deps_optimize, deps_step, enable_tsan);
         try linkNghttp2ForKoko(b, mod, deps_optimize, deps_step, enable_tsan);
         if (target.result.os.tag == .macos) {
-            mod.addSystemFrameworkPath(.{ .cwd_relative = "/System/Library/Frameworks" });
+            mod.addSystemFrameworkPath(b.graph.cwdRelativePath("/System/Library/Frameworks"));
             mod.linkFramework("Foundation", .{});
             mod.linkFramework("CoreGraphics", .{});
             mod.linkFramework("CoreText", .{});
@@ -282,7 +284,7 @@ fn linkV8(
         .inspector_subtype = false,
         .v8_enable_sandbox = is_tsan,
         .v8_enable_pointer_compression = v8_enable_pointer_compression,
-        .cache_root = b.pathFromRoot(".koko-cache"),
+        .cache_root = rootPath(b, ".koko-cache"),
         .prebuilt_v8_path = prebuilt_v8_path,
     });
     mod.addImport("v8", dep.module("v8"));
@@ -312,8 +314,8 @@ fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, d
         const run = b.addSystemCommand(&.{"node"});
         run.addFileArg(b.path("scripts/build-layout-cache.mjs"));
         run.addArgs(&.{
-            b.pathFromRoot("src/core/layout/Cargo.toml"),
-            b.pathFromRoot(".koko-cache/cargo-layout"),
+            rootPath(b, "src/core/layout/Cargo.toml"),
+            rootPath(b, ".koko-cache/cargo-layout"),
             if (is_debug) "dev" else "release",
             @tagName(mod.resolved_target.?.result.os.tag),
             @tagName(mod.resolved_target.?.result.cpu.arch),
@@ -413,9 +415,14 @@ const curl_impersonate_linux_lib = "vendor/curl-impersonate/linux/libcurl-impers
 const curl_impersonate_linux_so = "vendor/curl-impersonate/linux/libcurl-impersonate.so";
 const curl_impersonate_linux_include = "vendor/curl-impersonate/linux/include";
 
+// Zig 0.17 removed Build.pathFromRoot. Keep root-relative paths explicit
+// when passing them as strings to child processes or dependency options.
+fn rootPath(b: *Build, rel: []const u8) []const u8 {
+    return std.fs.path.join(b.allocator, &.{ b.build_root.path orelse ".", rel }) catch @panic("OOM");
+}
+
 fn fileExists(b: *Build, rel: []const u8) bool {
-    const path = b.pathFromRoot(rel);
-    b.build_root.handle.access(b.graph.io, path, .{}) catch return false;
+    b.build_root.handle.access(b.graph.io, rel, .{}) catch return false;
     return true;
 }
 
@@ -501,7 +508,7 @@ fn linkCurlImpersonate(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Op
             mod.linkSystemLibrary("iconv", .{});
             mod.linkSystemLibrary("icucore", .{});
 
-            mod.addSystemFrameworkPath(.{ .cwd_relative = "/System/Library/Frameworks" });
+            mod.addSystemFrameworkPath(b.graph.cwdRelativePath("/System/Library/Frameworks"));
             mod.linkFramework("CoreFoundation", .{});
             mod.linkFramework("CoreServices", .{});
             mod.linkFramework("SystemConfiguration", .{});
@@ -578,7 +585,7 @@ fn linkCurl(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, dep
     switch (target.result.os.tag) {
         .macos => {
             // needed for proxying on mac
-            mod.addSystemFrameworkPath(.{ .cwd_relative = "/System/Library/Frameworks" });
+            mod.addSystemFrameworkPath(b.graph.cwdRelativePath("/System/Library/Frameworks"));
             mod.linkFramework("CoreFoundation", .{});
             mod.linkFramework("SystemConfiguration", .{});
         },
@@ -1369,7 +1376,7 @@ fn linkStbImageWrite(b: *Build, mod: *Build.Module) void {
 /// Helper function to run git commands and return stdout
 fn runGit(b: *std.Build, args: []const []const u8) ![]const u8 {
     var code: u8 = undefined;
-    const dir = b.pathFromRoot(".");
+    const dir = rootPath(b, ".");
     var command: std.ArrayList([]const u8) = .empty;
     defer command.deinit(b.allocator);
     try command.appendSlice(b.allocator, &.{ "git", "-C", dir });

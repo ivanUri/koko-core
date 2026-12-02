@@ -1,6 +1,9 @@
 {
   "repository": "ivanUri/koko-v8",
   "tag": "v0.1.0",
-  "producerCommit": "08271d29ab8295fa359171474c268f2f21ac5c6b",
-  "status": "awaiting-tested-release"
+  "producerCommit": "b1dd66f857c91b70cbf1858fc301c8ac4e1ac69a",
+  "status": "published-experimental",
+  "assets": {
+    "koko-v8-macos-aarch64-release.tar.xz": "d6531ddbc6299aa51f7cfcc19b4cd15b1efb95649673be158eb92e3e6335d8d7"
+  }
 }

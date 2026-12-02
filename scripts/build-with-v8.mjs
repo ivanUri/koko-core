@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Explicit opt-in until the first verified koko-v8 release exists.
-import { createWriteStream, createReadStream, readFileSync, mkdirSync, mkdtempSync, existsSync, renameSync, rmSync, openSync, closeSync } from 'node:fs';
+// Explicit opt-in to the pinned experimental Koko V8 release.
+import { createWriteStream, readFileSync, mkdirSync, mkdtempSync, existsSync, renameSync, rmSync, openSync, closeSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -14,12 +14,14 @@ const modeArg=args[0]?.startsWith('--mode=')?args.shift().slice(7):'release';
 const mode=modeArg;
 if(!['debug','release'].includes(mode)) throw Error('mode must be debug or release');
 const step=args.shift()||'dev';
-if(!['dev','check','test','run','benchmark','install','deps'].includes(step)) throw Error('unsupported step: '+step);
+if(!['verify','dev','check','test','run','benchmark','install','deps'].includes(step)) throw Error('unsupported step: '+step);
 const split=args.indexOf('--');
 const buildArgs=split===-1?args:args.slice(0,split);
 if(buildArgs.some(x=>/^(-D(?:target|cpu|dynamic-linker|optimize|deps-optimize|dev|prebuilt_v8_path|snapshot_path|strict-prebuilt-v8|v8_enable_pointer_compression|v8_missing_shims|asan|tsan|csan)(?:=|$)|-f(?:no-)?incremental)/.test(x))) throw Error('prebuilt profile flags are managed by this command; use source build for custom targets, snapshots, sanitizers or incremental mode');
 const p=platform(), id=identity(wrapper), asset=assetName(p,mode);
 if(lock.repository!=='ivanUri/koko-v8'||!/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(lock.tag)||!(/^[a-f0-9]{40}$/).test(lock.producerCommit)) throw Error('invalid koko-v8 release lock');
+const pinnedDigest=lock.assets?.[asset];
+if(!pinnedDigest||!(/^[a-f0-9]{64}$/).test(pinnedDigest)) throw Error('No published pinned V8 artifact for '+asset+'; use a source build or publish and pin this profile.');
 const zig=process.env.ZIG||'zig';
 const version=spawnSync(zig,['version'],{encoding:'utf8'});
 if(version.status!==0||version.stdout.trim()!==id.zigVersion) throw Error('required Zig '+id.zigVersion);
@@ -41,6 +43,7 @@ if(existsSync(cache)) {
     if(!sum.ok) throw Error('Koko V8 release asset unavailable ('+sum.status+'). Publish the tested release and update scripts/koko-v8-lock.json; source build remains available.');
     const expected=(await sum.text()).trim().match(/^([a-f0-9]{64})\s+\*?(\S+)$/);
     if(!expected||expected[2]!==asset) throw Error('invalid asset checksum');
+    if(expected[1]!==pinnedDigest) throw Error('release checksum differs from pinned asset digest');
     const response=await fetch(url);
     if(!response.ok||!response.body) throw Error('asset download failed: '+response.status);
     const tar=join(tmp,asset);
@@ -59,8 +62,9 @@ if(existsSync(cache)) {
     try {renameSync(tmp,cache);} catch(e) {if(!existsSync(cache)) throw e; await check(archive);}
   } finally {rmSync(tmp,{recursive:true,force:true});}
 }
-const opt=mode==='debug'?'debug':'fast';
 console.error('[koko-v8] verified '+archive);
+if(step==='verify') process.exit(0);
+const opt=mode==='debug'?'debug':'fast';
 const result=spawnSync(zig,['build',step,'-Doptimize=debug','-Ddeps-optimize='+opt,'-Ddev=true','-Dprebuilt_v8_path='+archive,'-Dstrict-prebuilt-v8=true','-Dv8_enable_pointer_compression=true','-Dv8_missing_shims=false','-fno-incremental',...args],{cwd:root,stdio:'inherit'});
 if(result.error) throw result.error;
 process.exitCode=result.status??1;

@@ -246,11 +246,12 @@ LLVM object emission and final linking may still dominate rebuild time.
 The standalone [koko-v8](https://github.com/ivanUri/koko-v8) repository builds the exact wrapper and packages native archives. Once its first tested release is published and the producer commit in `scripts/koko-v8-lock.json` matches, use:
 
 ```sh
+node scripts/build-with-v8.mjs verify
 node scripts/build-with-v8.mjs dev
-node scripts/build-with-v8.mjs --mode=debug test
+node scripts/build-with-v8.mjs test
 ```
 
-The command downloads only the pinned release profile, verifies the checksum, exact wrapper fingerprint, version, revision, producer commit and ABI fields, then links the archive through the existing strict prebuilt path. Until a matching release exists it fails explicitly; ordinary `zig build` still uses the local source wrapper. The lock must be updated together with any ABI-changing wrapper changes. No external snapshot or sanitizer profile is distributed yet.
+The command downloads only the pinned release profile, verifies the checksum, exact wrapper fingerprint, version, revision, producer commit and ABI fields, then links the archive through the existing strict prebuilt path. The pinned experimental v0.1.0 release currently supports macOS ARM64 release only; the command rejects unpublished profiles. `verify` downloads and checks the binary without compiling Core. Ordinary `zig build` still uses the local source wrapper. The lock must be updated together with any ABI-changing wrapper changes. No external snapshot or sanitizer profile is distributed yet.
 
 ### Verified prebuilt V8
 
