@@ -3,13 +3,16 @@
 const std = @import("std");
 const Frame = @import("../../../browser/Frame.zig");
 
+// Do not force comptime String.wrap for attribute names: names longer than
+// the 12-byte inline representation require a runtime pointer to the literal.
+
 pub fn String(comptime T: type, comptime name: []const u8) type {
     return struct {
         pub fn get(self: *T) []const u8 {
-            return self.asElement().getAttributeSafe(comptime .wrap(name)) orelse "";
+            return self.asElement().getAttributeSafe(.wrap(name)) orelse "";
         }
         pub fn set(self: *T, value: []const u8, frame: *Frame) !void {
-            try self.asElement().setAttributeSafe(comptime .wrap(name), .wrap(value), frame);
+            try self.asElement().setAttributeSafe(.wrap(name), .wrap(value), frame);
         }
     };
 }
@@ -17,13 +20,13 @@ pub fn String(comptime T: type, comptime name: []const u8) type {
 pub fn Boolean(comptime T: type, comptime name: []const u8) type {
     return struct {
         pub fn get(self: *T) bool {
-            return self.asElement().hasAttributeSafe(comptime .wrap(name));
+            return self.asElement().hasAttributeSafe(.wrap(name));
         }
         pub fn set(self: *T, value: bool, frame: *Frame) !void {
             if (value) {
-                try self.asElement().setAttributeSafe(comptime .wrap(name), .wrap(""), frame);
+                try self.asElement().setAttributeSafe(.wrap(name), .wrap(""), frame);
             } else {
-                try self.asElement().removeAttribute(comptime .wrap(name), frame);
+                try self.asElement().removeAttribute(.wrap(name), frame);
             }
         }
     };
@@ -32,7 +35,7 @@ pub fn Boolean(comptime T: type, comptime name: []const u8) type {
 pub fn Enumerated(comptime T: type, comptime name: []const u8, comptime values: []const []const u8, comptime fallback: []const u8) type {
     return struct {
         pub fn get(self: *T) []const u8 {
-            const value = self.asElement().getAttributeSafe(comptime .wrap(name)) orelse return fallback;
+            const value = self.asElement().getAttributeSafe(.wrap(name)) orelse return fallback;
             for (values) |keyword| {
                 if (std.ascii.eqlIgnoreCase(value, keyword)) return keyword;
             }
@@ -46,7 +49,7 @@ pub fn Enumerated(comptime T: type, comptime name: []const u8, comptime values: 
 pub fn PositiveInteger(comptime T: type, comptime name: []const u8, comptime fallback: u32) type {
     return struct {
         pub fn get(self: *T) u32 {
-            const raw = self.asElement().getAttributeSafe(comptime .wrap(name)) orelse return fallback;
+            const raw = self.asElement().getAttributeSafe(.wrap(name)) orelse return fallback;
             var value = std.mem.trimStart(u8, raw, " \t\n\r\x0c");
             if (value.len > 0 and value[0] == '+') value = value[1..];
             var end: usize = 0;
@@ -59,7 +62,7 @@ pub fn PositiveInteger(comptime T: type, comptime name: []const u8, comptime fal
             if (value == 0) return error.IndexSizeError;
             var buffer: [32]u8 = undefined;
             const text = try std.fmt.bufPrint(&buffer, "{d}", .{if (value > std.math.maxInt(i32)) fallback else value});
-            try self.asElement().setAttributeSafe(comptime .wrap(name), .wrap(text), frame);
+            try self.asElement().setAttributeSafe(.wrap(name), .wrap(text), frame);
         }
     };
 }

@@ -39,6 +39,18 @@ try {
   check(name === "IndexSizeError", "rows range");
   const image = document.createElement("img");
   check(image.decoding === "auto" && image.fetchPriority === "auto", "image defaults");
+  // fetchpriority is 13 bytes: exercise the non-SSO attribute name path
+  // on every interface using the shared enum reflection.
+  for (const tag of ["img", "link", "script"]) {
+    const el = document.createElement(tag);
+    check(el.fetchPriority === "auto", tag + " fetchPriority default");
+    el.fetchPriority = "HIGH";
+    check(el.getAttribute("fetchpriority") === "HIGH" && el.fetchPriority === "high", tag + " fetchPriority write");
+    el.setAttribute("fetchpriority", "low");
+    check(el.fetchPriority === "low", tag + " fetchPriority read");
+    el.removeAttribute("fetchpriority");
+    check(el.fetchPriority === "auto", tag + " fetchPriority remove");
+  }
   image.decoding = "ASYNC";
   check(image.decoding === "async" && image.getAttribute("decoding") === "ASYNC", "enum canonicalization");
   image.isMap = true; check(image.hasAttribute("ismap"), "isMap");
