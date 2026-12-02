@@ -30,7 +30,7 @@ case "$action" in
     source_root="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/koko-v8.XXXXXX")"
     (
       cd "$root/vendor/v8-wrapper"
-      zig build build-v8 -Doptimize=Debug -Dsymbol_level=1 \
+      zig build build-v8 -Doptimize=debug -Dsymbol_level=1 \
         -Dis_asan=false -Dis_tsan=false -Dv8_enable_sandbox=false \
         -Dv8_enable_pointer_compression=true -Dinspector_subtype=false \
         -Dcache_root="$source_root"

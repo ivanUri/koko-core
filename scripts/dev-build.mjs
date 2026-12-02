@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Opt-in development workflow. Incremental builds are never used for release
-// or correctness regression verification; Zig 0.16 documents miscompilations.
+// or correctness regression verification; Koko incremental mode remains experimental.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -24,7 +24,7 @@ if (extra.some(option => /^(-f(no-)?incremental|--watch|--cache-dir(?:=|$)|--pre
 const zig = options.find(option => option.startsWith('--zig='))?.slice(6) || process.env.ZIG || 'zig';
 const incremental = options.includes('--incremental');
 const watch = incremental || options.includes('--watch');
-const command = ['build', options.includes('--check') ? 'check' : 'dev', ...extra, '-Ddev=true', '-Doptimize=Debug'];
+const command = ['build', options.includes('--check') ? 'check' : 'dev', ...extra, '-Ddev=true', '-Doptimize=debug'];
 if (incremental) {
   command.push('-fincremental', '--cache-dir', resolve(root,'.zig-cache/incremental'), '--prefix', resolve(root,'.koko-cache/incremental-install'));
   console.warn('[dev-build] EXPERIMENTAL incremental mode. Use the normal non-incremental build/test before trusting results.');

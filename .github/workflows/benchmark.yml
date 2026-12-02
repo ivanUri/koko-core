@@ -49,7 +49,7 @@ jobs:
 
       - uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
           cache-key: ${{ hashFiles('build.zig', 'build.zig.zon', 'vendor/**') }}
 
       - name: Install Node dependencies
@@ -86,7 +86,7 @@ jobs:
             echo "::notice::No readable regression baseline supplied; benchmark is artifact-only and non-blocking."
           fi
 
-          zig build benchmark -Doptimize=ReleaseFast -- "${args[@]}"
+          zig build benchmark -Doptimize=fast -- "${args[@]}"
 
       - name: Upload benchmark artifacts
         if: always()

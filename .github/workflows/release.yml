@@ -55,14 +55,14 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
           cache-key: ${{ hashFiles('build.zig', 'build.zig.zon', 'vendor/**') }}
 
       - name: Prepare Zig cache directories
         run: mkdir -p .zig-cache/tmp
 
       - name: Build Koko
-        run: zig build -Doptimize=ReleaseFast -Dversion="${{ steps.meta.outputs.version }}"
+        run: zig build -Doptimize=fast -Dversion="${{ steps.meta.outputs.version }}"
 
       - name: Package release asset
         run: ./scripts/package-release.sh "${{ steps.meta.outputs.version }}" "${{ matrix.arch }}"

@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - upgrade/zig-0.17.1
   workflow_dispatch:
 
 concurrency:
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
       - name: Check formatting
         run: |
           if ! zig fmt --check src build.zig build.zig.zon; then
@@ -51,7 +52,7 @@ jobs:
           node-version: 22
       - uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
           cache-size-limit: 4096
           cache-key: ${{ hashFiles('build.zig', 'build.zig.zon', 'vendor/**') }}
       - name: Prepare Zig cache directories
@@ -86,12 +87,12 @@ jobs:
           key: ${{ steps.v8-key.outputs.key }}
       - name: Compile check
         run: >-
-          zig build check -Doptimize=Debug -Ddeps-optimize=Debug
+          zig build check -Doptimize=debug -Ddeps-optimize=debug
           -Dprebuilt_v8_path="$V8_ARCHIVE" -Dstrict-prebuilt-v8=true
           -Dv8_enable_pointer_compression=true -Dv8_missing_shims=false
       - name: Run deterministic tests
         run: >-
-          zig build test -Doptimize=Debug -Ddeps-optimize=Debug
+          zig build test -Doptimize=debug -Ddeps-optimize=debug
           -Dprebuilt_v8_path="$V8_ARCHIVE" -Dstrict-prebuilt-v8=true
           -Dv8_enable_pointer_compression=true -Dv8_missing_shims=false
 

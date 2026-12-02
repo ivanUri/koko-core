@@ -37,7 +37,7 @@ pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
     const dev = b.option(bool, "dev", "Reuse release native dependencies while developing Zig Core") orelse false;
-    const explicit_deps_optimize = b.option(std.builtin.OptimizeMode, "deps-optimize", "Optimization mode for V8 and native libraries (defaults to Core mode)");
+    const explicit_deps_optimize = b.option(std.lang.Optimize, "deps-optimize", "Optimization mode for V8 and native libraries (defaults to Core mode)");
     const persistent_cargo = b.option(bool, "persistent-cargo", "Reuse a persistent Cargo target directory (requires Node.js)") orelse dev;
     const test_filter = b.option([]const u8, "test-filter", "Compile and run only tests matching this substring, plus test setup/teardown");
     if (test_filter) |filter| {
@@ -64,7 +64,7 @@ pub fn build(b: *Build) !void {
     const enable_asan = b.option(bool, "asan", "Enable Address Sanitizer") orelse false;
     const enable_csan = b.option(std.zig.SanitizeC, "csan", "Enable C Sanitizers");
     // Keep sanitizer configurations isolated from ordinary release artifacts.
-    const deps_optimize = explicit_deps_optimize orelse if (dev and !enable_tsan and !enable_asan and enable_csan == null) .ReleaseFast else optimize;
+    const deps_optimize = explicit_deps_optimize orelse if (dev and !enable_tsan and !enable_asan and enable_csan == null) .fast else optimize;
     const deps_step = b.step("deps", "Prepare V8, Rust and native library dependencies without linking Koko");
     const v8_enable_pointer_compression = b.option(
         bool,
@@ -91,7 +91,7 @@ pub fn build(b: *Build) !void {
             snapshot_path orelse "-",
             @tagName(target.result.os.tag),
             @tagName(target.result.cpu.arch),
-            @tagName(deps_optimize),
+            legacyOptimizeName(deps_optimize),
             b.fmt("{}", .{v8_enable_pointer_compression}),
             b.fmt("{}", .{enable_asan}),
             b.fmt("{}", .{enable_tsan}),
@@ -116,7 +116,7 @@ pub fn build(b: *Build) !void {
         // Format check
         const fmt_step = b.step("fmt", "Check code formatting");
         const fmt = b.addFmt(.{
-            .paths = &.{ "src", "build.zig", "build.zig.zon" },
+            .paths = b.pathList(&.{ "src", "build.zig", "build.zig.zon" }),
             .check = true,
         });
         fmt_step.dependOn(&fmt.step);
@@ -199,9 +199,7 @@ pub fn build(b: *Build) !void {
         check.dependOn(&exe_check.step);
 
         const run_cmd = b.addRunArtifact(exe);
-        if (b.args) |args| {
-            run_cmd.addArgs(args);
-        }
+        run_cmd.addPassthruArgs();
         const run_step = b.step("run", "Run the app");
         run_step.dependOn(&run_cmd.step);
 
@@ -215,8 +213,8 @@ pub fn build(b: *Build) !void {
         // stale zig-out binary from a different optimization mode.
         const benchmark_run = b.addSystemCommand(&.{ "node", "bench/runner.mjs", "--koko-bin" });
         benchmark_run.addFileArg(exe.getEmittedBin());
-        benchmark_run.addArgs(&.{ "--optimize", @tagName(optimize) });
-        if (b.args) |args| benchmark_run.addArgs(args);
+        benchmark_run.addArgs(&.{ "--optimize", legacyOptimizeName(optimize) });
+        benchmark_run.addPassthruArgs();
         const benchmark_step = b.step("benchmark", "Run deterministic browser runtime benchmarks");
         benchmark_step.dependOn(&benchmark_run.step);
     }
@@ -244,9 +242,7 @@ pub fn build(b: *Build) !void {
         check.dependOn(&exe_check.step);
 
         const run_cmd = b.addRunArtifact(exe);
-        if (b.args) |args| {
-            run_cmd.addArgs(args);
-        }
+        run_cmd.addPassthruArgs();
         const run_step = b.step("snapshot_creator", "Generate a v8 snapshot");
         run_step.dependOn(&run_cmd.step);
     }
@@ -270,7 +266,7 @@ pub fn build(b: *Build) !void {
 fn linkV8(
     b: *Build,
     mod: *Build.Module,
-    deps_optimize: std.builtin.OptimizeMode,
+    deps_optimize: std.lang.Optimize,
     deps_step: *Build.Step,
     is_asan: bool,
     is_tsan: bool,
@@ -311,8 +307,8 @@ const layout_inputs = [_][]const u8{
     "src/core/stylo/taffy_mapping.rs",
 };
 
-fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, persistent_cargo: bool) !void {
-    const is_debug = deps_optimize == .Debug;
+fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, persistent_cargo: bool) !void {
+    const is_debug = deps_optimize == .debug;
     if (persistent_cargo) {
         const run = b.addSystemCommand(&.{"node"});
         run.addFileArg(b.path("scripts/build-layout-cache.mjs"));
@@ -357,7 +353,7 @@ fn linkLayout(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.Optimize
     mod.addObjectFile(obj);
 }
 
-fn linkSqlite(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, enable_csan: ?std.zig.SanitizeC, is_tsan: bool) void {
+fn linkSqlite(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, enable_csan: ?std.zig.SanitizeC, is_tsan: bool) void {
     const dep = b.dependency("sqlite3", .{
         .target = mod.resolved_target.?,
         .optimize = deps_optimize,
@@ -474,7 +470,7 @@ fn hasCurlImpersonateDylib(b: *Build) bool {
     return fileExists(b, curl_impersonate_macos_dylib);
 }
 
-fn linkCurlImpersonate(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
+fn linkCurlImpersonate(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
     const os = target.result.os.tag;
     const curl_dep = b.dependency("curl", .{});
@@ -540,7 +536,7 @@ fn linkCurlImpersonate(b: *Build, mod: *Build.Module, deps_optimize: std.builtin
     }
 }
 
-fn linkCurl(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
+fn linkCurl(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
 
     // Platform-native curl-impersonate when artifacts exist; macOS path is identical to before.
@@ -591,14 +587,14 @@ fn linkCurl(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMo
     }
 }
 
-fn linkZlibModule(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) void {
+fn linkZlibModule(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, is_tsan: bool) void {
     const zlib = buildZlib(b, mod.resolved_target.?, deps_optimize, is_tsan);
     mod.linkLibrary(zlib);
     deps_step.dependOn(&zlib.step);
     mod.addIncludePath(b.dependency("zlib", .{}).path(""));
 }
 
-fn buildZlib(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, is_tsan: bool) *Build.Step.Compile {
+fn buildZlib(b: *Build, target: Build.ResolvedTarget, optimize: std.lang.Optimize, is_tsan: bool) *Build.Step.Compile {
     const dep = b.dependency("zlib", .{});
 
     const mod = b.createModule(.{
@@ -630,7 +626,7 @@ fn buildZlib(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.Opti
     return lib;
 }
 
-fn buildBrotli(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, is_tsan: bool) [3]*Build.Step.Compile {
+fn buildBrotli(b: *Build, target: Build.ResolvedTarget, optimize: std.lang.Optimize, is_tsan: bool) [3]*Build.Step.Compile {
     const dep = b.dependency("brotli", .{});
 
     const mod = b.createModule(.{
@@ -677,7 +673,7 @@ fn buildBrotli(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.Op
     return .{ brotlicmn, brotlidec, brotlienc };
 }
 
-fn buildBoringSsl(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.OptimizeMode) [2]*Build.Step.Compile {
+fn buildBoringSsl(b: *Build, target: Build.ResolvedTarget, optimize: std.lang.Optimize) [2]*Build.Step.Compile {
     const dep = b.dependency("boringssl-zig", .{
         .target = target,
         .optimize = optimize,
@@ -693,7 +689,7 @@ fn buildBoringSsl(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin
     return .{ ssl, crypto };
 }
 
-fn buildNghttp2(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, is_tsan: bool) *Build.Step.Compile {
+fn buildNghttp2(b: *Build, target: Build.ResolvedTarget, optimize: std.lang.Optimize, is_tsan: bool) *Build.Step.Compile {
     const dep = b.dependency("nghttp2", .{});
 
     const mod = b.createModule(.{
@@ -741,7 +737,7 @@ fn buildNghttp2(b: *Build, target: Build.ResolvedTarget, optimize: std.builtin.O
     return lib;
 }
 
-fn linkNghttp2ForKoko(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
+fn linkNghttp2ForKoko(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
     const optimize = deps_optimize;
     const nghttp2 = buildNghttp2(b, target, optimize, is_tsan);
@@ -754,7 +750,7 @@ fn linkNghttp2ForKoko(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.
 fn buildLibidn2(
     b: *Build,
     target: Build.ResolvedTarget,
-    optimize: std.builtin.OptimizeMode,
+    optimize: std.lang.Optimize,
     is_tsan: bool,
 ) *Build.Step.Compile {
     const dep = b.dependency("libidn2", .{});
@@ -917,7 +913,7 @@ fn isAtConfigName(s: []const u8) bool {
 fn buildCurl(
     b: *Build,
     target: Build.ResolvedTarget,
-    optimize: std.builtin.OptimizeMode,
+    optimize: std.lang.Optimize,
     is_tsan: bool,
 ) *Build.Step.Compile {
     const dep = b.dependency("curl", .{});
@@ -1293,7 +1289,7 @@ fn resolveVersion(b: *std.Build) std.SemanticVersion {
 
 /// Build usrsctp as a static library and link it into the koko module.
 /// Also exposes the BoringSSL ssl+crypto libs to koko for DTLS.
-fn linkWebRtc(b: *Build, mod: *Build.Module, deps_optimize: std.builtin.OptimizeMode, deps_step: *Build.Step, is_tsan: bool) !void {
+fn linkWebRtc(b: *Build, mod: *Build.Module, deps_optimize: std.lang.Optimize, deps_step: *Build.Step, is_tsan: bool) !void {
     const target = mod.resolved_target.?;
     const optimize = deps_optimize;
 
@@ -1380,4 +1376,14 @@ fn runGit(b: *std.Build, args: []const []const u8) ![]const u8 {
     try command.appendSlice(b.allocator, &.{ "git", "-C", dir });
     try command.appendSlice(b.allocator, args);
     return b.runAllowFail(command.items, &code, .ignore);
+}
+
+// Keep external V8 manifest and benchmark profile names stable across the toolchain upgrade.
+fn legacyOptimizeName(optimize: std.lang.Optimize) []const u8 {
+    return switch (optimize) {
+        .debug => "Debug",
+        .safe => "ReleaseSafe",
+        .fast => "ReleaseFast",
+        .small => "ReleaseSmall",
+    };
 }

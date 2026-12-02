@@ -32,7 +32,7 @@ AI-driven workflows often need to navigate pages, execute JavaScript, extract co
 
 ### Build from source
 
-The repository currently documents **Zig 0.16.0**, V8, libcurl, and a Rust toolchain for required dependencies. See the build configuration for platform-specific prerequisites.
+This experimental migration branch targets **Zig 0.17.1** (not yet build-validated), V8, libcurl, and a Rust toolchain for required dependencies. See the build configuration for platform-specific prerequisites.
 
 ```bash
 git clone https://github.com/ivanUri/koko-core.git
@@ -157,13 +157,13 @@ on the same profile. For example:
 
 ```bash
 # pointer compression ON: lower RSS, higher per-isolate VMS
-zig build -Doptimize=ReleaseFast \
+zig build -Doptimize=fast \
   -Dprebuilt_v8_path=.koko-cache/v8-on/obj/zig/libc_v8.a \
   -Dsnapshot_path=.koko-cache/snapshot-v8pc-on.bin \
   -Dv8_enable_pointer_compression=true
 
 # pointer compression OFF: lower VMS at high site density
-zig build -Doptimize=ReleaseFast \
+zig build -Doptimize=fast \
   -Dprebuilt_v8_path=.koko-cache/v8-off/obj/zig/libc_v8.a \
   -Dsnapshot_path=.koko-cache/snapshot-v8pc-off.bin \
   -Dv8_enable_pointer_compression=false
@@ -180,20 +180,20 @@ matching snapshot must be supplied by the release pipeline.
 
 The default build still uses the selected Core optimization mode for native
 dependencies and the existing Cargo build path. The new options are opt-in.
-For this branch use Zig 0.16.x (tested toolchain target: 0.16.0); changing Zig
-major/minor versions is not a build-speed optimization.
+This branch targets Zig 0.17.1. The migration is incomplete until the native
+build and regression gates pass; see [the migration checklist](ZIG_017_MIGRATION.md).
 
 ```bash
 # Warm dependency artifacts without compiling the Koko CLI.
-zig build deps -Ddev=true -Doptimize=Debug --summary all
+zig build deps -Ddev=true -Doptimize=debug --summary all
 
 # Rebuild just the CLI, using the same release dependency profile.
-zig build dev -Ddev=true -Doptimize=Debug
+zig build dev -Ddev=true -Doptimize=debug
 # Equivalent convenience wrapper:
 node scripts/dev-build.mjs
 
 # Compile only the named regression group and required test lifecycle/imports.
-zig build test -Ddev=true -Doptimize=Debug \
+zig build test -Ddev=true -Doptimize=debug \
   -Dtest-filter="InputController: local iframe" -fno-incremental
 
 # The native JS test runner uses those focused build options by default.
@@ -202,8 +202,8 @@ node labs/test-iframe-click.js --debug
 node labs/test-iframe-click.js --debug --standard
 
 # Final verification: non-incremental, all tests, actual release configuration.
-zig build test -Doptimize=ReleaseSafe -fno-incremental
-zig build -Doptimize=ReleaseFast -fno-incremental
+zig build test -Doptimize=safe -fno-incremental
+zig build -Doptimize=fast -fno-incremental
 ```
 
 ### Dependency and cache policy
@@ -211,7 +211,7 @@ zig build -Doptimize=ReleaseFast -fno-incremental
 | Option | Behavior |
 | --- | --- |
 | `-Ddev=true` | Defaults native dependencies to ReleaseFast (unless sanitizer options require the normal mode) and enables persistent Cargo. Core remains in the selected optimization mode. |
-| `-Ddeps-optimize=ReleaseFast` | Explicitly select the native dependency optimization profile independently. |
+| `-Ddeps-optimize=fast` | Explicitly select the native dependency optimization profile independently. |
 | `-Dpersistent-cargo=true` | Use Cargo's fingerprinted cache under `.koko-cache/cargo-layout/`; requires Node.js 18+ and the Rust toolchain. Currently accepts matching native OS/architecture/ABI only. |
 | `-Dtest-filter=substring` | Compile matching named tests plus lifecycle hooks and anonymous import tests; apply the same runtime filter. No matching named test is a failure. |
 | `-Dstrict-prebuilt-v8=true` | Verify the trusted-producer V8 ABI manifest and artifact SHA-256 hashes before compiling. Requires Node.js. |
@@ -234,7 +234,7 @@ node scripts/dev-build.mjs --watch
 node scripts/dev-build.mjs --incremental
 ```
 
-Zig 0.16 documents known incremental miscompilations. This workflow is
+Incremental compilation remains experimental for Koko. This workflow is
 explicitly opt-in and is for edit/compile feedback only, not release validation,
 performance measurements, or the native regression gate. Exit the watch and
 run the standard non-incremental test before trusting behavior. The incremental
@@ -252,7 +252,7 @@ node scripts/v8-prebuilt-profile.mjs record \
   /path/to/libc_v8.a /path/to/snapshot.bin \
   macos aarch64 ReleaseFast true false false
 
-zig build dev -Ddev=true -Doptimize=Debug \
+zig build dev -Ddev=true -Doptimize=debug \
   -Dprebuilt_v8_path=/path/to/libc_v8.a \
   -Dsnapshot_path=/path/to/snapshot.bin \
   -Dv8_enable_pointer_compression=true \
@@ -272,7 +272,7 @@ usage remains supported.
 Use the same compiler, target, flags and cache state when comparing timings:
 
 ```bash
-time zig build test -Ddev=true -Doptimize=Debug \
+time zig build test -Ddev=true -Doptimize=debug \
   -Dtest-filter="InputController: local iframe" --summary all
 # Repeat unchanged, then repeat after a small Zig-only edit.
 ```
@@ -301,9 +301,9 @@ knowledge/     Architecture notes and investigations
 Koko includes a local benchmark harness comparing direct CDP runs with Chromium on deterministic fixtures. Workloads include startup-to-first-document, navigation to `DOMContentLoaded`, session lifecycle, and idle process-tree memory.
 
 ```bash
-zig build benchmark -Doptimize=ReleaseFast -- --quick
-zig build benchmark -Doptimize=ReleaseFast -- --suite navigation --iterations 30
-zig build benchmark -Doptimize=ReleaseFast -- --baseline all
+zig build benchmark -Doptimize=fast -- --quick
+zig build benchmark -Doptimize=fast -- --suite navigation --iterations 30
+zig build benchmark -Doptimize=fast -- --baseline all
 ```
 
 Read [benchmark methodology](bench/README.md) before interpreting results. Performance depends on workload, platform, compatibility requirements, and measurement conditions.

@@ -2,7 +2,7 @@
     .name = .koko,
     .version = "1.0.3",
     .fingerprint = 0xd5eceda6e71dec75, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .v8 = .{
             .path = "vendor/v8-wrapper",
@@ -21,7 +21,7 @@
             .hash = "N-V-__8AAL15vQCI63ZL6Zaz5hJg6JTEgYXGbLnMFSnf7FT3",
         },
         .@"boringssl-zig" = .{
-            // Thin local wrapper carrying Zig 0.16 build-API compatibility;
+            // Thin local wrapper with locally maintained build-API compatibility;
             // BoringSSL sources remain pinned in the wrapper's manifest.
             .path = "vendor/boringssl-zig",
         },
@@ -34,7 +34,7 @@
             .hash = "N-V-__8AALp9QAGn6CCHZ6fK_FfMyGtG824LSHYHHasM3w-y",
         },
         .sqlite3 = .{
-            // Thin local wrapper carrying Zig 0.16 build-API compatibility;
+            // Thin local wrapper with locally maintained build-API compatibility;
             // SQLite amalgamation sources remain pinned in the wrapper's manifest.
             .path = "vendor/sqlite3-zig",
         },
