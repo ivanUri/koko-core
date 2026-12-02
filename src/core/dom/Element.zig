@@ -1191,9 +1191,15 @@ pub fn focus(self: *Element, frame: *Frame) !void {
 
     // An inert HTML subtree must not receive programmatic focus.
     var ancestor: ?*Node = self.asNode();
-    while (ancestor) |node| : (ancestor = node._parent) {
+    while (ancestor) |node| {
         if (node.is(Element)) |element| {
             if (element.getAttributeSafe(comptime .wrap("inert")) != null) return;
+        }
+        // Inertness also crosses a shadow root to its host.
+        if (node.is(ShadowRoot)) |shadow_root| {
+            ancestor = shadow_root.getHost().asNode();
+        } else {
+            ancestor = node._parent;
         }
     }
 
