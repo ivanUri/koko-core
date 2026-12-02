@@ -14,6 +14,7 @@
     .paths = .{
         "src/",
         "build-tools/",
+        "scripts/native-v8.sh",
         "README.md",
         "LICENSE",
         "build.zig",

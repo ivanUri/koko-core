@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { createReadStream, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const wrapperFiles = ['build.zig','build.zig.zon','build-tools/.gn','build-tools/BUILD.gn','src/binding.cpp','src/binding.h','src/inspector.h','src/inspector_subtypes.zig','src/v8.zig'];
+export const wrapperFiles = ['build.zig','build.zig.zon','build-tools/.gn','build-tools/BUILD.gn','src/binding.cpp','src/binding.h','src/inspector.h','src/inspector_subtypes.zig','src/v8.zig','scripts/native-v8.sh'];
 export function identity(root) {
   const source = readFileSync(join(root,'build.zig'),'utf8');
   const version = source.match(/const V8_VERSION:[^=]+=[ \t]*"([^"]+)"/)?.[1];
