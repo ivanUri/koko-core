@@ -9,7 +9,8 @@ pub fn comptimeRepeat(comptime value: []const u8, comptime count: usize) [value.
 }
 
 pub fn repeat(allocator: std.mem.Allocator, value: []const u8, count: usize) ![]u8 {
-    const len = try std.math.mul(usize, value.len, count);
+    const len, const overflow = @mulWithOverflow(value.len, count);
+    if (overflow != 0) return error.Overflow;
     const result = try allocator.alloc(u8, len);
     if (len == 0) return result;
     for (0..count) |i| {

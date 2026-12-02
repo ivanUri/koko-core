@@ -687,7 +687,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                     .length = value.arity,
                     .signature = func_signature,
                 }).?;
-                const js_name_str: [:0]const u8 = if (value.js_name) |n| n else name;
+                const js_name_str: []const u8 = if (value.js_name) |n| n else name;
                 const js_name = v8.v8__String__NewFromUtf8(isolate, js_name_str.ptr, v8.kNormal, @intCast(js_name_str.len));
                 v8.v8__FunctionTemplate__SetClassName(function_template, js_name);
                 if (value.static) {

@@ -128,10 +128,14 @@ pub const CallOpts = struct {
 };
 
 fn resolveIndexedReceiver(comptime T: type, info: PropertyCallbackInfo, comptime opts: CallOpts) !*T {
+    // V8 15.8 interceptors expose the native holder, not the JS receiver.
+    // This is suitable for legacy collection lookup, but must not be used
+    // as WebIDL's ordinary accessor receiver (FunctionCallbackInfo.This).
+    const holder = info.getHolder();
     if (comptime opts.legacy_platform_receiver) {
-        return TaggedOpaque.fromJSLegacyPlatformReceiver(*T, info.getThis());
+        return TaggedOpaque.fromJSLegacyPlatformReceiver(*T, holder);
     }
-    return TaggedOpaque.fromJS(*T, info.getThis());
+    return TaggedOpaque.fromJS(*T, holder);
 }
 
 fn setBooleanReturn(local: *const Local, value: bool, info: PropertyCallbackInfo) void {
@@ -833,7 +837,9 @@ pub const FunctionCallbackInfo = struct {
 pub const PropertyCallbackInfo = struct {
     handle: *const v8.PropertyCallbackInfo,
 
-    pub fn getThis(self: PropertyCallbackInfo) *const v8.Object {
+    pub fn getHolder(self: PropertyCallbackInfo) *const v8.Object {
+        // The historical C ABI symbol returns Holder() in the pinned v0.1.0
+        // bridge. Do not expose it as This() to new Core call sites.
         return v8.v8__PropertyCallbackInfo__This(self.handle).?;
     }
 

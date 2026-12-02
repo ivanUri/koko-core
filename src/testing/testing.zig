@@ -578,6 +578,18 @@ test "V8 migration: WebAPI registration and receiver smoke" {
     try htmlRunner("regression/v8_migration_webapi.html", .{});
 }
 
+test "V8 migration: detached iframe cancels async callbacks" {
+    try htmlRunner("regression/iframe_detach_cancels_async_callbacks.html", .{});
+}
+
+test "V8 migration: microtask order during iframe append" {
+    try htmlRunner("regression/append_iframe_microtask_order.html", .{});
+}
+
+test "V8 migration: cross-origin iframe teardown" {
+    try htmlRunner("regression/iframe_cross_origin_remove_releases_context.html", .{});
+}
+
 test "resource policy: no-images completes without an image transfer" {
     defer reset();
     const previous = test_config.mode.serve.resource_policy;

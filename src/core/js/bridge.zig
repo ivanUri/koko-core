@@ -602,22 +602,16 @@ pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8
         return 0;
     };
 
-    // Prefer the creation context of `this` (contentWindow / nested global).
-    // GetCurrentContext is often the *caller* when parent reads frameW.x —
-    // must not look up names on the parent frame.
-    var pc = Caller.PropertyCallbackInfo{ .handle = handle.? };
+    // The named interceptor belongs to its holder's Window. Never fall
+    // back to the caller's document when a foreign/detached holder has no
+    // live creation context: that can look up names in the wrong realm.
+    const pc = Caller.PropertyCallbackInfo{ .handle = handle.? };
     const lookup_frame: ?*Frame = blk: {
-        const this_obj = pc.getThis();
-        if (v8.v8__Object__GetCreationContext(this_obj)) |creation| {
-            if (v8.v8__Context__GetAlignedPointerFromEmbedderData(creation, 1)) |ptr| {
-                const rctx: *Context = @ptrCast(@alignCast(ptr));
-                break :blk switch (rctx.global) {
-                    .frame => |f| f,
-                    .worker => null,
-                };
-            }
-        }
-        break :blk switch (local.ctx.global) {
+        const holder = pc.getHolder();
+        const creation = v8.v8__Object__GetCreationContext(holder) orelse break :blk null;
+        const ptr = v8.v8__Context__GetAlignedPointerFromEmbedderData(creation, 1) orelse break :blk null;
+        const rctx: *Context = @ptrCast(@alignCast(ptr));
+        break :blk switch (rctx.global) {
             .frame => |f| f,
             .worker => null,
         };
