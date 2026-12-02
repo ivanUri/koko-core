@@ -8,7 +8,14 @@ const narrow={
   HTMLElement:"title lang translate dir hidden inert accessKey draggable spellcheck contentEditable isContentEditable dataset style innerText outerText tabIndex click focus blur offsetParent offsetTop offsetLeft offsetWidth offsetHeight",
   Navigator:"userAgent platform language languages onLine hardwareConcurrency maxTouchPoints cookieEnabled vendor product appName appVersion appCodeName webdriver userAgentData",
   Performance:"now timeOrigin mark measure getEntries getEntriesByName getEntriesByType clearMarks clearMeasures",
-  Crypto:"getRandomValues randomUUID subtle"
+  Crypto:"getRandomValues randomUUID subtle",
+  ShadowRoot:"mode host innerHTML activeElement delegatesFocus slotAssignment adoptedStyleSheets styleSheets getElementById onslotchange",
+  CharacterData:"data length substringData appendData insertData deleteData replaceData before after replaceWith remove previousElementSibling nextElementSibling",
+  Text:"constructor splitText wholeText assignedSlot",
+  EventTarget:"constructor addEventListener removeEventListener dispatchEvent",
+  Request:"constructor method url headers destination referrer referrerPolicy mode credentials cache redirect integrity keepalive signal body bodyUsed clone arrayBuffer blob formData json text bytes",
+  CustomElementRegistry:"define get whenDefined upgrade",
+  IntersectionObserver:"constructor root rootMargin thresholds observe unobserve disconnect takeRecords"
 };
 const core="Node EventTarget Event CustomEvent MutationObserver MutationRecord CharacterData Text Comment DocumentFragment DocumentType DOMImplementation NodeList HTMLCollection DOMTokenList NamedNodeMap Attr DOMStringMap ShadowRoot CustomElementRegistry HTMLSlotElement Range Selection TreeWalker NodeIterator HTMLInputElement HTMLTextAreaElement HTMLSelectElement HTMLOptionElement HTMLFormElement HTMLButtonElement HTMLAnchorElement HTMLImageElement HTMLScriptElement HTMLLinkElement HTMLIFrameElement CSSStyleDeclaration CSSStyleSheet StyleSheet StyleSheetList MediaQueryList DOMRect DOMRectReadOnly URL URLSearchParams Headers Request Response FormData Blob File AbortController AbortSignal TextEncoder TextDecoder ReadableStream ReadableStreamDefaultReader WritableStream WritableStreamDefaultWriter TransformStream History Location Storage SubtleCrypto DOMException IntersectionObserver IntersectionObserverEntry ResizeObserver ResizeObserverEntry MessageChannel MessagePort MessageEvent MouseEvent KeyboardEvent FocusEvent InputEvent UIEvent".split(" ");
 const extended="Worker SharedWorker BroadcastChannel ServiceWorker ServiceWorkerContainer ServiceWorkerRegistration IDBFactory IDBDatabase IDBTransaction IDBObjectStore IDBIndex IDBRequest IDBOpenDBRequest IDBCursor IDBKeyRange Cache CacheStorage FileReader TextEncoderStream TextDecoderStream CompressionStream DecompressionStream HTMLCanvasElement CanvasRenderingContext2D ImageData Path2D DOMMatrix DOMPoint PerformanceObserver PerformanceEntry PerformanceResourceTiming PerformanceNavigationTiming XMLHttpRequest XMLHttpRequestUpload WebSocket EventSource PointerEvent TouchEvent DragEvent DataTransfer ClipboardEvent Screen VisualViewport".split(" ");
@@ -22,7 +29,7 @@ export function selectProfile(inventory,name="full") {
   const members=inventory.members.filter(m=>ids.has(m.interfaceId)&&m.applicable!==false&&!legacyFiles.has(m.source?.file)&&(!Object.hasOwn(narrow,m.interface)||narrow[m.interface].split(" ").includes(m.name)));
   const groups=new Map();
   for(const m of members){const list=groups.get(m.interfaceId)??[];list.push(m);groups.set(m.interfaceId,list);}
-  const profileHash="sha256:"+createHash("sha256").update(JSON.stringify({version:1,name,policy:[...policy].sort(),narrow,legacyFiles:[...legacyFiles]})).digest("hex");
+  const profileHash="sha256:"+createHash("sha256").update(JSON.stringify({version:2,name,policy:[...policy].sort(),narrow,legacyFiles:[...legacyFiles]})).digest("hex");
   return {...inventory,profile:name,profileHash,definitions:definitions.map(d=>({...d,members:groups.get(d.id)??[]})),members,
     profileScope:{fullDefinitions:inventory.definitions.length,fullMembers:inventory.members.length,selectedDefinitions:definitions.length,selectedMembers:members.length,notSelectedMeaning:"outside current product scope; not a support verdict"}};
 }

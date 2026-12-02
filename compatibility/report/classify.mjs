@@ -16,6 +16,15 @@ function actualInterface(actual, name) {
 function actualMember(actual, member) {
   const api=actualInterface(actual,member.interface);
   return [...(api?.members??[]),...(api?.constructors??[])].find(candidate=>{
+    if (member.kind === "stringifier") return candidate.kind === "operation" && candidate.name === "toString";
+    if (member.kind === "iterable" || member.kind === "async-iterable") {
+      return candidate.kind === "iterator" && candidate.name === (member.kind === "async-iterable" ? "symbol_async_iterator" : "symbol_iterator");
+    }
+    if (member.kind === "special-operation") {
+      const index = { getter: 0, setter: 1, deleter: 2 }[member.special];
+      const target = candidate.binding?.targets?.[index];
+      return candidate.kind === "namedIndexed" && !!target && target !== "null";
+    }
     if(candidate.kind&&candidate.kind!==member.kind) return false;
     if(member.kind==="constructor") return candidate.kind==="constructor"||candidate.name==="constructor";
     if(candidate.name!==member.name) return false;
@@ -31,12 +40,13 @@ function memberPresent(actual,member) {
   return Boolean(descriptors&&Object.hasOwn(descriptors,member.name));
 }
 
-function resultStatus({ present, verified, meaningful, unsupported = false, incorrect = false }) {
+function resultStatus({ present, verified, meaningful, unsupported = false, incorrect = false, partial = false }) {
   if (unsupported) return "UNSUPPORTED_BY_DESIGN";
   if (incorrect) return "INCORRECT";
   if (!present) return "MISSING";
   if (!meaningful) return "STUB";
   if (verified) return "IMPLEMENTED_VERIFIED";
+  if (partial) return "PARTIAL";
   return "IMPLEMENTED_UNVERIFIED";
 }
 
@@ -102,6 +112,9 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       const memberOutOfScope=outOfScope||member.applicable===false||definition.kind==="interface-mixin";
       const memberActual = memberPresent(actual, member);
       const implementation = actualMember(actual, member);
+      // An iterator/interceptor is evidence of a binding, not evidence that
+      // generated methods, conversion or special operation semantics conform.
+      const partial = !!implementation && ["iterable", "async-iterable", "special-operation"].includes(member.kind);
       const meaningful = actualDef?.stubMembers
         ? !actualDef.stubMembers.includes(member.name)
         : implementation ? !implementation.signals?.noop && !implementation.signals?.unsupported : memberActual;
@@ -119,6 +132,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
             present: memberActual,
             verified: behaviorResult?.status === "PASS",
             meaningful,
+            partial,
             incorrect: behaviorResult?.status === "FAIL",
             unsupported: unsupportedSet.has(member.id),
           }),
@@ -126,7 +140,9 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
         binding: behaviorResult?.binding ?? "UNKNOWN",
         behavior: behaviorResult?.status ?? "UNKNOWN",
         coverage: memberOutOfScope?"UNKNOWN":behaviorResult&&["PASS","FAIL","TIMEOUT","CRASH"].includes(behaviorResult.status)?"TESTED":"UNTESTED",
-        evidence: { expected: member.id, actual: memberActual ? definition.name : null },
+        evidence: { expected: member.id, actual: memberActual ? definition.name : null,
+          bindingSource: implementation?.source ?? null,
+          ...(partial ? { reason: "Composite binding detected; generated surface and behavior require runtime verification" } : {}) },
       });
     }
   }

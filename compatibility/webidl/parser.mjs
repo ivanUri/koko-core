@@ -146,6 +146,9 @@ function parseMember(tokens, file, source) {
   }
   member.static = modifiers.has("static");
   member.modifiers = [...modifiers].sort();
+  if (modifiers.has("stringifier") && cursor === tokens.length) {
+    return { ...member, kind: "stringifier", name: "toString", returnType: "DOMString" };
+  }
   if (tokens[cursor]?.value === "const") {
     const equal = tokens.findIndex((token) => token.value === "=");
     const end = equal >= 0 ? equal : tokens.length;
@@ -160,7 +163,11 @@ function parseMember(tokens, file, source) {
   if (["iterable", "async", "maplike", "setlike"].includes(tokens[cursor]?.value) || raw.startsWith("async iterable")) {
     const open = tokens.findIndex((token) => token.value === "<");
     const close = open >= 0 ? matching(tokens, open, "<", ">") : -1;
-    return { ...member, kind: tokens[cursor]?.value === "iterable" ? "iterable" : tokens[cursor]?.value, type: open >= 0 ? joinTokens(tokens.slice(open + 1, close)) : null };
+    const kind = modifiers.has("async") && tokens[cursor]?.value === "iterable" ? "async-iterable" : tokens[cursor]?.value;
+    const argsOpen = close >= 0 && tokens[close + 1]?.value === "(" ? close + 1 : -1;
+    const argsClose = argsOpen >= 0 ? matching(tokens, argsOpen, "(", ")") : -1;
+    return { ...member, kind, name: kind, type: open >= 0 ? joinTokens(tokens.slice(open + 1, close)) : null,
+      arguments: argsClose >= 0 ? parseArguments(tokens.slice(argsOpen + 1, argsClose)) : [] };
   }
   if (!tokens.some((token) => token.value === "(") && !tokens.some((token) => token.value === "attribute")) {
     const equal = tokens.findIndex((token) => token.value === "=");
@@ -185,8 +192,16 @@ function parseMember(tokens, file, source) {
   }
   if (open >= 0) {
     const close = matching(tokens, open, "(", ")");
-    const name = tokens[open - 1]?.value;
-    return { ...member, kind: "operation", name, returnType: joinTokens(tokens.slice(cursor, open - 1)), arguments: parseArguments(tokens.slice(open + 1, close)) };
+    const prefix = tokens.slice(cursor, open);
+    const special = ["getter", "setter", "deleter"].find(m => modifiers.has(m));
+    const tail = prefix.at(-1)?.value ?? "";
+    const rawType = joinTokens(prefix);
+    const unnamed = !!special && (prefix.length === 1 || !/^[A-Za-z_$][\w$-]*$/.test(tail) ||
+      /^(?:unsigned (?:short|long(?: long)?)|long long|unrestricted (?:float|double))$/.test(rawType));
+    const name = unnamed ? special : tail.replace(/^_/, "");
+    return { ...member, kind: unnamed ? "special-operation" : "operation", name,
+      ...(special ? { special } : {}),
+      returnType: unnamed ? rawType : joinTokens(prefix.slice(0, -1)), arguments: parseArguments(tokens.slice(open + 1, close)) };
   }
   return { ...member, kind: "unknown", name: tokens.at(-1)?.value ?? null };
 }

@@ -143,3 +143,8 @@ Wide interfaces use explicit member allowlists. Extended adds selected workers,
 storage, networking and graphics. Unselected APIs remain in the full report.
 Profile selection is product policy, not observed site usage or conformance.
 The profile hash is part of regression scope.
+Schema 4 recognizes escaped WebIDL identifiers, special operations, stringifiers
+and async iterables. Composite binding evidence is PARTIAL until verified by
+behavior tests. SPA profile v2 excludes selected non-essential proposals from
+wide interfaces; regenerate its baseline and do not compare across hashes.
+
