@@ -47,8 +47,8 @@ pub fn build(b: *Build) !void {
     const strict_prebuilt = b.option(bool, "strict-prebuilt-v8", "Require a matching hashed V8 ABI manifest for prebuilt archives (default when supplied)") orelse (prebuilt_v8_path != null);
     const snapshot_path = b.option([]const u8, "snapshot_path", "Path to v8 snapshot");
     const version = resolveVersion(b);
-    var stdout = std.Io.File.stdout().writerStreaming(b.graph.io, &.{});
-    try stdout.interface.print("Koko {f}\n", .{version});
+    // Zig 0.17 configurer reserves stdout for the serialized build graph.
+    std.debug.print("Koko {f}\n", .{version});
 
     const version_string = b.fmt("{f}", .{version});
     const version_encoded = std.mem.replaceOwned(u8, b.allocator, version_string, "+", "%2B") catch @panic("OOM");
@@ -422,7 +422,9 @@ fn rootPath(b: *Build, rel: []const u8) []const u8 {
 }
 
 fn fileExists(b: *Build, rel: []const u8) bool {
-    b.dependOnFileMetadata(b.path(rel));
+    // Optional vendor files may not exist; registering missing paths as file
+    // dependencies can fail configuration on Zig 0.17.1. Reconfigure instead.
+    b.graph.poisonCache();
     b.root.access(b.graph.io, rel, .{}) catch return false;
     return true;
 }
