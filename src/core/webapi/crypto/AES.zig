@@ -120,7 +120,7 @@ const Operation = enum { encrypt, decrypt, wrap, unwrap };
 fn checkOperation(algo: algorithm.Encrypt, key: *const CryptoKey, operation: Operation) !algorithm.Encrypt.AesGcm {
     if (!algo.isAesGcm()) return error.NotSupported;
     if (key._type != .aes) return error.InvalidAccessError;
-    const usage = switch (operation) {
+    const usage: u8 = switch (operation) {
         .encrypt => CryptoKey.Usages.encrypt,
         .decrypt => CryptoKey.Usages.decrypt,
         .wrap => CryptoKey.Usages.wrapKey,

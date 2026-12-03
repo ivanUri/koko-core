@@ -249,8 +249,8 @@ pub fn deriveKey(
                 .string => |s| s,
                 .object => |o| o.name,
             };
-            const digest = crypto.findDigest(hash_name) catch return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
-            const bits = params.length orelse crypto.EVP_MD_block_size(digest) * 8;
+            const hash_digest = crypto.findDigest(hash_name) catch return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+            const bits = params.length orelse crypto.EVP_MD_block_size(hash_digest) * 8;
             if (bits == 0 or bits % 8 != 0 or bits > std.math.maxInt(u32)) return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
             break :blk @intCast(bits);
         },
