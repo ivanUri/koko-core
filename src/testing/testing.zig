@@ -975,3 +975,8 @@ test "SPA P2 stream and selection" {
 test "SPA P2 key derivation" {
     try htmlRunner("regression/spa_p2_key_derivation.html", .{});
 }
+
+
+test "WebApi: real-world stream fetch and animation event" {
+    try htmlRunner("regression/real_world_stream_fetch_event.html", .{});
+}
