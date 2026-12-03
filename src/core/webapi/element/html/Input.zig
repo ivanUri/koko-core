@@ -1454,7 +1454,7 @@ const AttributeReflection = @import("AttributeReflection.zig");
 const DirNameReflection = AttributeReflection.String(Input, "dirname");
 
 pub const JsApi = struct {
-    pub const align = bridge.accessor(AttributeReflection.String(Input, "align").get, AttributeReflection.String(Input, "align").set, .{});
+    pub const @"align" = bridge.accessor(AttributeReflection.String(Input, "align").get, AttributeReflection.String(Input, "align").set, .{});
     pub const hspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Input, "hspace").get, AttributeReflection.NonNegativeInteger(Input, "hspace").set, .{});
     pub const vspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Input, "vspace").get, AttributeReflection.NonNegativeInteger(Input, "vspace").set, .{});
     pub const useMap = bridge.accessor(AttributeReflection.String(Input, "usemap").get, AttributeReflection.String(Input, "usemap").set, .{});

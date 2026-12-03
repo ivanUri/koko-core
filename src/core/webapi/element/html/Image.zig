@@ -654,7 +654,7 @@ const DecodingReflection = AttributeReflection.Enumerated(Image, "decoding", &.{
 const FetchPriorityReflection = AttributeReflection.Enumerated(Image, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
 pub const JsApi = struct {
-    pub const align = bridge.accessor(AttributeReflection.String(Image, "align").get, AttributeReflection.String(Image, "align").set, .{});
+    pub const @"align" = bridge.accessor(AttributeReflection.String(Image, "align").get, AttributeReflection.String(Image, "align").set, .{});
     pub const border = bridge.accessor(AttributeReflection.LegacyNullString(Image, "border").get, AttributeReflection.LegacyNullString(Image, "border").set, .{});
     pub const hspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Image, "hspace").get, AttributeReflection.NonNegativeInteger(Image, "hspace").set, .{});
     pub const vspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Image, "vspace").get, AttributeReflection.NonNegativeInteger(Image, "vspace").set, .{});
