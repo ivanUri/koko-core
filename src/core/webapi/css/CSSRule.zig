@@ -248,7 +248,7 @@ pub fn deleteRule(self: *CSSRule, index: u32, frame: *Frame) !void {
 pub fn getType(self: *const CSSRule) u16 {
     return switch (self._type) {
         .container, .layer_block, .layer_statement, .scope, .unknown => 0,
-        else => @as(u16, @intFromEnum(std.meta.activeTag(self._type))) + 1,
+        else => @as(u16, @backingInt(std.meta.activeTag(self._type))) + 1,
     };
 }
 

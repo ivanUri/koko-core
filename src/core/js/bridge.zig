@@ -864,7 +864,7 @@ pub const JsApiLookup = struct {
 
     /// Returns the ID for the given type.
     pub inline fn getId(t: type) BackingInt {
-        return @intFromEnum(getIndex(t));
+        return @backingInt(getIndex(t));
     }
 };
 

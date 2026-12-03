@@ -297,7 +297,7 @@ pub fn setCancelBubble(self: *Event) void {
 }
 
 pub fn getEventPhase(self: *const Event) u8 {
-    return @intFromEnum(self._event_phase);
+    return @backingInt(self._event_phase);
 }
 
 pub fn getTimeStamp(self: *const Event) u64 {
@@ -517,10 +517,10 @@ pub const JsApi = struct {
     pub const cancelBubble = bridge.accessor(Event.getCancelBubble, Event.setCancelBubble, .{});
 
     // Event phase constants
-    pub const NONE = bridge.property(@intFromEnum(EventPhase.none), .{ .template = true });
-    pub const CAPTURING_PHASE = bridge.property(@intFromEnum(EventPhase.capturing_phase), .{ .template = true });
-    pub const AT_TARGET = bridge.property(@intFromEnum(EventPhase.at_target), .{ .template = true });
-    pub const BUBBLING_PHASE = bridge.property(@intFromEnum(EventPhase.bubbling_phase), .{ .template = true });
+    pub const NONE = bridge.property(@backingInt(EventPhase.none), .{ .template = true });
+    pub const CAPTURING_PHASE = bridge.property(@backingInt(EventPhase.capturing_phase), .{ .template = true });
+    pub const AT_TARGET = bridge.property(@backingInt(EventPhase.at_target), .{ .template = true });
+    pub const BUBBLING_PHASE = bridge.property(@backingInt(EventPhase.bubbling_phase), .{ .template = true });
 };
 
 // tested in event_target

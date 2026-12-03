@@ -349,7 +349,7 @@ pub fn getCode(self: *const KeyboardEvent) []const u8 {
 }
 
 pub fn getLocation(self: *const KeyboardEvent) i32 {
-    return @intFromEnum(self._location);
+    return @backingInt(self._location);
 }
 
 pub fn getMetaKey(self: *const KeyboardEvent) bool {
@@ -463,10 +463,10 @@ pub const JsApi = struct {
     pub const getModifierState = bridge.function(KeyboardEvent.getModifierState, .{});
     pub const initKeyboardEvent = bridge.function(KeyboardEvent.initKeyboardEvent, .{});
 
-    pub const DOM_KEY_LOCATION_STANDARD = bridge.property(@intFromEnum(Location.DOM_KEY_LOCATION_STANDARD), .{ .template = true });
-    pub const DOM_KEY_LOCATION_LEFT = bridge.property(@intFromEnum(Location.DOM_KEY_LOCATION_LEFT), .{ .template = true });
-    pub const DOM_KEY_LOCATION_RIGHT = bridge.property(@intFromEnum(Location.DOM_KEY_LOCATION_RIGHT), .{ .template = true });
-    pub const DOM_KEY_LOCATION_NUMPAD = bridge.property(@intFromEnum(Location.DOM_KEY_LOCATION_NUMPAD), .{ .template = true });
+    pub const DOM_KEY_LOCATION_STANDARD = bridge.property(@backingInt(Location.DOM_KEY_LOCATION_STANDARD), .{ .template = true });
+    pub const DOM_KEY_LOCATION_LEFT = bridge.property(@backingInt(Location.DOM_KEY_LOCATION_LEFT), .{ .template = true });
+    pub const DOM_KEY_LOCATION_RIGHT = bridge.property(@backingInt(Location.DOM_KEY_LOCATION_RIGHT), .{ .template = true });
+    pub const DOM_KEY_LOCATION_NUMPAD = bridge.property(@backingInt(Location.DOM_KEY_LOCATION_NUMPAD), .{ .template = true });
 };
 
 const testing = @import("../../../testing/testing.zig");

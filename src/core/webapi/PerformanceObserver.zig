@@ -165,7 +165,7 @@ pub fn interested(
     if (entry._type == .event and entry._duration < self._duration_threshold) {
         return false;
     }
-    const flag = @as(u16, 1) << @intCast(@intFromEnum(entry._type));
+    const flag = @as(u16, 1) << @intCast(@backingInt(entry._type));
     return self._interests & flag != 0;
 }
 
