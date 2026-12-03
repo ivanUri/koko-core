@@ -1,9 +1,9 @@
-import { createHash } from "node:crypto";
-import { readdir, readFile, stat, mkdir } from "node:fs/promises";
+import { readFile, stat, mkdir } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { parseArgs, writeJson } from "../lib/io.mjs";
+import { treeContentHash, verifyUpstreamLock } from "./lock.mjs";
 
 const exec = promisify(execFile);
 const root = resolve((await import("node:url")).fileURLToPath(new URL("../..", import.meta.url)));
@@ -14,28 +14,10 @@ async function git(args, cwd = root) {
   return result.stdout.trim();
 }
 
-async function hashTree(directory) {
-  const hash = createHash("sha256");
-  async function walk(path, prefix) {
-    for (const entry of (await readdir(path, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
-      if (entry.name === ".git") continue;
-      const child = join(path, entry.name);
-      const relative = `${prefix}/${entry.name}`;
-      if (entry.isDirectory()) await walk(child, relative);
-      else if (entry.isFile()) {
-        hash.update(relative);
-        hash.update(await readFile(child));
-      }
-    }
-  }
-  await walk(directory, "");
-  return `sha256:${hash.digest("hex")}`;
-}
-
 async function updateRepository(name, repository, locked) {
   const checkout=resolve(root,repository.checkout);
   const target=locked?repository.commit:repository.ref;
-  if(locked&&(!/^[0-9a-f]{40}$/.test(target??"")||!repository.contentHash)) throw new Error("No recorded lock for "+name);
+  if(locked&&(!/^[0-9a-f]{40}$/.test(target??"")||!/^git-tree-sha1:[0-9a-f]{40}$/.test(repository.contentHash??""))) throw new Error("No canonical Git tree lock for "+name);
   let exists=true;
   try { await stat(join(checkout,".git")); } catch(e) { if(e.code!=="ENOENT") throw e; exists=false; }
   if(!exists) {
@@ -50,8 +32,11 @@ async function updateRepository(name, repository, locked) {
   const commit=await git(["rev-parse","FETCH_HEAD"],checkout);
   if(locked&&commit!==target) throw new Error("Revision mismatch for "+name);
   await git(["checkout","--detach",commit],checkout);
-  const contentHash=await hashTree(checkout);
-  if(locked&&contentHash!==repository.contentHash) throw new Error("Content hash mismatch for "+name);
+  const tree=await git(["rev-parse","HEAD^{tree}"],checkout);
+  const dirty=!!await git(["status","--porcelain","--untracked-files=all"],checkout);
+  if(dirty) throw new Error("Dirty upstream checkout after restore: "+checkout);
+  const contentHash=locked?verifyUpstreamLock(name,repository,{commit,tree,dirty}):treeContentHash(tree);
+  process.stderr.write("Verified "+name+" "+commit+" "+contentHash+"\n");
   return {...repository,commit,contentHash};
 }
 const {options}=parseArgs(process.argv.slice(2));

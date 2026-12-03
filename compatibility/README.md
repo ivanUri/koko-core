@@ -219,3 +219,13 @@ not run WPT. The runtime command does not build automatically. Explicit
 presence is relative to the Chromium reference environment. Do not merge these
 counts with the source coverage score. Full WPT and idlharness still require
 independent test execution and evidence mapping.
+
+### Upstream lock portability
+
+WebRef is pinned by its upstream Git commit and canonical Git tree SHA, not a
+locale-dependent filesystem walk. Locked restores check the commit, tree and
+clean checkout; they never advance the upstream revision. The separate IDL
+inventory content hash still measures actual parser inputs and is checked by
+the regression gate. If that hash differs, investigate checkout/input drift
+rather than bypassing the gate. The initial WebRef lock migration keeps the
+existing upstream commit and historical report IDs unchanged.

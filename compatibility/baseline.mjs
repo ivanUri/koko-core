@@ -8,6 +8,7 @@ import {renderMarkdown} from "./report/render.mjs";
 import {generateBindingMetadata,renderZigMetadata} from "./webidl/binding-metadata.mjs";
 import {writeJson,writeText,readJson} from "./lib/io.mjs";
 import {selectProfile} from "./profile/spa.mjs";
+import {verifyUpstreamLock} from "./upstream/lock.mjs";
 
 function git(root,args) {
   return execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:8*1024*1024}).trim();
@@ -16,18 +17,21 @@ export async function buildBaseline({root,input,output,context="Window",source="
   const inputPath=resolve(root,input),out=resolve(root,output);
   const full=await buildWebIDLInventory({root:inputPath,source,context});
   const expected=selectProfile(full,profile);
-  let upstreamRevision=null,upstreamDirty=null,lockMatches=null;
+  let upstreamRevision=null,upstreamDirty=null,lockMatches=null,upstreamTreeHash=null;
   try {
     upstreamRevision=git(inputPath,["rev-parse","HEAD"]);
     upstreamDirty=!!git(inputPath,["status","--porcelain","--untracked-files=all"]);
     const lock=await readJson(join(root,"compatibility/upstream/manifest.json"));
     const entry=lock.repositories[source];
     const repoRoot=git(inputPath,["rev-parse","--show-toplevel"]);
-    lockMatches=!!entry?.commit&&entry.commit===upstreamRevision&&resolve(repoRoot)===resolve(root,entry.checkout)&&!upstreamDirty;
+    if(entry&&resolve(repoRoot)===resolve(root,entry.checkout)) {
+      upstreamTreeHash=verifyUpstreamLock(source,entry,{commit:upstreamRevision,tree:git(inputPath,["rev-parse","HEAD^{tree}"]),dirty:upstreamDirty});
+      lockMatches=true;
+    } else lockMatches=false;
   } catch { /* non-Git sources may not have upstream provenance */ }
   if(source==="webref"&&lockMatches!==true) throw new Error("WebRef requires a clean checkout matching upstream manifest; run update-upstream first");
   const actual=await buildKokoInventory({root});
-  const metadata={scope:"source-inventory-only",context,profile,profileHash:expected.profileHash??null,profileScope:expected.profileScope??null,upstreamRevision,upstreamDirty,lockMatches,idlContentHash:expected.contentHash,kokoCommit:git(root,["rev-parse","HEAD"]),kokoDirty:!!git(root,["status","--porcelain","--untracked-files=no"]),runtimeVerified:false,inventorySchema:expected.schemaVersion};
+  const metadata={scope:"source-inventory-only",context,profile,profileHash:expected.profileHash??null,profileScope:expected.profileScope??null,upstreamRevision,upstreamDirty,lockMatches,upstreamTreeHash,idlContentHash:expected.contentHash,kokoCommit:git(root,["rev-parse","HEAD"]),kokoDirty:!!git(root,["status","--porcelain","--untracked-files=no"]),runtimeVerified:false,inventorySchema:expected.schemaVersion};
   const report=validateReport(buildReport({expected,actual,metadata}));
   report.tasks=generateTasks(report);
   const bindings=generateBindingMetadata(expected);

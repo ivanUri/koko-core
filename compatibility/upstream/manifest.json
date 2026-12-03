@@ -5,7 +5,7 @@
     "featureFlags": [],
     "revision": null
   },
-  "policy": "All generated inventories must record an immutable commit, browser version, build configuration, feature flags, and content hash. This manifest is intentionally uninitialized until update-upstream is run.",
+  "policy": "Upstream locks record immutable Git commit and canonical Git tree object ID. Generated IDL inventories separately hash their actual input files. Browser evidence records version, build configuration and feature flags.",
   "repositories": {
     "chromium-blink": {
       "checkout": "compatibility/upstream/chromium-blink",
@@ -26,7 +26,7 @@
     "webref": {
       "checkout": "compatibility/upstream/webref",
       "commit": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
-      "contentHash": "sha256:e83a066bb1e7e051f7124da277d14e1ea106950b587c1b3aad4045c344444716",
+      "contentHash": "git-tree-sha1:8c6e2999f447b521d76e501744df82741761393f",
       "ref": "main",
       "url": "https://github.com/w3c/webref.git"
     },
