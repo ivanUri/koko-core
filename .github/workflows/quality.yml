@@ -62,6 +62,8 @@ jobs:
       - name: Build executable
         id: core_build
         run: node scripts/build-with-v8.mjs dev
+      - name: Independent engine smoke
+        run: node scripts/build-with-v8.mjs engine-smoke
       - name: Run migration regression tests
         run: |
           set -o pipefail

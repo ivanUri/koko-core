@@ -1,4 +1,5 @@
 const std = @import("std");
+pub const Engine = @import("engine.zig");
 /// Borrowed embedder API; legacy internal exports below remain unchanged.
 pub const Runtime = @import("public/Runtime.zig").Runtime;
 pub const Embedder = struct {

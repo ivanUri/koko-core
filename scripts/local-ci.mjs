@@ -49,6 +49,7 @@ if (mode === 'full') {
   steps.push(
     { name: 'Migration regression tests', cmd: v8('test'), env: { TEST_FILTER: 'V8 migration' }, required: requiredTests },
     { name: 'Deterministic native tests', cmd: v8('test') },
+    { name: 'Independent engine smoke', cmd: v8('engine-smoke') },
   );
 }
 if (mode !== 'quick') {

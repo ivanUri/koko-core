@@ -619,3 +619,30 @@ Do not bulk-move JsApi types: their qualified Zig names may participate in
 bridge lookup and snapshots. Move one implementation family only with native
 build, exposure, behavioral and performance evidence. The engine is not yet
 independently buildable.
+
+## Modular Web Engine migration (phase 6, Zig embedder build)
+
+`src/engine.zig` is the narrow Zig module root. It does not export CLI,
+CDP or MCP entry points. Configure `-Dengine-only=true` to expose the
+`koko_engine` module instead of the legacy umbrella and skip creation of
+normal CLI/snapshot/test targets. The module reuses the same dependency
+link functions and pinned native libraries, rather than introducing a
+second native dependency graph. The full runtime also exposes `koko.Engine`.
+
+`npm run engine:build` links and installs `koko-engine-smoke`, a separate
+consumer of the module. `npm run engine:smoke` builds and runs that consumer
+against an ephemeral loopback HTTP fixture in a fresh temporary profile.
+It checks HTTP delivery, inline JS, live DOM, navigation and stale-page
+rejection. A 60-second process timeout bounds the smoke test. The host
+owns App/Config/Notification/Browser/Session; Browser/V8 creation, use and
+destruction happen on the same worker before stopping and joining Network.
+The test does not launch the CLI or a protocol server. CI and full local CI
+include this target. Direct source-build equivalents:
+`zig build engine-build -Dengine-only=true` and
+`zig build engine-smoke -Dengine-only=true`.
+
+This is an independent embedder build configuration, not a stable C ABI
+or dependency-free static archive. Internal browser/runtime services and
+native dependencies remain required. Protocol-related types and test-only
+imports elsewhere must be audited separately; no claim of complete
+transitive isolation is made until native link and execution pass.
