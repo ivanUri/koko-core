@@ -305,12 +305,14 @@ pub const Accessor = struct {
     }
 };
 
+const InterceptorAbi = @import("InterceptorAbi.zig");
+
 pub const Indexed = struct {
-    getter: *const fn (idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8,
-    setter: ?*const fn (idx: u32, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 = null,
-    deleter: ?*const fn (idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 = null,
-    enumerator: ?*const fn (handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8,
-    descriptor: ?*const fn (idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void = null,
+    getter: *const fn (idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result,
+    setter: ?*const fn (idx: u32, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
+    deleter: ?*const fn (idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
+    enumerator: ?*const fn (handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void,
+    descriptor: ?*const fn (idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
 
     const Opts = struct {
         as_typed_array: bool = false,
@@ -332,71 +334,71 @@ pub const Indexed = struct {
             .setter = null,
             .deleter = null,
             .getter = struct {
-                fn wrap(idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+                fn wrap(idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
                     const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
                     var caller: Caller = undefined;
                     if (!caller.init(v8_isolate)) {
-                        return 0;
+                        return .yes;
                     }
                     defer caller.deinit();
 
-                    return caller.getIndex(T, getter, idx, handle.?, call_opts);
+                    return InterceptorAbi.fromHandled(caller.getIndex(T, getter, idx, handle.?, call_opts));
                 }
             }.wrap,
         };
 
         if (@typeInfo(@TypeOf(enumerator)) != .null) {
             indexed.enumerator = struct {
-                fn wrap(handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
-                    const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
-                    var caller: Caller = undefined;
-                    if (!caller.init(v8_isolate)) {
-                        return 0;
-                    }
-                    defer caller.deinit();
-                    return caller.getEnumerator(T, enumerator, handle.?, call_opts);
-                }
-            }.wrap;
-        }
-
-        if (@typeInfo(@TypeOf(setter)) != .null) {
-            indexed.setter = struct {
-                fn wrap(idx: u32, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
-                    const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
-                    var caller: Caller = undefined;
-                    if (!caller.init(v8_isolate)) {
-                        return 0;
-                    }
-                    defer caller.deinit();
-                    return caller.setIndex(T, setter, idx, c_value.?, handle.?, call_opts);
-                }
-            }.wrap;
-        }
-
-        if (@typeInfo(@TypeOf(deleter)) != .null) {
-            indexed.deleter = struct {
-                fn wrap(idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
-                    const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
-                    var caller: Caller = undefined;
-                    if (!caller.init(v8_isolate)) {
-                        return 0;
-                    }
-                    defer caller.deinit();
-                    return caller.deleteIndex(T, deleter, idx, handle.?, call_opts);
-                }
-            }.wrap;
-        }
-
-        if (opts.enumerable) {
-            indexed.descriptor = struct {
-                fn wrap(idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void {
+                fn wrap(handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void {
                     const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
                     var caller: Caller = undefined;
                     if (!caller.init(v8_isolate)) {
                         return;
                     }
                     defer caller.deinit();
-                    caller.getIndexedDescriptor(T, getter, idx, handle.?, call_opts);
+                    _ = caller.getEnumerator(T, enumerator, handle.?, call_opts);
+                }
+            }.wrap;
+        }
+
+        if (@typeInfo(@TypeOf(setter)) != .null) {
+            indexed.setter = struct {
+                fn wrap(idx: u32, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
+                    const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
+                    var caller: Caller = undefined;
+                    if (!caller.init(v8_isolate)) {
+                        return .yes;
+                    }
+                    defer caller.deinit();
+                    return InterceptorAbi.fromHandled(caller.setIndex(T, setter, idx, c_value.?, handle.?, call_opts));
+                }
+            }.wrap;
+        }
+
+        if (@typeInfo(@TypeOf(deleter)) != .null) {
+            indexed.deleter = struct {
+                fn wrap(idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
+                    const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
+                    var caller: Caller = undefined;
+                    if (!caller.init(v8_isolate)) {
+                        return .yes;
+                    }
+                    defer caller.deinit();
+                    return InterceptorAbi.fromHandled(caller.deleteIndex(T, deleter, idx, handle.?, call_opts));
+                }
+            }.wrap;
+        }
+
+        if (opts.enumerable) {
+            indexed.descriptor = struct {
+                fn wrap(idx: u32, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
+                    const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
+                    var caller: Caller = undefined;
+                    if (!caller.init(v8_isolate)) {
+                        return .yes;
+                    }
+                    defer caller.deinit();
+                    return InterceptorAbi.fromHandled(caller.getIndexedDescriptor(T, getter, idx, handle.?, call_opts));
                 }
             }.wrap;
         }
@@ -406,11 +408,11 @@ pub const Indexed = struct {
 };
 
 pub const NamedIndexed = struct {
-    getter: *const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8,
-    setter: ?*const fn (c_name: ?*const v8.Name, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 = null,
-    deleter: ?*const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 = null,
-    enumerator: ?*const fn (handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 = null,
-    descriptor: ?*const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void = null,
+    getter: *const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result,
+    setter: ?*const fn (c_name: ?*const v8.Name, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
+    deleter: ?*const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
+    enumerator: ?*const fn (handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void = null,
+    descriptor: ?*const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
 
     const Opts = struct {
         as_typed_array: bool = false,
@@ -427,65 +429,65 @@ pub const NamedIndexed = struct {
         };
 
         const getter_fn = struct {
-            fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+            fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
                 const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
                 var caller: Caller = undefined;
                 if (!caller.init(v8_isolate)) {
-                    return 0;
+                    return .yes;
                 }
                 defer caller.deinit();
 
-                return caller.getNamedIndex(T, getter, c_name.?, handle.?, call_opts);
+                return InterceptorAbi.fromHandled(caller.getNamedIndex(T, getter, c_name.?, handle.?, call_opts));
             }
         }.wrap;
 
         const setter_fn = if (@typeInfo(@TypeOf(setter)) == .null) null else struct {
-            fn wrap(c_name: ?*const v8.Name, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+            fn wrap(c_name: ?*const v8.Name, c_value: ?*const v8.Value, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
                 const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
                 var caller: Caller = undefined;
                 if (!caller.init(v8_isolate)) {
-                    return 0;
+                    return .yes;
                 }
                 defer caller.deinit();
 
-                return caller.setNamedIndex(T, setter, c_name.?, c_value.?, handle.?, call_opts);
+                return InterceptorAbi.fromHandled(caller.setNamedIndex(T, setter, c_name.?, c_value.?, handle.?, call_opts));
             }
         }.wrap;
 
         const deleter_fn = if (@typeInfo(@TypeOf(deleter)) == .null) null else struct {
-            fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+            fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
                 const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
                 var caller: Caller = undefined;
                 if (!caller.init(v8_isolate)) {
-                    return 0;
+                    return .yes;
                 }
                 defer caller.deinit();
 
-                return caller.deleteNamedIndex(T, deleter, c_name.?, handle.?, call_opts);
+                return InterceptorAbi.fromHandled(caller.deleteNamedIndex(T, deleter, c_name.?, handle.?, call_opts));
             }
         }.wrap;
 
         const enumerator_fn = if (@typeInfo(@TypeOf(enumerator)) == .null) null else struct {
-            fn wrap(handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
-                const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
-                var caller: Caller = undefined;
-                if (!caller.init(v8_isolate)) {
-                    return 0;
-                }
-                defer caller.deinit();
-                return caller.getEnumerator(T, enumerator, handle.?, call_opts);
-            }
-        }.wrap;
-
-        const descriptor_fn = if (opts.enumerable) struct {
-            fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void {
+            fn wrap(handle: ?*const v8.PropertyCallbackInfo) callconv(.c) void {
                 const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
                 var caller: Caller = undefined;
                 if (!caller.init(v8_isolate)) {
                     return;
                 }
                 defer caller.deinit();
-                caller.getNamedDescriptor(T, getter, c_name.?, handle.?, call_opts);
+                _ = caller.getEnumerator(T, enumerator, handle.?, call_opts);
+            }
+        }.wrap;
+
+        const descriptor_fn = if (opts.enumerable) struct {
+            fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
+                const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
+                var caller: Caller = undefined;
+                if (!caller.init(v8_isolate)) {
+                    return .yes;
+                }
+                defer caller.deinit();
+                return InterceptorAbi.fromHandled(caller.getNamedDescriptor(T, getter, c_name.?, handle.?, call_opts));
             }
         }.wrap else null;
 
@@ -579,13 +581,13 @@ pub const Property = struct {
     }
 };
 
-pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
     const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
 
     // During snapshot creation, there's no Context in embedder data yet.
     // I hate this check, but there doesn't seem to be a way to add this method
     // to the global, without triggering it during snapshot creation.
-    const v8_context = v8.v8__Isolate__GetCurrentContext(v8_isolate) orelse return 0;
+    const v8_context = v8.v8__Isolate__GetCurrentContext(v8_isolate) orelse return .no;
     const ctx: *Context = @ptrCast(@alignCast(v8.v8__Context__GetAlignedPointerFromEmbedderData(v8_context, 1) orelse return 0));
 
     var caller: Caller = undefined;
@@ -599,7 +601,7 @@ pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8
     defer hs.deinit();
 
     const property: []const u8 = js.String.toSlice(.{ .local = local, .handle = @ptrCast(c_name.?) }) catch {
-        return 0;
+        return .no;
     };
 
     // The named interceptor belongs to its holder's Window. Never fall
@@ -620,14 +622,14 @@ pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8
     if (lookup_frame) |frame| {
         // HTML named access: direct child browsing contexts by name.
         if (frame.findNamedChildWindow(property)) |child_win| {
-            const js_val = local.zigValueToJs(child_win, .{}) catch return 0;
+            const js_val = local.zigValueToJs(child_win, .{}) catch return .no;
             pc.getReturnValue().set(js_val);
-            return 1;
+            return .yes;
         }
         if (frame.document.getElementById(property, frame)) |el| {
-            const js_val = local.zigValueToJs(el, .{}) catch return 0;
+            const js_val = local.zigValueToJs(el, .{}) catch return .no;
             pc.getReturnValue().set(js_val);
-            return 1;
+            return .yes;
         }
     }
 
@@ -635,7 +637,7 @@ pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8
         if (std.mem.startsWith(u8, property, "__")) {
             // some frameworks will extend built-in types using a __ prefix
             // these should always be safe to ignore.
-            return 0;
+            return .no;
         }
 
         const ignored = std.StaticStringMap(void).initComptime(.{
@@ -661,28 +663,28 @@ pub fn unknownWindowPropertyCallback(c_name: ?*const v8.Name, handle: ?*const v8
         });
         if (!ignored.has(property)) {
             var buf: [2048]u8 = undefined;
-            const key = std.fmt.bufPrint(&buf, "Window:{s}", .{property}) catch return 0;
-            logUnknownProperty(local, key) catch return 0;
+            const key = std.fmt.bufPrint(&buf, "Window:{s}", .{property}) catch return .no;
+            logUnknownProperty(local, key) catch return .no;
         }
     }
 
     // not intercepted
-    return 0;
+    return .no;
 }
 
 // Only used for debugging
-pub fn unknownObjectPropertyCallback(comptime JsApi: type) *const fn (?*const v8.Name, ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+pub fn unknownObjectPropertyCallback(comptime JsApi: type) *const fn (?*const v8.Name, ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
     if (comptime !IS_DEBUG) {
         @compileError("unknownObjectPropertyCallback should only be used in debug builds");
     }
 
     return struct {
-        fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) u8 {
+        fn wrap(c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result {
             const v8_isolate = v8.v8__PropertyCallbackInfo__GetIsolate(handle).?;
 
             var caller: Caller = undefined;
             if (!caller.init(v8_isolate)) {
-                return 0;
+                return .yes;
             }
             defer caller.deinit();
 
@@ -693,45 +695,45 @@ pub fn unknownObjectPropertyCallback(comptime JsApi: type) *const fn (?*const v8
             defer hs.deinit();
 
             const property: []const u8 = js.String.toSlice(.{ .local = local, .handle = @ptrCast(c_name.?) }) catch {
-                return 0;
+                return .no;
             };
 
             if (std.mem.startsWith(u8, property, "__")) {
                 // some frameworks will extend built-in types using a __ prefix
                 // these should always be safe to ignore.
-                return 0;
+                return .no;
             }
 
             if (std.mem.startsWith(u8, property, "jQuery")) {
-                return 0;
+                return .no;
             }
 
             if (JsApi == @import("../webapi/cdata/Text.zig").JsApi or JsApi == @import("../webapi/cdata/Comment.zig").JsApi) {
                 if (std.mem.eql(u8, property, "tagName")) {
                     // knockout does this, a lot.
-                    return 0;
+                    return .no;
                 }
             }
 
             if (JsApi == @import("../webapi/element/Html.zig").JsApi or JsApi == @import("../dom/Element.zig").JsApi or JsApi == @import("../webapi/element/html/Custom.zig").JsApi) {
                 // react ?
-                if (std.mem.eql(u8, property, "props")) return 0;
-                if (std.mem.eql(u8, property, "hydrated")) return 0;
-                if (std.mem.eql(u8, property, "isHydrated")) return 0;
+                if (std.mem.eql(u8, property, "props")) return .no;
+                if (std.mem.eql(u8, property, "hydrated")) return .no;
+                if (std.mem.eql(u8, property, "isHydrated")) return .no;
             }
 
             if (JsApi == @import("../webapi/Console.zig").JsApi) {
-                if (std.mem.eql(u8, property, "firebug")) return 0;
+                if (std.mem.eql(u8, property, "firebug")) return .no;
             }
 
             const ignored = std.StaticStringMap(void).initComptime(.{});
             if (!ignored.has(property)) {
                 var buf: [2048]u8 = undefined;
-                const key = std.fmt.bufPrint(&buf, "{s}:{s}", .{ if (@hasDecl(JsApi.Meta, "name")) JsApi.Meta.name else @typeName(JsApi), property }) catch return 0;
-                logUnknownProperty(local, key) catch return 0;
+                const key = std.fmt.bufPrint(&buf, "{s}:{s}", .{ if (@hasDecl(JsApi.Meta, "name")) JsApi.Meta.name else @typeName(JsApi), property }) catch return .no;
+                logUnknownProperty(local, key) catch return .no;
             }
             // not intercepted
-            return 0;
+            return .no;
         }
     }.wrap;
 }

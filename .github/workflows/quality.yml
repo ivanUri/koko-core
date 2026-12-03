@@ -63,7 +63,15 @@ jobs:
         id: core_build
         run: node scripts/build-with-v8.mjs dev
       - name: Run migration regression tests
-        run: node scripts/build-with-v8.mjs test -Dtest-filter="V8 migration"
+        run: |
+          set -o pipefail
+          mkdir -p bench-results/migration-ci
+          TEST_FILTER="V8 migration" node scripts/build-with-v8.mjs test 2>&1 | tee bench-results/migration-ci/regression-tests.log
+          grep -F "V8 migration: WebAPI registration and receiver smoke" bench-results/migration-ci/regression-tests.log
+          grep -F "V8 migration: interceptor return ABI" bench-results/migration-ci/regression-tests.log
+          grep -F "V8 migration: detached iframe cancels async callbacks" bench-results/migration-ci/regression-tests.log
+          grep -F "V8 migration: microtask order during iframe append" bench-results/migration-ci/regression-tests.log
+          grep -F "V8 migration: cross-origin iframe teardown" bench-results/migration-ci/regression-tests.log
       - name: Run deterministic tests
         if: ${{ !cancelled() && steps.core_build.outcome == 'success' }}
         run: |

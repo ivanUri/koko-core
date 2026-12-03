@@ -214,8 +214,7 @@ pub fn getIndex(self: *Caller, comptime T: type, func: anytype, idx: u32, handle
     const info = PropertyCallbackInfo{ .handle = handle };
     return _getIndex(T, local, func, idx, info, opts) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        // not intercepted
-        return 0;
+        return 1;
     };
 }
 
@@ -241,8 +240,7 @@ pub fn getNamedIndex(self: *Caller, comptime T: type, func: anytype, name: *cons
     const info = PropertyCallbackInfo{ .handle = handle };
     return _getNamedIndex(T, local, func, name, info, opts) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        // not intercepted
-        return 0;
+        return 1;
     };
 }
 
@@ -268,8 +266,7 @@ pub fn setNamedIndex(self: *Caller, comptime T: type, func: anytype, name: *cons
     const info = PropertyCallbackInfo{ .handle = handle };
     return _setNamedIndex(T, local, func, name, .{ .local = &self.local, .handle = js_value }, info, opts) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        // not intercepted
-        return 0;
+        return 1;
     };
 }
 
@@ -375,8 +372,7 @@ pub fn getEnumerator(self: *Caller, comptime T: type, func: anytype, handle: *co
     const info = PropertyCallbackInfo{ .handle = handle };
     return _getEnumerator(T, local, func, info, opts) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        // not intercepted
-        return 0;
+        return 1;
     };
 }
 
@@ -447,7 +443,7 @@ fn resolveNamedIndexValue(comptime T: type, local: *const Local, func: anytype, 
     return try local.zigValueToJs(non_error_ret, opts);
 }
 
-pub fn getIndexedDescriptor(self: *Caller, comptime T: type, func: anytype, idx: u32, handle: *const v8.PropertyCallbackInfo, comptime opts: CallOpts) void {
+pub fn getIndexedDescriptor(self: *Caller, comptime T: type, func: anytype, idx: u32, handle: *const v8.PropertyCallbackInfo, comptime opts: CallOpts) u8 {
     const local = &self.local;
 
     var hs: js.HandleScope = undefined;
@@ -457,17 +453,18 @@ pub fn getIndexedDescriptor(self: *Caller, comptime T: type, func: anytype, idx:
     const info = PropertyCallbackInfo{ .handle = handle };
     const value = resolveIndexValue(T, local, func, idx, info, opts) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        return;
-    } orelse return;
+        return 1;
+    } orelse return 0;
 
     const desc = makeEnumerableDataDescriptor(local, value) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        return;
+        return 1;
     };
     info.getReturnValue().set(desc);
+    return 1;
 }
 
-pub fn getNamedDescriptor(self: *Caller, comptime T: type, func: anytype, name: *const v8.Name, handle: *const v8.PropertyCallbackInfo, comptime opts: CallOpts) void {
+pub fn getNamedDescriptor(self: *Caller, comptime T: type, func: anytype, name: *const v8.Name, handle: *const v8.PropertyCallbackInfo, comptime opts: CallOpts) u8 {
     const local = &self.local;
 
     var hs: js.HandleScope = undefined;
@@ -477,14 +474,15 @@ pub fn getNamedDescriptor(self: *Caller, comptime T: type, func: anytype, name: 
     const info = PropertyCallbackInfo{ .handle = handle };
     const value = resolveNamedIndexValue(T, local, func, name, info, opts) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        return;
-    } orelse return;
+        return 1;
+    } orelse return 0;
 
     const desc = makeEnumerableDataDescriptor(local, value) catch |err| {
         handleError(T, @TypeOf(func), local, err, info, opts);
-        return;
+        return 1;
     };
     info.getReturnValue().set(desc);
+    return 1;
 }
 
 fn _getEnumerator(comptime T: type, local: *const Local, func: anytype, info: PropertyCallbackInfo, comptime opts: CallOpts) !u8 {
@@ -540,8 +538,7 @@ fn handleIndexedReturn(comptime T: type, comptime F: type, comptime with_value: 
                     }
                 }
                 handleError(T, F, local, err, info, opts);
-                // not intercepted
-                return 0;
+                return 1;
             };
         },
         else => ret,

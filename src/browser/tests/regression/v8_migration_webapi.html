@@ -17,7 +17,15 @@ try {
   const getTag = Object.getOwnPropertyDescriptor(Element.prototype, "tagName").get;
   let rejected = false;
   try { getTag.call({}); } catch (error) { rejected = error instanceof TypeError; }
+  const indexedDescriptor = Object.getOwnPropertyDescriptor(collection, "0");
+  const missingDescriptor = Object.getOwnPropertyDescriptor(collection, "999");
+  const css = getComputedStyle(span);
   const checks = [
+    indexedDescriptor?.value === span,
+    missingDescriptor === undefined,
+    Object.keys(collection).includes("0"),
+    !("nonexistentMigrationName" in collection),
+    css.color === css.getPropertyValue("color"),
     typeof window.navigator === "object",
     window.document === document,
     document.querySelector("#migration-item") === span,

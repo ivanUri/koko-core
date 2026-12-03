@@ -27,26 +27,7 @@ const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Snapshot = @This();
 
-// V8 15.8 adds experimental indexed-handler callbacks between `descriptor`
-// and `data`. Keep the bridge layout compatible when passing this configuration
-// directly to the C++ wrapper.
-const IndexedPropertyHandlerConfiguration = extern struct {
-    getter: v8.IndexedPropertyGetterCallback,
-    setter: v8.IndexedPropertySetterCallback,
-    query: v8.IndexedPropertyQueryCallback,
-    deleter: v8.IndexedPropertyDeleterCallback,
-    enumerator: v8.IndexedPropertyEnumeratorCallback,
-    definer: v8.IndexedPropertyDefinerCallback,
-    descriptor: v8.IndexedPropertyDescriptorCallback,
-    index_of: ?*const anyopaque = null,
-    iterable_to_list: ?*const anyopaque = null,
-    data: ?*const v8.Value,
-    flags: v8.PropertyHandlerFlags,
-};
-
-fn setIndexedHandler(template: ?*const v8.ObjectTemplate, configuration: IndexedPropertyHandlerConfiguration) void {
-    v8.v8__ObjectTemplate__SetIndexedHandler(template, @ptrCast(&configuration));
-}
+const InterceptorAbi = @import("InterceptorAbi.zig");
 
 const embedded_snapshot_blob = if (@import("build_config").snapshot_path) |path| @embedFile(path) else "";
 
@@ -249,7 +230,7 @@ fn createSnapshotContext(
 
     // Set up named/indexed handlers for Window's global object (for named element access like window.myDiv)
     if (comptime std.mem.eql(u8, GlobalScopeApi.Meta.name, "Window")) {
-        v8.v8__ObjectTemplate__SetNamedHandler(global_template, &.{
+        InterceptorAbi.setNamed(global_template, .{
             .getter = bridge.unknownWindowPropertyCallback,
             .setter = null,
             .query = null,
@@ -260,7 +241,7 @@ fn createSnapshotContext(
             .data = null,
             .flags = v8.kOnlyInterceptStrings | v8.kNonMasking,
         });
-        setIndexedHandler(global_template, .{
+        InterceptorAbi.setIndexed(global_template, .{
             .getter = @import("../webapi/Window.zig").JsApi.index.getter,
             .setter = null,
             .query = null,
@@ -716,7 +697,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                 }
             },
             bridge.Indexed => {
-                const configuration: IndexedPropertyHandlerConfiguration = .{
+                const configuration: InterceptorAbi.IndexedConfiguration = .{
                     .getter = value.getter,
                     .enumerator = value.enumerator,
                     .setter = value.setter,
@@ -727,10 +708,10 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                     .data = null,
                     .flags = 0,
                 };
-                setIndexedHandler(instance, configuration);
+                InterceptorAbi.setIndexed(instance, configuration);
             },
             bridge.NamedIndexed => {
-                var configuration: v8.NamedPropertyHandlerConfiguration = .{
+                const configuration: InterceptorAbi.NamedConfiguration = .{
                     .getter = value.getter,
                     .setter = value.setter,
                     .query = null,
@@ -741,7 +722,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                     .data = null,
                     .flags = v8.kOnlyInterceptStrings | v8.kNonMasking,
                 };
-                v8.v8__ObjectTemplate__SetNamedHandler(instance, &configuration);
+                InterceptorAbi.setNamed(instance, configuration);
                 has_named_index_getter = true;
             },
             bridge.Iterator => {
@@ -794,7 +775,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
 
     if (comptime IS_DEBUG) {
         if (!has_named_index_getter) {
-            var configuration: v8.NamedPropertyHandlerConfiguration = .{
+            const configuration: InterceptorAbi.NamedConfiguration = .{
                 .getter = bridge.unknownObjectPropertyCallback(JsApi),
                 .setter = null,
                 .query = null,
@@ -805,7 +786,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                 .data = null,
                 .flags = v8.kOnlyInterceptStrings | v8.kNonMasking,
             };
-            v8.v8__ObjectTemplate__SetNamedHandler(instance, &configuration);
+            InterceptorAbi.setNamed(instance, configuration);
         }
     }
 }
