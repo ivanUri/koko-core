@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { coreFetchBudget } from "../adapters/koko-core.mjs";
 import { inspectDiagnostics, classifyCorpusRow, buildCorpus, percentile } from "../common/core-corpus.mjs";
 import { parseOptions, validateSites, classifyFailure, classifyDocument, summarize, runSites } from "../suites/real-sites-core.mjs";
 
@@ -66,7 +67,8 @@ test("new lanes use bounded lifecycle waits and preserve legacy defaults", () =>
   assert.equal(parseOptions([]).waitMs,0);
   assert.equal(parseOptions([]).settleMs,3000);
   const discovery = parseOptions(["--lane","discovery","--timeout-ms","10000"]);
-  assert.equal(discovery.waitMs,10000);
+  assert.equal(discovery.waitMs,8500);
+  assert.equal(discovery.hardDeadline,true);
   assert.equal(discovery.settleMs,500);
   assert.equal(discovery.logLevel,"info");
   assert.throws(()=>parseOptions(["--lane","discovery","--wait-ms","0"]));
@@ -102,4 +104,15 @@ test("corpus excludes incomplete repetitions and never hides a failing attempt",
   assert.equal(buildCorpus(mixed,3).stability.length,1);
   assert.equal(buildCorpus(mixed,3).performance.latency.samples,0);
   assert.equal(percentile([],0.95),null);
+});
+
+test("discovery default has a 15-second process deadline including observation", () => {
+  const options = parseOptions(["--lane","discovery"]);
+  assert.equal(options.timeoutMs,15000);
+  assert.equal(options.waitMs,13500);
+  assert.deepEqual(coreFetchBudget(options),{waitMs:13500,nativeMs:14000,externalMs:15000});
+  assert.equal(parseOptions([]).hardDeadline,false);
+  assert.equal(parseOptions(["--lane","discovery","--sample-on-timeout"]).hardDeadline,false);
+  assert.throws(()=>parseOptions(["--lane","discovery","--hard-timeout","--sample-on-timeout"]));
+  assert.throws(()=>parseOptions(["--lane","discovery","--timeout-ms","1000"]));
 });
