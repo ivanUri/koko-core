@@ -62,8 +62,21 @@ jobs:
         run: node scripts/build-with-v8.mjs check
       - name: Build executable
         run: node scripts/build-with-v8.mjs dev
+      - name: Run migration regression tests
+        run: node scripts/build-with-v8.mjs test -Dtest-filter="V8 migration"
       - name: Run deterministic tests
         run: node scripts/build-with-v8.mjs test
+      - name: Install benchmark dependencies
+        run: npm ci --ignore-scripts
+      - name: Runtime smoke gate (pinned V8 binary)
+        run: bash scripts/migration-benchmark.sh smoke bench-results/migration-ci
+      - name: Upload runtime evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-runtime-smoke
+          path: bench-results/migration-ci
+          if-no-files-found: ignore
 
   benchmark-unit-tests:
     name: Benchmark unit tests (Node 22)

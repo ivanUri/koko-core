@@ -17,3 +17,20 @@ node scripts/build-with-v8.mjs dev
 node scripts/build-with-v8.mjs test -Dtest-filter="V8 migration"
 node scripts/build-with-v8.mjs test
 ```
+
+## Reproducible migration gates
+
+The v0.1.0 indexed-handler adapter is intentionally retained until [v0.1.1 candidate](https://github.com/ivanUri/koko-v8/tree/upgrade/v0.1.1-abi) has passed native tests and a new signed-off artifact is pinned. Its ABI changes require updating the vendored wrapper, manifest identity, lock digest and Snapshot adapter together. Do not overwrite v0.1.0.
+
+```sh
+npm ci --ignore-scripts
+node scripts/build-with-v8.mjs dev
+bash scripts/migration-benchmark.sh smoke
+bash scripts/migration-benchmark.sh stress
+# Use a preserved old binary with matching Core optimization and host settings:
+bash scripts/migration-benchmark.sh compare bench-results/v8-ab /absolute/path/to/old-koko
+```
+
+Stress covers 1,000 measured reused-session navigations, 16/32 concurrent sessions, and 100 measured context recycling cycles. Each suite must exit successfully; inspect RSS checkpoints for retained memory (no universal leak threshold has been established). A/B compares deterministic groups using the existing strict regression gate, default 10% threshold. Both binaries must use matching optimization, fixtures and hardware; set KOKO_OPTIMIZE to the actual build mode and KOKO_BIN to the candidate. Keep outputs outside tracked source and retain environment.json. Do not infer performance improvement from smoke results or dirty worktree logs.
+
+CI runs native tests plus a strict quick smoke against the pinned release profile. External WPT requires the separately installed WPT corpus and runner; use scripts/probe-product-wpt.sh only in an isolated test environment and compare actual per-test results, not merely process liveness. Full WPT, Linux release and Shared V8 are not verified by this gate.
