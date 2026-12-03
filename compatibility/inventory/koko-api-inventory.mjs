@@ -38,8 +38,8 @@ export async function scanKokoSource(repositoryRoot, options = {}) {
     const relative = toRepositoryPath(root, file);
     const parsed = parseZigFile(source, relative);
     parsedFiles.push({ file, relative, source, parsed });
-    if (relative.endsWith("src/core/js/bridge.zig") || relative.endsWith("src/core/js/ApiRegistry.zig")) {
-      for (const [context, imports] of parseBridgeContexts(source)) {
+    if (relative.endsWith("src/core/js/bridge.zig") || relative.endsWith("src/core/js/ApiRegistry.zig") || relative.endsWith("src/core/bindings/ApiRegistry.zig")) {
+      for (const [context, imports] of parseBridgeContexts(source, relative)) {
         for (const imported of imports) {
           const normalized = path.posix.normalize(imported);
           const set = contexts.get(normalized) ?? new Set();
@@ -622,7 +622,7 @@ function resolvePrototypeChains(interfaces) {
   }
 }
 
-function parseBridgeContexts(source) {
+function parseBridgeContexts(source, sourceFile) {
   const { tokens } = tokenize(source);
   const results = new Map();
   for (const context of BRIDGE_CONTEXTS) {
@@ -640,7 +640,7 @@ function parseBridgeContexts(source) {
       if (tokens[index].value !== "@" || tokens[index + 1]?.value !== "import") continue;
       const stringToken = tokens[index + 2]?.kind === "string" ? tokens[index + 2] : tokens[index + 3];
       if (stringToken?.kind === "string") {
-        imports.push(resolveBridgeImport(stringToken.value));
+        imports.push(resolveBridgeImport(stringToken.value, sourceFile));
       }
     }
     results.set(context, imports);
@@ -648,8 +648,8 @@ function parseBridgeContexts(source) {
   return results;
 }
 
-function resolveBridgeImport(importPath) {
-  const joined = path.posix.normalize(path.posix.join("src/core/js", importPath));
+function resolveBridgeImport(importPath, sourceFile) {
+  const joined = path.posix.normalize(path.posix.join(path.posix.dirname(sourceFile), importPath));
   return joined.replace(/^\.\//, "");
 }
 
