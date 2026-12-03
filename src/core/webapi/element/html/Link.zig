@@ -24,6 +24,8 @@ const Node = @import("../../../dom/Node.zig");
 const Element = @import("../../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
 
+const String = @import("../../../../support/string.zig").String;
+
 const Link = @This();
 _proto: *HtmlElement,
 _preload_loading: bool = false,
@@ -99,7 +101,20 @@ pub fn setCrossOrigin(self: *Link, value: []const u8, frame: *Frame) !void {
     return self.asElement().setAttributeSafe(comptime .wrap("crossOrigin"), .wrap(normalized), frame);
 }
 
+pub fn getDisabled(self: *Link) bool {
+    return AttributeReflection.Boolean(Link, "disabled").get(self);
+}
+
+pub fn setDisabled(self: *Link, disabled: bool, frame: *Frame) !void {
+    try AttributeReflection.Boolean(Link, "disabled").set(self, disabled, frame);
+}
+
 pub fn linkAddedCallback(self: *Link, frame: *Frame) !void {
+    if (self.getDisabled()) return;
+    return self.linkAddedEnabled(frame);
+}
+
+fn linkAddedEnabled(self: *Link, frame: *Frame) anyerror!void {
     const owner_frame = self.asNode().ownerFrame(frame);
     // if we're planning on navigating to another frame, don't trigger load event.
     if (owner_frame.isGoingAway()) {
@@ -313,6 +328,7 @@ const StylesheetLoad = struct {
             return;
         };
         self.link._sheet = sheet;
+        sheet.setDisabled(self.link.getDisabled(), self.frame);
         self.frame.styleSheetChanged(self.link.asNode());
         try self.frame.queueLoad(self.link._proto);
     }
@@ -597,6 +613,7 @@ pub const JsApi = struct {
     pub const rel = bridge.accessor(Link.getRel, Link.setRel, .{});
     pub const href = bridge.accessor(Link.getHref, Link.setHref, .{});
     pub const sheet = bridge.accessor(Link.getSheet, null, .{ .null_as_undefined = true });
+    pub const disabled = bridge.accessor(Link.getDisabled, Link.setDisabled, .{});
     pub const crossOrigin = bridge.accessor(Link.getCrossOrigin, Link.setCrossOrigin, .{});
     pub const relList = bridge.accessor(_getRelList, null, .{ .null_as_undefined = true });
     pub const sizes = bridge.accessor(_getSizesList, null, .{ .null_as_undefined = true });
@@ -624,6 +641,24 @@ pub fn getSheet(self: *Link, _: *Frame) ?*CSSStyleSheet {
 }
 
 pub const Build = struct {
+    pub fn attributeChange(element: *Element, name: String, _: String, frame: *Frame) !void {
+        if (!name.eql(comptime .wrap("disabled"))) return;
+        const self = element.as(Link);
+        if (self._sheet) |sheet| sheet.setDisabled(true, frame);
+    }
+
+    pub fn attributeRemove(element: *Element, name: String, frame: *Frame) !void {
+        if (!name.eql(comptime .wrap("disabled"))) return;
+        const self = element.as(Link);
+        if (self._sheet) |sheet| {
+            sheet.setDisabled(false, frame);
+        } else if (self.asNode().isConnected()) {
+            // Attribute.List.delete invokes this callback before unlinking
+            // the content attribute. Explicitly bypass that stale value.
+            try self.linkAddedEnabled(frame);
+        }
+    }
+
     pub fn created(node: *Node, frame: *Frame) !void {
         const self = node.as(Link);
         return self.linkAddedCallback(frame);

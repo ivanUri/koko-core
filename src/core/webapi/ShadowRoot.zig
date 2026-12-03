@@ -62,6 +62,28 @@ pub fn asEventTarget(self: *ShadowRoot) *@import("EventTarget.zig") {
     return self.asNode().asEventTarget();
 }
 
+pub fn getOnSlotChange(self: *ShadowRoot) ?js.Function.Global {
+    return self._owner_frame._event_target_attr_listeners.get(.{
+        .target = self.asEventTarget(),
+        .handler = .onslotchange,
+    });
+}
+
+pub fn setOnSlotChange(self: *ShadowRoot, callback: ?js.Function.Global) !void {
+    const frame = self._owner_frame;
+    if (callback) |cb| {
+        try frame._event_target_attr_listeners.put(frame.arena, .{
+            .target = self.asEventTarget(),
+            .handler = .onslotchange,
+        }, cb);
+    } else {
+        _ = frame._event_target_attr_listeners.remove(.{
+            .target = self.asEventTarget(),
+            .handler = .onslotchange,
+        });
+    }
+}
+
 pub fn getMode(self: *const ShadowRoot) []const u8 {
     return @tagName(self._mode);
 }
@@ -241,6 +263,7 @@ pub const JsApi = struct {
     };
 
     pub const mode = bridge.accessor(ShadowRoot.getMode, null, .{});
+    pub const onslotchange = bridge.accessor(ShadowRoot.getOnSlotChange, ShadowRoot.setOnSlotChange, .{});
     pub const host = bridge.accessor(ShadowRoot.getHost, null, .{});
     pub const innerHTML = bridge.accessor(ShadowRoot.getInnerHTML, ShadowRoot.setInnerHTML, .{});
     pub const activeElement = bridge.accessor(ShadowRoot.getActiveElement, null, .{});

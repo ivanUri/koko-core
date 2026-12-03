@@ -467,7 +467,12 @@ fn getInlineHandler(self: *EventManager, target: *EventTarget, event: *Event) ?j
 
     // Look up the inline handler for this target
     const html_element = switch (target._type) {
-        .node => |n| n.is(Element.Html) orelse return null,
+        .node => |n| blk: {
+            if (n.is(@import("../webapi/ShadowRoot.zig"))) |root| {
+                return if (handler_type == .onslotchange) root.getOnSlotChange() else null;
+            }
+            break :blk n.is(Element.Html) orelse return null;
+        },
         else => return null,
     };
 

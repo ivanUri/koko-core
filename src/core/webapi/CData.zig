@@ -542,9 +542,9 @@ pub const JsApi = struct {
     pub const substringData = bridge.function(CData.substringData, .{ .dom_exception = true });
 
     pub const remove = bridge.function(CData.remove, .{});
-    pub const before = bridge.function(CData.before, .{});
-    pub const after = bridge.function(CData.after, .{});
-    pub const replaceWith = bridge.function(CData.replaceWith, .{});
+    pub const before = bridge.function(CData.before, .{ .length = 0 });
+    pub const after = bridge.function(CData.after, .{ .length = 0 });
+    pub const replaceWith = bridge.function(CData.replaceWith, .{ .length = 0 });
 
     pub const nextElementSibling = bridge.accessor(CData.nextElementSibling, null, .{});
     pub const previousElementSibling = bridge.accessor(CData.previousElementSibling, null, .{});

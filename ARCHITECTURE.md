@@ -681,3 +681,29 @@ workers or asynchronous APIs. Passing a case is not full WebIDL conformance.
 CDP adapter startup or incomplete collection fails rather than inventing
 missing APIs. Compare only reports with equivalent fixture and binary/profile
 provenance.
+
+### SPA P0 batch 1
+
+The first P0 batch adds Script integrity/crossOrigin/blocking/supports, Link
+integrity/blocking/disabled, DOMTokenList.supports, HTMLElement.spellcheck
+and ShadowRoot.onslotchange. Blocking uses a realm-owned live token list;
+integrity is content-attribute reflection only, not SRI validation.
+crossOrigin reflects nullable enumerated state but is not evidence of
+complete CORS fetch enforcement. Link.disabled updates existing sheets and
+prevents initial load while disabled; async resource transitions still
+require dedicated integration tests. ShadowRoot handler uses the existing
+realm event-target map and dispatch path. Spellcheck exposes an inherited
+hint, not a spellchecking UI. Supported-token policy deliberately does not
+claim unimplemented sandbox or link processing behavior. Explicit WebIDL
+length overrides cover fifteen variadic DOM operations without changing
+their argument conversion.
+
+Run the regression fixture with:
+`TEST_FILTER="SPA P0 resource bindings" node scripts/build-with-v8.mjs test`.
+Do not infer runtime coverage or full conformance from these source edits.
+
+Remaining P0 work: namespace-aware Attr/NamedNodeMap storage, document-child
+pre-insertion/replacement validity for DocumentType, ShadowRoot focus
+delegation/manual slot assignment/live scoped stylesheet list, and
+HTMLElement.outerText. These are not safe to represent as constant-return
+or alias bindings. Keep them missing until implemented and tested.

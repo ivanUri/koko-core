@@ -60,6 +60,46 @@ try {
   eq(child.spellcheck, true, "spellcheck override");
   child.removeAttribute("spellcheck");
   eq(child.spellcheck, false, "spellcheck live inheritance");
+  eq(link.disabled, false, "link enabled default");
+  link.disabled = true;
+  eq(link.hasAttribute("disabled"), true, "link disabled setter");
+  link.removeAttribute("disabled");
+  eq(link.disabled, false, "link disabled live removal");
+  link.setAttribute("disabled", "false");
+  eq(link.disabled, true, "link disabled boolean attribute");
+  link.disabled = false;
+  eq(link.hasAttribute("disabled"), false, "link disabled false");
+
+  const host = document.createElement("div");
+  const root = host.attachShadow({mode:"open"});
+  const slot = document.createElement("slot");
+  root.appendChild(slot);
+  eq(root.onslotchange, null, "shadow handler default");
+  let calls = 0;
+  const handler = function(event) {
+    eq(this, root, "shadow handler receiver");
+    eq(event.target, slot, "shadow handler target");
+    calls++;
+  };
+  root.onslotchange = handler;
+  eq(root.onslotchange, handler, "shadow handler getter");
+  slot.dispatchEvent(new Event("slotchange", {bubbles:true}));
+  eq(calls, 1, "shadow bubbling slotchange");
+  root.onslotchange = null;
+  slot.dispatchEvent(new Event("slotchange", {bubbles:true}));
+  eq(calls, 1, "shadow handler cleared");
+
+  for (const [proto, names] of [
+    [CharacterData.prototype, ["before","after","replaceWith"]],
+    [Element.prototype, ["before","after","replaceWith","append","prepend","replaceChildren"]],
+    [Document.prototype, ["append","prepend","replaceChildren"]],
+    [DocumentFragment.prototype, ["append","prepend","replaceChildren"]],
+  ]) {
+    for (const name of names) eq(proto[name].length, 0, name + " variadic length");
+  }
+  const listParent = document.createElement("div");
+  listParent.append("one", "two");
+  eq(listParent.textContent, "onetwo", "variadic dispatch unchanged");
   document.body.id = "pass";
 } catch (error) {
   document.body.textContent = String(error.stack || error);
