@@ -727,3 +727,13 @@ This first batch does not implement user-activation pickers, input range
 editing/UTF-16 selection, date conversion, popover/command activation,
 image decoding, credentialless/CSP policy, or event/observer lifetime
 changes. Do not claim behavioral conformance from presence.
+
+### SPA P2: stream and composed selection
+
+Blob.textStream uses the existing TextDecoder/encoding backend and a fresh
+ReadableStream with copied, string-valued output. It buffers a single decoded
+chunk, like the existing in-memory Blob.stream; it is not incremental I/O.
+Selection.getComposedRanges takes an independent StaticRange snapshot and
+re-scopes unlisted shadow-root boundaries to host positions. It inherits the
+current single-range selection model, rather than adding cross-tree selection.
+Run `TEST_FILTER="SPA P2 stream and selection" node scripts/build-with-v8.mjs test`.

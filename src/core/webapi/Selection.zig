@@ -691,6 +691,54 @@ pub fn collapse(self: *Selection, _node: ?*Node, _offset: ?u32, frame: *Frame) !
     try dispatchSelectionChangeEvent(frame);
 }
 
+const ComposedRangeOptions = struct {
+    shadowRoots: []const *@import("ShadowRoot.zig") = &.{},
+};
+
+const Boundary = struct {
+    node: *Node,
+    offset: u32,
+};
+
+// Re-scope a boundary to its host unless the caller supplied a shadow root
+// that contains the boundary's root (including nested shadow roots).
+fn composedBoundary(boundary: Boundary, roots: []const *@import("ShadowRoot.zig"), end: bool) Boundary {
+    const ShadowRoot = @import("ShadowRoot.zig");
+    var result = boundary;
+    while (result.node.getRootNode(null).is(ShadowRoot)) |root| {
+        for (roots) |allowed| {
+            var current: ?*ShadowRoot = root;
+            while (current) |candidate| {
+                if (candidate == allowed) return result;
+                current = candidate.getHost().asNode().getRootNode(null).is(ShadowRoot);
+            }
+        }
+        const host = root.getHost().asNode();
+        const parent = host._parent orelse return result;
+        const index = parent.getChildIndex(host) orelse return result;
+        result = .{ .node = parent, .offset = index + @as(u32, @intFromBool(end)) };
+    }
+    return result;
+}
+
+pub fn getComposedRanges(self: *const Selection, options_: ?ComposedRangeOptions, frame: *Frame) ![]*@import("StaticRange.zig") {
+    const StaticRange = @import("StaticRange.zig");
+    if (!self.isInTree()) return &.{};
+    const range = self._range orelse return &.{};
+    const opts = options_ orelse ComposedRangeOptions{};
+    const abstract = range.asAbstractRange();
+    const start = composedBoundary(.{ .node = abstract.getStartContainer(), .offset = abstract.getStartOffset() }, opts.shadowRoots, false);
+    const end = composedBoundary(.{ .node = abstract.getEndContainer(), .offset = abstract.getEndOffset() }, opts.shadowRoots, true);
+    const result = try frame.call_arena.alloc(*StaticRange, 1);
+    result[0] = try StaticRange.init(.{
+        .startContainer = start.node,
+        .startOffset = start.offset,
+        .endContainer = end.node,
+        .endOffset = end.offset,
+    }, frame);
+    return result;
+}
+
 pub fn toString(self: *const Selection, frame: *Frame) ![]const u8 {
     const range = self._range orelse return "";
     return try range.toString(frame);
@@ -734,6 +782,7 @@ pub const JsApi = struct {
     pub const extend = bridge.function(Selection.extend, .{ .dom_exception = true });
     // unimplemented: getComposedRanges
     pub const getRangeAt = bridge.function(Selection.getRangeAt, .{ .dom_exception = true });
+    pub const getComposedRanges = bridge.function(Selection.getComposedRanges, .{ .dom_exception = true });
     pub const modify = bridge.function(Selection.modify, .{});
     pub const removeAllRanges = bridge.function(Selection.removeAllRanges, .{});
     pub const removeRange = bridge.function(Selection.removeRange, .{ .dom_exception = true });

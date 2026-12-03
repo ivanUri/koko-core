@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><p id="range-target">abcdef</p></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  function eq(a,b,label) {
+    if (a !== b) throw new Error(label + ": expected " + b + ", got " + a);
+  }
+  const blob = new Blob([new Uint8Array([0xef,0xbb,0xbf,0x61,0xc3,0xa9,0xff])]);
+  async function readText(stream) {
+    const reader = stream.getReader();
+    let output = "";
+    for (;;) {
+      const next = await reader.read();
+      if (next.done) break;
+      eq(typeof next.value, "string", "text stream chunk type");
+      output += next.value;
+    }
+    return output;
+  }
+  const a = blob.textStream(), b = blob.textStream();
+  eq(a === b, false, "new stream");
+  eq(await readText(a), "aé\ufffd", "UTF-8 BOM and replacement");
+  eq(await readText(b), "aé\ufffd", "independent reader");
+  eq(await readText(new Blob([]).textStream()), "", "empty blob");
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  eq(selection.getComposedRanges().length, 0, "empty selection");
+  const text = document.getElementById("range-target").firstChild;
+  const range = document.createRange();
+  range.setStart(text, 1);
+  range.setEnd(text, 4);
+  selection.addRange(range);
+  const snapshots = selection.getComposedRanges();
+  eq(snapshots.length, 1, "range count");
+  eq(snapshots[0] instanceof StaticRange, true, "StaticRange brand");
+  eq(snapshots[0].startContainer, text, "start container");
+  eq(snapshots[0].startOffset, 1, "start offset");
+  eq(snapshots[0].endOffset, 4, "end offset");
+  range.setEnd(text, 5);
+  eq(snapshots[0].endOffset, 4, "static range snapshot");
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const root = host.attachShadow({mode:"open"});
+  const shadowText = document.createTextNode("shadow");
+  root.appendChild(shadowText);
+  selection.setBaseAndExtent(shadowText, 1, shadowText, 3);
+  const hidden = selection.getComposedRanges()[0];
+  eq(hidden.startContainer, host.parentNode, "hidden shadow start");
+  eq(hidden.endContainer, host.parentNode, "hidden shadow end");
+  eq(hidden.endOffset, hidden.startOffset + 1, "host boundaries");
+  const visible = selection.getComposedRanges({shadowRoots:[root]})[0];
+  eq(visible.startContainer, shadowText, "allowed shadow boundary");
+  eq(visible.startOffset, 1, "allowed shadow offset");
+  eq(visible.endOffset, 3, "allowed shadow end");
+  document.body.id = "pass";
+})().catch(error => { document.body.textContent = String(error.stack || error); });
+</script>

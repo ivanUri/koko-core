@@ -268,6 +268,23 @@ pub fn stream(self: *const Blob, exec: *Execution) !*ReadableStream {
 
 /// Returns a Promise that resolves with a string containing
 /// the contents of the blob, interpreted as UTF-8.
+// Decode using the same WHATWG encoding backend as TextDecoder. The
+// current Blob stream implementation buffers one chunk; enqueue makes an
+// owned copy so the reader survives releasing the Blob or decoder.
+pub fn textStream(self: *const Blob, exec: *Execution) !*ReadableStream {
+    const page = switch (exec.context.global) {
+        .frame => |frame| frame._page,
+        .worker => |worker| worker._worker._frame._page,
+    };
+    const decoder = try @import("encoding/TextDecoder.zig").init("utf-8", null, page);
+    defer decoder.deinit(page);
+    const text_data = try decoder.decode(self._slice, null);
+    const stream_value = try ReadableStream.init(null, null, exec);
+    if (text_data.len != 0) try stream_value._controller.enqueue(.{ .string = text_data });
+    try stream_value._controller.close();
+    return stream_value;
+}
+
 pub fn text(self: *const Blob, exec: *Execution) !js.Promise {
     return exec.context.local.?.resolvePromise(self._slice);
 }
@@ -341,6 +358,7 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(Blob.init, .{});
     pub const text = bridge.function(Blob.text, .{});
+    pub const textStream = bridge.function(Blob.textStream, .{});
     pub const bytes = bridge.function(Blob.bytes, .{});
     pub const slice = bridge.function(Blob.slice, .{});
     pub const size = bridge.accessor(Blob.getSize, null, .{});
