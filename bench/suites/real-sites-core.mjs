@@ -5,6 +5,7 @@ import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { KokoCoreAdapter } from "../adapters/koko-core.mjs";
+import { inspectDiagnostics, classifyCorpusRow, buildCorpus } from "../common/core-corpus.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const defaults = {
@@ -13,28 +14,48 @@ const defaults = {
   timeoutMs: 30000, settleMs: 3000, waitUntil: "domcontentloaded",
   output: resolve("bench-results/core-real-world-100"),
   saveHtml: false, allowFailures: false, site: null, logLevel: "warn", sampleOnTimeout: false,
+  lane: "legacy", repeat: 1, limit: null, waitMs: 0, sampleMs: 100,
 };
-const usage = "Usage: node bench/suites/real-sites-core.mjs [--site-file PATH] [--site ID] [--koko-bin PATH] [--timeout-ms N] [--settle-ms N] [--wait-until domcontentloaded|load] [--output DIR] [--save-html] [--log-level warn|info|debug] [--sample-on-timeout] [--allow-failures]";
+const usage = "Usage: node bench/suites/real-sites-core.mjs [--lane legacy|discovery|performance] [--site-file PATH] [--site ID] [--repeat N] [--limit N] [--wait-ms N] [--sample-ms N] [--koko-bin PATH] [--timeout-ms N] [--settle-ms N] [--wait-until domcontentloaded|load] [--output DIR] [--save-html] [--log-level warn|info|debug] [--sample-on-timeout] [--allow-failures]";
 export function parseOptions(args) {
   const options = {...defaults};
+  const explicit = new Set();
   for (let i = 0; i < args.length; i++) {
     const key = args[i];
+    explicit.add(key);
     if (key === "--save-html") { options.saveHtml = true; continue; }
     if (key === "--sample-on-timeout") { options.sampleOnTimeout = true; continue; }
     if (key === "--allow-failures") { options.allowFailures = true; continue; }
-    const field = {"--site-file":"siteFile","--site":"site","--koko-bin":"kokoBin","--timeout-ms":"timeoutMs","--settle-ms":"settleMs","--wait-until":"waitUntil","--output":"output","--log-level":"logLevel"}[key];
+    const field = {"--site-file":"siteFile","--site":"site","--koko-bin":"kokoBin","--timeout-ms":"timeoutMs","--settle-ms":"settleMs","--wait-until":"waitUntil","--output":"output","--log-level":"logLevel","--lane":"lane","--repeat":"repeat","--limit":"limit","--wait-ms":"waitMs","--sample-ms":"sampleMs"}[key];
     if (!field) throw new Error("Unknown option: " + key);
     const value = args[++i];
     if (!value || value.startsWith("--")) throw new Error("Missing value: " + key);
-    if (field === "timeoutMs" || field === "settleMs") {
+    if (["timeoutMs","settleMs","waitMs","repeat","limit","sampleMs"].includes(field)) {
       const number = Number(value);
-      if (!Number.isSafeInteger(number) || number < (field === "timeoutMs" ? 1 : 0) || number > 300000) throw new Error("Invalid " + key);
+      const min = field === "sampleMs" ? 50 : ["settleMs","waitMs"].includes(field) ? 0 : 1;
+      const max = field === "repeat" ? 30 : field === "limit" ? 10000 : 300000;
+      if (!Number.isSafeInteger(number) || number < min || number > max) throw new Error("Invalid " + key);
       options[field] = number;
     } else if (["siteFile","kokoBin","output"].includes(field)) options[field] = resolve(value);
     else options[field] = value;
   }
   if (!["domcontentloaded","load"].includes(options.waitUntil)) throw new Error("Invalid --wait-until");
   if (!["warn","info","debug"].includes(options.logLevel)) throw new Error("Invalid --log-level");
+  if (!["legacy","discovery","performance"].includes(options.lane)) throw new Error("Invalid --lane");
+  if (options.lane !== "legacy") {
+    if (!explicit.has("--wait-ms")) options.waitMs = options.timeoutMs;
+    if (!explicit.has("--settle-ms")) options.settleMs = 500;
+    if (!explicit.has("--log-level")) options.logLevel = "info";
+    if (!explicit.has("--sample-ms")) options.sampleMs = 250;
+    if (options.waitMs <= 0 || options.waitMs > options.timeoutMs) throw new Error("Lifecycle budget must be positive and <= timeout");
+    if (options.logLevel === "warn") throw new Error("Discovery/performance requires info or debug lifecycle logs");
+    if (options.lane === "performance") {
+      if (!explicit.has("--site-file") && !options.site) throw new Error("Performance lane requires an explicitly selected corpus (--site-file or --site)");
+      if (!explicit.has("--repeat")) options.repeat = 3;
+      if (options.repeat < 3) throw new Error("Performance lane requires at least 3 repetitions");
+      if (options.logLevel !== "info" || options.sampleOnTimeout) throw new Error("Performance lane requires info logs without timeout stack sampling; use discovery for diagnostics");
+    }
+  }
   return options;
 }
 
@@ -54,8 +75,8 @@ export function validateSites(input) {
 
 export function classifyFailure(error) {
   const message = String(error?.message ?? error);
+  if (["SIGSEGV","SIGABRT","SIGBUS","SIGILL"].includes(error?.signal) || inspectDiagnostics(error?.diagnostic).nativeCrashHint) return "CRASH";
   if (/timed out|HostTerminationRequested/i.test(message + " " + (error?.diagnostic ?? ""))) return "TIMEOUT";
-  if (error?.signal === "SIGSEGV" || error?.signal === "SIGABRT" || error?.signal === "SIGBUS" || error?.signal === "SIGILL") return "CRASH";
   if (error?.signal || (error?.exitCode != null && error.exitCode !== 0)) return "PROCESS_EXIT";
   if (/incomplete HTML/i.test(message)) return "INCOMPLETE_HTML";
   return "ERROR";
@@ -80,14 +101,15 @@ export async function runSites(options, runtime, sites, emit) {
   const records = [];
   await runtime.launch();
   try {
+    for (let iteration = 1; iteration <= options.repeat; iteration++) {
     for (const site of sites) {
       const startedAt = new Date().toISOString();
       const started = performance.now();
       let session, diagnostic = "", html = "";
-      const row = {...site,startedAt,status:"ERROR",metrics:{}};
+      const row = {...site,iteration,startedAt,status:"ERROR",metrics:{}};
       try {
         session = await runtime.newSession();
-        const nav = await session.navigate(site.url, {waitUntil:options.waitUntil,timeoutMs:options.timeoutMs,settleMs:options.settleMs});
+        const nav = await session.navigate(site.url, {waitUntil:options.waitUntil,timeoutMs:options.timeoutMs,settleMs:options.settleMs,waitMs:options.waitMs});
         const state = await session.evaluate(); // reads serialized HTML locally; no JS/CDP command
         diagnostic = nav.diagnostic ?? "";
         html = state.html;
@@ -118,9 +140,12 @@ export async function runSites(options, runtime, sites, emit) {
       row.wallMs = Math.round(performance.now() - started);
       // Log hints are not a complete JS exception census.
       row.diagnosticBytes = Buffer.byteLength(diagnostic);
-      row.jsErrorHint = /JsException|uncaught|TypeError:|ReferenceError:|SyntaxError:/i.test(diagnostic);
+      const diagnostics = inspectDiagnostics(diagnostic);
+      Object.assign(row,diagnostics,{httpStatus:row.httpStatus ?? diagnostics.httpStatus});
+      row.corpusGroup = classifyCorpusRow(row);
       await emit(row, {diagnostic, html});
       records.push(row);
+    }
     }
   } finally { await runtime.close(); }
   return records;
@@ -131,7 +156,8 @@ async function main() {
   if (args.includes("--help")) { console.log(usage); return; }
   const options = parseOptions(args);
   const catalog = validateSites(JSON.parse(await readFile(options.siteFile,"utf8")));
-  const sites = options.site ? catalog.filter(s=>s.id===options.site) : catalog;
+  const selected = options.site ? catalog.filter(s=>s.id===options.site) : catalog;
+  const sites = options.limit == null ? selected : selected.slice(0,options.limit);
   if (!sites.length) throw new Error("Unknown site ID: " + options.site);
   const hash = createHash("sha256");
   for await (const chunk of createReadStream(options.kokoBin)) hash.update(chunk);
@@ -141,30 +167,44 @@ async function main() {
   const runDir = await import("node:fs/promises").then(fs => fs.mkdtemp(join(options.output,"run-")));
   await mkdir(join(runDir,"logs"));
   if (options.saveHtml) await mkdir(join(runDir,"html"));
-  const metadata = {schemaVersion:1,mode:"direct-core",binarySha256,options,requested:sites.length,
+  const metadata = {schemaVersion:2,mode:"direct-core",binarySha256,options,requested:sites.length,requestedAttempts:sites.length*options.repeat,
     startedAt:new Date().toISOString(),limitations:[
       "Native fetch and serialized HTML, no CDP or Chromium.",
       "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
       "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
-      "Adapter adds settle time and termination grace to the configured timeout."
+      "Adapter adds settle time and termination grace to the configured timeout.",
+      "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+      "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
     ]};
   await writeFile(join(runDir,"metadata.json"),JSON.stringify(metadata,null,2)+"\n");
   const runtime = new KokoCoreAdapter({...options,projectRoot});
-  console.log("Direct core: "+sites.length+" sites; output: "+runDir);
+  console.log("Direct core "+options.lane+": "+sites.length+" sites x "+options.repeat+"; output: "+runDir);
   const records = await runSites(options,runtime,sites,async (row,evidence)=>{
-    row.logFile = "logs/"+row.id+".log";
+    const stem = options.repeat === 1 ? row.id : row.id+"-"+row.iteration;
+    row.logFile = "logs/"+stem+".log";
     await writeFile(join(runDir,row.logFile),evidence.diagnostic);
     if (options.saveHtml && evidence.html) {
-      row.htmlFile = "html/"+row.id+".html";
+      row.htmlFile = "html/"+stem+".html";
       await writeFile(join(runDir,row.htmlFile),evidence.html);
     }
     await appendFile(join(runDir,"results.jsonl"),JSON.stringify(row)+"\n");
     console.log("  "+row.id+" koko-core: "+row.status+" ("+row.wallMs+" ms)"+(row.error?" "+row.error:""));
   });
   const summary = summarize(records);
-  await writeFile(join(runDir,"report.json"),JSON.stringify({...metadata,completedAt:new Date().toISOString(),summary,records},null,2)+"\n");
-  console.log(JSON.stringify(summary,null,2));
-  if (!options.allowFailures && records.some(r=>r.status!=="DOCUMENT_CAPTURED")) process.exitCode=1;
+  const corpus = buildCorpus(records, options.repeat);
+  for (const [file,items] of [
+    ["performance-candidates.json",corpus.performanceCandidates],
+    ["compatibility-backlog.json",corpus.compatibilityBacklog],
+    ["stability-corpus.json",corpus.stability],
+    ["needs-verification.json",corpus.needsVerification],
+  ]) await writeFile(join(runDir,file),JSON.stringify(items,null,2)+"\n");
+  await writeFile(join(runDir,"report.json"),JSON.stringify({...metadata,completedAt:new Date().toISOString(),summary,corpus,records},null,2)+"\n");
+  console.log(JSON.stringify({...summary,performance:corpus.performance,groups:{
+    performanceCandidates:corpus.performanceCandidates.length,compatibilityBacklog:corpus.compatibilityBacklog.length,
+    stability:corpus.stability.length,needsVerification:corpus.needsVerification.length
+  }},null,2));
+  if (!options.allowFailures && (records.some(r=>r.status!=="DOCUMENT_CAPTURED") ||
+      (options.lane === "performance" && corpus.performanceCandidates.length!==sites.length))) process.exitCode=1;
 }
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   main().catch(error=>{console.error("direct-core: "+error.message);process.exitCode=2;});

@@ -913,6 +913,27 @@ test "Runner: host termination ends a browser wait" {
     try runner.wait(.{ .ms = 60_000, .until = .done });
 }
 
+test "Runner: watchdog recovery preserves host cancellation" {
+    defer testing.reset();
+    const frame = try testing.pageTest("runner/runner1.html", .{});
+    defer frame._session.removePage();
+
+    const browser = frame._session.browser;
+    defer browser.clearHostTermination();
+
+    browser.env.terminate();
+    browser.resumeAfterScriptWatchdog();
+    try testing.expect(!browser.env.isExecutionTerminating());
+
+    browser.requestHostTermination();
+    browser.resumeAfterScriptWatchdog();
+    try testing.expect(browser.isHostTerminationRequested());
+    try testing.expect(browser.env.isExecutionTerminating());
+
+    var runner = try frame._session.runner(.{});
+    try testing.expectEqual(WaitOutcome.terminated, try runner.waitWithOutcome(.{ .ms = 60_000, .until = .done }));
+}
+
 test "Runner: done waits for deferred lazy image activation" {
     defer testing.reset();
     const frame = try testing.pageTest("regression/lazy_image_done_wait.html", .{ .wait_until_done = false });

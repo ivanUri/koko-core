@@ -90,6 +90,16 @@ pub fn isHostTerminationRequested(self: *const Browser) bool {
     return self.host_termination_requested.load(.acquire);
 }
 
+/// A script watchdog may recover its local V8 interrupt, but must not
+/// clear an operation-level host deadline. Recheck after cancellation to
+/// cover a concurrent request that arrived between the first check and
+/// CancelTerminateExecution. The CLI owns host termination until teardown.
+pub fn resumeAfterScriptWatchdog(self: *Browser) void {
+    if (self.isHostTerminationRequested()) return;
+    self.env.cancelTerminate();
+    if (self.isHostTerminationRequested()) self.env.terminate();
+}
+
 pub fn clearHostTermination(self: *Browser) void {
     self.env.cancelTerminate();
     self.host_termination_requested.store(false, .release);
@@ -156,6 +166,7 @@ pub fn runMicrotasks(self: *Browser) void {
 }
 
 pub fn runMacrotasks(self: *Browser) !void {
+    if (self.isHostTerminationRequested()) return;
     const env = &self.env;
 
     // HTML event loop: microtasks before macrotasks, then shared EventLoop.spin
@@ -169,8 +180,10 @@ pub fn runMacrotasks(self: *Browser) !void {
     // from the same queues and preserves fairness with HTTP/lifecycle work.
     var slices: u8 = 0;
     while (slices < 64) : (slices += 1) {
+        if (self.isHostTerminationRequested()) return;
         if (!try self.env.runOneMacrotaskRound()) break;
     }
+    if (self.isHostTerminationRequested()) return;
     env.pumpMessageLoop();
 
     // EventLoop.spin for the current frame is applied from Runner after

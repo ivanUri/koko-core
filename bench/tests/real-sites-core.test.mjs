@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { inspectDiagnostics, classifyCorpusRow, buildCorpus, percentile } from "../common/core-corpus.mjs";
 import { parseOptions, validateSites, classifyFailure, classifyDocument, summarize, runSites } from "../suites/real-sites-core.mjs";
 
 test("direct real-sites validates options and catalog", () => {
@@ -59,4 +60,46 @@ test("direct core identifies cancellation and suspicious page titles", () => {
   for (const title of ["Error Page | eBay","Unsupported client – Canva","Page not found"]) {
     assert.equal(classifyDocument({...base,title}),"ERROR_DOCUMENT");
   }
+});
+
+test("new lanes use bounded lifecycle waits and preserve legacy defaults", () => {
+  assert.equal(parseOptions([]).waitMs,0);
+  assert.equal(parseOptions([]).settleMs,3000);
+  const discovery = parseOptions(["--lane","discovery","--timeout-ms","10000"]);
+  assert.equal(discovery.waitMs,10000);
+  assert.equal(discovery.settleMs,500);
+  assert.equal(discovery.logLevel,"info");
+  assert.throws(()=>parseOptions(["--lane","discovery","--wait-ms","0"]));
+  assert.throws(()=>parseOptions(["--lane","discovery","--wait-ms","40000"]));
+  assert.throws(()=>parseOptions(["--lane","performance"]));
+  assert.throws(()=>parseOptions(["--lane","performance","--site","mdn","--repeat","1"]));
+  assert.equal(parseOptions(["--lane","performance","--site","mdn"]).repeat,3);
+});
+
+test("positive evidence required; crash classification wins over timeout", () => {
+  const clean = "\x1b[32mINFO app : fetch lifecycle outcome\x1b[0m\n      outcome = completed\n      until = domcontentloaded\nINFO app : challenge status\n      http_status = 200\n      blocking_confirmed = false\n";
+  const diagnostic = inspectDiagnostics(clean);
+  assert.equal(diagnostic.waitOutcome,"completed");
+  assert.equal(diagnostic.httpStatus,200);
+  const row = {id:"a",url:"https://example.org/",category:"test",status:"DOCUMENT_CAPTURED",title:"Example",...diagnostic};
+  assert.equal(classifyCorpusRow(row),"PERFORMANCE_CANDIDATE");
+  assert.equal(classifyCorpusRow({...row,httpStatus:null}),"NEEDS_VERIFICATION");
+  assert.equal(classifyCorpusRow({...row,waitOutcome:"budget_exhausted"}),"NEEDS_VERIFICATION");
+  assert.equal(classifyCorpusRow({...row,jsErrorHint:true}),"COMPATIBILITY_BACKLOG");
+  assert.equal(classifyCorpusRow({...row,blockingConfirmed:true}),"COMPATIBILITY_BACKLOG");
+  assert.equal(classifyFailure({message:"timed out",signal:"SIGABRT"}),"CRASH");
+  assert.equal(classifyCorpusRow({...row,nativeCrashHint:true}),"STABILITY");
+  assert.equal(inspectDiagnostics("WARN js : script eval watchdog terminate").jsErrorHint,true);
+});
+
+test("corpus excludes incomplete repetitions and never hides a failing attempt", () => {
+  const row={id:"a",url:"https://example.org/",category:"test",status:"DOCUMENT_CAPTURED",title:"Example",httpStatus:200,waitOutcome:"completed",metrics:{fetchProcessMs:100}};
+  const good=[1,2,3].map((iteration)=>({...row,iteration,metrics:{fetchProcessMs:iteration*100}}));
+  assert.equal(buildCorpus(good.slice(0,2),3).needsVerification.length,1);
+  assert.equal(buildCorpus(good,3).performanceCandidates.length,1);
+  assert.equal(buildCorpus(good,3).performance.latency.p95,300);
+  const mixed=[...good.slice(0,2),{...good[2],status:"TIMEOUT"}];
+  assert.equal(buildCorpus(mixed,3).stability.length,1);
+  assert.equal(buildCorpus(mixed,3).performance.latency.samples,0);
+  assert.equal(percentile([],0.95),null);
 });
