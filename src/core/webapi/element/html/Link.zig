@@ -110,7 +110,8 @@ pub fn setDisabled(self: *Link, disabled: bool, frame: *Frame) !void {
 }
 
 pub fn linkAddedCallback(self: *Link, frame: *Frame) !void {
-    if (self.getDisabled()) return;
+    const rel = self.getRel();
+    if (self.getDisabled() and hasRelToken(rel, "stylesheet")) return;
     return self.linkAddedEnabled(frame);
 }
 
@@ -652,9 +653,11 @@ pub const Build = struct {
         const self = element.as(Link);
         if (self._sheet) |sheet| {
             sheet.setDisabled(false, frame);
-        } else if (self.asNode().isConnected()) {
+        }
+        if (self.asNode().isConnected() and hasRelToken(self.getRel(), "stylesheet")) {
             // Attribute.List.delete invokes this callback before unlinking
-            // the content attribute. Explicitly bypass that stale value.
+            // the content attribute. Explicitly bypass that stale value, and
+            // re-evaluate the URL in case href changed while disabled.
             try self.linkAddedEnabled(frame);
         }
     }
