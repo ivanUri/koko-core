@@ -1783,8 +1783,8 @@ pub const Script = struct {
         defer {
             if (watchdog.stop()) {
                 self.manager.watchdog_terminated = true;
-                // Ensure isolate accepts subsequent lifecycle / CDP eval.
-                frame._page.session.browser.env.cancelTerminate();
+                // Recover only the local watchdog interrupt, not a durable host deadline.
+                frame._page.session.browser.resumeAfterScriptWatchdog();
             }
         }
 
