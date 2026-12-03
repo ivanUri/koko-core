@@ -593,3 +593,29 @@ separate acceptance gates. Add a reviewed policy group only after examining
 the owner type, native semantics and tests. Never generate stubs or change
 unrelated source. The long-term goal is a typed generator for selected APIs,
 not full WebIDL coverage.
+
+## Modular Web Engine migration (phase 5, first physical boundaries)
+
+Canonical sources:
+- `src/core/platform/RealmState.zig`, `EmulationState.zig`: leaf policies
+  and host configuration; the existing profile type import is permitted.
+- `src/core/modules/net/DataUrl.zig`, `ReferrerPolicy.zig`: resource
+  algorithms; reuse the same URL implementation.
+- `src/core/bindings/ApiRegistry.zig`: unchanged registration order and
+  implementation imports, moved from js. Legacy paths are forwarding exports,
+  not duplicate types or implementations.
+- DOM/HTML/CSS/events/layout remain in their current core paths; V8 bridge
+  implementation remains in js until native snapshot and lifecycle checks pass.
+
+`compatibility/inventory/engine-layers.json` assigns each canonical registry
+source to core or a module family. This is ownership policy, not a claim
+that all implementations are physically separated. Architecture audit reports
+all distinct registered source paths and rejects unclassified/ambiguous sources.
+The gate checks platform leaf dependencies and prevents new module code from
+importing the registry/public facade. Existing dependencies remain visible.
+No feature flags, extra binary, or changes to JS exposure are introduced.
+
+Do not bulk-move JsApi types: their qualified Zig names may participate in
+bridge lookup and snapshots. Move one implementation family only with native
+build, exposure, behavioral and performance evidence. The engine is not yet
+independently buildable.

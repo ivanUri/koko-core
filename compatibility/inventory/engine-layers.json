@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "description": "Ownership targets for registered native source files; not physical placement or runtime coverage. Exact files or explicit directory prefixes.",
+  "groups": [
+    {
+      "layer": "modules",
+      "family": "network",
+      "selectors": [
+        "src/core/webapi/net/",
+        "src/core/webapi/KeyValueList.zig",
+        "src/core/webapi/URL.zig",
+        "src/core/webapi/NetworkInformation.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "streams-encoding",
+      "selectors": [
+        "src/core/webapi/streams/",
+        "src/core/webapi/encoding/"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "storage",
+      "selectors": [
+        "src/core/webapi/storage/",
+        "src/core/webapi/idb.zig",
+        "src/core/webapi/cache_storage.zig",
+        "src/core/webapi/cookie_store.zig",
+        "src/core/webapi/StorageManager.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "crypto",
+      "selectors": [
+        "src/core/webapi/Crypto.zig",
+        "src/core/webapi/CryptoKey.zig",
+        "src/core/webapi/SubtleCrypto.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "workers-messaging",
+      "selectors": [
+        "src/core/webapi/Worker.zig",
+        "src/core/webapi/DedicatedWorkerGlobalScope.zig",
+        "src/core/webapi/SharedWorkerGlobalScope.zig",
+        "src/core/webapi/WorkerGlobalScope.zig",
+        "src/core/webapi/WorkerLocation.zig",
+        "src/core/webapi/WorkerNavigator.zig",
+        "src/core/webapi/shared_worker.zig",
+        "src/core/webapi/broadcast_channel.zig",
+        "src/core/webapi/MessageChannel.zig",
+        "src/core/webapi/MessagePort.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "graphics",
+      "selectors": [
+        "src/core/webapi/canvas/",
+        "src/core/webapi/ImageData.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "media",
+      "selectors": [
+        "src/core/webapi/audio/",
+        "src/core/webapi/media/",
+        "src/core/webapi/speech/",
+        "src/core/webapi/MediaCapabilities.zig",
+        "src/core/webapi/rtc_bindings.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "host-capabilities",
+      "selectors": [
+        "src/core/webapi/BatteryManager.zig",
+        "src/core/webapi/Permissions.zig",
+        "src/core/webapi/credentials_api.zig",
+        "src/core/webapi/dom_notification.zig",
+        "src/core/webapi/navigator_extras.zig",
+        "src/core/webapi/ModelContext.zig",
+        "src/core/webapi/Chrome.zig",
+        "src/core/webapi/PluginArray.zig",
+        "src/core/webapi/window_stubs.zig"
+      ]
+    },
+    {
+      "layer": "modules",
+      "family": "file",
+      "selectors": [
+        "src/core/webapi/Blob.zig",
+        "src/core/webapi/File.zig",
+        "src/core/webapi/FileList.zig",
+        "src/core/webapi/FileReader.zig"
+      ]
+    },
+    {
+      "layer": "core",
+      "family": "document-and-execution",
+      "selectors": [
+        "src/core/dom/",
+        "src/core/webapi/cdata/",
+        "src/core/webapi/css/",
+        "src/core/webapi/element/",
+        "src/core/webapi/event/",
+        "src/core/webapi/animation/",
+        "src/core/webapi/navigation/",
+        "src/core/webapi/AbortController.zig",
+        "src/core/webapi/AbortSignal.zig",
+        "src/core/webapi/AbstractRange.zig",
+        "src/core/webapi/CData.zig",
+        "src/core/webapi/CSS.zig",
+        "src/core/webapi/Console.zig",
+        "src/core/webapi/CustomElementRegistry.zig",
+        "src/core/webapi/DataTransfer.zig",
+        "src/core/webapi/Event.zig",
+        "src/core/webapi/EventCounts.zig",
+        "src/core/webapi/EventTarget.zig",
+        "src/core/webapi/HTMLDocument.zig",
+        "src/core/webapi/History.zig",
+        "src/core/webapi/IdleDeadline.zig",
+        "src/core/webapi/IntersectionObserver.zig",
+        "src/core/webapi/Location.zig",
+        "src/core/webapi/MutationObserver.zig",
+        "src/core/webapi/Navigator.zig",
+        "src/core/webapi/NavigatorUAData.zig",
+        "src/core/webapi/Performance.zig",
+        "src/core/webapi/PerformanceObserver.zig",
+        "src/core/webapi/Range.zig",
+        "src/core/webapi/ResizeObserver.zig",
+        "src/core/webapi/Screen.zig",
+        "src/core/webapi/Selection.zig",
+        "src/core/webapi/ShadowRoot.zig",
+        "src/core/webapi/StaticRange.zig",
+        "src/core/webapi/VisualViewport.zig",
+        "src/core/webapi/Window.zig",
+        "src/core/webapi/XMLDocument.zig",
+        "src/core/webapi/XMLSerializer.zig",
+        "src/core/webapi/XPathEvaluator.zig",
+        "src/core/webapi/XPathExpression.zig",
+        "src/core/webapi/XPathResult.zig",
+        "src/core/webapi/collections.zig",
+        "src/core/webapi/scheduler_api.zig",
+        "src/core/webapi/task_scheduling.zig",
+        "src/core/webapi/trusted_types.zig"
+      ]
+    }
+  ]
+}

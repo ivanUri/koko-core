@@ -4,6 +4,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { scanZigImports } from "../compatibility/inventory/koko-api-inventory.mjs";
+import { classifyRegistrationSources } from "../compatibility/inventory/engine-layers.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 export function layer(file) {
@@ -77,8 +78,12 @@ async function main() {
     layerEdges[name] = (layerEdges[name] || 0) + 1;
   }
   const frameConsumers = [...new Set(edges.filter(edge => edge.target === "src/core/browser/Frame.zig").map(edge => edge.file))].sort();
-  const report = { schemaVersion: 1, kind: "static-literal-import-audit", base, files: files.length,
-    imports: edges.length, layerEdges, frameConsumers, violations, regressions, edges };
+  const registry = "src/core/bindings/ApiRegistry.zig";
+  const policy = JSON.parse(await fs.readFile(path.join(root, "compatibility/inventory/engine-layers.json"), "utf8"));
+  const registration = classifyRegistrationSources(edges.filter(e => e.file === registry).map(e => e.target), policy);
+  if (!registration.entries.length) throw new Error("Canonical API registry has no source imports");
+  const report = { schemaVersion: 2, kind: "static-literal-import-audit", base, files: files.length,
+    imports: edges.length, layerEdges, frameConsumers, violations, regressions, registration, edges };
   const output = path.join(root, "coverage-results", "architecture", "report.json");
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, JSON.stringify(report, null, 2) + "\n");
@@ -86,7 +91,9 @@ async function main() {
   console.log("[architecture] " + violations.length + " boundary violations; " + (base ? regressions.length + " new against " + base : "audit only"));
   for (const edge of regressions) console.error(edge.rule + ": " + edge.file + " -> " + edge.target);
   console.log("[architecture] " + output);
-  if (regressions.length) process.exitCode = 1;
+  for (const entry of registration.unresolved) console.error("registration-" + entry.status + ": " + entry.file);
+  console.log("[architecture] " + registration.entries.length + " distinct registration sources; " + registration.unresolved.length + " unresolved ownership");
+  if (regressions.length || registration.unresolved.length) process.exitCode = 1;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {

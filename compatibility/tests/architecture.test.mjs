@@ -31,3 +31,17 @@ test("new platform and module boundaries prevent reverse dependencies", () => {
   assert.equal(module.find(e => e.target.endsWith("ApiRegistry.zig")).rule, "no-module-to-registry");
   assert.equal(module.find(e => e.target.endsWith("URL.zig")).rule, null);
 });
+
+test("API ownership classification is exhaustive and rejects ambiguous matches", async () => {
+  const { classifyRegistrationSources } = await import("../inventory/engine-layers.mjs");
+  const policy = { schemaVersion: 1, groups: [
+    { layer: "core", family: "dom", selectors: ["src/core/dom/"] },
+    { layer: "modules", family: "network", selectors: ["src/core/webapi/net/"] },
+  ] };
+  const files = ["src/core/dom/Node.zig", "src/core/webapi/net/Headers.zig", "src/core/webapi/new.zig"];
+  const result = classifyRegistrationSources(files, policy);
+  assert.equal(result.entries.length, 3);
+  assert.equal(result.unresolved[0].status, "unclassified");
+  policy.groups[1].selectors.push("src/core/dom/Node.zig");
+  assert.equal(classifyRegistrationSources(files, policy).unresolved[0].status, "ambiguous");
+});
