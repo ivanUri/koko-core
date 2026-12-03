@@ -36,6 +36,7 @@ const Build = blk: {
 pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const engine_only = b.option(bool, "engine-only", "Build the Zig engine embedder module without CLI targets") orelse false;
     const dev = b.option(bool, "dev", "Reuse release native dependencies while developing Zig Core") orelse false;
     const explicit_deps_optimize = b.option(std.lang.Optimize, "deps-optimize", "Optimization mode for V8 and native libraries (defaults to Core mode)");
     const persistent_cargo = b.option(bool, "persistent-cargo", "Reuse a persistent Cargo target directory (requires Node.js)") orelse dev;
@@ -102,8 +103,8 @@ pub fn build(b: *Build) !void {
     }
 
     const koko_module = blk: {
-        const mod = b.addModule("koko", .{
-            .root_source_file = b.path("src/koko.zig"),
+        const mod = b.addModule(if (engine_only) "koko_engine" else "koko", .{
+            .root_source_file = b.path(if (engine_only) "src/engine.zig" else "src/koko.zig"),
             .target = target,
             .optimize = optimize,
             .link_libc = true,
@@ -111,7 +112,7 @@ pub fn build(b: *Build) !void {
             .sanitize_c = enable_csan,
             .sanitize_thread = enable_tsan,
         });
-        mod.addImport("koko", mod); // allow circular "koko" import
+        if (!engine_only) mod.addImport("koko", mod); // legacy umbrella import only
         mod.addImport("build_config", opts.createModule());
 
         // Format check
@@ -157,6 +158,34 @@ pub fn build(b: *Build) !void {
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
     linkStbImageWrite(b, koko_module);
     try addCImportModules(b, koko_module, target, optimize);
+
+    if (engine_only) {
+        const smoke = b.addExecutable(.{
+            .name = "koko-engine-smoke",
+            .use_llvm = true,
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("src/embedding/smoke.zig"),
+                .target = target,
+                .optimize = optimize,
+                .strip = strip_binaries,
+                .sanitize_c = enable_csan,
+                .sanitize_thread = enable_tsan,
+                .imports = &.{
+                    .{ .name = "koko_engine", .module = koko_module },
+                },
+            }),
+        });
+        const install_smoke = b.addInstallArtifact(smoke, .{});
+        b.getInstallStep().dependOn(&install_smoke.step);
+        const engine_build = b.step("engine-build", "Compile and link the independent Zig embedder consumer");
+        engine_build.dependOn(&install_smoke.step);
+        const run = b.addSystemCommand(&.{"node"});
+        run.addFileArg(b.path("scripts/engine-smoke.mjs"));
+        run.addFileArg(smoke.getEmittedBin());
+        const engine_test = b.step("engine-smoke", "Exercise the embedded engine against a local HTTP fixture");
+        engine_test.dependOn(&run.step);
+        return;
+    }
 
     // Check compilation
     const check = b.step("check", "Check if koko compiles");

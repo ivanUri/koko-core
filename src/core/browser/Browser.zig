@@ -137,6 +137,7 @@ pub fn newSession(self: *Browser, notification: *Notification) !*Session {
     self.closeSession();
     self.session = @as(Session, undefined);
     const session = &self.session.?;
+    errdefer self.session = null;
     try Session.init(session, self, notification);
     self.http_client.session = session;
     return session;

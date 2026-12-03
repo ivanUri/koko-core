@@ -15,7 +15,7 @@ const std = @import("std");
 
 const FingerprintProfile = @import("../profile/types.zig");
 const NavigatorUAData = @import("NavigatorUAData.zig");
-const EmulationState = @import("../../protocols/cdp/EmulationState.zig");
+const EmulationState = @import("../platform/EmulationState.zig");
 
 const NavigatorState = @This();
 

@@ -14,7 +14,7 @@ const modeArg=args[0]?.startsWith('--mode=')?args.shift().slice(7):'release';
 const mode=modeArg;
 if(!['debug','release'].includes(mode)) throw Error('mode must be debug or release');
 const step=args.shift()||'dev';
-if(!['verify','dev','check','test','run','benchmark','install','deps'].includes(step)) throw Error('unsupported step: '+step);
+if(!['verify','dev','check','test','run','benchmark','install','deps','engine-build','engine-smoke'].includes(step)) throw Error('unsupported step: '+step);
 const split=args.indexOf('--');
 const buildArgs=split===-1?args:args.slice(0,split);
 if(buildArgs.some(x=>/^(-D(?:target|cpu|dynamic-linker|optimize|deps-optimize|dev|prebuilt_v8_path|snapshot_path|strict-prebuilt-v8|v8_enable_pointer_compression|v8_missing_shims|asan|tsan|csan)(?:=|$)|-f(?:no-)?incremental)/.test(x))) throw Error('prebuilt profile flags are managed by this command; use source build for custom targets, snapshots, sanitizers or incremental mode');
@@ -65,6 +65,7 @@ if(existsSync(cache)) {
 console.error('[koko-v8] verified '+archive);
 if(step==='verify') process.exit(0);
 const opt=mode==='debug'?'debug':'fast';
-const result=spawnSync(zig,['build',step,'-Doptimize=debug','-Ddeps-optimize='+opt,'-Ddev=true','-Dprebuilt_v8_path='+archive,'-Dstrict-prebuilt-v8=true','-Dv8_enable_pointer_compression=true','-Dv8_missing_shims=false','-fno-incremental',...args],{cwd:root,stdio:'inherit'});
+const engineArgs=step==='engine-build'||step==='engine-smoke'?['-Dengine-only=true']:[];
+const result=spawnSync(zig,['build',step,...engineArgs,'-Doptimize=debug','-Ddeps-optimize='+opt,'-Ddev=true','-Dprebuilt_v8_path='+archive,'-Dstrict-prebuilt-v8=true','-Dv8_enable_pointer_compression=true','-Dv8_missing_shims=false','-fno-incremental',...args],{cwd:root,stdio:'inherit'});
 if(result.error) throw result.error;
 process.exitCode=result.status??1;

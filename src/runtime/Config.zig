@@ -25,7 +25,6 @@ const builtin = @import("builtin");
 const cli = @import("../support/cli.zig");
 const dump = @import("../core/browser/dump.zig");
 
-const mcp = @import("../protocols/mcp.zig");
 const Storage = @import("storage/Storage.zig");
 const WebBotAuthConfig = @import("network/WebBotAuth.zig").Config;
 const ProxyPool = @import("network/ProxyPool.zig");
