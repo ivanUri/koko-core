@@ -357,31 +357,36 @@ const StreamConsumer = struct {
     chunks: std.ArrayList([]const u8),
     resolver: js.PromiseResolver.Global,
     mode: Mode,
+    content_type: []const u8,
 
     const Mode = enum {
         array_buffer,
         text,
         json,
+        bytes,
+        blob,
     };
 
     fn start(stream: *ReadableStream, exec: *const Execution) !js.Promise {
-        return startWithMode(stream, exec, .array_buffer);
+        return startWithMode(stream, exec, .array_buffer, "");
     }
 
     fn startText(stream: *ReadableStream, exec: *const Execution) !js.Promise {
-        return startWithMode(stream, exec, .text);
+        return startWithMode(stream, exec, .text, "");
     }
 
     fn startJson(stream: *ReadableStream, exec: *const Execution) !js.Promise {
-        return startWithMode(stream, exec, .json);
+        return startWithMode(stream, exec, .json, "");
     }
 
-    fn startWithMode(stream: *ReadableStream, exec: *const Execution, mode: Mode) !js.Promise {
+    fn startWithMode(stream: *ReadableStream, exec: *const Execution, mode: Mode, content_type: []const u8) !js.Promise {
         const local = exec.context.local.?;
         var resolver = local.createPromiseResolver();
         const promise = resolver.promise();
 
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
         const reader = try stream.getReader(exec);
+        errdefer reader.releaseLock();
 
         const state = try exec.arena.create(StreamConsumer);
         state.* = .{
@@ -392,6 +397,7 @@ const StreamConsumer = struct {
             .arena = exec.arena,
             .resolver = try resolver.persist(),
             .mode = mode,
+            .content_type = try exec.arena.dupe(u8, content_type),
         };
 
         try state.pumpRead();
@@ -446,6 +452,11 @@ const StreamConsumer = struct {
             switch (self.mode) {
                 .array_buffer => local.toLocal(self.resolver).resolve("arrayBuffer complete", js.ArrayBuffer{ .values = result }),
                 .text => local.toLocal(self.resolver).resolve("text complete", stripBom(result)),
+                .bytes => local.toLocal(self.resolver).resolve("bytes complete", js.TypedArray(u8){ .values = result }),
+                .blob => {
+                    const value = try Blob.initFromBytes(result, self.content_type, true, exec.context.page);
+                    local.toLocal(self.resolver).resolve("blob complete", value);
+                },
                 .json => {
                     const value = local.parseJSON(result) catch {
                         local.toLocal(self.resolver).rejectError("json parse", .{ .syntax_error = "failed to parse" });
@@ -517,7 +528,12 @@ pub fn blob(self: *Response, exec: *const Execution) !js.Promise {
             const b = try Blob.initFromBytes("", content_type, true, exec.context.page);
             return local.resolvePromise(b);
         },
-        .stream => return local.rejectPromise(.{ .type_error = "Cannot read blob from stream body" }),
+        .stream => |stream| {
+            if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+            const content_type = try self._headers.get("content-type", exec) orelse "";
+            self._body_used = true;
+            return StreamConsumer.startWithMode(stream, exec, .blob, content_type);
+        },
     };
     self._body_used = true;
     const content_type = try self._headers.get("content-type", exec) orelse "";
@@ -536,7 +552,11 @@ pub fn bytes(self: *Response, exec: *const Execution) !js.Promise {
             break :blk b;
         },
         .empty => "",
-        .stream => return local.rejectPromise(.{ .type_error = "Cannot read bytes from stream body" }),
+        .stream => |stream| {
+            if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+            self._body_used = true;
+            return StreamConsumer.startWithMode(stream, exec, .bytes, "");
+        },
     };
     return local.resolvePromise(js.TypedArray(u8){ .values = body });
 }

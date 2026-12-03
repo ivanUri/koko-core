@@ -86,6 +86,10 @@ pub fn init(input: Input, options: ?InitOpts, exec: *const Execution) !js.Promis
         return handleBlobUrl(request, resolver, exec);
     }
 
+    if (std.mem.startsWith(u8, request._url, "data:")) {
+        return handleDataUrl(request, resolver, exec);
+    }
+
     if (request._mode == .@"same-origin" and !exec.isSameOrigin(request._url)) {
         resolver.rejectError("fetch same-origin", .{ .type_error = "Failed to fetch" });
         return resolver.promise();
@@ -541,6 +545,46 @@ fn releasePreflightMainHeaders(pctx: *PreflightCtx) void {
     if (!pctx.main_headers_owned) return;
     pctx.main_headers_owned = false;
     pctx.main_headers.deinit();
+}
+
+// data: resources are decoded locally rather than sent through libcurl.
+fn handleDataUrl(request: *Request, resolver: js.PromiseResolver, exec: *const Execution) !js.Promise {
+    const DataUrl = @import("../../browser/DataUrl.zig");
+    const url = request._url;
+    const without_fragment = url[0 .. std.mem.indexOfScalar(u8, url, '#') orelse url.len];
+    const comma = std.mem.indexOfScalarPos(u8, without_fragment, 5, ',') orelse {
+        resolver.rejectError("fetch data URL", .{ .type_error = "Invalid data URL" });
+        return resolver.promise();
+    };
+    const response = try Response.init(null, .{ .status = 200, .statusText = "OK" }, exec);
+    errdefer response.deinit(exec.context.page);
+    const arena = response._arena;
+    const body = DataUrl.decodeBody(arena, without_fragment) catch |err| switch (err) {
+        error.InvalidDataUrl => {
+            response.deinit(exec.context.page);
+            resolver.rejectError("fetch data URL", .{ .type_error = "Invalid data URL" });
+            return resolver.promise();
+        },
+        else => return err,
+    };
+
+    var mime = std.mem.trim(u8, without_fragment[5..comma], " \t\r\n");
+    if (std.mem.lastIndexOfScalar(u8, mime, ';')) |semi| {
+        if (std.ascii.eqlIgnoreCase(std.mem.trim(u8, mime[semi + 1 ..], " \t\r\n"), "base64")) {
+            mime = std.mem.trimEnd(u8, mime[0..semi], " \t\r\n");
+        }
+    }
+    if (mime.len > 0 and mime[0] == ';') mime = try std.fmt.allocPrint(arena, "text/plain{s}", .{mime});
+    if (mime.len == 0 or std.mem.indexOfScalar(u8, mime, '/') == null) mime = "text/plain;charset=US-ASCII";
+
+    response._body = .{ .bytes = body };
+    response._url = try std.fmt.allocPrintSentinel(arena, "{s}", .{without_fragment}, 0);
+    response._type = .basic;
+    response._network_response = true;
+    try response._headers.appendResponse("Content-Type", mime, exec);
+    const js_val = try exec.context.local.?.zigValueToJs(response, .{});
+    resolver.resolve("fetch data URL done", js_val);
+    return resolver.promise();
 }
 
 fn handleBlobUrl(request: *Request, resolver: js.PromiseResolver, exec: *const Execution) !js.Promise {

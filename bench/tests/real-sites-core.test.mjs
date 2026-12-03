@@ -47,3 +47,16 @@ test("a timeout does not prevent the next independent session", async () => {
   assert.equal(emitted[0].evidence.diagnostic,"timeout evidence");
   assert.deepEqual(summarize(records),{total:2,documentCaptured:1,byStatus:{TIMEOUT:1,DOCUMENT_CAPTURED:1}});
 });
+
+test("direct core identifies cancellation and suspicious page titles", () => {
+  assert.equal(parseOptions(["--sample-on-timeout","--log-level","debug"]).sampleOnTimeout,true);
+  assert.throws(()=>parseOptions(["--log-level","invalid"]));
+  assert.equal(classifyFailure({message:"exited",exitCode:1,diagnostic:"err = HostTerminationRequested"}),"TIMEOUT");
+  const base = {html:"<html><body>example</body></html>",textChars:100,elementCount:6};
+  for (const title of ["Just a moment...","Checking your browser before accessing example.com","Let's confirm you are human"]) {
+    assert.equal(classifyDocument({...base,title}),"CHALLENGE_SUSPECTED");
+  }
+  for (const title of ["Error Page | eBay","Unsupported client – Canva","Page not found"]) {
+    assert.equal(classifyDocument({...base,title}),"ERROR_DOCUMENT");
+  }
+});
