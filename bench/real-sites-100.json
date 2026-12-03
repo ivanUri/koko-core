@@ -1,0 +1,502 @@
+[
+  {
+    "id": "mdn",
+    "url": "https://developer.mozilla.org/en-US/",
+    "category": "documentation"
+  },
+  {
+    "id": "bbc",
+    "url": "https://www.bbc.com/news",
+    "category": "news"
+  },
+  {
+    "id": "amazon",
+    "url": "https://www.amazon.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "hacker-news",
+    "url": "https://news.ycombinator.com/",
+    "category": "community"
+  },
+  {
+    "id": "notion",
+    "url": "https://www.notion.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "react",
+    "url": "https://react.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "google",
+    "url": "https://www.google.com/search?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "youtube",
+    "url": "https://www.youtube.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "vnexpress",
+    "url": "https://vnexpress.net/",
+    "category": "vietnam"
+  },
+  {
+    "id": "github",
+    "url": "https://github.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "python",
+    "url": "https://docs.python.org/3/",
+    "category": "documentation"
+  },
+  {
+    "id": "reuters",
+    "url": "https://www.reuters.com/",
+    "category": "news"
+  },
+  {
+    "id": "ebay",
+    "url": "https://www.ebay.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "reddit",
+    "url": "https://www.reddit.com/",
+    "category": "community"
+  },
+  {
+    "id": "figma",
+    "url": "https://www.figma.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "nextjs",
+    "url": "https://nextjs.org/docs",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "bing",
+    "url": "https://www.bing.com/search?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "vimeo",
+    "url": "https://vimeo.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "dantri",
+    "url": "https://dantri.com.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "gitlab",
+    "url": "https://gitlab.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "nodejs",
+    "url": "https://nodejs.org/en/learn",
+    "category": "documentation"
+  },
+  {
+    "id": "cnn",
+    "url": "https://edition.cnn.com/",
+    "category": "news"
+  },
+  {
+    "id": "walmart",
+    "url": "https://www.walmart.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "stackoverflow",
+    "url": "https://stackoverflow.com/questions",
+    "category": "community"
+  },
+  {
+    "id": "trello",
+    "url": "https://trello.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "vue",
+    "url": "https://vuejs.org/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "duckduckgo",
+    "url": "https://duckduckgo.com/?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "spotify",
+    "url": "https://open.spotify.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "tuoi-tre",
+    "url": "https://tuoitre.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "bitbucket",
+    "url": "https://bitbucket.org/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "rust",
+    "url": "https://doc.rust-lang.org/book/",
+    "category": "documentation"
+  },
+  {
+    "id": "guardian",
+    "url": "https://www.theguardian.com/international",
+    "category": "news"
+  },
+  {
+    "id": "etsy",
+    "url": "https://www.etsy.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "stackexchange",
+    "url": "https://stackexchange.com/",
+    "category": "community"
+  },
+  {
+    "id": "linear",
+    "url": "https://linear.app/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "angular",
+    "url": "https://angular.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_browser",
+    "category": "search-data"
+  },
+  {
+    "id": "soundcloud",
+    "url": "https://soundcloud.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "thanh-nien",
+    "url": "https://thanhnien.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "npm",
+    "url": "https://www.npmjs.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "zig",
+    "url": "https://ziglang.org/documentation/master/",
+    "category": "documentation"
+  },
+  {
+    "id": "nytimes",
+    "url": "https://www.nytimes.com/",
+    "category": "news"
+  },
+  {
+    "id": "aliexpress",
+    "url": "https://www.aliexpress.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "devto",
+    "url": "https://dev.to/",
+    "category": "community"
+  },
+  {
+    "id": "slack",
+    "url": "https://slack.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "svelte",
+    "url": "https://svelte.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "wikidata",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+    "category": "search-data"
+  },
+  {
+    "id": "twitch",
+    "url": "https://www.twitch.tv/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "vietnamnet",
+    "url": "https://vietnamnet.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "pypi",
+    "url": "https://pypi.org/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "go",
+    "url": "https://go.dev/doc/",
+    "category": "documentation"
+  },
+  {
+    "id": "aljazeera",
+    "url": "https://www.aljazeera.com/",
+    "category": "news"
+  },
+  {
+    "id": "ikea",
+    "url": "https://www.ikea.com/us/en/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "lobsters",
+    "url": "https://lobste.rs/",
+    "category": "community"
+  },
+  {
+    "id": "airtable",
+    "url": "https://www.airtable.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "nuxt",
+    "url": "https://nuxt.com/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "openstreetmap",
+    "url": "https://www.openstreetmap.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "imdb",
+    "url": "https://www.imdb.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "tiki",
+    "url": "https://tiki.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "crates",
+    "url": "https://crates.io/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "postgresql",
+    "url": "https://www.postgresql.org/docs/current/",
+    "category": "documentation"
+  },
+  {
+    "id": "apnews",
+    "url": "https://apnews.com/",
+    "category": "news"
+  },
+  {
+    "id": "bestbuy",
+    "url": "https://www.bestbuy.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "producthunt",
+    "url": "https://www.producthunt.com/",
+    "category": "community"
+  },
+  {
+    "id": "canva",
+    "url": "https://www.canva.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "astro",
+    "url": "https://astro.build/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "our-world-in-data",
+    "url": "https://ourworldindata.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "unsplash",
+    "url": "https://unsplash.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "shopee-vn",
+    "url": "https://shopee.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "huggingface",
+    "url": "https://huggingface.co/models",
+    "category": "developer-platform"
+  },
+  {
+    "id": "sqlite",
+    "url": "https://sqlite.org/docs.html",
+    "category": "documentation"
+  },
+  {
+    "id": "techcrunch",
+    "url": "https://techcrunch.com/",
+    "category": "news"
+  },
+  {
+    "id": "target",
+    "url": "https://www.target.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "medium",
+    "url": "https://medium.com/",
+    "category": "community"
+  },
+  {
+    "id": "miro",
+    "url": "https://miro.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "vite",
+    "url": "https://vite.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "worldbank",
+    "url": "https://data.worldbank.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "pexels",
+    "url": "https://www.pexels.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "thegioididong",
+    "url": "https://www.thegioididong.com/",
+    "category": "vietnam"
+  },
+  {
+    "id": "codepen",
+    "url": "https://codepen.io/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "kubernetes",
+    "url": "https://kubernetes.io/docs/home/",
+    "category": "documentation"
+  },
+  {
+    "id": "ars-technica",
+    "url": "https://arstechnica.com/",
+    "category": "news"
+  },
+  {
+    "id": "shopify",
+    "url": "https://www.shopify.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "mastodon",
+    "url": "https://mastodon.social/explore",
+    "category": "community"
+  },
+  {
+    "id": "dropbox",
+    "url": "https://www.dropbox.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "tailwind",
+    "url": "https://tailwindcss.com/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "arxiv",
+    "url": "https://arxiv.org/list/cs.AI/recent",
+    "category": "search-data"
+  },
+  {
+    "id": "giphy",
+    "url": "https://giphy.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "fptshop",
+    "url": "https://fptshop.com.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "stackblitz",
+    "url": "https://stackblitz.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "docker",
+    "url": "https://docs.docker.com/",
+    "category": "documentation"
+  },
+  {
+    "id": "the-verge",
+    "url": "https://www.theverge.com/",
+    "category": "news"
+  },
+  {
+    "id": "nike",
+    "url": "https://www.nike.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "bluesky",
+    "url": "https://bsky.app/",
+    "category": "community"
+  },
+  {
+    "id": "excalidraw",
+    "url": "https://excalidraw.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "lit",
+    "url": "https://lit.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "internet-archive",
+    "url": "https://archive.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "bandcamp",
+    "url": "https://bandcamp.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "dienmayxanh",
+    "url": "https://www.dienmayxanh.com/",
+    "category": "vietnam"
+  },
+  {
+    "id": "jsfiddle",
+    "url": "https://jsfiddle.net/",
+    "category": "developer-platform"
+  }
+]
