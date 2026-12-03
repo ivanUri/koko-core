@@ -12,16 +12,17 @@ const defaults = {
   siteFile: join(projectRoot, "bench/real-sites-100.json"),
   timeoutMs: 30000, settleMs: 3000, waitUntil: "domcontentloaded",
   output: resolve("bench-results/core-real-world-100"),
-  saveHtml: false, allowFailures: false, site: null,
+  saveHtml: false, allowFailures: false, site: null, logLevel: "warn", sampleOnTimeout: false,
 };
-const usage = "Usage: node bench/suites/real-sites-core.mjs [--site-file PATH] [--site ID] [--koko-bin PATH] [--timeout-ms N] [--settle-ms N] [--wait-until domcontentloaded|load] [--output DIR] [--save-html] [--allow-failures]";
+const usage = "Usage: node bench/suites/real-sites-core.mjs [--site-file PATH] [--site ID] [--koko-bin PATH] [--timeout-ms N] [--settle-ms N] [--wait-until domcontentloaded|load] [--output DIR] [--save-html] [--log-level warn|info|debug] [--sample-on-timeout] [--allow-failures]";
 export function parseOptions(args) {
   const options = {...defaults};
   for (let i = 0; i < args.length; i++) {
     const key = args[i];
     if (key === "--save-html") { options.saveHtml = true; continue; }
+    if (key === "--sample-on-timeout") { options.sampleOnTimeout = true; continue; }
     if (key === "--allow-failures") { options.allowFailures = true; continue; }
-    const field = {"--site-file":"siteFile","--site":"site","--koko-bin":"kokoBin","--timeout-ms":"timeoutMs","--settle-ms":"settleMs","--wait-until":"waitUntil","--output":"output"}[key];
+    const field = {"--site-file":"siteFile","--site":"site","--koko-bin":"kokoBin","--timeout-ms":"timeoutMs","--settle-ms":"settleMs","--wait-until":"waitUntil","--output":"output","--log-level":"logLevel"}[key];
     if (!field) throw new Error("Unknown option: " + key);
     const value = args[++i];
     if (!value || value.startsWith("--")) throw new Error("Missing value: " + key);
@@ -33,6 +34,7 @@ export function parseOptions(args) {
     else options[field] = value;
   }
   if (!["domcontentloaded","load"].includes(options.waitUntil)) throw new Error("Invalid --wait-until");
+  if (!["warn","info","debug"].includes(options.logLevel)) throw new Error("Invalid --log-level");
   return options;
 }
 
@@ -52,7 +54,7 @@ export function validateSites(input) {
 
 export function classifyFailure(error) {
   const message = String(error?.message ?? error);
-  if (/timed out/i.test(message)) return "TIMEOUT";
+  if (/timed out|HostTerminationRequested/i.test(message + " " + (error?.diagnostic ?? ""))) return "TIMEOUT";
   if (error?.signal === "SIGSEGV" || error?.signal === "SIGABRT" || error?.signal === "SIGBUS" || error?.signal === "SIGILL") return "CRASH";
   if (error?.signal || (error?.exitCode != null && error.exitCode !== 0)) return "PROCESS_EXIT";
   if (/incomplete HTML/i.test(message)) return "INCOMPLETE_HTML";
@@ -61,6 +63,9 @@ export function classifyFailure(error) {
 
 export function classifyDocument(state) {
   if (typeof state?.html !== "string" || !/<html\b/i.test(state.html) || !/<\/html\s*>/i.test(state.html)) return "INCOMPLETE_HTML";
+  const title = (state.title ?? "").trim();
+  if (/^(just a moment(?:\.{3}|…)?|checking your browser\b.*|let.s confirm you are human\b.*)$/i.test(title)) return "CHALLENGE_SUSPECTED";
+  if (/^(error page\b.*|unsupported client\b.*|page not found\b.*|access denied\b.*)$/i.test(title)) return "ERROR_DOCUMENT";
   if (state.textChars < 50 || state.elementCount < 5) return "LOW_CONTENT";
   return "DOCUMENT_CAPTURED";
 }
