@@ -49,6 +49,13 @@ window.testing = {
   eq(e.bubbles,true,"bubbles");
   eq(e.isTrusted,false,"synthetic event");
   eq(new AnimationEvent("animationstart").animationName,"","default name");
+  const container = document.createElement("div");
+  container.innerHTML = "<span>a</span><span>b</span><span>c</span>";
+  const it = container.querySelectorAll("span").values();
+  const found = it.find((node,index) => node.textContent === "b" && index === 1);
+  eq(found.textContent,"b","iterator find");
+  eq(it.next().value.textContent,"c","iterator find consumes matched entries");
+  eq(it.find(() => true),undefined,"exhausted iterator");
   document.body.id = "pass";
 })().catch(error => { document.body.textContent = String(error.stack || error); document.body.id = "fail"; });
 </script>
