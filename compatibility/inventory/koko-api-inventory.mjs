@@ -38,7 +38,7 @@ export async function scanKokoSource(repositoryRoot, options = {}) {
     const relative = toRepositoryPath(root, file);
     const parsed = parseZigFile(source, relative);
     parsedFiles.push({ file, relative, source, parsed });
-    if (relative.endsWith("src/core/js/bridge.zig")) {
+    if (relative.endsWith("src/core/js/bridge.zig") || relative.endsWith("src/core/js/ApiRegistry.zig")) {
       for (const [context, imports] of parseBridgeContexts(source)) {
         for (const imported of imports) {
           const normalized = path.posix.normalize(imported);
@@ -606,7 +606,7 @@ function parseBridgeContexts(source) {
   for (const context of BRIDGE_CONTEXTS) {
     const declaration = tokens.findIndex((token, index) => token.value === context && tokens[index + 1]?.value === "=");
     if (declaration === -1) continue;
-    const callOpen = tokens.findIndex((token, index) => index > declaration && token.value === "(" && tokens[index - 1]?.value === "flattenTypes");
+    const callOpen = tokens[declaration + 2]?.value === "flattenTypes" && tokens[declaration + 3]?.value === "(" ? declaration + 3 : -1;
     const open = callOpen === -1
       ? -1
       : tokens.findIndex((token, index) => index > callOpen && token.value === "{");

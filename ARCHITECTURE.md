@@ -528,3 +528,14 @@ After editing:
 | IndexedDB/storage | `src/core/webapi/idb.zig`, runtime storage | CDP Storage domain |
 | CDP parity | `src/protocols/cdp/domains/` only after core check | Core DOM implementation |
 | Benchmark quality | `bench/runner.mjs`, `bench/suites/`, `bench/SPEC.md` | Ad hoc real-site timing |
+
+## Modular Web Engine migration (phase 1)
+
+Keep one repository and one binary. The canonical Web API context registry is
+`src/core/js/ApiRegistry.zig`; existing bridge exports are compatibility aliases.
+Preserve registration order, V8 class IDs, realm exposure and snapshot contracts.
+The registry extraction is not a new engine package and does not change DOM
+ownership. Next: audit dependencies, repair the incomplete public facade,
+extract realm-owned host interfaces from Frame, and generate typed bindings
+for a small product-selected WebIDL allowlist. No new no-op APIs, second DOM,
+IPC or repository extraction before standalone engine build/tests are proven.

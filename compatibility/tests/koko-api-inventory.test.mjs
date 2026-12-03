@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildKokoInventory, scanKokoSource, scanZigSource } from "../inventory/koko-api-inventory.mjs";
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -74,4 +75,20 @@ test("provides the compatibility CLI inventory envelope", async () => {
   assert.equal(inventory.source, "koko");
   assert.equal(inventory.interfaces[0].name, "Example");
   assert.equal(inventory.interfaces[0].constructors.length, 1);
+});
+
+test("registry extraction preserves legacy context exposure", async () => {
+  const fixture = path.join(here, "fixtures/repo");
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "koko-registry-"));
+  try {
+    await fs.cp(fixture, root, { recursive: true });
+    const bridge = path.join(root, "src/core/js/bridge.zig");
+    await fs.rename(bridge, path.join(path.dirname(bridge), "ApiRegistry.zig"));
+    await fs.writeFile(bridge, 'pub const PageJsApis = @import("ApiRegistry.zig").PageJsApis;\n');
+    const before = await scanKokoSource(fixture);
+    const after = await scanKokoSource(root);
+    assert.deepEqual(after.interfaces, before.interfaces);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
 });
