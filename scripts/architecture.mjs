@@ -24,6 +24,9 @@ export function inspectImports(file, source) {
     if (internal && to === "umbrella") rule = "no-internal-umbrella";
     else if ((from.startsWith("core/") || from === "engine") && ["adapters", "protocols"].includes(to)) rule = "no-engine-to-protocol";
     else if (from === "engine" && to === "runtime") rule = "no-engine-to-runtime";
+    else if (from === "core/platform" && (to.startsWith("core/") && to !== "core/platform" && target !== "src/core/profile/types.zig" ||
+      ["runtime", "public"].includes(to))) rule = "platform-is-leaf";
+    else if (from === "core/modules" && (to === "core/bindings" || to === "public")) rule = "no-module-to-registry";
     else if (from === "support" && (to.startsWith("core/") || ["engine", "runtime", "protocols", "adapters", "public"].includes(to))) rule = "support-is-leaf";
     return { file, target, from, to, rule };
   });

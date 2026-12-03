@@ -22,3 +22,12 @@ test("existing debt is reported, new forbidden imports fail", () => {
   assert.equal(newViolations(old, old).length, 0);
   assert.equal(inspectImports("src/engine/root.zig", 'const x = @import("../runtime/App.zig");')[0].rule, "no-engine-to-runtime");
 });
+
+test("new platform and module boundaries prevent reverse dependencies", () => {
+  const platform = inspectImports("src/core/platform/RealmState.zig", 'const frame = @import("../browser/Frame.zig"); const profile = @import("../profile/types.zig");');
+  assert.equal(platform.find(e => e.target.endsWith("Frame.zig")).rule, "platform-is-leaf");
+  assert.equal(platform.find(e => e.target.endsWith("types.zig")).rule, null);
+  const module = inspectImports("src/core/modules/net/DataUrl.zig", 'const registry = @import("../../bindings/ApiRegistry.zig"); const url = @import("../../browser/URL.zig");');
+  assert.equal(module.find(e => e.target.endsWith("ApiRegistry.zig")).rule, "no-module-to-registry");
+  assert.equal(module.find(e => e.target.endsWith("URL.zig")).rule, null);
+});

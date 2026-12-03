@@ -92,3 +92,21 @@ test("registry extraction preserves legacy context exposure", async () => {
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+test("bindings layer registry preserves all three context exposure lists", async () => {
+  const fixture = path.join(here, "fixtures/repo");
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "koko-bindings-layer-"));
+  try {
+    await fs.cp(fixture, root, { recursive: true });
+    const bridge = path.join(root, "src/core/js/bridge.zig");
+    const bindings = path.join(root, "src/core/bindings");
+    await fs.mkdir(bindings, { recursive: true });
+    await fs.rename(bridge, path.join(bindings, "ApiRegistry.zig"));
+    await fs.writeFile(bridge, 'pub const PageJsApis = @import("../bindings/ApiRegistry.zig").PageJsApis;\n');
+    const before = await scanKokoSource(fixture);
+    const after = await scanKokoSource(root);
+    assert.deepEqual(after.interfaces, before.interfaces);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
