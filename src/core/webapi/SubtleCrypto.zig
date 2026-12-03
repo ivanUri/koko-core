@@ -220,8 +220,9 @@ pub fn deriveBits(
     exec: *const Execution,
 ) !js.Promise {
     const local = exec.context.local orelse return error.JsEntryIllegal;
-    const result = deriveRaw(algo, base_key, length, base_key.canDeriveBits(), exec) catch |err|
+    const result = deriveRaw(algo, base_key, length, base_key.canDeriveBits(), exec) catch |err| {
         return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    };
     return local.resolvePromise(js.ArrayBuffer{ .values = result });
 }
 
@@ -256,8 +257,9 @@ pub fn deriveKey(
         },
         else => return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } }),
     };
-    const raw = deriveRaw(algo, base_key, length, true, exec) catch |err|
+    const raw = deriveRaw(algo, base_key, length, true, exec) catch |err| {
         return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    };
     return switch (target) {
         .aes_key_gen => |params| AES.importKey(params, raw, extractable, key_usages, exec),
         .hmac_key_gen => |params| HMAC.importKey(params, raw, extractable, key_usages, exec),
@@ -358,8 +360,11 @@ fn importNamedRaw(name: String, raw: []const u8, extractable: bool, key_usages: 
         if (raw.len != 16 and raw.len != 24 and raw.len != 32) return local.rejectPromise(.{ .dom_exception = .{ .err = error.DataError } });
         return AES.importKey(.{ .name = "AES-GCM", .length = @intCast(raw.len * 8) }, raw, extractable, key_usages, exec);
     }
-    const typ: CryptoKey.Type = if (std.ascii.eqlIgnoreCase(str, "PBKDF2")) .pbkdf2 else if (std.ascii.eqlIgnoreCase(str, "HKDF")) .hkdf else
+    const typ: CryptoKey.Type = blk: {
+        if (std.ascii.eqlIgnoreCase(str, "PBKDF2")) break :blk .pbkdf2;
+        if (std.ascii.eqlIgnoreCase(str, "HKDF")) break :blk .hkdf;
         return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+    };
     if (extractable or key_usages.len == 0) return local.rejectPromise(.{ .dom_exception = .{ .err = error.SyntaxError } });
     var mask: u8 = 0;
     for (key_usages) |usage| {
@@ -428,8 +433,9 @@ pub fn wrapKey(
     if (!std.mem.eql(u8, format, "raw") or (key._type != .aes and key._type != .hmac)) {
         return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
     }
-    const out = AES.wrapBytes(wrap_algorithm, wrapping_key, key._key, exec) catch |err|
+    const out = AES.wrapBytes(wrap_algorithm, wrapping_key, key._key, exec) catch |err| {
         return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    };
     return local.resolvePromise(js.ArrayBuffer{ .values = out });
 }
 
@@ -446,8 +452,9 @@ pub fn unwrapKey(
 ) !js.Promise {
     const local = exec.context.local orelse return error.JsEntryIllegal;
     if (!std.mem.eql(u8, format, "raw")) return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
-    const raw = AES.unwrapBytes(unwrap_algorithm, unwrapping_key, wrapped_key, exec) catch |err|
+    const raw = AES.unwrapBytes(unwrap_algorithm, unwrapping_key, wrapped_key, exec) catch |err| {
         return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    };
     // Authentication is complete. The supported import paths validate and
     // copy the bytes into the new CryptoKey's realm-owned storage.
     defer @memset(@constCast(raw), 0);
