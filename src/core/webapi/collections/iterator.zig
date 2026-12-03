@@ -74,6 +74,19 @@ pub fn Entry(comptime Inner: type, comptime field: ?[]const u8) type {
             };
         }
 
+        // Native collection iterators do not yet inherit %Iterator.prototype%.
+        // Delegate find to V8's generic iterator helper so it consumes this
+        // iterator directly, passes the index, and propagates predicate errors.
+        pub fn find(self: *Self, predicate: js.Value, exec: *const js.Execution) !js.Value {
+            const local = exec.context.local.?;
+            const run = try local.compileFunction(
+                "return Iterator.prototype.find.call(iterator, predicate);",
+                &.{ "iterator", "predicate" },
+                &.{},
+            );
+            return run.call(js.Value, .{ self, predicate });
+        }
+
         pub const JsApi = struct {
             pub const bridge = js.Bridge(Self);
 
@@ -83,6 +96,7 @@ pub fn Entry(comptime Inner: type, comptime field: ?[]const u8) type {
             };
 
             pub const next = bridge.function(Self.next, .{ .null_as_undefined = true });
+            pub const find = bridge.function(Self.find, .{ .length = 1 });
             pub const symbol_iterator = bridge.iterator(Self, .{});
         };
     };
