@@ -701,15 +701,15 @@ const Boundary = struct {
 };
 
 // Re-scope a boundary to its host unless the caller supplied a shadow root
-// that contains the boundary's root (including nested shadow roots).
+// whose shadow-including ancestor is the boundary's root.
 fn composedBoundary(boundary: Boundary, roots: []const *@import("ShadowRoot.zig"), end: bool) Boundary {
     const ShadowRoot = @import("ShadowRoot.zig");
     var result = boundary;
     while (result.node.getRootNode(null).is(ShadowRoot)) |root| {
         for (roots) |allowed| {
-            var current: ?*ShadowRoot = root;
+            var current: ?*ShadowRoot = allowed;
             while (current) |candidate| {
-                if (candidate == allowed) return result;
+                if (candidate == root) return result;
                 current = candidate.getHost().asNode().getRootNode(null).is(ShadowRoot);
             }
         }

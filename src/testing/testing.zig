@@ -971,3 +971,7 @@ test "SPA P1 form and resource bindings" {
 test "SPA P2 stream and selection" {
     try htmlRunner("regression/spa_p2_stream_selection.html", .{});
 }
+
+test "SPA P2 key derivation" {
+    try htmlRunner("regression/spa_p2_key_derivation.html", .{});
+}

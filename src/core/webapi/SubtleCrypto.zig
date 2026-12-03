@@ -28,6 +28,7 @@ const EC = @import("crypto/EC.zig");
 const HMAC = @import("crypto/HMAC.zig");
 const RSA = @import("crypto/RSA.zig");
 const X25519 = @import("crypto/X25519.zig");
+const KDF = @import("crypto/KDF.zig");
 
 const log = @import("../../support/log.zig");
 const String = @import("../../support/string.zig").String;
@@ -52,28 +53,6 @@ const KeyData = union(enum) {
 const SubtleCrypto = @This();
 /// Don't optimize away the type.
 _pad: bool = false,
-
-fn usageMask(key_usages: []const []const u8) u8 {
-    var mask: u8 = 0;
-    for (key_usages) |usage| {
-        if (std.mem.eql(u8, usage, "encrypt")) mask |= CryptoKey.Usages.encrypt else if (std.mem.eql(u8, usage, "decrypt")) mask |= CryptoKey.Usages.decrypt else if (std.mem.eql(u8, usage, "sign")) mask |= CryptoKey.Usages.sign else if (std.mem.eql(u8, usage, "verify")) mask |= CryptoKey.Usages.verify else if (std.mem.eql(u8, usage, "deriveKey")) mask |= CryptoKey.Usages.deriveKey else if (std.mem.eql(u8, usage, "deriveBits")) mask |= CryptoKey.Usages.deriveBits else if (std.mem.eql(u8, usage, "wrapKey")) mask |= CryptoKey.Usages.wrapKey else if (std.mem.eql(u8, usage, "unwrapKey")) mask |= CryptoKey.Usages.unwrapKey;
-    }
-    return mask;
-}
-
-fn importKeyStub(extractable: bool, key_usages: []const []const u8, exec: *const Execution) !js.Promise {
-    const local = exec.context.local orelse return error.JsEntryIllegal;
-    const key = try exec.arena.alloc(u8, 32);
-    _ = crypto.RAND_bytes(key.ptr, key.len);
-    const crypto_key = try exec._factory.create(CryptoKey{
-        ._type = .aes,
-        ._extractable = extractable,
-        ._usages = usageMask(key_usages),
-        ._key = key,
-        ._vary = .{ .aes = {} },
-    });
-    return local.resolvePromise(crypto_key);
-}
 
 /// Generate a new key (for symmetric algorithms) or key pair (for public-key algorithms).
 pub fn generateKey(
@@ -210,40 +189,79 @@ pub fn exportKey(
         std.mem.eql(u8, format, "spki") or std.mem.eql(u8, format, "jwk");
 
     if (is_unsupported) {
-        return frame.js.local.?.resolvePromise(.{});
+        return frame.js.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
     }
 
     return frame.js.local.?.rejectPromise(.{ .type_error = "invalid format" });
 }
 
-/// Derive a secret key from a master key.
+fn deriveRaw(algo: algorithm.Derive, base_key: *const CryptoKey, length: ?u32, usage_ok: bool, exec: *const Execution) ![]const u8 {
+    return switch (algo) {
+        .pbkdf2 => |params| KDF.pbkdf2(base_key, params, length, usage_ok, exec),
+        .hkdf => |params| KDF.hkdf(base_key, params, length, usage_ok, exec),
+        .ecdh_or_x25519 => |params| blk: {
+            if (!std.ascii.eqlIgnoreCase(params.name, "X25519")) return error.NotSupported;
+            const frame = switch (exec.context.global) {
+                .frame => |f| f,
+                .worker => |w| w._worker._frame,
+            };
+            const result = try X25519.deriveRaw(base_key, params.public, length orelse 256, usage_ok, frame);
+            break :blk result.values;
+        },
+    };
+}
+
+/// Derive bits from an existing key, checking its operation-specific usage.
 pub fn deriveBits(
     _: *const SubtleCrypto,
     algo: algorithm.Derive,
-    base_key: *const CryptoKey, // Private key.
-    length: usize,
-    frame: *Frame,
+    base_key: *const CryptoKey,
+    length: ?u32,
+    exec: *const Execution,
 ) !js.Promise {
-    return switch (algo) {
-        .ecdh_or_x25519 => |params| {
-            const name = params.name;
-            if (std.mem.eql(u8, name, "X25519")) {
-                const result = X25519.deriveBits(base_key, params.public, length, frame) catch |err| switch (err) {
-                    error.InvalidAccessError => return frame.js.local.?.rejectPromise(.{
-                        .dom_exception = .{ .err = error.InvalidAccessError },
-                    }),
-                    else => return err,
-                };
+    const local = exec.context.local orelse return error.JsEntryIllegal;
+    const result = deriveRaw(algo, base_key, length, base_key.canDeriveBits(), exec) catch |err|
+        return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    return local.resolvePromise(js.ArrayBuffer{ .values = result });
+}
 
-                return frame.js.local.?.resolvePromise(result);
-            }
-
-            if (std.mem.eql(u8, name, "ECDH")) {
-                log.warn(.not_implemented, "SubtleCrypto.deriveBits", .{ .name = name });
-            }
-
-            return frame.js.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+/// Reuse the validated AES/HMAC import paths for a derived secret.
+pub fn deriveKey(
+    _: *const SubtleCrypto,
+    algo: algorithm.Derive,
+    base_key: *const CryptoKey,
+    target: algorithm.Init,
+    extractable: bool,
+    key_usages: []const []const u8,
+    exec: *const Execution,
+) !js.Promise {
+    const local = exec.context.local orelse return error.JsEntryIllegal;
+    if (!base_key.canDeriveKey()) return local.rejectPromise(.{ .dom_exception = .{ .err = error.InvalidAccessError } });
+    const length: u32 = switch (target) {
+        .aes_key_gen => |params| blk: {
+            if (!std.ascii.eqlIgnoreCase(params.name, "AES-GCM")) return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+            AES.validate(params, key_usages) catch |err| return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+            break :blk params.length;
         },
+        .hmac_key_gen => |params| blk: {
+            if (!std.ascii.eqlIgnoreCase(params.name, "HMAC")) return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+            const hash_name = switch (params.hash) {
+                .string => |s| s,
+                .object => |o| o.name,
+            };
+            const digest = crypto.findDigest(hash_name) catch return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+            const bits = params.length orelse crypto.EVP_MD_block_size(digest) * 8;
+            if (bits == 0 or bits % 8 != 0 or bits > std.math.maxInt(u32)) return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
+            break :blk @intCast(bits);
+        },
+        else => return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } }),
+    };
+    const raw = deriveRaw(algo, base_key, length, true, exec) catch |err|
+        return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    return switch (target) {
+        .aes_key_gen => |params| AES.importKey(params, raw, extractable, key_usages, exec),
+        .hmac_key_gen => |params| HMAC.importKey(params, raw, extractable, key_usages, exec),
+        else => unreachable,
     };
 }
 
@@ -319,7 +337,7 @@ pub fn importKey(
         const is_unsupported = std.mem.eql(u8, format, "pkcs8") or
             std.mem.eql(u8, format, "spki") or std.mem.eql(u8, format, "jwk");
         if (is_unsupported) {
-            return importKeyStub(extractable, key_usages, exec);
+            return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
         }
         return local.rejectPromise(.{ .type_error = "invalid format" });
     }
@@ -327,9 +345,41 @@ pub fn importKey(
     return switch (algo) {
         .aes_key_gen => |params| AES.importKey(params, raw, extractable, key_usages, exec),
         .hmac_key_gen => |params| HMAC.importKey(params, raw, extractable, key_usages, exec),
-        // Stubs for algorithms we parse but do not fully import yet.
-        else => importKeyStub(extractable, key_usages, exec),
+        .name => |name| importNamedRaw(try name.toSSO(false), raw, extractable, key_usages, exec),
+        .object => |object| importNamedRaw(try object.name.toSSO(false), raw, extractable, key_usages, exec),
+        else => local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } }),
     };
+}
+
+fn importNamedRaw(name: String, raw: []const u8, extractable: bool, key_usages: []const []const u8, exec: *const Execution) !js.Promise {
+    const local = exec.context.local orelse return error.JsEntryIllegal;
+    const str = name.str();
+    if (std.ascii.eqlIgnoreCase(str, "AES-GCM")) {
+        if (raw.len != 16 and raw.len != 24 and raw.len != 32) return local.rejectPromise(.{ .dom_exception = .{ .err = error.DataError } });
+        return AES.importKey(.{ .name = "AES-GCM", .length = @intCast(raw.len * 8) }, raw, extractable, key_usages, exec);
+    }
+    const typ: CryptoKey.Type = if (std.ascii.eqlIgnoreCase(str, "PBKDF2")) .pbkdf2 else if (std.ascii.eqlIgnoreCase(str, "HKDF")) .hkdf else
+        return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+    if (extractable or key_usages.len == 0) return local.rejectPromise(.{ .dom_exception = .{ .err = error.SyntaxError } });
+    var mask: u8 = 0;
+    for (key_usages) |usage| {
+        if (std.mem.eql(u8, usage, "deriveBits")) {
+            mask |= CryptoKey.Usages.deriveBits;
+        } else if (std.mem.eql(u8, usage, "deriveKey")) {
+            mask |= CryptoKey.Usages.deriveKey;
+        } else {
+            return local.rejectPromise(.{ .dom_exception = .{ .err = error.SyntaxError } });
+        }
+    }
+    const bytes = try exec.arena.dupe(u8, raw);
+    const result = try exec._factory.create(CryptoKey{
+        ._type = typ,
+        ._extractable = false,
+        ._usages = mask,
+        ._key = bytes,
+        ._vary = .{ .kdf = {} },
+    });
+    return local.resolvePromise(result);
 }
 
 /// Encrypts data with the given key.
@@ -403,6 +453,7 @@ pub const JsApi = struct {
     pub const decrypt = bridge.function(SubtleCrypto.decrypt, .{ .dom_exception = true });
     pub const sign = bridge.function(SubtleCrypto.sign, .{ .dom_exception = true });
     pub const verify = bridge.function(SubtleCrypto.verify, .{ .dom_exception = true });
-    pub const deriveBits = bridge.function(SubtleCrypto.deriveBits, .{ .dom_exception = true });
+    pub const deriveBits = bridge.function(SubtleCrypto.deriveBits, .{ .dom_exception = true, .length = 3 });
+    pub const deriveKey = bridge.function(SubtleCrypto.deriveKey, .{ .dom_exception = true });
     pub const digest = bridge.function(SubtleCrypto.digest, .{ .dom_exception = true });
 };

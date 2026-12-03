@@ -89,7 +89,35 @@ pub const Init = union(enum) {
 
 /// Algorithm for deriveBits() and deriveKey().
 pub const Derive = union(enum) {
+    pbkdf2: Pbkdf2Params,
+    hkdf: HkdfParams,
     ecdh_or_x25519: Init.EcdhKeyDeriveParams,
+
+    pub const Hash = union(enum) {
+        string: []const u8,
+        object: struct { name: []const u8 },
+
+        pub fn name(self: Hash) []const u8 {
+            return switch (self) {
+                .string => |s| s,
+                .object => |o| o.name,
+            };
+        }
+    };
+
+    pub const Pbkdf2Params = struct {
+        name: []const u8,
+        salt: []const u8,
+        iterations: u32,
+        hash: Hash,
+    };
+
+    pub const HkdfParams = struct {
+        name: []const u8,
+        salt: []const u8,
+        info: []const u8,
+        hash: Hash,
+    };
 };
 
 /// For `encrypt()` and `decrypt()` functionality.

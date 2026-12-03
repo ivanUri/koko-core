@@ -737,3 +737,19 @@ Selection.getComposedRanges takes an independent StaticRange snapshot and
 re-scopes unlisted shadow-root boundaries to host positions. It inherits the
 current single-range selection model, rather than adding cross-tree selection.
 Run `TEST_FILTER="SPA P2 stream and selection" node scripts/build-with-v8.mjs test`.
+
+### SPA P2: WebCrypto key derivation
+
+Wire the previously disconnected KDF module to CryptoKey and the WebCrypto
+algorithm dictionaries. PBKDF2 and HKDF use the pinned BoringSSL functions,
+and X25519 checks key type before accessing EVP_PKEY and frees its temporary
+context. DeriveBits and deriveKey use distinct key usage checks. Derived
+AES-GCM/HMAC keys reuse the validated raw import paths. Raw KDF keys must
+be non-extractable. Unsupported key imports/exports reject instead of
+returning random or empty placeholder keys. Synchronous derivation has a
+1 MiB output cap and a PBKDF2 one-million-HMAC-operation budget. This is
+a deliberate resource limit, not a claim of complete WebCrypto compliance.
+
+Regression: `TEST_FILTER="SPA P2 key derivation" node scripts/build-with-v8.mjs test`.
+Includes PBKDF2 and RFC 5869 known-answer cases, AES/HMAC round trips and
+wrong-usage/nonextractability rejection. Native execution is required.

@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  const subtle = crypto.subtle;
+  const ascii = s => Uint8Array.from(s, c => c.charCodeAt(0));
+  const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,"0")).join("");
+  const bytes = s => Uint8Array.from(s.match(/../g), x => parseInt(x, 16));
+  function eq(a,b,label) {
+    if (a !== b) throw new Error(label + ": expected " + b + ", got " + a);
+  }
+  async function rejects(fn,name) {
+    try { await fn(); } catch (error) { eq(error.name,name,"rejection name"); return; }
+    throw new Error("Expected " + name);
+  }
+
+  const password = await subtle.importKey("raw",ascii("password"),"PBKDF2",false,["deriveBits","deriveKey"]);
+  const pbkdf = {name:"PBKDF2",salt:ascii("salt"),iterations:1,hash:"SHA-256"};
+  const expected = "120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b";
+  eq(hex(await subtle.deriveBits(pbkdf,password,256)),expected,"PBKDF2 known-answer");
+  const aes = await subtle.deriveKey(pbkdf,password,{name:"AES-GCM",length:128},true,["encrypt","decrypt"]);
+  eq(hex(await subtle.exportKey("raw",aes)),expected.slice(0,32),"derived AES key bytes");
+  const iv = new Uint8Array(12);
+  const cipher = await subtle.encrypt({name:"AES-GCM",iv},aes,ascii("koko"));
+  eq(hex(await subtle.decrypt({name:"AES-GCM",iv},aes,cipher)),hex(ascii("koko")),"derived AES round trip");
+
+  const ikm = await subtle.importKey("raw",new Uint8Array(22).fill(0x0b),{name:"HKDF"},false,["deriveKey","deriveBits"]);
+  const hkdf = {name:"HKDF",hash:{name:"SHA-256"},salt:bytes("000102030405060708090a0b0c"),info:bytes("f0f1f2f3f4f5f6f7f8f9")};
+  const okm = "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865";
+  eq(hex(await subtle.deriveBits(hkdf,ikm,336)),okm,"RFC5869 test case 1");
+  const hmac = await subtle.deriveKey(hkdf,ikm,{name:"HMAC",hash:"SHA-256",length:256},true,["sign","verify"]);
+  eq(hex(await subtle.exportKey("raw",hmac)),okm.slice(0,64),"derived HMAC bytes");
+  const message = ascii("message");
+  eq(await subtle.verify("HMAC",hmac,await subtle.sign("HMAC",hmac,message),message),true,"HMAC round trip");
+  const onlyBits = await subtle.importKey("raw",ascii("password"),"PBKDF2",false,["deriveBits"]);
+  const onlyKey = await subtle.importKey("raw",ascii("password"),"PBKDF2",false,["deriveKey"]);
+  await rejects(() => subtle.deriveKey(pbkdf,onlyBits,{name:"AES-GCM",length:128},true,["encrypt"]),"InvalidAccessError");
+  await rejects(() => subtle.deriveBits(pbkdf,onlyKey,128),"InvalidAccessError");
+  await rejects(() => subtle.deriveBits(hkdf,password,128),"InvalidAccessError");
+  await rejects(() => subtle.deriveBits({...pbkdf,iterations:0},password,128),"OperationError");
+  await rejects(() => subtle.deriveBits(pbkdf,password,7),"OperationError");
+  await rejects(() => subtle.exportKey("raw",password),"InvalidAccessError");
+  await rejects(() => subtle.importKey("raw",ascii("password"),"PBKDF2",true,["deriveBits"]),"SyntaxError");
+  await rejects(() => subtle.importKey("raw",ascii("password"),"PBKDF2",false,["encrypt"]),"SyntaxError");
+  await rejects(() => subtle.importKey("raw",ascii("secret"),"unsupported-algorithm",false,["encrypt"]),"NotSupportedError");
+  document.body.id = "pass";
+})().catch(error => { document.body.textContent = String(error.stack || error); });
+</script>

@@ -40,6 +40,7 @@ _vary: union {
     pkey: *crypto.EVP_PKEY,
     /// AES symmetric keys carry no extra state.
     aes: void,
+    kdf: void,
 },
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/CryptoKeyPair
@@ -51,7 +52,7 @@ pub const Pair = struct {
 /// Key-creating functions expect this format.
 pub const KeyOrPair = union(enum) { key: *CryptoKey, pair: Pair };
 
-pub const Type = enum(u8) { hmac, rsa, x25519, aes };
+pub const Type = enum(u8) { hmac, rsa, x25519, aes, pbkdf2, hkdf };
 
 /// Changing the names of fields would affect bitmask creation.
 pub const Usages = struct {
@@ -85,6 +86,10 @@ pub inline fn canDecrypt(self: *const CryptoKey) bool {
 
 pub inline fn canDeriveBits(self: *const CryptoKey) bool {
     return self._usages & Usages.deriveBits != 0;
+}
+
+pub inline fn canDeriveKey(self: *const CryptoKey) bool {
+    return self._usages & Usages.deriveKey != 0;
 }
 
 pub inline fn canExportKey(self: *const CryptoKey) bool {

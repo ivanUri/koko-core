@@ -220,6 +220,10 @@ pub extern fn EVP_sha512() *const EVP_MD;
 pub const EVP_MAX_MD_SIZE = 64;
 pub const EVP_MAX_MD_BLOCK_SIZE = 128;
 
+// Signatures from the pinned BoringSSL evp.h and hkdf.h.
+pub extern fn PKCS5_PBKDF2_HMAC(password: [*]const u8, password_len: usize, salt: [*]const u8, salt_len: usize, iterations: u32, digest: *const EVP_MD, key_len: usize, out_key: [*]u8) c_int;
+pub extern fn HKDF(out_key: [*]u8, out_len: usize, digest: *const EVP_MD, secret: [*]const u8, secret_len: usize, salt: [*]const u8, salt_len: usize, info: [*]const u8, info_len: usize) c_int;
+
 pub extern fn EVP_MD_size(md: ?*const EVP_MD) usize;
 pub extern fn EVP_MD_block_size(md: ?*const EVP_MD) usize;
 

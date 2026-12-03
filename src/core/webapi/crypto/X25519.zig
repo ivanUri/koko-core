@@ -114,23 +114,32 @@ pub fn deriveBits(
     length_in_bits: usize,
     frame: *Frame,
 ) !js.ArrayBuffer {
-    if (!private.canDeriveBits()) {
-        return error.InvalidAccessError;
-    }
+    return deriveRaw(private, public, length_in_bits, private.canDeriveBits(), frame);
+}
+
+pub fn deriveRaw(
+    private: *const CryptoKey,
+    public: *const CryptoKey,
+    length_in_bits: usize,
+    usage_ok: bool,
+    frame: *Frame,
+) !js.ArrayBuffer {
+    if (!usage_ok or private._type != .x25519 or public._type != .x25519 or public._usages != 0) return error.InvalidAccessError;
+    if (length_in_bits > 256) return error.OperationError;
 
     const ctx = crypto.EVP_PKEY_CTX_new(private.getKeyObject(), null) orelse {
         // Failed on our end.
-        return error.Internal;
+        return error.OperationError;
     };
     // Context is valid, free it on failure.
-    errdefer crypto.EVP_PKEY_CTX_free(ctx);
+    defer crypto.EVP_PKEY_CTX_free(ctx);
 
     // Init derive operation and set public key as peer.
     if (crypto.EVP_PKEY_derive_init(ctx) != 1 or
         crypto.EVP_PKEY_derive_set_peer(ctx, public.getKeyObject()) != 1)
     {
         // Failed on our end.
-        return error.Internal;
+        return error.OperationError;
     }
 
     const derived_key = try frame.call_arena.alloc(u8, 32);
@@ -140,7 +149,7 @@ pub fn deriveBits(
     const result = crypto.EVP_PKEY_derive(ctx, derived_key.ptr, &out_key_len);
     if (result != 1) {
         // Failed on our end.
-        return error.Internal;
+        return error.OperationError;
     }
     // Sanity check.
     assert(derived_key.len == out_key_len, "X25519.deriveBits", .{});
@@ -151,7 +160,7 @@ pub fn deriveBits(
     // Same as `derived_key`.
     const tailored = blk: {
         if (length > derived_key.len) {
-            return error.LengthTooLong;
+            return error.OperationError;
         }
         break :blk derived_key[0..length];
     };
