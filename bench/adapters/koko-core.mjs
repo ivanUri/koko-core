@@ -38,7 +38,16 @@ function documentState(html, url) {
   };
 }
 
-function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampleMs = 100 }) {
+// In deadline mode, reserve time for native cancellation and teardown
+// inside the configured process budget, not on top of it.
+export function coreFetchBudget({timeoutMs, settleMs, waitMs, hardDeadline = false}) {
+  if (!hardDeadline) return {waitMs, nativeMs:timeoutMs+settleMs+5000, externalMs:timeoutMs+settleMs+10000};
+  const nativeMs = timeoutMs - 1000;
+  if (nativeMs <= settleMs) throw new Error("Hard deadline must exceed settle time plus 1000ms cancellation reserve");
+  return {waitMs:Math.min(waitMs, nativeMs-settleMs), nativeMs, externalMs:timeoutMs};
+}
+
+function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampleMs = 100, hardDeadline = false }) {
   return new Promise((resolveResult, rejectResult) => {
     const child = spawn(binary, args, {
       cwd,
@@ -69,6 +78,12 @@ function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampl
     };
     const timer = setTimeout(() => {
       timedOut = true;
+      // A hard deadline has no extra SIGTERM grace or post-deadline sampling.
+      // The native host deadline was armed earlier for graceful cleanup.
+      if (hardDeadline) {
+        if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
+        return;
+      }
       // Capture a short native stack sample before terminating a stuck process.
       // macOS sample is optional; failure to collect must not block cleanup.
       if (sampleOnTimeout && process.platform === "darwin" && child.pid) {
@@ -129,14 +144,16 @@ class KokoCoreSession {
 
   async navigate(url, { waitUntil = "domcontentloaded", timeoutMs = 45_000, settleMs = 0, waitMs = 0 } = {}) {
     const started = performance.now();
+    const hardDeadline = this.adapter.options.hardDeadline ?? false;
+    const budget = coreFetchBudget({timeoutMs, settleMs, waitMs, hardDeadline});
     const args = [
       "fetch",
       "--dump", "html",
       "--with-base",
       "--wait-until", waitUntil,
-      "--wait-ms", String(waitMs),
+      "--wait-ms", String(budget.waitMs),
       "--observe-ms", String(settleMs),
-      "--terminate-ms", String(timeoutMs + settleMs + 5_000),
+      "--terminate-ms", String(budget.nativeMs),
       "--user-data-dir", this.profileDirectory,
       "--http-cache-dir", `${this.profileDirectory}/cache`,
       "--log-level", this.adapter.options.logLevel ?? "warn",
@@ -146,7 +163,8 @@ class KokoCoreSession {
     if (this.closed) throw new Error("Koko core session is closed");
     const result = await runFetch(this.adapter.binary, args, {
       cwd: this.adapter.options.projectRoot,
-      timeoutMs: timeoutMs + settleMs + 10_000,
+      timeoutMs: budget.externalMs,
+      hardDeadline,
       sampleOnTimeout: this.adapter.options.sampleOnTimeout ?? false,
       sampleMs: this.adapter.options.sampleMs ?? 100,
     });
