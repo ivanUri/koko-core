@@ -91,6 +91,7 @@ const GlobalEventHandlersLookup = @import("../webapi/global_event_handlers.zig")
 
 const log = @import("../../support/log.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
+const RealmState = @import("RealmState.zig");
 const String = @import("../../support/string.zig").String;
 const IFrame = Element.Html.IFrame;
 const IFrameSandbox = @import("IFrameSandbox.zig");
@@ -2140,6 +2141,11 @@ pub fn styleNodeId(self: *Frame, node: *Node) StyleEngine.NodeId {
 
 pub fn realmEpoch(self: *const Frame) RealmLifecycleKernel.Epoch {
     return self._realm_epoch;
+}
+
+/// A value snapshot, not a reference to document-owned storage.
+pub fn realmOwner(self: *const Frame) RealmState.TaskOwner {
+    return RealmState.owner(self._frame_id, self._realm_epoch, self._loader_id);
 }
 
 pub fn realmSchedulingActive(self: *const Frame) bool {
@@ -5386,12 +5392,7 @@ fn navDeliverable(self: *const Frame) bool {
     if (self._detach_pending) return false;
     if (self._realm_state == .dead or self._realm_state == .draining) return false;
     if (self.isGoingAway()) return false;
-    const current: RealmLifecycleKernel.TaskOwner = .{
-        .realm_id = self._frame_id,
-        .epoch = self._realm_epoch,
-        .document_id = self._loader_id,
-    };
-    return !RealmLifecycleKernel.taskOwnerIsStale(self._nav_task_owner, current);
+    return !RealmState.taskOwnerIsStale(self._nav_task_owner, self.realmOwner());
 }
 
 fn frameDoneCallback(ctx: *anyopaque) !void {

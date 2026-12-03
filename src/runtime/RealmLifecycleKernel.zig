@@ -28,31 +28,13 @@ const builtin = @import("builtin");
 
 const log = @import("../support/log.zig");
 
-pub const State = enum {
-    /// Realm objects are being allocated and wired. No external observer may
-    /// observe WindowProxy/execution context/injected scripts in this phase.
-    initializing,
-    /// JS, timers, and DOM mutations for this realm are allowed.
-    active,
-    /// Teardown: no new scheduled macrotasks (see `Timers.schedule`); in-flight
-    /// work should finish or self-drop via epoch checks.
-    draining,
-    /// Realm V8 context disposed or disposing; must not schedule new work.
-    dead,
-};
+const RealmState = @import("../core/browser/RealmState.zig");
 
-pub const Epoch = u64;
-
-pub const RealmId = u32;
-pub const DocumentId = u32;
-
-/// Captured ownership for async work (timers, microtasks, fetch, MO, CE).
-pub const TaskOwner = struct {
-    realm_id: RealmId,
-    epoch: Epoch,
-    /// When non-null, must match current loader/document attribution.
-    document_id: ?DocumentId = null,
-};
+pub const State = RealmState.State;
+pub const Epoch = RealmState.Epoch;
+pub const RealmId = RealmState.RealmId;
+pub const DocumentId = RealmState.DocumentId;
+pub const TaskOwner = RealmState.TaskOwner;
 
 pub const TaskSource = enum {
     timer,
@@ -90,16 +72,7 @@ pub fn trace(event: TraceEvent, frame_id: u32, epoch: ?Epoch, timer_id: ?u32) vo
     });
 }
 
-pub fn taskOwnerIsStale(scheduled: TaskOwner, current: TaskOwner) bool {
-    if (scheduled.realm_id != current.realm_id) return true;
-    if (scheduled.epoch != current.epoch) return true;
-    if (scheduled.document_id) |sd| {
-        if (current.document_id) |cd| {
-            if (sd != cd) return true;
-        } else return true;
-    }
-    return false;
-}
+pub const taskOwnerIsStale = RealmState.taskOwnerIsStale;
 
 pub fn traceJsEntry(
     comptime accept: bool,

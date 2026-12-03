@@ -38,6 +38,7 @@ const EventTarget = @import("../webapi/EventTarget.zig");
 
 const String = @import("../../support/string.zig").String;
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
+const RealmState = @import("../browser/RealmState.zig");
 const Allocator = std.mem.Allocator;
 
 const Execution = @This();
@@ -211,25 +212,13 @@ pub fn canEnterJs(self: *const Execution, mode: JsEntryMode) bool {
     // Macrotasks (setTimeout, rAF, etc.) must keep firing so CreepJS queueEvent
     // and other async probes can make progress under parallel Promise.all load.
     const st = self.realmState();
-    return switch (mode) {
-        .strict_active => st == .active,
-        .allow_draining => blk: {
-            if (st == .active or st == .draining) break :blk true;
-            if (st == .initializing) {
-                // Subframe navigations bump to `.initializing` until headers land.
-                // Allow microtask enqueue/checkpoint so promise reactions and
-                // widget bootstrap are not dropped (Turnstile / reCAPTCHA iframes).
-                if (self.isChildFrame()) break :blk true;
-                // Root: after document parse completes, promise reactions and
-                // queueMicrotask from load handlers must drain before commit.
-                if (switch (self.context.global) {
-                    .frame => |f| f.realmParseComplete(),
-                    .worker => true,
-                }) break :blk true;
-            }
-            break :blk false;
-        },
-    };
+    // Preserve the existing child-frame and completed-parse exceptions.
+    const initializing_allowed = mode == .allow_draining and st == .initializing and
+        (self.isChildFrame() or switch (self.context.global) {
+            .frame => |f| f.realmParseComplete(),
+            .worker => true,
+        });
+    return RealmState.allowsJsEntry(st, mode == .allow_draining, initializing_allowed);
 }
 
 /// Central gate: all async / deferred JS entry should validate here first.
@@ -245,16 +234,8 @@ pub fn validateJsEntry(self: *const Execution, mode: JsEntryMode, source: RealmL
 
 pub fn captureTaskOwner(self: *const Execution) RealmLifecycleKernel.TaskOwner {
     return switch (self.context.global) {
-        .frame => |f| .{
-            .realm_id = f._frame_id,
-            .epoch = f.realmEpoch(),
-            .document_id = f._loader_id,
-        },
-        .worker => |w| .{
-            .realm_id = w._frame_id,
-            .epoch = w.realmEpoch(),
-            .document_id = w._loader_id,
-        },
+        .frame => |f| f.realmOwner(),
+        .worker => |w| RealmState.owner(w._frame_id, w.realmEpoch(), w._loader_id),
     };
 }
 

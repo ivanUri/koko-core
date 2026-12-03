@@ -67,7 +67,7 @@ fingerprint_seed: u64 = 0,
 injected_script: ?[]const u8 = null,
 
 /// CDP Emulation overrides for this session (set when attached via BrowserContext).
-emulation: ?*const @import("../../protocols/cdp/EmulationState.zig").State = null,
+emulation: ?*const @import("EmulationState.zig").State = null,
 
 // Shared allocator. Used by Session itself and borrowed by Pages.
 arena_pool: *ArenaPool,
