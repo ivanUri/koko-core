@@ -330,6 +330,31 @@ fn dispatchNode(self: *EventManager, target: *Node, event: *Event, comptime opts
         event._event_phase = .bubbling_phase;
         for (path[1..]) |current_target| {
             if (event._stop_propagation) break;
+
+            // ShadowRoot.onslotchange is a bubbling event handler: the slot
+            // is the target, and its shadow root is an ancestor on the path.
+            // Keep the change scoped to this new handler rather than changing
+            // ordering for all existing HTML inline handlers.
+            if (event._type_string.eql(comptime .wrap("slotchange"))) {
+                const root = switch (current_target._type) {
+                    .node => |n| n.is(ShadowRoot),
+                    else => null,
+                };
+                if (root) |shadow| {
+                    if (shadow.getOnSlotChange()) |handler| {
+                        was_handled = true;
+                        event._current_target = current_target;
+                        const original_target = event._target;
+                        if (event._needs_retargeting) {
+                            event._target = getAdjustedTarget(original_target, current_target);
+                        }
+                        EventManagerBase.invokeListener(local, local.ctx, local.toLocal(handler), current_target, event, "shadow slotchange handler");
+                        event._target = original_target;
+                        if (event._stop_immediate_propagation) break;
+                    }
+                }
+            }
+
             if (self.base.getListeners(current_target, event._type_string)) |list| {
                 try self.dispatchPhase(list, current_target, event, &was_handled, local, comptime .init(false, opts));
             }
