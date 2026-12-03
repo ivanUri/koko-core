@@ -16,6 +16,9 @@
     "test:koko-pool": "node --test bench/tests/koko-pool.test.mjs",
     "export-site": "node scripts/export-site.js",
     "compatibility": "node compatibility/cli.mjs",
-    "compatibility:test": "node --test compatibility/tests/*.test.mjs"
+    "compatibility:test": "node --test compatibility/tests/*.test.mjs",
+    "ci:quick": "node scripts/local-ci.mjs quick",
+    "ci:full": "node scripts/local-ci.mjs full",
+    "ci:runtime": "node scripts/local-ci.mjs runtime"
   }
 }

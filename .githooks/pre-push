@@ -1,0 +1,22 @@
+#!/bin/sh
+# Opt-in: git config --local core.hooksPath .githooks
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+head=$(git rev-parse HEAD)
+check=false
+while read -r local_ref local_sha remote_ref remote_sha; do
+    # Deleting a ref does not introduce code.
+    [ "$local_ref" = "(delete)" ] && continue
+    if [ "$local_sha" != "$head" ]; then
+        echo "[local-ci] Check out the commit you are pushing before running the pre-push gate." >&2
+        exit 1
+    fi
+    check=true
+done
+[ "$check" = true ] || exit 0
+if [ -n "$(git status --porcelain --untracked-files=normal)" ]; then
+    echo "[local-ci] Commit or stash working-tree changes before pushing; the gate must test the pushed commit." >&2
+    exit 1
+fi
+exec node scripts/local-ci.mjs quick
