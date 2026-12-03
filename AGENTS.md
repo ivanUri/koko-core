@@ -47,3 +47,16 @@ For every fix:
 
 If a proposed fix cannot be explained without mentioning the site that
 triggered it, stop and redesign it around the underlying browser invariant.
+
+## Module boundaries
+
+New engine code must not import adapters, protocols or the application umbrella.
+Keep support leaf-level. New `src/engine/` code must use explicit host contracts,
+not import runtime. Existing debt is reported and reduced in small tested changes.
+The Web API context registry is `src/core/js/ApiRegistry.zig`; preserve registration
+order and class IDs. Run `npm run architecture:audit` to generate the static import
+report at `coverage-results/architecture/report.json`. Use
+`npm run architecture:check` for working-tree changes versus HEAD, or
+`npm run architecture:audit -- --base <commit>` for committed changes.
+CI checks against push/PR base when available. This audit recognizes literal
+imports, not all compiler-level dependencies. No bindings without product need.

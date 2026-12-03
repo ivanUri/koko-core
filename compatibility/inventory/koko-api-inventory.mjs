@@ -194,6 +194,13 @@ function tokenize(source) {
       index += 1;
       continue;
     }
+    // Zig multiline string lines are opaque, including embedded JavaScript.
+    if (character === "\\" && source[index + 1] === "\\") {
+      const start = index;
+      while (index < source.length && source[index] !== "\n") index += 1;
+      tokens.push({ kind: "multiline-string", value: source.slice(start, index), start, end: index });
+      continue;
+    }
     if (character === "/" && source[index + 1] === "/") {
       const start = index;
       index += 2;
@@ -270,6 +277,21 @@ function tokenize(source) {
     index += 1;
   }
   return { tokens, comments };
+}
+
+// Static literal imports only; not a compiler dependency graph.
+export function scanZigImports(source) {
+  const { tokens } = tokenize(source);
+  const imports = [];
+  for (let i = 0; i + 4 < tokens.length; i++) {
+    if (tokens[i].kind === "punctuation" && tokens[i].value === "@" &&
+        tokens[i + 1].kind === "identifier" && tokens[i + 1].value === "import" &&
+        tokens[i + 2].value === "(" && tokens[i + 3].kind === "string" &&
+        tokens[i + 4].value === ")") {
+      imports.push(tokens[i + 3].value);
+    }
+  }
+  return [...new Set(imports)].sort();
 }
 
 function decodeZigString(value) {

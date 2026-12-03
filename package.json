@@ -25,6 +25,8 @@
     "coverage:extended": "node compatibility/coverage.mjs spa-extended",
     "coverage:full": "node compatibility/coverage.mjs full",
     "coverage:runtime": "node compatibility/coverage.mjs runtime",
-    "coverage:gate": "node compatibility/coverage.mjs gate"
+    "coverage:gate": "node compatibility/coverage.mjs gate",
+    "architecture:audit": "node scripts/architecture.mjs",
+    "architecture:check": "node scripts/architecture.mjs --base HEAD"
   }
 }

@@ -99,12 +99,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - name: Install Node dependencies
         run: npm ci --ignore-scripts
+      - name: Check architecture boundaries
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            npm run architecture:audit -- --base "$BASE"
+          else
+            npm run architecture:audit
+          fi
       - name: Run benchmark unit tests
         run: npm run benchmark:test
       - name: Run compatibility framework unit tests
