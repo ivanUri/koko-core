@@ -95,6 +95,7 @@ pub const Type = union(enum) {
     toggle_event: *@import("event/ToggleEvent.zig"),
     rtc_peer_connection_ice_event: *@import("rtc_bindings.zig").RTCPeerConnectionIceEvent,
     offline_audio_completion_event: *@import("event/OfflineAudioCompletionEvent.zig"),
+    animation_event: *@import("event/AnimationEvent.zig"),
 };
 
 pub const Options = struct {
@@ -214,6 +215,7 @@ pub fn is(self: *Event, comptime T: type) ?*T {
         .hash_change_event => |e| return if (T == @import("event/HashChangeEvent.zig")) e else null,
         .storage_event => |e| return if (T == @import("event/StorageEvent.zig")) e else null,
         .toggle_event => |e| return if (T == @import("event/ToggleEvent.zig")) e else null,
+        .animation_event => |e| return if (T == @import("event/AnimationEvent.zig")) e else null,
         .rtc_peer_connection_ice_event => |e| return if (T == @import("rtc_bindings.zig").RTCPeerConnectionIceEvent) e else null,
         .offline_audio_completion_event => |e| return if (T == @import("event/OfflineAudioCompletionEvent.zig")) e else null,
         .ui_event => |e| {
