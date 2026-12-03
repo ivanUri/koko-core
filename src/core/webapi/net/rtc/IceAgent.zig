@@ -686,7 +686,7 @@ fn handleStunMessage(self: *IceAgent, data: []const u8, from: net.Address, now_m
 
     const msg_type_raw = std.mem.readInt(u16, data[0..2], .big);
 
-    switch (@as(StunClient.MessageType, @enumFromInt(msg_type_raw))) {
+    switch (@as(StunClient.MessageType, @fromBackingInt(@intCast(msg_type_raw)))) {
         .binding_success => {
             // Could be STUN server response or ICE check response
             if (self._stun_state == .sent) {
@@ -763,7 +763,7 @@ fn handleInboundCheck(self: *IceAgent, data: []const u8, from: net.Address, now_
 fn buildBindingSuccessResponse(buf: []u8, tid: *const [12]u8, mapped: net.Address, pwd: []const u8) !usize {
     if (buf.len < 20) return error.AttributeOverflow;
 
-    std.mem.writeInt(u16, buf[0..2], @intFromEnum(StunClient.MessageType.binding_success), .big);
+    std.mem.writeInt(u16, buf[0..2], @backingInt(StunClient.MessageType.binding_success), .big);
     std.mem.writeInt(u16, buf[2..4], 0, .big);
     std.mem.writeInt(u32, buf[4..8], StunClient.STUN_MAGIC_COOKIE, .big);
     @memcpy(buf[8..20], tid);
@@ -779,7 +779,7 @@ fn buildBindingSuccessResponse(buf: []u8, tid: *const [12]u8, mapped: net.Addres
     computeHmacSha1ForResponse(buf[0..pos], pwd, &hmac);
 
     if (pos + 4 + 20 > buf.len) return error.AttributeOverflow;
-    std.mem.writeInt(u16, buf[pos..][0..2], @intFromEnum(StunClient.AttributeType.message_integrity), .big);
+    std.mem.writeInt(u16, buf[pos..][0..2], @backingInt(StunClient.AttributeType.message_integrity), .big);
     std.mem.writeInt(u16, buf[pos + 2 ..][0..2], 20, .big);
     @memcpy(buf[pos + 4 ..][0..20], &hmac);
     pos += 24;
@@ -791,7 +791,7 @@ fn buildBindingSuccessResponse(buf: []u8, tid: *const [12]u8, mapped: net.Addres
 fn writeXorMappedAddress(buf: []u8, pos: usize, addr: net.Address, tid: *const [12]u8) !usize {
     _ = tid;
     if (pos + 4 + 8 > buf.len) return error.AttributeOverflow;
-    std.mem.writeInt(u16, buf[pos..][0..2], @intFromEnum(StunClient.AttributeType.xor_mapped_address), .big);
+    std.mem.writeInt(u16, buf[pos..][0..2], @backingInt(StunClient.AttributeType.xor_mapped_address), .big);
     std.mem.writeInt(u16, buf[pos + 2 ..][0..2], 8, .big);
     buf[pos + 4] = 0; // reserved
     buf[pos + 5] = 0x01; // IPv4

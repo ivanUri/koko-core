@@ -383,7 +383,7 @@ fn handleBlobUrl(self: *XMLHttpRequest, exec: *const Execution) !void {
 }
 
 pub fn getReadyState(self: *const XMLHttpRequest) u32 {
-    return @intFromEnum(self._ready_state);
+    return @backingInt(self._ready_state);
 }
 
 pub fn getResponseHeader(self: *const XMLHttpRequest, name: []const u8) ?[]const u8 {
@@ -404,7 +404,7 @@ pub fn getResponseHeader(self: *const XMLHttpRequest, name: []const u8) ?[]const
 
 pub fn getAllResponseHeaders(self: *const XMLHttpRequest, exec: *const Execution) ![]const u8 {
     // Chrome exposes headers once readyState >= HEADERS_RECEIVED (2).
-    if (@intFromEnum(self._ready_state) < @intFromEnum(ReadyState.headers_received)) {
+    if (@backingInt(self._ready_state) < @backingInt(ReadyState.headers_received)) {
         return "";
     }
 
@@ -438,7 +438,7 @@ pub fn getStatus(self: *const XMLHttpRequest) u16 {
 }
 
 pub fn getStatusText(self: *const XMLHttpRequest) []const u8 {
-    return std.http.Status.phrase(@enumFromInt(self._response_status)) orelse "";
+    return std.http.Status.phrase(@fromBackingInt(@intCast(self._response_status))) orelse "";
 }
 
 pub fn getResponseURL(self: *XMLHttpRequest) []const u8 {
@@ -924,11 +924,11 @@ pub const JsApi = struct {
     };
 
     pub const constructor = bridge.constructor(XMLHttpRequest.init, .{});
-    pub const UNSENT = bridge.property(@intFromEnum(XMLHttpRequest.ReadyState.unsent), .{ .template = true });
-    pub const OPENED = bridge.property(@intFromEnum(XMLHttpRequest.ReadyState.opened), .{ .template = true });
-    pub const HEADERS_RECEIVED = bridge.property(@intFromEnum(XMLHttpRequest.ReadyState.headers_received), .{ .template = true });
-    pub const LOADING = bridge.property(@intFromEnum(XMLHttpRequest.ReadyState.loading), .{ .template = true });
-    pub const DONE = bridge.property(@intFromEnum(XMLHttpRequest.ReadyState.done), .{ .template = true });
+    pub const UNSENT = bridge.property(@backingInt(XMLHttpRequest.ReadyState.unsent), .{ .template = true });
+    pub const OPENED = bridge.property(@backingInt(XMLHttpRequest.ReadyState.opened), .{ .template = true });
+    pub const HEADERS_RECEIVED = bridge.property(@backingInt(XMLHttpRequest.ReadyState.headers_received), .{ .template = true });
+    pub const LOADING = bridge.property(@backingInt(XMLHttpRequest.ReadyState.loading), .{ .template = true });
+    pub const DONE = bridge.property(@backingInt(XMLHttpRequest.ReadyState.done), .{ .template = true });
 
     pub const upload = bridge.accessor(XMLHttpRequest.getUpload, null, .{});
     pub const onreadystatechange = bridge.accessor(XMLHttpRequest.getOnReadyStateChange, XMLHttpRequest.setOnReadyStateChange, .{});

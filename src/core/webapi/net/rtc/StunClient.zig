@@ -98,7 +98,7 @@ pub fn buildBindingRequest(
     if (buf.len < 20) return error.AttributeOverflow;
 
     // Message type = Binding Request
-    std.mem.writeInt(u16, buf[0..2], @intFromEnum(MessageType.binding_request), .big);
+    std.mem.writeInt(u16, buf[0..2], @backingInt(MessageType.binding_request), .big);
     // Message length placeholder (filled in later)
     std.mem.writeInt(u16, buf[2..4], 0, .big);
     // Magic cookie
@@ -109,27 +109,27 @@ pub fn buildBindingRequest(
 
     // --- Optional: ICE_CONTROLLING ---
     if (ice_controlling_tiebreaker) |tb| {
-        pos = try writeAttr(buf, pos, @intFromEnum(AttributeType.ice_controlling), 8);
+        pos = try writeAttr(buf, pos, @backingInt(AttributeType.ice_controlling), 8);
         std.mem.writeInt(u64, buf[pos..][0..8], tb, .big);
         pos += 8;
     }
 
     // --- Optional: PRIORITY ---
     if (priority) |p| {
-        pos = try writeAttr(buf, pos, @intFromEnum(AttributeType.priority), 4);
+        pos = try writeAttr(buf, pos, @backingInt(AttributeType.priority), 4);
         std.mem.writeInt(u32, buf[pos..][0..4], p, .big);
         pos += 4;
     }
 
     // --- Optional: USE-CANDIDATE (for ICE nomination) ---
     if (use_candidate) {
-        pos = try writeAttr(buf, pos, @intFromEnum(AttributeType.use_candidate), 0);
+        pos = try writeAttr(buf, pos, @backingInt(AttributeType.use_candidate), 0);
     }
 
     // --- Optional: USERNAME ---
     if (username) |uname| {
         const padded_len = std.mem.alignForward(usize, uname.len, 4);
-        pos = try writeAttr(buf, pos, @intFromEnum(AttributeType.username), @intCast(uname.len));
+        pos = try writeAttr(buf, pos, @backingInt(AttributeType.username), @intCast(uname.len));
         if (pos + padded_len > buf.len) return error.AttributeOverflow;
         @memcpy(buf[pos..][0..uname.len], uname);
         // Zero-pad to 4-byte boundary
@@ -150,7 +150,7 @@ pub fn buildBindingRequest(
         var hmac: [20]u8 = undefined;
         computeHmacSha1(buf[0..pos], pwd, &hmac);
 
-        pos = try writeAttr(buf, pos, @intFromEnum(AttributeType.message_integrity), 20);
+        pos = try writeAttr(buf, pos, @backingInt(AttributeType.message_integrity), 20);
         if (pos + 20 > buf.len) return error.AttributeOverflow;
         @memcpy(buf[pos..][0..20], &hmac);
         pos += 20;
@@ -162,7 +162,7 @@ pub fn buildBindingRequest(
     std.mem.writeInt(u16, buf[2..4], fp_msg_len, .big);
 
     const crc = crc32(buf[0..pos]) ^ 0x5354554E;
-    pos = try writeAttr(buf, pos, @intFromEnum(AttributeType.fingerprint), 4);
+    pos = try writeAttr(buf, pos, @backingInt(AttributeType.fingerprint), 4);
     if (pos + 4 > buf.len) return error.AttributeOverflow;
     std.mem.writeInt(u32, buf[pos..][0..4], crc, .big);
     pos += 4;
@@ -178,7 +178,7 @@ pub fn buildBindingRequest(
 pub fn parseBindingResponse(data: []const u8) !BindingResponse {
     if (data.len < 20) return StunError.TooShort;
 
-    const msg_type: MessageType = @enumFromInt(std.mem.readInt(u16, data[0..2], .big));
+    const msg_type: MessageType = @fromBackingInt(@intCast(std.mem.readInt(u16, data[0..2], .big)));
     const msg_len = std.mem.readInt(u16, data[2..4], .big);
     const magic = std.mem.readInt(u32, data[4..8], .big);
 
@@ -205,7 +205,7 @@ pub fn parseBindingResponse(data: []const u8) !BindingResponse {
         const padded = std.mem.alignForward(usize, attr_len, 4);
         offset = val_start + padded;
 
-        switch (@as(AttributeType, @enumFromInt(attr_type))) {
+        switch (@as(AttributeType, @fromBackingInt(@intCast(attr_type)))) {
             .xor_mapped_address => {
                 mapped_addr = try parseXorMappedAddress(data[val_start..val_end], &tid);
             },
@@ -242,7 +242,7 @@ pub fn verifyMessageIntegrity(data: []const u8, local_pwd: []const u8) bool {
         const attr_len = std.mem.readInt(u16, data[offset + 2 ..][0..2], .big);
         const val_start = offset + 4;
 
-        if (@as(AttributeType, @enumFromInt(attr_type)) == .message_integrity) {
+        if (@as(AttributeType, @fromBackingInt(@intCast(attr_type))) == .message_integrity) {
             if (attr_len != 20) return false;
             if (val_start + 20 > data.len) return false;
 

@@ -146,7 +146,7 @@ pub fn getAltKey(self: *const MouseEvent) bool {
 }
 
 pub fn getButton(self: *const MouseEvent) u8 {
-    return @intFromEnum(self._button);
+    return @backingInt(self._button);
 }
 
 pub fn getButtons(self: *const MouseEvent) u16 {
@@ -256,8 +256,12 @@ pub fn initMouseEvent(
     self._movement_y = 0;
 }
 
-pub fn getMovementX(self: *const MouseEvent) f64 { return self._movement_x; }
-pub fn getMovementY(self: *const MouseEvent) f64 { return self._movement_y; }
+pub fn getMovementX(self: *const MouseEvent) f64 {
+    return self._movement_x;
+}
+pub fn getMovementY(self: *const MouseEvent) f64 {
+    return self._movement_y;
+}
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(MouseEvent);

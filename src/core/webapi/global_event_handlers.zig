@@ -40,7 +40,7 @@ const Key = struct {
         if (comptime IS_DEBUG) {
             assert(ptr < (1 << 57), "Key.fuse: pointer overflow", .{ .ptr = ptr });
         }
-        return ptr | (@as(u64, @intFromEnum(self.handler)) << 57);
+        return ptr | (@as(u64, @backingInt(self.handler)) << 57);
     }
 };
 
@@ -169,7 +169,7 @@ const typeToHandler = std.StaticStringMap(Handler).initComptime(blk: {
     const info = @typeInfo(Handler).@"enum";
     var entries: [info.field_names.len]struct { []const u8, Handler } = undefined;
     for (info.field_names, info.field_values, 0..) |name, value, i| {
-        entries[i] = .{ name[2..], @enumFromInt(value) };
+        entries[i] = .{ name[2..], @fromBackingInt(@intCast(value)) };
     }
     break :blk entries;
 });

@@ -640,7 +640,7 @@ fn httpHeaderDoneCallback(response: HttpClient.Response) !bool {
     if (status >= 300 and status < 400 and status != 304) return true;
 
     res._status = status;
-    res._status_text = std.http.Status.phrase(@enumFromInt(status)) orelse "";
+    res._status_text = std.http.Status.phrase(@fromBackingInt(@intCast(status))) orelse "";
     res._url = try URL.withoutFragment(arena, response.url());
     res._is_redirected = response.redirectCount().? > 0;
 
