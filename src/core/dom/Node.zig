@@ -1271,20 +1271,20 @@ pub const JsApi = struct {
     pub const isConnected = bridge.accessor(Node.isConnected, null, .{});
     pub const ownerDocument = bridge.accessor(Node.ownerDocument, null, .{});
     pub const hasChildNodes = bridge.function(Node.hasChildNodes, .{});
-    pub const isSameNode = bridge.function(Node.isSameNode, .{});
-    pub const contains = bridge.function(Node.contains, .{});
+    pub const isSameNode = bridge.function(Node.isSameNode, .{ .length = 1 });
+    pub const contains = bridge.function(Node.contains, .{ .length = 1 });
     pub const removeChild = bridge.function(Node.removeChild, .{ .dom_exception = true });
     pub const nodeValue = bridge.accessor(Node.getNodeValue, Node.setNodeValue, .{});
-    pub const insertBefore = bridge.function(Node.insertBefore, .{ .dom_exception = true });
+    pub const insertBefore = bridge.function(Node.insertBefore, .{ .length = 2, .dom_exception = true });
     pub const replaceChild = bridge.function(Node.replaceChild, .{ .dom_exception = true });
     pub const normalize = bridge.function(Node.normalize, .{});
     pub const cloneNode = bridge.function(Node.cloneNode, .{ .dom_exception = true });
     pub const compareDocumentPosition = bridge.function(Node.compareDocumentPosition, .{});
     pub const getRootNode = bridge.function(Node.getRootNode, .{});
     pub const isEqualNode = bridge.function(Node.isEqualNode, .{});
-    pub const lookupNamespaceURI = bridge.function(Node.lookupNamespaceURI, .{});
-    pub const lookupPrefix = bridge.function(Node.lookupPrefix, .{});
-    pub const isDefaultNamespace = bridge.function(Node.isDefaultNamespace, .{});
+    pub const lookupNamespaceURI = bridge.function(Node.lookupNamespaceURI, .{ .length = 1 });
+    pub const lookupPrefix = bridge.function(Node.lookupPrefix, .{ .length = 1 });
+    pub const isDefaultNamespace = bridge.function(Node.isDefaultNamespace, .{ .length = 1 });
 
     fn _baseURI(self: *Node, frame: *const Frame) []const u8 {
         return self.ownerFrame(@constCast(frame)).base();
