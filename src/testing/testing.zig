@@ -574,6 +574,39 @@ test "tests:beforeAll" {
     wg.wait();
 }
 
+test "Engine embedder: live page, navigation and stale handles" {
+    const Runtime = @import("../public/Runtime.zig").Runtime;
+    const runtime = Runtime.init(test_session);
+    try std.testing.expect(runtime.currentPage() == null);
+    const page = try runtime.newPage();
+    defer {
+        if (runtime.currentPage()) |current| current.close() catch {};
+    }
+    try std.testing.expectError(error.PageAlreadyExists, runtime.newPage());
+    try page.goto("about:blank");
+    const outcome = try page.wait(.{ .ms = 2000, .until = .load });
+    try std.testing.expectEqual(@as(@TypeOf(outcome), .completed), outcome);
+    const value = try page.evalString(std.testing.allocator, "document.body.textContent = 'embedder-contract'; 'ok'");
+    defer std.testing.allocator.free(value);
+    try std.testing.expectEqualStrings("ok", value);
+    var output = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer output.deinit();
+    try page.content(&output.writer);
+    try std.testing.expect(std.mem.indexOf(u8, output.written(), "embedder-contract") != null);
+    try page.goto("about:blank");
+    const second = try page.wait(.{ .ms = 2000, .until = .load });
+    try std.testing.expectEqual(@as(@TypeOf(second), .completed), second);
+    const fresh = try page.evalString(std.testing.allocator, "document.body.textContent");
+    defer std.testing.allocator.free(fresh);
+    try std.testing.expectEqualStrings("", fresh);
+    try page.close();
+    try std.testing.expectError(error.StalePage, page.content(&output.writer));
+    const next = try runtime.newPage();
+    try std.testing.expect(next.frame_id != page.frame_id);
+    try std.testing.expectError(error.StalePage, page.content(&output.writer));
+    try next.close();
+}
+
 test "V8 migration: WebAPI registration and receiver smoke" {
     try htmlRunner("regression/v8_migration_webapi.html", .{});
 }

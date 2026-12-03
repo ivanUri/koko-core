@@ -1,5 +1,12 @@
 const std = @import("std");
+/// Borrowed embedder API; legacy internal exports below remain unchanged.
 pub const Runtime = @import("public/Runtime.zig").Runtime;
+pub const Embedder = struct {
+    pub const Runtime = @import("public/Runtime.zig").Runtime;
+    pub const Browser = @import("public/Browser.zig").Browser;
+    pub const Session = @import("public/Session.zig").Session;
+    pub const Page = @import("public/Frame.zig").Frame;
+};
 pub const Browser = @import("core/browser/Browser.zig");
 pub const Session = @import("core/browser/Session.zig");
 pub const Frame = @import("core/browser/Frame.zig");

@@ -539,3 +539,29 @@ ownership. Next: audit dependencies, repair the incomplete public facade,
 extract realm-owned host interfaces from Frame, and generate typed bindings
 for a small product-selected WebIDL allowlist. No new no-op APIs, second DOM,
 IPC or repository extraction before standalone engine build/tests are proven.
+
+## Modular Web Engine migration (phases 2 and 3, initial cuts)
+
+`src/core/browser/RealmState.zig` owns pure realm identity, stale-task and
+entry policy. The old lifecycle kernel re-exports those types and retains
+trace hooks. Frame still owns document lifetime, scheduler cancellation and
+teardown; no second state store was introduced. Session consumes the engine's
+`EmulationState.zig`; the CDP path re-exports the identical types.
+
+`koko.Embedder` exposes a borrowed, synchronous session facade:
+`Runtime.init(session)`, `newPage()`, `currentPage()`, and Page methods
+`goto`, `wait`, `content`, `evalString`, `close`. The host must initialize
+and own App/Browser/Notification/Session, service the network, retain Session
+for all handles, and call on the owning V8 thread outside callbacks. Never
+reuse a handle after closing or replacing its Session. Page handles resolve
+the current root by ID instead of retaining a Frame pointer across navigation.
+Wait outcomes are explicit; synchronous JS returns an owned string and does
+not await promises. No new browser/realm/network owner is created.
+
+The former nonfunctional public wrappers have been replaced; their signatures
+are intentionally not preserved. Existing internal root Browser, Session,
+Frame, CLI/CDP/MCP exports stay unchanged. This is a first embedder contract,
+not a stable ABI or independently buildable package. Native contract test:
+`TEST_FILTER="Engine embedder" node scripts/build-with-v8.mjs test`.
+Continue extracting ownership and host service contracts only after native
+build, lifecycle tests and benchmark gates pass.

@@ -1,50 +1,25 @@
-const std = @import("std");
-const App = @import("../runtime/App.zig");
+//! Borrowed, synchronous embedder facade. The host owns App, Network,
+//! Browser and Session, runs the network loop and keeps the session alive.
+//! Do not call from V8 callbacks or share across threads.
+const CoreSession = @import("../core/browser/Session.zig");
+pub const Page = @import("Frame.zig").Frame;
 
 pub const Runtime = struct {
-    allocator: std.mem.Allocator,
-    config: Config,
-    app: *App,
+    session: *CoreSession,
 
-    pub const Config = struct {
-        port: u16 = 0,
-        address: []const u8 = "127.0.0.1",
-        // Additional configs as needed
-    };
-
-    pub fn init(allocator: std.mem.Allocator, config: Config) !*Runtime {
-        const self = try allocator.create(Runtime);
-
-        self.* = Runtime{
-            .allocator = allocator,
-            .config = config,
-            .app = try App.init(allocator),
-        };
-
-        return self;
+    pub fn init(session: *CoreSession) Runtime {
+        return .{ .session = session };
     }
 
-    pub fn start(self: *Runtime) !void {
-        // map to internal app start
-        try self.app.start();
+    pub fn newPage(self: Runtime) !Page {
+        if (self.session.hasPage() or self.session.pendingPage() != null) return error.PageAlreadyExists;
+        if (self.session.navigationCritical()) return error.EngineBusy;
+        const frame = try self.session.createPage();
+        return .{ .session = self.session, .frame_id = frame.frameId() };
     }
 
-    pub fn run(self: *Runtime) !void {
-        // map to internal app run
-        try self.app.run();
-    }
-
-    pub fn stop(self: *Runtime) void {
-        self.app.stop();
-    }
-
-    pub fn deinit(self: *Runtime) void {
-        self.app.deinit();
-        self.allocator.destroy(self);
-    }
-
-    pub fn createBrowser(self: *Runtime) !*@import("Browser.zig").Browser {
-        // Wrapper for browser
-        return try @import("Browser.zig").Browser.init(self.allocator, self.app);
+    pub fn currentPage(self: Runtime) ?Page {
+        const page = self.session.currentPage() orelse return null;
+        return .{ .session = self.session, .frame_id = page.frame.frameId() };
     }
 };

@@ -1,28 +1,16 @@
-const std = @import("std");
-const App = @import("../runtime/App.zig");
+//! Borrowed host browser adapter. No independent isolate or App ownership.
+const CoreBrowser = @import("../core/browser/Browser.zig");
+const Runtime = @import("Runtime.zig").Runtime;
 
 pub const Browser = struct {
-    allocator: std.mem.Allocator,
-    app: *App,
-    internal_browser: *@import("../core/browser/Browser.zig"),
+    browser: *CoreBrowser,
 
-    pub fn init(allocator: std.mem.Allocator, app: *App) !*Browser {
-        const self = try allocator.create(Browser);
-        // Assuming app provides access to a browser, or we create one
-        // For now, let's keep it simple
-        self.* = Browser{
-            .allocator = allocator,
-            .app = app,
-            .internal_browser = app.browser orelse return error.BrowserNotAvailable,
-        };
-        return self;
+    pub fn init(browser: *CoreBrowser) Browser {
+        return .{ .browser = browser };
     }
 
-    pub fn newSession(self: *Browser) !*@import("Session.zig").Session {
-        return try @import("Session.zig").Session.init(self.allocator, self.internal_browser.newSession());
-    }
-
-    pub fn deinit(self: *Browser) void {
-        self.allocator.destroy(self);
+    pub fn currentSession(self: Browser) ?Runtime {
+        if (self.browser.session) |*session| return Runtime.init(session);
+        return null;
     }
 };
