@@ -38,7 +38,7 @@ function documentState(html, url) {
   };
 }
 
-function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false }) {
+function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampleMs = 100 }) {
   return new Promise((resolveResult, rejectResult) => {
     const child = spawn(binary, args, {
       cwd,
@@ -51,7 +51,7 @@ function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false }) {
       if (!child.pid) return;
       try { snapshots.push(processTreeSnapshot(child.pid)); } catch { /* short-lived process */ }
     };
-    const sampler = setInterval(sample, 100);
+    const sampler = setInterval(sample, sampleMs);
     sampler.unref();
     const stdout = [];
     const stderr = [];
@@ -90,6 +90,7 @@ function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false }) {
       rejectResult(error);
     });
     child.once("close", async (code, signal) => {
+      const fetchProcessMs = performance.now() - started;
       clearTimeout(timer);
       clearTimeout(escalation);
       clearInterval(sampler);
@@ -107,7 +108,7 @@ function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false }) {
       resolveResult({
         html: evidence.partialHtml,
         diagnostic,
-        fetchProcessMs: performance.now() - started,
+        fetchProcessMs,
         resourceSamples: snapshots.length,
         sampledPeakRssBytes: snapshots.length ? Math.max(...snapshots.map(s => s.rssBytes)) : null,
         sampledPeakVirtualMemoryBytes: snapshots.length ? Math.max(...snapshots.map(s => s.virtualMemoryBytes)) : null,
@@ -126,14 +127,14 @@ class KokoCoreSession {
     this.state = null;
   }
 
-  async navigate(url, { waitUntil = "domcontentloaded", timeoutMs = 45_000, settleMs = 0 } = {}) {
+  async navigate(url, { waitUntil = "domcontentloaded", timeoutMs = 45_000, settleMs = 0, waitMs = 0 } = {}) {
     const started = performance.now();
     const args = [
       "fetch",
       "--dump", "html",
       "--with-base",
       "--wait-until", waitUntil,
-      "--wait-ms", "0",
+      "--wait-ms", String(waitMs),
       "--observe-ms", String(settleMs),
       "--terminate-ms", String(timeoutMs + settleMs + 5_000),
       "--user-data-dir", this.profileDirectory,
@@ -147,6 +148,7 @@ class KokoCoreSession {
       cwd: this.adapter.options.projectRoot,
       timeoutMs: timeoutMs + settleMs + 10_000,
       sampleOnTimeout: this.adapter.options.sampleOnTimeout ?? false,
+      sampleMs: this.adapter.options.sampleMs ?? 100,
     });
     const { html, ...resources } = result;
     if (!/<html\b/i.test(html) || !/<\/html\s*>/i.test(html)) {
