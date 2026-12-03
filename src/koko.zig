@@ -151,10 +151,12 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     log.debug(.app, "fetch wait start", .{ .url = url, .wait_ms = opts.wait_ms, .wait_until = opts.wait_until });
     const wait_outcome = try runner.waitWithOutcome(.{ .ms = opts.wait_ms, .until = opts.wait_until });
     log.info(.app, "fetch lifecycle outcome", .{ .outcome = wait_outcome, .until = opts.wait_until });
+    if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
     diagnostic_stage = "background_observation";
     if (opts.observe_ms > 0) {
         log.debug(.app, "fetch background observe start", .{ .url = url, .observe_ms = opts.observe_ms });
         try runner.pumpFor(opts.observe_ms);
+        if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
         log.debug(.app, "fetch background observe done", .{ .url = url });
     }
     diagnostic_stage = "lazy_expansion";
@@ -220,8 +222,9 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         log.debug(.app, "fetch wait script done", .{ .url = url });
     }
 
-    diagnostic_stage = "snapshot_export";
+    diagnostic_stage = "pre_snapshot_termination_check";
     if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
+    diagnostic_stage = "snapshot_export";
 
     // Snapshot browser-owned storage after all requested waits/actions have
     // settled. This powers Observatory's Application panel without exposing
