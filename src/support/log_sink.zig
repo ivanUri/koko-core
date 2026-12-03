@@ -110,7 +110,7 @@ const Sink = struct {
     context: Context = .{},
 
     fn channelIndex(channel: Channel) usize {
-        return @intFromEnum(channel);
+        return @backingInt(channel);
     }
 
     pub fn channelLevel(self: *const Sink, channel: Channel) ?Level {
@@ -118,9 +118,9 @@ const Sink = struct {
     }
 
     pub fn enabledForChannel(self: *const Sink, channel: Channel, level: Level, global: Level) bool {
-        if (@intFromEnum(level) < @intFromEnum(global)) return false;
+        if (@backingInt(level) < @backingInt(global)) return false;
         if (self.channelLevel(channel)) |cl| {
-            if (@intFromEnum(level) < @intFromEnum(cl)) return false;
+            if (@backingInt(level) < @backingInt(cl)) return false;
         }
         return true;
     }
@@ -203,7 +203,7 @@ const Sink = struct {
         }
 
         inline for (@typeInfo(Channel).@"enum".field_values) |value| {
-            const ch: Channel = @enumFromInt(value);
+            const ch: Channel = @fromBackingInt(@intCast(value));
             const path = try std.fs.path.join(allocator, &.{ run_dir, ch.tag(), "all.log" });
             defer allocator.free(path);
             self.channel_files[channelIndex(ch)] = try openFile(path);
@@ -272,7 +272,7 @@ const Sink = struct {
         }
 
         if (self.combined) |*file| try writeLineFlush(file, line);
-        if (@intFromEnum(level) >= @intFromEnum(Level.warn)) {
+        if (@backingInt(level) >= @backingInt(Level.warn)) {
             if (self.errors) |*file| try writeLineFlush(file, line);
         }
     }
@@ -421,7 +421,7 @@ pub fn channelEnabled(scope: Scope, level: Level, global: Level) bool {
         const ch = scopeChannel(scope);
         return s.enabledForChannel(ch, level, global);
     }
-    return @intFromEnum(level) >= @intFromEnum(global);
+    return @backingInt(level) >= @backingInt(global);
 }
 
 pub fn routeFormattedLine(scope: Scope, level: Level, msg: []const u8, line: []const u8) void {

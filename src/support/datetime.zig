@@ -334,7 +334,7 @@ pub const DateTime = struct {
 
         _ = std.meta.stringToEnum(enum { UT, GMT, Z }, parser.rest()) orelse return error.UnsupportedTimeZone;
 
-        return initUTC(year, @intFromEnum(month) + 1, day, tm.hour, tm.min, tm.sec, tm.micros);
+        return initUTC(year, @backingInt(month) + 1, day, tm.hour, tm.min, tm.sec, tm.micros);
     }
 
     pub fn parseRFC3339(input: []const u8) !DateTime {

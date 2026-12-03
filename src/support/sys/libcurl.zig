@@ -709,7 +709,7 @@ pub fn disableDebugHook(easy: *Curl) Error!void {
 }
 
 pub fn curl_easy_setopt(easy: *Curl, comptime option: CurlOption, value: anytype) Error!void {
-    const opt: c.CURLoption = @intFromEnum(option);
+    const opt: c.CURLoption = @backingInt(option);
     const code = switch (option) {
         .verbose,
         .post,
@@ -834,7 +834,7 @@ pub fn curl_easy_setopt(easy: *Curl, comptime option: CurlOption, value: anytype
                     fn cb(handle: ?*Curl, msg_type: c.curl_infotype, raw: [*c]u8, len: usize, user: ?*anyopaque) callconv(.c) c_int {
                         const h = handle orelse unreachable;
                         const u = user orelse unreachable;
-                        return value(h, @enumFromInt(msg_type), raw, len, u);
+                        return value(h, @fromBackingInt(@intCast(msg_type)), raw, len, u);
                     }
                 }.cb,
                 else => @compileError("expected Zig function or null for " ++ @tagName(option) ++ ", got " ++ @typeName(@TypeOf(value))),
@@ -848,7 +848,7 @@ pub fn curl_easy_setopt(easy: *Curl, comptime option: CurlOption, value: anytype
                 .@"fn" => struct {
                     fn cb(clientp: ?*anyopaque, purpose: c.curlsocktype, address: [*c]c.curl_sockaddr) callconv(.c) c.curl_socket_t {
                         const addr: *CurlSockAddr = @ptrCast(address orelse return CURL_SOCKET_BAD);
-                        return value(@enumFromInt(purpose), addr, clientp);
+                        return value(@fromBackingInt(@intCast(purpose)), addr, clientp);
                     }
                 }.cb,
                 else => @compileError("expected Zig function or null for " ++ @tagName(option) ++ ", got " ++ @typeName(@TypeOf(value))),
@@ -919,7 +919,7 @@ pub fn curl_easy_getinfo(easy: *Curl, comptime info: CurlInfo, out: anytype) Err
         @compileError("curl_easy_getinfo out must be a pointer, got " ++ @typeName(@TypeOf(out)));
     }
 
-    const inf: c.CURLINFO = @intFromEnum(info);
+    const inf: c.CURLINFO = @backingInt(info);
     const code = switch (info) {
         .effective_url,
         .primary_ip,
@@ -971,7 +971,7 @@ pub fn curl_easy_header(
     hout: *?*CurlHeader,
 ) ErrorHeader!void {
     var c_hout: [*c]CurlHeader = null;
-    const code = c.curl_easy_header(easy, name, index, @intFromEnum(origin), request, &c_hout);
+    const code = c.curl_easy_header(easy, name, index, @backingInt(origin), request, &c_hout);
     switch (code) {
         c.CURLHE_OK => {
             hout.* = @ptrCast(c_hout);
@@ -998,7 +998,7 @@ pub fn curl_easy_nextheader(
     request: c_int,
     prev: ?*CurlHeader,
 ) ?*CurlHeader {
-    const ptr = c.curl_easy_nextheader(easy, @intFromEnum(origin), request, prev);
+    const ptr = c.curl_easy_nextheader(easy, @backingInt(origin), request, prev);
     if (ptr == null) return null;
     return @ptrCast(ptr);
 }
@@ -1012,7 +1012,7 @@ pub fn curl_multi_cleanup(multi: *CurlM) ErrorMulti!void {
 }
 
 pub fn curl_multi_setopt(multi: *CurlM, comptime option: CurlMOption, value: anytype) ErrorMulti!void {
-    const opt: c.CURLMoption = @intFromEnum(option);
+    const opt: c.CURLMoption = @backingInt(option);
     const code = switch (option) {
         .max_host_connections => blk: {
             const n: c_long = switch (@typeInfo(@TypeOf(value))) {

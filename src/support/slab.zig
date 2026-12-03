@@ -300,7 +300,7 @@ pub const SlabAllocator = struct {
                 for (self.slabs) |slab| {
                     try stream.print("  {d:5} | {d:4} | {d:6} | {d:6} | {d:6} | {d:10} | {d:5.1}%\n", .{
                         slab.key.size,
-                        @intFromEnum(slab.key.alignment),
+                        @backingInt(slab.key.alignment),
                         slab.chunk_count,
                         slab.total_slots,
                         slab.slots_in_use,

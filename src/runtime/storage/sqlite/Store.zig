@@ -134,7 +134,7 @@ pub fn cookieUpsert(self: *Store, cookie: anytype) !void {
         .expires = cookie.expires,
         .secure = cookie.secure,
         .http_only = cookie.http_only,
-        .same_site = @intFromEnum(cookie.same_site),
+        .same_site = @backingInt(cookie.same_site),
         .source_secure = cookie.source_secure,
         .source_port = cookie.source_port,
         .partitioned = cookie.partitioned,
@@ -267,7 +267,7 @@ const CoalesceKey = union(enum) {
 const CoalesceContext = struct {
     pub fn hash(_: CoalesceContext, key: CoalesceKey) u64 {
         var hasher = std.hash.Wyhash.init(0);
-        hasher.update(&.{@intFromEnum(std.meta.activeTag(key))});
+        hasher.update(&.{@backingInt(std.meta.activeTag(key))});
         switch (key) {
             .local => |v| {
                 hashPart(&hasher, v.origin);
