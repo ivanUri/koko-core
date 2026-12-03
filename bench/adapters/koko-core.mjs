@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { spawn } from "node:child_process";
+import { spawn, execFile } from "node:child_process";
 import { resolve } from "node:path";
 import { processTreeSnapshot } from "../common/process-tree.mjs";
 import {
@@ -38,7 +38,7 @@ function documentState(html, url) {
   };
 }
 
-function runFetch(binary, args, { cwd, timeoutMs }) {
+function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false }) {
   return new Promise((resolveResult, rejectResult) => {
     const child = spawn(binary, args, {
       cwd,
@@ -56,12 +56,30 @@ function runFetch(binary, args, { cwd, timeoutMs }) {
     const stdout = [];
     const stderr = [];
     let timedOut = false;
+    let nativeSample = "";
+    let sampleDone = Promise.resolve();
+    let escalation;
+    const terminate = () => {
+      if (child.exitCode !== null || child.signalCode !== null) return;
+      child.kill("SIGTERM");
+      escalation = setTimeout(() => {
+        if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
+      }, 2_000);
+      escalation.unref();
+    };
     const timer = setTimeout(() => {
       timedOut = true;
-      child.kill("SIGTERM");
-      setTimeout(() => {
-        if (child.exitCode === null) child.kill("SIGKILL");
-      }, 2_000).unref();
+      // Capture a short native stack sample before terminating a stuck process.
+      // macOS sample is optional; failure to collect must not block cleanup.
+      if (sampleOnTimeout && process.platform === "darwin" && child.pid) {
+        sampleDone = new Promise(resolve => {
+          execFile("/usr/bin/sample", [String(child.pid), "1", "10"], {timeout:3000,maxBuffer:4*1024*1024}, (error, out, err) => {
+            nativeSample = [out,err,error?.message].filter(Boolean).join("\n");
+            terminate();
+            resolve();
+          });
+        });
+      } else terminate();
     }, timeoutMs);
 
     child.stdout.on("data", (chunk) => stdout.push(chunk));
@@ -71,10 +89,12 @@ function runFetch(binary, args, { cwd, timeoutMs }) {
       clearInterval(sampler);
       rejectResult(error);
     });
-    child.once("close", (code, signal) => {
+    child.once("close", async (code, signal) => {
       clearTimeout(timer);
+      clearTimeout(escalation);
       clearInterval(sampler);
-      const diagnostic = Buffer.concat(stderr).toString("utf8").trim();
+      await sampleDone;
+      const diagnostic = [Buffer.concat(stderr).toString("utf8").trim(), nativeSample && ("\n--- Native timeout sample ---\n" + nativeSample)].filter(Boolean).join("\n");
       const evidence = { partialHtml: Buffer.concat(stdout).toString("utf8"), diagnostic, exitCode: code, signal };
       if (timedOut) {
         rejectResult(Object.assign(new Error(`Koko core fetch timed out after ${timeoutMs} ms`), evidence));
@@ -118,7 +138,7 @@ class KokoCoreSession {
       "--terminate-ms", String(timeoutMs + settleMs + 5_000),
       "--user-data-dir", this.profileDirectory,
       "--http-cache-dir", `${this.profileDirectory}/cache`,
-      "--log-level", "warn",
+      "--log-level", this.adapter.options.logLevel ?? "warn",
       url,
     ];
     this.state = null;
@@ -126,6 +146,7 @@ class KokoCoreSession {
     const result = await runFetch(this.adapter.binary, args, {
       cwd: this.adapter.options.projectRoot,
       timeoutMs: timeoutMs + settleMs + 10_000,
+      sampleOnTimeout: this.adapter.options.sampleOnTimeout ?? false,
     });
     const { html, ...resources } = result;
     if (!/<html\b/i.test(html) || !/<\/html\s*>/i.test(html)) {
