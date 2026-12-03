@@ -229,10 +229,12 @@ const HreflangReflection = AttributeReflection.String(Anchor, "hreflang");
 const PingReflection = AttributeReflection.String(Anchor, "ping");
 
 pub const JsApi = struct {
+    // BEGIN GENERATED WEBIDL BINDINGS
     pub const charset = bridge.accessor(AttributeReflection.String(Anchor, "charset").get, AttributeReflection.String(Anchor, "charset").set, .{});
     pub const coords = bridge.accessor(AttributeReflection.String(Anchor, "coords").get, AttributeReflection.String(Anchor, "coords").set, .{});
     pub const rev = bridge.accessor(AttributeReflection.String(Anchor, "rev").get, AttributeReflection.String(Anchor, "rev").set, .{});
     pub const shape = bridge.accessor(AttributeReflection.String(Anchor, "shape").get, AttributeReflection.String(Anchor, "shape").set, .{});
+    // END GENERATED WEBIDL BINDINGS
     pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Anchor).get, AttributeReflection.ReferrerPolicy(Anchor).set, .{});
     pub const bridge = js.Bridge(Anchor);
 

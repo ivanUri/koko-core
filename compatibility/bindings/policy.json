@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "webrefCommit": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
+  "context": "Window",
+  "groups": [
+    {
+      "interface": "HTMLAnchorElement",
+      "zigType": "Anchor",
+      "file": "src/core/webapi/element/html/Anchor.zig",
+      "members": [
+        "charset",
+        "coords",
+        "rev",
+        "shape"
+      ]
+    },
+    {
+      "interface": "HTMLLinkElement",
+      "zigType": "Link",
+      "file": "src/core/webapi/element/html/Link.zig",
+      "members": [
+        "charset",
+        "rev",
+        "target"
+      ]
+    }
+  ]
+}
