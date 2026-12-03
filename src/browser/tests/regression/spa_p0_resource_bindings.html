@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  function eq(a, b, label) {
+    if (a !== b) throw new Error(label + ": expected " + b + ", got " + a);
+  }
+  for (const tag of ["script", "link"]) {
+    const el = document.createElement(tag);
+    eq(el.integrity, "", tag + " integrity default");
+    el.integrity = "sha256-example";
+    eq(el.getAttribute("integrity"), "sha256-example", "integrity reflection");
+    el.removeAttribute("integrity");
+    eq(el.integrity, "", "integrity removed");
+    const list = el.blocking;
+    eq(el.blocking, list, "blocking same object");
+    eq(list.length, 0, "blocking empty");
+    eq(list.supports("RENDER"), true, "case-insensitive render token");
+    eq(list.supports("unknown"), false, "unknown token");
+    list.add("render");
+    eq(el.getAttribute("blocking"), "render", "blocking mutation");
+    el.blocking = "other render";
+    eq(list.contains("other"), true, "blocking PutForwards");
+    el.removeAttribute("blocking");
+    eq(list.length, 0, "blocking live");
+  }
+  const script = document.createElement("script");
+  eq(script.crossOrigin, null, "crossOrigin absent");
+  script.crossOrigin = "USE-CREDENTIALS";
+  eq(script.getAttribute("crossorigin"), "USE-CREDENTIALS", "crossOrigin raw reflection");
+  eq(script.crossOrigin, "use-credentials", "crossOrigin normalized");
+  script.setAttribute("crossorigin", "invalid");
+  eq(script.crossOrigin, "anonymous", "invalid crossorigin");
+  script.crossOrigin = null;
+  eq(script.hasAttribute("crossorigin"), false, "nullable setter");
+  for (const type of ["classic", "module", "importmap"]) {
+    eq(HTMLScriptElement.supports(type), true, "script supports " + type);
+  }
+  eq(HTMLScriptElement.supports("MODULE"), false, "case sensitive script type");
+  eq(HTMLScriptElement.supports("not-a-type"), false, "unsupported script type");
+  const link = document.createElement("link");
+  eq(link.relList.supports("STYLESHEET"), true, "link supported token");
+  eq(link.relList.supports("modulepreload"), true, "link modulepreload");
+  eq(link.relList.supports("no-such-link-type"), false, "unknown rel");
+  const parent = document.createElement("div");
+  const child = document.createElement("span");
+  parent.appendChild(child);
+  let typeError = false;
+  try { child.classList.supports("anything"); } catch (e) { typeError = e instanceof TypeError; }
+  eq(typeError, true, "classList supports throws");
+  parent.spellcheck = false;
+  eq(parent.getAttribute("spellcheck"), "false", "enumerated spellcheck");
+  eq(child.spellcheck, false, "inherited spellcheck");
+  child.spellcheck = true;
+  eq(child.spellcheck, true, "spellcheck override");
+  child.removeAttribute("spellcheck");
+  eq(child.spellcheck, false, "spellcheck live inheritance");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>

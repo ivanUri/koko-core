@@ -959,3 +959,7 @@ pub const LogFilter = struct {
         log.opts.filter_scopes = self.old_filter;
     }
 };
+
+test "SPA P0 resource bindings" {
+    try htmlRunner("regression/spa_p0_resource_bindings.html", .{});
+}

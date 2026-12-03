@@ -129,3 +129,35 @@ pub fn NonNegativeInteger(comptime T: type, comptime name: []const u8) type {
         }
     };
 }
+
+// Nullable enumerated CORS-settings attribute. Preserve the content attribute
+// verbatim; the IDL getter exposes its normalized state.
+pub fn CrossOrigin(comptime T: type) type {
+    return struct {
+        pub fn get(self: *T) ?[]const u8 {
+            const value = self.asElement().getAttributeSafe(.wrap("crossorigin")) orelse return null;
+            return if (std.ascii.eqlIgnoreCase(value, "use-credentials")) "use-credentials" else "anonymous";
+        }
+
+        pub fn set(self: *T, value: @import("../../../js/js.zig").Value, frame: *Frame) !void {
+            if (value.isNull() or value.isUndefined()) {
+                try self.asElement().removeAttribute(.wrap("crossorigin"), frame);
+                return;
+            }
+            try String(T, "crossorigin").set(self, try value.toZig([]const u8), frame);
+        }
+    };
+}
+
+pub fn Blocking(comptime T: type) type {
+    return struct {
+        pub fn get(self: *T, frame: *Frame) !*@import("../../collections.zig").DOMTokenList {
+            return self.asElement().getBlockingList(frame);
+        }
+
+        pub fn set(self: *T, value: @import("../../../../support/string.zig").String, frame: *Frame) !void {
+            const list = try get(self, frame);
+            try list.setValue(value, frame);
+        }
+    };
+}

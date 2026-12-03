@@ -54,6 +54,7 @@ pub const DatasetLookup = std.AutoHashMapUnmanaged(*Element, *DOMStringMap);
 pub const StyleLookup = std.AutoHashMapUnmanaged(*Element, *CSSStyleProperties);
 pub const ClassListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const RelListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
+pub const BlockingListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const SandboxListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const HtmlForListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const SizesListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
@@ -1071,6 +1072,19 @@ pub fn getRelList(self: *Element, frame: *Frame) !*collections.DOMTokenList {
         gop.value_ptr.* = try frame._factory.create(collections.DOMTokenList{
             ._element = self,
             ._attribute_name = comptime .wrap("rel"),
+        });
+    }
+    return gop.value_ptr.*;
+}
+
+pub fn getBlockingList(self: *Element, frame: *Frame) !*collections.DOMTokenList {
+    const owner_frame = self.asNode().ownerFrame(frame);
+    const gop = try owner_frame._element_blocking_lists.getOrPut(owner_frame.arena, self);
+    if (!gop.found_existing) {
+        errdefer _ = owner_frame._element_blocking_lists.remove(self);
+        gop.value_ptr.* = try owner_frame._factory.create(collections.DOMTokenList{
+            ._element = self,
+            ._attribute_name = comptime .wrap("blocking"),
         });
     }
     return gop.value_ptr.*;

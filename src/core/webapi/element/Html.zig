@@ -458,6 +458,23 @@ pub fn setDraggable(self: *HtmlElement, value: bool, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(.wrap("draggable"), .wrap(if (value) "true" else "false"), frame);
 }
 
+// Spellcheck is an enumerated, inherited hint, not a boolean content
+// attribute. Koko chooses an enabled default; it has no spelling UI.
+pub fn getSpellcheck(self: *HtmlElement) bool {
+    var current: ?*Element = self.asElement();
+    while (current) |element| : (current = element.parentElement()) {
+        if (element.getAttributeSafe(.wrap("spellcheck"))) |value| {
+            if (value.len == 0 or std.ascii.eqlIgnoreCase(value, "true")) return true;
+            if (std.ascii.eqlIgnoreCase(value, "false")) return false;
+        }
+    }
+    return true;
+}
+
+pub fn setSpellcheck(self: *HtmlElement, value: bool, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(.wrap("spellcheck"), .wrap(if (value) "true" else "false"), frame);
+}
+
 pub fn getTranslate(self: *HtmlElement) bool {
     var current: ?*Node = self.asElement().asNode();
     while (current) |node| : (current = node._parent) {
@@ -1465,6 +1482,7 @@ pub const JsApi = struct {
     pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });
     pub const inert = bridge.accessor(HtmlElement.getInert, HtmlElement.setInert, .{});
     pub const draggable = bridge.accessor(HtmlElement.getDraggable, HtmlElement.setDraggable, .{});
+    pub const spellcheck = bridge.accessor(HtmlElement.getSpellcheck, HtmlElement.setSpellcheck, .{});
     pub const translate = bridge.accessor(HtmlElement.getTranslate, HtmlElement.setTranslate, .{});
     pub const focus = bridge.function(HtmlElement.focus, .{});
     pub const blur = bridge.function(HtmlElement.blur, .{});

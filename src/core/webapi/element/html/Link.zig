@@ -575,6 +575,8 @@ pub const JsApi = struct {
     pub const rev = bridge.accessor(AttributeReflection.String(Link, "rev").get, AttributeReflection.String(Link, "rev").set, .{});
     pub const target = bridge.accessor(AttributeReflection.String(Link, "target").get, AttributeReflection.String(Link, "target").set, .{});
     // END GENERATED WEBIDL BINDINGS
+    pub const integrity = bridge.accessor(AttributeReflection.String(Link, "integrity").get, AttributeReflection.String(Link, "integrity").set, .{});
+    pub const blocking = bridge.accessor(AttributeReflection.Blocking(Link).get, AttributeReflection.Blocking(Link).set, .{});
     pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Link).get, AttributeReflection.ReferrerPolicy(Link).set, .{});
     pub const bridge = js.Bridge(Link);
 

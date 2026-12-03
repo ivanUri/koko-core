@@ -118,7 +118,19 @@ pub fn setInnerText(self: *Script, text: []const u8, frame: *Frame) !void {
 const AttributeReflection = @import("AttributeReflection.zig");
 const FetchPriorityReflection = AttributeReflection.Enumerated(Script, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
+// Match the script kinds handled by ScriptManager. Speculation rules are
+// deliberately not advertised until their processing model is implemented.
+pub fn supportsType(value: []const u8) bool {
+    return std.mem.eql(u8, value, "classic") or
+        std.mem.eql(u8, value, "module") or
+        std.mem.eql(u8, value, "importmap");
+}
+
 pub const JsApi = struct {
+    pub const integrity = bridge.accessor(AttributeReflection.String(Script, "integrity").get, AttributeReflection.String(Script, "integrity").set, .{});
+    pub const crossOrigin = bridge.accessor(AttributeReflection.CrossOrigin(Script).get, AttributeReflection.CrossOrigin(Script).set, .{});
+    pub const blocking = bridge.accessor(AttributeReflection.Blocking(Script).get, AttributeReflection.Blocking(Script).set, .{});
+    pub const supports = bridge.function(Script.supportsType, .{ .static = true });
     pub const event = bridge.accessor(AttributeReflection.String(Script, "event").get, AttributeReflection.String(Script, "event").set, .{});
     pub const htmlFor = bridge.accessor(AttributeReflection.String(Script, "for").get, AttributeReflection.String(Script, "for").set, .{});
     pub const textContent = bridge.accessor(_innerText, _setTextContent, .{});

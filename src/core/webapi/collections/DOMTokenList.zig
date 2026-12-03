@@ -190,6 +190,29 @@ pub fn replace(self: *DOMTokenList, old_token: []const u8, new_token: []const u8
     return true;
 }
 
+// DOMTokenList.supports is case-insensitive, but it is not contains():
+// supported tokens are determined by the associated content attribute.
+pub fn supports(self: *const DOMTokenList, token: []const u8) !bool {
+    const attribute = self._attribute_name.str();
+    if (std.mem.eql(u8, attribute, "blocking")) {
+        return std.ascii.eqlIgnoreCase(token, "render");
+    }
+    if (std.mem.eql(u8, attribute, "rel")) {
+        // Only advertise link processing implemented by Link.zig. Other link
+        // types may be added as their processing models become available.
+        if (std.mem.eql(u8, self._element.getTagNameLower(), "link")) {
+            for ([_][]const u8{ "stylesheet", "preload", "modulepreload" }) |supported| {
+                if (std.ascii.eqlIgnoreCase(token, supported)) return true;
+            }
+        }
+        return false;
+    }
+    // Sandbox tokens have a defined vocabulary; don't advertise enforcement
+    // of any policy that the current iframe implementation does not provide.
+    if (std.mem.eql(u8, attribute, "sandbox")) return false;
+    return error.TypeError;
+}
+
 pub fn getValue(self: *const DOMTokenList) []const u8 {
     return self._element.getAttributeSafe(self._attribute_name) orelse "";
 }
@@ -305,6 +328,7 @@ pub const JsApi = struct {
     }
 
     pub const contains = bridge.function(DOMTokenList.contains, .{ .dom_exception = true });
+    pub const supports = bridge.function(DOMTokenList.supports, .{ .dom_exception = true });
     pub const add = bridge.function(DOMTokenList.add, .{ .dom_exception = true });
     pub const remove = bridge.function(DOMTokenList.remove, .{ .dom_exception = true });
     pub const toggle = bridge.function(DOMTokenList.toggle, .{ .dom_exception = true });
