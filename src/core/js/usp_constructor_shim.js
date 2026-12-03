@@ -4,7 +4,6 @@
     if (!Array.isArray(value)) return false;
     for (const pair of value) {
       if (!Array.isArray(pair) || pair.length !== 2) return true;
-      if (typeof pair[0] !== "string" || typeof pair[1] !== "string") return true;
     }
     return false;
   }
@@ -21,6 +20,16 @@
   function USP() {
     if (new.target) {
       if (arguments.length) validateInit(arguments[0]);
+      // Passing an explicit undefined should select the same empty-init arm
+      // as omitting the optional constructor argument. The native bridge
+      // treats a one-argument undefined call differently on this path.
+      if (arguments.length === 0 || (arguments.length === 1 && arguments[0] === undefined)) {
+        // Build through a non-empty branded path, then remove the temporary
+        // pair. The native bridge's empty-init path loses the receiver brand.
+        const empty = Reflect.construct(Native, ["__koko_empty__="], new.target);
+        empty.delete("__koko_empty__");
+        return empty;
+      }
       return Reflect.construct(Native, arguments, new.target);
     }
     return Native.apply(this, arguments);

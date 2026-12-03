@@ -65,6 +65,11 @@ fn utf8HasJoinerOrSoftHyphen(host: []const u8) bool {
 }
 
 pub fn toAscii(allocator: Allocator, host: []const u8) Error![]u8 {
+    // libidn2 is only needed for non-ASCII input. Besides avoiding the C call,
+    // this keeps the ASCII passthrough contract independent of libidn2's
+    // output-pointer behavior.
+    if (!needsAscii(host)) return try allocator.dupe(u8, host);
+
     // URL Standard domain-to-ASCII: UTS#46 non-transitional + STD3 ASCII rules.
     const flags_strict: c_int = c.IDN2_NFC_INPUT | c.IDN2_NONTRANSITIONAL | c.IDN2_USE_STD3_ASCII_RULES;
     return toAsciiWithFlags(allocator, host, flags_strict) catch |err| {

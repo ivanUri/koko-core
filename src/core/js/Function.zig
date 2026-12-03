@@ -155,7 +155,8 @@ fn _tryCallWithThis(self: *const Function, comptime T: type, this: anytype, args
 
     var try_catch: js.TryCatch = undefined;
     try_catch.init(local);
-    defer try_catch.deinit();
+    var try_catch_active = true;
+    defer if (try_catch_active) try_catch.deinit();
 
     const handle = v8.v8__Function__Call(self.handle, local.handle, js_this.handle, @as(c_int, @intCast(js_args.len)), c_args) orelse {
         if ((comptime opts.rethrow) and try_catch.hasCaught()) {
@@ -163,7 +164,10 @@ fn _tryCallWithThis(self: *const Function, comptime T: type, this: anytype, args
             // ReThrow alone is lost when the stack TryCatch unwinds, which breaks
             // filter callbacks in NodeIterator/TreeWalker (WPT expects propagation).
             if (try_catch.exceptionValue()) |ex| {
-                _ = local.isolate.throwException(ex.handle);
+                try_catch.deinit();
+                try_catch_active = false;
+                local.ctx.pending_callback_exception = true;
+                js.Caller.throwViaJsRethrowHelper(local, ex);
                 return error.JsException;
             }
             try_catch.rethrow();

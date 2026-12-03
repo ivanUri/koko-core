@@ -616,6 +616,7 @@ fn installWebSocketConstructorShim(context: *Context) void {
 
 /// WPT: native constructor throws do not reach try/catch on 2nd+ classic scripts.
 fn installUrlSearchParamsConstructorShim(context: *Context) void {
+    // Keep the constructor shim source dependency visible to incremental builds.
     var ls: js.Local.Scope = undefined;
     context.localScope(&ls);
     defer ls.deinit();

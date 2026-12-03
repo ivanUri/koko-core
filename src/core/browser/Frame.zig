@@ -3592,6 +3592,12 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
             var parser = Parser.init(parse_arena, self.document.asNode(), self);
             parser.parse(markup);
             if (parser.err != null) return error.IFrameLoadError;
+            if (markup.len == 0) {
+                self.document.injectBlank(self) catch |err| {
+                    log.err(.browser, "inject blank srcdoc", .{ .err = err });
+                    return error.InjectBlankFailed;
+                };
+            }
         } else if (is_blob) {
             // For navigation, walk up the parent chain to find blob URLs
             // (e.g., parent creates blob URL and sets iframe.src to it)

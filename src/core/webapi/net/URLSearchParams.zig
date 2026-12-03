@@ -370,7 +370,7 @@ pub const JsApi = struct {
     fn _toString(self: *const URLSearchParams, exec: *const Execution) ![]const u8 {
         var buf = std.Io.Writer.Allocating.init(exec.call_arena);
         try self.toString(&buf.writer);
-        return buf.written();
+        return exec.dupeString(buf.written());
     }
 };
 

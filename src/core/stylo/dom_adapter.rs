@@ -1000,8 +1000,26 @@ impl TElement for KokoElement {
 
     fn get_tree_counting_result(
         &self,
-        _caches: &mut TreeCountingCaches,
+        caches: &mut TreeCountingCaches,
     ) -> style::values::computed::TreeCountingResult {
-        style::values::computed::TreeCountingResult::new(0, 0)
+        let Some(parent) = self.node.parent_node() else {
+            return style::values::computed::TreeCountingResult::default();
+        };
+
+        let mut index = 0u32;
+        let mut count = 0u32;
+        let mut current = parent.first_child();
+        while let Some(node) = current {
+            if let Some(element) = node.element() {
+                count += 1;
+                if element == *self {
+                    index = count;
+                }
+                caches.sibling_index.insert(element.opaque(), count);
+            }
+            current = node.next_sibling();
+        }
+        caches.sibling_count.insert(parent.opaque(), count);
+        style::values::computed::TreeCountingResult::new(index, count)
     }
 }

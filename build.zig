@@ -1406,6 +1406,15 @@ fn addCImportModules(b: *Build, mod: *Build.Module, target: Build.ResolvedTarget
     c_idna.addIncludePath(b.path("vendor/libidn2"));
     c_idna.addIncludePath(idna.path("lib"));
     c_idna.addIncludePath(idna.path("unistring"));
+    // libidn2's lookup.c sees macOS's weak strchrnul declaration, so the
+    // shim inside the static archive is not extracted by the linker. Compile
+    // the definition into the consuming module to keep that call non-null.
+    if (target.result.os.tag == .macos) {
+        mod.addCSourceFile(.{
+            .file = b.path("vendor/libidn2/darwin/strchrnul.c"),
+            .flags = &.{},
+        });
+    }
 
     const c_net = addTranslateCImport(b, mod, "c_net", b.path("src/c/net.h"), target, optimize);
     _ = c_net;

@@ -2579,7 +2579,8 @@ pub fn getBoundingClientRect(self: *Element, frame: *Frame) DOMRect {
 // The Web API, however, must return a branded DOMRect object so its prototype
 // methods (notably toJSON()) are available to JavaScript callers.
 fn getBoundingClientRectForJs(self: *Element, frame: *Frame) !*DOMRect {
-    return frame._factory.create(self.getBoundingClientRect(frame));
+    const owner_frame = self.asNode().ownerFrame(frame);
+    return owner_frame._factory.create(self.getBoundingClientRect(owner_frame));
 }
 
 // Some cases need a the BoundingClientRect but have already done the

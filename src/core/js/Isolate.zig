@@ -65,11 +65,15 @@ pub fn throwException(self: Isolate, value: *const v8.Value) *const v8.Value {
 }
 
 pub fn initStringHandle(self: Isolate, str: []const u8) *const v8.String {
-    return v8.v8__String__NewFromUtf8(self.handle, str.ptr, v8.kNormal, @as(c_int, @intCast(str.len))).?;
+    const empty = [_]u8{0};
+    const ptr = if (str.len == 0) empty[0..].ptr else str.ptr;
+    return v8.v8__String__NewFromUtf8(self.handle, ptr, v8.kNormal, @as(c_int, @intCast(str.len))).?;
 }
 
 pub fn initOneByteStringHandle(self: Isolate, bytes: []const u8) *const v8.String {
-    return v8.v8__String__NewFromOneByte(self.handle, bytes.ptr, v8.kNormal, @as(c_int, @intCast(bytes.len))).?;
+    const empty = [_]u8{0};
+    const ptr = if (bytes.len == 0) empty[0..].ptr else bytes.ptr;
+    return v8.v8__String__NewFromOneByte(self.handle, ptr, v8.kNormal, @as(c_int, @intCast(bytes.len))).?;
 }
 
 pub fn initUtf16StringHandle(self: Isolate, code_units: []const u16) *const v8.String {

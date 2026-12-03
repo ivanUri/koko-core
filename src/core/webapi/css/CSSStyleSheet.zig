@@ -264,7 +264,8 @@ fn insertAtRule(self: *CSSStyleSheet, rule: []const u8, requested_index: u32, fr
 }
 
 pub fn insertRule(self: *CSSStyleSheet, rule: []const u8, maybe_index: ?u32, frame: *Frame) !u32 {
-    const requested_index = maybe_index orelse 0;
+    const rules = try self.getCssRules(frame);
+    const requested_index = maybe_index orelse rules.length();
     var it = Parser.parseStylesheet(rule);
     const parsed_rule = it.next() orelse {
         if (it.has_skipped_at_rule) {
@@ -285,7 +286,6 @@ pub fn insertRule(self: *CSSStyleSheet, rule: []const u8, maybe_index: ?u32, fra
     const style = style_props.asCSSStyleDeclaration();
     try style.setCssText(parsed_rule.block, frame);
 
-    const rules = try self.getCssRules(frame);
     const index = try validateInsertIndex(requested_index, rules.length());
     try rules.insert(index, style_rule._proto, frame);
     try self.attachParentStyleSheet(style_rule._proto, frame);

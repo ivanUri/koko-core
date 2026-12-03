@@ -568,6 +568,21 @@ impl Engine {
             self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
             return;
         }
+        // The local topology filter cannot model every structural selector
+        // dependency (for example sibling/nth-child changes after insertion).
+        // When the stylesheet already requires conservative invalidation,
+        // clear the computed cache for topology-changing mutations rather
+        // than risking a stale match.
+        if self.conservative_dom_invalidation {
+            // Cached NodeInfo also contains sibling links. Rebuild it from the
+            // authoritative DOM after structural mutations so nth/sibling
+            // selectors do not reuse pre-mutation topology.
+            self.node_records.clear();
+            self.computed_styles.clear();
+            self.computed_style_revisions.clear();
+            self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
+            return;
+        }
         // Scope topology is immutable during this batch. Resolve each mutation once.
         let mutation_scopes: HashMap<u64, Option<u64>> = pending.keys()
             .map(|&id| (id, self.known_scope_for_node(id)))

@@ -23,7 +23,7 @@ window.testing = {
   assertOk: () => {
     if (states.length === 1 && states[0] === false && !didScroll) {
       didScroll = true;
-      window.scrollTo(0, 1500);
+      window.scrollTo(0, 3500);
     }
     const initialWasOutside = states.length >= 1 && states[0] === false;
     const scrolledIntoView = states.includes(true);
