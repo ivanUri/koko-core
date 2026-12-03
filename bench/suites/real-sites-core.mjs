@@ -4,7 +4,7 @@ import { createReadStream } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { KokoCoreAdapter } from "../adapters/koko-core.mjs";
+import { KokoCoreAdapter, coreFetchBudget } from "../adapters/koko-core.mjs";
 import { inspectDiagnostics, classifyCorpusRow, buildCorpus } from "../common/core-corpus.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -14,15 +14,16 @@ const defaults = {
   timeoutMs: 30000, settleMs: 3000, waitUntil: "domcontentloaded",
   output: resolve("bench-results/core-real-world-100"),
   saveHtml: false, allowFailures: false, site: null, logLevel: "warn", sampleOnTimeout: false,
-  lane: "legacy", repeat: 1, limit: null, waitMs: 0, sampleMs: 100,
+  lane: "legacy", repeat: 1, limit: null, waitMs: 0, sampleMs: 100, hardDeadline: false,
 };
-const usage = "Usage: node bench/suites/real-sites-core.mjs [--lane legacy|discovery|performance] [--site-file PATH] [--site ID] [--repeat N] [--limit N] [--wait-ms N] [--sample-ms N] [--koko-bin PATH] [--timeout-ms N] [--settle-ms N] [--wait-until domcontentloaded|load] [--output DIR] [--save-html] [--log-level warn|info|debug] [--sample-on-timeout] [--allow-failures]";
+const usage = "Usage: node bench/suites/real-sites-core.mjs [--lane legacy|discovery|performance] [--site-file PATH] [--site ID] [--repeat N] [--limit N] [--wait-ms N] [--sample-ms N] [--koko-bin PATH] [--timeout-ms N] [--hard-timeout] [--settle-ms N] [--wait-until domcontentloaded|load] [--output DIR] [--save-html] [--log-level warn|info|debug] [--sample-on-timeout] [--allow-failures]";
 export function parseOptions(args) {
   const options = {...defaults};
   const explicit = new Set();
   for (let i = 0; i < args.length; i++) {
     const key = args[i];
     explicit.add(key);
+    if (key === "--hard-timeout") { options.hardDeadline = true; continue; }
     if (key === "--save-html") { options.saveHtml = true; continue; }
     if (key === "--sample-on-timeout") { options.sampleOnTimeout = true; continue; }
     if (key === "--allow-failures") { options.allowFailures = true; continue; }
@@ -43,6 +44,9 @@ export function parseOptions(args) {
   if (!["warn","info","debug"].includes(options.logLevel)) throw new Error("Invalid --log-level");
   if (!["legacy","discovery","performance"].includes(options.lane)) throw new Error("Invalid --lane");
   if (options.lane !== "legacy") {
+    if (!explicit.has("--timeout-ms")) options.timeoutMs = 15000;
+    // Diagnostic sampling retains its explicitly requested extended timeout.
+    if (!options.sampleOnTimeout) options.hardDeadline = true;
     if (!explicit.has("--wait-ms")) options.waitMs = options.timeoutMs;
     if (!explicit.has("--settle-ms")) options.settleMs = 500;
     if (!explicit.has("--log-level")) options.logLevel = "info";
@@ -55,6 +59,11 @@ export function parseOptions(args) {
       if (options.repeat < 3) throw new Error("Performance lane requires at least 3 repetitions");
       if (options.logLevel !== "info" || options.sampleOnTimeout) throw new Error("Performance lane requires info logs without timeout stack sampling; use discovery for diagnostics");
     }
+  }
+  if (options.hardDeadline && options.sampleOnTimeout) throw new Error("Hard timeout cannot include post-deadline native sampling");
+  if (options.hardDeadline) {
+    const budget = coreFetchBudget({...options});
+    options.waitMs = budget.waitMs;
   }
   return options;
 }
@@ -172,7 +181,7 @@ async function main() {
       "Native fetch and serialized HTML, no CDP or Chromium.",
       "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
       "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
-      "Adapter adds settle time and termination grace to the configured timeout.",
+      options.hardDeadline ? "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time." : "Adapter adds settle time and termination grace to the configured timeout.",
       "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
       "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
     ]};
