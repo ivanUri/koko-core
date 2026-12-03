@@ -753,3 +753,14 @@ a deliberate resource limit, not a claim of complete WebCrypto compliance.
 Regression: `TEST_FILTER="SPA P2 key derivation" node scripts/build-with-v8.mjs test`.
 Includes PBKDF2 and RFC 5869 known-answer cases, AES/HMAC round trips and
 wrong-usage/nonextractability rejection. Native execution is required.
+
+### SPA P2: raw authenticated key wrapping
+
+SubtleCrypto.wrapKey/unwrapKey reuse the AES-GCM encryption primitive and
+raw key import validation. Check wrapKey/unwrapKey usages independently
+from encrypt/decrypt. Only extractable raw AES-GCM/HMAC keys may be wrapped;
+unsupported formats reject. Decrypt/authenticate before constructing an
+unwrapped key. The shared AES-GCM path validates C integer bounds and
+permitted authentication tag lengths. The key-derivation fixture also
+tests raw wrapping, tampering, and usage separation. AES-KW, JWK/SPKI/PKCS8
+wrapping and newer encapsulation algorithms remain out of scope.

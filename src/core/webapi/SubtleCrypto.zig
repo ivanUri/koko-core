@@ -414,6 +414,46 @@ pub fn decrypt(
     };
 }
 
+/// Raw symmetric key wrapping using authenticated AES-GCM.
+pub fn wrapKey(
+    _: *const SubtleCrypto,
+    format: []const u8,
+    key: *const CryptoKey,
+    wrapping_key: *const CryptoKey,
+    wrap_algorithm: algorithm.Encrypt,
+    exec: *const Execution,
+) !js.Promise {
+    const local = exec.context.local orelse return error.JsEntryIllegal;
+    if (!key.canExportKey()) return local.rejectPromise(.{ .dom_exception = .{ .err = error.InvalidAccessError } });
+    if (!std.mem.eql(u8, format, "raw") or (key._type != .aes and key._type != .hmac)) {
+        return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+    }
+    const out = AES.wrapBytes(wrap_algorithm, wrapping_key, key._key, exec) catch |err|
+        return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    return local.resolvePromise(js.ArrayBuffer{ .values = out });
+}
+
+pub fn unwrapKey(
+    self: *const SubtleCrypto,
+    format: []const u8,
+    wrapped_key: []const u8,
+    unwrapping_key: *const CryptoKey,
+    unwrap_algorithm: algorithm.Encrypt,
+    unwrapped_algorithm: algorithm.Init,
+    extractable: bool,
+    key_usages: []const []const u8,
+    exec: *const Execution,
+) !js.Promise {
+    const local = exec.context.local orelse return error.JsEntryIllegal;
+    if (!std.mem.eql(u8, format, "raw")) return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+    const raw = AES.unwrapBytes(unwrap_algorithm, unwrapping_key, wrapped_key, exec) catch |err|
+        return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
+    // Authentication is complete. The supported import paths validate and
+    // copy the bytes into the new CryptoKey's realm-owned storage.
+    defer @memset(@constCast(raw), 0);
+    return self.importKey(format, .{ .bytes = raw }, unwrapped_algorithm, extractable, key_usages, exec);
+}
+
 /// Generates a digest of the given data, using the specified hash function.
 pub fn digest(_: *const SubtleCrypto, algo: []const u8, data: js.TypedArray(u8), exec: *const js.Execution) !js.Promise {
     const local = exec.context.local orelse return error.JsEntryIllegal;
@@ -455,5 +495,7 @@ pub const JsApi = struct {
     pub const verify = bridge.function(SubtleCrypto.verify, .{ .dom_exception = true });
     pub const deriveBits = bridge.function(SubtleCrypto.deriveBits, .{ .dom_exception = true, .length = 3 });
     pub const deriveKey = bridge.function(SubtleCrypto.deriveKey, .{ .dom_exception = true });
+    pub const wrapKey = bridge.function(SubtleCrypto.wrapKey, .{ .dom_exception = true });
+    pub const unwrapKey = bridge.function(SubtleCrypto.unwrapKey, .{ .dom_exception = true });
     pub const digest = bridge.function(SubtleCrypto.digest, .{ .dom_exception = true });
 };

@@ -48,6 +48,20 @@ window.testing = {
   await rejects(() => subtle.importKey("raw",ascii("password"),"PBKDF2",true,["deriveBits"]),"SyntaxError");
   await rejects(() => subtle.importKey("raw",ascii("password"),"PBKDF2",false,["encrypt"]),"SyntaxError");
   await rejects(() => subtle.importKey("raw",ascii("secret"),"unsupported-algorithm",false,["encrypt"]),"NotSupportedError");
+  const wrapping = await subtle.importKey("raw",new Uint8Array(16).fill(3),"AES-GCM",false,["wrapKey","unwrapKey"]);
+  const params = {name:"AES-GCM",iv:new Uint8Array(12).fill(7),additionalData:ascii("test")};
+  const wrapped = await subtle.wrapKey("raw",aes,wrapping,params);
+  const restored = await subtle.unwrapKey("raw",wrapped,wrapping,params,"AES-GCM",true,["encrypt","decrypt"]);
+  eq(hex(await subtle.exportKey("raw",restored)),hex(await subtle.exportKey("raw",aes)),"raw key wrapping round trip");
+  await rejects(() => subtle.encrypt(params,wrapping,ascii("no")),"InvalidAccessError");
+  await rejects(() => subtle.decrypt(params,wrapping,wrapped),"InvalidAccessError");
+  await rejects(() => subtle.wrapKey("raw",aes,aes,params),"InvalidAccessError");
+  await rejects(() => subtle.unwrapKey("raw",wrapped,aes,params,"AES-GCM",true,["encrypt"]),"InvalidAccessError");
+  const damaged = new Uint8Array(wrapped);
+  damaged[damaged.length-1] ^= 1;
+  await rejects(() => subtle.unwrapKey("raw",damaged,wrapping,params,"AES-GCM",true,["encrypt"]),"OperationError");
+  await rejects(() => subtle.wrapKey("raw",wrapping,wrapping,params),"InvalidAccessError");
+  await rejects(() => subtle.importKey("raw",new Uint8Array(15),"AES-GCM",true,["encrypt"]),"DataError");
   document.body.id = "pass";
 })().catch(error => { document.body.textContent = String(error.stack || error); });
 </script>
