@@ -193,6 +193,11 @@ const HeightReflection = AttributeReflection.String(IFrame, "height");
 const LoadingReflection = AttributeReflection.Enumerated(IFrame, "loading", &.{ "lazy", "eager" }, "eager");
 
 pub const JsApi = struct {
+    pub const align = bridge.accessor(AttributeReflection.String(IFrame, "align").get, AttributeReflection.String(IFrame, "align").set, .{});
+    pub const scrolling = bridge.accessor(AttributeReflection.String(IFrame, "scrolling").get, AttributeReflection.String(IFrame, "scrolling").set, .{});
+    pub const frameBorder = bridge.accessor(AttributeReflection.String(IFrame, "frameborder").get, AttributeReflection.String(IFrame, "frameborder").set, .{});
+    pub const marginHeight = bridge.accessor(AttributeReflection.LegacyNullString(IFrame, "marginheight").get, AttributeReflection.LegacyNullString(IFrame, "marginheight").set, .{});
+    pub const marginWidth = bridge.accessor(AttributeReflection.LegacyNullString(IFrame, "marginwidth").get, AttributeReflection.LegacyNullString(IFrame, "marginwidth").set, .{});
     pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(IFrame).get, AttributeReflection.ReferrerPolicy(IFrame).set, .{});
     pub const bridge = js.Bridge(IFrame);
 

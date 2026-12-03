@@ -95,3 +95,37 @@ pub fn FormEnctype(comptime T: type) type {
 pub fn ReferrerPolicy(comptime T: type) type {
     return Enumerated(T, "referrerpolicy", &.{ "", "no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin", "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url" }, "");
 }
+
+// [LegacyNullToEmptyString] content-attribute reflection differs from ordinary
+// DOMString reflection: assigning null sets an empty attribute, not "null".
+pub fn LegacyNullString(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub const get = String(T, name).get;
+        pub fn set(self: *T, value: @import("../../../js/js.zig").Value, frame: *Frame) !void {
+            if (value.isNull()) return String(T, name).set(self, "", frame);
+            return String(T, name).set(self, try value.toZig([]const u8), frame);
+        }
+    };
+}
+
+// Ordinary reflected unsigned long, including zero. The HTML reflection
+// range is 0..2147483647, independent of the WebIDL unsigned-long conversion.
+pub fn NonNegativeInteger(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub fn get(self: *T) u32 {
+            const raw = self.asElement().getAttributeSafe(.wrap(name)) orelse return 0;
+            var value = std.mem.trimStart(u8, raw, " \t\n\r\x0c");
+            if (value.len > 0 and value[0] == '+') value = value[1..];
+            var end: usize = 0;
+            while (end < value.len and std.ascii.isDigit(value[end])) : (end += 1) {}
+            if (end == 0) return 0;
+            const parsed = std.fmt.parseInt(u32, value[0..end], 10) catch return 0;
+            return if (parsed > std.math.maxInt(i32)) 0 else parsed;
+        }
+        pub fn set(self: *T, value: u32, frame: *Frame) !void {
+            var buffer: [32]u8 = undefined;
+            const text = try std.fmt.bufPrint(&buffer, "{d}", .{if (value > std.math.maxInt(i32)) 0 else value});
+            try self.asElement().setAttributeSafe(.wrap(name), .wrap(text), frame);
+        }
+    };
+}

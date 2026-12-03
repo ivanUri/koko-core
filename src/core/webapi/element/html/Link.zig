@@ -570,6 +570,9 @@ const ImageSrcsetReflection = AttributeReflection.String(Link, "imagesrcset");
 const FetchPriorityReflection = AttributeReflection.Enumerated(Link, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
 pub const JsApi = struct {
+    pub const charset = bridge.accessor(AttributeReflection.String(Link, "charset").get, AttributeReflection.String(Link, "charset").set, .{});
+    pub const rev = bridge.accessor(AttributeReflection.String(Link, "rev").get, AttributeReflection.String(Link, "rev").set, .{});
+    pub const target = bridge.accessor(AttributeReflection.String(Link, "target").get, AttributeReflection.String(Link, "target").set, .{});
     pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Link).get, AttributeReflection.ReferrerPolicy(Link).set, .{});
     pub const bridge = js.Bridge(Link);
 

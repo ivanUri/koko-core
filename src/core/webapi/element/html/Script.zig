@@ -119,6 +119,13 @@ const AttributeReflection = @import("AttributeReflection.zig");
 const FetchPriorityReflection = AttributeReflection.Enumerated(Script, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
 pub const JsApi = struct {
+    pub const event = bridge.accessor(AttributeReflection.String(Script, "event").get, AttributeReflection.String(Script, "event").set, .{});
+    pub const htmlFor = bridge.accessor(AttributeReflection.String(Script, "for").get, AttributeReflection.String(Script, "for").set, .{});
+    pub const textContent = bridge.accessor(_innerText, _setTextContent, .{});
+    fn _setTextContent(self: *Script, value: js.Value, frame: *Frame) !void {
+        if (value.isNull() or value.isUndefined()) return self.setInnerText("", frame);
+        return self.setInnerText(try value.toZig([]const u8), frame);
+    }
     pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Script).get, AttributeReflection.ReferrerPolicy(Script).set, .{});
     pub const bridge = js.Bridge(Script);
 

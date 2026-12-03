@@ -229,6 +229,10 @@ const HreflangReflection = AttributeReflection.String(Anchor, "hreflang");
 const PingReflection = AttributeReflection.String(Anchor, "ping");
 
 pub const JsApi = struct {
+    pub const charset = bridge.accessor(AttributeReflection.String(Anchor, "charset").get, AttributeReflection.String(Anchor, "charset").set, .{});
+    pub const coords = bridge.accessor(AttributeReflection.String(Anchor, "coords").get, AttributeReflection.String(Anchor, "coords").set, .{});
+    pub const rev = bridge.accessor(AttributeReflection.String(Anchor, "rev").get, AttributeReflection.String(Anchor, "rev").set, .{});
+    pub const shape = bridge.accessor(AttributeReflection.String(Anchor, "shape").get, AttributeReflection.String(Anchor, "shape").set, .{});
     pub const referrerPolicy = bridge.accessor(AttributeReflection.ReferrerPolicy(Anchor).get, AttributeReflection.ReferrerPolicy(Anchor).set, .{});
     pub const bridge = js.Bridge(Anchor);
 
@@ -275,4 +279,8 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: HTML.Anchor" {
     try testing.htmlRunner("element/html/anchor.html", .{});
+}
+
+test "WebApi: SPA attribute reflection batch" {
+    try testing.htmlRunner("regression/spa_attribute_reflection_batch.html", .{});
 }

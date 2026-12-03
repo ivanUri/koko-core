@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  function eq(actual, expected, label) {
+    if (actual !== expected) throw new Error(label + ": expected " + expected + ", got " + actual);
+  }
+  function reflect(tag, pairs) {
+    const element = document.createElement(tag);
+    for (const [prop, attr] of pairs) {
+      eq(element[prop], "", tag + "." + prop + " default");
+      element[prop] = "example";
+      eq(element.getAttribute(attr), "example", prop + " setter");
+      element.setAttribute(attr, "changed");
+      eq(element[prop], "changed", prop + " live getter");
+      element.removeAttribute(attr);
+      eq(element[prop], "", prop + " removed");
+    }
+  }
+  reflect("a", [["charset","charset"],["coords","coords"],["rev","rev"],["shape","shape"]]);
+  reflect("iframe", [["align","align"],["scrolling","scrolling"],["frameBorder","frameborder"],["marginHeight","marginheight"],["marginWidth","marginwidth"]]);
+  reflect("img", [["align","align"],["border","border"]]);
+  reflect("input", [["align","align"]]);
+  reflect("link", [["charset","charset"],["rev","rev"],["target","target"]]);
+  reflect("script", [["event","event"],["htmlFor","for"]]);
+  for (const [tag, props] of [["iframe",["marginHeight","marginWidth"]],["img",["border"]]]) {
+    const element = document.createElement(tag);
+    for (const prop of props) {
+      element[prop] = null;
+      eq(element.getAttribute(prop.toLowerCase()), "", prop + " legacy null");
+    }
+  }
+  for (const tag of ["img","input"]) {
+    const element = document.createElement(tag);
+    for (const prop of ["hspace","vspace"]) {
+      eq(element[prop], 0, prop + " default");
+      element[prop] = 12;
+      eq(element.getAttribute(prop), "12", prop + " setter");
+      element.setAttribute(prop, " +17px");
+      eq(element[prop], 17, prop + " integer parsing");
+      element.setAttribute(prop, "-2");
+      eq(element[prop], 0, prop + " negative input");
+      element.setAttribute(prop, "2147483648");
+      eq(element[prop], 0, prop + " out of range");
+      element[prop] = 2147483648;
+      eq(element.getAttribute(prop), "0", prop + " out of range setter");
+      element.removeAttribute(prop);
+      eq(element[prop], 0, prop + " removed");
+    }
+  }
+  const attr = document.createAttribute("data-test");
+  eq(attr.specified, true, "Attr.specified detached");
+  const script = document.createElement("script");
+  script.textContent = "hello";
+  eq(script.textContent, "hello", "script textContent");
+  eq(script.text, "hello", "script text alias");
+  script.textContent = null;
+  eq(script.textContent, "", "script null textContent");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>

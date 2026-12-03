@@ -101,6 +101,11 @@ pub const JsApi = struct {
     pub const value = bridge.accessor(Attribute.getValue, Attribute.setValue, .{});
     pub const namespaceURI = bridge.accessor(Attribute.getNamespaceURI, null, .{});
     pub const ownerElement = bridge.accessor(Attribute.getOwnerElement, null, .{});
+    // DOM defines the legacy specified getter to always return true.
+    pub const specified = bridge.accessor(getSpecified, null, .{});
+    fn getSpecified(_: *const Attribute) bool {
+        return true;
+    }
 };
 
 // This is what an Element references. It isn't exposed to JavaScript. In
