@@ -55,7 +55,7 @@ pub fn classify(observation: Observation) Report {
     inline for (provider_info.field_values) |value| {
         const bits = observation.detector.evidence[value];
         providers[value] = .{
-            .provider = @enumFromInt(value),
+            .provider = @fromBackingInt(@intCast(value)),
             .iframe = (bits & 1) != 0,
             .script = (bits & 2) != 0,
             .navigation = (bits & 4) != 0,
@@ -104,7 +104,7 @@ test "challenge provider presence does not confirm blocking" {
     observation.detector.observe("https://hcaptcha.com/widget", .iframe);
     const report = classify(observation);
     try std.testing.expectEqual(Status.provider_present, report.status);
-    try std.testing.expect(report.providers[@intFromEnum(detection.Provider.hcaptcha)].iframe);
+    try std.testing.expect(report.providers[@backingInt(detection.Provider.hcaptcha)].iframe);
     try std.testing.expect(!report.blockingConfirmed);
 }
 

@@ -121,7 +121,7 @@ fn sighandle(self: *SigHandler) noreturn {
         }
 
         switch (sig) {
-            @intFromEnum(std.posix.SIG.INT), @intFromEnum(std.posix.SIG.TERM) => {
+            @backingInt(std.posix.SIG.INT), @backingInt(std.posix.SIG.TERM) => {
                 self.mutex.lock();
                 if (self.attempt > 1) {
                     self.mutex.unlock();
@@ -136,7 +136,7 @@ fn sighandle(self: *SigHandler) noreturn {
                 self.mutex.unlock();
                 continue;
             },
-            @intFromEnum(std.posix.SIG.ALRM) => {
+            @backingInt(std.posix.SIG.ALRM) => {
                 // Deadline tripped (e.g. --terminate-ms). Run the same listeners,
                 // but don't bump `attempt` — a subsequent ctrl-c should still get
                 // the normal first-attempt graceful path before hard-exiting.

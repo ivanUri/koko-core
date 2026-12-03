@@ -189,7 +189,7 @@ pub const StyleEngine = struct {
         self.bumpGeneration();
         const api = self.api orelse return self.status();
         const invalidate = api.invalidate_dom orelse return .bridge_unsupported;
-        return mapStatus(invalidate(api.user_data, self.engine, node_id, @intFromEnum(kind), self.generation_value));
+        return mapStatus(invalidate(api.user_data, self.engine, node_id, @backingInt(kind), self.generation_value));
     }
 
     /// Publish a complete stylesheet snapshot in one bridge call. The bridge

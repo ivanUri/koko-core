@@ -67,7 +67,7 @@ pub fn getCode(self: *const DOMException) u8 {
     return switch (self._code) {
         // WebCrypto-only error: no legacy numeric code.
         .operation_error => 0,
-        else => @intFromEnum(self._code),
+        else => @backingInt(self._code),
     };
 }
 

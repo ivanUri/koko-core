@@ -23,7 +23,7 @@ pub const Attr = enum(u8) {
 pub const Lookup = std.AutoHashMapUnmanaged(u64, []const *Element);
 
 fn key(owner: *const Element, attr: Attr) u64 {
-    return (@as(u64, @intFromPtr(owner)) << 8) | @intFromEnum(attr);
+    return (@as(u64, @intFromPtr(owner)) << 8) | @backingInt(attr);
 }
 
 pub fn clear(owner: *const Element, attr: Attr, frame: *Frame) void {
@@ -156,7 +156,7 @@ pub fn set(self: *Element, attr: Attr, value: js.Value, frame: *Frame) !void {
 pub fn onAttributeRemoved(self: *const Element, name: []const u8, frame: *Frame) void {
     const attr_info = @typeInfo(Attr).@"enum";
     inline for (attr_info.field_values) |value| {
-        const attr: Attr = @enumFromInt(value);
+        const attr: Attr = @fromBackingInt(@intCast(value));
         if (std.mem.eql(u8, name, attr.contentName())) {
             clear(self, attr, frame);
         }

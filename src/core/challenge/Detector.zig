@@ -26,9 +26,9 @@ pub const Detector = struct {
             .raw => |v| v,
             .percent_encoded => |v| v,
         };
-        const bit: u8 = @as(u8, 1) << @as(u3, @intCast(@intFromEnum(source)));
+        const bit: u8 = @as(u8, 1) << @as(u3, @intCast(@backingInt(source)));
         for (rules) |rule| {
-            if (domainMatches(host, rule.domain)) self.evidence[@intFromEnum(rule.provider)] |= bit;
+            if (domainMatches(host, rule.domain)) self.evidence[@backingInt(rule.provider)] |= bit;
         }
         if (domainMatches(host, "google.com")) {
             const path = switch (url.path) {
@@ -37,7 +37,7 @@ pub const Detector = struct {
             };
             if (source == .navigation and (std.mem.eql(u8, path, "/sorry") or std.mem.startsWith(u8, path, "/sorry/"))) self.google_interstitial_observed = true;
             if (std.mem.eql(u8, path, "/recaptcha") or std.mem.startsWith(u8, path, "/recaptcha/")) {
-                self.evidence[@intFromEnum(Provider.recaptcha)] |= bit;
+                self.evidence[@backingInt(Provider.recaptcha)] |= bit;
             }
         }
     }
@@ -61,25 +61,25 @@ fn domainMatches(host: []const u8, domain: []const u8) bool {
 test "passive provider evidence is bounded and does not match lookalike hosts" {
     var detector: Detector = .{};
     detector.observe("https://hcaptcha.com.example.org/widget", .iframe);
-    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
+    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@backingInt(Provider.hcaptcha)]);
     detector.observe("https://newassets.hcaptcha.com/widget", .iframe);
     detector.observe("https://newassets.hcaptcha.com/script", .script);
-    try std.testing.expectEqual(@as(u8, 3), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
+    try std.testing.expectEqual(@as(u8, 3), detector.evidence[@backingInt(Provider.hcaptcha)]);
 }
 
 test "passive provider matching accepts canonical host spelling and exact recaptcha path" {
     var detector: Detector = .{};
     detector.observe("HTTPS://NEWASSETS.HCAPTCHA.COM./widget", .iframe);
     detector.observe("https://www.google.com/recaptcha", .script);
-    try std.testing.expectEqual(@as(u8, 1), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
-    try std.testing.expectEqual(@as(u8, 2), detector.evidence[@intFromEnum(Provider.recaptcha)]);
+    try std.testing.expectEqual(@as(u8, 1), detector.evidence[@backingInt(Provider.hcaptcha)]);
+    try std.testing.expectEqual(@as(u8, 2), detector.evidence[@backingInt(Provider.recaptcha)]);
 }
 
 test "passive detector ignores non-network URLs" {
     var detector: Detector = .{};
     detector.observe("javascript:https://hcaptcha.com/widget", .script);
     detector.observe("data:text/html,https://hcaptcha.com/widget", .iframe);
-    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@intFromEnum(Provider.hcaptcha)]);
+    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@backingInt(Provider.hcaptcha)]);
 }
 
 test "Google interstitial is separate passive navigation evidence" {
@@ -91,5 +91,5 @@ test "Google interstitial is separate passive navigation evidence" {
     child.observe("https://www.google.com/sorry/index", .navigation);
     detector.merge(child);
     try std.testing.expect(detector.google_interstitial_observed);
-    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@intFromEnum(Provider.recaptcha)]);
+    try std.testing.expectEqual(@as(u8, 0), detector.evidence[@backingInt(Provider.recaptcha)]);
 }
