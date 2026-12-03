@@ -211,6 +211,7 @@ pub const PageJsApis = flattenTypes(&.{
     @import("../webapi/event/HashChangeEvent.zig"),
     @import("../webapi/event/StorageEvent.zig"),
     @import("../webapi/event/ToggleEvent.zig"),
+    @import("../webapi/event/AnimationEvent.zig"),
     // CookieChangeEvent waits on CookieStore CookieListItem surface (Koko parity).
     @import("../webapi/DataTransfer.zig"),
     @import("../webapi/MessageChannel.zig"),
