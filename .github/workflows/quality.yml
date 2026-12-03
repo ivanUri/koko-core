@@ -41,7 +41,6 @@ jobs:
     timeout-minutes: 180
     env:
       KOKO_DISABLE_TELEMETRY: "true"
-      TEST_FAIL_FIRST: "true"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,15 +60,23 @@ jobs:
       - name: Compile check
         run: node scripts/build-with-v8.mjs check
       - name: Build executable
+        id: core_build
         run: node scripts/build-with-v8.mjs dev
       - name: Run migration regression tests
         run: node scripts/build-with-v8.mjs test -Dtest-filter="V8 migration"
       - name: Run deterministic tests
-        run: node scripts/build-with-v8.mjs test
+        if: ${{ !cancelled() && steps.core_build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          mkdir -p bench-results/migration-ci
+          node scripts/build-with-v8.mjs test 2>&1 | tee bench-results/migration-ci/native-tests.log
       - name: Install benchmark dependencies
+        id: benchmark_deps
+        if: ${{ !cancelled() && steps.core_build.outcome == 'success' }}
         run: npm ci --ignore-scripts
       - name: Runtime smoke gate (pinned V8 binary)
-        run: bash scripts/migration-benchmark.sh smoke bench-results/migration-ci
+        if: ${{ !cancelled() && steps.core_build.outcome == 'success' && steps.benchmark_deps.outcome == 'success' }}
+        run: bash scripts/migration-benchmark.sh smoke bench-results/migration-ci/smoke-run
       - name: Upload runtime evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

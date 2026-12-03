@@ -25,16 +25,27 @@ window.testing = {
 try {
   const hasRoot = document.getElementById("has-root");
   const hasValue = hasRoot.querySelector(".value");
-  const hasBefore = getComputedStyle(hasValue).color;
+  // Reading the CSSOM must not replace the original stylesheet passed to Stylo.
+  void document.querySelector("style").sheet.cssRules.length;
+  const assertColor = (element, expected, stage) => {
+    const computed = getComputedStyle(element);
+    const actual = computed.getPropertyValue("color");
+    if (actual !== expected || computed.color !== expected) {
+      throw new Error(stage + ": expected " + expected + ", property=" + actual +
+        ", named=" + computed.color);
+    }
+  };
+  assertColor(hasValue, "rgb(10, 20, 30)", ":has() initial style");
   const flag = document.createElement("span");
   flag.className = "flag";
   hasRoot.appendChild(flag);
-  const hasAfter = getComputedStyle(hasValue).color;
-  if (hasAfter === hasBefore) throw new Error(":has() dependency was not invalidated");
+  assertColor(hasValue, "rgb(30, 40, 50)", ":has() insertion");
+  flag.className = "other";
+  assertColor(hasValue, "rgb(10, 20, 30)", ":has() class removal");
+  flag.className = "flag";
+  assertColor(hasValue, "rgb(30, 40, 50)", ":has() class restoration");
   flag.remove();
-  if (getComputedStyle(hasValue).color !== hasBefore) {
-    throw new Error(":has() removal did not restore the prior style");
-  }
+  assertColor(hasValue, "rgb(10, 20, 30)", ":has() removal");
 
   const siblings = document.getElementById("siblings");
   const secondSibling = document.getElementById("second-sibling");

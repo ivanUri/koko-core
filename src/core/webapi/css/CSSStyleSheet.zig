@@ -209,9 +209,11 @@ pub fn getTextForStyleEngine(self: *CSSStyleSheet, frame: *Frame) ![]const u8 {
     if (self._stylo_source) |source| return source;
     if (self.getOwnerNode()) |owner| {
         if (owner.is(Element.Html.Style)) |_| {
-            if (self._css_rules == null) {
-                return try owner.asNode().getTextContentAlloc(frame.call_arena);
-            }
+            // Reading cssRules is not a stylesheet mutation. Keep the original
+            // CSS for Stylo even when the Zig CSSOM view has been materialized:
+            // its selector serializer may not preserve newer CSS syntax.
+            // Actual CSSOM edits set _stylo_source above.
+            return try owner.asNode().getTextContentAlloc(frame.call_arena);
         }
     }
     const rules = self._css_rules orelse return "";

@@ -653,6 +653,11 @@ impl Engine {
         if kind != DOM_INVALIDATION_NODE_REMOVED {
             let status = self.sync_node(node, None);
             if status != StyloStatus::Ok {
+                // A DOM change already happened. A metadata read failure
+                // must not leave old computed styles marked clean. Coalesce
+                // a full cache invalidation, retaining the parsed sheets.
+                self.pending_dom_invalidations
+                    .insert(node_id, DOM_INVALIDATION_DOCUMENT);
                 return status;
             }
             if kind == DOM_INVALIDATION_NODE_INSERTED {
