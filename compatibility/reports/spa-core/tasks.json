@@ -896,8 +896,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 21,
-      "MISSING": 4
+      "IMPLEMENTED_UNVERIFIED": 23,
+      "MISSING": 2
     },
     "title": "Improve HTMLElement compatibility"
   },
@@ -1216,66 +1216,12 @@
         "line": 7
       }
     ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING,PARTIAL",
+    "status": "IMPLEMENTED_UNVERIFIED,PARTIAL",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 7,
-      "MISSING": 2,
+      "IMPLEMENTED_UNVERIFIED": 9,
       "PARTIAL": 1
     },
     "title": "Improve ReadableStream compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
-      "WritableStream/attribute/locked/2ecb23b1a0e5f09719fe2819",
-      "WritableStream/constructor/constructor/96c0831a555b280a710c986b",
-      "WritableStream/operation/abort/027e61c88908d83ef92e53e2",
-      "WritableStream/operation/close/650ba57d587081f7dc0e2fc7",
-      "WritableStream/operation/getWriter/1813a9b6d858aa6413b165b0",
-      "webref/interface/WritableStream"
-    ],
-    "category": "STREAMS",
-    "dependencies": [],
-    "id": "compat/WritableStream",
-    "interface": "WritableStream",
-    "priority": "P1",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "streams.idl",
-        "line": 124
-      },
-      {
-        "file": "streams.idl",
-        "line": 127
-      },
-      {
-        "file": "streams.idl",
-        "line": 125
-      },
-      {
-        "file": "streams.idl",
-        "line": 129
-      },
-      {
-        "file": "streams.idl",
-        "line": 130
-      },
-      {
-        "file": "streams.idl",
-        "line": 131
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 4,
-      "MISSING": 2
-    },
-    "title": "Improve WritableStream compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -1652,147 +1598,6 @@
       "MISSING": 3
     },
     "title": "Improve DocumentType compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
-      "DOMRect/attribute/height/68570ad5534baac206553bbb",
-      "DOMRect/attribute/width/983fbe38e91fa21974da60e7",
-      "DOMRect/attribute/x/4f0906128504dcce26d56686",
-      "DOMRect/attribute/y/d2b31fdba5014c81b0b6219a",
-      "DOMRect/constructor/constructor/20826da2b8b280ee92a61106",
-      "DOMRect/operation/fromRect/3504a4e2b3d2f8031335f7ca",
-      "webref/interface/DOMRect"
-    ],
-    "category": "OTHER",
-    "dependencies": [],
-    "id": "compat/DOMRect",
-    "interface": "DOMRect",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "geometry.idl",
-        "line": 78
-      },
-      {
-        "file": "geometry.idl",
-        "line": 77
-      },
-      {
-        "file": "geometry.idl",
-        "line": 75
-      },
-      {
-        "file": "geometry.idl",
-        "line": 76
-      },
-      {
-        "file": "geometry.idl",
-        "line": 70
-      },
-      {
-        "file": "geometry.idl",
-        "line": 73
-      },
-      {
-        "file": "geometry.idl",
-        "line": 69
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 6,
-      "MISSING": 1
-    },
-    "title": "Improve DOMRect compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
-      "DOMRectReadOnly/attribute/bottom/a101a216c5e051919e450f87",
-      "DOMRectReadOnly/attribute/height/68570ad5534baac206553bbb",
-      "DOMRectReadOnly/attribute/left/a14d1c5b181b7399c0e2b493",
-      "DOMRectReadOnly/attribute/right/4d3c152480ab4dcf873dc3ff",
-      "DOMRectReadOnly/attribute/top/bbcd5dcc4e411a298e0672c2",
-      "DOMRectReadOnly/attribute/width/983fbe38e91fa21974da60e7",
-      "DOMRectReadOnly/attribute/x/4f0906128504dcce26d56686",
-      "DOMRectReadOnly/attribute/y/d2b31fdba5014c81b0b6219a",
-      "DOMRectReadOnly/constructor/constructor/20826da2b8b280ee92a61106",
-      "DOMRectReadOnly/operation/fromRect/3504a4e2b3d2f8031335f7ca",
-      "DOMRectReadOnly/operation/toJSON/3da79492b921224a8e62b1d1",
-      "webref/interface/DOMRectReadOnly"
-    ],
-    "category": "OTHER",
-    "dependencies": [],
-    "id": "compat/DOMRectReadOnly",
-    "interface": "DOMRectReadOnly",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "geometry.idl",
-        "line": 60
-      },
-      {
-        "file": "geometry.idl",
-        "line": 57
-      },
-      {
-        "file": "geometry.idl",
-        "line": 61
-      },
-      {
-        "file": "geometry.idl",
-        "line": 59
-      },
-      {
-        "file": "geometry.idl",
-        "line": 58
-      },
-      {
-        "file": "geometry.idl",
-        "line": 56
-      },
-      {
-        "file": "geometry.idl",
-        "line": 54
-      },
-      {
-        "file": "geometry.idl",
-        "line": 55
-      },
-      {
-        "file": "geometry.idl",
-        "line": 49
-      },
-      {
-        "file": "geometry.idl",
-        "line": 52
-      },
-      {
-        "file": "geometry.idl",
-        "line": 63
-      },
-      {
-        "file": "geometry.idl",
-        "line": 48
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 11,
-      "MISSING": 1
-    },
-    "title": "Improve DOMRectReadOnly compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -2460,8 +2265,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 21,
-      "MISSING": 8
+      "IMPLEMENTED_UNVERIFIED": 22,
+      "MISSING": 7
     },
     "title": "Improve HTMLAnchorElement compatibility"
   },
@@ -2598,8 +2403,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 13,
-      "MISSING": 10
+      "IMPLEMENTED_UNVERIFIED": 18,
+      "MISSING": 5
     },
     "title": "Improve HTMLButtonElement compatibility"
   },
@@ -2731,8 +2536,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 16,
-      "MISSING": 6
+      "IMPLEMENTED_UNVERIFIED": 19,
+      "MISSING": 3
     },
     "title": "Improve HTMLFormElement compatibility"
   },
@@ -2884,8 +2689,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 10,
-      "MISSING": 16
+      "IMPLEMENTED_UNVERIFIED": 11,
+      "MISSING": 15
     },
     "title": "Improve HTMLIFrameElement compatibility"
   },
@@ -3057,8 +2862,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 19,
-      "MISSING": 11
+      "IMPLEMENTED_UNVERIFIED": 20,
+      "MISSING": 10
     },
     "title": "Improve HTMLImageElement compatibility"
   },
@@ -3415,8 +3220,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 42,
-      "MISSING": 25
+      "IMPLEMENTED_UNVERIFIED": 48,
+      "MISSING": 19
     },
     "title": "Improve HTMLInputElement compatibility"
   },
@@ -3548,8 +3353,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 14,
-      "MISSING": 8
+      "IMPLEMENTED_UNVERIFIED": 15,
+      "MISSING": 7
     },
     "title": "Improve HTMLLinkElement compatibility"
   },
@@ -3739,8 +3544,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 10,
-      "MISSING": 9
+      "IMPLEMENTED_UNVERIFIED": 11,
+      "MISSING": 8
     },
     "title": "Improve HTMLScriptElement compatibility"
   },
@@ -3907,8 +3712,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 25,
-      "MISSING": 4
+      "IMPLEMENTED_UNVERIFIED": 26,
+      "MISSING": 3
     },
     "title": "Improve HTMLSelectElement compatibility"
   },
@@ -4148,8 +3953,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 29,
-      "MISSING": 4
+      "IMPLEMENTED_UNVERIFIED": 30,
+      "MISSING": 3
     },
     "title": "Improve HTMLTextAreaElement compatibility"
   },
@@ -4557,8 +4362,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 21,
-      "MISSING": 4
+      "IMPLEMENTED_UNVERIFIED": 23,
+      "MISSING": 2
     },
     "title": "Improve MouseEvent compatibility"
   },
@@ -5643,54 +5448,6 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
-      "Text/attribute/assignedSlot/7f297ca13942dba0bae3d1e0",
-      "Text/attribute/wholeText/9d6ba31f9b8d74140eb1e151",
-      "Text/constructor/constructor/f2cedf1d8a6b2785fc5e2f0b",
-      "Text/operation/splitText/39780aa47e1beed20929122d",
-      "webref/interface/Text"
-    ],
-    "category": "DOM",
-    "dependencies": [],
-    "id": "compat/Text",
-    "interface": "Text",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "dom.idl",
-        "line": 155
-      },
-      {
-        "file": "dom.idl",
-        "line": 459
-      },
-      {
-        "file": "dom.idl",
-        "line": 456
-      },
-      {
-        "file": "dom.idl",
-        "line": 458
-      },
-      {
-        "file": "dom.idl",
-        "line": 455
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 4,
-      "MISSING": 1
-    },
-    "title": "Improve Text compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
       "TransformStream/attribute/readable/54969fa8e6f1ce896536efe6",
       "TransformStream/attribute/writable/4f9a455f8dc227a3ca399d7e",
       "TransformStream/constructor/constructor/77bb9f89c41b49b83d79c4c4",
@@ -6092,66 +5849,50 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
-      "WritableStreamDefaultWriter/attribute/closed/be1e949142d38286a3873881",
-      "WritableStreamDefaultWriter/attribute/desiredSize/3d1d2303a7f13a5c7241c1a2",
-      "WritableStreamDefaultWriter/attribute/ready/6a50377e1cd286d53db47811",
-      "WritableStreamDefaultWriter/constructor/constructor/92d8dac19ad50186997918fa",
-      "WritableStreamDefaultWriter/operation/abort/027e61c88908d83ef92e53e2",
-      "WritableStreamDefaultWriter/operation/close/650ba57d587081f7dc0e2fc7",
-      "WritableStreamDefaultWriter/operation/releaseLock/5047763a4081680c620ca64b",
-      "WritableStreamDefaultWriter/operation/write/7ec992edc0b4bbd0ce94c802",
-      "webref/interface/WritableStreamDefaultWriter"
+      "WritableStream/attribute/locked/2ecb23b1a0e5f09719fe2819",
+      "WritableStream/constructor/constructor/96c0831a555b280a710c986b",
+      "WritableStream/operation/abort/027e61c88908d83ef92e53e2",
+      "WritableStream/operation/close/650ba57d587081f7dc0e2fc7",
+      "WritableStream/operation/getWriter/1813a9b6d858aa6413b165b0",
+      "webref/interface/WritableStream"
     ],
     "category": "STREAMS",
     "dependencies": [],
-    "id": "compat/WritableStreamDefaultWriter",
-    "interface": "WritableStreamDefaultWriter",
+    "id": "compat/WritableStream",
+    "interface": "WritableStream",
     "priority": "P2",
     "priorityBasis": "spa-policy-v1",
     "sources": [
       {
         "file": "streams.idl",
-        "line": 148
+        "line": 124
       },
       {
         "file": "streams.idl",
-        "line": 151
+        "line": 127
       },
       {
         "file": "streams.idl",
-        "line": 152
+        "line": 125
       },
       {
         "file": "streams.idl",
-        "line": 153
+        "line": 129
       },
       {
         "file": "streams.idl",
-        "line": 149
+        "line": 130
       },
       {
         "file": "streams.idl",
-        "line": 155
-      },
-      {
-        "file": "streams.idl",
-        "line": 156
-      },
-      {
-        "file": "streams.idl",
-        "line": 157
-      },
-      {
-        "file": "streams.idl",
-        "line": 158
+        "line": 131
       }
     ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
+    "status": "IMPLEMENTED_UNVERIFIED",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 8,
-      "MISSING": 1
+      "IMPLEMENTED_UNVERIFIED": 6
     },
-    "title": "Improve WritableStreamDefaultWriter compatibility"
+    "title": "Improve WritableStream compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -6641,6 +6382,145 @@
       "IMPLEMENTED_UNVERIFIED": 5
     },
     "title": "Improve DOMImplementation compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "DOMRect/attribute/height/68570ad5534baac206553bbb",
+      "DOMRect/attribute/width/983fbe38e91fa21974da60e7",
+      "DOMRect/attribute/x/4f0906128504dcce26d56686",
+      "DOMRect/attribute/y/d2b31fdba5014c81b0b6219a",
+      "DOMRect/constructor/constructor/20826da2b8b280ee92a61106",
+      "DOMRect/operation/fromRect/3504a4e2b3d2f8031335f7ca",
+      "webref/interface/DOMRect"
+    ],
+    "category": "OTHER",
+    "dependencies": [],
+    "id": "compat/DOMRect",
+    "interface": "DOMRect",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "geometry.idl",
+        "line": 78
+      },
+      {
+        "file": "geometry.idl",
+        "line": 77
+      },
+      {
+        "file": "geometry.idl",
+        "line": 75
+      },
+      {
+        "file": "geometry.idl",
+        "line": 76
+      },
+      {
+        "file": "geometry.idl",
+        "line": 70
+      },
+      {
+        "file": "geometry.idl",
+        "line": 73
+      },
+      {
+        "file": "geometry.idl",
+        "line": 69
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 7
+    },
+    "title": "Improve DOMRect compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "DOMRectReadOnly/attribute/bottom/a101a216c5e051919e450f87",
+      "DOMRectReadOnly/attribute/height/68570ad5534baac206553bbb",
+      "DOMRectReadOnly/attribute/left/a14d1c5b181b7399c0e2b493",
+      "DOMRectReadOnly/attribute/right/4d3c152480ab4dcf873dc3ff",
+      "DOMRectReadOnly/attribute/top/bbcd5dcc4e411a298e0672c2",
+      "DOMRectReadOnly/attribute/width/983fbe38e91fa21974da60e7",
+      "DOMRectReadOnly/attribute/x/4f0906128504dcce26d56686",
+      "DOMRectReadOnly/attribute/y/d2b31fdba5014c81b0b6219a",
+      "DOMRectReadOnly/constructor/constructor/20826da2b8b280ee92a61106",
+      "DOMRectReadOnly/operation/fromRect/3504a4e2b3d2f8031335f7ca",
+      "DOMRectReadOnly/operation/toJSON/3da79492b921224a8e62b1d1",
+      "webref/interface/DOMRectReadOnly"
+    ],
+    "category": "OTHER",
+    "dependencies": [],
+    "id": "compat/DOMRectReadOnly",
+    "interface": "DOMRectReadOnly",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "geometry.idl",
+        "line": 60
+      },
+      {
+        "file": "geometry.idl",
+        "line": 57
+      },
+      {
+        "file": "geometry.idl",
+        "line": 61
+      },
+      {
+        "file": "geometry.idl",
+        "line": 59
+      },
+      {
+        "file": "geometry.idl",
+        "line": 58
+      },
+      {
+        "file": "geometry.idl",
+        "line": 56
+      },
+      {
+        "file": "geometry.idl",
+        "line": 54
+      },
+      {
+        "file": "geometry.idl",
+        "line": 55
+      },
+      {
+        "file": "geometry.idl",
+        "line": 49
+      },
+      {
+        "file": "geometry.idl",
+        "line": 52
+      },
+      {
+        "file": "geometry.idl",
+        "line": 63
+      },
+      {
+        "file": "geometry.idl",
+        "line": 48
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 12
+    },
+    "title": "Improve DOMRectReadOnly compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -7590,6 +7470,53 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
+      "Text/attribute/assignedSlot/7f297ca13942dba0bae3d1e0",
+      "Text/attribute/wholeText/9d6ba31f9b8d74140eb1e151",
+      "Text/constructor/constructor/f2cedf1d8a6b2785fc5e2f0b",
+      "Text/operation/splitText/39780aa47e1beed20929122d",
+      "webref/interface/Text"
+    ],
+    "category": "DOM",
+    "dependencies": [],
+    "id": "compat/Text",
+    "interface": "Text",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "dom.idl",
+        "line": 155
+      },
+      {
+        "file": "dom.idl",
+        "line": 459
+      },
+      {
+        "file": "dom.idl",
+        "line": 456
+      },
+      {
+        "file": "dom.idl",
+        "line": 458
+      },
+      {
+        "file": "dom.idl",
+        "line": 455
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 5
+    },
+    "title": "Improve Text compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
       "TextDecoder/attribute/encoding/d1e4110c52242e84a936d5ba",
       "TextDecoder/attribute/fatal/21efe1a36f328718e39f398f",
       "TextDecoder/attribute/ignoreBOM/98bb5163594dea308d135a7a",
@@ -7820,5 +7747,72 @@
       "IMPLEMENTED_UNVERIFIED": 7
     },
     "title": "Improve UIEvent compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "WritableStreamDefaultWriter/attribute/closed/be1e949142d38286a3873881",
+      "WritableStreamDefaultWriter/attribute/desiredSize/3d1d2303a7f13a5c7241c1a2",
+      "WritableStreamDefaultWriter/attribute/ready/6a50377e1cd286d53db47811",
+      "WritableStreamDefaultWriter/constructor/constructor/92d8dac19ad50186997918fa",
+      "WritableStreamDefaultWriter/operation/abort/027e61c88908d83ef92e53e2",
+      "WritableStreamDefaultWriter/operation/close/650ba57d587081f7dc0e2fc7",
+      "WritableStreamDefaultWriter/operation/releaseLock/5047763a4081680c620ca64b",
+      "WritableStreamDefaultWriter/operation/write/7ec992edc0b4bbd0ce94c802",
+      "webref/interface/WritableStreamDefaultWriter"
+    ],
+    "category": "STREAMS",
+    "dependencies": [],
+    "id": "compat/WritableStreamDefaultWriter",
+    "interface": "WritableStreamDefaultWriter",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "streams.idl",
+        "line": 148
+      },
+      {
+        "file": "streams.idl",
+        "line": 151
+      },
+      {
+        "file": "streams.idl",
+        "line": 152
+      },
+      {
+        "file": "streams.idl",
+        "line": 153
+      },
+      {
+        "file": "streams.idl",
+        "line": 149
+      },
+      {
+        "file": "streams.idl",
+        "line": 155
+      },
+      {
+        "file": "streams.idl",
+        "line": 156
+      },
+      {
+        "file": "streams.idl",
+        "line": 157
+      },
+      {
+        "file": "streams.idl",
+        "line": 158
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 9
+    },
+    "title": "Improve WritableStreamDefaultWriter compatibility"
   }
 ]

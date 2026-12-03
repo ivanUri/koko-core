@@ -1,6 +1,6 @@
 # Koko Web Platform Compatibility Report
 
-Generated: 2026-12-02T05:36:43.792Z
+Generated: 2026-12-03T13:41:13.646Z
 Reference: webref
 Actual inventory: koko
 Product profile: spa-core
@@ -11,7 +11,7 @@ Source presence is not verified runtime behavior.
 | Dimension | Count |
 | --- | ---: |
 | Expected API entries | 1204 |
-| Present entries | 1042 |
+| Present entries | 1075 |
 | Comparable entries | 1204 |
 | Verified behavior | 0 |
 | Tested entries | 0 |
@@ -19,8 +19,8 @@ Source presence is not verified runtime behavior.
 
 ## API status
 
-- IMPLEMENTED_UNVERIFIED: 1034
-- MISSING: 162
+- IMPLEMENTED_UNVERIFIED: 1067
+- MISSING: 129
 - PARTIAL: 8
 
 ## Category status
@@ -28,11 +28,11 @@ Source presence is not verified runtime behavior.
 | Category | Expected | Verified | Missing | Incorrect |
 | --- | ---: | ---: | ---: | ---: |
 | CSSOM | 6 | 0 | 0 | 0 |
-| DOM | 381 | 0 | 25 | 0 |
-| EVENTS | 61 | 0 | 6 | 0 |
+| DOM | 381 | 0 | 24 | 0 |
+| EVENTS | 61 | 0 | 4 | 0 |
 | FETCH | 55 | 0 | 0 | 0 |
-| OTHER | 666 | 0 | 126 | 0 |
-| STREAMS | 35 | 0 | 5 | 0 |
+| OTHER | 666 | 0 | 101 | 0 |
+| STREAMS | 35 | 0 | 0 | 0 |
 
 ## Prioritized tasks
 
@@ -43,16 +43,13 @@ Source presence is not verified runtime behavior.
 - **P0** Improve Location compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 14 API entries)
 - **P0** Improve ShadowRoot compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
 - **P0** Improve URLSearchParams compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 12 API entries)
-- **P1** Improve ReadableStream compatibility (IMPLEMENTED_UNVERIFIED,MISSING,PARTIAL, 10 API entries)
-- **P1** Improve WritableStream compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 6 API entries)
+- **P1** Improve ReadableStream compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 10 API entries)
 - **P2** Improve Attr compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 8 API entries)
 - **P2** Improve Blob compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
 - **P2** Improve CustomElementRegistry compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
 - **P2** Improve CustomEvent compatibility (IMPLEMENTED_UNVERIFIED, 4 API entries)
 - **P2** Improve DocumentFragment compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 13 API entries)
 - **P2** Improve DocumentType compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 8 API entries)
-- **P2** Improve DOMRect compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 7 API entries)
-- **P2** Improve DOMRectReadOnly compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 12 API entries)
 - **P2** Improve DOMStringMap compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 4 API entries)
 - **P2** Improve DOMTokenList compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 11 API entries)
 - **P2** Improve Event compatibility (IMPLEMENTED_UNVERIFIED, 24 API entries)
@@ -87,11 +84,10 @@ Source presence is not verified runtime behavior.
 - **P2** Improve Selection compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 26 API entries)
 - **P2** Improve Storage compatibility (IMPLEMENTED_UNVERIFIED, 7 API entries)
 - **P2** Improve SubtleCrypto compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 20 API entries)
-- **P2** Improve Text compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 5 API entries)
 - **P2** Improve TransformStream compatibility (IMPLEMENTED_UNVERIFIED, 4 API entries)
 - **P2** Improve URL compatibility (IMPLEMENTED_UNVERIFIED, 19 API entries)
 - **P2** Improve Window compatibility (IMPLEMENTED_UNVERIFIED, 44 API entries)
-- **P2** Improve WritableStreamDefaultWriter compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 9 API entries)
+- **P2** Improve WritableStream compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
 - **P3** Improve AbortController compatibility (IMPLEMENTED_UNVERIFIED, 4 API entries)
 - **P3** Improve AbortSignal compatibility (IMPLEMENTED_UNVERIFIED, 8 API entries)
 - **P3** Improve CharacterData compatibility (IMPLEMENTED_UNVERIFIED, 14 API entries)
@@ -99,6 +95,8 @@ Source presence is not verified runtime behavior.
 - **P3** Improve Crypto compatibility (IMPLEMENTED_UNVERIFIED, 4 API entries)
 - **P3** Improve DOMException compatibility (IMPLEMENTED_UNVERIFIED, 30 API entries)
 - **P3** Improve DOMImplementation compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
+- **P3** Improve DOMRect compatibility (IMPLEMENTED_UNVERIFIED, 7 API entries)
+- **P3** Improve DOMRectReadOnly compatibility (IMPLEMENTED_UNVERIFIED, 12 API entries)
 - **P3** Improve FocusEvent compatibility (IMPLEMENTED_UNVERIFIED, 3 API entries)
 - **P3** Improve HTMLCollection compatibility (IMPLEMENTED_UNVERIFIED, 4 API entries)
 - **P3** Improve KeyboardEvent compatibility (IMPLEMENTED_UNVERIFIED, 19 API entries)
@@ -112,7 +110,9 @@ Source presence is not verified runtime behavior.
 - **P3** Improve Range compatibility (IMPLEMENTED_UNVERIFIED, 31 API entries)
 - **P3** Improve ReadableStreamDefaultReader compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
 - **P3** Improve ResizeObserverEntry compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
+- **P3** Improve Text compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
 - **P3** Improve TextDecoder compatibility (IMPLEMENTED_UNVERIFIED, 6 API entries)
 - **P3** Improve TextEncoder compatibility (IMPLEMENTED_UNVERIFIED, 5 API entries)
 - **P3** Improve TreeWalker compatibility (IMPLEMENTED_UNVERIFIED, 12 API entries)
 - **P3** Improve UIEvent compatibility (IMPLEMENTED_UNVERIFIED, 7 API entries)
+- **P3** Improve WritableStreamDefaultWriter compatibility (IMPLEMENTED_UNVERIFIED, 9 API entries)

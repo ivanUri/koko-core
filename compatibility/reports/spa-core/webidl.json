@@ -1,5 +1,5 @@
 {
-  "contentHash": "sha256:f52a1aacf8e35db6b4f8de57a1398cf7613527a6c1846dc9628213d64b09b172",
+  "contentHash": "sha256:d9d5c5cddc40be8c5dfcd501636b06ee60a8d7ce6357653ced4c9b7314b12546",
   "context": "Window",
   "definitions": [
     {
@@ -59026,21 +59026,6 @@
       ]
     },
     {
-      "kind": "duplicate-member-signature",
-      "member": "navigationId",
-      "name": "PerformanceEntry",
-      "sources": [
-        {
-          "file": "performance-timeline.idl",
-          "line": 20
-        },
-        {
-          "file": "soft-navigations.idl",
-          "line": 8
-        }
-      ]
-    },
-    {
       "kind": "unresolved-parent",
       "name": "PortalActivateOptions",
       "parent": "PostMessageOptions"
@@ -60528,7 +60513,7 @@
       "mixin": "PaintTimingMixin",
       "source": {
         "file": "soft-navigations.idl",
-        "line": 19
+        "line": 14
       },
       "target": "InteractionContentfulPaint"
     },
@@ -61024,7 +61009,7 @@
       "mixin": "PaintTimingMixin",
       "source": {
         "file": "soft-navigations.idl",
-        "line": 30
+        "line": 25
       },
       "target": "PerformanceSoftNavigation"
     },
@@ -111820,7 +111805,7 @@
   "profileHash": "sha256:53e5427bab7d3695891ba31f62be8c519fdf2e81a41291c8c9d29b60cdd13f25",
   "profileScope": {
     "fullDefinitions": 2921,
-    "fullMembers": 14941,
+    "fullMembers": 14940,
     "notSelectedMeaning": "outside current product scope; not a support verdict",
     "selectedDefinitions": 80,
     "selectedMembers": 1124
