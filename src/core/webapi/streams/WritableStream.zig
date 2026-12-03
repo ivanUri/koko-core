@@ -357,7 +357,7 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(WritableStream.init, .{});
     pub const getWriter = bridge.function(WritableStream.getWriter, .{});
     pub const close = bridge.function(WritableStream.closeUnlocked, .{});
-    pub const @"abort" = bridge.function(WritableStream.abortUnlocked, .{});
+    pub const abort = bridge.function(WritableStream.abortUnlocked, .{});
     pub const locked = bridge.accessor(WritableStream.getLocked, null, .{});
 };
 

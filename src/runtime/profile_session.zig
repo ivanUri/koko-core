@@ -195,7 +195,7 @@ fn loadSqliteState(session: *Session) !void {
     }
     const now: i64 = @intCast(datetime.timestamp(.clock));
     for (stored_cookies) |stored| {
-        if (stored.same_site > @intFromEnum(Cookie.SameSite.none)) continue;
+        if (stored.same_site > @backingInt(Cookie.SameSite.none)) continue;
         const cookie = try restoreCookie(session.cookie_jar.allocator, stored);
         try session.cookie_jar.add(cookie, now, true);
     }
@@ -224,7 +224,7 @@ fn restoreCookie(backing_allocator: std.mem.Allocator, stored: StoredCookie) !Co
         .expires = stored.expires,
         .secure = stored.secure,
         .http_only = stored.http_only,
-        .same_site = @enumFromInt(stored.same_site),
+        .same_site = @fromBackingInt(@intCast(stored.same_site)),
         .source_secure = stored.source_secure,
         .source_port = stored.source_port,
         .partitioned = stored.partitioned,
@@ -287,7 +287,7 @@ test "profile sqlite restore transfers the populated cookie arena" {
         .expires = null,
         .secure = true,
         .http_only = true,
-        .same_site = @intFromEnum(Cookie.SameSite.lax),
+        .same_site = @backingInt(Cookie.SameSite.lax),
         .source_secure = true,
         .source_port = 443,
         .partitioned = false,

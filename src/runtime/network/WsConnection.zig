@@ -823,7 +823,7 @@ fn websocketHeader(buf: []u8, op_code: OpCode, payload_len: usize) []const u8 {
     assert(buf.len == 10, "Websocket.Header", .{ .len = buf.len });
 
     const len = payload_len;
-    buf[0] = 128 | @intFromEnum(op_code); // fin | opcode
+    buf[0] = 128 | @backingInt(op_code); // fin | opcode
 
     if (len <= 125) {
         buf[1] = @intCast(len);

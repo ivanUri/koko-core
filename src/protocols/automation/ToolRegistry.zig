@@ -188,7 +188,7 @@ pub fn validate(comptime definitions: []const Definition) void {
 
     const action_info = @typeInfo(Action).@"enum";
     inline for (action_info.field_names, action_info.field_values) |name, value| {
-        const action: Action = @enumFromInt(value);
+        const action: Action = @fromBackingInt(@intCast(value));
         var found = false;
         inline for (definitions) |definition| {
             if (definition.action == action) found = true;
