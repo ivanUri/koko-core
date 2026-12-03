@@ -24,13 +24,14 @@ export const surfaceExpression = ({ globals = [] } = {}) => `(() => {
     if (!globalDescriptor) return { name, present: false };
     const value = "value" in globalDescriptor ? globalDescriptor.value : undefined;
     if (value === undefined && !("get" in globalDescriptor)) return { name, present: true, value: null, globalDescriptor: descriptor(globalThis, name) };
-    const prototypeDescriptor = value && (typeof value === "function" || typeof value === "object") ? Object.getOwnPropertyDescriptor(value, "prototype") : null;
+    const inspectable = value !== null && (typeof value === "function" || typeof value === "object");
+    const prototypeDescriptor = inspectable ? Object.getOwnPropertyDescriptor(value, "prototype") : null;
     const prototype = prototypeDescriptor && "value" in prototypeDescriptor ? prototypeDescriptor.value : null;
     const prototypeNames = prototype ? own(prototype) : [];
     return {
       name, present: true, value: safe(value), globalDescriptor: descriptor(globalThis, name),
-      ownKeys: own(value),
-      descriptors: Object.fromEntries(Reflect.ownKeys(value).map((key) => [typeof key === "symbol" ? "@@" + (key.description ?? "") : key, descriptor(value, key)])),
+      ownKeys: inspectable ? own(value) : [],
+      descriptors: Object.fromEntries((inspectable ? Reflect.ownKeys(value) : []).map((key) => [typeof key === "symbol" ? "@@" + (key.description ?? "") : key, descriptor(value, key)])),
       prototype: prototype ? {
         ownKeys: prototypeNames,
         descriptors: Object.fromEntries(Reflect.ownKeys(prototype).map((key) => [typeof key === "symbol" ? "@@" + (key.description ?? "") : key, descriptor(prototype, key)])),

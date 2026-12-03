@@ -161,3 +161,61 @@ and async iterables. Composite binding evidence is PARTIAL until verified by
 behavior tests. SPA profile v2 excludes selected non-essential proposals from
 wide interfaces; regenerate its baseline and do not compare across hashes.
 
+
+## Local coverage commands
+
+Use Node.js 22+. Restore the committed WebRef lock once (no Zig build needed
+for source coverage):
+
+```sh
+npm run coverage:init
+npm run coverage:spa
+npm run coverage:extended
+npm run coverage:full
+npm run coverage:gate
+```
+
+Generated reports live under ignored `coverage-results/<profile>/`, separate
+from version-controlled historical reports. The source commands show present /
+comparable entries, status counts, binding evidence and behavior evidence
+separately. Source presence is not a conformance percentage. The gate defaults
+to the committed SPA Core report and rejects missing entries, loss of source
+presence, newly stubbed/incorrect implementations, and scope changes. To
+compare two runs of the same profile:
+
+```sh
+npm run coverage:spa -- --output coverage-results/candidate
+npm run coverage:gate -- --baseline /path/to/previous/report.json --current coverage-results/candidate/report.json
+```
+
+Use `--profile spa-extended` with an explicit baseline for extended, or
+`--profile full` with a compatible regenerated full baseline. Old reports
+without matching scope metadata cannot be used as gates. Do not update WebRef
+between A/B runs. Gate exit 0 = pass, 1 = regression/scope drift, 2 = invalid
+input or execution failure.
+
+Optional full local CI integration (first run coverage:init separately):
+
+```sh
+npm run ci:full -- --coverage
+```
+
+Runtime global-surface comparison requires installed Node dependencies, a
+built Koko binary and local Chromium/Chrome:
+
+```sh
+npm ci --ignore-scripts
+node scripts/build-with-v8.mjs dev
+npm run coverage:runtime
+npm run coverage:runtime -- --profile spa-extended --chrome-bin /path/to/chrome
+```
+
+Runtime collection uses selected applicable Window interface/namespace names
+from the WebRef profile, compares own global presence and saves raw descriptors,
+differences, a binary SHA-256 and separate JSON/Markdown summary. It does not
+claim member-level or behavior conformance, does not invoke getters, and does
+not run WPT. The runtime command does not build automatically. Explicit
+`--koko-bin` binaries may not match the current source checkout. Runtime
+presence is relative to the Chromium reference environment. Do not merge these
+counts with the source coverage score. Full WPT and idlharness still require
+independent test execution and evidence mapping.

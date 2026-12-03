@@ -19,6 +19,12 @@
     "compatibility:test": "node --test compatibility/tests/*.test.mjs",
     "ci:quick": "node scripts/local-ci.mjs quick",
     "ci:full": "node scripts/local-ci.mjs full",
-    "ci:runtime": "node scripts/local-ci.mjs runtime"
+    "ci:runtime": "node scripts/local-ci.mjs runtime",
+    "coverage:init": "node compatibility/cli.mjs update-upstream --only webref --locked",
+    "coverage:spa": "node compatibility/coverage.mjs spa-core",
+    "coverage:extended": "node compatibility/coverage.mjs spa-extended",
+    "coverage:full": "node compatibility/coverage.mjs full",
+    "coverage:runtime": "node compatibility/coverage.mjs runtime",
+    "coverage:gate": "node compatibility/coverage.mjs gate"
   }
 }

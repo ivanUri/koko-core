@@ -6,11 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const [mode = 'quick', ...flags] = process.argv.slice(2);
-const allowed = new Set(['--plan', '--stress']);
+const allowed = new Set(['--plan', '--stress', '--coverage']);
 if (!['quick', 'full', 'runtime'].includes(mode) ||
     flags.some(flag => !allowed.has(flag)) ||
-    (flags.includes('--stress') && mode !== 'runtime')) {
-  console.error('Usage: node scripts/local-ci.mjs [quick|full|runtime] [--plan] [--stress (runtime only)]');
+    (flags.includes('--stress') && mode !== 'runtime') ||
+    (flags.includes('--coverage') && mode !== 'full')) {
+  console.error('Usage: node scripts/local-ci.mjs [quick|full|runtime] [--plan] [--stress (runtime only)] [--coverage (full only)]');
   process.exit(2);
 }
 if (Number(process.versions.node.split('.')[0]) < 22) {
@@ -55,6 +56,12 @@ if (mode === 'full') {
   steps.push(
     { name: 'Benchmark unit tests', cmd: [...npm, 'run', 'benchmark:test'] },
     { name: 'Compatibility framework unit tests', cmd: [...npm, 'run', 'compatibility:test'] },
+  );
+}
+if (mode === 'full' && flags.includes('--coverage')) {
+  steps.push(
+    { name: 'SPA Core source coverage', cmd: [...npm, 'run', 'coverage:spa'] },
+    { name: 'SPA Core coverage gate', cmd: [...npm, 'run', 'coverage:gate'] },
   );
 }
 if (mode === 'runtime') {

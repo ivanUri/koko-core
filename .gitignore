@@ -58,3 +58,6 @@ dist/
 
 # Verified CI-only native V8 archive
 /.ci-v8/
+
+# Local coverage artifacts
+/coverage-results/
