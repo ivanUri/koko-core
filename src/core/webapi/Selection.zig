@@ -773,10 +773,10 @@ pub const JsApi = struct {
     pub const @"type" = bridge.accessor(Selection.getType, null, .{});
 
     pub const addRange = bridge.function(Selection.addRange, .{});
-    pub const collapse = bridge.function(Selection.collapse, .{ .dom_exception = true });
+    pub const collapse = bridge.function(Selection.collapse, .{ .length = 1, .dom_exception = true });
     pub const collapseToEnd = bridge.function(Selection.collapseToEnd, .{});
     pub const collapseToStart = bridge.function(Selection.collapseToStart, .{ .dom_exception = true });
-    pub const containsNode = bridge.function(Selection.containsNode, .{});
+    pub const containsNode = bridge.function(Selection.containsNode, .{ .length = 1 });
     pub const deleteFromDocument = bridge.function(Selection.deleteFromDocument, .{});
     pub const empty = bridge.function(Selection.removeAllRanges, .{});
     pub const extend = bridge.function(Selection.extend, .{ .dom_exception = true });
@@ -788,7 +788,7 @@ pub const JsApi = struct {
     pub const removeRange = bridge.function(Selection.removeRange, .{ .dom_exception = true });
     pub const selectAllChildren = bridge.function(Selection.selectAllChildren, .{ .dom_exception = true });
     pub const setBaseAndExtent = bridge.function(Selection.setBaseAndExtent, .{ .dom_exception = true });
-    pub const setPosition = bridge.function(Selection.collapse, .{ .dom_exception = true });
+    pub const setPosition = bridge.function(Selection.collapse, .{ .length = 1, .dom_exception = true });
     pub const toString = bridge.function(Selection.toString, .{});
 };
 
