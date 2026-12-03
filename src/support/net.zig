@@ -69,11 +69,20 @@ pub const Address = extern union {
                 const bytes: [4]u8 = @bitCast(self.in.addr);
                 try writer.print("{d}.{d}.{d}.{d}:{d}", .{ bytes[0], bytes[1], bytes[2], bytes[3], self.getPort() });
             },
-            posix.AF.INET6 => try writer.print("[{f}]:{d}", .{
-                std.Io.net.Ip6Address{ .bytes = self.in6.addr, .port = 0 },
-                self.getPort(),
+            // Ip6Address.format already includes brackets and a port in Zig
+            // 0.17. Do not wrap it a second time.
+            posix.AF.INET6 => try writer.print("{f}", .{
+                std.Io.net.Ip6Address{ .bytes = self.in6.addr, .port = self.getPort() },
             }),
             else => try writer.writeAll("unknown"),
         }
     }
 };
+
+test "Address formats IPv6 endpoint exactly once" {
+    var buf: [96]u8 = undefined;
+    const address = try Address.parseIp("2001:db8::1", 50689);
+    try std.testing.expectEqualStrings("[2001:db8::1]:50689", try std.fmt.bufPrint(&buf, "{f}", .{address}));
+    const ipv4 = try Address.parseIp("192.0.2.1", 80);
+    try std.testing.expectEqualStrings("192.0.2.1:80", try std.fmt.bufPrint(&buf, "{f}", .{ipv4}));
+}

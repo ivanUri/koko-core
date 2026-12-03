@@ -1295,7 +1295,10 @@ test "MCP - Actions: click, fill, scroll, hover, press, selectOption, setChecked
         const fill_msg = try std.mem.concat(aa, u8, &.{ "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"fill\",\"arguments\":{\"backendNodeId\":", inp_id_str, ",\"text\":\"hello\"}}}" });
         try router.handleMessage(server, aa, fill_msg);
         try testing.expect(std.mem.indexOf(u8, out.written(), "Filled element") != null);
-        try testing.expect(std.mem.indexOf(u8, out.written(), "with \\\"hello\\\"") != null);
+        // Filled text may be sensitive: do not echo it in the tool response.
+        try testing.expect(std.mem.indexOf(u8, out.written(), "hello") == null);
+        const control = inp.as(@import("../../core/webapi/element/html/Input.zig"));
+        try std.testing.expectEqualStrings("hello", control.getValue());
         out.clearRetainingCapacity();
     }
 
@@ -1308,7 +1311,10 @@ test "MCP - Actions: click, fill, scroll, hover, press, selectOption, setChecked
         const fill_sel_msg = try std.mem.concat(aa, u8, &.{ "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"fill\",\"arguments\":{\"backendNodeId\":", sel_id_str, ",\"text\":\"opt2\"}}}" });
         try router.handleMessage(server, aa, fill_sel_msg);
         try testing.expect(std.mem.indexOf(u8, out.written(), "Filled element") != null);
-        try testing.expect(std.mem.indexOf(u8, out.written(), "with \\\"opt2\\\"") != null);
+        // Filled text may be sensitive: do not echo it in the tool response.
+        try testing.expect(std.mem.indexOf(u8, out.written(), "opt2") == null);
+        const control = sel.as(@import("../../core/webapi/element/html/Select.zig"));
+        try std.testing.expectEqualStrings("opt2", control.getValue(frame));
         out.clearRetainingCapacity();
     }
 

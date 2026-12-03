@@ -38,3 +38,7 @@ CI runs native tests plus a strict quick smoke against the pinned release profil
 ## 2026-12-03 follow-up
 
 CI first-failure: Stylo dependency invalidation fixture. Preserve original author CSS after CSSOM materialization and conservatively invalidate if DOM metadata synchronization fails. The regression now asserts exact computed colors through both named access and getPropertyValue, including insertion, attribute change and removal. These are source-level corrections; the previous :has() failure does not by itself prove which layer failed. Rerun the fixture and full native suite before declaring the issue resolved. CI collects the full native test log and independently attempts smoke after a successful build, without masking native test failure.
+
+## Interceptor ABI follow-up
+
+V8 15.8 uses `Intercepted : uint32_t { kNo = 1, kYes = 0 }`; the previous Core callbacks returned legacy u8 booleans. Core now declares the native callback types and configuration layout in InterceptorAbi.zig, including void enumerators and result-returning descriptors. This is a compatibility shim for the pinned v0.1.0 native archive, not a claim of full receiver parity. Move the declarations into the next producer release once rebuilt and tested; do not change the pinned wrapper hash without publishing its matching archive. CI filters at runtime and checks that each migration regression actually ran.

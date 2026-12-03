@@ -244,7 +244,8 @@ fn getSearchResults(cmd: *CDP.Command) !void {
 
     const node_ids = search.node_ids;
 
-    if (params.fromIndex >= node_ids.len) return error.BadFromIndex;
+    // The half-open empty range [len, len) is valid, including zero matches.
+    if (params.fromIndex > node_ids.len) return error.BadFromIndex;
     if (params.toIndex > node_ids.len) return error.BadToIndex;
 
     return cmd.sendResult(.{ .nodeIds = node_ids[params.fromIndex..params.toIndex] }, .{});

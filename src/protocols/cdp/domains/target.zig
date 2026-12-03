@@ -653,9 +653,19 @@ test "cdp.target: createBrowserContext" {
     }
 
     {
-        // we already have one now
+        // A second request replaces the existing context through the real
+        // deferred teardown path. Assert the single-context contract instead
+        // of expecting the obsolete rejection behavior.
+        const previous = try testing.allocator.dupe(u8, ctx.cdp().browser_context.?.id);
+        defer testing.allocator.free(previous);
         try ctx.processMessage(.{ .id = 5, .method = "Target.createBrowserContext" });
-        try ctx.expectSentError(-32000, "Cannot have more than one browser context at a time", .{ .id = 5 });
+        const current = ctx.cdp().browser_context.?.id;
+        try testing.expect(!std.mem.eql(u8, previous, current));
+        try ctx.expectSentResult(.{ .browserContextId = current }, .{ .id = 5, .session_id = null });
+        try ctx.processMessage(.{ .id = 6, .method = "Target.getBrowserContexts" });
+        try ctx.expectSentResult(.{ .browserContextIds = &.{current} }, .{ .id = 6, .session_id = null });
+        try ctx.processMessage(.{ .id = 7, .method = "Target.disposeBrowserContext", .params = .{ .browserContextId = previous } });
+        try ctx.expectSentError(-32602, "No browser context with the given id found", .{ .id = 7 });
     }
 }
 
