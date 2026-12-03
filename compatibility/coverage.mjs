@@ -6,6 +6,7 @@ import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, readJson, writeJson, writeText } from "./lib/io.mjs";
 import { compareSurfaces } from "./introspection/surface.mjs";
+import { buildMemberPlan, compareMembers } from "./introspection/members.mjs";
 import { sourceMetrics, evaluateSourceGate, summarizeRuntimeSurface } from "./coverage-metrics.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -64,28 +65,44 @@ try {
     if (!globals.length) throw new Error("No applicable Window interfaces selected");
     const snapshot=join(output,"surface.json");
     run("introspect","--engines","chromium-cdp,koko-cdp","--globals",globals.join(","),
-      "--koko-bin",bin,"--timeout",String(timeout),"--output",snapshot,
+      "--koko-bin",bin,"--timeout",String(timeout),"--output",snapshot,"--inventory",join(output,"source","webidl.json"),
       ...(options["chrome-bin"]?["--chrome-bin",pathOption("chrome-bin")]:[]));
     if (hash!==await binaryHash(bin)) throw new Error("Koko executable changed during collection");
     const captured=await readJson(snapshot);
     const chrome=captured.engines?.["chromium-cdp"], koko=captured.engines?.["koko-cdp"];
     const metrics=summarizeRuntimeSurface(chrome?.surface,koko?.surface,globals);
     const differences=compareSurfaces(chrome.surface,koko.surface);
-    const report={schemaVersion:1,kind:"runtime-global-presence",profile,context:"Window",
+    const sourceReport=await readJson(join(output,"source","report.json"));
+    const memberReport=compareMembers(buildMemberPlan(inventory),chrome.members,koko.members,sourceReport,chrome.behavior,koko.behavior);
+    const {entries:memberEntries,...memberMetrics}=memberReport;
+    const report={schemaVersion:2,kind:"runtime-surface-comparison",profile,context:"Window",
       generatedAt:captured.generatedAt,binary:{path:bin,sha256:hash}, referenceVersion:chrome.browserVersion??null,
-      kokoVersion:koko.browserVersion??null, metrics, descriptorDifferenceCount:differences.differences.length,
-      limitations:["Own global descriptors in the adapter's initial Window only; not member coverage or behavioral conformance.",
+      kokoVersion:koko.browserVersion??null, fixture:captured.fixture, sourceMetadata:sourceReport.metadata,
+      metrics, memberMetrics, descriptorDifferenceCount:differences.differences.length,
+      limitations:["Own globals and selected named member descriptors in a fresh loopback HTTP Window; not general WebIDL conformance.",
+      "Member presence includes observed Document/Window instance and inherited placements; descriptor differences do not prove incorrect behavior.",
+      "Constructor, special operation, iterable and other composite probes are unsupported; overload entries share descriptor evidence.",
+      "Only seven explicit Document fixture cases are behavioral evidence; a passing case is not full API verification.",
       "Chromium is a comparison oracle, not the specification; secure-context and feature flags may differ.",
       "Source inventory describes the checkout; an externally supplied binary may not match that source."]};
     await writeJson(join(output,"report.json"),report);
     await writeJson(join(output,"differences.json"),differences);
+    await writeJson(join(output,"members.json"),{schemaVersion:1,profile,context:"Window",fixture:captured.fixture,binary:report.binary,sourceMetadata:sourceReport.metadata,metrics:memberMetrics,entries:memberEntries});
     await writeText(join(output,"report.md"),["# Koko runtime surface — "+profile,"",
-      "Own global presence relative to Chromium, not WebIDL behavior coverage.","",
+      "Global and member presence relative to Chromium, not full WebIDL behavior coverage.","",
       "| Metric | Count |","| --- | ---: |",
       ...["requested","chromiumPresent","kokoPresent","sharedPresent","chromiumRelativePresencePct"].map(k=>"| "+k+" | "+(metrics[k]??"N/A")+" |"),
       "", "## Missing in Koko relative to Chromium", ...metrics.missingInKoko.map(x=>"- "+x),
+      "", "## Member comparison", "",
+      "| Verdict | Entries |","| --- | ---: |",
+      ...Object.entries(memberMetrics.byVerdict).sort().map(([k,v])=>"| "+k+" | "+v+" |"),
+      "", "Chromium-relative member presence: "+(memberMetrics.chromiumRelativePresencePct??"N/A")+"% ("+memberMetrics.present+"/"+memberMetrics.comparable+")",
+      "", "## Source missing but runtime present", ...memberEntries.filter(e=>e.sourceMissingRuntimePresent).map(e=>"- "+e.owner+"."+e.name+" — "+e.verdict),
+      "", "## Members missing relative to Chromium", ...memberEntries.filter(e=>e.verdict==="MISSING_IN_KOKO").map(e=>"- "+e.owner+"."+e.name),
+      "", "## Document fixture behavior", ...memberEntries.filter(e=>e.behavior).map(e=>"- "+e.owner+"."+e.name+" — "+e.behavior.verdict),
+      "", "Full descriptor evidence: members.json.",
       "", "## Limitations", ...report.limitations.map(x=>"- "+x)].join("\n"));
-    console.log("[coverage] Runtime global surface: "+join(output,"report.md"));
+    console.log("[coverage] Runtime global and member surface: "+join(output,"report.md"));
   } else if (mode==="gate") {
     const profile=checkedProfile(options.profile??"spa-core");
     if (profile==="spa-extended"&&!options.baseline) throw new Error("SPA extended requires --baseline JSON");

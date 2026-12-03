@@ -659,3 +659,25 @@ u32, with the existing wraparound behavior; handles are still scoped to a
 live Session and must not be used after replacing that Session. The native
 contract test and independent smoke check allocator continuity and stale
 content/close calls.
+
+## Runtime compatibility evidence (post architecture v1)
+
+Source coverage remains unchanged: an own WebIDL member that exists on a
+Koko subclass is still missing from the expected owner in the static report.
+Known HTMLDocument placement candidates carry explicit evidence and a
+VERIFY_RUNTIME_PLACEMENT action. Do not reimplement those members blindly.
+
+`npm run coverage:runtime -- --profile spa-core --chrome-bin PATH` now captures
+both engines on a deterministic loopback HTTP fixture, in fresh profiles.
+The runtime report retains global metrics and adds member-level descriptors
+(static/prototype and live Document/Window lookup), per-entry comparison,
+source-missing/runtime-present findings, and seven explicit Document fixture
+behavior checks. Full evidence is in `members.json`; the unchanged source
+baseline is in `source/report.json`. Unsupported, unknown, reference-absent,
+descriptor difference and observed missing states remain separate. An
+overload shares descriptor evidence, not a verified signature. The fixture
+does not exercise setters, all receiver types, secure-context variants,
+workers or asynchronous APIs. Passing a case is not full WebIDL conformance.
+CDP adapter startup or incomplete collection fails rather than inventing
+missing APIs. Compare only reports with equivalent fixture and binary/profile
+provenance.

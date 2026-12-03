@@ -40,6 +40,20 @@ function memberPresent(actual,member) {
   return Boolean(descriptors&&Object.hasOwn(descriptors,member.name));
 }
 
+// Known legacy placement in Koko. Evidence only: a subclass declaration
+// does not satisfy an own member on Document.prototype.
+const htmlDocumentMembers = new Set(["body", "head", "forms", "images", "links", "location", "scripts"]);
+function placementCandidate(actual, member) {
+  if (member.interface !== "Document" || member.kind !== "attribute" || member.static ||
+      !htmlDocumentMembers.has(member.name)) return null;
+  const api = actualInterface(actual, "HTMLDocument");
+  const binding = actualMember(actual, { ...member, interface: "HTMLDocument" });
+  if (!binding || !api?.prototypeChain?.includes("Document") ||
+      !api.exposure?.includes("Window")) return null;
+  return { owner: "HTMLDocument", bindingSource: binding.source ?? null,
+    reason: "Subclass binding found; verify live document and WebIDL placement before implementing" };
+}
+
 function resultStatus({ present, verified, meaningful, unsupported = false, incorrect = false, partial = false }) {
   if (unsupported) return "UNSUPPORTED_BY_DESIGN";
   if (incorrect) return "INCORRECT";
@@ -112,6 +126,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       const memberOutOfScope=outOfScope||member.applicable===false||definition.kind==="interface-mixin";
       const memberActual = memberPresent(actual, member);
       const implementation = actualMember(actual, member);
+      const candidate = !memberActual && !memberOutOfScope ? placementCandidate(actual, member) : null;
       // An iterator/interceptor is evidence of a binding, not evidence that
       // generated methods, conversion or special operation semantics conform.
       const partial = !!implementation && ["iterable", "async-iterable", "special-operation"].includes(member.kind);
@@ -142,6 +157,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
         coverage: memberOutOfScope?"UNKNOWN":behaviorResult&&["PASS","FAIL","TIMEOUT","CRASH"].includes(behaviorResult.status)?"TESTED":"UNTESTED",
         evidence: { expected: member.id, actual: memberActual ? definition.name : null,
           bindingSource: implementation?.source ?? null,
+          ...(candidate ? { placementCandidate: candidate, reviewAction: "VERIFY_RUNTIME_PLACEMENT" } : {}),
           ...(partial ? { reason: "Composite binding detected; generated surface and behavior require runtime verification" } : {}) },
       });
     }
