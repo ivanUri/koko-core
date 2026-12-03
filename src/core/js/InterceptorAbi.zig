@@ -60,8 +60,8 @@ pub fn setNamed(template: ?*const v8.ObjectTemplate, configuration: NamedConfigu
 
 test "V8 migration: interceptor return ABI" {
     try std.testing.expectEqual(@as(usize, 4), @sizeOf(Result));
-    try std.testing.expectEqual(@as(u32, 0), @intFromEnum(fromHandled(1)));
-    try std.testing.expectEqual(@as(u32, 1), @intFromEnum(fromHandled(0)));
+    try std.testing.expectEqual(@as(u32, 0), @backingInt(fromHandled(1)));
+    try std.testing.expectEqual(@as(u32, 1), @backingInt(fromHandled(0)));
     const ptr_size = @sizeOf(usize);
     try std.testing.expectEqual(9 * ptr_size, @offsetOf(IndexedConfiguration, "data"));
     try std.testing.expectEqual(10 * ptr_size, @offsetOf(IndexedConfiguration, "flags"));
