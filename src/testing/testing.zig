@@ -963,3 +963,7 @@ pub const LogFilter = struct {
 test "SPA P0 resource bindings" {
     try htmlRunner("regression/spa_p0_resource_bindings.html", .{});
 }
+
+test "SPA P1 form and resource bindings" {
+    try htmlRunner("regression/spa_p1_form_resource_bindings.html", .{});
+}

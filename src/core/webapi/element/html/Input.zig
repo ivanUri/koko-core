@@ -1029,6 +1029,25 @@ pub fn getLabels(self: *Input, frame: *Frame) !js.Array {
     return @import("Label.zig").getControlLabels(self.asElement(), frame);
 }
 
+// The datalist association is live, scoped to the input's own tree and
+// based on the first element with the exact ID, even if that element is not
+// a datalist. Avoid the frame-wide ID cache across shadow boundaries.
+pub fn getList(self: *Input) ?*HtmlElement.DataList {
+    switch (self._input_type) {
+        .hidden, .password, .checkbox, .radio, .file, .submit, .image, .reset, .button => return null,
+        else => {},
+    }
+    const id = self.asElement().getAttributeSafe(comptime .wrap("list")) orelse return null;
+    if (id.len == 0) return null;
+    const root = self.asNode().getRootNode(null);
+    var walker = @import("../../../dom/TreeWalker.zig").Full.Elements.init(root, .{});
+    while (walker.next()) |element| {
+        const candidate_id = element.getAttributeSafe(comptime .wrap("id")) orelse continue;
+        if (std.mem.eql(u8, candidate_id, id)) return element.is(HtmlElement.DataList);
+    }
+    return null;
+}
+
 pub fn getForm(self: *const Input, frame: *Frame) ?*Form {
     const element = self.asConstElement();
 
@@ -1454,6 +1473,9 @@ const AttributeReflection = @import("AttributeReflection.zig");
 const DirNameReflection = AttributeReflection.String(Input, "dirname");
 
 pub const JsApi = struct {
+    pub const list = bridge.accessor(Input.getList, null, .{});
+    pub const width = bridge.accessor(AttributeReflection.InputDimension(Input, "width").get, AttributeReflection.InputDimension(Input, "width").set, .{});
+    pub const height = bridge.accessor(AttributeReflection.InputDimension(Input, "height").get, AttributeReflection.InputDimension(Input, "height").set, .{});
     pub const @"align" = bridge.accessor(AttributeReflection.String(Input, "align").get, AttributeReflection.String(Input, "align").set, .{});
     pub const hspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Input, "hspace").get, AttributeReflection.NonNegativeInteger(Input, "hspace").set, .{});
     pub const vspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Input, "vspace").get, AttributeReflection.NonNegativeInteger(Input, "vspace").set, .{});

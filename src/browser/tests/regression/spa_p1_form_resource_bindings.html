@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="https://example.test/resources/">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  function eq(a,b,label) {
+    if (a !== b) throw new Error(label + ": expected " + b + ", got " + a);
+  }
+  const form = document.createElement("div");
+  const input = document.createElement("input");
+  const wrong = document.createElement("div");
+  const list = document.createElement("datalist");
+  wrong.id = list.id = "suggestions";
+  form.appendChild(input);
+  form.appendChild(wrong);
+  form.appendChild(list);
+  input.setAttribute("list", "suggestions");
+  eq(input.list, null, "first matching ID is not a datalist");
+  wrong.remove();
+  eq(input.list, list, "live detached tree association");
+  input.type = "password";
+  eq(input.list, null, "password list not applicable");
+  input.type = "text";
+  eq(input.list, list, "text list applicable");
+  const host = document.createElement("div");
+  const shadow = host.attachShadow({mode:"open"});
+  shadow.appendChild(input);
+  eq(input.list, null, "no lookup outside shadow tree");
+  const shadowList = document.createElement("datalist");
+  shadowList.id = "suggestions";
+  shadow.appendChild(shadowList);
+  eq(input.list, shadowList, "shadow-local list");
+  input.removeAttribute("list");
+  eq(input.list, null, "list removed");
+  input.type = "image";
+  for (const key of ["width","height"]) {
+    eq(input[key], 0, "default dimension");
+    input[key] = 42;
+    eq(input.getAttribute(key), "42", "dimension setter");
+    input.setAttribute(key, " +17px");
+    eq(input[key], 17, "dimension parsing");
+    input.setAttribute(key, "-1");
+    eq(input[key], 0, "negative fallback");
+  }
+  const img = document.createElement("img");
+  const frame = document.createElement("iframe");
+  for (const [el, props] of [[img, [["longDesc","longdesc"],["lowsrc","lowsrc"]]], [frame,[["longDesc","longdesc"]]]]) {
+    for (const [prop,attr] of props) {
+      eq(el[prop], "", "URL absent");
+      el[prop] = "notes.html";
+      eq(el.getAttribute(attr), "notes.html", "raw URL");
+      eq(el[prop], "https://example.test/resources/notes.html", "resolved URL");
+      el.removeAttribute(attr);
+      eq(el[prop], "", "URL removed");
+    }
+  }
+  eq(img.x, 0, "disconnected image x");
+  eq(img.y, 0, "disconnected image y");
+  eq(frame.allow, "", "allow absent");
+  frame.allow = "fullscreen";
+  eq(frame.getAttribute("allow"), "fullscreen", "allow reflection");
+  eq(frame.allowFullscreen, false, "fullscreen absent");
+  frame.allowFullscreen = true;
+  eq(frame.hasAttribute("allowfullscreen"), true, "fullscreen setter");
+  frame.removeAttribute("allowfullscreen");
+  eq(frame.allowFullscreen, false, "fullscreen removal");
+  eq(frame.getSVGDocument(), null, "no child document");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>

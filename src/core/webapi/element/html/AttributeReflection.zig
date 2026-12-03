@@ -161,3 +161,43 @@ pub fn Blocking(comptime T: type) type {
         }
     };
 }
+
+// URL-valued HTML content attributes retain their raw content on assignment.
+// Resolution is against the owning document, not the calling Window.
+pub fn Url(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub fn get(self: *T, frame: *Frame) ![]const u8 {
+            const element = self.asElement();
+            const value = element.getAttributeSafe(.wrap(name)) orelse return "";
+            const owner = element.asNode().ownerFrame(frame);
+            return element.asNode().resolveURL(value, owner, .{}) catch |err| switch (err) {
+                error.OutOfMemory => return err,
+                else => value,
+            };
+        }
+
+        pub const set = String(T, name).set;
+    };
+}
+
+// HTML dimension attributes use the rendered size when applicable and an
+// ordinary nonnegative content-attribute fallback otherwise.
+pub fn InputDimension(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub fn get(self: *T, frame: *Frame) u32 {
+            const element = self.asElement();
+            if (std.mem.eql(u8, self.getType(), "image") and element.asNode().isConnected()) {
+                const owner = element.asNode().ownerFrame(frame);
+                const rects = element.getClientRects(owner) catch return NonNegativeInteger(T, name).get(self);
+                if (rects.len != 0) {
+                    const rect = rects[0];
+                    const size = if (comptime std.mem.eql(u8, name, "width")) rect._width else rect._height;
+                    if (std.math.isFinite(size)) return @intFromFloat(@min(@max(0, @round(size)), @as(f64, @floatFromInt(std.math.maxInt(u32)))));
+                }
+            }
+            return NonNegativeInteger(T, name).get(self);
+        }
+
+        pub const set = NonNegativeInteger(T, name).set;
+    };
+}

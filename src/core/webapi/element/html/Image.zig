@@ -653,7 +653,34 @@ const IsMapReflection = AttributeReflection.Boolean(Image, "ismap");
 const DecodingReflection = AttributeReflection.Enumerated(Image, "decoding", &.{ "sync", "async", "auto" }, "auto");
 const FetchPriorityReflection = AttributeReflection.Enumerated(Image, "fetchpriority", &.{ "high", "low", "auto" }, "auto");
 
+// CSSOM View image coordinates are document-relative, not offset-parent
+// coordinates. A disconnected image or an image without a CSS box is zero.
+fn documentCoordinate(self: *Image, frame: *Frame, horizontal: bool) !i32 {
+    const element = self.asElement();
+    if (!element.asNode().isConnected()) return 0;
+    const owner = element.asNode().ownerFrame(frame);
+    const rects = try element.getClientRects(owner);
+    if (rects.len == 0) return 0;
+    const rect = rects[0];
+    const scroll = if (horizontal) owner.window.getScrollX() else owner.window.getScrollY();
+    const value = (if (horizontal) rect.getLeft() else rect.getTop()) + @as(f64, @floatFromInt(scroll));
+    if (!std.math.isFinite(value)) return 0;
+    return @intFromFloat(std.math.clamp(@trunc(value), @as(f64, @floatFromInt(std.math.minInt(i32))), @as(f64, @floatFromInt(std.math.maxInt(i32)))));
+}
+
+pub fn getX(self: *Image, frame: *Frame) !i32 {
+    return self.documentCoordinate(frame, true);
+}
+
+pub fn getY(self: *Image, frame: *Frame) !i32 {
+    return self.documentCoordinate(frame, false);
+}
+
 pub const JsApi = struct {
+    pub const longDesc = bridge.accessor(AttributeReflection.Url(Image, "longdesc").get, AttributeReflection.Url(Image, "longdesc").set, .{});
+    pub const lowsrc = bridge.accessor(AttributeReflection.Url(Image, "lowsrc").get, AttributeReflection.Url(Image, "lowsrc").set, .{});
+    pub const x = bridge.accessor(Image.getX, null, .{});
+    pub const y = bridge.accessor(Image.getY, null, .{});
     pub const @"align" = bridge.accessor(AttributeReflection.String(Image, "align").get, AttributeReflection.String(Image, "align").set, .{});
     pub const border = bridge.accessor(AttributeReflection.LegacyNullString(Image, "border").get, AttributeReflection.LegacyNullString(Image, "border").set, .{});
     pub const hspace = bridge.accessor(AttributeReflection.NonNegativeInteger(Image, "hspace").get, AttributeReflection.NonNegativeInteger(Image, "hspace").set, .{});

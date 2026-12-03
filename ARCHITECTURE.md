@@ -707,3 +707,23 @@ pre-insertion/replacement validity for DocumentType, ShadowRoot focus
 delegation/manual slot assignment/live scoped stylesheet list, and
 HTMLElement.outerText. These are not safe to represent as constant-return
 or alias bindings. Keep them missing until implemented and tested.
+
+### SPA P1 batch 1: form associations and resource reflection
+
+Input.list resolves the first exact ID in the input's own DOM tree and
+returns a datalist only for applicable input types. Width/height use the
+existing layout geometry for rendered image inputs with a nonnegative
+attribute fallback. Legacy image and iframe URL attributes share a
+document-relative reflector, preserving the assigned content attribute.
+Image x/y are document-relative coordinates from the existing layout
+engine. IFrame.getSVGDocument reuses the contentDocument origin/readiness
+guard and checks the SVG root; it never returns an HTML document or exposes
+a cross-origin child. IFrame allow/allowFullscreen are content-attribute
+reflection only, not implementation or enforcement of permissions policy.
+
+Run the regression fixture with
+`TEST_FILTER="SPA P1 form and resource bindings" node scripts/build-with-v8.mjs test`.
+This first batch does not implement user-activation pickers, input range
+editing/UTF-16 selection, date conversion, popover/command activation,
+image decoding, credentialless/CSP policy, or event/observer lifetime
+changes. Do not claim behavioral conformance from presence.

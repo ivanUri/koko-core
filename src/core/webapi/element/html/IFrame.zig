@@ -89,6 +89,14 @@ pub fn getContentDocument(self: *const IFrame, frame: *Frame) ?*Document {
     return window._document;
 }
 
+pub fn getSVGDocument(self: *const IFrame, frame: *Frame) ?*Document {
+    // Do not bypass the existing readiness and same-origin checks.
+    const document = self.getContentDocument(frame) orelse return null;
+    const root = document.getDocumentElement() orelse return null;
+    if (root._namespace != .svg or !std.mem.eql(u8, root.getLocalName(), "svg")) return null;
+    return document;
+}
+
 pub fn getSrc(self: *IFrame, frame: *Frame) ![:0]const u8 {
     // `src` is a reflected content attribute. Frameworks commonly update it
     // through Element.setAttribute(), which does not pass through the IDL
@@ -193,6 +201,10 @@ const HeightReflection = AttributeReflection.String(IFrame, "height");
 const LoadingReflection = AttributeReflection.Enumerated(IFrame, "loading", &.{ "lazy", "eager" }, "eager");
 
 pub const JsApi = struct {
+    pub const allow = bridge.accessor(AttributeReflection.String(IFrame, "allow").get, AttributeReflection.String(IFrame, "allow").set, .{});
+    pub const allowFullscreen = bridge.accessor(AttributeReflection.Boolean(IFrame, "allowfullscreen").get, AttributeReflection.Boolean(IFrame, "allowfullscreen").set, .{});
+    pub const longDesc = bridge.accessor(AttributeReflection.Url(IFrame, "longdesc").get, AttributeReflection.Url(IFrame, "longdesc").set, .{});
+    pub const getSVGDocument = bridge.function(IFrame.getSVGDocument, .{});
     pub const @"align" = bridge.accessor(AttributeReflection.String(IFrame, "align").get, AttributeReflection.String(IFrame, "align").set, .{});
     pub const scrolling = bridge.accessor(AttributeReflection.String(IFrame, "scrolling").get, AttributeReflection.String(IFrame, "scrolling").set, .{});
     pub const frameBorder = bridge.accessor(AttributeReflection.String(IFrame, "frameborder").get, AttributeReflection.String(IFrame, "frameborder").set, .{});
