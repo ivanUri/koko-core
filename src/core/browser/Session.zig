@@ -453,9 +453,10 @@ fn destroyPage(self: *Session, page: *Page) void {
 
 // Tear down the currently-active Page. Dispatches `frame_remove` first
 // so CDP can clear inspector state while the OLD page is still walkable,
-// then frees the slot and notifies Navigation. Resets `frame_id_gen` to
-// match pre-pending-page behavior. Used by removePage and by the
-// synthetic-nav path (replaceRootImmediate). Does NOT touch any pending
+// then frees the slot and notifies Navigation. Keep frame_id_gen across
+// teardown: root navigation retains its browsing-context ID, and later
+// frames/workers or newly created pages must not reuse it. Used by
+// removePage and the synthetic-nav path. Does NOT touch any pending
 // page — callers handle that themselves.
 //
 // NOT a substitute for the careful 5-step sequence in commitPendingPage,
@@ -473,7 +474,6 @@ fn tearDownActivePage(self: *Session) void {
     self._active = null;
     self.history.onRemoveFrame();
     self.navigation.onRemoveFrame();
-    self.frame_id_gen = 0;
 }
 
 // Allocate a Page in a free slot, publish it as the active page, and

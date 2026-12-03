@@ -646,3 +646,16 @@ or dependency-free static archive. Internal browser/runtime services and
 native dependencies remain required. Protocol-related types and test-only
 imports elsewhere must be audited separately; no claim of complete
 transitive isolation is made until native link and execution pass.
+
+### Phase 6 regression: Frame identity
+
+The independent smoke test exposed a legacy reset of the session's frame ID
+allocator in active-page teardown. Preserve the allocator high-water mark
+for the lifetime of the Session, including synthetic and HTTP root
+navigation. Navigation keeps its existing root ID; creating a new root
+allocates a new ID. Do not reset the allocator on Page teardown. Old embedder
+handles must fail rather than address a replacement page. The IDs remain
+u32, with the existing wraparound behavior; handles are still scoped to a
+live Session and must not be used after replacing that Session. The native
+contract test and independent smoke check allocator continuity and stale
+content/close calls.

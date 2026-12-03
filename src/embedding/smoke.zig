@@ -64,8 +64,13 @@ fn exercise(app: *engine.App, url: [:0]const u8) !void {
     try page.content(&html.writer);
     if (std.mem.indexOf(u8, html.written(), "engine-embedder-marker") == null) return error.MissingDomContent;
 
+    // Reserve an ID through the same allocator used by child frames/workers.
+    // Root document replacement must preserve both root identity and the
+    // high-water mark, even when it destroys the active Page immediately.
+    const reserved_id = session.nextFrameId();
     try page.goto("about:blank");
     if (try page.wait(.{ .ms = 5000, .until = .load }) != .completed) return error.NavigationNotCompleted;
+    if (session.nextFrameId() <= reserved_id) return error.FrameIdentityReusedAcrossNavigation;
     const body = try page.evalString(app.allocator, "document.body.textContent");
     defer app.allocator.free(body);
     if (body.len != 0) return error.PreviousDocumentRetained;
@@ -78,8 +83,13 @@ fn exercise(app: *engine.App, url: [:0]const u8) !void {
         if (err != error.StalePage) return err;
     }
     const replacement = try runtime.newPage();
-    if (replacement.frame_id == page.frame_id) return error.FrameIdentityReused;
+    if (replacement.frame_id <= reserved_id) return error.FrameIdentityReused;
     if (page.content(&html.writer)) |_| {
+        return error.StaleHandleAccepted;
+    } else |err| {
+        if (err != error.StalePage) return err;
+    }
+    if (page.close()) |_| {
         return error.StaleHandleAccepted;
     } else |err| {
         if (err != error.StalePage) return err;

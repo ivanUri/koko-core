@@ -593,17 +593,20 @@ test "Engine embedder: live page, navigation and stale handles" {
     defer output.deinit();
     try page.content(&output.writer);
     try std.testing.expect(std.mem.indexOf(u8, output.written(), "embedder-contract") != null);
+    const reserved_id = test_session.nextFrameId();
     try page.goto("about:blank");
     const second = try page.wait(.{ .ms = 2000, .until = .load });
     try std.testing.expectEqual(@as(@TypeOf(second), .completed), second);
+    try std.testing.expect(test_session.nextFrameId() > reserved_id);
     const fresh = try page.evalString(std.testing.allocator, "document.body.textContent");
     defer std.testing.allocator.free(fresh);
     try std.testing.expectEqualStrings("", fresh);
     try page.close();
     try std.testing.expectError(error.StalePage, page.content(&output.writer));
     const next = try runtime.newPage();
-    try std.testing.expect(next.frame_id != page.frame_id);
+    try std.testing.expect(next.frame_id > reserved_id);
     try std.testing.expectError(error.StalePage, page.content(&output.writer));
+    try std.testing.expectError(error.StalePage, page.close());
     try next.close();
 }
 
