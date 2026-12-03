@@ -565,3 +565,31 @@ not a stable ABI or independently buildable package. Native contract test:
 `TEST_FILTER="Engine embedder" node scripts/build-with-v8.mjs test`.
 Continue extracting ownership and host service contracts only after native
 build, lifecycle tests and benchmark gates pass.
+
+## Modular Web Engine migration (phase 4, reflection pilot)
+
+The WebIDL parser and metadata generator remain the inventory layer.
+`compatibility/bindings/generate.mjs` adds deterministic production binding
+generation from a reviewed policy in `compatibility/bindings/policy.json`.
+The initial seven declarations in Anchor and Link preserve the exact native
+reflection accessors and declaration order, within generated comment regions.
+No new Web API is exposed and no registration or snapshot order changes.
+
+- `npm run bindings:check`: offline drift check against policy and WebRef pin.
+- `npm run bindings:verify`: require clean locked WebRef and validate each
+  allowlisted attribute against resolved Window WebIDL, then check drift.
+- `npm run bindings:generate`: same locked validation, then update only
+  the approved generated regions. Run coverage:init first if needed.
+- `npm run compatibility:test`: generator and existing scanner tests.
+
+CI and local CI run the offline check. It does not prove WebIDL behavior.
+Only plain writable non-null DOMString reflection is supported in v1.
+Special conversion, overloads, constructors, unions, custom setters,
+security-sensitive behavior and other APIs require explicit implementation and
+review. The generator reuses AttributeReflection and the existing bridge;
+it does not implement CEReactions, change native semantics or replace V8.
+The native build, reflection regressions and runtime descriptors remain
+separate acceptance gates. Add a reviewed policy group only after examining
+the owner type, native semantics and tests. Never generate stubs or change
+unrelated source. The long-term goal is a typed generator for selected APIs,
+not full WebIDL coverage.

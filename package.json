@@ -27,6 +27,9 @@
     "coverage:runtime": "node compatibility/coverage.mjs runtime",
     "coverage:gate": "node compatibility/coverage.mjs gate",
     "architecture:audit": "node scripts/architecture.mjs",
-    "architecture:check": "node scripts/architecture.mjs --base HEAD"
+    "architecture:check": "node scripts/architecture.mjs --base HEAD",
+    "bindings:check": "node compatibility/bindings/generate.mjs --check",
+    "bindings:verify": "node compatibility/bindings/generate.mjs --verify-idl",
+    "bindings:generate": "node compatibility/bindings/generate.mjs --write"
   }
 }

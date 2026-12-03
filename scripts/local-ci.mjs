@@ -36,6 +36,7 @@ const requiredTests = [
   'V8 migration: cross-origin iframe teardown',
 ];
 const steps = [
+  { name: 'Generated binding drift', cmd: [node, 'compatibility/bindings/generate.mjs', '--check'] },
   { name: 'Architecture audit (working tree)', cmd: [node, 'scripts/architecture.mjs', '--base', 'HEAD'] },
   { name: 'Format', cmd: [zig, 'fmt', '--check', 'src', 'build.zig', 'build.zig.zon'] },
   { name: 'Verify pinned V8', cmd: v8('verify') },

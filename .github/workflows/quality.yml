@@ -116,6 +116,8 @@ jobs:
           else
             npm run architecture:audit
           fi
+      - name: Check generated binding drift
+        run: npm run bindings:check
       - name: Run benchmark unit tests
         run: npm run benchmark:test
       - name: Run compatibility framework unit tests

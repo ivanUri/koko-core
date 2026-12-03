@@ -78,10 +78,7 @@ export function updateSource(source, group) {
   return source.slice(0, start) + renderBlock(group) + source.slice(stop + end.length);
 }
 
-async function lockedInventory(policy) {
-  const manifest = JSON.parse(await fs.readFile(path.join(root, "compatibility/upstream/manifest.json"), "utf8"));
-  const entry = manifest.repositories.webref;
-  if (entry.commit !== policy.webrefCommit) fail("WebRef pin changed; review binding policy before regeneration");
+async function lockedInventory(policy, entry) {
   const checkout = path.resolve(root, entry.checkout);
   const git = (...args) => execFileSync("git", args, { cwd: checkout, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }).trim();
   if (path.resolve(git("rev-parse", "--show-toplevel")) !== checkout) fail("WebRef checkout missing; run npm run coverage:init");
@@ -94,7 +91,10 @@ async function main() {
   if (args.length !== 1 || !["--check", "--verify-idl", "--write"].includes(args[0])) fail("Usage: generate.mjs --check|--verify-idl|--write");
   const mode = args[0];
   const policy = validatePolicy(JSON.parse(await fs.readFile(path.join(root, "compatibility/bindings/policy.json"), "utf8")));
-  if (mode !== "--check") verifyInventory(policy, await lockedInventory(policy));
+  const manifest = JSON.parse(await fs.readFile(path.join(root, "compatibility/upstream/manifest.json"), "utf8"));
+  const entry = manifest.repositories.webref;
+  if (entry.commit !== policy.webrefCommit) fail("WebRef pin changed; review binding policy before regeneration");
+  if (mode !== "--check") verifyInventory(policy, await lockedInventory(policy, entry));
   const changes = [];
   for (const group of policy.groups) {
     const file = path.join(root, group.file);
