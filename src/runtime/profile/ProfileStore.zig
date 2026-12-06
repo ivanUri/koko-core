@@ -12,6 +12,7 @@ const CanvasIntelligent = @import("CanvasIntelligent.zig");
 const WebGLParameters = @import("WebGLParameters.zig");
 const MathsNative = @import("MathsNative.zig");
 const FingerprintStore = @import("FingerprintStore.zig");
+const AssetCache = @import("AssetCache.zig");
 const BrowserPersonaModule = @import("BrowserPersona.zig");
 const BrowserPersona = BrowserPersonaModule.BrowserPersona;
 
@@ -36,7 +37,12 @@ fn resolveAssetPath(allocator: std.mem.Allocator, root: []const u8, path: []cons
 fn readAssetFile(allocator: std.mem.Allocator, root: []const u8, path: []const u8, limit: usize) ![]u8 {
     const resolved = try resolveAssetPath(allocator, root, path);
     defer allocator.free(resolved);
-    return std.Io.Dir.cwd().readFileAlloc(runtime_io.get(), resolved, allocator, .limited(limit));
+
+    if (try AssetCache.get(allocator, resolved)) |cached| return cached;
+
+    const bytes = try std.Io.Dir.cwd().readFileAlloc(runtime_io.get(), resolved, allocator, .limited(limit));
+    AssetCache.put(resolved, bytes);
+    return bytes;
 }
 const ClientRectsIntelligent = @import("ClientRectsIntelligent.zig");
 const SvgIntelligent = @import("SvgIntelligent.zig");
