@@ -13,6 +13,7 @@ const WebGLParameters = @import("WebGLParameters.zig");
 const MathsNative = @import("MathsNative.zig");
 const FingerprintStore = @import("FingerprintStore.zig");
 const BrowserPersonaModule = @import("BrowserPersona.zig");
+const ProfileEngine = @import("ProfileEngine.zig");
 const BrowserPersona = BrowserPersonaModule.BrowserPersona;
 
 fn appendPrint(list: *std.ArrayList(u8), allocator: std.mem.Allocator, comptime format: []const u8, args: anytype) !void {
@@ -43,21 +44,7 @@ const SvgIntelligent = @import("SvgIntelligent.zig");
 
 extern fn setenv(name: [*:0]const u8, value: [*:0]const u8, override: c_int) c_int;
 
-pub const Mode = enum {
-    koko,
-    /// A profile captured from a real browser and replayed without any
-    /// antidetect-only surface overrides. Native profiles are opt-in so the
-    /// existing `chrome-current` antidetect benchmark remains unchanged.
-    native,
-    antidetect,
-
-    pub fn parse(raw: []const u8) ?Mode {
-        if (std.mem.eql(u8, raw, "koko")) return .koko;
-        if (std.mem.eql(u8, raw, "native")) return .native;
-        if (std.mem.eql(u8, raw, "antidetect")) return .antidetect;
-        return null;
-    }
-};
+pub const Mode = ProfileEngine.Mode;
 
 pub const BrowserFamily = BrowserPersona.Family;
 pub const Brand = BrowserPersona.Brand;
@@ -72,9 +59,21 @@ pub const SpeechVoiceSpec = struct {
     default_voice: bool,
 };
 
+pub const CaptureMetadata = struct {
+    browser: []const u8,
+    channel: []const u8,
+    platform: []const u8,
+    architecture: []const u8,
+    browser_version: []const u8,
+    captured_at: []const u8 = "",
+    captured_from: []const u8 = "",
+};
+
 pub const LoadedProfile = struct {
     arena: std.heap.ArenaAllocator,
     mode: Mode,
+    capture: ?CaptureMetadata = null,
+    engine: ProfileEngine.Engine = .{},
     id: []const u8,
     persona: BrowserPersona,
     languages: []const []const u8,
@@ -360,8 +359,19 @@ const JsonSpeechVoice = struct {
     default: bool = false,
 };
 
+const JsonCapture = struct {
+    browser: []const u8,
+    channel: []const u8,
+    platform: []const u8,
+    architecture: []const u8,
+    browserVersion: []const u8,
+    capturedAt: []const u8 = "",
+    capturedFrom: []const u8 = "",
+};
+
 const JsonProfile = struct {
     version: u32,
+    capture: ?JsonCapture = null,
     id: []const u8,
     mode: []const u8,
     browserFamily: []const u8 = "",
@@ -540,6 +550,18 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         BrowserFamily.inferFromUserAgent(doc.navigator.userAgent);
 
     if (browser_family == .chrome and doc.userAgentData.brands.len == 0) return error.InvalidProfile;
+    if (mode == .profile) {
+        const capture = doc.capture orelse return error.MissingCaptureMetadata;
+        if (capture.browser.len == 0 or capture.channel.len == 0 or
+            capture.platform.len == 0 or capture.architecture.len == 0 or
+            capture.browserVersion.len == 0)
+        {
+            return error.InvalidCaptureMetadata;
+        }
+        if (browser_family == .chrome and !std.mem.eql(u8, capture.browser, "chrome")) {
+            return error.InvalidCaptureMetadata;
+        }
+    }
 
     try validateAntidetect(mode, doc.navigator.userAgent, doc.userAgentData.brands, browser_family);
     if (mode == .antidetect and browser_family == .chrome) {
@@ -582,6 +604,17 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
     errdefer profile.deinit();
 
     const allocator = profile.arena.allocator();
+    if (doc.capture) |capture| {
+        profile.capture = .{
+            .browser = try allocator.dupe(u8, capture.browser),
+            .channel = try allocator.dupe(u8, capture.channel),
+            .platform = try allocator.dupe(u8, capture.platform),
+            .architecture = try allocator.dupe(u8, capture.architecture),
+            .browser_version = try allocator.dupe(u8, capture.browserVersion),
+            .captured_at = try allocator.dupe(u8, capture.capturedAt),
+            .captured_from = try allocator.dupe(u8, capture.capturedFrom),
+        };
+    }
     profile.id = try allocator.dupe(u8, doc.id);
     profile.policies = try dupeStringList(allocator, doc.policies);
 
@@ -734,6 +767,24 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         profile.audio_probe_samples != null and profile.audio_probe_freq != null;
     profile.persona.surfaces.has_webgl_probe =
         profile.webgl_probe_pixels != null or profile.webgl_probe_pixels2 != null;
+    profile.engine = ProfileEngine.Engine.init(mode, .{
+        .canvas = hasCanvasProbe(&profile),
+        .webgl_identity = true,
+        .webgl_read_pixels = profile.webgl_probe_pixels != null or profile.webgl_probe_pixels2 != null,
+        .audio = profile.audio_probe_samples != null and profile.audio_probe_freq != null,
+        .fonts = profile.fonts.len > 0,
+        .text_metrics = profile.measure_text_baseline.len > 0,
+        .window_keys = profile.window_keys.len > 0,
+        .navigator_keys = profile.navigator_keys.len > 0,
+        .html_element_keys = profile.html_element_keys.len > 0,
+        .css_keys = profile.css_computed_keys.len > 0 or profile.css_computed_indexed_keys.len > 0 or profile.css_computed_named_keys.len > 0,
+        .maths = profile.maths_baseline.len > 0,
+        .client_rects = profile.client_rects.len > 0 or profile.client_rects_emoji_dims.len > 0,
+        .svg = profile.svg_baseline.b_box.width != 0 or profile.svg_baseline.b_box.height != 0 or
+            profile.svg_baseline.per_emoji_computed_text_length.len > 0 or
+            profile.svg_baseline.per_emoji_number_of_chars.len > 0,
+        .speech_voices = profile.speech_voices.len > 0,
+    });
     try profile.persona.validate();
     try validateProbeConsistency(&profile);
     return profile;
@@ -800,13 +851,19 @@ fn loadWebGLProbe(allocator: std.mem.Allocator, asset_root: []const u8, probe: J
         else => return,
     };
 
-    const pixels_val = root.get("pixels") orelse return;
-    const pixels = try jsonU8Slice(allocator, pixels_val);
-    if (pixels.len == 0) return;
+    // Parameter baselines are useful independently of readPixels snapshots.
+    // Older capture bundles only contain parameter values; do not discard them
+    // merely because no pixel fixture was captured.
+    try WebGLParameters.loadFromJsonObject(allocator, root.get("parameters"), &profile.webgl_probe_parameters);
 
-    profile.webgl_probe_pixels = pixels;
-    profile.webgl_probe_read_width = jsonI32(root.get("readWidth"), 0);
-    profile.webgl_probe_read_height = jsonI32(root.get("readHeight"), 0);
+    if (root.get("pixels")) |pixels_val| {
+        const pixels = try jsonU8Slice(allocator, pixels_val);
+        if (pixels.len > 0) {
+            profile.webgl_probe_pixels = pixels;
+            profile.webgl_probe_read_width = jsonI32(root.get("readWidth"), 0);
+            profile.webgl_probe_read_height = jsonI32(root.get("readHeight"), 0);
+        }
+    }
     if (root.get("pixels2")) |pixels2_val| {
         const pixels2 = try jsonU8Slice(allocator, pixels2_val);
         if (pixels2.len > 0) profile.webgl_probe_pixels2 = pixels2;
@@ -821,7 +878,6 @@ fn loadWebGLProbe(allocator: std.mem.Allocator, asset_root: []const u8, probe: J
             profile.webgl_probe_data_uri2 = try allocator.dupe(u8, uri_val.string);
         }
     }
-    try WebGLParameters.loadFromJsonObject(allocator, root.get("parameters"), &profile.webgl_probe_parameters);
 }
 
 fn jsonI32(value: ?std.json.Value, default: i32) i32 {
@@ -1318,9 +1374,11 @@ test "ProfileStore: load koko profile" {
     try testing.expect(profile.persona.network.brands.len >= 1);
 }
 
-test "ProfileStore: native mode parses as a non-antidetect profile" {
+test "ProfileStore: native and profile modes parse as non-antidetect profiles" {
     try testing.expectEqual(Mode.native, Mode.parse("native").?);
+    try testing.expectEqual(Mode.profile, Mode.parse("profile").?);
     try testing.expect(Mode.native != .antidetect);
+    try testing.expect(Mode.profile != .antidetect);
 }
 
 test "ProfileStore: load chrome antidetect profile" {
