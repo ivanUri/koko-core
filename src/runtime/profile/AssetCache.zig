@@ -4,7 +4,6 @@ const sync = @import("../../support/sync.zig");
 /// Process-wide bounded cache for immutable fingerprint asset files.
 /// Callers always receive their own allocator-owned copy; cache eviction can
 /// therefore never invalidate a LoadedProfile arena.
-const Allocator = std.mem.Allocator;
 const max_bytes: usize = 8 * 1024 * 1024;
 const max_entries: usize = 128;
 const max_entry_bytes: usize = 1024 * 1024;
