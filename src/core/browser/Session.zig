@@ -1171,6 +1171,10 @@ pub fn activeIsEvaluating(self: *const Session) bool {
 // transfers for the frame are still in flight.
 pub fn canDestructivelyTeardown(self: *const Session, frame_id: u32) bool {
     if (self.activeIsEvaluating()) return false;
+    // A Promise reaction or MessagePort/timer callback may be executing
+    // without ScriptManager.is_evaluating. Defer root reclamation to Runner.
+    const env = &self.browser.env;
+    if (env.checkpoint_active or env.macrotask_run_depth != 0 or env.anyContextOnV8Stack()) return false;
     if (self.browser.http_client.hasProtectedTransfersForFrame(frame_id)) return false;
     return true;
 }
