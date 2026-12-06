@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const RuntimeBudget = @import("../../runtime/RuntimeBudget.zig");
 const builtin = @import("builtin");
 const sync = @import("../../support/sync.zig");
 
@@ -70,7 +71,7 @@ fn taskSourceOwnsOuterMacrotaskTurn(source: TaskSource) bool {
 // CreepJS Promise.all fans out ~19 async probes across 5 frames; each queues
 // offline-audio / worker / canvas microtasks and can trip the old budget before
 // setTimeout(0) continuations (canvas2d, audio post) get a macrotask turn.
-const MAX_CHECKPOINT_PASSES_PER_SCHEDULER_TICK = 512;
+const MAX_CHECKPOINT_PASSES_PER_SCHEDULER_TICK = RuntimeBudget.checkpoint_passes;
 const MAX_SCHEDULER_PUMP_DEPTH = 4;
 const MAX_MACROTASK_RUN_DEPTH = 1;
 
@@ -1365,7 +1366,7 @@ pub fn pumpMessageLoop(self: *const Env) void {
     // later host tick continues from the platform queue, so bounded pumping
     // preserves progress without allowing one page to monopolize the loop.
     var turns: u8 = 0;
-    while (turns < 64 and !self.isExecutionTerminating() and v8.v8__Platform__PumpMessageLoop(platform, isolate, false)) : (turns += 1) {}
+    while (turns < RuntimeBudget.platform_turns and !self.isExecutionTerminating() and v8.v8__Platform__PumpMessageLoop(platform, isolate, false)) : (turns += 1) {}
 }
 
 pub fn hasBackgroundTasks(self: *const Env) bool {
@@ -1380,7 +1381,7 @@ pub fn waitForBackgroundTasks(self: *Env) void {
     const isolate = self.isolate.handle;
     const platform = self.platform.handle;
     var timer = Timer.start() catch return;
-    const budget_ns = 2 * std.time.ns_per_s;
+    const budget_ns = @as(u64, RuntimeBudget.background_drain_ms) * std.time.ns_per_ms;
     while (!self.isExecutionTerminating() and v8.v8__Isolate__HasPendingBackgroundTasks(isolate)) {
         // Use non-blocking turns so a page-owned task that continually queues
         // more platform work cannot hold teardown forever. Completed work is
