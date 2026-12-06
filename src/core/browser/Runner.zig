@@ -549,6 +549,16 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             return .{ .ok = 0 };
         },
         .complete => {
+            // A completed document milestone must not wait behind optional
+            // post-DCL hydration, child-frame parsing or timer queues.
+            if (!is_cdp and self.session.pendingPage() == null and frame._page.queued_navigation.items.len == 0) {
+                const ready = switch (opts.until) {
+                    .domcontentloaded => frame._load_state == .load or frame._load_state == .complete,
+                    .load => frame._load_state == .complete,
+                    else => false,
+                };
+                if (ready) return .done;
+            }
             // Save the committed document before executing optional background JS.
             if (!is_cdp) self.maybeEmitProgress();
             // Root completion does not imply child document completion. A child
@@ -604,6 +614,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
                 try browser.runMacrotasks();
             }
             if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
+            self.frame = session.pendingOrCurrentFrame() orelse return .done;
             self.drainDeferredDocumentParse(is_cdp);
             if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
             // commitPendingPage may have swapped active/pending during tick/macrotasks;
@@ -632,9 +643,17 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
                 .stop_when_idle = true,
             });
             if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
-            live_frame._script_manager.base.pumpDocumentLifecycle(live_frame);
+            // Never dereference the old frame after a JS-capable turn.
+            const after_spin = session.pendingOrCurrentFrame() orelse return .done;
+            self.frame = after_spin;
+            if (after_spin != live_frame) return .{ .ok = 0 };
+            after_spin._script_manager.base.pumpDocumentLifecycle(after_spin);
             if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
-            live_frame.drainRtcEvents();
+            self.frame = session.pendingOrCurrentFrame() orelse return .done;
+            if (self.frame != live_frame) return .{ .ok = 0 };
+            self.frame.drainRtcEvents();
+            self.frame = session.pendingOrCurrentFrame() orelse return .done;
+            if (self.frame != live_frame) return .{ .ok = 0 };
 
             // The wait-edge spin above is also script execution and can enqueue
             // navigation. No completion decision is valid until that queue has
