@@ -115,10 +115,14 @@ pub const Engine = struct {
     }
 
     pub fn report(self: *const Engine) Report {
+        const surfaces = [_]Surface{
+            .canvas, .webgl_identity, .webgl_read_pixels, .audio, .fonts,
+            .text_metrics, .window_keys, .navigator_keys, .html_element_keys,
+            .css_keys, .maths, .client_rects, .svg, .speech_voices,
+        };
         var out: Report = .{};
-        inline for (@typeInfo(Surface).@"enum".fields) |field| {
-            const provider_kind = self.provider(@field(Surface, field.name));
-            switch (provider_kind) {
+        for (surfaces) |surface| {
+            switch (self.provider(surface)) {
                 .profile_baseline => out.profile_baseline += 1,
                 .native => out.native += 1,
                 .lightweight => out.lightweight += 1,
