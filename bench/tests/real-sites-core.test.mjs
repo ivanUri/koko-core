@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { coreFetchBudget } from "../adapters/koko-core.mjs";
+import { coreFetchBudget, chooseHtmlEvidence, hasHtmlEvidence } from "../adapters/koko-core.mjs";
 import { inspectDiagnostics, classifyCorpusRow, buildCorpus, percentile } from "../common/core-corpus.mjs";
 import { parseOptions, validateSites, classifyFailure, classifyDocument, summarize, runSites } from "../suites/real-sites-core.mjs";
 
@@ -47,7 +47,7 @@ test("a timeout does not prevent the next independent session", async () => {
   assert.deepEqual(events,["launch","close:0","close:1","runtime-close"]);
   assert.deepEqual(records.map(r=>r.status),["TIMEOUT","DOCUMENT_CAPTURED"]);
   assert.equal(emitted[0].evidence.diagnostic,"timeout evidence");
-  assert.deepEqual(summarize(records),{total:2,documentCaptured:1,byStatus:{TIMEOUT:1,DOCUMENT_CAPTURED:1}});
+  assert.deepEqual(summarize(records),{total:2,documentCaptured:1,htmlAvailable:2,noHtml:0,byStatus:{TIMEOUT:1,DOCUMENT_CAPTURED:1}});
 });
 
 test("direct core identifies cancellation and suspicious page titles", () => {
@@ -67,9 +67,9 @@ test("new lanes use bounded lifecycle waits and preserve legacy defaults", () =>
   assert.equal(parseOptions([]).waitMs,0);
   assert.equal(parseOptions([]).settleMs,3000);
   const discovery = parseOptions(["--lane","discovery","--timeout-ms","10000"]);
-  assert.equal(discovery.waitMs,8500);
+  assert.equal(discovery.waitMs,9000);
   assert.equal(discovery.hardDeadline,true);
-  assert.equal(discovery.settleMs,500);
+  assert.equal(discovery.settleMs,0);
   assert.equal(discovery.logLevel,"info");
   assert.throws(()=>parseOptions(["--lane","discovery","--wait-ms","0"]));
   assert.throws(()=>parseOptions(["--lane","discovery","--wait-ms","40000"]));
@@ -106,13 +106,22 @@ test("corpus excludes incomplete repetitions and never hides a failing attempt",
   assert.equal(percentile([],0.95),null);
 });
 
-test("discovery default has a 15-second process deadline including observation", () => {
+test("discovery default has a 5-second process deadline", () => {
   const options = parseOptions(["--lane","discovery"]);
-  assert.equal(options.timeoutMs,15000);
-  assert.equal(options.waitMs,13500);
-  assert.deepEqual(coreFetchBudget(options),{waitMs:13500,nativeMs:14000,externalMs:15000});
+  assert.equal(options.timeoutMs,5000);
+  assert.equal(options.waitMs,4000);
+  assert.deepEqual(coreFetchBudget(options),{waitMs:4000,nativeMs:4000,externalMs:5000});
   assert.equal(parseOptions([]).hardDeadline,false);
   assert.equal(parseOptions(["--lane","discovery","--sample-on-timeout"]).hardDeadline,false);
   assert.throws(()=>parseOptions(["--lane","discovery","--hard-timeout","--sample-on-timeout"]));
   assert.throws(()=>parseOptions(["--lane","discovery","--timeout-ms","1000"]));
+});
+
+test("HTML evidence distinguishes raw response, DOM and no HTML",()=>{
+  assert.equal(hasHtmlEvidence(""),false);
+  assert.equal(hasHtmlEvidence("some log"),false);
+  assert.equal(hasHtmlEvidence("<html>"),true);
+  assert.deepEqual(chooseHtmlEvidence("","", "<!doctype html><title>raw</title>"),{html:"<!doctype html><title>raw</title>",source:"raw-response"});
+  assert.equal(chooseHtmlEvidence("", "<html><body>DOM</body></html>","<html>raw").source,"progress-dom");
+  assert.equal(classifyCorpusRow({status:"PARTIAL_HTML"}),"STABILITY");
 });
