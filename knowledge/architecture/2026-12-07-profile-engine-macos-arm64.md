@@ -36,10 +36,20 @@ The validation prevents contradictory platform signals from silently entering th
 - Existing explicit profile/fingerprint selections remain authoritative.
 - Do not merge this branch until a macOS ARM64 ReleaseFast build and the profile/compatibility test suites pass.
 
-## Known follow-up work
+## Implemented in the first runtime diagnostics pass
 
-1. Add profile asset lazy loading and a bounded per-process cache; do not preload large probe payloads that a session never uses.
-2. Add diagnostics for per-surface source selection (native implementation, profile baseline, lightweight emulation, unsupported) and calculate hit rate from actual adapter use, not merely asset presence.
+- Fingerprint asset file reads now use a process-wide FIFO cache capped at 8 MiB, 128 entries and 1 MiB per entry.
+- Cache hits return caller-owned copies, so evicting a cache entry cannot invalidate a live profile arena.
+- Cache exposes hit/miss/insert/eviction/resident-byte counters through `App.ProfileAssetCache.snapshot()`.
+- Canvas, Audio, WebGL and MeasureText adapters count actual baseline lookups as captured-profile, native or lightweight-fallback outcomes.
+- Process-wide source counters and a measured captured-baseline hit rate are exposed through `App.ProfileMetrics.snapshot()`.
+
+The cache is a bounded repeated-read optimization, **not yet true lazy loading**: `parseJson` still eagerly parses optional probe assets during profile initialization. The current hit rate is limited to instrumented Canvas, Audio, WebGL and MeasureText lookup paths; it is not a whole-browser fingerprint coverage score. Unsupported API capability accounting and per-session attribution are not yet wired.
+
+## Remaining follow-up work
+
+1. Refactor large probe assets into deferred descriptors and load/parse them on first adapter demand, preserving the current LoadedProfile lifetime guarantees.
+2. Add per-session attribution and unsupported-surface accounting; expose a stable diagnostics endpoint or telemetry event.
 3. Verify captured Canvas, Audio, WebGL, font, text metrics and geometry data against the exact Chrome build and macOS host used to capture it.
 4. Keep host-specific GPU and screen values opt-in; never overwrite a captured profile with unrelated host probes.
 5. Add a capture manifest with capture tool/version, browser build, OS build, hardware class, timestamp and per-asset hashes before treating the bundle as reproducible.
