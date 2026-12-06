@@ -178,17 +178,22 @@ pub fn runMacrotasks(self: *Browser) !void {
     // is empty lets such a page starve network polling and lifecycle checks
     // forever. Keep one browser turn bounded; the next Runner tick continues
     // from the same queues and preserves fairness with HTTP/lifecycle work.
+    var turn_timer = try @import("../../support/timer.zig").start();
+    turn_timer.reset();
     var slices: u8 = 0;
     while (slices < 64) : (slices += 1) {
+        if (turn_timer.read() >= 10 * std.time.ns_per_ms) break;
         if (self.isHostTerminationRequested()) return;
         if (!try self.env.runOneMacrotaskRound()) break;
     }
     if (self.isHostTerminationRequested()) return;
     env.pumpMessageLoop();
+    if (self.isHostTerminationRequested()) return;
 
     // EventLoop.spin for the current frame is applied from Runner after
     // runMacrotasks / post-script paths — avoid double-spin reentrancy here.
     env.runMicrotasks(.macrotask_loop);
+    if (self.isHostTerminationRequested()) return;
 
     // WebRTC ICE candidates land on a network thread queue; BrowserLeaks and
     // onicecandidate handlers need drain even when CDP awaitPromise starves
