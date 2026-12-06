@@ -179,6 +179,13 @@ pub const BrowserPersona = struct {
                 if (!std.mem.eql(u8, self.identity.navigator_platform, "MacIntel"))
                     return error.PersonaOsPlatformMismatch;
             },
+            .macos_arm64 => {
+                if (!std.mem.eql(u8, self.identity.navigator_platform, "MacIntel"))
+                    return error.PersonaOsPlatformMismatch;
+                if (!std.mem.eql(u8, self.identity.ua_architecture, "arm") or
+                    !std.mem.eql(u8, self.identity.ua_bitness, "64"))
+                    return error.PersonaArchitectureMismatch;
+            },
             .windows_11_intel => {
                 if (!std.mem.eql(u8, self.identity.navigator_platform, "Win32"))
                     return error.PersonaOsPlatformMismatch;
