@@ -59,6 +59,14 @@ const itimerval = extern struct {
 };
 const ITIMER_REAL: c_int = 0;
 extern "c" fn setitimer(which: c_int, new_value: *const itimerval, old_value: ?*itimerval) c_int;
+extern "c" fn _exit(status: c_int) noreturn;
+
+// Independent of the signal-handler mutex, logger and termination listeners.
+// This one-shot thread only lives in the fetch process; no browser pointers.
+fn hardDeadline(ms: u32) void {
+    v.timer.sleepNanoseconds((@as(u64, ms) + 250) * std.time.ns_per_ms);
+    _exit(124);
+}
 
 /// Schedule a SIGALRM after `ms` milliseconds, which wakes the sighandler
 /// thread and runs the registered listeners. Used to enforce --terminate-ms.
@@ -72,6 +80,10 @@ pub fn deadline(_: *SigHandler, ms: u32) !void {
     };
     if (setitimer(ITIMER_REAL, &it, null) != 0) {
         return error.SetItimerFailed;
+    }
+    if (ms != 0) {
+        const watchdog = try std.Thread.spawn(.{}, hardDeadline, .{ms});
+        watchdog.detach();
     }
 }
 
