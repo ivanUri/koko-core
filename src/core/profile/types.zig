@@ -3,6 +3,7 @@ const std = @import("std");
 pub const PersonaId = enum {
     macos_catalina_intel,
     macos_sonoma_intel,
+    macos_arm64,
     windows_11_intel,
 };
 
