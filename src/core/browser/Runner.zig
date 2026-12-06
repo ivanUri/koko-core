@@ -147,10 +147,14 @@ pub fn setProgressHook(self: *Runner, hook: ?ProgressHook) void {
 
 fn maybeEmitProgress(self: *Runner) void {
     const hook = self.progress_hook orelse return;
+    if (self.session.browser.isHostTerminationRequested()) return;
+    const frame = self.session.currentFrame() orelse return;
+    if (frame._parse_state != .complete or std.mem.eql(u8, frame.url, "about:blank")) return;
+    if (frame.document.getDocumentElement() == null) return;
     const now = @import("../../support/datetime.zig").milliTimestamp(.monotonic);
     if (self.last_progress_ms != 0 and now -| self.last_progress_ms < hook.interval_ms) return;
     self.last_progress_ms = now;
-    hook.callback(hook.context, self.frame);
+    hook.callback(hook.context, frame);
 }
 
 pub const WaitOutcome = enum {
@@ -194,7 +198,7 @@ pub fn pumpFor(self: *Runner, ms: u32) !void {
         if (self.session.browser.isHostTerminationRequested()) return;
         const elapsed: u32 = @intCast(timer.read() / std.time.ns_per_ms);
         if (elapsed >= ms) return;
-        const result = self._tick(false, .{ .ms = @min(ms - elapsed, 200), .until = .done }) catch |err| {
+        const result = self._tick(false, .{ .ms = @min(ms - elapsed, 50), .until = .done, .bounded_observation = true }) catch |err| {
             if (self.session.browser.isHostTerminationRequested()) return;
             return err;
         };
@@ -390,6 +394,8 @@ fn maybeEmitLifecycle(self: *Runner) void {
 
 pub const TickOpts = struct {
     ms: u32,
+    // Observation is optional work; never wait for V8 background quiescence.
+    bounded_observation: bool = false,
     until: @import("../../runtime/Config.zig").WaitUntil = .done,
 };
 
@@ -442,6 +448,7 @@ fn drainDeferredDocumentParse(self: *Runner, comptime is_cdp: bool) void {
 /// to the root scheduler would break realm cancellation and teardown ownership;
 /// walk the live frame tree instead.
 fn drainDeferredDocumentParseFrame(self: *Runner, frame: *Frame) void {
+    if (self.session.browser.isHostTerminationRequested()) return;
     const http_client = self.http_client;
     if (frame.hasDeferredDocumentParsePending()) {
         // Do not gate on http_active: the document transfer is already done when
@@ -455,6 +462,7 @@ fn drainDeferredDocumentParseFrame(self: *Runner, frame: *Frame) void {
         const env = &self.session.browser.env;
         var slices: u8 = 0;
         while (slices < 48) : (slices += 1) {
+            if (self.session.browser.isHostTerminationRequested()) return;
             if (!frame.canRunOwnedScheduler()) {
                 frame.cancelOwnedSchedulerWork();
                 return;
@@ -482,6 +490,7 @@ fn drainDeferredDocumentParseFrame(self: *Runner, frame: *Frame) void {
 }
 
 fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
+    if (self.session.browser.isHostTerminationRequested()) return error.HostTerminationRequested;
     // Refresh self.frame from session. In case of pending page, we want to
     // take its state while loading. If we use only the current frame, we will
     // return a .done result immediately.
@@ -540,6 +549,8 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             return .{ .ok = 0 };
         },
         .complete => {
+            // Save the committed document before executing optional background JS.
+            if (!is_cdp) self.maybeEmitProgress();
             // Root completion does not imply child document completion. A child
             // transfer may have queued its parser task after the root entered
             // `.complete`; drain those realm-owned tasks on every complete-state
@@ -592,7 +603,9 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             } else {
                 try browser.runMacrotasks();
             }
+            if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
             self.drainDeferredDocumentParse(is_cdp);
+            if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
             // commitPendingPage may have swapped active/pending during tick/macrotasks;
             // do not drain RTC (or read load/idle state) through a stale Frame ptr.
             self.frame = session.pendingOrCurrentFrame() orelse return .done;
@@ -618,7 +631,9 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
                 .max_tasks = 48,
                 .stop_when_idle = true,
             });
+            if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
             live_frame._script_manager.base.pumpDocumentLifecycle(live_frame);
+            if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
             live_frame.drainRtcEvents();
 
             // The wait-edge spin above is also script execution and can enqueue
@@ -679,6 +694,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
                 // milestone. DOMContentLoaded and load return without draining:
                 // waiting on those tasks held one-shot fetches until the budget.
                 if ((comptime is_cdp) == false and opts.until == .done and browser.hasBackgroundTasks()) {
+                    if (opts.bounded_observation) return .{ .ok = @min(opts.ms, 5) };
                     browser.waitForBackgroundTasks();
                     return .{ .ok = 0 };
                 }
@@ -695,6 +711,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             // The wait is not met yet. Drain V8 background work once the
             // network is quiet, then recheck on the next tick.
             if ((comptime is_cdp) == false and network_idle and browser.hasBackgroundTasks()) {
+                if (opts.bounded_observation or opts.until != .done) return .{ .ok = @min(opts.ms, 5) };
                 browser.waitForBackgroundTasks();
                 return .{ .ok = 0 };
             }
