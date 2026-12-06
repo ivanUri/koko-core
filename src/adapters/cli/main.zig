@@ -206,6 +206,8 @@ fn run(allocator: Allocator, main_arena: Allocator, process_args: std.process.Ar
                     .with_base = opts.with_base,
                     .with_frames = opts.with_frames,
                     .frame_srcdoc = opts.frame_srcdoc,
+                    .include_cssom_snapshot = !opts.dump_dom_only,
+                    .shadow = if (opts.dump_dom_only) .skip else .rendered,
                 },
                 .dump_html_file = opts.dump_html_file,
                 .dump_response_html_file = opts.dump_response_html_file,
@@ -350,7 +352,11 @@ fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v
     // Session borrows Notification. Register its owner last so Browser (and
     // therefore Session) is destroyed before the borrowed registry.
     defer notification.deinit();
-    defer browser.deinit();
+    defer {
+        log.info(.app, "fetch browser teardown start", .{});
+        browser.deinit();
+        log.info(.app, "fetch browser teardown done", .{});
+    }
 
     const session = browser.newSession(notification) catch |err| {
         log.fatal(.app, "session init error", .{ .err = err });
@@ -371,7 +377,9 @@ fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v
         return;
     };
 
+    log.info(.app, "fetch cookie persist start", .{});
     v.profile_session.persistCookies(session, app.config);
+    log.info(.app, "fetch cookie persist done", .{});
 }
 
 fn mcpThread(allocator: std.mem.Allocator, app: *App) void {
