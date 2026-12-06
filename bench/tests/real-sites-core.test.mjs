@@ -154,3 +154,11 @@ test("synthetic base-only dumps are not website HTML evidence",()=>{
   assert.equal(classifyCorpusRow({status:"NO_HTML"}),"STABILITY");
   assert.equal(classifyDocument({html:"<html><body>Continue shopping</body></html>",title:"Amazon.com",visibleText:"Click the button below to continue shopping Continue shopping",textChars:100,elementCount:6}),"CHALLENGE_SUSPECTED");
 });
+
+test("phase diagnostics distinguish a crash during export from teardown",()=>{
+  const diagnostic=inspectDiagnostics("INFO  app : fetch root response headers . . [+80ms]\nINFO  app : fetch sidecar start . . [+900ms]\nINFO  app : fetch sidecar done . . [+920ms]\nINFO  app : fetch dump start . . [+921ms]\nINFO  app : fetch dump done . . [+940ms]\nINFO  app : fetch browser teardown start . . [+950ms]\nSegmentation fault at address 0x1");
+  assert.equal(diagnostic.lastFetchPhase,"browser_teardown");
+  assert.equal(diagnostic.phaseTimings.http_headers,80);
+  assert.equal(diagnostic.phaseTimings.stdout_done,940);
+  assert.equal(diagnostic.nativeCrashHint,true);
+});
