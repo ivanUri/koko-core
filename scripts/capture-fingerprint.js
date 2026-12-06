@@ -866,6 +866,8 @@ async function main() {
     version: 1,
     id: PROFILE_ID,
     mode: PROFILE_MODE,
+    browserFamily: "chrome",
+    personaId: PROFILE_ID === "chrome-stable-macos-arm64" ? "macos_arm64" : undefined,
     capturedAt: new Date().toISOString(),
     capturedFrom: target.url,
     capture: PROFILE_MODE === "profile" ? {
