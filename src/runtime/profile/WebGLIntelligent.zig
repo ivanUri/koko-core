@@ -2,6 +2,7 @@ const Frame = @import("../../core/browser/Frame.zig");
 const WebGLRenderingContext = @import("../../core/webapi/canvas/WebGLRenderingContext.zig");
 const WebGLParameters = @import("WebGLParameters.zig");
 const js = @import("../../core/js/js.zig");
+const ProfileMetrics = @import("ProfileMetrics.zig");
 
 pub const Baseline = struct {
     read_width: i32,
@@ -14,9 +15,19 @@ pub const Baseline = struct {
 
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    const pixels = profile.webgl_probe_pixels orelse return null;
-    if (pixels.len == 0) return null;
+    if (profile.mode != .antidetect) {
+        ProfileMetrics.recordWebGL(.native);
+        return null;
+    }
+    const pixels = profile.webgl_probe_pixels orelse {
+        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        return null;
+    };
+    if (pixels.len == 0) {
+        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        return null;
+    }
+    ProfileMetrics.recordWebGL(.captured_profile);
     return .{
         .read_width = profile.webgl_probe_read_width,
         .read_height = profile.webgl_probe_read_height,
@@ -50,8 +61,13 @@ fn canvasDimensions(ctx: *const WebGLRenderingContext) ?struct { width: u32, hei
 
 pub fn parameterValue(frame: *Frame, pname: u32) ?WebGLParameters.Value {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    return WebGLParameters.get(&profile.webgl_probe_parameters, pname);
+    if (profile.mode != .antidetect) {
+        ProfileMetrics.recordWebGL(.native);
+        return null;
+    }
+    const value = WebGLParameters.get(&profile.webgl_probe_parameters, pname);
+    ProfileMetrics.recordWebGL(if (value != null) .captured_profile else .lightweight_fallback);
+    return value;
 }
 
 pub fn parameterJsValue(frame: *Frame, pname: u32, local: *const js.Local) !?js.Value {
