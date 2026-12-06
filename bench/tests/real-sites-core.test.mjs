@@ -67,7 +67,7 @@ test("new lanes use bounded lifecycle waits and preserve legacy defaults", () =>
   assert.equal(parseOptions([]).waitMs,0);
   assert.equal(parseOptions([]).settleMs,3000);
   const discovery = parseOptions(["--lane","discovery","--timeout-ms","10000"]);
-  assert.equal(discovery.waitMs,9000);
+  assert.equal(discovery.waitMs,8500);
   assert.equal(discovery.hardDeadline,true);
   assert.equal(discovery.settleMs,0);
   assert.equal(discovery.logLevel,"info");
@@ -109,8 +109,8 @@ test("corpus excludes incomplete repetitions and never hides a failing attempt",
 test("discovery default has a 5-second process deadline", () => {
   const options = parseOptions(["--lane","discovery"]);
   assert.equal(options.timeoutMs,5000);
-  assert.equal(options.waitMs,4000);
-  assert.deepEqual(coreFetchBudget(options),{waitMs:4000,nativeMs:4000,externalMs:5000});
+  assert.equal(options.waitMs,3500);
+  assert.deepEqual(coreFetchBudget(options),{waitMs:3500,nativeMs:4000,externalMs:5000});
   assert.equal(parseOptions([]).hardDeadline,false);
   assert.equal(parseOptions(["--lane","discovery","--sample-on-timeout"]).hardDeadline,false);
   assert.throws(()=>parseOptions(["--lane","discovery","--hard-timeout","--sample-on-timeout"]));
@@ -124,4 +124,24 @@ test("HTML evidence distinguishes raw response, DOM and no HTML",()=>{
   assert.deepEqual(chooseHtmlEvidence("","", "<!doctype html><title>raw</title>"),{html:"<!doctype html><title>raw</title>",source:"raw-response"});
   assert.equal(chooseHtmlEvidence("", "<html><body>DOM</body></html>","<html>raw").source,"progress-dom");
   assert.equal(classifyCorpusRow({status:"PARTIAL_HTML"}),"STABILITY");
+});
+
+test("discovery preserves partial HTML but keeps crashes and empty responses separate", async()=>{
+  let index=0;
+  const outcomes=[
+    {message:"timed out",partialHtml:"<html><body>raw</body>",htmlSource:"raw-response",resourceMetrics:{fetchProcessMs:4250}},
+    {message:"timed out",partialHtml:"",signal:"SIGKILL"},
+    {message:"timed out",partialHtml:"<html>",signal:"SIGSEGV"},
+  ];
+  const runtime={async launch(){},async close(){},async newSession(){
+    const e=outcomes[index++];
+    return {async navigate(){throw Object.assign(new Error(e.message),e);},async close(){}};
+  }};
+  const sites=outcomes.map((_,i)=>({id:"site-"+i,url:"https://example.com/"+i,category:"test"}));
+  const rows=await runSites(parseOptions(["--lane","discovery"]),runtime,sites,async()=>{});
+  assert.deepEqual(rows.map(r=>r.status),["PARTIAL_HTML","TIMEOUT","CRASH"]);
+  assert.deepEqual(rows.map(r=>r.htmlAvailable),[true,false,true]);
+  assert.equal(rows[0].failureStatus,"TIMEOUT");
+  assert.equal(rows[0].metrics.fetchProcessMs,4250);
+  assert.equal(summarize(rows).noHtml,1);
 });
