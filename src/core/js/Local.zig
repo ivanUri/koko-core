@@ -393,11 +393,13 @@ pub fn mapZigInstanceToJs(self: *const Local, js_obj_handle: ?*const v8.Object, 
             // without reading it. After publication reset the owned handle.
             var global_created = false;
             errdefer {
-                if (ctx.identity.identity_map.fetchRemove(resolved_ptr_id)) |entry| {
-                    if (global_created) {
+                if (global_created) {
+                    if (ctx.identity.identity_map.fetchRemove(resolved_ptr_id)) |entry| {
                         var handle = entry.value;
                         v8.v8__Global__Reset(&handle);
                     }
+                } else {
+                    _ = ctx.identity.identity_map.remove(resolved_ptr_id);
                 }
             }
             const isolate = self.isolate;
