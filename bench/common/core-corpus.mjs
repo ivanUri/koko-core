@@ -14,7 +14,7 @@ export function inspectDiagnostics(diagnostic = "") {
 }
 
 export function classifyCorpusRow(row) {
-  if (row.status === "CRASH" || row.nativeCrashHint || row.status === "TIMEOUT" || row.status === "PARTIAL_HTML") return "STABILITY";
+  if (row.status === "CRASH" || row.nativeCrashHint || row.status === "TIMEOUT" || row.status === "NO_HTML" || row.status === "PARTIAL_HTML") return "STABILITY";
   if (row.status !== "DOCUMENT_CAPTURED" || row.jsErrorHint || row.networkErrorHint ||
       row.blockingConfirmed || (row.httpStatus != null && row.httpStatus >= 400)) return "COMPATIBILITY_BACKLOG";
   // A positive lifecycle observation and HTTP evidence are mandatory for a
