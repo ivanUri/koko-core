@@ -1,6 +1,7 @@
 const std = @import("std");
 
 const Frame = @import("../../core/browser/Frame.zig");
+const ProfileMetrics = @import("ProfileMetrics.zig");
 
 /// Shape of the optional captured OfflineAudioContext profile graph.
 pub const ProbeState = struct {
@@ -61,10 +62,23 @@ pub const Baseline = struct {
 
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    const samples = profile.audio_probe_samples orelse return null;
-    const freq = profile.audio_probe_freq orelse return null;
-    if (samples.len == 0 or freq.len == 0) return null;
+    if (profile.mode != .antidetect) {
+        ProfileMetrics.recordAudio(.native);
+        return null;
+    }
+    const samples = profile.audio_probe_samples orelse {
+        ProfileMetrics.recordAudio(.lightweight_fallback);
+        return null;
+    };
+    const freq = profile.audio_probe_freq orelse {
+        ProfileMetrics.recordAudio(.lightweight_fallback);
+        return null;
+    };
+    if (samples.len == 0 or freq.len == 0) {
+        ProfileMetrics.recordAudio(.lightweight_fallback);
+        return null;
+    }
+    ProfileMetrics.recordAudio(.captured_profile);
     return .{
         .samples = samples,
         .freq = freq,
