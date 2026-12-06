@@ -39,12 +39,13 @@ The validation prevents contradictory platform signals from silently entering th
 ## Implemented in the first runtime diagnostics pass
 
 - Fingerprint asset file reads now use a process-wide FIFO cache capped at 8 MiB, 128 entries and 1 MiB per entry.
+- Native and Koko modes skip loading captured anti-detect probe payloads entirely; these payloads are loaded only for anti-detect profiles.
 - Cache hits return caller-owned copies, so evicting a cache entry cannot invalidate a live profile arena.
 - Cache exposes hit/miss/insert/eviction/resident-byte counters through `App.ProfileAssetCache.snapshot()`.
 - Canvas, Audio, WebGL and MeasureText adapters count actual baseline lookups as captured-profile, native or lightweight-fallback outcomes.
 - Process-wide source counters and a measured captured-baseline hit rate are exposed through `App.ProfileMetrics.snapshot()`.
 
-The cache is a bounded repeated-read optimization, **not yet true lazy loading**: `parseJson` still eagerly parses optional probe assets during profile initialization. The current hit rate is limited to instrumented Canvas, Audio, WebGL and MeasureText lookup paths; it is not a whole-browser fingerprint coverage score. Unsupported API capability accounting and per-session attribution are not yet wired.
+The cache is a bounded repeated-read optimization, **not yet true first-use lazy loading within anti-detect mode**: `parseJson` still eagerly parses optional probe assets for anti-detect profiles. Native/Koko startup avoids those captured payloads altogether. The current hit rate is limited to instrumented Canvas, Audio, WebGL and MeasureText lookup paths; it is not a whole-browser fingerprint coverage score. Unsupported API capability accounting and per-session attribution are not yet wired.
 
 ## Remaining follow-up work
 
