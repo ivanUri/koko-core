@@ -109,3 +109,7 @@ reaping, sidecar reads and report writing can add wall time. Do not use
 historical parameters; explicit longer budgets are diagnostic experiments,
 not comparable to this 5s run. Raw HTML/logs may contain secrets; redact
 before pushing, preferably keep them in a private benchmark repository.
+
+## Stability V4
+
+The V3 capture count included two synthetic doctype/base-only documents (Reddit and CodePen). These are now excluded from HTML evidence. NO_HTML remains a stability failure; the generic Continue shopping interstitial is classified separately. Native crash evidence remains CRASH. The scheduler/realm lifetime hardening targets potential stale-context paths, not a proven Tiki stack trace; rerun the native regression suite and Tiki with symbols before claiming the crash resolved. The 5s process budget is unchanged.
