@@ -666,7 +666,7 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         &.{};
 
     const identity: Profile.IdentityProfile = .{
-        .persona_id = try parsePersonaId(doc.personaId, doc.navigator.platform),
+        .persona_id = try parsePersonaId(doc.personaId, doc.navigator.platform, doc.userAgentData.architecture, doc.userAgentData.bitness),
         .navigator_platform = try allocator.dupe(u8, doc.navigator.platform),
         .ua_data_platform = try allocator.dupe(u8, doc.userAgentData.platform),
         .ua_architecture = try allocator.dupe(u8, doc.userAgentData.architecture),
@@ -1320,7 +1320,12 @@ fn buildAcceptLanguage(allocator: std.mem.Allocator, languages: []const []const 
     return slice[0 .. slice.len - 1 :0];
 }
 
-fn parsePersonaId(raw: []const u8, platform: []const u8) !Profile.PersonaId {
+fn parsePersonaId(
+    raw: []const u8,
+    platform: []const u8,
+    architecture: []const u8,
+    bitness: []const u8,
+) !Profile.PersonaId {
     if (raw.len > 0) {
         if (std.mem.eql(u8, raw, "macos_sonoma_intel")) return .macos_sonoma_intel;
         if (std.mem.eql(u8, raw, "macos_arm64")) return .macos_arm64;
@@ -1328,6 +1333,11 @@ fn parsePersonaId(raw: []const u8, platform: []const u8) !Profile.PersonaId {
         if (std.mem.eql(u8, raw, "macos_catalina_intel")) return .macos_catalina_intel;
     }
     if (std.mem.eql(u8, platform, "Win32")) return .windows_11_intel;
+    if (std.mem.eql(u8, platform, "MacIntel") and
+        std.mem.eql(u8, architecture, "arm") and std.mem.eql(u8, bitness, "64"))
+    {
+        return .macos_arm64;
+    }
     return .macos_catalina_intel;
 }
 
