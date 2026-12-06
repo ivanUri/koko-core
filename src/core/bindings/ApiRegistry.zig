@@ -300,7 +300,6 @@ pub const PageJsApis = flattenTypes(&.{
     @import("../webapi/CryptoKey.zig"),
     @import("../webapi/Selection.zig"),
     @import("../webapi/ImageData.zig"),
-    @import("../webapi/window_stubs.zig"),
 });
 
 // APIs available on Worker context globals (constructors like URL, Headers, etc.)
