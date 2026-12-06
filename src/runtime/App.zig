@@ -24,6 +24,8 @@ const Telemetry = @import("telemetry/telemetry.zig").Telemetry;
 const Storage = @import("storage/Storage.zig");
 const Network = @import("network/Network.zig");
 pub const ScaleMetrics = @import("ScaleMetrics.zig");
+pub const ProfileMetrics = @import("profile/ProfileMetrics.zig");
+pub const ProfileAssetCache = @import("profile/AssetCache.zig");
 pub const ArenaPool = @import("ArenaPool.zig");
 pub const ResourceController = @import("ResourceController.zig");
 
