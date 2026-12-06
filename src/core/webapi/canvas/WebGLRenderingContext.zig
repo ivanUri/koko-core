@@ -340,7 +340,7 @@ pub fn getDrawingBufferHeight(self: *const WebGLRenderingContext) u32 {
 /// support any though.
 pub fn getParameter(self: *const WebGLRenderingContext, pname: u32, exec: *Execution) !js.Value {
     const local = exec.context.local orelse return error.NotHandled;
-    if (exec.loadedProfile().mode == .antidetect) {
+    if (exec.loadedProfile().mode.usesCapturedProfile()) {
         const frame = switch (exec.context.global) {
             .frame => |f| f,
             else => null,
@@ -451,7 +451,7 @@ pub fn readPixels(self: *const WebGLRenderingContext, x: i32, y: i32, width: i32
     if (pixels.toZig(js.TypedArray(u8))) |arr| {
         const out = @constCast(arr.values[0..@min(arr.values.len, count)]);
         const WebGLIntelligent = @import("../../../runtime/profile/WebGLIntelligent.zig");
-        if (exec.loadedProfile().mode == .antidetect) {
+        if (exec.loadedProfile().mode.usesCapturedProfile()) {
             const frame = switch (exec.context.global) {
                 .frame => |f| f,
                 else => null,
