@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { spawn, execFile } from "node:child_process";
 import { resolve } from "node:path";
 import { processTreeSnapshot } from "../common/process-tree.mjs";
@@ -19,6 +20,20 @@ function stripMarkup(value) {
 
 function matchCount(html, pattern) {
   return html.match(pattern)?.length ?? 0;
+}
+
+export function hasHtmlEvidence(html) {
+  return typeof html === "string" && /<(?:!doctype\s+html\b|html\b|head\b|body\b|title\b|main\b|article\b|div\b|p\b|section\b|h[1-6]\b|a\s|script\b|meta\b|link\b|img\b|table\b|form\b)/i.test(html);
+}
+
+export function chooseHtmlEvidence(stdout, dom, response) {
+  // A complete DOM beats a partial DOM; original response is explicitly
+  // labelled and can never become a performance candidate by itself.
+  const candidates = [[stdout,"stdout"],[dom,"progress-dom"]];
+  for (const [html,source] of candidates) if (hasHtmlEvidence(html) && /<\/html\s*>/i.test(html)) return {html,source};
+  if (hasHtmlEvidence(response)) return {html:response,source:"raw-response"};
+  for (const [html,source] of candidates) if (hasHtmlEvidence(html)) return {html,source};
+  return {html:"",source:null};
 }
 
 function documentState(html, url) {
@@ -111,12 +126,15 @@ function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampl
       clearInterval(sampler);
       await sampleDone;
       const diagnostic = [Buffer.concat(stderr).toString("utf8").trim(), nativeSample && ("\n--- Native timeout sample ---\n" + nativeSample)].filter(Boolean).join("\n");
-      const evidence = { partialHtml: Buffer.concat(stdout).toString("utf8"), diagnostic, exitCode: code, signal };
+      const resourceMetrics = {fetchProcessMs,resourceSamples:snapshots.length,
+        sampledPeakRssBytes:snapshots.length ? Math.max(...snapshots.map(s=>s.rssBytes)) : null,
+        sampledCpuPercent:snapshots.length ? snapshots.reduce((sum,s)=>sum+s.cpuPercent,0)/snapshots.length : null};
+      const evidence = { partialHtml: Buffer.concat(stdout).toString("utf8"), diagnostic, exitCode: code, signal, resourceMetrics };
       // The native --terminate-ms deadline exits with 124 when it has to
       // abandon a callback that V8 cannot interrupt. Preserve TIMEOUT
       // classification instead of reporting that expected deadline as a
       // generic process failure.
-      const nativeDeadline = code === 124 && diagnostic.includes("Deadline reached");
+      const nativeDeadline = code === 124; // dedicated native fetch deadline exit
       if (timedOut || nativeDeadline) {
         rejectResult(Object.assign(new Error(`Koko core fetch timed out after ${timeoutMs} ms`), evidence));
         return;
@@ -151,6 +169,9 @@ class KokoCoreSession {
     const started = performance.now();
     const hardDeadline = this.adapter.options.hardDeadline ?? false;
     const budget = coreFetchBudget({timeoutMs, settleMs, waitMs, hardDeadline});
+    const responseFile = resolve(this.profileDirectory,"response.html");
+    const domFile = resolve(this.profileDirectory,"progress.html");
+    const captureEvidence = this.adapter.options.lane === "discovery";
     const args = [
       "fetch",
       "--dump", "html",
@@ -162,20 +183,33 @@ class KokoCoreSession {
       "--user-data-dir", this.profileDirectory,
       "--http-cache-dir", `${this.profileDirectory}/cache`,
       "--log-level", this.adapter.options.logLevel ?? "warn",
+      ...(captureEvidence ? ["--dump-response-html-file",responseFile,"--dump-html-file",domFile] : []),
       url,
     ];
     this.state = null;
     if (this.closed) throw new Error("Koko core session is closed");
-    const result = await runFetch(this.adapter.binary, args, {
+    let result;
+    const recover = async stdout => chooseHtmlEvidence(stdout,
+      captureEvidence ? await readFile(domFile,"utf8").catch(()=> "") : "",
+      captureEvidence ? await readFile(responseFile,"utf8").catch(()=> "") : "");
+    try {
+      result = await runFetch(this.adapter.binary, args, {
       cwd: this.adapter.options.projectRoot,
       timeoutMs: budget.externalMs,
       hardDeadline,
       sampleOnTimeout: this.adapter.options.sampleOnTimeout ?? false,
       sampleMs: this.adapter.options.sampleMs ?? 100,
-    });
+      });
+    } catch (error) {
+      const evidence = await recover(error.partialHtml ?? "");
+      error.partialHtml = evidence.html;
+      error.htmlSource = evidence.source;
+      throw error;
+    }
     const { html, ...resources } = result;
     if (!/<html\b/i.test(html) || !/<\/html\s*>/i.test(html)) {
-      throw Object.assign(new Error(`Koko core returned incomplete HTML (${html.length} bytes)`), {partialHtml: html, diagnostic: resources.diagnostic});
+      const evidence = await recover(html);
+      throw Object.assign(new Error(`Koko core returned incomplete HTML (${html.length} bytes)`), {partialHtml:evidence.html,htmlSource:evidence.source,diagnostic:resources.diagnostic,resourceMetrics:resources});
     }
     this.state = documentState(html, url);
     const durationMs = performance.now() - started;
