@@ -30,6 +30,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
+const { spawnSync } = require("node:child_process");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -50,6 +51,21 @@ if (!["antidetect", "native", "profile"].includes(PROFILE_MODE)) {
 if (PROFILE_ID === "chrome-stable-macos-arm64" && (PROFILE_MODE !== "profile" || process.platform !== "darwin" || process.arch !== "arm64")) {
   throw new Error("chrome-stable-macos-arm64 must be captured in profile mode on macOS ARM64");
 }
+
+function verifyChromeStableBundle() {
+  if (PROFILE_ID !== "chrome-stable-macos-arm64") return null;
+  const app = process.env.KOKO_CHROME_APP || "/Applications/Google Chrome.app";
+  const info = spawnSync("defaults", ["read", path.join(app, "Contents", "Info"), "CFBundleIdentifier"], { encoding: "utf8" });
+  if (info.status !== 0 || info.stdout.trim() !== "com.google.Chrome") {
+    throw new Error("Expected the official Google Chrome Stable app bundle (com.google.Chrome). Set KOKO_CHROME_APP if installed elsewhere.");
+  }
+  const version = spawnSync(path.join(app, "Contents", "MacOS", "Google Chrome"), ["--version"], { encoding: "utf8" });
+  if (version.status !== 0) throw new Error("Could not read the installed Google Chrome Stable version.");
+  const match = version.stdout.match(/Google Chrome (\\d+\\.\\d+\\.\\d+\\.\\d+)/);
+  if (!match) throw new Error("Could not parse Google Chrome Stable version: " + version.stdout.trim());
+  return match[1];
+}
+const installedChromeVersion = verifyChromeStableBundle();
 
 // Keep the captured browser version in the identity surfaces, but map the
 // network transport to a curl-impersonate target that this checkout actually
@@ -786,6 +802,11 @@ async function main() {
         (process.platform !== "darwin" || process.arch !== "arm64")) {
       cdp.close();
       throw new Error("chrome-stable-macos-arm64 capture must run under native Apple Silicon Node.js");
+    }
+    if (PROFILE_ID === "chrome-stable-macos-arm64" &&
+        uaData.uaFullVersion !== installedChromeVersion) {
+      cdp.close();
+      throw new Error(`Connected Chrome version ${uaData.uaFullVersion} does not match installed Stable app ${installedChromeVersion}`);
     }
   }
 
