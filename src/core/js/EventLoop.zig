@@ -86,6 +86,7 @@ pub fn spin(exec: *const Execution, budget: SpinBudget) void {
 
     var n: u32 = 0;
     while (n < budget.max_tasks) : (n += 1) {
+        if (env.isExecutionTerminating()) break;
         if (budget.stop_when_idle and !exec._scheduler.hasReadyTasks()) break;
         const ran = exec._scheduler.runOne() catch break;
         if (!ran) break;
