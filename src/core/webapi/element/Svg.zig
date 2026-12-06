@@ -161,8 +161,9 @@ pub fn getComputedTextLength(self: *Svg, frame: *Frame) f64 {
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getSubStringLength
 pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame) f64 {
     const element = self.asElement();
-    if (SvgIntelligent.lookupSubStringLength(element, char_num, n_chars, frame)) |len| return len;
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
+    const owner = svgFrame(self, frame);
+    if (SvgIntelligent.lookupSubStringLength(element, char_num, n_chars, owner)) |len| return len;
+    const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch return 0.0;
     const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
     const count: u32 = @intCast(@min(codepoints, @as(usize, std.math.maxInt(u32))));
     const start = @min(char_num, count);
@@ -177,8 +178,9 @@ pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getNumberOfChars
 pub fn getNumberOfChars(self: *Svg, frame: *Frame) i32 {
     const element = self.asElement();
-    if (SvgIntelligent.lookupNumberOfChars(element, frame)) |n| return n;
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0;
+    const owner = svgFrame(self, frame);
+    if (SvgIntelligent.lookupNumberOfChars(element, owner)) |n| return n;
+    const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch return 0;
     const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
     return @intCast(@min(codepoints, @as(usize, std.math.maxInt(i32))));
 }
