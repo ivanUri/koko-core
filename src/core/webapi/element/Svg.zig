@@ -73,11 +73,12 @@ fn estimateSvgFontSize(self: *Svg) f64 {
 
 fn estimateSvgTextWidth(self: *Svg, frame: *Frame) f64 {
     const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
-    if (text_content.len == 0) return 0.0;
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    if (codepoints == 0) return 0.0;
 
     const font_size = estimateSvgFontSize(self);
     const avg_char_width = font_size * 0.55;
-    return @as(f64, @floatFromInt(text_content.len)) * avg_char_width;
+    return @as(f64, @floatFromInt(codepoints)) * avg_char_width;
 }
 
 fn estimateSvgTextHeight(self: *Svg) f64 {
@@ -162,8 +163,10 @@ pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame
     const element = self.asElement();
     if (SvgIntelligent.lookupSubStringLength(element, char_num, n_chars, frame)) |len| return len;
     const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
-    const start = @min(char_num, @as(u32, @intCast(text_content.len)));
-    const end = @min(start + n_chars, @as(u32, @intCast(text_content.len)));
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    const count: u32 = @intCast(@min(codepoints, std.math.maxInt(u32)));
+    const start = @min(char_num, count);
+    const end = @min(start + n_chars, count);
     const length = end - start;
 
     const font_size = estimateSvgFontSize(self);
@@ -176,7 +179,8 @@ pub fn getNumberOfChars(self: *Svg, frame: *Frame) i32 {
     const element = self.asElement();
     if (SvgIntelligent.lookupNumberOfChars(element, frame)) |n| return n;
     const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0;
-    return @intCast(text_content.len);
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    return @intCast(@min(codepoints, std.math.maxInt(i32)));
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getExtentOfChar
@@ -204,7 +208,8 @@ pub fn getExtentOfChar(self: *Svg, char_num: u32, frame: *Frame) !*SVGRect {
     const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch {
         return SVGRect.init(0, 0, 0, 0, owner);
     };
-    if (char_num >= text_content.len) return SVGRect.init(0, 0, 0, 0, owner);
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    if (char_num >= codepoints) return SVGRect.init(0, 0, 0, 0, owner);
 
     const font_size = estimateSvgFontSize(self);
     const avg_char_width = font_size * 0.55;
