@@ -495,5 +495,6 @@
     "formFactors": [
       "Desktop"
     ]
-  }
+  },
+  "personaId": "macos_arm64"
 }
