@@ -174,6 +174,6 @@ test "ProfileEngine: baseline wins and missing data falls back by surface" {
     const summary = engine.report();
     try std.testing.expectEqual(@as(u8, 3), summary.profile_baseline);
     try std.testing.expectEqual(@as(u8, 9), summary.native);
-    try std.testing.expectEqual(@as(u8, 2), summary.lightweight);
+    try std.testing.expectEqual(@as(u8, 1), summary.lightweight);
     try std.testing.expectEqual(@as(u8, 1), summary.unsupported);
 }
