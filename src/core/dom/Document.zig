@@ -1456,7 +1456,7 @@ pub const JsApi = struct {
     // creepjs_compat_shim never installs a null-returning placeholder.
     pub const currentScript = bridge.accessor(Document.getCurrentScript, null, .{});
     pub const createElement = bridge.function(Document.createElement, .{ .dom_exception = true });
-    pub const createElementNS = bridge.function(Document.createElementNS, .{ .dom_exception = true });
+    pub const createElementNS = bridge.function(Document.createElementNS, .{ .length = 2, .dom_exception = true });
     pub const createDocumentFragment = bridge.function(Document.createDocumentFragment, .{});
     pub const createComment = bridge.function(Document.createComment, .{});
     pub const createTextNode = bridge.function(Document.createTextNode, .{});
@@ -1471,7 +1471,7 @@ pub const JsApi = struct {
     pub const evaluate = bridge.function(Document.evaluate, .{ .dom_exception = true });
     pub const createExpression = bridge.function(Document.createExpression, .{ .dom_exception = true });
     pub const createNSResolver = bridge.function(Document.createNSResolver, .{});
-    pub const getElementById = bridge.function(_getElementById, .{});
+    pub const getElementById = bridge.function(_getElementById, .{ .length = 1 });
     fn _getElementById(self: *Document, value_: ?js.Value, frame: *Frame) !?*Element {
         const value = value_ orelse return null;
         if (value.isNull()) {
@@ -1485,7 +1485,7 @@ pub const JsApi = struct {
     pub const querySelector = bridge.function(Document.querySelector, .{ .dom_exception = true });
     pub const querySelectorAll = bridge.function(Document.querySelectorAll, .{ .dom_exception = true });
     pub const getElementsByTagName = bridge.function(Document.getElementsByTagName, .{});
-    pub const getElementsByTagNameNS = bridge.function(Document.getElementsByTagNameNS, .{});
+    pub const getElementsByTagNameNS = bridge.function(Document.getElementsByTagNameNS, .{ .length = 2 });
     pub const getSelection = bridge.function(Document.getSelection, .{});
     pub const getElementsByClassName = bridge.function(Document.getElementsByClassName, .{});
     pub const getElementsByName = bridge.function(Document.getElementsByName, .{});

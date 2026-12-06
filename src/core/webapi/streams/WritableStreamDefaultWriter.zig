@@ -103,7 +103,7 @@ pub const JsApi = struct {
     };
 
     pub const constructor = bridge.constructor(WritableStreamDefaultWriter.construct, .{});
-    pub const write = bridge.function(WritableStreamDefaultWriter.write, .{});
+    pub const write = bridge.function(WritableStreamDefaultWriter.write, .{ .length = 0 });
     pub const close = bridge.function(WritableStreamDefaultWriter.close, .{});
     pub const abort = bridge.function(WritableStreamDefaultWriter.abort, .{});
     pub const releaseLock = bridge.function(WritableStreamDefaultWriter.releaseLock, .{});

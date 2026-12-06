@@ -3505,7 +3505,7 @@ pub const JsApi = struct {
         return self.setAttribute(name, .wrap(try value.toStringSlice()), frame);
     }
 
-    pub const setAttributeNS = bridge.function(_setAttributeNS, .{ .dom_exception = true });
+    pub const setAttributeNS = bridge.function(_setAttributeNS, .{ .length = 3, .dom_exception = true });
     fn _setAttributeNS(self: *Element, maybe_ns: ?[]const u8, qn: []const u8, value: js.Value, frame: *Frame) !void {
         return self.setAttributeNS(maybe_ns, qn, .wrap(try value.toStringSlice()), frame);
     }
@@ -3569,7 +3569,7 @@ pub const JsApi = struct {
     pub const hasAttribute = bridge.function(Element.hasAttribute, .{});
     pub const hasAttributes = bridge.function(Element.hasAttributes, .{});
     pub const getAttribute = bridge.function(Element.getAttribute, .{});
-    pub const getAttributeNS = bridge.function(Element.getAttributeNS, .{});
+    pub const getAttributeNS = bridge.function(Element.getAttributeNS, .{ .length = 2 });
     pub const getAttributeNode = bridge.function(Element.getAttributeNode, .{});
     pub const setAttributeNode = bridge.function(Element.setAttributeNode, .{});
     pub const removeAttribute = bridge.function(Element.removeAttribute, .{});
@@ -3626,7 +3626,7 @@ pub const JsApi = struct {
     pub const getClientRects = bridge.function(Element.getClientRects, .{});
     pub const getBoundingClientRect = bridge.function(Element.getBoundingClientRectForJs, .{});
     pub const getElementsByTagName = bridge.function(Element.getElementsByTagName, .{});
-    pub const getElementsByTagNameNS = bridge.function(Element.getElementsByTagNameNS, .{});
+    pub const getElementsByTagNameNS = bridge.function(Element.getElementsByTagNameNS, .{ .length = 2 });
     pub const getElementsByClassName = bridge.function(Element.getElementsByClassName, .{});
     // ParentNode.children is [SameObject]: the collection stays live while
     // repeated reads return the same JS wrapper for this element.

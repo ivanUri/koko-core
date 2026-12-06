@@ -171,8 +171,8 @@ pub const JsApi = struct {
     pub const length = bridge.accessor(History.getLength, null, .{});
     pub const scrollRestoration = bridge.accessor(History.getScrollRestoration, History.setScrollRestoration, .{});
     pub const state = bridge.accessor(History.getState, null, .{});
-    pub const pushState = bridge.function(History.pushState, .{ .dom_exception = true });
-    pub const replaceState = bridge.function(History.replaceState, .{ .dom_exception = true });
+    pub const pushState = bridge.function(History.pushState, .{ .length = 2, .dom_exception = true });
+    pub const replaceState = bridge.function(History.replaceState, .{ .length = 2, .dom_exception = true });
     pub const back = bridge.function(History.back, .{});
     pub const forward = bridge.function(History.forward, .{});
     pub const go = bridge.function(History.go, .{});
