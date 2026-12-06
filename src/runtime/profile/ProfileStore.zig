@@ -542,6 +542,24 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
     if (browser_family == .chrome and doc.userAgentData.brands.len == 0) return error.InvalidProfile;
 
     try validateAntidetect(mode, doc.navigator.userAgent, doc.userAgentData.brands, browser_family);
+    const persona_id = try parsePersonaId(doc.personaId, doc.navigator.platform, doc.userAgentData.architecture);
+    if (persona_id == .macos_arm64) {
+        // UA-CH intentionally reports "MacIntel" for desktop macOS, including
+        // Apple Silicon. The architecture/bitness pair is the authoritative
+        // discriminator; reject internally contradictory captures.
+        if (!std.mem.eql(u8, doc.userAgentData.platform, "macOS") or
+            !std.mem.eql(u8, doc.userAgentData.architecture, "arm") or
+            !std.mem.eql(u8, doc.userAgentData.bitness, "64") or
+            !std.mem.eql(u8, doc.navigator.platform, "MacIntel") or
+            doc.userAgentData.mobile or
+            doc.navigator.maxTouchPoints != 0 or
+            std.ascii.findIgnoreCase(doc.navigator.userAgent, "Macintosh") == null or
+            Spoofing.extractChromeVersion(doc.navigator.userAgent) == null)
+        {
+            return error.InvalidAppleSiliconProfile;
+        }
+    }
+
     if (mode == .antidetect and browser_family == .chrome) {
         try Spoofing.validateAntidetectConsistency(
             doc.navigator.userAgent,
@@ -618,7 +636,7 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         &.{};
 
     const identity: Profile.IdentityProfile = .{
-        .persona_id = try parsePersonaId(doc.personaId, doc.navigator.platform, doc.userAgentData.architecture),
+        .persona_id = persona_id,
         .navigator_platform = try allocator.dupe(u8, doc.navigator.platform),
         .ua_data_platform = try allocator.dupe(u8, doc.userAgentData.platform),
         .ua_architecture = try allocator.dupe(u8, doc.userAgentData.architecture),
