@@ -683,7 +683,8 @@ async function main() {
     .filter(t => t.type === "page" && t.webSocketDebuggerUrl);
   let target;
   let cdp;
-  if (!pages.length) {
+  const matchingPage = pages.find((page) => page.url && page.url.startsWith(CAPTURE_URL));
+  if (!matchingPage) {
     const version = await cdpFetch("/json/version");
     if (!version.webSocketDebuggerUrl) {
       throw new Error(
@@ -710,7 +711,7 @@ async function main() {
       url: CAPTURE_URL,
     };
   } else {
-    target = pages[0];
+    target = matchingPage;
     cdp = await connectCDP(target.webSocketDebuggerUrl);
   }
   console.log(`📌 Target : ${target.title || "(no title)"}`);
