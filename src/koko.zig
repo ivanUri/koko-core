@@ -268,7 +268,8 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     // serialize this final DOM to a sidecar file for consumers that need both
     // HTML and Markdown from the same browser run.
     if (opts.dump_html_file) |path| {
-        log.debug(.app, "fetch sidecar start", .{ .url = url });
+        diagnostic_stage = "sidecar_export";
+        log.info(.app, "fetch sidecar start", .{});
         const process_io = io.get();
         const file = try std.Io.Dir.cwd().createFile(process_io, path, .{ .truncate = true });
         defer file.close(process_io);
@@ -279,21 +280,23 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
         // rendered export, but they are not part of document HTML and can
         // make large SPA pages appear substantially larger than their DOM.
         var dom_snapshot_opts = opts.dump;
-        dom_snapshot_opts.include_cssom_snapshot = opts.dump.frame_srcdoc;
+        dom_snapshot_opts.include_cssom_snapshot = opts.dump.include_cssom_snapshot and opts.dump.frame_srcdoc;
         dom_snapshot_opts.shadow = .skip;
         try dump.root(dump_frame.document, dom_snapshot_opts, &file_writer.interface, dump_frame);
         try file_writer.interface.flush();
-        log.debug(.app, "fetch sidecar done", .{ .url = url });
+        log.info(.app, "fetch sidecar done", .{});
     }
 
     const writer = opts.writer orelse return;
-    log.debug(.app, "fetch dump start", .{ .url = url, .frame_url = dump_frame.url, .dump_mode = opts.dump_mode });
+    diagnostic_stage = "stdout_export";
+    log.info(.app, "fetch dump start", .{ .dump_mode = opts.dump_mode });
     switch (opts.dump_mode orelse return) {
         .html, .wpt => try dump.root(dump_frame.document, opts.dump, writer, dump_frame),
         .markdown => try markdown.dump(dump_frame.document.asNode(), .{}, writer, dump_frame),
         .semantic_tree, .semantic_tree_text => {},
     }
-    log.debug(.app, "fetch dump done", .{ .url = url, .frame_url = dump_frame.url });
+    try writer.flush();
+    log.info(.app, "fetch dump done", .{});
 }
 
 pub fn RC(comptime T: type) type {
