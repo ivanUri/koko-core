@@ -618,7 +618,7 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         &.{};
 
     const identity: Profile.IdentityProfile = .{
-        .persona_id = try parsePersonaId(doc.personaId, doc.navigator.platform),
+        .persona_id = try parsePersonaId(doc.personaId, doc.navigator.platform, doc.userAgentData.architecture),
         .navigator_platform = try allocator.dupe(u8, doc.navigator.platform),
         .ua_data_platform = try allocator.dupe(u8, doc.userAgentData.platform),
         .ua_architecture = try allocator.dupe(u8, doc.userAgentData.architecture),
@@ -1246,13 +1246,15 @@ fn buildAcceptLanguage(allocator: std.mem.Allocator, languages: []const []const 
     return slice[0 .. slice.len - 1 :0];
 }
 
-fn parsePersonaId(raw: []const u8, platform: []const u8) !Profile.PersonaId {
+fn parsePersonaId(raw: []const u8, platform: []const u8, architecture: []const u8) !Profile.PersonaId {
     if (raw.len > 0) {
         if (std.mem.eql(u8, raw, "macos_sonoma_intel")) return .macos_sonoma_intel;
+        if (std.mem.eql(u8, raw, "macos_arm64")) return .macos_arm64;
         if (std.mem.eql(u8, raw, "windows_11_intel")) return .windows_11_intel;
         if (std.mem.eql(u8, raw, "macos_catalina_intel")) return .macos_catalina_intel;
     }
     if (std.mem.eql(u8, platform, "Win32")) return .windows_11_intel;
+    if (std.mem.eql(u8, platform, "MacIntel") and std.mem.eql(u8, architecture, "arm")) return .macos_arm64;
     return .macos_catalina_intel;
 }
 
@@ -1344,6 +1346,9 @@ test "ProfileStore: load native Chrome profile" {
     try testing.expectEqual(TransportProfile.Target.chrome150, profile.persona.network.transport_target);
     try testing.expect(std.mem.indexOf(u8, profile.persona.network.user_agent, "Chrome/151") != null);
     try testing.expectEqualStrings("MacIntel", profile.persona.identity.navigator_platform);
+    try testing.expectEqual(Profile.PersonaId.macos_arm64, profile.persona.identity.persona_id);
+    try testing.expectEqualStrings("arm", profile.persona.identity.ua_architecture);
+    try testing.expectEqualStrings("64", profile.persona.identity.ua_bitness);
     try testing.expectEqualStrings("Asia/Saigon", profile.persona.identity.timezone);
 }
 
