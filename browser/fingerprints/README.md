@@ -60,7 +60,7 @@ Pass the profile folder to a Koko `fetch`, `serve` or `mcp` invocation with `--f
 zig-out/bin/koko fetch --fingerprint-folder browser/fingerprints/chrome-stable-macos-arm64 https://example.com
 ```
 
-The profile's `mode: "profile"` activates captured baselines without enabling the legacy antidetect-only policies and fallbacks. Existing `native` profiles are also treated as captured-profile sources for compatibility; `antidetect` keeps its additional legacy behavior. The built-in `koko` identity remains the default until this device-specific capture has been generated and selected explicitly.
+The profile's `mode: "profile"` activates captured baselines without enabling the legacy antidetect-only policies and fallbacks. Existing `native` profiles are also treated as captured-profile sources for compatibility; `antidetect` keeps its additional legacy behavior. On macOS ARM64, the `Default` profile automatically prefers this Chrome capture once it exists. Until capture is available, Koko safely falls back to the built-in `koko` identity. Existing default Preferences that still say `koko` are also upgraded implicitly when the capture appears. An explicit `--fingerprint-folder` always takes precedence.
 
 ## Profile provider policy
 
