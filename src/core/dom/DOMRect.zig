@@ -21,15 +21,6 @@ _x: f64,
 _y: f64,
 _width: f64,
 _height: f64,
-/// CreepJS emoji pattern sum uses layout f64, not f32-quantized dims.
-_emoji_dims: bool = false,
-_explicit_rect: bool = false,
-
-/// Match Chrome DOMRect float32 serialization (CreepJS strict math checks).
-pub fn quantizeCoord(v: f64) f64 {
-    return @floatCast(@as(f32, @floatCast(v)));
-}
-
 pub fn init(x: f64, y: f64, width: f64, height: f64, frame: *Frame) !*DOMRect {
     return frame._factory.create(DOMRect{
         ._x = x,
@@ -43,72 +34,52 @@ const RectInit = struct { x: f64 = 0, y: f64 = 0, width: f64 = 0, height: f64 = 
 
 pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMRect {
     const rect = rect_ orelse RectInit{};
-    const result = try init(rect.x, rect.y, rect.width, rect.height, frame);
-    result._explicit_rect = true;
-    return result;
+    return init(rect.x, rect.y, rect.width, rect.height, frame);
 }
 
 pub fn setX(self: *DOMRect, value: f64) void {
     self._x = value;
-    self._explicit_rect = true;
 }
 pub fn setY(self: *DOMRect, value: f64) void {
     self._y = value;
-    self._explicit_rect = true;
 }
 pub fn setWidth(self: *DOMRect, value: f64) void {
     self._width = value;
-    self._explicit_rect = true;
 }
 pub fn setHeight(self: *DOMRect, value: f64) void {
     self._height = value;
-    self._explicit_rect = true;
 }
 
 pub fn getX(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return self._x;
-    return self.getLeft();
+    return self._x;
 }
 
 pub fn getY(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return self._y;
-    return self.getTop();
+    return self._y;
 }
 
 pub fn getWidth(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return self._width;
-    if (self._emoji_dims) return self._width;
-    return quantizeCoord(self._width);
+    return self._width;
 }
 
 pub fn getHeight(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return self._height;
-    if (self._emoji_dims) return self._height;
-    return quantizeCoord(self._height);
+    return self._height;
 }
 
 pub fn getTop(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return if (self._height < 0) self._y + self._height else self._y;
-    if (self._height < 0) return quantizeCoord(self._y + self._height);
-    return quantizeCoord(self._y);
+    return if (self._height < 0) self._y + self._height else self._y;
 }
 
 pub fn getLeft(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return if (self._width < 0) self._x + self._width else self._x;
-    if (self._width < 0) return quantizeCoord(self._x + self._width);
-    return quantizeCoord(self._x);
+    return if (self._width < 0) self._x + self._width else self._x;
 }
 
-/// Derive right/bottom from left/top + width/height so CreepJS
-/// `right - left == width` holds exactly in JS (no float drift).
 pub fn getRight(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return if (self._width < 0) self._x else self._x + self._width;
-    return self.getLeft() + self.getWidth();
+    return if (self._width < 0) self._x else self._x + self._width;
 }
 
 pub fn getBottom(self: *const DOMRect) f64 {
-    if (self._explicit_rect) return if (self._height < 0) self._y else self._y + self._height;
-    return self.getTop() + self.getHeight();
+    return if (self._height < 0) self._y else self._y + self._height;
 }
 
 /// DOMRect inherits the platform serialization contract used by DOMRectReadOnly.
@@ -136,13 +107,10 @@ pub fn toJSON(self: *const DOMRect) struct {
     };
 }
 
+// Existing layout callers use snap at the geometry boundary. Preserve the
+// computed double values instead of applying probe-specific f32 rounding.
 pub fn snap(self: DOMRect) DOMRect {
-    return .{
-        ._x = quantizeCoord(self._x),
-        ._y = quantizeCoord(self._y),
-        ._width = quantizeCoord(self._width),
-        ._height = quantizeCoord(self._height),
-    };
+    return self;
 }
 
 pub const JsApi = struct {
@@ -166,3 +134,13 @@ pub const JsApi = struct {
     pub const left = bridge.accessor(DOMRect.getLeft, null, .{});
     pub const toJSON = bridge.function(DOMRect.toJSON, .{});
 };
+
+test "DOMRect preserves doubles and signed dimensions" {
+    const rect: DOMRect = .{ ._x = 123456789.123, ._y = 20.25, ._width = -0.125, ._height = -2.5 };
+    try std.testing.expectEqual(rect._x, rect.getX());
+    try std.testing.expectEqual(rect._y, rect.getY());
+    try std.testing.expectEqual(rect._x - 0.125, rect.getLeft());
+    try std.testing.expectEqual(rect._x, rect.getRight());
+    try std.testing.expectEqual(@as(f64, 17.75), rect.getTop());
+    try std.testing.expectEqual(rect._x, rect.snap().getX());
+}
