@@ -101,6 +101,9 @@ test "AssetCache: bounded cache returns caller-owned copies and records hits" {
     resetForTest();
     defer resetForTest();
 
+    const absent = try get(std.testing.allocator, "fingerprint/fonts.json");
+    try std.testing.expect(absent == null);
+
     put("fingerprint/fonts.json", "font-data");
     const first = (try get(std.testing.allocator, "fingerprint/fonts.json")).?;
     defer std.testing.allocator.free(first);
@@ -112,7 +115,7 @@ test "AssetCache: bounded cache returns caller-owned copies and records hits" {
 
     const snapshot_now = snapshot();
     try std.testing.expectEqual(@as(u64, 1), snapshot_now.misses);
-    try std.testing.expectEqual(@as(u64, 1), snapshot_now.hits);
+    try std.testing.expectEqual(@as(u64, 2), snapshot_now.hits);
     try std.testing.expectEqual(@as(usize, 1), snapshot_now.entries);
 }
 
