@@ -850,8 +850,8 @@ async function main() {
     capture: PROFILE_MODE === "profile" ? {
       browser: "chrome",
       channel: "stable",
-      platform: "macos",
-      architecture: "arm64",
+      platform: process.platform === "darwin" ? "macos" : process.platform,
+      architecture: process.arch,
       browserVersion: results.uaData?.uaFullVersion || (results.navigator?.userAgent.split("Chrome/")[1]?.split(" ")[0] || ""),
       capturedAt: new Date().toISOString(),
       capturedFrom: target.url,
