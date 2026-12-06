@@ -67,7 +67,7 @@ pub fn afterTask(exec: *const Execution) void {
 /// One ready macrotask (if any) + microtask checkpoint.
 pub fn spinOnce(exec: *const Execution) bool {
     const env = exec.context.env;
-    if (isHostNested(exec)) return false;
+    if (env.isExecutionTerminating() or isHostNested(exec)) return false;
 
     const scheduler = exec._scheduler;
     if (!scheduler.hasReadyTasks()) {
@@ -83,10 +83,15 @@ pub fn spinOnce(exec: *const Execution) bool {
 pub fn spin(exec: *const Execution, budget: SpinBudget) void {
     const env = exec.context.env;
     if (isHostNested(exec)) return;
+    const context = exec.context;
+    const owner = exec.captureTaskOwner();
 
     var n: u32 = 0;
     while (n < budget.max_tasks) : (n += 1) {
-        if (env.isExecutionTerminating()) break;
+        // A callback/checkpoint can detach a realm and free its Execution.
+        // Check registration before touching it; epoch also rejects reuse.
+        if (env.isExecutionTerminating() or !env.isContextRegistered(context)) break;
+        if (context.execution.isTaskOwnerStale(owner)) break;
         if (budget.stop_when_idle and !exec._scheduler.hasReadyTasks()) break;
         const ran = exec._scheduler.runOne() catch break;
         if (!ran) break;
@@ -103,16 +108,22 @@ pub fn spinUntil(
 ) SpinUntilResult {
     if (predicate(ctx)) return .satisfied;
 
+    const context = exec.context;
+    const env = context.env;
+    const owner = exec.captureTaskOwner();
     var timer = std.time.Timer.start() catch return .budget;
     var batch: u32 = 0;
     while (batch < budget.max_batches) : (batch += 1) {
-        if (isHostNested(exec)) return .budget;
+        if (env.isExecutionTerminating() or !env.isContextRegistered(context)) return .budget;
+        if (context.execution.isTaskOwnerStale(owner) or isHostNested(exec)) return .budget;
 
         spin(exec, .{
             .max_tasks = budget.max_tasks_per_batch,
             .stop_when_idle = true,
         });
 
+        if (env.isExecutionTerminating() or !env.isContextRegistered(context)) return .budget;
+        if (context.execution.isTaskOwnerStale(owner)) return .budget;
         if (predicate(ctx)) return .satisfied;
 
         const elapsed_ms: u32 = @intCast(timer.read() / std.time.ns_per_ms);
