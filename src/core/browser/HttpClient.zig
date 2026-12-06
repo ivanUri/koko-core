@@ -2726,8 +2726,7 @@ pub const Transfer = struct {
             // captured Chrome build), so pin the request UA for both opt-in
             // browser-backed modes. The embedded `koko` mode keeps its
             // existing transport behavior unchanged.
-            if (client.network.config.profile.mode == .antidetect or
-                client.network.config.profile.mode == .native)
+            if (client.network.config.profile.mode.usesCapturedProfile())
             {
                 try conn.setUserAgent(client.getUserAgent());
             }
