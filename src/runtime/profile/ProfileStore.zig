@@ -561,6 +561,20 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         if (browser_family == .chrome and !std.mem.eql(u8, capture.browser, "chrome")) {
             return error.InvalidCaptureMetadata;
         }
+        if (std.mem.eql(u8, doc.id, "chrome-stable-macos-arm64")) {
+            if (!std.mem.eql(u8, capture.channel, "stable") or
+                !std.mem.eql(u8, capture.platform, "macos") or
+                !std.mem.eql(u8, capture.architecture, "arm64") or
+                !std.mem.eql(u8, capture.browserVersion, doc.userAgentData.uaFullVersion) or
+                !std.mem.eql(u8, doc.userAgentData.platform, "macOS") or
+                !std.mem.eql(u8, doc.userAgentData.architecture, "arm") or
+                !std.mem.eql(u8, doc.userAgentData.bitness, "64") or
+                !std.mem.eql(u8, doc.navigator.platform, "MacIntel") or
+                std.mem.indexOf(u8, doc.navigator.userAgent, "Chrome/") == null)
+            {
+                return error.InvalidCaptureMetadata;
+            }
+        }
     }
 
     try validateAntidetect(mode, doc.navigator.userAgent, doc.userAgentData.brands, browser_family);
@@ -1396,6 +1410,8 @@ test "ProfileStore: load native Chrome profile" {
     var profile = try resolve(&paths);
     defer profile.deinit();
     try testing.expectEqual(Mode.native, profile.mode);
+    try testing.expectEqual(ProfileEngine.Provider.profile_baseline, profile.engine.provider(.audio));
+    try testing.expectEqual(ProfileEngine.Provider.profile_baseline, profile.engine.provider(.text_metrics));
     try testing.expectEqual(BrowserFamily.chrome, profile.persona.family);
     // Chrome 151 uses the shipped chrome150 logical transport target until a
     // dedicated curl-impersonate profile is available.
