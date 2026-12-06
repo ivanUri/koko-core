@@ -94,6 +94,7 @@ export function classifyFailure(error) {
 export function classifyDocument(state) {
   if (typeof state?.html !== "string" || !/<html\b/i.test(state.html) || !/<\/html\s*>/i.test(state.html)) return "INCOMPLETE_HTML";
   const title = (state.title ?? "").trim();
+  if (/\bclick the button below to continue shopping\b/i.test(state.visibleText ?? "")) return "CHALLENGE_SUSPECTED";
   if (/^(just a moment(?:\.{3}|…)?|checking your browser\b.*|let.s confirm you are human\b.*)$/i.test(title)) return "CHALLENGE_SUSPECTED";
   if (/^(error page\b.*|unsupported client\b.*|page not found\b.*|access denied\b.*)$/i.test(title)) return "ERROR_DOCUMENT";
   if (state.textChars < 50 || state.elementCount < 5) return "LOW_CONTENT";
@@ -154,6 +155,10 @@ export async function runSites(options, runtime, sites, emit) {
         }
       }
       row.htmlAvailable = hasHtmlEvidence(html);
+      if (!row.htmlAvailable && row.status === "INCOMPLETE_HTML") {
+        row.failureStatus = row.status;
+        row.status = "NO_HTML";
+      }
       row.wallMs = Math.round(performance.now() - started);
       // Log hints are not a complete JS exception census.
       row.diagnosticBytes = Buffer.byteLength(diagnostic);
