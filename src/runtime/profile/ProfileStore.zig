@@ -81,7 +81,7 @@ pub const LoadedProfile = struct {
     webgl_extensions: []const []const u8,
     webgl_extensions2: []const []const u8 = &.{},
     plugins: []const PluginSpec,
-    /// Chrome-captured data URL for the standard 240×60 canvas probe (antidetect only).
+    /// Chrome-captured data URL for the standard 240×60 Canvas probe.
     canvas_probe_data_url: ?[]const u8 = null,
     canvas_probe_50_text: ?[]const u8 = null,
     canvas_probe_50_emoji: ?[]const u8 = null,
@@ -90,7 +90,7 @@ pub const LoadedProfile = struct {
     canvas_probe_75_paint_cpu: ?[]const u8 = null,
     canvas_probe_mods_pixel_image: ?[]const u8 = null,
     canvas_probe_2_pixels: ?[]const u8 = null,
-    /// Chrome-captured OfflineAudioContext probe (5000 samples + FFT bins).
+    /// Captured OfflineAudioContext probe (5000 samples + FFT bins).
     audio_probe_samples: ?[]const f32 = null,
     audio_probe_freq: ?[]const f32 = null,
     audio_probe_time_domain: ?[]const f32 = null,
@@ -780,7 +780,8 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
     profile.persona.surfaces.has_audio_probe =
         profile.audio_probe_samples != null and profile.audio_probe_freq != null;
     profile.persona.surfaces.has_webgl_probe =
-        profile.webgl_probe_pixels != null or profile.webgl_probe_pixels2 != null;
+        profile.webgl_probe_pixels != null or profile.webgl_probe_pixels2 != null or
+        profile.webgl_probe_parameters.count() > 0;
     profile.engine = ProfileEngine.Engine.init(mode, .{
         .canvas = hasCanvasProbe(&profile),
         .webgl_identity = true,
@@ -791,7 +792,9 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         .window_keys = profile.window_keys.len > 0,
         .navigator_keys = profile.navigator_keys.len > 0,
         .html_element_keys = profile.html_element_keys.len > 0,
-        .css_keys = profile.css_computed_keys.len > 0 or profile.css_computed_indexed_keys.len > 0 or profile.css_computed_named_keys.len > 0,
+        // CSS key assets are captured for schema compatibility; no runtime
+        // enumerator consumes them yet, so do not report a baseline hit.
+        .css_keys = false,
         .maths = profile.maths_baseline.len > 0,
         .client_rects = profile.client_rects.len > 0 or profile.client_rects_emoji_dims.len > 0,
         .svg = profile.svg_baseline.b_box.width != 0 or profile.svg_baseline.b_box.height != 0 or
