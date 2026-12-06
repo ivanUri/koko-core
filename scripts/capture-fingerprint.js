@@ -340,46 +340,54 @@ webgl2: `(() => {
   };
 })()`,
 canvas: `(() => {
-  const results = [];
-  function probe(w, h, fn) {
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    const ctx = c.getContext("2d");
-    fn(ctx, w, h);
-    results.push({ width: w, height: h, dataUrl: c.toDataURL() });
+  const results = {};
+  function probe(key, width, height, draw) {
+    const canvas = document.createElement("canvas");
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    draw(ctx);
+    results[key] = canvas.toDataURL();
   }
-  // Probe 1: text + rect
-  probe(280, 60, (ctx) => {
+  probe("canvas_240_koko", 240, 60, ctx => {
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#f60"; ctx.fillRect(125, 1, 62, 20);
-    ctx.fillStyle = "#069"; ctx.font = "11pt no-real-font-kqvmmdmm";
-    ctx.fillText("Cwm fjordbank glyphs vext quiz 😂", 2, 15);
-    ctx.fillStyle = "rgba(102,204,0,0.7)"; ctx.font = "18pt Arial";
-    ctx.fillText("Cwm fjordbank glyphs vext quiz 😂", 4, 45);
+    ctx.font = "14px Arial";
+    ctx.fillText("koko", 2, 2);
   });
-  // Probe 2: emoji color-mix
-  probe(100, 100, (ctx) => {
+  probe("canvas_50_text", 50, 50, ctx => {
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "14px Arial";
+    ctx.fillText("koko", 2, 2);
+  });
+  probe("canvas_50_emoji", 50, 50, ctx => {
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "14px Arial";
+    ctx.fillText("😀", 2, 2);
+  });
+  probe("canvas_75_data", 75, 75, ctx => {
+    ctx.fillStyle = "#f60"; ctx.fillRect(0, 0, 75, 75);
+    ctx.fillStyle = "#069"; ctx.font = "14px Arial"; ctx.fillText("koko", 2, 18);
+  });
+  probe("canvas_75_paint", 75, 75, ctx => {
+    ctx.fillStyle = "rgba(102,204,0,0.7)"; ctx.fillRect(4, 4, 67, 67);
     ctx.globalCompositeOperation = "multiply";
-    ["#f2f","#0ff","#ff0"].forEach((c, i) => {
-      ctx.fillStyle = c; ctx.beginPath();
-      ctx.arc(40+i*15, 40+i*10, 30, 0, Math.PI*2); ctx.fill();
-    });
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#000"; ctx.font = "20px Arial";
-    ctx.fillText("🌈👾", 10, 90);
+    ctx.fillStyle = "#f2f"; ctx.beginPath(); ctx.arc(37, 37, 20, 0, Math.PI * 2); ctx.fill();
   });
-  // Probe 3: gradient + shadow
-  probe(220, 30, (ctx) => {
-    const g = ctx.createLinearGradient(0, 0, 220, 0);
-    g.addColorStop(0, "rgb(255,0,0)"); g.addColorStop(.5, "rgb(0,255,0)"); g.addColorStop(1, "rgb(0,0,255)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 220, 30);
-    ctx.shadowBlur = 4; ctx.shadowColor = "rgba(0,0,0,0.5)";
-    ctx.fillStyle = "#fff"; ctx.font = "bold 14px Georgia";
-    ctx.fillText("koko probe", 10, 20);
+  probe("canvas_75_paint_cpu", 75, 75, ctx => {
+    const gradient = ctx.createLinearGradient(0, 0, 75, 75);
+    gradient.addColorStop(0, "#f00"); gradient.addColorStop(1, "#00f");
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 75, 75);
   });
+  probe("canvas_mods_pixel_image", 40, 40, ctx => {
+    ctx.fillStyle = "#123456"; ctx.fillRect(0, 0, 40, 40);
+    ctx.fillStyle = "#abcdef"; ctx.fillRect(8, 8, 24, 24);
+  });
+  const lowEntropy = document.createElement("canvas");
+  lowEntropy.width = 2; lowEntropy.height = 2;
+  const lowCtx = lowEntropy.getContext("2d");
+  lowCtx.beginPath(); lowCtx.arc(1, 1, 1, 0, Math.PI * 2); lowCtx.fill();
+  results.canvas_2_low_entropy = Array.from(lowCtx.getImageData(0, 0, 2, 2).data);
   return results;
 })()`,
-
 audio: `(async () => {
   try {
     // Match the graph used by the browser fingerprint collector and by
@@ -748,7 +756,7 @@ async function main() {
   await run("plugins",          "navigator.plugins");
   await run("webgl1",           "WebGL 1.0");
   await run("webgl2",           "WebGL 2.0");
-  await run("canvas",           "canvas probes (3x)");
+  await run("canvas",           "profile canvas baselines");
   await run("audio",            "audio fingerprint");
   await run("fonts",            "font detection");
   await run("measureText",      "measureText baseline");
@@ -764,6 +772,21 @@ async function main() {
   await run("mediaDevices",     "media devices");
   await run("battery",          "battery");
   await run("bluetooth",        "bluetooth");
+
+  if (PROFILE_MODE === "profile") {
+    const ua = results.navigator?.userAgent || "";
+    const uaData = results.uaData;
+    if (!/Chrome\\//.test(ua) || !uaData || uaData.platform !== "macOS" ||
+        uaData.architecture !== "arm" || uaData.bitness !== "64") {
+      cdp.close();
+      throw new Error("Profile capture requires Google Chrome on macOS ARM64 (UA-CH platform=macOS, architecture=arm, bitness=64)");
+    }
+    if (PROFILE_ID === "chrome-stable-macos-arm64" &&
+        (process.platform !== "darwin" || process.arch !== "arm64")) {
+      cdp.close();
+      throw new Error("chrome-stable-macos-arm64 capture must run under native Apple Silicon Node.js");
+    }
+  }
 
   cdp.close();
 
@@ -789,7 +812,13 @@ async function main() {
   if (results.fonts)            writeAsset("fonts.json", results.fonts, true);
   if (results.measureText)      writeAsset("measuretext.json", results.measureText);
   if (results.voices)           writeAsset("voices.json", results.voices, true);
-  if (results.webgl1)           writeAsset("webgl-probe.json", results.webgl1, true);
+  if (results.webgl1) {
+    const parameters = {
+      ...(results.webgl1.parameters || {}),
+      ...(results.webgl2?.parameters || {}),
+    };
+    writeAsset("webgl-probe.json", { ...results.webgl1, parameters }, true);
+  }
   if (results.windowKeys)       writeAsset("window-keys.json", results.windowKeys, true);
   if (results.navigatorKeys)    writeAsset("navigator-keys.json", results.navigatorKeys, true);
   if (results.htmlElementKeys)  writeAsset("html-element-keys.json", results.htmlElementKeys, true);
@@ -817,6 +846,15 @@ async function main() {
     mode: PROFILE_MODE,
     capturedAt: new Date().toISOString(),
     capturedFrom: target.url,
+    capture: PROFILE_MODE === "profile" ? {
+      browser: "chrome",
+      channel: "stable",
+      platform: "macos",
+      architecture: "arm64",
+      browserVersion: results.uaData?.uaFullVersion || (results.navigator?.userAgent.match(/Chrome\\/([0-9.]+)/)?.[1] || ""),
+      capturedAt: new Date().toISOString(),
+      capturedFrom: target.url,
+    } : undefined,
 
     // Transport — derive from the captured UA and the targets shipped here.
     transport: {
@@ -891,6 +929,10 @@ async function main() {
     } : undefined,
 
     // Asset pointers
+    canvasProbe: results.canvas ? {
+      probesFile: assetRef["canvas-probe.json"],
+    } : undefined,
+
     audioProbe: results.audio ? {
       dataFile: assetRef["audio-probe.json"],
     } : undefined,
