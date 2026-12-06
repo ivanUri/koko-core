@@ -117,6 +117,22 @@ test "AssetCache: bounded cache returns caller-owned copies and records hits" {
     try std.testing.expectEqual(@as(usize, 1), snapshot_now.entries);
 }
 
+test "AssetCache: entry count remains bounded and evicts oldest entries" {
+    resetForTest();
+    defer resetForTest();
+
+    var index: usize = 0;
+    while (index < max_entries + 1) : (index += 1) {
+        const key = try std.fmt.allocPrint(std.testing.allocator, "asset-{d}", .{index});
+        defer std.testing.allocator.free(key);
+        put(key, "x");
+    }
+    const current = snapshot();
+    try std.testing.expectEqual(max_entries, current.entries);
+    try std.testing.expectEqual(@as(u64, 1), current.evictions);
+    try std.testing.expectEqual(max_entries, current.resident_bytes);
+}
+
 test "AssetCache: oversized assets are not retained" {
     resetForTest();
     defer resetForTest();
