@@ -4,7 +4,7 @@ import { createReadStream } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { KokoCoreAdapter, coreFetchBudget } from "../adapters/koko-core.mjs";
+import { KokoCoreAdapter, coreFetchBudget, hasHtmlEvidence } from "../adapters/koko-core.mjs";
 import { inspectDiagnostics, classifyCorpusRow, buildCorpus } from "../common/core-corpus.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -44,11 +44,11 @@ export function parseOptions(args) {
   if (!["warn","info","debug"].includes(options.logLevel)) throw new Error("Invalid --log-level");
   if (!["legacy","discovery","performance"].includes(options.lane)) throw new Error("Invalid --lane");
   if (options.lane !== "legacy") {
-    if (!explicit.has("--timeout-ms")) options.timeoutMs = 15000;
+    if (!explicit.has("--timeout-ms")) options.timeoutMs = 5000;
     // Diagnostic sampling retains its explicitly requested extended timeout.
     if (!options.sampleOnTimeout) options.hardDeadline = true;
     if (!explicit.has("--wait-ms")) options.waitMs = options.timeoutMs;
-    if (!explicit.has("--settle-ms")) options.settleMs = 500;
+    if (!explicit.has("--settle-ms")) options.settleMs = 0;
     if (!explicit.has("--log-level")) options.logLevel = "info";
     if (!explicit.has("--sample-ms")) options.sampleMs = 250;
     if (options.waitMs <= 0 || options.waitMs > options.timeoutMs) throw new Error("Lifecycle budget must be positive and <= timeout");
@@ -103,7 +103,8 @@ export function classifyDocument(state) {
 export function summarize(records) {
   const counts = {};
   for (const row of records) counts[row.status] = (counts[row.status] ?? 0) + 1;
-  return {total:records.length,documentCaptured:counts.DOCUMENT_CAPTURED ?? 0,byStatus:counts};
+  const htmlAvailable = records.filter(r=>r.htmlAvailable ?? (r.metrics?.htmlBytes > 0)).length;
+  return {total:records.length,documentCaptured:counts.DOCUMENT_CAPTURED ?? 0,htmlAvailable,noHtml:records.length-htmlAvailable,byStatus:counts};
 }
 
 export async function runSites(options, runtime, sites, emit) {
@@ -123,6 +124,7 @@ export async function runSites(options, runtime, sites, emit) {
         diagnostic = nav.diagnostic ?? "";
         html = state.html;
         row.status = classifyDocument(state);
+        row.htmlSource = "final-dom";
         row.title = state.title;
         row.stateSource = state.stateSource;
         row.httpStatus = nav.httpStatus ?? null;
@@ -139,13 +141,19 @@ export async function runSites(options, runtime, sites, emit) {
         row.signal = error?.signal ?? null;
         diagnostic = error?.diagnostic ?? "";
         html = error?.partialHtml ?? "";
-        row.metrics.htmlBytes = Buffer.byteLength(html);
+        Object.assign(row.metrics,error?.resourceMetrics ?? {},{htmlBytes:Buffer.byteLength(html)});
+        row.htmlSource = error?.htmlSource ?? (hasHtmlEvidence(html) ? "stdout" : null);
+        if (options.lane === "discovery" && hasHtmlEvidence(html) && ["TIMEOUT","INCOMPLETE_HTML","PROCESS_EXIT"].includes(row.status)) {
+          row.failureStatus = row.status;
+          row.status = "PARTIAL_HTML";
+        }
       } finally {
         try { await session?.close(); } catch (error) {
           row.cleanupError = String(error);
           row.status = "ERROR";
         }
       }
+      row.htmlAvailable = hasHtmlEvidence(html);
       row.wallMs = Math.round(performance.now() - started);
       // Log hints are not a complete JS exception census.
       row.diagnosticBytes = Buffer.byteLength(diagnostic);
@@ -176,9 +184,9 @@ async function main() {
   const runDir = await import("node:fs/promises").then(fs => fs.mkdtemp(join(options.output,"run-")));
   await mkdir(join(runDir,"logs"));
   if (options.saveHtml) await mkdir(join(runDir,"html"));
-  const metadata = {schemaVersion:2,mode:"direct-core",binarySha256,options,requested:sites.length,requestedAttempts:sites.length*options.repeat,
+  const metadata = {schemaVersion:3,mode:"direct-core",binarySha256,options,requested:sites.length,requestedAttempts:sites.length*options.repeat,
     startedAt:new Date().toISOString(),limitations:[
-      "Native fetch and serialized HTML, no CDP or Chromium.",
+      "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
       "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
       "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
       options.hardDeadline ? "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time." : "Adapter adds settle time and termination grace to the configured timeout.",
@@ -206,6 +214,7 @@ async function main() {
     ["compatibility-backlog.json",corpus.compatibilityBacklog],
     ["stability-corpus.json",corpus.stability],
     ["needs-verification.json",corpus.needsVerification],
+    ["no-html-corpus.json",[...new Map(records.filter(r=>!r.htmlAvailable).map(({id,url,category})=>[id,{id,url,category}])).values()]],
   ]) await writeFile(join(runDir,file),JSON.stringify(items,null,2)+"\n");
   await writeFile(join(runDir,"report.json"),JSON.stringify({...metadata,completedAt:new Date().toISOString(),summary,corpus,records},null,2)+"\n");
   console.log(JSON.stringify({...summary,performance:corpus.performance,groups:{
