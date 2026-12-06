@@ -110,13 +110,13 @@ fn fontFamilyMatchesArial(family: []const u8) bool {
 
 pub fn baselineDataUrl(frame: *Frame, probe: ProbeId) ?[]const u8 {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
+    if (profile.engine.provider(.canvas) != .profile_baseline) return null;
     return profile.canvas_probe_data_url_for(probe);
 }
 
 pub fn baselineImageData(frame: *Frame, probe: ProbeId) ?[]const u8 {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
+    if (profile.engine.provider(.canvas) != .profile_baseline) return null;
     return profile.canvas_image_data_for(probe);
 }
 
