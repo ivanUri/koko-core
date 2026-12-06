@@ -13,8 +13,6 @@ _x: f64,
 _y: f64,
 _width: f64,
 _height: f64,
-/// SVGRect / getBBox surfaces keep full f64 (CreepJS sums raw getter values).
-_skip_quantize: bool = false,
 
 pub fn init(x: f64, y: f64, width: f64, height: f64, frame: *Frame) !*DOMRectReadOnly {
     return frame._factory.create(DOMRectReadOnly{
@@ -33,57 +31,39 @@ const RectInit = struct { x: f64 = 0, y: f64 = 0, width: f64 = 0, height: f64 = 
 
 pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMRectReadOnly {
     const rect = rect_ orelse RectInit{};
-    const result = try init(rect.x, rect.y, rect.width, rect.height, frame);
-    result._skip_quantize = true;
-    return result;
+    return init(rect.x, rect.y, rect.width, rect.height, frame);
 }
 
 pub fn getX(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) return self._x;
-    return self.getLeft();
+    return self._x;
 }
 
 pub fn getY(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) return self._y;
-    return self.getTop();
+    return self._y;
 }
 
 pub fn getWidth(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) return self._width;
-    return DOMRect.quantizeCoord(self._width);
+    return self._width;
 }
 
 pub fn getHeight(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) return self._height;
-    return DOMRect.quantizeCoord(self._height);
+    return self._height;
 }
 
 pub fn getTop(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) {
-        if (self._height < 0) return self._y + self._height;
-        return self._y;
-    }
-    if (self._height < 0) return DOMRect.quantizeCoord(self._y + self._height);
-    return DOMRect.quantizeCoord(self._y);
+    return if (self._height < 0) self._y + self._height else self._y;
 }
 
 pub fn getLeft(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) {
-        if (self._width < 0) return self._x + self._width;
-        return self._x;
-    }
-    if (self._width < 0) return DOMRect.quantizeCoord(self._x + self._width);
-    return DOMRect.quantizeCoord(self._x);
+    return if (self._width < 0) self._x + self._width else self._x;
 }
 
 pub fn getRight(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) return if (self._width < 0) self._x else self._x + self._width;
-    return self.getLeft() + self.getWidth();
+    return if (self._width < 0) self._x else self._x + self._width;
 }
 
 pub fn getBottom(self: *const DOMRectReadOnly) f64 {
-    if (self._skip_quantize) return if (self._height < 0) self._y else self._y + self._height;
-    return self.getTop() + self.getHeight();
+    return if (self._height < 0) self._y else self._y + self._height;
 }
 
 pub const JsApi = struct {
