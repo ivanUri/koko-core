@@ -1539,10 +1539,14 @@ test "cdp.frame: anchor click sends Referer matching the originating page" {
     // the Referer for the queued navigation.
     {
         const f = bc.session.currentFrame() orelse unreachable;
-        var ls: js.Local.Scope = undefined;
-        f.js.localScope(&ls);
-        defer ls.deinit();
-        _ = try ls.local.exec("document.getElementById('link').click()", null);
+        {
+            var ls: js.Local.Scope = undefined;
+            f.js.localScope(&ls);
+            defer ls.deinit();
+            _ = try ls.local.exec("document.getElementById('link').click()", null);
+        }
+        // A root navigation may replace this realm. Release the Local Scope
+        // before pumping the runner so deferred commit can safely proceed.
         var runner = try bc.session.runner(.{});
         try runner.wait(.{ .ms = 2000 });
     }
