@@ -777,7 +777,7 @@ async function main() {
   if (PROFILE_MODE === "profile") {
     const ua = results.navigator?.userAgent || "";
     const uaData = results.uaData;
-    if (!/Chrome\\//.test(ua) || !uaData || uaData.platform !== "macOS" ||
+    if (!ua.includes("Chrome/") || !uaData || uaData.platform !== "macOS" ||
         uaData.architecture !== "arm" || uaData.bitness !== "64") {
       cdp.close();
       throw new Error("Profile capture requires Google Chrome on macOS ARM64 (UA-CH platform=macOS, architecture=arm, bitness=64)");
