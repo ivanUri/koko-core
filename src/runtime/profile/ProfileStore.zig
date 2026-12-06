@@ -570,6 +570,7 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
                 !std.mem.eql(u8, doc.userAgentData.architecture, "arm") or
                 !std.mem.eql(u8, doc.userAgentData.bitness, "64") or
                 !std.mem.eql(u8, doc.navigator.platform, "MacIntel") or
+                !std.mem.eql(u8, doc.personaId, "macos_arm64") or
                 std.mem.indexOf(u8, doc.navigator.userAgent, "Chrome/") == null)
             {
                 return error.InvalidCaptureMetadata;
@@ -1322,6 +1323,7 @@ fn buildAcceptLanguage(allocator: std.mem.Allocator, languages: []const []const 
 fn parsePersonaId(raw: []const u8, platform: []const u8) !Profile.PersonaId {
     if (raw.len > 0) {
         if (std.mem.eql(u8, raw, "macos_sonoma_intel")) return .macos_sonoma_intel;
+        if (std.mem.eql(u8, raw, "macos_arm64")) return .macos_arm64;
         if (std.mem.eql(u8, raw, "windows_11_intel")) return .windows_11_intel;
         if (std.mem.eql(u8, raw, "macos_catalina_intel")) return .macos_catalina_intel;
     }
