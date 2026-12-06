@@ -40,6 +40,8 @@ if (!profile) process.exit(1);
 
 if (profile.id !== "chrome-stable-macos-arm64") fail("Unexpected profile id");
 if (profile.mode !== "profile") fail("mode must be profile");
+if (profile.browserFamily !== "chrome") fail("browserFamily must be chrome");
+if (profile.personaId !== "macos_arm64") fail("personaId must be macos_arm64");
 
 const capture = profile.capture;
 if (!capture) {
