@@ -263,6 +263,28 @@ webgl1: `(() => {
       } catch {}
     }
   }
+  const parameters = {
+    VERSION: g(gl.VERSION), VENDOR: g(gl.VENDOR), RENDERER: g(gl.RENDERER),
+    SHADING_LANGUAGE_VERSION: g(gl.SHADING_LANGUAGE_VERSION),
+    UNMASKED_VENDOR_WEBGL: dbg ? g(dbg.UNMASKED_VENDOR_WEBGL) : null,
+    UNMASKED_RENDERER_WEBGL: dbg ? g(dbg.UNMASKED_RENDERER_WEBGL) : null,
+    MAX_TEXTURE_SIZE: g(gl.MAX_TEXTURE_SIZE),
+    MAX_CUBE_MAP_TEXTURE_SIZE: g(gl.MAX_CUBE_MAP_TEXTURE_SIZE),
+    MAX_RENDERBUFFER_SIZE: g(gl.MAX_RENDERBUFFER_SIZE),
+    MAX_VERTEX_ATTRIBS: g(gl.MAX_VERTEX_ATTRIBS),
+    MAX_VERTEX_UNIFORM_VECTORS: g(gl.MAX_VERTEX_UNIFORM_VECTORS),
+    MAX_VARYING_VECTORS: g(gl.MAX_VARYING_VECTORS),
+    MAX_COMBINED_TEXTURE_IMAGE_UNITS: g(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS),
+    MAX_VERTEX_TEXTURE_IMAGE_UNITS: g(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS),
+    MAX_TEXTURE_IMAGE_UNITS: g(gl.MAX_TEXTURE_IMAGE_UNITS),
+    MAX_FRAGMENT_UNIFORM_VECTORS: g(gl.MAX_FRAGMENT_UNIFORM_VECTORS),
+    MAX_DRAW_BUFFERS_WEBGL: dbo ? g(dbo.MAX_DRAW_BUFFERS_WEBGL) : null,
+    MAX_TEXTURE_MAX_ANISOTROPY_EXT: ani ? g(ani.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : null,
+    MAX_VIEWPORT_DIMS: Array.from(g(gl.MAX_VIEWPORT_DIMS) || []),
+    ALIASED_LINE_WIDTH_RANGE: Array.from(g(gl.ALIASED_LINE_WIDTH_RANGE) || []),
+    ALIASED_POINT_SIZE_RANGE: Array.from(g(gl.ALIASED_POINT_SIZE_RANGE) || []),
+  };
+  for (const key of Object.keys(parameters)) if (parameters[key] == null) delete parameters[key];
   return {
     version: g(gl.VERSION), vendor: g(gl.VENDOR), renderer: g(gl.RENDERER),
     shadingLanguageVersion: g(gl.SHADING_LANGUAGE_VERSION),
@@ -285,15 +307,22 @@ webgl1: `(() => {
     aliasedPointSizeRange: Array.from(g(gl.ALIASED_POINT_SIZE_RANGE) || []),
     extensions: exts,
     shaderPrecision: prec,
+    parameters,
   };
 })()`,
-
 webgl2: `(() => {
   const c = document.createElement("canvas");
   const gl = c.getContext("webgl2");
   if (!gl) return null;
   const dbg = gl.getExtension("WEBGL_debug_renderer_info");
   const g = (e) => { try { return gl.getParameter(e); } catch { return null; } };
+  const parameters = {
+    MAX_COLOR_ATTACHMENTS: g(gl.MAX_COLOR_ATTACHMENTS),
+    MAX_DRAW_BUFFERS: g(gl.MAX_DRAW_BUFFERS),
+    MAX_SAMPLES: g(gl.MAX_SAMPLES),
+    MAX_3D_TEXTURE_SIZE: g(gl.MAX_3D_TEXTURE_SIZE),
+    MAX_ARRAY_TEXTURE_LAYERS: g(gl.MAX_ARRAY_TEXTURE_LAYERS),
+  };
   return {
     version: g(gl.VERSION), vendor: g(gl.VENDOR), renderer: g(gl.RENDERER),
     unmaskedVendor: dbg ? g(dbg.UNMASKED_VENDOR_WEBGL) : null,
@@ -307,9 +336,9 @@ webgl2: `(() => {
     maxVertexUniformVectors: g(gl.MAX_VERTEX_UNIFORM_VECTORS),
     maxFragmentUniformVectors: g(gl.MAX_FRAGMENT_UNIFORM_VECTORS),
     extensions: gl.getSupportedExtensions() || [],
+    parameters,
   };
 })()`,
-
 canvas: `(() => {
   const results = [];
   function probe(w, h, fn) {
