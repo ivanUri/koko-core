@@ -23,7 +23,8 @@ function matchCount(html, pattern) {
 }
 
 export function hasHtmlEvidence(html) {
-  return typeof html === "string" && /<(?:!doctype\s+html\b|html\b|head\b|body\b|title\b|main\b|article\b|div\b|p\b|section\b|h[1-6]\b|a\s|script\b|meta\b|link\b|img\b|table\b|form\b)/i.test(html);
+  // Doctype and injected <base> alone are not website HTML evidence.
+  return typeof html === "string" && /<(?:html\b|head\b|body\b|title\b|main\b|article\b|div\b|p\b|section\b|h[1-6]\b|a\s|script\b|meta\b|link\b|img\b|table\b|form\b)/i.test(html.replace(/<!--[\s\S]*?-->/g, ""));
 }
 
 export function chooseHtmlEvidence(stdout, dom, response) {
