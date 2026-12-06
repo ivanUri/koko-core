@@ -1,0 +1,72 @@
+[
+  {
+    "id": "google",
+    "url": "https://www.google.com/search?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "ebay",
+    "url": "https://www.ebay.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "dantri",
+    "url": "https://dantri.com.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "stackoverflow",
+    "url": "https://stackoverflow.com/questions",
+    "category": "community"
+  },
+  {
+    "id": "etsy",
+    "url": "https://www.etsy.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "stackexchange",
+    "url": "https://stackexchange.com/",
+    "category": "community"
+  },
+  {
+    "id": "pypi",
+    "url": "https://pypi.org/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "producthunt",
+    "url": "https://www.producthunt.com/",
+    "category": "community"
+  },
+  {
+    "id": "canva",
+    "url": "https://www.canva.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "unsplash",
+    "url": "https://unsplash.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "shopee-vn",
+    "url": "https://shopee.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "target",
+    "url": "https://www.target.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "ars-technica",
+    "url": "https://arstechnica.com/",
+    "category": "news"
+  },
+  {
+    "id": "mastodon",
+    "url": "https://mastodon.social/explore",
+    "category": "community"
+  }
+]

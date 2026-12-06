@@ -1,0 +1,88 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-50gxHF/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+37ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-50gxHF/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+83ms]
+      url = https://github.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+443ms]
+      src = https://github.com/
+      kind = importmap
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+822ms]
+      src = https://github.githubassets.com/assets/high-contrast-cookie-ac9cacfb77ba97f4.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1224ms]
+      src = https://github.githubassets.com/assets/core-a3ad6a92e74b0b61.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1276ms]
+      name = tool-tip
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1278ms]
+      name = relative-time
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1318ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1318ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1344ms]
+      source = whenDefined
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4049ms]

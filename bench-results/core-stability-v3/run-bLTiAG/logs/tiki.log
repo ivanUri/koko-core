@@ -1,0 +1,306 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jUhaap/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+37ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jUhaap/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+109ms]
+      url = https://tiki.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+223ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+231ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+232ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+232ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+232ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+437ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/fa5f8105-443414f90607ce97.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+437ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/94960-901e256a733f5667.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+438ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/72401-661a5bc6af496c7e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+438ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41956-7d25511d16e615f2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+438ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.HeaderRevamp.84653c989d0167d0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.UniversalFreeShipPlus.e8bbdbabe36252db.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.BannersCarousel.ad2bebe30984bb06.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.QuickLinks.15c0c50bb9191840.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.PopularCategory.48070ef4dadec752.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+440ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10688-8dc4e08efcb483f0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+440ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.Footer.b95ff5da20c8c04a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+565ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/webpack-fc376ee1e83f5552.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+566ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+568ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+592ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-a3dd8f7ce84bb1f2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+675ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/e5908a55-b3ca732fa51a1559.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+675ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+676ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/54870-cb7a24586964e62d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+676ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10086-7966fee17a93198c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+676ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41905-98528449d453b5b4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+676ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/47643-abaedddaa2a1ad8d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+678ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+678ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/64433-18fe8a62b354943d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+678ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/HomepageRevamp-4a82825af3ff9e48.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3792ms]
+      0 = 
+  arg(1): Error (string)
+  arg(2): DMCA Badge update url failed (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3792ms]
+      0 = 
+  arg(1): FCI Footer mounted (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3807ms]
+      0 = 
+  arg(1): k8s-fci (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+3830ms]
+      0 = 
+  arg(1): TypeError: t.drawImage is not a function
+ stack: 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js>
+        du:1
+        a.componentDidCatch.t.callback:1
+        Ua:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+3831ms]
+      text = arg(1): 
+  name: TypeError (string)
+  message: t.drawImage is not a function (string)
+  stack:
+    TypeError: t.drawImage is not a function
+        at https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js:1:15116
+        at ri (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:93735)
+        at Ss (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:113962)
+        at is (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:106219)
+        at jl (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:46918)
+        at https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:112758
+        at ws (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:112763)
+        at ls (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:105221)
+        at S (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:138470)
+        at MessagePort.T (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:139004)
+
+  json: {}
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+3831ms]
+      0 = 
+  arg(1): TypeError: t.drawImage is not a function
+ stack: 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js>
+        ee:1
+        fn:1
+        value:1
+        a.componentDidCatch.t.callback:1
+        Ua:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+3831ms]
+      text = arg(1): 
+  name: TypeError (string)
+  message: t.drawImage is not a function (string)
+  stack:
+    TypeError: t.drawImage is not a function
+        at https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js:1:15116
+        at ri (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:93735)
+        at Ss (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:113962)
+        at is (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:106219)
+        at jl (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:46918)
+        at https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:112758
+        at ws (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:112763)
+        at ls (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:105221)
+        at S (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:138470)
+        at MessagePort.T (https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js:1:139004)
+
+  json: {}
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+3831ms]
+      0 = 
+  arg(1): A client-side exception has occurred, see here for more info: https://nextjs.org/docs/messages/client-side-exception-occurred (string)
+ stack: 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js>
+        ee:1
+        fn:1
+        value:1
+        a.componentDidCatch.t.callback:1
+        Ua:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+3831ms]
+      text = arg(1): A client-side exception has occurred, see here for more info: https://nextjs.org/docs/messages/client-side-exception-occurred (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3837ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/0wDVHvAcR8DjPvMkeStej/_buildManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3838ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/0wDVHvAcR8DjPvMkeStej/_ssgManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3839ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+Segmentation fault at address 0xaaaaaaaaaaaaaad2
+Cannot print stack trace: stack tracing is disabled

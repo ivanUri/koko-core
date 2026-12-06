@@ -1,0 +1,192 @@
+[
+  {
+    "id": "notion",
+    "url": "https://www.notion.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "react",
+    "url": "https://react.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "youtube",
+    "url": "https://www.youtube.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "github",
+    "url": "https://github.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "python",
+    "url": "https://docs.python.org/3/",
+    "category": "documentation"
+  },
+  {
+    "id": "reddit",
+    "url": "https://www.reddit.com/",
+    "category": "community"
+  },
+  {
+    "id": "bing",
+    "url": "https://www.bing.com/search?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "cnn",
+    "url": "https://edition.cnn.com/",
+    "category": "news"
+  },
+  {
+    "id": "walmart",
+    "url": "https://www.walmart.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "trello",
+    "url": "https://trello.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "duckduckgo",
+    "url": "https://duckduckgo.com/?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "tuoi-tre",
+    "url": "https://tuoitre.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "bitbucket",
+    "url": "https://bitbucket.org/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "guardian",
+    "url": "https://www.theguardian.com/international",
+    "category": "news"
+  },
+  {
+    "id": "zig",
+    "url": "https://ziglang.org/documentation/master/",
+    "category": "documentation"
+  },
+  {
+    "id": "aliexpress",
+    "url": "https://www.aliexpress.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "devto",
+    "url": "https://dev.to/",
+    "category": "community"
+  },
+  {
+    "id": "slack",
+    "url": "https://slack.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "twitch",
+    "url": "https://www.twitch.tv/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "vietnamnet",
+    "url": "https://vietnamnet.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "aljazeera",
+    "url": "https://www.aljazeera.com/",
+    "category": "news"
+  },
+  {
+    "id": "ikea",
+    "url": "https://www.ikea.com/us/en/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "openstreetmap",
+    "url": "https://www.openstreetmap.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "tiki",
+    "url": "https://tiki.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "apnews",
+    "url": "https://apnews.com/",
+    "category": "news"
+  },
+  {
+    "id": "our-world-in-data",
+    "url": "https://ourworldindata.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "huggingface",
+    "url": "https://huggingface.co/models",
+    "category": "developer-platform"
+  },
+  {
+    "id": "techcrunch",
+    "url": "https://techcrunch.com/",
+    "category": "news"
+  },
+  {
+    "id": "miro",
+    "url": "https://miro.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "pexels",
+    "url": "https://www.pexels.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "codepen",
+    "url": "https://codepen.io/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "kubernetes",
+    "url": "https://kubernetes.io/docs/home/",
+    "category": "documentation"
+  },
+  {
+    "id": "fptshop",
+    "url": "https://fptshop.com.vn/",
+    "category": "vietnam"
+  },
+  {
+    "id": "the-verge",
+    "url": "https://www.theverge.com/",
+    "category": "news"
+  },
+  {
+    "id": "nike",
+    "url": "https://www.nike.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "excalidraw",
+    "url": "https://excalidraw.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "lit",
+    "url": "https://lit.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "bandcamp",
+    "url": "https://bandcamp.com/",
+    "category": "media-entertainment"
+  }
+]

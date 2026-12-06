@@ -1,0 +1,196 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-ZtHXKF/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+38ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-ZtHXKF/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+83ms]
+      url = https://slack.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+932ms]
+      src = https://a.slack-edge.com/bv1-13-br/manifest.a0960cfc24e86a56.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+934ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+934ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+935ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+935ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+935ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1071ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1073ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1073ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1139ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/3bcd90cf-1e32-46d7-adbd-634f66b65b7d/3bcd90cf-1e32-46d7-adbd-634f66b65b7d.json
+      status = 200
+      len = 8577
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1404ms]
+      source = xhr
+      url = https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+      status = 200
+      len = 66
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1630ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1800ms]
+      src = https://d34u8crftukxnk.cloudfront.net/snippets/11179690159.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1860ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1863ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1891ms]
+      src = https://a.slack-edge.com/bv1-13-br/rollup-marketing.f7264703e8624881.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1927ms]
+      0 = 
+  arg(1): JQMIGRATE: Migrate is installed with logging active, version 3.4.0 (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1967ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-core.c2561952165282f2.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2000ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-index.f08670de5e42cd6e.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2026ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-index-revamped-25.839e071ced08453c.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2040ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-autoscroll-asset-text-carousel.32e25de5764abcdd.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2055ms]
+      src = https://a.slack-edge.com/bv1-13-br/swiper.40ccad387ff058df.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2066ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-component-dynamic-headline.2f7b0e9f0f4f2349.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2076ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-video-control.8862778c61d55bb4.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2088ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-component-content-switcher.694349bd9d1b0c70.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2099ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-sticky-toc.dd7347c16bce07af.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2109ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-customer-videos.ccaabc979a83266f.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2118ms]
+      src = https://a.slack-edge.com/bv1-13-br/expanded-marketing-page-footer.6331f019b3210fc8.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2131ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-yext-search.9471614218f68606.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2148ms]
+      src = https://a.slack-edge.com/bv1-13-br/expanded-marketing-page-navigation.0eeb595395d43017.marketing.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2149ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2149ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2149ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2159ms]
+      src = https://cdn.cookielaw.org/scripttemplates/202604.2.0/otBannerSdk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4050ms]
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4077ms]
+      message = null
+      filename = https://slack.com/
+      line_number = 0
+      column_number = 0

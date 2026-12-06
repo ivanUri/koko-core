@@ -1,0 +1,199 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-om7OVr/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+37ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-om7OVr/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+83ms]
+      url = https://shopee.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+437ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+438ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+441ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+441ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+442ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+442ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+443ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+443ms]
+      src = https://shopee.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+609ms]
+      src = https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/webpack-runtime.786917bd761c51c1.2023.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+645ms]
+      src = https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/entry-modules.20d25f0c2e3a356f.2023.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+671ms]
+      src = https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/bundle.ba53d9e29111fb27.2023.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+725ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__pc-page-configuration-context/0.0.0-snapshot-20260806084915.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+756ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__web_enhance_sap/2.62.39-r.4s0s0k2l3f.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+814ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 26
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+818ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__tracking-hoc/6.6.3.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+819ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/react-router/5.3.4.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+827ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/react/19.2.1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+829ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/redux/3.7.2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+830ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/react-dom/19.2.1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+867ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/react-router-dom/5.3.4.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+867ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/react-redux/7.2.9.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+871ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__ccms-react/0.3.5.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+873ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/history/4.10.1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+877ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/react-helmet-async/1.0.10--shopee.8.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+879ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__domain/3.7.0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+880ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/tanstack__react-query/4.36.1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+886ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__language/3.9.0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+886ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__settings/4.2.0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+887ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee__web-bridge-sdk/1.18.0-1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+889ms]
+      src = https://deo.shopeemobile.com/shopee/modules-federation/live/0/shopee_common__currency/4.8.0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+891ms]
+      src = https://deo.shopeemobile.com/shopee/shopee-pcmall-live-sg/assets/3920.11d87de60bfad4fd.2023.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+993ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+993ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+993ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false

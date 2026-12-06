@@ -1,0 +1,145 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-gpJmSj/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+39ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-gpJmSj/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+85ms]
+      url = https://www.aliexpress.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1915ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1916ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1916ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1917ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1918ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1923ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2415ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/global/0.0.3/index.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2593ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.455/pc/index.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2604ms]
+      0 = 
+  arg(1): [pixel-tracker]: init (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3058ms]
+      src = https://assets.alicdn.com/g/lzd_sec/LWSC-G/index.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3060ms]
+      0 = 
+  arg(1): Setting secure=true because sameSite=None requires secure cookies (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3062ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3138ms]
+      src = https://assets.aliexpress-media.com/g/code/npm/@alife/nano-cross-page-loader/0.0.53/_cross_page_loader_.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3142ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3142ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3143ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3143ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3143ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3195ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/page-header-ui/0.0.96/js/index.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3276ms]
+      src = https://assets.aliexpress-media.com/g/ae-dida/home-pc/0.0.166/index.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4050ms]
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+4287ms]
+      outcome = terminated
+      until = domcontentloaded
+
+[0;33mWARN[0m  app : fetch stage failed . . . . . . . . . . . . . . .  [0m[+4287ms]
+      stage = document_wait
+      elapsed_ms = 4201
+      wait_ms = 3500
+
+[0;35mFATAL app : fetch error . . . . . . . . . . . . . . . . . . . [0m[+4287ms]
+      err = HostTerminationRequested
+      url = https://www.aliexpress.com/

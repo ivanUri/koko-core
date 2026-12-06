@@ -1,0 +1,62 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-TWqyy7/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+38ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-TWqyy7/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+84ms]
+      url = https://www.etsy.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  frame : navigate non-2xx document . . . . . . . . . . . [0m[+311ms]
+      url = https://www.etsy.com/
+      status = 403
+      type = root
+      content_type = text/html;charset=utf-8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+312ms]
+      src = https://www.etsy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+393ms]
+      src = https://ct.captcha-delivery.com/i.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://geo.captcha-delivery.com/interstitial/?initialCid=AHrlqAAAAAMArR38h7u5kD0AdGAsBQ%3D%3D&hash=D013AA612AB2224D03B2318D0F5B19&cid=cxpDuzQfwk1CcTZYj155iYIlORu~BSt0JQUIUz4JrmasSq_ISI75iFKN5zMTrKj9Kh_p8H7Vmfl_YH776G2TW1DBdF2yY9WgHNVp_EUd00lxRynmBrE_w54y~DIooMoM&referer=https%3A%2F%2Fwww.etsy.com%2F&s=45225&e=bca4c68f80d409c159336837a2d48398d6a55e7d42498047278451c61ff4c8f9e7fd9cdfca5c7c62d1e06baf6ae8c96a&b=1593320&dm=cd
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 3
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+422ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+422ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+422ms]
+      status = access_denied
+      http_status = 403
+      recommendation = stop
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+422ms]
+      provider = datadome
+      iframe = true
+      script = true
+      navigation = true
+      blocking_confirmed = false

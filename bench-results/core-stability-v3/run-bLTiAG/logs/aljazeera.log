@@ -1,0 +1,337 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-cU18QP/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+42ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-cU18QP/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+92ms]
+      url = https://www.aljazeera.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+347ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+347ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+347ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+348ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+348ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+351ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+510ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+512ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+519ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+520ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+520ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://www.aljazeera.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+584ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/602a83e6-bfb3-414b-866b-461b4fa31165/602a83e6-bfb3-414b-866b-461b4fa31165.json
+      status = 200
+      len = 8486
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+659ms]
+      src = https://www.aljazeera.com/static/js/youtube-libs~7dbd8cdd.feb6ce31.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+706ms]
+      src = https://www.aljazeera.com/static/js/brightcove-libs~7dbd8cdd.3e74316b.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+759ms]
+      source = xhr
+      url = https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+      status = 200
+      len = 66
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+787ms]
+      src = https://www.aljazeera.com/static/js/amplitude-libs~011b9863.4c3478eb.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+851ms]
+      src = https://www.aljazeera.com/static/js/firebase-packages~7dbd8cdd.785e9d13.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+957ms]
+      src = https://www.aljazeera.com/static/js/react-core~7dbd8cdd.4a563648.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1015ms]
+      src = https://www.aljazeera.com/static/js/graphql-core~7dbd8cdd.de803874.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1068ms]
+      src = https://www.aljazeera.com/static/js/vendor~main~7dbd8cdd.9da148f3.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1117ms]
+      src = https://www.aljazeera.com/static/js/vendor~main~e5e84d97.e667d0d1.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1167ms]
+      src = https://www.aljazeera.com/static/js/vendor~main~d08ff9cb.92446487.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1226ms]
+      src = https://www.aljazeera.com/static/js/component~main~748942c6.c5d8f246.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1330ms]
+      src = https://www.aljazeera.com/static/js/component~main~b07b7304.dd45bdde.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1401ms]
+      src = https://www.aljazeera.com/static/js/component~main~6e6dca10.1c3281ad.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1459ms]
+      src = https://www.aljazeera.com/static/js/component~main~d92ce3db.ea6fe098.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1509ms]
+      src = https://www.aljazeera.com/static/js/main.18905544.r2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1578ms]
+      src = https://www.aljazeera.com/thirdparty/ampli.v10.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1579ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~41c72a2c.113667aa.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1581ms]
+      src = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-blo~5f903362.cd4d3a31.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1583ms]
+      src = https://static.chartbeat.com/js/chartbeat.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4055ms]
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://static.chartbeat.com/js/chartbeat.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/featured-gallery-inner~components/vertical-video-experien~7e2f9923.87c45a2f.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/featured-gallery-inner~components/vertical-video-experien~7e2f9923.87c45a2f.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~06be7c11.6f805368.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~06be7c11.6f805368.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~493df0b3.eeea0ba4.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~493df0b3.eeea0ba4.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~6e6dca10.a4153960.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~6e6dca10.a4153960.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.googletagmanager.com/gtag/js?id=G-XN9JB9Q0M1
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.googletagmanager.com/gtag/js?id=G-XN9JB9Q0M1
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://cdn.cookielaw.org/scripttemplates/202601.2.0/otBannerSdk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://cdn.cookielaw.org/scripttemplates/202601.2.0/otBannerSdk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-blo~5f903362.cd4d3a31.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-blo~5f903362.cd4d3a31.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4116ms]
+      src = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/featured-gallery-inner~components/vertical-video-experien~7e2f9923.87c45a2f.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      url = https://www.aljazeera.com/static/js/vendor~aje/containers/home-page~components/featured-gallery-inner~components/vertical-video-experien~7e2f9923.87c45a2f.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4117ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~41c72a2c.113667aa.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4117ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~41c72a2c.113667aa.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4117ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~06be7c11.6f805368.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4117ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~components/video-article/videoPageDispatcher~containers/amp-live-~06be7c11.6f805368.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4117ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~493df0b3.eeea0ba4.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4117ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~493df0b3.eeea0ba4.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4117ms]
+      src = https://www.aljazeera.com/static/js/component~aje/containers/home-page~6e6dca10.a4153960.r2.chunk.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4117ms]
+      url = https://www.aljazeera.com/static/js/component~aje/containers/home-page~6e6dca10.a4153960.r2.chunk.js
+      err = ExecutionTerminated
+      cacheable = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+4117ms]
+      outcome = budget_exhausted
+      until = domcontentloaded
+
+[0;33mWARN[0m  app : fetch stage failed . . . . . . . . . . . . . . .  [0m[+4117ms]
+      stage = document_wait
+      elapsed_ms = 4024
+      wait_ms = 3500
+
+[0;35mFATAL app : fetch error . . . . . . . . . . . . . . . . . . . [0m[+4117ms]
+      err = HostTerminationRequested
+      url = https://www.aljazeera.com/
+
+[0;35mFATAL app : exit . . . . . . . . . . . . . . . . . . . . . .  [0m[+4127ms]
+      err = HostTerminationRequested

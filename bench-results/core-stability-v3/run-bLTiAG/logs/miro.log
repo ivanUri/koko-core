@@ -1,0 +1,402 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-JxtMVt/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-JxtMVt/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+81ms]
+      url = https://miro.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+591ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+592ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+595ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+595ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+596ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+662ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 9
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+689ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 11
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+717ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 13
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+745ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 15
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+759ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+760ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+760ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+760ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+761ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+762ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2000ms]
+      src = https://mirostatic.com/website/services-provider-scripts/optanonWrapper.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2189ms]
+      src = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2195ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2216ms]
+      source = Animation.getReady
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2234ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2234ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2234ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2234ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2234ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2234ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2235ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2235ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2236ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2236ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2236ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2236ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2311ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/4133a0ef-6999-461d-909d-24f2b05bbc15.json
+      status = 200
+      len = 5448
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2413ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.QJYo_bGX1zc.es5.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywHvfvGCqUKOgQYYrYSnkcl32rvCug/m=root,base
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2530ms]
+      source = xhr
+      url = https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+      status = 200
+      len = 66
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2583ms]
+      src = https://www.youtube.com/s/player/05692067/player_embed_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2695ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2701ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2701ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2702ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2702ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2702ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2702ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2791ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2791ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2792ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2792ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2792ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2792ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2792ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2792ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2793ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.QJYo_bGX1zc.es5.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywHvfvGCqUKOgQYYrYSnkcl32rvCug/m=root,base
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2800ms]
+      src = https://www.youtube.com/s/player/05692067/player_embed_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2807ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2809ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2809ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2810ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2810ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2810ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2810ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2906ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2906ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2907ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2907ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2907ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2907ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2908ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2908ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2908ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.QJYo_bGX1zc.es5.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywHvfvGCqUKOgQYYrYSnkcl32rvCug/m=root,base
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3028ms]
+      src = https://www.youtube.com/s/player/05692067/player_embed.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3125ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3128ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3128ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3129ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.QJYo_bGX1zc.es5.O/ck=ytembeds.base.fiA0nhSxAw8.L.X.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywFbsJEGRin63osntbNp9iprZRz6hw/m=r78Drb
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4045ms]

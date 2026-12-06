@@ -1,0 +1,212 @@
+[
+  {
+    "id": "mdn",
+    "url": "https://developer.mozilla.org/en-US/",
+    "category": "documentation"
+  },
+  {
+    "id": "bbc",
+    "url": "https://www.bbc.com/news",
+    "category": "news"
+  },
+  {
+    "id": "amazon",
+    "url": "https://www.amazon.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "hacker-news",
+    "url": "https://news.ycombinator.com/",
+    "category": "community"
+  },
+  {
+    "id": "vnexpress",
+    "url": "https://vnexpress.net/",
+    "category": "vietnam"
+  },
+  {
+    "id": "reuters",
+    "url": "https://www.reuters.com/",
+    "category": "news"
+  },
+  {
+    "id": "figma",
+    "url": "https://www.figma.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "nextjs",
+    "url": "https://nextjs.org/docs",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "vimeo",
+    "url": "https://vimeo.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "gitlab",
+    "url": "https://gitlab.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "nodejs",
+    "url": "https://nodejs.org/en/learn",
+    "category": "documentation"
+  },
+  {
+    "id": "vue",
+    "url": "https://vuejs.org/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "spotify",
+    "url": "https://open.spotify.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "linear",
+    "url": "https://linear.app/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "angular",
+    "url": "https://angular.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Web_browser",
+    "category": "search-data"
+  },
+  {
+    "id": "soundcloud",
+    "url": "https://soundcloud.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "npm",
+    "url": "https://www.npmjs.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "svelte",
+    "url": "https://svelte.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "wikidata",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+    "category": "search-data"
+  },
+  {
+    "id": "go",
+    "url": "https://go.dev/doc/",
+    "category": "documentation"
+  },
+  {
+    "id": "lobsters",
+    "url": "https://lobste.rs/",
+    "category": "community"
+  },
+  {
+    "id": "airtable",
+    "url": "https://www.airtable.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "nuxt",
+    "url": "https://nuxt.com/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "crates",
+    "url": "https://crates.io/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "postgresql",
+    "url": "https://www.postgresql.org/docs/current/",
+    "category": "documentation"
+  },
+  {
+    "id": "astro",
+    "url": "https://astro.build/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "sqlite",
+    "url": "https://sqlite.org/docs.html",
+    "category": "documentation"
+  },
+  {
+    "id": "medium",
+    "url": "https://medium.com/",
+    "category": "community"
+  },
+  {
+    "id": "vite",
+    "url": "https://vite.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "worldbank",
+    "url": "https://data.worldbank.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "thegioididong",
+    "url": "https://www.thegioididong.com/",
+    "category": "vietnam"
+  },
+  {
+    "id": "shopify",
+    "url": "https://www.shopify.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "dropbox",
+    "url": "https://www.dropbox.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "tailwind",
+    "url": "https://tailwindcss.com/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "arxiv",
+    "url": "https://arxiv.org/list/cs.AI/recent",
+    "category": "search-data"
+  },
+  {
+    "id": "giphy",
+    "url": "https://giphy.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "stackblitz",
+    "url": "https://stackblitz.com/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "docker",
+    "url": "https://docs.docker.com/",
+    "category": "documentation"
+  },
+  {
+    "id": "bluesky",
+    "url": "https://bsky.app/",
+    "category": "community"
+  },
+  {
+    "id": "internet-archive",
+    "url": "https://archive.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "dienmayxanh",
+    "url": "https://www.dienmayxanh.com/",
+    "category": "vietnam"
+  }
+]
