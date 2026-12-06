@@ -27,7 +27,7 @@ const arg_match_eps: f64 = 1e-12;
 
 pub fn installOnContext(context: *js.Context, frame: *Frame) void {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return;
+    if (profile.engine.provider(.maths) != .profile_baseline) return;
     const entries = profile.maths_baseline;
     if (entries.len == 0) return;
 

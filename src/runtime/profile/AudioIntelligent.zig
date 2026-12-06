@@ -61,7 +61,7 @@ pub const Baseline = struct {
 
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
+    if (profile.engine.provider(.audio) != .profile_baseline) return null;
     const samples = profile.audio_probe_samples orelse return null;
     const freq = profile.audio_probe_freq orelse return null;
     if (samples.len == 0 or freq.len == 0) return null;

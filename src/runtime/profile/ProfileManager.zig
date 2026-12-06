@@ -1,4 +1,5 @@
 const std = @import("std");
+const builtin = @import("builtin");
 const runtime_io = @import("../../support/io.zig");
 const ProfilePaths = @import("ProfilePaths.zig");
 const FingerprintStore = @import("FingerprintStore.zig");
@@ -21,7 +22,12 @@ pub const ProfileEntry = struct {
 };
 
 pub fn defaultFingerprintForName(name: []const u8) []const u8 {
-    if (std.mem.eql(u8, name, ProfilePaths.default_profile_name)) return "koko";
+    if (std.mem.eql(u8, name, ProfilePaths.default_profile_name)) {
+        if (builtin.os.tag == .macos and builtin.cpu.arch == .aarch64) {
+            return "chrome-stable-macos-arm64";
+        }
+        return "koko";
+    }
     return name;
 }
 
@@ -378,6 +384,10 @@ fn writePreferences(path: []const u8, prefs: ProfilePaths.Preferences) !void {
 const testing = @import("../../testing/testing.zig");
 
 test "ProfileManager: default fingerprint mapping" {
-    try testing.expectEqualStrings("koko", defaultFingerprintForName("Default"));
+    if (builtin.os.tag == .macos and builtin.cpu.arch == .aarch64) {
+        try testing.expectEqualStrings("chrome-stable-macos-arm64", defaultFingerprintForName("Default"));
+    } else {
+        try testing.expectEqualStrings("koko", defaultFingerprintForName("Default"));
+    }
     try testing.expectEqualStrings("chrome-macos-sonoma", defaultFingerprintForName("chrome-macos-sonoma"));
 }

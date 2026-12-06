@@ -14,7 +14,7 @@ pub const Baseline = struct {
 
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
+    if (profile.engine.provider(.webgl_read_pixels) != .profile_baseline) return null;
     const pixels = profile.webgl_probe_pixels orelse return null;
     if (pixels.len == 0) return null;
     return .{
@@ -50,7 +50,7 @@ fn canvasDimensions(ctx: *const WebGLRenderingContext) ?struct { width: u32, hei
 
 pub fn parameterValue(frame: *Frame, pname: u32) ?WebGLParameters.Value {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
+    if (profile.engine.provider(.webgl_identity) != .profile_baseline) return null;
     return WebGLParameters.get(&profile.webgl_probe_parameters, pname);
 }
 

@@ -30,21 +30,42 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
+const { spawnSync } = require("node:child_process");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
 const PROFILE_ID = process.argv[2] || "chrome-probe";
 const CDP_HTTP   = (process.argv[3] || "http://127.0.0.1:9222").replace(/\/+$/, "");
-const CAPTURE_URL = process.argv[4] || "https://tls.peet.ws/";
 const PROFILE_MODE = process.argv[5] || "antidetect";
+const CAPTURE_URL = process.argv[4] || (PROFILE_MODE === "profile"
+  ? "https://demo.fingerprint.com/playground"
+  : "https://tls.peet.ws/");
 const KOKO_ROOT = path.resolve(__dirname, "..");
 const FINAL_DIR  = path.join(KOKO_ROOT, "browser", "fingerprints", PROFILE_ID);
 const OUT_DIR    = `${FINAL_DIR}.staging-${process.pid}`;
 const ASSETS_DIR = path.join(OUT_DIR, "assets");
 
-if (PROFILE_MODE !== "antidetect" && PROFILE_MODE !== "native") {
-  throw new Error(`Unsupported capture mode: ${PROFILE_MODE} (expected antidetect or native)`);
+if (!["antidetect", "native", "profile"].includes(PROFILE_MODE)) {
+  throw new Error(`Unsupported capture mode: ${PROFILE_MODE} (expected antidetect, native or profile)`);
 }
+if (PROFILE_ID === "chrome-stable-macos-arm64" && (PROFILE_MODE !== "profile" || process.platform !== "darwin" || process.arch !== "arm64")) {
+  throw new Error("chrome-stable-macos-arm64 must be captured in profile mode on macOS ARM64");
+}
+
+function verifyChromeStableBundle() {
+  if (PROFILE_ID !== "chrome-stable-macos-arm64") return null;
+  const app = process.env.KOKO_CHROME_APP || "/Applications/Google Chrome.app";
+  const info = spawnSync("defaults", ["read", path.join(app, "Contents", "Info"), "CFBundleIdentifier"], { encoding: "utf8" });
+  if (info.status !== 0 || info.stdout.trim() !== "com.google.Chrome") {
+    throw new Error("Expected the official Google Chrome Stable app bundle (com.google.Chrome). Set KOKO_CHROME_APP if installed elsewhere.");
+  }
+  const version = spawnSync(path.join(app, "Contents", "MacOS", "Google Chrome"), ["--version"], { encoding: "utf8" });
+  if (version.status !== 0) throw new Error("Could not read the installed Google Chrome Stable version.");
+  const match = version.stdout.match(/Google Chrome (\\d+\\.\\d+\\.\\d+\\.\\d+)/);
+  if (!match) throw new Error("Could not parse Google Chrome Stable version: " + version.stdout.trim());
+  return match[1];
+}
+const installedChromeVersion = verifyChromeStableBundle();
 
 // Keep the captured browser version in the identity surfaces, but map the
 // network transport to a curl-impersonate target that this checkout actually
@@ -258,6 +279,28 @@ webgl1: `(() => {
       } catch {}
     }
   }
+  const parameters = {
+    VERSION: g(gl.VERSION), VENDOR: g(gl.VENDOR), RENDERER: g(gl.RENDERER),
+    SHADING_LANGUAGE_VERSION: g(gl.SHADING_LANGUAGE_VERSION),
+    UNMASKED_VENDOR_WEBGL: dbg ? g(dbg.UNMASKED_VENDOR_WEBGL) : null,
+    UNMASKED_RENDERER_WEBGL: dbg ? g(dbg.UNMASKED_RENDERER_WEBGL) : null,
+    MAX_TEXTURE_SIZE: g(gl.MAX_TEXTURE_SIZE),
+    MAX_CUBE_MAP_TEXTURE_SIZE: g(gl.MAX_CUBE_MAP_TEXTURE_SIZE),
+    MAX_RENDERBUFFER_SIZE: g(gl.MAX_RENDERBUFFER_SIZE),
+    MAX_VERTEX_ATTRIBS: g(gl.MAX_VERTEX_ATTRIBS),
+    MAX_VERTEX_UNIFORM_VECTORS: g(gl.MAX_VERTEX_UNIFORM_VECTORS),
+    MAX_VARYING_VECTORS: g(gl.MAX_VARYING_VECTORS),
+    MAX_COMBINED_TEXTURE_IMAGE_UNITS: g(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS),
+    MAX_VERTEX_TEXTURE_IMAGE_UNITS: g(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS),
+    MAX_TEXTURE_IMAGE_UNITS: g(gl.MAX_TEXTURE_IMAGE_UNITS),
+    MAX_FRAGMENT_UNIFORM_VECTORS: g(gl.MAX_FRAGMENT_UNIFORM_VECTORS),
+    MAX_DRAW_BUFFERS_WEBGL: dbo ? g(dbo.MAX_DRAW_BUFFERS_WEBGL) : null,
+    MAX_TEXTURE_MAX_ANISOTROPY_EXT: ani ? g(ani.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : null,
+    MAX_VIEWPORT_DIMS: Array.from(g(gl.MAX_VIEWPORT_DIMS) || []),
+    ALIASED_LINE_WIDTH_RANGE: Array.from(g(gl.ALIASED_LINE_WIDTH_RANGE) || []),
+    ALIASED_POINT_SIZE_RANGE: Array.from(g(gl.ALIASED_POINT_SIZE_RANGE) || []),
+  };
+  for (const key of Object.keys(parameters)) if (parameters[key] == null) delete parameters[key];
   return {
     version: g(gl.VERSION), vendor: g(gl.VENDOR), renderer: g(gl.RENDERER),
     shadingLanguageVersion: g(gl.SHADING_LANGUAGE_VERSION),
@@ -280,15 +323,22 @@ webgl1: `(() => {
     aliasedPointSizeRange: Array.from(g(gl.ALIASED_POINT_SIZE_RANGE) || []),
     extensions: exts,
     shaderPrecision: prec,
+    parameters,
   };
 })()`,
-
 webgl2: `(() => {
   const c = document.createElement("canvas");
   const gl = c.getContext("webgl2");
   if (!gl) return null;
   const dbg = gl.getExtension("WEBGL_debug_renderer_info");
   const g = (e) => { try { return gl.getParameter(e); } catch { return null; } };
+  const parameters = {
+    MAX_COLOR_ATTACHMENTS: g(gl.MAX_COLOR_ATTACHMENTS),
+    MAX_DRAW_BUFFERS: g(gl.MAX_DRAW_BUFFERS),
+    MAX_SAMPLES: g(gl.MAX_SAMPLES),
+    MAX_3D_TEXTURE_SIZE: g(gl.MAX_3D_TEXTURE_SIZE),
+    MAX_ARRAY_TEXTURE_LAYERS: g(gl.MAX_ARRAY_TEXTURE_LAYERS),
+  };
   return {
     version: g(gl.VERSION), vendor: g(gl.VENDOR), renderer: g(gl.RENDERER),
     unmaskedVendor: dbg ? g(dbg.UNMASKED_VENDOR_WEBGL) : null,
@@ -302,50 +352,58 @@ webgl2: `(() => {
     maxVertexUniformVectors: g(gl.MAX_VERTEX_UNIFORM_VECTORS),
     maxFragmentUniformVectors: g(gl.MAX_FRAGMENT_UNIFORM_VECTORS),
     extensions: gl.getSupportedExtensions() || [],
+    parameters,
   };
 })()`,
-
 canvas: `(() => {
-  const results = [];
-  function probe(w, h, fn) {
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    const ctx = c.getContext("2d");
-    fn(ctx, w, h);
-    results.push({ width: w, height: h, dataUrl: c.toDataURL() });
+  const results = {};
+  function probe(key, width, height, draw) {
+    const canvas = document.createElement("canvas");
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    draw(ctx);
+    results[key] = canvas.toDataURL();
   }
-  // Probe 1: text + rect
-  probe(280, 60, (ctx) => {
+  probe("canvas_240_koko", 240, 60, ctx => {
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#f60"; ctx.fillRect(125, 1, 62, 20);
-    ctx.fillStyle = "#069"; ctx.font = "11pt no-real-font-kqvmmdmm";
-    ctx.fillText("Cwm fjordbank glyphs vext quiz 😂", 2, 15);
-    ctx.fillStyle = "rgba(102,204,0,0.7)"; ctx.font = "18pt Arial";
-    ctx.fillText("Cwm fjordbank glyphs vext quiz 😂", 4, 45);
+    ctx.font = "14px Arial";
+    ctx.fillText("koko", 2, 2);
   });
-  // Probe 2: emoji color-mix
-  probe(100, 100, (ctx) => {
+  probe("canvas_50_text", 50, 50, ctx => {
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "14px Arial";
+    ctx.fillText("koko", 2, 2);
+  });
+  probe("canvas_50_emoji", 50, 50, ctx => {
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "14px Arial";
+    ctx.fillText("😀", 2, 2);
+  });
+  probe("canvas_75_data", 75, 75, ctx => {
+    ctx.fillStyle = "#f60"; ctx.fillRect(0, 0, 75, 75);
+    ctx.fillStyle = "#069"; ctx.font = "14px Arial"; ctx.fillText("koko", 2, 18);
+  });
+  probe("canvas_75_paint", 75, 75, ctx => {
+    ctx.fillStyle = "rgba(102,204,0,0.7)"; ctx.fillRect(4, 4, 67, 67);
     ctx.globalCompositeOperation = "multiply";
-    ["#f2f","#0ff","#ff0"].forEach((c, i) => {
-      ctx.fillStyle = c; ctx.beginPath();
-      ctx.arc(40+i*15, 40+i*10, 30, 0, Math.PI*2); ctx.fill();
-    });
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#000"; ctx.font = "20px Arial";
-    ctx.fillText("🌈👾", 10, 90);
+    ctx.fillStyle = "#f2f"; ctx.beginPath(); ctx.arc(37, 37, 20, 0, Math.PI * 2); ctx.fill();
   });
-  // Probe 3: gradient + shadow
-  probe(220, 30, (ctx) => {
-    const g = ctx.createLinearGradient(0, 0, 220, 0);
-    g.addColorStop(0, "rgb(255,0,0)"); g.addColorStop(.5, "rgb(0,255,0)"); g.addColorStop(1, "rgb(0,0,255)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 220, 30);
-    ctx.shadowBlur = 4; ctx.shadowColor = "rgba(0,0,0,0.5)";
-    ctx.fillStyle = "#fff"; ctx.font = "bold 14px Georgia";
-    ctx.fillText("koko probe", 10, 20);
+  probe("canvas_75_paint_cpu", 75, 75, ctx => {
+    const gradient = ctx.createLinearGradient(0, 0, 75, 75);
+    gradient.addColorStop(0, "#f00"); gradient.addColorStop(1, "#00f");
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 75, 75);
   });
+  probe("canvas_mods_pixel_image", 40, 40, ctx => {
+    ctx.fillStyle = "#123456"; ctx.fillRect(0, 0, 40, 40);
+    ctx.fillStyle = "#abcdef"; ctx.fillRect(8, 8, 24, 24);
+  });
+  const lowEntropy = document.createElement("canvas");
+  lowEntropy.width = 2; lowEntropy.height = 2;
+  const lowCtx = lowEntropy.getContext("2d");
+  lowCtx.beginPath(); lowCtx.arc(1, 1, 1, 0, Math.PI * 2); lowCtx.fill();
+  results.canvas_2_low_entropy = Array.from(lowCtx.getImageData(0, 0, 2, 2).data);
   return results;
 })()`,
-
 audio: `(async () => {
   try {
     // Match the graph used by the browser fingerprint collector and by
@@ -641,7 +699,8 @@ async function main() {
     .filter(t => t.type === "page" && t.webSocketDebuggerUrl);
   let target;
   let cdp;
-  if (!pages.length) {
+  const matchingPage = pages.find((page) => page.url && page.url.startsWith(CAPTURE_URL));
+  if (!matchingPage) {
     const version = await cdpFetch("/json/version");
     if (!version.webSocketDebuggerUrl) {
       throw new Error(
@@ -668,7 +727,7 @@ async function main() {
       url: CAPTURE_URL,
     };
   } else {
-    target = pages[0];
+    target = matchingPage;
     cdp = await connectCDP(target.webSocketDebuggerUrl);
   }
   console.log(`📌 Target : ${target.title || "(no title)"}`);
@@ -714,7 +773,7 @@ async function main() {
   await run("plugins",          "navigator.plugins");
   await run("webgl1",           "WebGL 1.0");
   await run("webgl2",           "WebGL 2.0");
-  await run("canvas",           "canvas probes (3x)");
+  await run("canvas",           "profile canvas baselines");
   await run("audio",            "audio fingerprint");
   await run("fonts",            "font detection");
   await run("measureText",      "measureText baseline");
@@ -730,6 +789,26 @@ async function main() {
   await run("mediaDevices",     "media devices");
   await run("battery",          "battery");
   await run("bluetooth",        "bluetooth");
+
+  if (PROFILE_MODE === "profile") {
+    const ua = results.navigator?.userAgent || "";
+    const uaData = results.uaData;
+    if (!ua.includes("Chrome/") || !uaData || uaData.platform !== "macOS" ||
+        uaData.architecture !== "arm" || uaData.bitness !== "64") {
+      cdp.close();
+      throw new Error("Profile capture requires Google Chrome on macOS ARM64 (UA-CH platform=macOS, architecture=arm, bitness=64)");
+    }
+    if (PROFILE_ID === "chrome-stable-macos-arm64" &&
+        (process.platform !== "darwin" || process.arch !== "arm64")) {
+      cdp.close();
+      throw new Error("chrome-stable-macos-arm64 capture must run under native Apple Silicon Node.js");
+    }
+    if (PROFILE_ID === "chrome-stable-macos-arm64" &&
+        uaData.uaFullVersion !== installedChromeVersion) {
+      cdp.close();
+      throw new Error(`Connected Chrome version ${uaData.uaFullVersion} does not match installed Stable app ${installedChromeVersion}`);
+    }
+  }
 
   cdp.close();
 
@@ -755,7 +834,13 @@ async function main() {
   if (results.fonts)            writeAsset("fonts.json", results.fonts, true);
   if (results.measureText)      writeAsset("measuretext.json", results.measureText);
   if (results.voices)           writeAsset("voices.json", results.voices, true);
-  if (results.webgl1)           writeAsset("webgl-probe.json", results.webgl1, true);
+  if (results.webgl1) {
+    const parameters = {
+      ...(results.webgl1.parameters || {}),
+      ...(results.webgl2?.parameters || {}),
+    };
+    writeAsset("webgl-probe.json", { ...results.webgl1, parameters }, true);
+  }
   if (results.windowKeys)       writeAsset("window-keys.json", results.windowKeys, true);
   if (results.navigatorKeys)    writeAsset("navigator-keys.json", results.navigatorKeys, true);
   if (results.htmlElementKeys)  writeAsset("html-element-keys.json", results.htmlElementKeys, true);
@@ -781,8 +866,19 @@ async function main() {
     version: 1,
     id: PROFILE_ID,
     mode: PROFILE_MODE,
+    browserFamily: "chrome",
+    personaId: PROFILE_ID === "chrome-stable-macos-arm64" ? "macos_arm64" : undefined,
     capturedAt: new Date().toISOString(),
     capturedFrom: target.url,
+    capture: PROFILE_MODE === "profile" ? {
+      browser: "chrome",
+      channel: "stable",
+      platform: process.platform === "darwin" ? "macos" : process.platform,
+      architecture: process.arch,
+      browserVersion: results.uaData?.uaFullVersion || (results.navigator?.userAgent.split("Chrome/")[1]?.split(" ")[0] || ""),
+      capturedAt: new Date().toISOString(),
+      capturedFrom: target.url,
+    } : undefined,
 
     // Transport — derive from the captured UA and the targets shipped here.
     transport: {
@@ -857,6 +953,10 @@ async function main() {
     } : undefined,
 
     // Asset pointers
+    canvasProbe: results.canvas ? {
+      probesFile: assetRef["canvas-probe.json"],
+    } : undefined,
+
     audioProbe: results.audio ? {
       dataFile: assetRef["audio-probe.json"],
     } : undefined,

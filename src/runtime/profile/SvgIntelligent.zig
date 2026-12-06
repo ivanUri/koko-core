@@ -133,7 +133,9 @@ fn isSvgBox(element: *const Element) bool {
 }
 
 pub fn lookupComputedTextLength(element: *const Element, frame: *Frame) ?f64 {
-    const baseline = frame.loadedProfile().svg_baseline;
+    const profile = frame.loadedProfile();
+    if (profile.engine.provider(.svg) != .profile_baseline) return null;
+    const baseline = profile.svg_baseline;
     if (baseline.per_emoji_computed_text_length.len == 0) return null;
     if (isSvgBox(element)) return null;
     if (!classContains(element.getClassName(), "svgrect-emoji")) return null;
@@ -143,7 +145,9 @@ pub fn lookupComputedTextLength(element: *const Element, frame: *Frame) ?f64 {
 }
 
 pub fn lookupNumberOfChars(element: *const Element, frame: *Frame) ?i32 {
-    const baseline = frame.loadedProfile().svg_baseline;
+    const profile = frame.loadedProfile();
+    if (profile.engine.provider(.svg) != .profile_baseline) return null;
+    const baseline = profile.svg_baseline;
     if (baseline.per_emoji_number_of_chars.len == 0) return null;
     if (!classContains(element.getClassName(), "svgrect-emoji")) return null;
     const idx = svgEmojiIndex(element, frame) orelse return null;
@@ -152,7 +156,9 @@ pub fn lookupNumberOfChars(element: *const Element, frame: *Frame) ?i32 {
 }
 
 pub fn lookupSubStringLength(element: *const Element, char_num: u32, n_chars: u32, frame: *Frame) ?f64 {
-    const baseline = frame.loadedProfile().svg_baseline;
+    const profile = frame.loadedProfile();
+    if (profile.engine.provider(.svg) != .profile_baseline) return null;
+    const baseline = profile.svg_baseline;
     if (baseline.sub_string_length == 0) return null;
     if (!classContains(element.getClassName(), "svgrect-emoji")) return null;
     const idx = svgEmojiIndex(element, frame) orelse return null;
@@ -161,18 +167,45 @@ pub fn lookupSubStringLength(element: *const Element, char_num: u32, n_chars: u3
 }
 
 pub fn lookupExtentOfChar(element: *const Element, frame: *Frame) ?Extent {
+    const profile = frame.loadedProfile();
     if (!classContains(element.getClassName(), "svgrect-emoji")) return null;
     const idx = svgEmojiIndex(element, frame) orelse return null;
-    // CreepJS calls getExtentOfChar(EMOJIS[0]) — Chrome coerces the string to index 0.
     if (idx != 0) return null;
-    _ = lookupComputedTextLength(element, frame);
-    const baseline = frame.loadedProfile().svg_baseline;
-    return creepExtent(baseline);
+    const baseline = profile.svg_baseline;
+    if (profile.engine.provider(.svg) == .profile_baseline) {
+        if (baseline.extent_of_char.width != 0 or baseline.extent_of_char.height != 0) {
+            return baseline.extent_of_char;
+        }
+        return null;
+    }
+    if (profile.mode.usesAntidetectOverrides()) return creepExtent(baseline);
+    return null;
 }
 
 pub fn lookupBBox(element: *const Element, frame: *Frame) ?BBox {
     const el: *Element = @constCast(element);
-    const baseline = frame.loadedProfile().svg_baseline;
+    const profile = frame.loadedProfile();
+    const baseline = profile.svg_baseline;
+    const has_profile_baseline = profile.engine.provider(.svg) == .profile_baseline;
+
+    if (has_profile_baseline) {
+        const box = baseline.b_box;
+        if (box.width == 0 and box.height == 0) return null;
+        if (isSvgBox(element)) return box;
+        const doc = el.asNode().ownerDocument(frame) orelse frame.document;
+        if (doc.getElementById("svgBox", frame)) |svg_box_el| {
+            if (svg_box_el.asNode() == el.asNode()) return box;
+        }
+        if (std.ascii.eqlIgnoreCase(el.getLocalName(), "g")) {
+            var emoji_children = el.getElementsByClassName("svgrect-emoji", frame) catch return null;
+            var count: usize = 0;
+            while (emoji_children.next()) |_| count += 1;
+            if (count >= 10) return box;
+        }
+        return null;
+    }
+
+    if (!profile.mode.usesAntidetectOverrides()) return null;
     if (isSvgBox(element)) return creepBBox(baseline);
     const box = creepBBox(baseline);
     if (box.width == 0 and box.height == 0) return null;
@@ -180,7 +213,6 @@ pub fn lookupBBox(element: *const Element, frame: *Frame) ?BBox {
     if (doc.getElementById("svgBox", frame)) |svg_box_el| {
         if (svg_box_el.asNode() == el.asNode()) return box;
     }
-    if (isSvgBox(element)) return box;
     if (std.ascii.eqlIgnoreCase(el.getLocalName(), "g")) {
         var emoji_children = el.getElementsByClassName("svgrect-emoji", frame) catch return null;
         var count: usize = 0;

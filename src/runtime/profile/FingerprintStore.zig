@@ -1,7 +1,9 @@
 const std = @import("std");
+const builtin = @import("builtin");
 const runtime_io = @import("../../support/io.zig");
 const BrowserRoot = @import("BrowserRoot.zig");
 const ProfilePaths = @import("ProfilePaths.zig");
+const log = @import("../../support/log.zig");
 
 const Allocator = std.mem.Allocator;
 
@@ -52,6 +54,30 @@ pub fn resolve(
         return sourceFromFolder(allocator, embedded, prefs.fingerprint);
     }
     allocator.free(embedded);
+
+    // On Apple Silicon, the Default profile prefers the device-matched Chrome
+    // capture as soon as it exists. Existing Preferences.json files that still
+    // point at "koko" are upgraded implicitly without rewriting user data.
+    if (std.mem.eql(u8, paths.profile_name, ProfilePaths.default_profile_name) and
+        builtin.os.tag == .macos and builtin.cpu.arch == .aarch64)
+    {
+        const chrome_id = "chrome-stable-macos-arm64";
+        const chrome_folder = try installedFolder(allocator, chrome_id);
+        defer allocator.free(chrome_folder);
+        if (folderContainsFingerprint(chrome_folder) and
+            (std.mem.eql(u8, prefs.fingerprint, "koko") or std.mem.eql(u8, prefs.fingerprint, chrome_id)))
+        {
+            return sourceFromFolder(allocator, chrome_folder, chrome_id);
+        }
+        if (std.mem.eql(u8, prefs.fingerprint, chrome_id)) {
+            const fallback = try installedFolder(allocator, "koko");
+            defer allocator.free(fallback);
+            if (folderContainsFingerprint(fallback)) {
+                log.warn(.app, "profile.chrome_capture_missing_using_koko", .{});
+                return sourceFromFolder(allocator, fallback, "koko");
+            }
+        }
+    }
 
     const installed = try installedFolder(allocator, prefs.fingerprint);
     defer allocator.free(installed);

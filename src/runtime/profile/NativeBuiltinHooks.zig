@@ -55,7 +55,7 @@ pub fn installEval(context: *js.Context) void {
 /// Profile-ordered Object.getOwnPropertyNames (CreepJS windowFeatures).
 pub fn installGetOwnPropertyNames(frame: *Frame, context: *js.Context) void {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return;
+    if (profile.engine.provider(.window_keys) != .profile_baseline) return;
     const order = profile.window_keys;
     if (order.len == 0) return;
 
@@ -86,7 +86,7 @@ pub fn installGetOwnPropertyNames(frame: *Frame, context: *js.Context) void {
 /// Profile-ordered Object.keys for navigator / Navigator.prototype (CreepJS).
 pub fn installObjectKeys(frame: *Frame, context: *js.Context) void {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return;
+    if (profile.engine.provider(.navigator_keys) != .profile_baseline) return;
     const order = profile.navigator_keys;
     if (order.len == 0) return;
 

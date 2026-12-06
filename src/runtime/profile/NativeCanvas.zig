@@ -21,7 +21,7 @@ extern fn koko_canvas_fill_text(
 ) bool;
 
 pub fn useNativeText(frame: *const Frame) bool {
-    if (frame.loadedProfile().mode != .antidetect) return false;
+    if (!frame.loadedProfile().mode.usesCapturedProfile()) return false;
     return builtin.os.tag == .macos;
 }
 

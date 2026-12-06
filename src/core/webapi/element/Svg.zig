@@ -66,19 +66,19 @@ pub fn asNode(self: *Svg) *Node {
 // without requiring a full SVG rendering engine.
 
 fn estimateSvgFontSize(self: *Svg) f64 {
-    if (self.asElement().getAttributeSafe(comptime .wrap("class"))) |class| {
-        if (std.mem.indexOf(u8, class, "svgrect-emoji") != null) return 200.0;
-    }
-    return 16.0;
+    const raw = self.asElement().getAttributeSafe(comptime .wrap("font-size")) orelse return 16.0;
+    const value = std.fmt.parseFloat(f64, raw) catch return 16.0;
+    return if (std.math.isFinite(value) and value > 0) value else 16.0;
 }
 
 fn estimateSvgTextWidth(self: *Svg, frame: *Frame) f64 {
     const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
-    if (text_content.len == 0) return 0.0;
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    if (codepoints == 0) return 0.0;
 
     const font_size = estimateSvgFontSize(self);
     const avg_char_width = font_size * 0.55;
-    return @as(f64, @floatFromInt(text_content.len)) * avg_char_width;
+    return @as(f64, @floatFromInt(codepoints)) * avg_char_width;
 }
 
 fn estimateSvgTextHeight(self: *Svg) f64 {
@@ -99,27 +99,53 @@ fn svgFrame(self: *Svg, frame: *Frame) *Frame {
 pub fn getBBox(self: *Svg, frame: *Frame) !*SVGRect {
     const element = self.asElement();
     const owner = svgFrame(self, frame);
+    const profile = owner.loadedProfile();
 
-    if (SvgIntelligent.isSvgBoxElement(element)) {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
-    }
-    if (creepSvgProbeActive(element, owner) or
-        SvgIntelligent.isCreepSvgGraphicsGroup(element, owner) or
-        SvgIntelligent.isCreepEmojiContainer(element, owner))
-    {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
-    }
-    if (SvgIntelligent.lookupBBox(element, owner)) |box| {
-        return SvgIntelligent.bboxToSvgRect(box, owner);
+    if (profile.engine.provider(.svg) == .profile_baseline) {
+        if (SvgIntelligent.lookupBBox(element, owner)) |box| {
+            return SvgIntelligent.bboxToSvgRect(box, owner);
+        }
+    } else if (profile.mode.usesAntidetectOverrides()) {
+        if (SvgIntelligent.isSvgBoxElement(element) or
+            creepSvgProbeActive(element, owner) or
+            SvgIntelligent.isCreepSvgGraphicsGroup(element, owner) or
+            SvgIntelligent.isCreepEmojiContainer(element, owner))
+        {
+            return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
+        }
     }
 
-    const width = self.estimateSvgTextWidth(owner);
-    const height = self.estimateSvgTextHeight();
-    // CreepJS calls getBBox before its first await while call_arena is hot.
-    if (width > 400.0) {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
+    const tag = self._tag_name.str();
+    if (std.mem.eql(u8, tag, "rect") or std.mem.eql(u8, tag, "image")) {
+        const x = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x")) orelse "0") catch 0;
+        const y = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y")) orelse "0") catch 0;
+        const width = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("width")) orelse "0") catch 0;
+        const height = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("height")) orelse "0") catch 0;
+        return SVGRect.init(x, y, @max(0, width), @max(0, height), owner);
     }
-    return SVGRect.init(0, 0, width, height, owner);
+    if (std.mem.eql(u8, tag, "circle") or std.mem.eql(u8, tag, "ellipse")) {
+        const r = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("r")) orelse "0") catch 0;
+        const rx = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("rx")) orelse "") catch @max(0, r);
+        const ry = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("ry")) orelse "") catch @max(0, r);
+        const cx = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("cx")) orelse "0") catch 0;
+        const cy = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("cy")) orelse "0") catch 0;
+        return SVGRect.init(cx - rx, cy - ry, rx * 2, ry * 2, owner);
+    }
+    if (std.mem.eql(u8, tag, "line")) {
+        const x1 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x1")) orelse "0") catch 0;
+        const y1 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y1")) orelse "0") catch 0;
+        const x2 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x2")) orelse "0") catch 0;
+        const y2 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y2")) orelse "0") catch 0;
+        return SVGRect.init(@min(x1, x2), @min(y1, y2), @abs(x2 - x1), @abs(y2 - y1), owner);
+    }
+    if (std.mem.eql(u8, tag, "text") or std.mem.eql(u8, tag, "tspan")) {
+        const width = self.estimateSvgTextWidth(owner);
+        const height = self.estimateSvgTextHeight();
+        const x = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x")) orelse "0") catch 0;
+        const y = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y")) orelse "0") catch 0;
+        return SVGRect.init(x, y - height, width, height, owner);
+    }
+    return SVGRect.init(0, 0, 0, 0, owner);
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getComputedTextLength
@@ -135,10 +161,13 @@ pub fn getComputedTextLength(self: *Svg, frame: *Frame) f64 {
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getSubStringLength
 pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame) f64 {
     const element = self.asElement();
-    if (SvgIntelligent.lookupSubStringLength(element, char_num, n_chars, frame)) |len| return len;
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
-    const start = @min(char_num, @as(u32, @intCast(text_content.len)));
-    const end = @min(start + n_chars, @as(u32, @intCast(text_content.len)));
+    const owner = svgFrame(self, frame);
+    if (SvgIntelligent.lookupSubStringLength(element, char_num, n_chars, owner)) |len| return len;
+    const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch return 0.0;
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    const count: u32 = @intCast(@min(codepoints, @as(usize, std.math.maxInt(u32))));
+    const start = @min(char_num, count);
+    const end = start + @min(n_chars, count - start);
     const length = end - start;
 
     const font_size = estimateSvgFontSize(self);
@@ -149,48 +178,40 @@ pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getNumberOfChars
 pub fn getNumberOfChars(self: *Svg, frame: *Frame) i32 {
     const element = self.asElement();
-    if (SvgIntelligent.lookupNumberOfChars(element, frame)) |n| return n;
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0;
-    return @intCast(text_content.len);
+    const owner = svgFrame(self, frame);
+    if (SvgIntelligent.lookupNumberOfChars(element, owner)) |n| return n;
+    const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch return 0;
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    return @intCast(@min(codepoints, @as(usize, std.math.maxInt(i32))));
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getExtentOfChar
 pub fn getExtentOfChar(self: *Svg, char_num: u32, frame: *Frame) !*SVGRect {
     const element = self.asElement();
     const owner = svgFrame(self, frame);
+    const profile = owner.loadedProfile();
 
-    if (SvgIntelligent.isCreepSvgEmojiText(element)) {
+    if (profile.engine.provider(.svg) == .profile_baseline) {
+        if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
+            return SvgIntelligent.extentToSvgRect(ext, owner);
+        }
+    } else if (profile.mode.usesAntidetectOverrides() and SvgIntelligent.isCreepSvgEmojiText(element)) {
         if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
             return SvgIntelligent.extentToSvgRect(ext, owner);
         }
         return SvgIntelligent.extentToSvgRect(SvgIntelligent.creepSvgExtent(), owner);
     }
-    if (SvgIntelligent.lookupComputedTextLength(element, owner)) |_| {
-        if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
-            return SvgIntelligent.extentToSvgRect(ext, owner);
-        }
-        return SvgIntelligent.extentToSvgRect(SvgIntelligent.creepSvgExtent(), owner);
-    }
-    if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
-        return SvgIntelligent.extentToSvgRect(ext, owner);
-    }
+
     const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch {
         return SVGRect.init(0, 0, 0, 0, owner);
     };
-
-    if (char_num >= text_content.len) {
-        return SVGRect.init(0, 0, 0, 0, owner);
-    }
+    const codepoints = std.unicode.utf8CountCodepoints(text_content) catch text_content.len;
+    if (@as(usize, char_num) >= codepoints) return SVGRect.init(0, 0, 0, 0, owner);
 
     const font_size = estimateSvgFontSize(self);
     const avg_char_width = font_size * 0.55;
-
     const x = @as(f64, @floatFromInt(char_num)) * avg_char_width;
-    const y: f64 = 0;
-    const width = avg_char_width;
-    const height = font_size;
-
-    return SVGRect.init(x, y, width, height, owner);
+    return SVGRect.init(x, 0, avg_char_width, font_size, owner);
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getStartPositionOfChar

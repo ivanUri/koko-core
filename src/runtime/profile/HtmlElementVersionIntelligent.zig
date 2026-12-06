@@ -5,7 +5,7 @@ const js = @import("../../core/js/js.zig");
 
 pub fn installOnDocument(frame: *Frame, context: *js.Context) void {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return;
+    if (profile.engine.provider(.html_element_keys) != .profile_baseline) return;
     const keys = profile.html_element_keys;
     if (keys.len == 0) return;
 

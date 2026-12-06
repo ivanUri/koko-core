@@ -16,7 +16,7 @@ pub const Entry = struct {
 
 pub fn lookup(frame: *Frame, font: []const u8, text: []const u8) ?Entry {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
+    if (profile.engine.provider(.text_metrics) != .profile_baseline) return null;
     const table = profile.measure_text_baseline;
     if (table.len == 0) return null;
 

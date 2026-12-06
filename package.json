@@ -32,6 +32,8 @@
     "bindings:verify": "node compatibility/bindings/generate.mjs --verify-idl",
     "bindings:generate": "node compatibility/bindings/generate.mjs --write",
     "engine:build": "node scripts/build-with-v8.mjs engine-build",
-    "engine:smoke": "node scripts/build-with-v8.mjs engine-smoke"
+    "engine:smoke": "node scripts/build-with-v8.mjs engine-smoke",
+    "profile:capture:chrome-stable-macos-arm64": "node scripts/capture-fingerprint.js chrome-stable-macos-arm64 http://127.0.0.1:9222 https://demo.fingerprint.com/playground profile",
+    "profile:validate:chrome-stable-macos-arm64": "node scripts/validate-profile.mjs browser/fingerprints/chrome-stable-macos-arm64"
   }
 }
