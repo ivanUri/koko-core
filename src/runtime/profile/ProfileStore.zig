@@ -1425,6 +1425,7 @@ test "ProfileStore: load native Chrome profile" {
     var profile = try resolve(&paths);
     defer profile.deinit();
     try testing.expectEqual(Mode.native, profile.mode);
+    try testing.expectEqual(Profile.PersonaId.macos_arm64, profile.persona.identity.persona_id);
     try testing.expectEqual(ProfileEngine.Provider.profile_baseline, profile.engine.provider(.audio));
     try testing.expectEqual(ProfileEngine.Provider.profile_baseline, profile.engine.provider(.text_metrics));
     try testing.expectEqual(BrowserFamily.chrome, profile.persona.family);
