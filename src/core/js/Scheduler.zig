@@ -304,13 +304,13 @@ fn runOneFromQueue(self: *Scheduler, queue: *Queue, now: u64, gen: u64) !bool {
         // Re-arm into the **same** priority queue the task was scheduled with.
         // Page timers (setTimeout/setInterval) use high_priority via AddOpts;
         // requestIdleCallback stays low. No string matching on task.name.
-        if (task.source == .timer) {
-            try self.timers.push(self.allocator, task);
-        } else if (task.low_priority) {
-            try self.low_priority.push(self.allocator, task);
-        } else {
-            try self.high_priority.push(self.allocator, task);
-        }
+        // The callback returned a repeat delay, so its owner is still live.
+        // If allocating the queue slot fails, the scheduler must release the
+        // retained callback exactly as it would for a cancelled queued task.
+        queue.push(self.allocator, task) catch |err| {
+            if (task.finalizer) |func| func(task.ctx);
+            return err;
+        };
     }
     return true;
 }
