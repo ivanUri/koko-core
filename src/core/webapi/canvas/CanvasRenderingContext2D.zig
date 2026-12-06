@@ -317,8 +317,12 @@ pub fn fill(self: *CanvasRenderingContext2D, frame: *Frame) !void {
     if (canvas.getWidth() == 2 and canvas.getHeight() == 2) {
         if (CanvasIntelligent.baselineImageData(frame, .canvas_2_low_entropy)) |pixels| {
             applyProfileLowEntropyPattern(buffer, pixels);
-        } else {
+        } else if (frame.loadedProfile().mode.usesAntidetectOverrides()) {
+            // Preserve the legacy low-entropy probe only in explicit antidetect mode.
             applyBlinkLowEntropyPattern(buffer, self._fill_style);
+        } else {
+            const d = arc_state.r * 2.0;
+            buffer.fillRect(arc_state.cx - arc_state.r, arc_state.cy - arc_state.r, d, d, self._fill_style);
         }
         self._probe.recordLowEntropyArc(canvas.getWidth(), canvas.getHeight());
     } else {
