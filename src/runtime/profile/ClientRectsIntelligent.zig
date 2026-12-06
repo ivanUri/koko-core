@@ -126,6 +126,7 @@ pub fn lookupEmojiLogicalSize(element: *const Element, frame: *Frame) ?EmojiLogi
 
     const idx = emojiClassIndex(element, frame, token) orelse return null;
     const profile = frame.loadedProfile();
+    if (profile.engine.provider(.client_rects) != .profile_baseline) return null;
     if (idx >= profile.client_rects_emoji_dims.len) return null;
     const d = profile.client_rects_emoji_dims[idx];
     const scale = if (std.mem.eql(u8, token, "pixel-emoji")) pixel_emoji_logical_scale else 1.0;
@@ -136,9 +137,11 @@ pub fn lookup(element: *const Element, frame: *Frame) ?DOMRect {
     const profile = frame.loadedProfile();
     const id = element.getId();
     const class_attr = element.getClassName();
+    const has_profile_baseline = profile.engine.provider(.client_rects) == .profile_baseline;
+    const allow_legacy_probe_fallback = profile.mode.usesAntidetectOverrides();
 
     if (id.len > 0) {
-        if (profile.client_rects.len > 0) {
+        if (has_profile_baseline and profile.client_rects.len > 0) {
             if (creepRectIndex(id, profile.client_rects.len)) |idx| {
                 var golden = profileRectToGolden(profile.client_rects[idx]);
                 if (std.mem.eql(u8, id, "cRect4") and classContains(class_attr, "shift-dom-rect")) {
@@ -146,16 +149,18 @@ pub fn lookup(element: *const Element, frame: *Frame) ?DOMRect {
                 }
                 return golden.toDomRect().snap();
             }
-        } else if (creepRectIndex(id, creep_rects.len)) |idx| {
-            var golden = creep_rects[idx];
-            if (std.mem.eql(u8, id, "cRect4") and classContains(class_attr, "shift-dom-rect")) {
-                golden = golden.shifted(1, 1);
+        } else if (allow_legacy_probe_fallback) {
+            if (creepRectIndex(id, creep_rects.len)) |idx| {
+                var golden = creep_rects[idx];
+                if (std.mem.eql(u8, id, "cRect4") and classContains(class_attr, "shift-dom-rect")) {
+                    golden = golden.shifted(1, 1);
+                }
+                return golden.toDomRect().snap();
             }
-            return golden.toDomRect().snap();
         }
     }
 
-    if (classContains(class_attr, "domrect-emoji")) {
+    if (has_profile_baseline and classContains(class_attr, "domrect-emoji")) {
         if (emojiClassIndex(element, frame, "domrect-emoji")) |idx| {
             if (idx < profile.client_rects_emoji_dims.len) {
                 const d = profile.client_rects_emoji_dims[idx];
@@ -164,10 +169,10 @@ pub fn lookup(element: *const Element, frame: *Frame) ?DOMRect {
         }
     }
 
-    if (classContains(class_attr, "rect-known")) {
+    if (allow_legacy_probe_fallback and classContains(class_attr, "rect-known")) {
         return known_rotate.toDomRect().snap();
     }
-    if (classContains(class_attr, "rect-ghost")) {
+    if (allow_legacy_probe_fallback and classContains(class_attr, "rect-ghost")) {
         return ghost_zero.toDomRect().snap();
     }
 
