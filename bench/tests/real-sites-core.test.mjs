@@ -145,3 +145,12 @@ test("discovery preserves partial HTML but keeps crashes and empty responses sep
   assert.equal(rows[0].metrics.fetchProcessMs,4250);
   assert.equal(summarize(rows).noHtml,1);
 });
+
+test("synthetic base-only dumps are not website HTML evidence",()=>{
+  const fake='<!DOCTYPE html><base href="https://example.com/"></base><base href="https://example.com/"></base>';
+  assert.equal(hasHtmlEvidence(fake),false);
+  assert.deepEqual(chooseHtmlEvidence(fake,"",""),{html:"",source:null});
+  assert.equal(hasHtmlEvidence("<!doctype html><title>Real</title>"),true);
+  assert.equal(classifyCorpusRow({status:"NO_HTML"}),"STABILITY");
+  assert.equal(classifyDocument({html:"<html><body>Continue shopping</body></html>",title:"Amazon.com",visibleText:"Click the button below to continue shopping Continue shopping",textChars:100,elementCount:6}),"CHALLENGE_SUSPECTED");
+});

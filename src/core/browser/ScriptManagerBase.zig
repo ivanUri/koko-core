@@ -1053,7 +1053,7 @@ pub fn drainOrderedAsyncScripts(self: *ScriptManagerBase) void {
 /// - Never set evaluate_pending while waiting on incomplete defer (SIGILL recursion).
 /// - canEval false → delay-0 hop (V8 already on stack).
 pub fn evaluate(self: *ScriptManagerBase) void {
-    if (self.shutdown) return;
+    if (self.shutdown or self.owner.jsContext().env.isExecutionTerminating()) return;
     if (!self.static_scripts_done) return;
     if (self.is_evaluating) {
         self.evaluate_pending = true;
@@ -1065,6 +1065,7 @@ pub fn evaluate(self: *ScriptManagerBase) void {
 
     var ran_one = false;
     while (true) {
+        if (self.owner.jsContext().env.isExecutionTerminating()) return;
         self.evaluate_pending = false;
 
         // Drop ghost incomplete defer heads (aborted / non-deliverable).
@@ -1168,6 +1169,7 @@ pub fn evaluate(self: *ScriptManagerBase) void {
             }
         }
 
+        if (self.owner.jsContext().env.isExecutionTerminating()) return;
         if (self.evaluate_pending and !ran_one) continue;
 
         // More complete defer? Hop (one-script-per-task). Delay 0 only.
@@ -1691,8 +1693,8 @@ pub const Script = struct {
             if (self.state) |state| {
                 // The joined thread no longer accesses state or the isolate.
                 fired = state.fired;
-                // Do not clear another owner’s termination on a normal eval.
-                if (fired) state.env.cancelTerminate();
+                // Recovery belongs to Browser.resumeAfterScriptWatchdog().
+                // Never clear the isolate's termination before checking the host deadline.
                 std.heap.c_allocator.destroy(state);
             }
             self.thread = null;
