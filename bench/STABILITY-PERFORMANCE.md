@@ -83,3 +83,29 @@ The watchdog fix preserves the host-owned termination flag and re-applies
 V8 termination if a host request raced cancellation of a local script
 watchdog. Native build and test results must be checked before attributing
 any crash or latency improvement to it.
+
+
+## Five-second discovery (2026-12-06)
+
+Use `--lane discovery --timeout-ms 5000 --settle-ms 0 --save-html --allow-failures`.
+Rebuild the native binary first: discovery uses the new
+`--dump-response-html-file` CLI option. It stores the received root HTML
+before deferred parsing, plus the existing best-effort progress DOM sidecar.
+The adapter prefers complete DOM evidence, otherwise raw response or partial
+DOM. `PARTIAL_HTML` records the underlying failureStatus and htmlSource; it
+is never promoted to the performance corpus. Native crashes remain CRASH
+even if HTML was recovered. `no-html-corpus.json` lists attempts without
+HTML evidence. Capture is heuristic; error/challenge/empty-shell responses
+still require separate content validation. Raw HTML can be from an earlier
+navigation within the attempt and may not be UTF-8.
+
+A 5000ms process budget reserves 500ms for export and 1000ms for cancellation
+and external kill (3500ms lifecycle wait at zero observation). SIGALRM
+requests cancellation at 4000ms after arming; an independent native watchdog
+exits 124 about 250ms later even if the handler is stuck. The parent still
+enforces its own 5000ms process deadline. Process startup, scheduling jitter,
+reaping, sidecar reads and report writing can add wall time. Do not use
+`--sample-on-timeout` for this bounded crawl lane. Legacy mode retains its
+historical parameters; explicit longer budgets are diagnostic experiments,
+not comparable to this 5s run. Raw HTML/logs may contain secrets; redact
+before pushing, preferably keep them in a private benchmark repository.
