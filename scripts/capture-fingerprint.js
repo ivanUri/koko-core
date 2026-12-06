@@ -35,15 +35,20 @@ const http = require("node:http");
 
 const PROFILE_ID = process.argv[2] || "chrome-probe";
 const CDP_HTTP   = (process.argv[3] || "http://127.0.0.1:9222").replace(/\/+$/, "");
-const CAPTURE_URL = process.argv[4] || "https://tls.peet.ws/";
 const PROFILE_MODE = process.argv[5] || "antidetect";
+const CAPTURE_URL = process.argv[4] || (PROFILE_MODE === "profile"
+  ? "https://demo.fingerprint.com/playground"
+  : "https://tls.peet.ws/");
 const KOKO_ROOT = path.resolve(__dirname, "..");
 const FINAL_DIR  = path.join(KOKO_ROOT, "browser", "fingerprints", PROFILE_ID);
 const OUT_DIR    = `${FINAL_DIR}.staging-${process.pid}`;
 const ASSETS_DIR = path.join(OUT_DIR, "assets");
 
-if (PROFILE_MODE !== "antidetect" && PROFILE_MODE !== "native") {
-  throw new Error(`Unsupported capture mode: ${PROFILE_MODE} (expected antidetect or native)`);
+if (!["antidetect", "native", "profile"].includes(PROFILE_MODE)) {
+  throw new Error(`Unsupported capture mode: ${PROFILE_MODE} (expected antidetect, native or profile)`);
+}
+if (PROFILE_ID === "chrome-stable-macos-arm64" && (PROFILE_MODE !== "profile" || process.platform !== "darwin" || process.arch !== "arm64")) {
+  throw new Error("chrome-stable-macos-arm64 must be captured in profile mode on macOS ARM64");
 }
 
 // Keep the captured browser version in the identity surfaces, but map the
