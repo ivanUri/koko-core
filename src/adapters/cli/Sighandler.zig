@@ -24,6 +24,7 @@ const assert = std.debug.assert;
 const Allocator = std.mem.Allocator;
 
 const SigHandler = @This();
+const cancellation_grace_ms: u64 = 250;
 
 arena: Allocator,
 
@@ -64,7 +65,7 @@ extern "c" fn _exit(status: c_int) noreturn;
 // Independent of the signal-handler mutex, logger and termination listeners.
 // This one-shot thread only lives in the fetch process; no browser pointers.
 fn hardDeadline(ms: u32) void {
-    v.timer.sleepNanoseconds((@as(u64, ms) + 250) * std.time.ns_per_ms);
+    v.timer.sleepNanoseconds((@as(u64, ms) + cancellation_grace_ms) * std.time.ns_per_ms);
     _exit(124);
 }
 
@@ -158,7 +159,7 @@ fn sighandle(self: *SigHandler) noreturn {
                     item.start(item.args.ptr);
                 }
                 self.mutex.unlock();
-                v.timer.sleepNanoseconds(250 * std.time.ns_per_ms);
+                v.timer.sleepNanoseconds(cancellation_grace_ms * std.time.ns_per_ms);
                 std.process.exit(124);
             },
             else => continue,
