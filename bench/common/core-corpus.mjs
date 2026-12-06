@@ -10,7 +10,14 @@ export function inspectDiagnostics(diagnostic = "") {
   const jsErrorHint = /JsException|uncaught|(?:Type|Reference|Syntax|Range)Error:|script eval watchdog terminate|client-side exception/i.test(clean);
   const networkErrorHint = /navigate failed|SslConnectError|CouldntConnect|CouldntResolveHost|script fetch error|Unsupported transfer URL/i.test(clean);
   const nativeCrashHint = /Segmentation fault at address|thread \d+ panic:|panic: reached unreachable code/i.test(clean);
-  return {waitOutcome:outcome,httpStatus:status ? Number(status) : null,blockingConfirmed:blocked,jsErrorHint,networkErrorHint,nativeCrashHint};
+  const phaseNames = {"fetch root response headers":"http_headers","fetch root first HTML chunk":"http_first_html","fetch root HTML body complete":"http_body_complete","fetch lifecycle outcome":"lifecycle","fetch snapshot start":"snapshot","fetch sidecar start":"sidecar_export","fetch sidecar done":"sidecar_done","fetch dump start":"stdout_export","fetch dump done":"stdout_done","fetch cookie persist start":"cookie_persist","fetch cookie persist done":"cookie_done","fetch browser teardown start":"browser_teardown","fetch browser teardown done":"browser_teardown_done"};
+  const phaseTimings = {};
+  let lastFetchPhase = null;
+  for (const m of clean.matchAll(/^\s*INFO\s+app\s*:\s*(fetch (?:root response headers|root first HTML chunk|root HTML body complete|lifecycle outcome|snapshot start|sidecar start|sidecar done|dump start|dump done|cookie persist start|cookie persist done|browser teardown start|browser teardown done))[^\n]*?\[\+(\d+)ms\]/gm)) {
+    lastFetchPhase = phaseNames[m[1]];
+    phaseTimings[lastFetchPhase] = Number(m[2]);
+  }
+  return {waitOutcome:outcome,httpStatus:status ? Number(status) : null,blockingConfirmed:blocked,jsErrorHint,networkErrorHint,nativeCrashHint,lastFetchPhase,phaseTimings};
 }
 
 export function classifyCorpusRow(row) {

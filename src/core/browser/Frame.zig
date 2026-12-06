@@ -4442,19 +4442,6 @@ const DeferDocumentParseCallback = struct {
         // marks draining + resets scheduler; parser callbacks re-check realm.
         if (!navDeliverable(self.frame)) return null;
 
-        // Persist received root HTML before parser-blocking JS can monopolize
-        // the isolate. This optional artifact is raw HTTP evidence, never DOM.
-        if (self.frame.parent == null and !self.as_xml and self.raw_html.len != 0) {
-            if (self.frame._session.fetch_response_html_file) |path| {
-                const process_io = @import("../../support/io.zig").get();
-                if (std.Io.Dir.cwd().createFile(process_io, path, .{ .truncate = true })) |file| {
-                    defer file.close(process_io);
-                    var writer = file.writer(process_io, &.{});
-                    writer.interface.writeAll(self.raw_html) catch {};
-                    writer.interface.flush() catch {};
-                } else |_| {}
-            }
-        }
         self.frame._document_parse_active = true;
         defer self.frame._document_parse_active = false;
 
@@ -5091,6 +5078,9 @@ fn frameHeaderDoneCallback(response: HttpClient.Response) !bool {
         return false;
     }
     self.challenge_document_status = status;
+    if (self.parent == null and self._session.fetch_response_html_file != null) {
+        log.info(.app, "fetch root response headers", .{ .status = status, .content_type = response.contentType() });
+    }
     self.challenge_detector.observe(response_url, .navigation);
     var final_document: Challenge.Detector = .{};
     final_document.observe(response_url, .navigation);
@@ -5315,6 +5305,28 @@ fn dispatchFrameNavigated(self: *Frame) void {
     });
 }
 
+// Best-effort evidence only. Never turn a successful transfer into a failure
+// because its optional capture file cannot be written.
+fn saveFetchResponseEvidence(self: *Frame, data: []const u8) void {
+    if (self.parent != null or data.len == 0) return;
+    const path = self._session.fetch_response_html_file orelse return;
+    const process_io = @import("../../support/io.zig").get();
+    const file = std.Io.Dir.cwd().createFile(process_io, path, .{ .truncate = true }) catch |err| {
+        log.warn(.app, "fetch response evidence open failed", .{ .err = err });
+        return;
+    };
+    defer file.close(process_io);
+    var writer = file.writer(process_io, &.{});
+    writer.interface.writeAll(data) catch |err| {
+        log.warn(.app, "fetch response evidence write failed", .{ .err = err });
+        return;
+    };
+    writer.interface.flush() catch |err| {
+        log.warn(.app, "fetch response evidence flush failed", .{ .err = err });
+        return;
+    };
+}
+
 fn frameDataCallback(response: HttpClient.Response, data: []const u8) !void {
     var self: *Frame = @ptrCast(@alignCast(response.ctx));
 
@@ -5376,7 +5388,15 @@ fn frameDataCallback(response: HttpClient.Response, data: []const u8) !void {
     }
 
     switch (self._parse_state) {
-        .html => |*html| try html.buffer.appendSlice(html.arena, data),
+        .html => |*html| {
+            const first_chunk = html.buffer.items.len == 0 and data.len != 0;
+            try html.buffer.appendSlice(html.arena, data);
+            if (first_chunk and self.parent == null and self._session.fetch_response_html_file != null and !html.as_xml) {
+                // Keep evidence even if the body transfer never finishes.
+                log.info(.app, "fetch root first HTML chunk", .{ .bytes = data.len });
+                self.saveFetchResponseEvidence(data);
+            }
+        },
         .text => |*buf| {
             // we have to escape the data...
             var v = data;
@@ -5442,6 +5462,13 @@ fn frameDoneCallback(ctx: *anyopaque) !void {
     };
 
     if (self._parse_state == .html) {
+        if (self.parent == null and self._session.fetch_response_html_file != null and !self._parse_state.html.as_xml) {
+            // Capture at the transfer boundary; the parser task itself may
+            // never run if another realm monopolizes the scheduler.
+            const received = self._parse_state.html.buffer.items;
+            self.saveFetchResponseEvidence(received);
+            log.info(.app, "fetch root HTML body complete", .{ .bytes = received.len });
+        }
         const html = self._parse_state.takeHtmlForDeferred().?;
         const raw_html = html.buffer.items;
         const as_xml = html.as_xml;

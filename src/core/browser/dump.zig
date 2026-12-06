@@ -57,7 +57,8 @@ pub fn root(doc: *Node.Document, opts: Opts, writer: *std.Io.Writer, frame: *Fra
     const previous_suppression = frame._suppress_dom_mutation_microtasks;
     frame._suppress_dom_mutation_microtasks = true;
     defer frame._suppress_dom_mutation_microtasks = previous_suppression;
-    if (doc.is(Node.Document.HTMLDocument)) |html_doc| {
+    var export_opts = opts;
+    if (doc.is(Node.Document.HTMLDocument) != null) {
         blk: {
             // Ideally we just render the doctype which is part of the document
             if (doc.asNode().firstChild()) |first| {
@@ -70,15 +71,12 @@ pub fn root(doc: *Node.Document, opts: Opts, writer: *std.Io.Writer, frame: *Fra
             try writer.writeAll("<!DOCTYPE html>");
         }
 
-        if (opts.with_base) {
-            const parent = if (html_doc.getHead()) |head| head.asNode() else doc.asNode();
-            const base = try doc.createElement("base", null, frame);
-            try base.setAttributeSafe(comptime .wrap("href"), .wrap(frame.base()), frame);
-            _ = try parent.insertBefore(base.asNode(), parent.firstChild(), frame);
-        }
+        // The export must not insert nodes into the live DOM. In particular,
+        // repeated exports must not allocate wrappers or trigger observers.
+        if (opts.with_base) export_opts.snapshot_base = frame.base();
     }
 
-    return deep(doc.asNode(), opts, writer, frame);
+    return deep(doc.asNode(), export_opts, writer, frame);
 }
 
 pub fn deep(node: *Node, opts: Opts, writer: *std.Io.Writer, frame: *Frame) error{WriteFailed}!void {
@@ -156,9 +154,11 @@ fn _deep(node: *Node, opts: Opts, comptime force_slot: bool, writer: *std.Io.Wri
             // serialization would emit an empty style element and the saved
             // page would lose its rendered layout. Materialize the live CSSOM
             // only into the snapshot stream; never mutate the source DOM.
-            if (el.is(Style)) |style| {
-                if (try dumpCssomOnlyStyle(style, writer, frame)) {
-                    return writer.writeAll("</style>");
+            if (opts.include_cssom_snapshot and !opts.strip.css) {
+                if (el.is(Style)) |style| {
+                    if (try dumpCssomOnlyStyle(style, writer, frame)) {
+                        return writer.writeAll("</style>");
+                    }
                 }
             }
 
@@ -566,4 +566,30 @@ test "dump: srcdoc captures live nested frames without changing source DOM" {
         \\    !h.hasAttribute('sandbox');
         \\})()
     , 2000);
+}
+
+
+test "dump: repeated base export does not mutate the live document" {
+    const testing = @import("../../testing/testing.zig");
+    defer testing.reset();
+    const frame = try testing.pageTest("hi.html", .{});
+    defer frame._session.removePage();
+    var before = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer before.deinit();
+    var first = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer first.deinit();
+    var second = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer second.deinit();
+    var after = std.Io.Writer.Allocating.init(std.testing.allocator);
+    defer after.deinit();
+    const plain: Opts = .{ .include_cssom_snapshot = false, .shadow = .skip };
+    var with_base = plain;
+    with_base.with_base = true;
+    try root(frame.document, plain, &before.writer, frame);
+    try root(frame.document, with_base, &first.writer, frame);
+    try root(frame.document, with_base, &second.writer, frame);
+    try root(frame.document, plain, &after.writer, frame);
+    try std.testing.expectEqualStrings(before.written(), after.written());
+    try std.testing.expectEqualStrings(first.written(), second.written());
+    try std.testing.expect(std.mem.indexOf(u8, first.written(), "<base href=") != null);
 }

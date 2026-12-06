@@ -291,6 +291,7 @@ const Commands = cli.Builder(.{
             .{ .name = "extra_headers_file", .type = ?[]const u8 },
             .{ .name = "dump_html_file", .type = ?[]const u8 },
             .{ .name = "dump_response_html_file", .type = ?[]const u8 },
+            .{ .name = "dump_dom_only", .type = bool },
         },
         .shared_options = CommonOptions,
     },
@@ -1287,6 +1288,8 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\
         \\--dump-response-html-file  Save the root HTML response before JS parsing.
         \\                Optional raw response evidence, not a hydrated DOM.
+        \\
+        \\--dump-dom-only  Serialize the DOM without CSSOM or rendered shadow expansion.
         \\
         \\--strip-mode    Comma separated list of tag groups to remove from dump
         \\                the dump. e.g. --strip-mode js,css

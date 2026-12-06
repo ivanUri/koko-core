@@ -184,7 +184,7 @@ class KokoCoreSession {
       "--user-data-dir", this.profileDirectory,
       "--http-cache-dir", `${this.profileDirectory}/cache`,
       "--log-level", this.adapter.options.logLevel ?? "warn",
-      ...(captureEvidence ? ["--dump-response-html-file",responseFile,"--dump-html-file",domFile] : []),
+      ...(captureEvidence ? ["--dump-dom-only","--dump-response-html-file",responseFile,"--dump-html-file",domFile] : []),
       url,
     ];
     this.state = null;

@@ -329,6 +329,7 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
             }
             return err;
         };
+        if (self.session.browser.isHostTerminationRequested()) return .terminated;
         self.maybeEmitLifecycle();
         self.maybeEmitProgress();
 
@@ -360,7 +361,7 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
         if (ms_elapsed >= opts.ms) {
             if (!is_cdp) {
                 if (self.session.pendingOrCurrentFrame()) |live_frame| {
-                    log.debug(.app, "fetch lifecycle budget exhausted", .{
+                    log.info(.app, "fetch lifecycle budget exhausted", .{
                         .until = opts.until,
                         .elapsed_ms = ms_elapsed,
                         .parse_state = std.meta.activeTag(live_frame._parse_state),

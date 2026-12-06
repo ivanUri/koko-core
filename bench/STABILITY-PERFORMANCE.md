@@ -113,3 +113,27 @@ before pushing, preferably keep them in a private benchmark repository.
 ## Stability V4
 
 The V3 capture count included two synthetic doctype/base-only documents (Reddit and CodePen). These are now excluded from HTML evidence. NO_HTML remains a stability failure; the generic Continue shopping interstitial is classified separately. Native crash evidence remains CRASH. The scheduler/realm lifetime hardening targets potential stale-context paths, not a proven Tiki stack trace; rerun the native regression suite and Tiki with symbols before claiming the crash resolved. The 5s process budget is unchanged.
+
+
+## Stability V5 — export safety and crash localization
+
+The V4 Shopify crash was after DCL and HTTP 200; its exact native stack is
+unavailable. Fix export mutation (synthetic base is now written directly to
+the output stream), respect the CSSOM snapshot flag on empty style nodes,
+and make discovery use `--dump-dom-only` (no CSSOM materialization or
+rendered shadow expansion). Existing normal exports keep their defaults.
+Capture the first root HTML chunk and the complete body at the HTTP callback
+boundary; raw response evidence can be incomplete and is not a compatibility
+pass. CodePen had no observed response status in V4; the new root header,
+first chunk, body-complete and lifecycle budget logs distinguish transport
+from parser/scheduler stalls. Export, cookie persistence and browser teardown
+phase markers are included in benchmark report rows.
+
+Build with native symbols for crash reproduction:
+```sh
+node scripts/dev-build.mjs --zig=/opt/homebrew/bin/zig -- -Dstrip=false
+```
+This requires more disk space than the default stripped build. Rebuild
+before running discovery because it uses the new CLI flag. Run Shopify and
+Tiki repeatedly, then the same 100-site corpus with the unchanged 5-second
+deadline. Do not claim Shopify/Tiki fixed without actual native runs.
