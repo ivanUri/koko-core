@@ -1379,6 +1379,11 @@ test "ProfileStore: load native Chrome profile" {
     try testing.expectEqualStrings("arm", profile.persona.identity.ua_architecture);
     try testing.expectEqualStrings("64", profile.persona.identity.ua_bitness);
     try testing.expectEqualStrings("Asia/Saigon", profile.persona.identity.timezone);
+    // Native mode must not eagerly retain captured anti-detect probe payloads.
+    try testing.expect(profile.canvas_probe_data_url == null);
+    try testing.expect(profile.audio_probe_samples == null);
+    try testing.expect(profile.webgl_probe_pixels == null);
+    try testing.expectEqual(@as(usize, 0), profile.measure_text_baseline.len);
 }
 
 test "ProfileStore: chrome-current remains antidetect" {
