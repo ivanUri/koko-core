@@ -116,9 +116,9 @@ pub const Engine = struct {
 
     pub fn report(self: *const Engine) Report {
         const surfaces = [_]Surface{
-            .canvas, .webgl_identity, .webgl_read_pixels, .audio, .fonts,
-            .text_metrics, .window_keys, .navigator_keys, .html_element_keys,
-            .css_keys, .maths, .client_rects, .svg, .speech_voices,
+            .canvas,       .webgl_identity, .webgl_read_pixels, .audio,             .fonts,
+            .text_metrics, .window_keys,    .navigator_keys,    .html_element_keys, .css_keys,
+            .maths,        .client_rects,   .svg,               .speech_voices,
         };
         var out: Report = .{};
         for (surfaces) |surface| {
