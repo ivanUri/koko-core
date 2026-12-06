@@ -1,0 +1,501 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-ehmcZ0/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+38ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-ehmcZ0/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+81ms]
+      url = https://tuoitre.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+362ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+364ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+366ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+366ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+368ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+368ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+369ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+369ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+370ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+371ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+371ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+371ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+580ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+683ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+683ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+683ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+686ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+686ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+686ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+687ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+687ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+688ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+690ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+693ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1272ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1273ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1273ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1273ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1273ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1273ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1833ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1834ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6111ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6119ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6119ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6119ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6119ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6143ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6144ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = fetch
+      url = https://tuoitre.vn/ajax-stickerhomeright.htm
+      status = 200
+      len = 223638
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = fetch
+      url = https://tuoitre.vn/ajax-newtophot.htm
+      status = 200
+      len = 98459
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+6152ms]
+      url = https://tuoitre.vn/ajax-stickerhomeright.htm
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+6152ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = text complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+6152ms]
+      url = https://tuoitre.vn/ajax-newtophot.htm
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+6152ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6152ms]
+      source = text complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8715ms]
+      src = https://js.aiservice.vn/rec/tto_test.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8767ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9329ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9330ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9330ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9330ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9331ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9331ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9332ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9333ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9892ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+10.444s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+10.999s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.552s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.106s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.659s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.21s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.781s]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.049s]

@@ -1,0 +1,1279 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-yuzedV/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+35ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-yuzedV/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+78ms]
+      url = https://www.figma.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+195ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+215ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+215ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+215ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+215ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+215ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+215ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+216ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+217ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+218ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+219ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+219ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+219ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+220ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+223ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+223ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+224ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+225ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+225ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+225ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+225ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+225ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+235ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+304ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/9104-5a18d21ea507af9e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+306ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/829-dbbbfe9d89a509ef.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+308ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/7217-1c63c38ee6c66b06.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+309ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/6416-5438a2f1b22175e5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+310ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/8146-b69daef121606429.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+315ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/3990-a40d0cf63b35fdda.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+316ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/2-f2a9bac3eefabab8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+328ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/main-app-5a0a6621b2d0dcfb.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+328ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/1293-db8aac2f6a8795e9.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+332ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/5640-16f37ed96d007393.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+337ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/7089-b5517cc4d45579bd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+349ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/app/%5Blang%5D/(bespoke)/page-f7b4200e1674001f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+349ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/app/%5Blang%5D/not-found-3c7834b261a56f8a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+350ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/app/%5Blang%5D/error-72c30da982598da4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+357ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/bf76e631-047ac0aae52ca139.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+360ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/4070-5f7ee549308cc563.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+364ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/377-5db9f94ab2f2d8d8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+364ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/5277-bd08dd173f2aad79.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/1320-485ab5c55574015e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+366ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/3385-a1e184401c27130e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+366ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/145-4c95031069cebcf2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+367ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/app/%5Blang%5D/%5B...slug%5D/page-ca54cc112895d048.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+367ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/4094-452b97dacb216524.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+409ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/4bd1b696-fb67203d6bed212d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+413ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/3914-c0189c2456255ad5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+421ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/3801-122085f6df657439.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+429ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/webpack-1abb6e57c2b357cf.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+464ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+464ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+467ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+501ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+501ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+501ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+501ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+501ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+501ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+502ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+503ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+504ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+511ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+586ms]
+      src = https://www.figma.com/_netlify/_next/static/chunks/6986-096f061ed4aeb73f.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+651ms]
+      0 = 
+  arg(1):   WARN  (string)
+  arg(2): [Statsig] (string)
+  arg(3): Attempting to retrieve a StatsigClient but none was set. (string)
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.047s]

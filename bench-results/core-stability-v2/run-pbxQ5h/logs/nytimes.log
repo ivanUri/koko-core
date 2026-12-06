@@ -1,0 +1,543 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-v9EWcQ/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-v9EWcQ/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+85ms]
+      url = https://www.nytimes.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+714ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+715ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+716ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+718ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+724ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+726ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+744ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+778ms]
+      url = https://static01.nyt.com/ads/tpc-check.html
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 29
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+779ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+780ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+783ms]
+      0 = 
+  arg(1): limitedAds is not set, defaulting to false (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+785ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+785ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+807ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+812ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+813ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+815ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+826ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+831ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+832ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1071ms]
+      src = https://static01.nyt.com/ads/tpc-check.html
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1076ms]
+      src = https://launchpad-wrapper.privacymanager.io/9fab0bf6-df63-42ca-acc5-caf4de668f40/launchpad-liveramp.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1099ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 152
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1218ms]
+      src = https://www.nytimes.com/vi-assets/static-assets/main-CyBzqFdU.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1590ms]
+      0 = 
+  arg(1): <!--
+         0000000                         000        0000000
+       111111111      11111111100          000      111111111
+       00000        111111111111111111      00000      000000
+       000        1111111111111111111111111100000         000
+       000        1111       1111111111111111100          000
+       000         11       0     1111111100              000
+       000          1      00             1               000
+       000               00      00       1               000
+       000             000    00000       1               000
+    00000            0000  00000000       1                00000
+  11111            000 00    000000      000                 11111
+    00000          0000      000000     00000              00000
+       000        10000      000000      000              0000
+       000        00000      000000       1               000
+       000        000000     10000        1     0         000
+       000        1000000 00              1    00         000
+       000         1111111                1 0000          000
+       000          1111111100           000000           000
+       0000          111111111111111110000000            0000
+       111111111        111111111111100000          111111111
+         0000000              00000000              0000000
+
+      NYTimes.com: All the code that's fit to window.print()!
+      We're hiring: https://boards.greenhouse.io/thenewyorktimes
+   --> (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+1591ms]
+      0 = 
+  arg(1): (1/1)
+dd_context: (1/1)
+ rendering_error: true
+  arg(2): (1/1)
+rendering_error: true
+ stack: 
+        <https://www.nytimes.com/vi-assets/static-assets/chunks/captureError-DZhg7ppj.js>
+        e:1
+        <anonymous>:27
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+1591ms]
+      text = arg(1): 
+  name: TypeError (string)
+  message: [react-rendering-error]  (string)
+  stack:
+    TypeError
+        at https://www.nytimes.com/vi-assets/static-assets/main-CyBzqFdU.js:27:655
+
+  json: {"dd_context":{"rendering_error":true}}
+arg(2): {"rendering_error":true}
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1592ms]
+      src = https://www.nytimes.com/vi-assets/static-assets/adslot-BJFeX-XC.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1623ms]
+      source = xhr
+      url = https://als-svc.nytimes.com/als?uri=https%3A%2F%2Fwww.nytimes.com%2Fpages%2Findex.html&typ=hp&prop=nyt&plat=web
+      status = 200
+      len = 2818
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1630ms]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-P528B3&gtm_auth=tfAzqo1rYDLgYhmTnSjPqw&gtm_preview=env-130&gtm_cookies_win=x
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1706ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+1706ms]
+      0 = 
+  arg(1): et2 snippet should only load once per page (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1707ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1710ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1711ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1716ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1717ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1717ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1719ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1719ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1719ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1721ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1722ms]
+      src = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1745ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 211
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+1745ms]
+      name = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      exception = invalid argument
+      line = 1
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+1745ms]
+      url = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1747ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1749ms]
+      src = https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1765ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1766ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1766ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1766ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1767ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2005ms]
+      src = https://static.chartbeat.com/js/chartbeat_mab.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2013ms]
+      src = https://static01.nyt.com/video-static/betamax-releases/player-DyPzMKif.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+2076ms]
+      name = nyt-betamax
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2108ms]
+      src = https://static01.nyt.com/video-static/betamax-releases/cover-0.4.2-DU7VcyRJ.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+2109ms]
+      name = nyt-betamax-cover
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2514ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3767ms]
+      src = https://static01.nyt.com/video-static/betamax-releases/poster-0.4.2-DpmxMnZz.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+3768ms]
+      name = nyt-betamax-poster
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5042ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5857ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6887ms]
+      src = https://static01.nyt.com/video-static/betamax-releases/overlay-controls-0.4.2-BeSuwtpv.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+6888ms]
+      name = nyt-betamax-overlay-controls
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7749ms]
+      src = https://static01.nyt.com/video-static/betamax-releases/pool-0.4.2-D69t3-s5.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7750ms]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8896ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8898ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8915ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8916ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8916ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8916ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9793ms]
+      src = https://securepubads.g.doubleclick.net/tag/js/gpt.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+10.685s]
+      src = https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+10.753s]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 232
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.931s]
+      src = https://static01.nyt.com/video-static/betamax-releases/video-feed-0.4.2-B5jZxL-u.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+12.932s]
+      name = nyt-video-feed
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+13.86s]
+      0 = 
+  arg(1): Unhandled Promise Rejection (unhandledrejection): (string)
+  arg(2): TypeError: Cannot set properties of undefined (setting 'clickfalse')
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:27
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+13.86s]
+      text = arg(1): Unhandled Promise Rejection (unhandledrejection): (string)
+arg(2): 
+  name: TypeError (string)
+  message: Cannot set properties of undefined (setting 'clickfalse') (string)
+  stack:
+    TypeError: Cannot set properties of undefined (setting 'clickfalse')
+        at we (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:4545)
+        at Mr (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:8772)
+        at rt (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:7462)
+        at er (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:2345)
+        at rt (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:7075)
+        at er (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:2345)
+        at Mr (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:8905)
+        at rt (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:7462)
+        at er (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:2345)
+        at Mr (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:8905)
+
+  json: {}
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.861s]
+      src = https://launchpad.privacymanager.io/latest/launchpad.bundle.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+13.868s]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.049s]
+
+[0;33mWARN[0m  js : evaluate module . . . . . . . . . . . . . . . . .  [0m[+14.123s]
+      message = null
+      specifier = https://static01.nytimes.com/newsgraphics/_l-HTaf6CYlN-Q/_app.qVNxJqa1ekRFfXlAxkeTIXQvuNeCYaLzpwMSbjqLtK0/immutable/nodes/2.DTFGGuGR.js
+
+[0;31mERROR js : module compilation failed . . . . . . . . . . . .  [0m[+14.123s]
+      caught = 
+        exception: EvaluationError
+        stack: null
+        line: null
+        caught: false
+      specifier = https://static01.nytimes.com/newsgraphics/_l-HTaf6CYlN-Q/_app.qVNxJqa1ekRFfXlAxkeTIXQvuNeCYaLzpwMSbjqLtK0/immutable/nodes/2.DTFGGuGR.js
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+14.123s]
+      source = dynamic compilation failure
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+14.124s]
+      0 = 
+  arg(1): EvaluationError (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        handleError:2
+        H:1
+        zr:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+14.124s]
+      text = arg(1): EvaluationError (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+14.126s]
+      0 = 
+  arg(1): EvaluationError (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        handleError:2
+        H:1
+        zr:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+14.126s]
+      text = arg(1): EvaluationError (string)

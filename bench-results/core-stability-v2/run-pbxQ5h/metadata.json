@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "mode": "direct-core",
+  "binarySha256": "8a5d069a3c837ff2f1d09e1b4535449f69ada9c9203c7c625337a083d0706b27",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-discovery/run-AXe4qm/stability-corpus.json",
+    "timeoutMs": 15000,
+    "settleMs": 500,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-stability-v2",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": null,
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 13500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 33,
+  "requestedAttempts": 33,
+  "startedAt": "2026-12-06T08:49:07.747Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ]
+}

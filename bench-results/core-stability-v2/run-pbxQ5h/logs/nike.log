@@ -1,0 +1,267 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Nfu7NW/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Nfu7NW/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+85ms]
+      url = https://www.nike.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+811ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+822ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+822ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+865ms]
+      src = https://www.nike.com/static/privacy-core/public/privacy-core.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+907ms]
+      src = https://www.nike.com/static/analytics-client/public/analytics-client.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+921ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+951ms]
+      src = https://www.nike.com/static/uxf/web-shell-client/v1/bundle.umd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+957ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+957ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+957ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+984ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/gridiron/gridiron.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1016ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/optimization-client/optimization-client.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1058ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/bellotti/playmaker/playmaker.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1062ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1063ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1063ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1064ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1405ms]
+      src = https://api.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1432ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1478ms]
+      url = https://www.nike.com/static/uxf/guest-session-html/index.html
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 33
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1478ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1479ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1480ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1503ms]
+      src = https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1528ms]
+      src = https://www.nike.com/assets/vendor/react-dom/18.3.1/react-dom.production.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1785ms]
+      src = https://www.nike.com/assets/vendor/@emotion/core/10.3.1/core.umd.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1808ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled/10.3.0/styled.umd.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1828ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled-base/10.3.0/styled-base.umd.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1876ms]
+      src = https://static-assets.nike.com/video-player/2.2.0/nike-one-video-player.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1969ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1982ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1986ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2016ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/commons.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2068ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2070ms]
+      source = fetch
+      url = https://api.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/mfc
+      status = 200
+      len = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2075ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/footer.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2088ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+3367ms]
+      url = https://api.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/mfc
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3367ms]
+      src = https://www.nike.com/vn/
+      kind = module
+      cacheable = false
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+5266ms]
+      0 = 
+  arg(1): [Nike AI] Initializing controller... (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+5267ms]
+      0 = 
+  arg(1): [Nike AI] Controller initialized and exposed at window.webShellClient.__WS_INTERNAL__.nikeAI (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5900ms]
+      src = https://www.nike.com/_next/static/chunks/542.6997d81a1c807b7e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6510ms]
+      src = https://www.nike.com/_next/static/chunks/webpack-215cf7abc866d2f1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6512ms]
+      src = https://www.nike.com/_next/static/chunks/framework-6f33a84c5592a490.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6512ms]
+      src = https://www.nike.com/_next/static/chunks/main-c6a5aa7ea7abe2d7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6523ms]
+      src = https://www.nike.com/static/uxf/guest-session-html/index.html
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6526ms]
+      src = https://www.nike.com/_next/static/chunks/pages/_app-17b38c0841febd69.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6545ms]
+      src = https://www.nike.com/_next/static/chunks/912-927a7ddcbae88200.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6548ms]
+      src = https://www.nike.com/_next/static/chunks/pages/%5B%5B...page%5D%5D-b2f78b013e5b79e0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.051s]

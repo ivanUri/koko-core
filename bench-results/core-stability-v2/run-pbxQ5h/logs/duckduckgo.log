@@ -1,0 +1,157 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-JzIvxc/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+35ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-JzIvxc/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+84ms]
+      url = https://duckduckgo.com/?q=web+standards
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+519ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+520ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+521ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+522ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+836ms]
+      src = https://duckduckgo.com/dist/b.d5219f12ebd08343c148.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+839ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+839ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+940ms]
+      src = https://duckduckgo.com/dist/lib/l.91ac3e5be1882af0958c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1140ms]
+      src = https://duckduckgo.com/dist/locale/en_US.e3d82de8967f9193968145078bf10df2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1244ms]
+      src = https://duckduckgo.com/dist/util/u.34a5704c516b86d37e93.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1256ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1555ms]
+      src = https://duckduckgo.com/dist/d.ce11ad1732b112b7ecdd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1621ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1723ms]
+      src = https://duckduckgo.com/dist/g.8d74610cb2700421681e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1752ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1755ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1756ms]
+      src = https://duckduckgo.com/?q=web+standards
+      kind = module
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1862ms]
+      src = https://duckduckgo.com/dist/wpmv.6fd934370f71967264af.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1881ms]
+      src = https://duckduckgo.com/dist/wpm.main.f8d42fa4061da907b976.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2107ms]
+      url = https://duckduckgo.com/post3.html
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 15
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+4611ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4612ms]
+      src = https://links.duckduckgo.com/d.js?q=web%20standards&t=A&l=vn-en&s=0&dl=en&ct=VN&vqd=4-187775733289725312730973220604286624627&bing_market=en-VN&p_ent=&ex=-1&dp=nmVnACPJswjB-ALOrAEqvVUBfB20jtELWufD8cIODKezUlQjkW5IDRBFBap5nPCPCdN2xOq1zLJjFwxV0wN9tpU7Sq0T-EVfXikgY1caFWiJ6X13-TEYresxrPv_QgI3ZI_cCT7_jc8WG8bSDPdWaZV3sy8wmhdek2WcIAD3wWbNyHYu3sbbwdSEqAVR3TYKjGEdGrUDkDMff_yBZVkgLQ.I6V8p-Njo9eYiiAsoX18Vw&wpa=Web%20standards&wpl=en&perf_id=c1f068f653ad636c&parent_perf_id=bbbccca130f20c4e&perf_sampled=0&host_region=inc&sp=0&dfrsp=1&wrap=1&aps=0&journey_id=89432d861dbefd4d44c92829a0d66cff&biaexp=b&desktopadclickablecontentexp=b&discussionsciexp=b&litexp=b&msvrtexp=b&searchbarexp=b&weatherexp=b
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+7249ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.045s]

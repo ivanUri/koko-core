@@ -1,0 +1,253 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-zp6B43/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+38ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-zp6B43/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+91ms]
+      url = https://giphy.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+911ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+912ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+916ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+916ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+917ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+918ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+918ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+920ms]
+      src = https://giphy.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+923ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+977ms]
+      src = https://giphy.com/_next/static/chunks/4399-8f060312f35a1041.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+982ms]
+      src = https://giphy.com/_next/static/chunks/2011-4924ff97279adb11.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+983ms]
+      src = https://giphy.com/_next/static/chunks/1798-96c069cbfe888236.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+989ms]
+      src = https://giphy.com/_next/static/chunks/4713-d2871874ef79cbcc.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+996ms]
+      src = https://giphy.com/_next/static/chunks/2668-2e60506111a0bc19.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1009ms]
+      src = https://giphy.com/_next/static/chunks/1f006d11-2a4305ce3e48d155.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1057ms]
+      src = https://giphy.com/_next/static/chunks/main-app-66028c88526a96a8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1057ms]
+      src = https://giphy.com/_next/static/chunks/620c25d9-00c13bb546bf829c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1069ms]
+      src = https://giphy.com/_next/static/chunks/87c73c54-127ce0dff8388735.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1072ms]
+      src = https://giphy.com/_next/static/chunks/7730-e3af29fa26d52a7a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1075ms]
+      src = https://giphy.com/_next/static/chunks/933-4c7810013b8e7a21.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1079ms]
+      src = https://giphy.com/_next/static/chunks/9755-130f6daddc90da91.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1080ms]
+      src = https://giphy.com/_next/static/chunks/9780-d922880d993a493a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1080ms]
+      src = https://giphy.com/_next/static/chunks/5656-314ed3b4a0a16b72.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1080ms]
+      src = https://giphy.com/_next/static/chunks/3223-977ce2cce52352d3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1080ms]
+      src = https://giphy.com/_next/static/chunks/8192-af6fc3b87f34a125.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1081ms]
+      src = https://giphy.com/_next/static/chunks/4082-c19463f1d50d1512.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1081ms]
+      src = https://giphy.com/_next/static/chunks/7016-3bcd5d489f4ed00a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1081ms]
+      src = https://giphy.com/_next/static/chunks/4530-f70cc9dcb144e987.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1083ms]
+      src = https://giphy.com/_next/static/chunks/8928-f7b2087e20768f23.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1083ms]
+      src = https://giphy.com/_next/static/chunks/6590-67646c971c906ea5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1085ms]
+      src = https://giphy.com/_next/static/chunks/1000-ab57bf46ffb39aa5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1089ms]
+      src = https://giphy.com/_next/static/chunks/1864-cd18815a2e25e29c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1094ms]
+      src = https://giphy.com/_next/static/chunks/4029-d6c0b67923bccb7b.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1097ms]
+      src = https://giphy.com/_next/static/chunks/7131-d716303f1770f78a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1098ms]
+      src = https://giphy.com/_next/static/chunks/app/(site)/layout-22dbf2294ba7c126.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1099ms]
+      src = https://giphy.com/_next/static/chunks/9631-72b3d8bcd628b6b4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1099ms]
+      src = https://giphy.com/_next/static/chunks/2014-668bd41ee327f569.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1102ms]
+      src = https://giphy.com/_next/static/chunks/267-f9d081ccbb8f2a13.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1103ms]
+      src = https://giphy.com/_next/static/chunks/5173-d0f0dc7e90f604e4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1103ms]
+      src = https://giphy.com/_next/static/chunks/4500-c1e175559fbcf03c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1103ms]
+      src = https://giphy.com/_next/static/chunks/4084-8680f558fd2b2ca7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1103ms]
+      src = https://giphy.com/_next/static/chunks/9727-a0f8ce7360eae438.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1104ms]
+      src = https://giphy.com/_next/static/chunks/5714-ce137b79a0f089f4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1104ms]
+      src = https://giphy.com/_next/static/chunks/app/(site)/error-b80c9a5dc74282ef.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1105ms]
+      src = https://giphy.com/_next/static/chunks/8848-4802d8d132026050.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1105ms]
+      src = https://giphy.com/_next/static/chunks/app/layout-089f430364142d2a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+1426ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false

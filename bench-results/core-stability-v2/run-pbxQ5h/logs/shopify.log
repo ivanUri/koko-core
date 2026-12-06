@@ -1,0 +1,183 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-S8fM13/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-S8fM13/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+81ms]
+      url = https://www.shopify.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+452ms]
+      src = https://www.shopify.com/vn
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+460ms]
+      src = https://www.shopify.com/vn
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+676ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/entry.client-Rv1JejbA.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+744ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/dux/dux-portal-8.9.0.min.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+749ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/analytics.client-DI9JZ0fw.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+769ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+770ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+895ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+941ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+991ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+994ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1097ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1705ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2013ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2013ms]
+      source = fetch
+      url = https://www.shopify.com/.well-known/dux?v2&_pri=1
+      status = 200
+      len = 226
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2109ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2109ms]
+      url = https://www.shopify.com/.well-known/dux?v2&_pri=1
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2109ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2109ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2109ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+10.006s]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.326s]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.044s]
+
+[0;31mERROR frame : MutObserver.deliverRecords . . . . . . . . . .  [0m[+14.059s]
+      err = JsException
+      caught = 
+        exception: JsException
+        stack: null
+        line: null
+        caught: false
+
+[0;31mERROR frame : frame.deliverMutations . . . . . . . . . . . .  [0m[+14.059s]
+      err = JsException
+      type = root
+      url = https://www.shopify.com/vn
+
+[0;31mERROR js : resolve module . . . . . . . . . . . . . . . . . . [0m[+14.061s]
+      err = ExecutionTerminated
+      specifier = ./chunks/Chevron-Dv4HW-o7.js
+
+[0;31mERROR js : module compilation failed . . . . . . . . . . . .  [0m[+14.061s]
+      caught = 
+        exception: JsException
+        stack: null
+        line: null
+        caught: false
+      specifier = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/LanguageSelectorPanel.island-BimBA6XY.js
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+14.061s]
+      source = dynamic compilation failure
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+14.061s]
+      0 = 
+  arg(1): [createFrame] Failed to load module for h9d107d64: (string)
+  arg(2): JsException (string)
+ stack: 
+        <https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/entry.client-Rv1JejbA.js>
+        o:4
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+14.061s]
+      text = arg(1): [createFrame] Failed to load module for h9d107d64: (string)
+arg(2): JsException (string)
+
+[0;33mWARN[0m  app : fetch stage failed . . . . . . . . . . . . . . .  [0m[+14.063s]
+      stage = background_observation
+      elapsed_ms = 13981
+      wait_ms = 13500
+
+[0;35mFATAL app : fetch error . . . . . . . . . . . . . . . . . . . [0m[+14.063s]
+      err = HostTerminationRequested
+      url = https://www.shopify.com/
+
+[0;35mFATAL app : exit . . . . . . . . . . . . . . . . . . . . . .  [0m[+14.198s]
+      err = HostTerminationRequested

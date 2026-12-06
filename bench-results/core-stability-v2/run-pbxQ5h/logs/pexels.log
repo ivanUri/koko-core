@@ -1,0 +1,164 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-x29GM7/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+35ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-x29GM7/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+83ms]
+      url = https://www.pexels.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+525ms]
+      src = https://cdn-au.onetrust.com/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+528ms]
+      src = https://www.pexels.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+563ms]
+      src = https://www.pexels.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+588ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 157
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+651ms]
+      source = xhr
+      url = https://cdn-au.onetrust.com/consent/1c7f9d87-8981-473d-9c15-3d643360202d/1c7f9d87-8981-473d-9c15-3d643360202d.json
+      status = 200
+      len = 7087
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+767ms]
+      src = https://static.pexels.com/1/_next/static/chunks/77656.7ac0d1cf5b537cb2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+810ms]
+      src = https://static.pexels.com/1/_next/static/chunks/10242.5303a9a1cec54929.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+878ms]
+      src = https://static.pexels.com/1/_next/static/chunks/webpack-c3771dc0925cf59c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+879ms]
+      src = https://static.pexels.com/1/_next/static/chunks/framework-dd5824941e7b43d6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+883ms]
+      src = https://static.pexels.com/1/_next/static/chunks/main-f364c0816f5908d0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+969ms]
+      src = https://static.pexels.com/1/_next/static/chunks/pages/_app-10c8e11986e31e11.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1045ms]
+      src = https://static.pexels.com/1/_next/static/chunks/57870-cf783c93465599ec.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1045ms]
+      src = https://static.pexels.com/1/_next/static/chunks/33749-8a91824fc8fc3136.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1046ms]
+      src = https://static.pexels.com/1/_next/static/chunks/56451-0dffddb2aefc5945.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1046ms]
+      src = https://static.pexels.com/1/_next/static/chunks/13026-f5421caecaf9fc62.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1047ms]
+      src = https://static.pexels.com/1/_next/static/chunks/55064-afb4bacc26e9acc4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1047ms]
+      src = https://static.pexels.com/1/_next/static/chunks/22604-2ebe33954e704766.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1048ms]
+      src = https://static.pexels.com/1/_next/static/chunks/53850-0e920a04bcbdbf01.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1048ms]
+      src = https://static.pexels.com/1/_next/static/chunks/63002-e3bd9564aa0bfefe.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1049ms]
+      src = https://static.pexels.com/1/_next/static/chunks/50880-6d2747c6286f0ee4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1049ms]
+      src = https://static.pexels.com/1/_next/static/chunks/75494-cd3e7e72b68c31c8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1049ms]
+      src = https://static.pexels.com/1/_next/static/chunks/42650-b655ea289202e111.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1051ms]
+      src = https://static.pexels.com/1/_next/static/chunks/9635-cdb8b5b940c8c268.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1052ms]
+      src = https://static.pexels.com/1/_next/static/chunks/63883-8bb6690031dd8058.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1053ms]
+      src = https://static.pexels.com/1/_next/static/chunks/57149-f8042204ffd8ab84.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1053ms]
+      src = https://static.pexels.com/1/_next/static/chunks/47588-5b93b03d14c9eee5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1053ms]
+      src = https://static.pexels.com/1/_next/static/chunks/53222-c7dfe4a9a2543694.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1054ms]
+      src = https://static.pexels.com/1/_next/static/chunks/pages/home-19f950754a9225db.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.047s]

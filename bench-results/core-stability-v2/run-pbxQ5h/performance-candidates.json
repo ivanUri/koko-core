@@ -1,0 +1,12 @@
+[
+  {
+    "id": "amazon",
+    "url": "https://www.amazon.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "giphy",
+    "url": "https://giphy.com/",
+    "category": "media-entertainment"
+  }
+]

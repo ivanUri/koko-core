@@ -1,0 +1,274 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-8Y3Zkd/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-8Y3Zkd/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+80ms]
+      url = https://www.ikea.com/us/en/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2145ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2321ms]
+      src = https://www.ikea.com/us/en/experiment-fragment/scripts/kickstart-L4ZW5VIT.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2384ms]
+      src = https://www.ikea.com/us/en/cookieconsent/scripts/cookieconsent-onetrust-js.js?v=mwf1j0y3
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2390ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2390ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2397ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2673ms]
+      src = https://accounts.ikea.com/resources/cie-utils/cie-utils-fragment.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2739ms]
+      src = https://www.ikea.com/us/en/token-service/token-service-kic3T_xq.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2740ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2740ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2764ms]
+      src = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.727ba737.bundle.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3092ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-ca9d4bb0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3106ms]
+      src = https://www.ikea.com/global/assets/dwf/in-clude/in-clude.min.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3106ms]
+      src = https://www.ikea.com/global/assets/dwf/lower-funnel-fragments/root-CtU-oX_h.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3110ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-C9hcne4a.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3115ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-C9hcne4a.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3136ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3329ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3390ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3406ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3410ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3445ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3504ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3711ms]
+      src = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.727ba737.bundle.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3711ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-ca9d4bb0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3712ms]
+      src = https://www.ikea.com/global/assets/dwf/listing/client-BVV97ebr.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3725ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3730ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3730ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3730ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3749ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3761ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3781ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3802ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3802ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3802ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3802ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3809ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3809ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-BhkGldVa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3809ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-C9hcne4a.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3847ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/main-D5LoJIiM.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4324ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/instantpage-CyzbhCwV.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4325ms]
+      src = https://www.ikea.com/us/en/experiment-fragment/scripts/index-SPEL7CBO.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4369ms]
+      src = https://www.ikea.com/us/en/search/v2/box.DZjQVpbF.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4406ms]
+      src = https://www.ikea.com/us/en/nudge/main.DT_yvHpu.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4411ms]
+      src = https://www.ikea.com/us/en/loyalty/wlo-modal/assets/index-DLoXEQ_d.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4414ms]
+      src = https://www.ikea.com/us/en/shoppingcart/agent/agent-3-0-0.c3P_TgOy.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4415ms]
+      src = https://www.ikea.com/us/en/ingka-isx-billie-widget/assets/index-BANoySpi.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4605ms]
+      src = https://www.ikea.com/us/en/marketing-tags/scripts/mt-script-loader.080235e4.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4608ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4626ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.044s]

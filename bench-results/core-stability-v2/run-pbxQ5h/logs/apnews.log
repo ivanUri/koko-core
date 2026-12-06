@@ -1,0 +1,1733 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-wH1Qcp/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+38ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-wH1Qcp/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+81ms]
+      url = https://apnews.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+418ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+419ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+419ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+420ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+680ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=apnews.com
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+902ms]
+      src = https://apcdp.apnews.com/script.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+935ms]
+      0 = 
+  arg(1): [BC][DEBUG] article:section meta tag unavailable. (string)
+ stack: 
+        <https://apcdp.apnews.com/script.js>
+        _getPrimarySection:18
+        onPrepare:7
+        handlePreListeners:114
+        checkPreListeners:127
+        a:274
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:278
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+935ms]
+      text = arg(1): [BC][DEBUG] article:section meta tag unavailable. (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+935ms]
+      0 = 
+  arg(1): [BC][DEBUG] keyword meta tag unavailable. (string)
+ stack: 
+        <https://apcdp.apnews.com/script.js>
+        _getKeywords:28
+        onPrepare:8
+        handlePreListeners:114
+        checkPreListeners:127
+        a:274
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:278
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+935ms]
+      text = arg(1): [BC][DEBUG] keyword meta tag unavailable. (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+937ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+938ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+938ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+938ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+938ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+938ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+939ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+939ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+939ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+940ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+940ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+940ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+940ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+940ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+949ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+949ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+950ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+952ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+952ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+952ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+953ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+953ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+954ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+954ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+954ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+954ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+954ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+957ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1001ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1004ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1411ms]
+      src = https://live.primis.tech/live/liveView.php?s=122330
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1452ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 35
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1677ms]
+      src = https://live.primis.tech/live/liveView.php?s=122329
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+3316ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 37
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3316ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+3339ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 39
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3339ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3353ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3353ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3356ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3357ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3443ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3444ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3448ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3450ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+3476ms]
+      url = https://www.puzzmo.com/_embed/latest.html?embedID=apnews-rotating-no-header-daily
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 86
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6644ms]
+      src = https://client.threenoodles.com/dist/embed/embed.js?partnerid=YtUP5pFgG3NV3EGrs2Mf&quizid=e6ce5c6e-296b-400f-ab23-2f62f4e588b2&partnername=AP&outerpadding=25px&formfactor=desktop&maxwidth=800&maxheight=600&startup=after_listener&theme=light&target=threenoodles-widget-e6ce5c6e-296b-400f-ab23-2f62f4e588b2
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+6681ms]
+      url = https://client.threenoodles.com/iframe-scaffold.html?partnerid=YtUP5pFgG3NV3EGrs2Mf&quizid=e6ce5c6e-296b-400f-ab23-2f62f4e588b2&partnername=AP&outerpadding=25px&formfactor=desktop&maxwidth=800&maxheight=600&startup=after_listener&theme=light&urlorigin=https%3A%2F%2Fapnews.com%2F&sharekey=e6ce5c6e-296b-400f-ab23-2f62f4e588b2#userid=a17561a9-dd6a-4979-bd1b-7b2f32f89454
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 88
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6738ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6780ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6807ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6810ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6813ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6822ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6825ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6832ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6841ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7129ms]
+      src = https://www.dianomi.com/js/contextfeed.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7168ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7224ms]
+      src = https://www.dianomi.com/js/contextfeedAPNews.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7376ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7434ms]
+      src = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+7439ms]
+      name = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      exception = Cannot read properties of null (reading 'src')
+      line = 2
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+7439ms]
+      url = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7439ms]
+      src = https://ak.sail-horizon.com/spm/spm.v1.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7495ms]
+      src = https://tru.am/scripts/custom/associatedpress.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7532ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+7729ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 225
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+7730ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+7730ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+7757ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 227
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+7757ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7757ms]
+      src = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.9ba671df58a6ea2d76207d140461c228.gz.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7800ms]
+      name = bsp-carousel-read-more
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-header
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-header
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-header-leaderboard
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-header-leaderboard
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-scroll-shade
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-scroll-shade
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-scroll-shade
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-scroll-shade
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-scroll-shade
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-jw-player
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-listcarousel
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-listcarousel
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-list-loadmore
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-list-loadmore
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-list-trending
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-nav
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-nav
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-search-overlay
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7801ms]
+      name = bsp-search-overlay
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-timestamp
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-video-card
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7802ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+7803ms]
+      name = bsp-custom-headline
+
+[0;32mINFO[0m  js : console.timeLog . . . . . . . . . . . . . . . . .  [0m[+7956ms]
+      label = %cLeaderboard
+      elapsed = 0
+
+[0;32mINFO[0m  js : console.time . . . . . . . . . . . . . . . . . . . [0m[+8069ms]
+      label = %cLeaderboard
+      err = duplicate timer
+
+[0;32mINFO[0m  js : console.timeLog . . . . . . . . . . . . . . . . .  [0m[+8069ms]
+      label = %cLeaderboard
+      elapsed = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+14.048s]
