@@ -519,7 +519,6 @@ test "Page: shutting down one realm unlinks only its finalizer identity nodes" {
     try std.testing.expectEqual(@as(usize, 1), fc.identity_count);
 }
 
-
 test "Page: finalizer retirement preserves more than 255 live identities" {
     const Env = @import("../js/Env.zig");
     const env: *Env = @ptrFromInt(@alignOf(Env));
