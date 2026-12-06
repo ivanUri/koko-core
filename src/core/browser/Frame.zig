@@ -4442,6 +4442,19 @@ const DeferDocumentParseCallback = struct {
         // marks draining + resets scheduler; parser callbacks re-check realm.
         if (!navDeliverable(self.frame)) return null;
 
+        // Persist received root HTML before parser-blocking JS can monopolize
+        // the isolate. This optional artifact is raw HTTP evidence, never DOM.
+        if (self.frame.parent == null and !self.as_xml and self.raw_html.len != 0) {
+            if (self.frame._session.fetch_response_html_file) |path| {
+                const process_io = @import("../../support/io.zig").get();
+                if (std.Io.Dir.cwd().createFile(process_io, path, .{ .truncate = true })) |file| {
+                    defer file.close(process_io);
+                    var writer = file.writer(process_io, &.{});
+                    writer.interface.writeAll(self.raw_html) catch {};
+                    writer.interface.flush() catch {};
+                } else |_| {}
+            }
+        }
         self.frame._document_parse_active = true;
         defer self.frame._document_parse_active = false;
 

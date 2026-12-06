@@ -915,6 +915,7 @@ pub fn drainAllRealmMicrotasks(self: *Env) void {
     const n = self.context_count;
     @memcpy(snapshot[0..n], self.contexts[0..n]);
     for (snapshot[0..n]) |ctx| {
+        if (self.isExecutionTerminating()) break;
         if (!self.isContextRegistered(ctx)) continue;
         if (ctx.execution.realmState() == .dead) continue;
         v8.v8__MicrotaskQueue__PerformCheckpoint(ctx.microtask_queue, self.isolate.handle);
@@ -953,7 +954,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
     }
 
     const v8_isolate = self.isolate.handle;
-    if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) {
+    if (self.isExecutionTerminating()) {
         return;
     }
 
@@ -974,11 +975,11 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
         // A host deadline may arrive while V8 is draining a checkpoint. Do not
         // keep replaying pending passes after TerminateExecution was requested;
         // return so the browser runner can unwind and report the cancellation.
-        if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
+        if (self.isExecutionTerminating()) return;
         self.checkpoint_pending = false;
         var i: usize = 0;
         while (i < self.context_count) : (i += 1) {
-            if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
+            if (self.isExecutionTerminating()) return;
             const ctx = self.contexts[i];
             const exec = &ctx.execution;
             const frame_id = exec.frameId();
@@ -1038,7 +1039,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
             checkpoint_passes += 1;
             RealmLifecycleKernel.traceMicrotaskCheckpoint(true, frame_id, epoch, st);
             v8.v8__MicrotaskQueue__PerformCheckpoint(ctx.microtask_queue, v8_isolate);
-            if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
+            if (self.isExecutionTerminating()) return;
             if (builtin.optimize == .debug) {
                 log.debug(.frame, "microtask.checkpoint.done", .{
                     .frame_id = frame_id,
@@ -1057,7 +1058,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
     self.checkpoint_active = false;
     self.clearSchedulerSuppression();
 
-    if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
+    if (self.isExecutionTerminating()) return;
 
     // Promise/event/timer checkpoints may run while their scheduler callback
     // still owns V8 locals, events and listener handles. They may drain only
@@ -1106,6 +1107,7 @@ fn flushPendingIdentityRemovals(self: *Env) void {
 }
 
 pub fn pumpSchedulerTasks(self: *Env) void {
+    if (self.isExecutionTerminating()) return;
     if (self.scheduler_pump_depth >= MAX_SCHEDULER_PUMP_DEPTH) return;
     if (self.anyContextOnV8Stack()) return;
     self.scheduler_pump_depth += 1;
@@ -1143,6 +1145,7 @@ pub fn runMacrotasks(self: *Env) !void {
     @memcpy(snapshot[0..n], self.contexts[0..n]);
 
     for (snapshot[0..n]) |ctx| {
+        if (self.isExecutionTerminating()) break;
         if (!self.isContextRegistered(ctx)) continue;
         const exec = &ctx.execution;
         if (exec.realmState() == .dead) {
@@ -1216,6 +1219,7 @@ pub fn runOneMacrotaskRoundWithMode(self: *Env, allow_draining: bool) !bool {
     @memcpy(snapshot[0..n], self.contexts[0..n]);
 
     for (snapshot[0..n]) |ctx| {
+        if (self.isExecutionTerminating()) break;
         if (!self.isContextRegistered(ctx)) continue;
         const exec = &ctx.execution;
         if (exec.realmState() == .dead) {
@@ -1356,7 +1360,7 @@ pub fn pumpMessageLoop(self: *const Env) void {
     // later host tick continues from the platform queue, so bounded pumping
     // preserves progress without allowing one page to monopolize the loop.
     var turns: u8 = 0;
-    while (turns < 64 and v8.v8__Platform__PumpMessageLoop(platform, isolate, false)) : (turns += 1) {}
+    while (turns < 64 and !self.isExecutionTerminating() and v8.v8__Platform__PumpMessageLoop(platform, isolate, false)) : (turns += 1) {}
 }
 
 pub fn hasBackgroundTasks(self: *const Env) bool {
@@ -1372,7 +1376,7 @@ pub fn waitForBackgroundTasks(self: *Env) void {
     const platform = self.platform.handle;
     var timer = Timer.start() catch return;
     const budget_ns = 2 * std.time.ns_per_s;
-    while (v8.v8__Isolate__HasPendingBackgroundTasks(isolate)) {
+    while (!self.isExecutionTerminating() and v8.v8__Isolate__HasPendingBackgroundTasks(isolate)) {
         // Use non-blocking turns so a page-owned task that continually queues
         // more platform work cannot hold teardown forever. Completed work is
         // still drained in order; the bounded budget is only a safety valve

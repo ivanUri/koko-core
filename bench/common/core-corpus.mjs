@@ -8,13 +8,13 @@ export function inspectDiagnostics(diagnostic = "") {
   const status = hasChallenge ? challengeBlock.match(/^\s*http_status\s*=\s*(\d{3})\s*$/mi)?.[1] : null;
   const blocked = hasChallenge && /^\s*blocking_confirmed\s*=\s*true\s*$/mi.test(challengeBlock);
   const jsErrorHint = /JsException|uncaught|(?:Type|Reference|Syntax|Range)Error:|script eval watchdog terminate|client-side exception/i.test(clean);
-  const networkErrorHint = /navigate failed|SslConnectError|CouldntConnect|CouldntResolveHost/i.test(clean);
+  const networkErrorHint = /navigate failed|SslConnectError|CouldntConnect|CouldntResolveHost|script fetch error|Unsupported transfer URL/i.test(clean);
   const nativeCrashHint = /Segmentation fault at address|thread \d+ panic:|panic: reached unreachable code/i.test(clean);
   return {waitOutcome:outcome,httpStatus:status ? Number(status) : null,blockingConfirmed:blocked,jsErrorHint,networkErrorHint,nativeCrashHint};
 }
 
 export function classifyCorpusRow(row) {
-  if (row.status === "CRASH" || row.nativeCrashHint || row.status === "TIMEOUT") return "STABILITY";
+  if (row.status === "CRASH" || row.nativeCrashHint || row.status === "TIMEOUT" || row.status === "PARTIAL_HTML") return "STABILITY";
   if (row.status !== "DOCUMENT_CAPTURED" || row.jsErrorHint || row.networkErrorHint ||
       row.blockingConfirmed || (row.httpStatus != null && row.httpStatus >= 400)) return "COMPATIBILITY_BACKLOG";
   // A positive lifecycle observation and HTTP evidence are mandatory for a
