@@ -852,7 +852,7 @@ async function main() {
       channel: "stable",
       platform: "macos",
       architecture: "arm64",
-      browserVersion: results.uaData?.uaFullVersion || (results.navigator?.userAgent.match(/Chrome\\/([0-9.]+)/)?.[1] || ""),
+      browserVersion: results.uaData?.uaFullVersion || (results.navigator?.userAgent.split("Chrome/")[1]?.split(" ")[0] || ""),
       capturedAt: new Date().toISOString(),
       capturedFrom: target.url,
     } : undefined,
