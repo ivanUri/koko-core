@@ -77,6 +77,7 @@ pub const FetchOpts = struct {
     dump: dump.Opts = .{},
     writer: ?*std.Io.Writer = null,
     dump_html_file: ?[]const u8 = null,
+    dump_response_html_file: ?[]const u8 = null,
 };
 
 const ProgressSnapshot = struct {
@@ -107,6 +108,8 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     if (opts.wait_selector != null and opts.wait_selector_deep != null) return error.ConflictingWaitSelectors;
     const session = if (browser.session) |*session| session else return error.SessionNotAvailable;
     session.injected_script = opts.inject_script;
+    session.fetch_response_html_file = opts.dump_response_html_file;
+    defer session.fetch_response_html_file = null;
     log.debug(.app, "fetch create page", .{ .url = url });
     const frame = try session.createPage();
     log.debug(.app, "fetch navigate start", .{ .url = url });
@@ -118,9 +121,11 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     // case, so capture the browser state accumulated so far before returning
     // a wait/action error.
     var application_snapshot_emitted = false;
-    errdefer if (!application_snapshot_emitted) {
-        session.emitApplicationStorageSnapshot(frame);
-        profile_session.saveExecutionCheckpoint(session, frame.url);
+    errdefer if (!application_snapshot_emitted and !browser.isHostTerminationRequested()) {
+        if (session.currentFrame()) |live_frame| {
+            session.emitApplicationStorageSnapshot(live_frame);
+            profile_session.saveExecutionCheckpoint(session, live_frame.url);
+        }
     };
 
     var runner = try session.runner(.{});
@@ -153,11 +158,12 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     log.info(.app, "fetch lifecycle outcome", .{ .outcome = wait_outcome, .until = opts.wait_until });
     if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
     diagnostic_stage = "background_observation";
-    if (opts.observe_ms > 0) {
-        log.debug(.app, "fetch background observe start", .{ .url = url, .observe_ms = opts.observe_ms });
+    if (opts.observe_ms > 0 and wait_outcome == .completed) {
+        log.info(.app, "fetch background observe start", .{ .observe_ms = opts.observe_ms });
+        const observe_started = @import("support/datetime.zig").milliTimestamp(.monotonic);
         try runner.pumpFor(opts.observe_ms);
         if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
-        log.debug(.app, "fetch background observe done", .{ .url = url });
+        log.info(.app, "fetch background observe done", .{ .elapsed_ms = @import("support/datetime.zig").milliTimestamp(.monotonic) -| observe_started });
     }
     diagnostic_stage = "lazy_expansion";
     if (opts.expand_lazy) {
@@ -225,6 +231,7 @@ pub fn fetch(_: *App, browser: *Browser, url: [:0]const u8, opts: FetchOpts) !vo
     diagnostic_stage = "pre_snapshot_termination_check";
     if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
     diagnostic_stage = "snapshot_export";
+    log.info(.app, "fetch snapshot start", .{});
 
     // Snapshot browser-owned storage after all requested waits/actions have
     // settled. This powers Observatory's Application panel without exposing
