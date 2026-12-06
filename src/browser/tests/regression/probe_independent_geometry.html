@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending">
+<div id="cRect1" style="position:absolute;width:73px;height:19px"></div>
+<div id="plain" style="position:absolute;width:73px;height:19px"></div>
+<svg width="900" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect id="svgBox" x="7" y="11" width="530" height="41"></rect>
+  <rect id="ordinary" x="7" y="11" width="530" height="41"></rect>
+  <text id="probeText" class="svgrect-emoji" font-size="20">abc</text>
+  <text id="plainText" font-size="20">abc</text>
+</svg>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.getAttribute("data-error")),
+};
+try {
+  const el = id => document.getElementById(id);
+  const eq = (a,b,label) => { if (a !== b) throw new Error(label + ": " + a + " != " + b); };
+  const a = el("cRect1").getBoundingClientRect();
+  const b = el("plain").getBoundingClientRect();
+  eq(a.width,b.width,"ID-independent width");
+  eq(a.height,b.height,"ID-independent height");
+  const box = el("svgBox").getBBox();
+  const ordinary = el("ordinary").getBBox();
+  for (const key of ["x","y","width","height"]) eq(box[key],ordinary[key],"SVG "+key);
+  eq(box.width,530,"SVG actual width");
+  eq(box.height,41,"SVG actual height");
+  eq(el("probeText").getComputedTextLength(),el("plainText").getComputedTextLength(),"class-independent text length");
+  const rect = new DOMRect(123456789.123,20.25,-0.125,-2.5);
+  eq(rect.x,123456789.123,"double x");
+  eq(rect.left,123456789.123-0.125,"signed left");
+  eq(typeof window.VideoDecoder,"undefined","unsupported decoder");
+  eq(typeof window.WebTransport,"undefined","unsupported transport");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.setAttribute("data-error", String(error));
+}
+</script>
