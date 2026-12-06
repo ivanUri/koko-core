@@ -80,7 +80,7 @@ pending_identity_removals: std.ArrayList(PendingIdentityRemoval) = .empty,
 
 // Finalizer callbacks for Zig instances exposed to v8 in this Page. Keyed by
 // Zig instance ptr. The backing FinalizerCallback.Identity structs come from
-// Session.fc_identity_pool so they outlive the Page for v8 weak-callback
+// Env.fc_identity_pool so they outlive the Page and Session for v8 weak-callback
 // safety.
 finalizer_callbacks: std.AutoHashMapUnmanaged(usize, *Session.FinalizerCallback) = .empty,
 
@@ -232,7 +232,7 @@ fn retireFinalizerIdentityNodes(fc: *Session.FinalizerCallback, identity: *js.Id
     var current = fc.identities;
     var kept_head: ?*Session.FinalizerCallback.Identity = null;
     var kept_tail: ?*Session.FinalizerCallback.Identity = null;
-    var kept_count: u8 = 0;
+    var kept_count: usize = 0;
 
     // Detach the published chain first. A weak callback may run as soon as a
     // node is marked done and is then allowed to destroy that session-owned
@@ -475,18 +475,19 @@ pub fn detachFinalizer(self: *Page, finalizer_ptr_id: usize) void {
 test "Page: shutting down one realm unlinks only its finalizer identity nodes" {
     var retired_identity: js.Identity = .{};
     var live_identity: js.Identity = .{};
-    const session: *Session = @ptrFromInt(@alignOf(Session));
+    const Env = @import("../js/Env.zig");
+    const env: *Env = @ptrFromInt(@alignOf(Env));
     const page: *Page = @ptrFromInt(@alignOf(Page));
 
     var retired_first: Session.FinalizerCallback.Identity = .{
-        .session = session,
+        .env = env,
         .page = page,
         .identity = &retired_identity,
         .finalizer_ptr_id = 1,
         .resolved_ptr_id = 11,
     };
     var live: Session.FinalizerCallback.Identity = .{
-        .session = session,
+        .env = env,
         .page = page,
         .identity = &live_identity,
         .finalizer_ptr_id = 1,
@@ -495,7 +496,7 @@ test "Page: shutting down one realm unlinks only its finalizer identity nodes" {
         .resolved_ptr_id = 11,
     };
     var retired_last: Session.FinalizerCallback.Identity = .{
-        .session = session,
+        .env = env,
         .page = page,
         .identity = &retired_identity,
         .finalizer_ptr_id = 1,
@@ -515,7 +516,40 @@ test "Page: shutting down one realm unlinks only its finalizer identity nodes" {
     try std.testing.expect(!live.done);
     try std.testing.expectEqual(@as(?*Session.FinalizerCallback.Identity, &live), fc.identities);
     try std.testing.expectEqual(@as(?*Session.FinalizerCallback.Identity, null), live.next);
-    try std.testing.expectEqual(@as(u8, 1), fc.identity_count);
+    try std.testing.expectEqual(@as(usize, 1), fc.identity_count);
+}
+
+test "Page: finalizer retirement preserves more than 255 live identities" {
+    const Env = @import("../js/Env.zig");
+    const env: *Env = @ptrFromInt(@alignOf(Env));
+    const page: *Page = @ptrFromInt(@alignOf(Page));
+    var live_identity: js.Identity = .{};
+    var retired_identity: js.Identity = .{};
+    var nodes: [300]Session.FinalizerCallback.Identity = undefined;
+    var fc: Session.FinalizerCallback = undefined;
+    fc.identities = null;
+    fc.identity_count = 0;
+    for (&nodes, 0..) |*node, i| {
+        node.* = .{
+            .env = env,
+            .page = page,
+            .identity = &live_identity,
+            .finalizer_ptr_id = 1,
+            .resolved_ptr_id = i + 1,
+            .next = fc.identities,
+        };
+        fc.identities = node;
+        fc.identity_count += 1;
+    }
+    retireFinalizerIdentityNodes(&fc, &retired_identity);
+    try std.testing.expectEqual(@as(usize, nodes.len), fc.identity_count);
+    var count: usize = 0;
+    var current = fc.identities;
+    while (current) |node| : (current = node.next) {
+        try std.testing.expect(!node.done);
+        count += 1;
+    }
+    try std.testing.expectEqual(@as(usize, nodes.len), count);
 }
 
 pub fn getOrCreateOrigin(self: *Page, key_: ?[]const u8) !*js.Origin {

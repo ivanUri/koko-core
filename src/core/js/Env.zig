@@ -103,6 +103,10 @@ app: *App,
 
 allocator: Allocator,
 
+// Weak callback parameters must survive every Session replacement until V8
+// has disposed the isolate. Retired callbacks never dereference their Page.
+fc_identity_pool: std.heap.MemoryPool(@import("../browser/Session.zig").FinalizerCallback.Identity) = .empty,
+
 platform: *const Platform,
 
 // the global isolate
@@ -338,6 +342,7 @@ pub fn deinit(self: *Env) void {
     }
     self.isolate.exit();
     self.isolate.deinit();
+    self.fc_identity_pool.deinit(app.allocator);
     v8.v8__ArrayBuffer__Allocator__DELETE(self.isolate_params.array_buffer_allocator.?);
     allocator.destroy(self.isolate_params);
 }

@@ -388,6 +388,20 @@ pub fn mapZigInstanceToJs(self: *const Local, js_obj_handle: ?*const v8.Object, 
                 return (js.Object.Global{ .handle = gop.value_ptr.* }).local(self);
             }
 
+            // New entries must never survive a failed wrapper construction.
+            // Before Global__New the value is uninitialized; remove the key
+            // without reading it. After publication reset the owned handle.
+            var global_created = false;
+            errdefer {
+                if (global_created) {
+                    if (ctx.identity.identity_map.fetchRemove(resolved_ptr_id)) |entry| {
+                        var handle = entry.value;
+                        v8.v8__Global__Reset(&handle);
+                    }
+                } else {
+                    _ = ctx.identity.identity_map.remove(resolved_ptr_id);
+                }
+            }
             const isolate = self.isolate;
             const JsApi = bridge.Struct(ptr.child).JsApi;
 
@@ -434,30 +448,34 @@ pub fn mapZigInstanceToJs(self: *const Local, js_obj_handle: ?*const v8.Object, 
             // dont' use js_obj.persist(), because we don't want to track this in
             // context.global_objects, we want to track it in context.identity_map.
             v8.v8__Global__New(isolate.handle, js_obj.handle, gop.value_ptr);
+            global_created = true;
             if (resolved.finalizer) |finalizer| {
                 const finalizer_ptr_id = finalizer.ptr_id;
 
                 const page = ctx.page;
-                const session = page.session;
+                const env = ctx.env;
+                const identity_finalizer = try env.fc_identity_pool.create(env.app.allocator);
+                errdefer env.fc_identity_pool.destroy(identity_finalizer);
                 const finalizer_gop = try page.finalizer_callbacks.getOrPut(page.frame_arena, finalizer_ptr_id);
                 if (finalizer_gop.found_existing == false) {
                     // This is the first context (and very likely only one) to
                     // see this Zig instance. We need to create the FinalizerCallback
                     // so that we can cleanup on Page teardown if v8 doesn't finalize.
                     errdefer _ = page.finalizer_callbacks.remove(finalizer_ptr_id);
-                    finalizer.acquire_ref(finalizer_ptr_id);
                     finalizer_gop.value_ptr.* = try self.createFinalizerCallback(
                         resolved_ptr_id,
                         finalizer_ptr_id,
                         finalizer.release_ref_from_zig,
                         finalizer.force_deinit_from_zig,
                     );
+                    // No fallible allocation remains before publishing the weak
+                    // callback. Only now acquire the native object's reference.
+                    finalizer.acquire_ref(finalizer_ptr_id);
                 }
                 const fc = finalizer_gop.value_ptr.*;
-                const identity_finalizer = try session.fc_identity_pool.create(session.browser.app.allocator);
                 identity_finalizer.* = .{
                     .page = page,
-                    .session = session,
+                    .env = env,
                     .identity = ctx.identity,
                     .finalizer_ptr_id = finalizer_ptr_id,
                     .resolved_ptr_id = resolved_ptr_id,
@@ -1453,14 +1471,14 @@ fn resolveT(comptime T: type, value: *T) Resolved {
                     const identity_finalizer: *FinalizerCallback.Identity = @ptrCast(@alignCast(ptr));
 
                     // Identity is allocated from pool, so it's valid even after frame reset.
-                    const session = identity_finalizer.session;
+                    const env = identity_finalizer.env;
                     const resolved_ptr_id = identity_finalizer.resolved_ptr_id;
-                    defer session.fc_identity_pool.destroy(identity_finalizer);
+                    defer env.fc_identity_pool.destroy(identity_finalizer);
 
                     // `done` is the terminal retired-page state. Page teardown
                     // removes this key from the identity map before releasing
                     // its arenas, so a late V8 callback must only reset its
-                    // session-owned Global copy. In particular, it must never
+                    // isolate-owned Global copy. In particular, it must never
                     // dereference identity_finalizer.page: that Page may
                     // already have been returned to page_pool.
                     if (identity_finalizer.done) {

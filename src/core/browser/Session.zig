@@ -75,10 +75,6 @@ emulation: ?*const @import("EmulationState.zig").State = null,
 // Shared allocator. Used by Session itself and borrowed by Pages.
 arena_pool: *ArenaPool,
 
-// Pool for FinalizerCallback.Identity structs. These must survive Page
-// teardowns so V8 weak callbacks can validate the FC before dereferencing it.
-fc_identity_pool: std.heap.MemoryPool(FinalizerCallback.Identity),
-
 // The currently-active Page
 // flips this pointer.
 _active: ?*Page = null,
@@ -144,7 +140,6 @@ pub fn init(self: *Session, browser: *Browser, notification: *Notification) !voi
         .storage_shed = .{},
         .browser = browser,
         .notification = notification,
-        .fc_identity_pool = .empty,
         .cookie_jar = storage.Cookie.Jar.init(allocator),
         .fingerprint_seed = FingerprintSeed.sessionSeed(
             browser.app.config.profile.id,
@@ -224,12 +219,9 @@ pub fn deinit(self: *Session) void {
     self.cookie_jar.deinit();
     self._client_hints_origins.deinit(self.arena);
 
-    // Force V8 to flush any remaining weak callbacks while
-    // fc_identity_pool is still alive. Identity structs allocated from
-    // this pool back V8 weak-callback parameters; freeing the pool first
-    // would leave dangling pointers that segfault on the next GC.
+    // Encourage collection, but do not assume GC drains every weak callback.
+    // The callback parameter pool belongs to Env and survives Session teardown.
     self.browser.env.memoryPressureNotification(.critical);
-    self.fc_identity_pool.deinit(self.browser.app.allocator);
 
     // storage_shed and all Lookup contents use the session arena. Reset the
     // root before returning that arena to the pool; freeing entries through the
@@ -1286,14 +1278,14 @@ pub const FinalizerCallback = struct {
     // Linked list of Identities referencing this FC.
     identities: ?*Identity = null,
     // Count of active identities (for knowing when to clean up FC).
-    identity_count: u8 = 0,
+    identity_count: usize = 0,
 
     // For every FinalizerCallback we'll have 1+ FinalizerCallback.Identity: one
     // for every identity that gets the instance. In most cases, that'll be 1.
-    // Allocated from Session.fc_identity_pool so it survives Page teardowns and
-    // allows the weak callback to safely check the done flag.
+    // Allocated from Env.fc_identity_pool so it survives Page and Session
+    // teardowns and allows the weak callback to safely check the done flag.
     pub const Identity = struct {
-        session: *Session,
+        env: *@import("../js/Env.zig"),
         // The Page that owns the FinalizerCallback this Identity references.
         // Only safe to dereference when `done == false`. When done is true,
         // the Page may have been torn down and this pointer is stale.

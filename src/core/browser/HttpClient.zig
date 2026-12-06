@@ -1307,7 +1307,16 @@ pub fn syncRequest(self: *Client, allocator: Allocator, params: RequestParams) !
             }
         }
 
-        const status = try self.tick(200);
+        const status = self.tick(200) catch |err| {
+            // tick can fail before this request receives a terminal callback.
+            // The transfer must not retain the address of stack-owned sync_ctx
+            // after syncRequest returns. Use the same targeted abort path as
+            // host cancellation; do not abort unrelated page requests.
+            if (sync_ctx.completion == .in_progress) {
+                self.abortTransferWithCtx(&sync_ctx, err);
+            }
+            return err;
+        };
         log.debug(.http, "sync request tick", .{ .status = status });
         // A deadline can arrive while curl is polling. Check again before
         // pumping scheduler work, which may enter another blocking task.
