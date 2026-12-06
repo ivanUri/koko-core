@@ -137,16 +137,17 @@ fn sighandle(self: *SigHandler) noreturn {
                 continue;
             },
             @backingInt(std.posix.SIG.ALRM) => {
-                // Deadline tripped (e.g. --terminate-ms). Run the same listeners,
-                // but don't bump `attempt` — a subsequent ctrl-c should still get
-                // the normal first-attempt graceful path before hard-exiting.
+                // A deadline is a hard process boundary. Give listeners a short
+                // chance to stop network/browser work, then exit even if a page
+                // is stuck inside a native callback that V8 cannot interrupt.
                 self.mutex.lock();
-                defer self.mutex.unlock();
                 log.info(.app, "Deadline reached ", .{});
                 for (self.listeners.items) |*item| {
                     item.start(item.args.ptr);
                 }
-                continue;
+                self.mutex.unlock();
+                v.timer.sleepNanoseconds(250 * std.time.ns_per_ms);
+                std.process.exit(124);
             },
             else => continue,
         }

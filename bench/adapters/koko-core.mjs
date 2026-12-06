@@ -112,7 +112,12 @@ function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampl
       await sampleDone;
       const diagnostic = [Buffer.concat(stderr).toString("utf8").trim(), nativeSample && ("\n--- Native timeout sample ---\n" + nativeSample)].filter(Boolean).join("\n");
       const evidence = { partialHtml: Buffer.concat(stdout).toString("utf8"), diagnostic, exitCode: code, signal };
-      if (timedOut) {
+      // The native --terminate-ms deadline exits with 124 when it has to
+      // abandon a callback that V8 cannot interrupt. Preserve TIMEOUT
+      // classification instead of reporting that expected deadline as a
+      // generic process failure.
+      const nativeDeadline = code === 124 && diagnostic.includes("Deadline reached");
+      if (timedOut || nativeDeadline) {
         rejectResult(Object.assign(new Error(`Koko core fetch timed out after ${timeoutMs} ms`), evidence));
         return;
       }

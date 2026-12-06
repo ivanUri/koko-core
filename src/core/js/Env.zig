@@ -971,9 +971,14 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
         self.clearSchedulerSuppression();
     }
     while (true) {
+        // A host deadline may arrive while V8 is draining a checkpoint. Do not
+        // keep replaying pending passes after TerminateExecution was requested;
+        // return so the browser runner can unwind and report the cancellation.
+        if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
         self.checkpoint_pending = false;
         var i: usize = 0;
         while (i < self.context_count) : (i += 1) {
+            if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
             const ctx = self.contexts[i];
             const exec = &ctx.execution;
             const frame_id = exec.frameId();
@@ -1033,6 +1038,7 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
             checkpoint_passes += 1;
             RealmLifecycleKernel.traceMicrotaskCheckpoint(true, frame_id, epoch, st);
             v8.v8__MicrotaskQueue__PerformCheckpoint(ctx.microtask_queue, v8_isolate);
+            if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
             if (builtin.optimize == .debug) {
                 log.debug(.frame, "microtask.checkpoint.done", .{
                     .frame_id = frame_id,
@@ -1050,6 +1056,8 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
     // those drains are deferred and queueEvent promises never resolve.
     self.checkpoint_active = false;
     self.clearSchedulerSuppression();
+
+    if (v8.v8__Isolate__IsExecutionTerminating(v8_isolate)) return;
 
     // Promise/event/timer checkpoints may run while their scheduler callback
     // still owns V8 locals, events and listener handles. They may drain only

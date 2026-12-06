@@ -6,7 +6,7 @@
   },
   "dependencies": {
     "playwright": "^1.60.0",
-    "ws": "^8.21.0"
+    "ws": "^8.23.1"
   },
   "scripts": {
     "benchmark": "zig build benchmark -Doptimize=ReleaseFast --",
