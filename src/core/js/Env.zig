@@ -1122,7 +1122,7 @@ pub fn pumpSchedulerTasks(self: *Env) void {
 }
 
 /// True if `context` is still registered on this Env (not destroyContext'd).
-fn isContextRegistered(self: *const Env, context: *Context) bool {
+pub fn isContextRegistered(self: *const Env, context: *Context) bool {
     for (self.contexts[0..self.context_count]) |c| {
         if (c == context) return true;
     }
