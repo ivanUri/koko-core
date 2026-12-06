@@ -1,0 +1,159 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-icmHqr/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-icmHqr/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+79ms]
+      url = https://jsfiddle.net/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+608ms]
+      src = https://jsfiddle.net/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+611ms]
+      src = https://jsfiddle.net/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+614ms]
+      src = https://jsfiddle.net/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+644ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 22
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+777ms]
+      src = https://jsfiddle.net/vite-dist/assets/editor-BVPV56jb.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+843ms]
+      source = ReadableStream.cancel
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+906ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 26
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+935ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 27
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+957ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 28
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+979ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 29
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1002ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 30
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1026ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1026ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1026ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3395ms]
+      src = https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3399ms]
+      src = https://jsfiddle.net/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3400ms]
+      src = https://m.servedby-buysellads.com/monetization.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3402ms]
+      src = https://media.ethicalads.io/media/client/ethicalads.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3405ms]
+      src = https://unpkg.com/external-svg-loader@1.7.1/dist/svg-loader.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4044ms]
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4103ms]
+      url = https://unpkg.com/external-svg-loader@1.7.1/dist/svg-loader.min.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+4104ms]
+      outcome = terminated
+      until = domcontentloaded
+
+[0;33mWARN[0m  app : fetch stage failed . . . . . . . . . . . . . . .  [0m[+4104ms]
+      stage = document_wait
+      elapsed_ms = 4025
+      wait_ms = 3500
+
+[0;35mFATAL app : fetch error . . . . . . . . . . . . . . . . . . . [0m[+4104ms]
+      err = HostTerminationRequested
+      url = https://jsfiddle.net/
+
+[0;35mFATAL app : exit . . . . . . . . . . . . . . . . . . . . . .  [0m[+4119ms]
+      err = HostTerminationRequested

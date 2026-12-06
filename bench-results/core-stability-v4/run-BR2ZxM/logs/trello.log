@@ -1,0 +1,86 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-9DebTS/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+35ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-9DebTS/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+78ms]
+      url = https://trello.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+176ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+177ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+188ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+378ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.runtime.fcf8421b.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+448ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.ab7adc70.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+660ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 0.0.0-development was loading. (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+682ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 0.0.0-development was loading. (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+688ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 5.8.0 was loading. (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+719ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 0.0.0-development was loading. (string)
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+744ms]
+      url = https://xxid.atlassian.com?t=1796549995670
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 21
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+747ms]
+      0 = 
+  arg(1): (3/3)
+msg: An error has occurred checking the feature gate. Only the first occurrence of this error is logged. (string)
+gateName: use_frontend_feature_encoding_sdk_platform (string)
+error: Error: Client must be initialized before using this method
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4047ms]
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4116ms]
+      message = null
+      filename = https://trello.com/
+      line_number = 0
+      column_number = 0

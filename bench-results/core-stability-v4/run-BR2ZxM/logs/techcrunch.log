@@ -1,0 +1,305 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-bAV2ei/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-bAV2ei/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+79ms]
+      url = https://techcrunch.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+267ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+268ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+268ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+269ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+273ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+541ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+783ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=techcrunch.com&ver=3.26.1
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+833ms]
+      src = https://techcrunch.com/
+      kind = importmap
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+834ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  http : script header . . . . . . . . . . . . . . . . .  [0m[+899ms]
+      req = GET https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-search/view-module.js?ver=ffd4722b28b402f14477
+      status = 403
+      content_type = text/html; charset=UTF-8
+
+[0;33mWARN[0m  http : script fetch error . . . . . . . . . . . . . . . [0m[+899ms]
+      err = WriteError
+      req = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-search/view-module.js?ver=ffd4722b28b402f14477
+      extra = frame
+      status = 403
+
+[0;32mINFO[0m  http : script header . . . . . . . . . . . . . . . . .  [0m[+903ms]
+      req = GET https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/mega-menu/view-module.js?ver=995fcb08926d5af3be1c
+      status = 403
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  http : script header . . . . . . . . . . . . . . . . .  [0m[+903ms]
+      req = GET https://techcrunch.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=30876ce8b5c34f91565f
+      status = 403
+      content_type = text/html; charset=UTF-8
+
+[0;33mWARN[0m  http : script fetch error . . . . . . . . . . . . . . . [0m[+903ms]
+      err = WriteError
+      req = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/mega-menu/view-module.js?ver=995fcb08926d5af3be1c
+      extra = frame
+      status = 403
+
+[0;33mWARN[0m  http : script fetch error . . . . . . . . . . . . . . . [0m[+903ms]
+      err = WriteError
+      req = https://techcrunch.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=30876ce8b5c34f91565f
+      extra = import
+      status = 403
+
+[0;32mINFO[0m  http : script header . . . . . . . . . . . . . . . . .  [0m[+910ms]
+      req = GET https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-header/view-module.js?ver=8b67243caa59c39ad427
+      status = 403
+      content_type = text/html; charset=UTF-8
+
+[0;33mWARN[0m  http : script fetch error . . . . . . . . . . . . . . . [0m[+910ms]
+      err = WriteError
+      req = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-header/view-module.js?ver=8b67243caa59c39ad427
+      extra = frame
+      status = 403
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+994ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1141ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1281ms]
+      src = https://www.google.com/recaptcha/api.js?render=6LcKaMEUAAAAACNhMymsVMHg25lFfksvZZO9EMTZ&ver=0.1.0
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1377ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+1377ms]
+      name = https://techcrunch.com/
+      exception = wp is not defined
+      line = 2
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+1377ms]
+      url = https://techcrunch.com/
+      err = JsException
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1465ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+1465ms]
+      name = https://techcrunch.com/
+      exception = wp is not defined
+      line = 2
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+1466ms]
+      url = https://techcrunch.com/
+      err = JsException
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1466ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1466ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1466ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1511ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1529ms]
+      src = https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  http : script header . . . . . . . . . . . . . . . . .  [0m[+1714ms]
+      req = GET https://techcrunch.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=30876ce8b5c34f91565f
+      status = 403
+      content_type = text/html; charset=UTF-8
+
+[0;33mWARN[0m  http : script fetch error . . . . . . . . . . . . . . . [0m[+1715ms]
+      err = WriteError
+      req = https://techcrunch.com/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=30876ce8b5c34f91565f
+      extra = import
+      status = 403
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1863ms]
+      src = https://stats.wp.com/e-202649.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1864ms]
+      src = https://techcrunch.com/
+      kind = module
+      cacheable = false
+
+[0;32mINFO[0m  browser : blob URL created . . . . . . . . . . . . . .  [0m[+1865ms]
+      url = blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e
+      origin = https://techcrunch.com
+      len = 1327
+      mime = text/javascript
+
+[0;32mINFO[0m  browser : blob worker resolved . . . . . . . . . . . .  [0m[+1866ms]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e
+      script_len = 1327
+
+[0;32mINFO[0m  browser : blob worker eval scheduled . . . . . . . . .  [0m[+1866ms]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e
+      script_len = 1327
+
+[0;32mINFO[0m  browser : blob worker eval start . . . . . . . . . . .  [0m[+1867ms]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e
+      script_len = 1327
+
+[0;31mERROR browser : worker script error . . . . . . . . . . . . . [0m[+1867ms]
+      url = blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e
+      err = JsException
+      parse_ok = true
+      has_caught = false
+      terminating = false
+      step = -1
+      js_err = TypeError: Cannot read properties of undefined (reading 'width')
+    at c (blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e:4:848)
+    at u (blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e:4:386)
+    at blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e:4:305
+    at Array.forEach (<anonymous>)
+    at f (blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e:4:288)
+    at blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e:4:320
+      parent_call_depth = 0
+      checkpoint_active = false
+      caught = 
+        exception: JsException
+        stack: null
+        line: null
+        caught: false
+      script_len = 1327
+
+[0;32mINFO[0m  browser : blob worker eval complete . . . . . . . . . . [0m[+1867ms]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/fe7a88b0-94ad-4b7b-bf3d-12e06ff1970e
+      script_len = 1327
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1867ms]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-M24PKK8
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1913ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1932ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1934ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1935ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1936ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1938ms]
+      src = https://castlereach.com/static/pcbkcirrz/d1h.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1961ms]
+      src = https://ak.sail-horizon.com/spm/spm.v1.min.js?ver=6.9.12
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1973ms]
+      src = https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4047ms]

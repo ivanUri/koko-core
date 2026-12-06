@@ -1,0 +1,82 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Hq78zZ/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Hq78zZ/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+79ms]
+      url = https://bandcamp.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1153ms]
+      src = https://s4.bcbits.com/client-bundle/1/trackpipe/vglobal-ab82ce946e1296069111beccfa55f053.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1196ms]
+      src = https://s4.bcbits.com/client-bundle/1/Fraud_1/fraud_js-dec336789311a0e0da9d8df261c8c11a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1295ms]
+      src = https://s4.bcbits.com/client-bundle/1/ArtistsLabelsPages_1/salesfeed_js-2937f170374d02e3e1cc7e8f85723269.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1368ms]
+      src = https://s4.bcbits.com/vite/homepage/client/v1/en/entrypoints/HomepageApp.vue_en-Cd7FFBEQ.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  js : console.info . . . . . . . . . . . . . . . . . . . [0m[+1405ms]
+      0 = 
+  arg(1): CookieComm started listening (string)
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1428ms]
+      url = https://www.googletagmanager.com/ns.html?id=GTM-TKFS52TF
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 17
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  js : console.info . . . . . . . . . . . . . . . . . . . [0m[+1600ms]
+      0 = 
+  arg(1): user not opted in: skipping Tracker record. (string)
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4047ms]
+
+[0;32mINFO[0m  js : console.info . . . . . . . . . . . . . . . . . . . [0m[+4052ms]
+      0 = 
+  arg(1): user not opted in: skipping Tracker record. (string)
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4052ms]
+      message = null
+      filename = https://bandcamp.com/
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+4052ms]
+      outcome = terminated
+      until = domcontentloaded
+
+[0;33mWARN[0m  app : fetch stage failed . . . . . . . . . . . . . . .  [0m[+4052ms]
+      stage = document_wait
+      elapsed_ms = 3973
+      wait_ms = 3500
+
+[0;35mFATAL app : fetch error . . . . . . . . . . . . . . . . . . . [0m[+4052ms]
+      err = HostTerminationRequested
+      url = https://bandcamp.com/
+
+[0;35mFATAL app : exit . . . . . . . . . . . . . . . . . . . . . .  [0m[+4066ms]
+      err = HostTerminationRequested

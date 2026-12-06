@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en" class="js"><head><style data-koko-cssom-snapshot="">#cu-identity, .extra-services, .search-block, footer .columns { display: none; }
+.header-breadcrumbs { font-size: 18px; }
+.subheader h1 { font-size: 14px; font-weight: bold; }
+#labstabs { display: none; }
+#content-inner #abs h1.title, #content-inner #abs div.authors, #content-inner #abs div.dateline, #content-inner #abs div.metatable { margin-left: 0px; }
+#content-inner #abs blockquote.abstract { margin-inline: 20px; }
+body { margin: 0px; padding: 0px; background-color: #fff; color: #000; font-family: 'Lucida Grande', helvetica, arial, verdana, sans-serif; }
+anchor:link, anchor:visited, anchor:active { text-decoration: none; font-weight: normal; }
+anchor:hover { text-decoration: underline; }
+.abstract anchor, blockquote:not(.abstract) anchor, figcaption anchor, .submission-history p anchor, #content .description anchor, .accordion-body p anchor { text-decoration: underline; }
+abbr, acronym { border-bottom: 0; }
+fieldset { margin: 1em; }
+fieldset legend { font-weight: bold; }
+hr, .hidden { display: none; }
+hr.show { display: block; }
+img { border: 0; }
+em { color: #c00; font-weight: bold; font-style: normal; }
+em.boxed { color: #000; background-color: #fff; border: 3px; border-color: #0c0; border-style: solid; padding: 5px; font-weight: bold; font-size: 150%; font-style: normal; }
+.primary-subject { font-weight: bold; }
+#cu-identity { font-family: verdana, arial, helvetica, sans-serif; font-size: 63.125%; color: #fff; background-color: #222; width: 100%; display: flex; justify-content: space-between; }
+#cu-logo { position: relative; left: 10px; top: 2px; width: 300px; height: 49px; }
+#cu-logo anchor img { width: 200px; }
+#cu-identity .message-header { align-items: center; display: flex; border-radius: .5em; padding: .5em; margin: .5em 0; }
+#cu-identity .message-header anchor { color: #0012ef; }
+#cu-identity .message-header p { margin: 0px; color: #000000; font-size: 1.25em; }
+#cu-identity .message-header img { float: left; margin-right: 1em; height: 4em; }
+#cu-identity .message-header .btn-slim { background-color: #dddddd; display: inline-block; border: 2px solid #bbbbbb; border-top: 1px solid white; border-left: 1px solid white; border-radius: 5px; padding: 1px 5px; color: #000000 !important; }
+#cu-identity .message-header.message-yellow { background-color: #ffcc00; border: 1px solid #8d7109; }
+#cu-identity .message-header.message-yellow p anchor { color: #054169; font-weight: bold; }
+#cu-identity .message-header.message-grey { background-color: #dddddd; border-bottom: 2px solid #b7b8b9; border-right: 2px solid #757575; }
+#insignia-link { width: 68px; height: 50px; }
+#unit-signature-links anchor { left: 68px; width: 185px; }
+#cornell-link { height: 38px; }
+#unit-link { top: 38px; height: 37px; }
+#support-ack { top: 12px; right: 0%; margin: 0 12px 0 0; padding: 8px 0; text-align: right; font-size: 120%; font-weight: normal; font-family: 'Lucida Grande', helvetica, arial, verdana, sans-serif; color: #fff; display: flex; align-items: center; gap: 1em; justify-content: right; }
+#support-ack-url { max-width: 400px; float: right; display: block; }
+#support-ack-url anchor { color: #fff; border: none; text-decoration: underline; }
+#support-ack-url anchor:hover { color: #1e8bc3; }
+#support-ack .btn-header-donate { background-color: white; border: 1px solid #b31b1b; padding: .2em 1em 0 1em; border-radius: .5em; color: #b31b1b; height: 1.5em; font-size: 1.25em; transition: all .5s ease-in-out; }
+#support-ack .btn-header-donate:hover { background-color: #fb595a; color: black; }
+#local-icon { position: absolute; top: 12px; right: 0%; margin-right: 12px; color: #fff; }
+#header { background-color: #b31b1b; color: #fff; margin: 0px; padding: 10px 0 10px 0; border-bottom: 2px solid #ccc; position: relative; overflow: auto; }
+#header h1 { margin: 0px; font-size: 1em; padding: 10px 0 .2em 10px; font-weight: bold; font-style: normal; float: left; }
+#header .header-breadcrumbs { margin: 0px; font-size: 1em; padding: 10px 0 .2em 10px; font-style: normal; float: left; display: inline-flex; align-items: center; }
+#header .header-breadcrumbs anchor {  }
+#header .header-breadcrumbs span { margin-right: 5px; margin-left: 5px; }
+body#front #header h1 { font-size: 2.5em; font-weight: normal; }
+#header .classifications anchor { color: #fff; text-decoration: none; font-size: 1em; font-weight: bold; }
+#header anchor, #header anchor:visited { color: #fff; text-decoration: none; }
+#header anchor:hover { text-decoration: underline; }
+#header form { margin: 0 12px 0 0; padding: 0px; text-align: right; font-size: .8em; line-height: 100%; }
+body#front #header form { top: 15px; }
+body.with-cu-identity #header form {  }
+body#front.with-cu-identity #header form {  }
+#header form input, #header form select { margin: 0px; padding: 0px; }
+#header form .search-for { font-size: 84%; text-align: left; float: left; }
+#header .login { padding-bottom: .5em; padding-right: 20px; font-size: 84%; float: right; }
+#header .login anchor { text-decoration: underline; }
+#header form .links { padding-bottom: .4em; font-size: 84%; }
+#header form .links anchor { text-decoration: underline; }
+@media screen and (max-width: 768px) {
+  #header h1 {
+    text-align: center;
+    float: none;
+    margin: 0;
+    padding: 0 0 .2em 0;
+  }
+  .search-block.level-right {
+    clear:both !important;
+  }
+  #header .header-breadcrumbs {
+    float: none;
+    text-align: center;
+  }
+}
+main { flex-grow: 1; }
+.flex-wrap-footer { display: flex; min-height: 100vh; flex-direction: column; }
+.flex-wrap-footer .ds-site-footer { padding-left: 10px; padding-right: 10px; }
+.flex-wrap-footer .ds-site-footer-grid { max-width: none; }
+footer ul li { display: flex; align-items: center; font-size: 14px; }
+footer ul li anchor { font-size: 13.5px; }
+#footer { background-color: hsl(0, 0%, 95%); color: #000; margin: 1em 0 0 0; padding: .7em; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; font-size: 80%; clear: both; overflow: hidden; }
+#footer .footer-text { width: 88%; float: left; }
+#footer .social { width: 10%; float: right; text-align: right; }
+#footer .social img { max-width: 100%; height: auto; }
+#footer anchor, #footer anchor:visited { text-decoration: none; }
+#footer anchor:hover { text-decoration: underline; }
+#footer address { margin: 5px; font-style: normal; }
+#footer p, #footer h1, #footer h2, #footer h3, #footer h4, #footer h5, #footer h6 { margin: 5px; }
+#footer .a11y-text { margin: 1em 0; padding-top: 1em; border-top: 1px solid #ccc; }
+footer { background-color: hsl(0, 0%, 95%); color: #000; padding: 1em 2em; font-size: 0.9rem; margin-top: 6rem; }
+footer anchor, footer anchor:visited { color: #000; text-decoration: none; border-bottom: 1px solid transparent; line-height: 1.75em; }
+footer anchor:hover, footer anchor:active { color: #005e9d; border-bottom: 1px dotted #005e9d; text-decoration: none; }
+footer ul { padding: 0px; margin: 0px; }
+footer .columns.lower { margin: -0.5em -0.75em -0.75em -0.75em; border-top: 1px solid #979797; }
+footer .columns.lower .column .columns .column { padding-top: 0px; padding-left: 0px; padding-bottom: 0px; }
+footer .sorry-app-links .help { font-size: 0.75rem; margin-bottom: 0px; line-height: 1.75em; }
+footer .sorry-app-links .help anchor, footer .sorry-app-links .help anchor:visited { border-bottom: 1px dotted #000; }
+footer .sorry-app-links .help anchor:hover, footer .sorry-app-links .help anchor:active { border-bottom: 1px dotted #005e9d; }
+footer .sorry-app-links svg.icon, footer .sorry-app-links .button svg.icon, footer .sorry-app-links .button svg.icon:first-child:last-child { margin-bottom: -2px !important; }
+footer .sorry-app-links .icon.filter-black:hover, footer .sorry-app-links .icon.filter-black:active, footer .sorry-app-links anchor:hover .icon.filter-black, footer .sorry-app-links anchor:hover .icon.filter-black { fill: #005e9d !important; }
+footer .sorry-app-links .a11y-main-link { font-size: 110%; border-bottom: 1px solid transparent !important; padding: 0px; margin: 0px; }
+@media screen and (max-width: 768px) {
+  footer .sorry-app-links.column {
+    padding: 0;
+  }
+}
+.endorsers .help { position: relative; top: 4rem; }
+@media screen and (min-width: 990px) {
+  .endorsers .help { top: 5rem; } /* adjusts for endorsers and feedback being a single line instead of double, uses desktop breakpoint */
+}
+@media screen and (min-width: 769px) {
+  .columns { display: flex; flex-direction: row; }
+}
+.icon { height: .9rem; width: .9rem; margin-right: .45em; margin-top: -.15rem; }
+.help { font-family: "Lucida Grande", "Helvetica Neue", Helvetica, Arial, sans-serif; display: block; font-size: 0.75rem; margin-top: 0.25rem; }
+.accesskey { font-weight: bold; }
+.accesskey-info { font-size: 80%; }
+#content, #content-inner { margin: .7em; font-size: 90%; }
+#content-inner {  }
+.button-fancy { border-radius: 4px; background: linear-gradient(to right, #e9f2f6, #daecf6) !important; color: #2f2f2f; font-weight: bold; text-align: center; text-transform: uppercase; font-size: 13px; padding: 5px 0 8px 15px; transition: all 0.4s; cursor: pointer; margin-bottom: 20px; display: inline-block; line-height: 13px; border-width: 1px; border-style: solid; border-top-color: #cae0ec; border-left-color: #cae0ec; border-bottom-color: #f3fbff; border-right-color: #f3fbff; box-shadow: 2px 2px 3px 1px hsl(0, 0%, 80%); }
+.button-fancy:hover { border-bottom: 1px solid #f3fbff; color: black; }
+.button-fancy span { cursor: pointer; display: inline-block; position: relative; transition: 0.4s; }
+ { content: '\00bb'; position: relative; opacity: 0; top: 1px; right: -5px; padding-left: 10px; transition: 0.5s; font-size: 20px; color: #1772a0; }
+.button-fancy:hover span { padding-right: 15px; }
+ { opacity: 1; right: 0px; }
+.message-special { border: 2px solid #b31a1a; border-radius: 10px; background-color: #fef6f6; padding: .5em 1em; margin: 1em 1% 1em 1%; width: 92%; }
+.message-special span.label { display: block; background-color: #b31a1a; width: 160px; text-align: center; margin-top: -1.9em; color: #ffffff; padding: .25em 0; font-size: 12px; }
+.message-special ul { margin-bottom: 1em; margin-top: 0px; }
+.message-special p { margin-bottom: .5em; }
+.message-special.dark { border: 2px solid #000000; background-color: #000000; color: #949494; margin-right: 0px; }
+.message-special.dark anchor { color: #ffffff; }
+.message-special.dark span.label { background-color: #595959; color: #ffffff; }
+.message-special.green { border: 2px solid #c4d82e; background-color: #f3f6dd; color: #000; margin-right: 0px; }
+.message-special.green anchor { color: #1b7cac; }
+.message-special.green span.label { background-color: #c4d82e; color: #000; }
+.homepage-news-title { margin-bottom: .25em; }
+@media screen and (min-width: 768px) {
+  .message-special {
+    padding: .5em 1em;
+    width: 95%;
+    /* width: 44%; uncomment for side-by-side banners */
+    float: left;
+  }
+}
+@media screen and (max-width: 330px) {
+  .message-special {
+    width: 88%;
+  }
+}
+.banner-minimal { width: auto; display: flex; align-items: center; justify-content: center; }
+.banner-minimal anchor { box-shadow: 0px 3px 6px 0px #000000; display: inline-block; padding: .25em 1em; border-radius: .3em; font-size: 1.75em; background-color: #1c1a17; border: 2px solid #6b6459; color: #f9f7f7; text-decoration: none; transition: all .5s ease-in-out; }
+.banner-minimal anchor:hover { background-color: #1c1a17; border-color: #dbc6c6; color: #f9f7f7; }
+.slider-wrapper.bps-banner.dark { background-color: black; }
+.columns .column.banner-minimal.forum { border: 1px solid grey; border-radius: 1em; padding: .5em; margin: 1em; }
+.columns .column.banner-minimal.forum anchor { border-color: transparent; background-color: transparent; color: #c4d82e; font-size: 1.35em; text-decoration: underline; box-shadow: none; margin: 0px; padding: 0px; }
+.columns .column.banner-minimal.forum anchor:hover { border-color: transparent; background-color: transparent; color: #fff; text-decoration: none; }
+.columns .column.banner-minimal.forum p { font-size: 1.25em; margin: 0px; font-style: italic; color: #ababab; }
+.forum-logo { width: 200px; float: right; margin: 1em; }
+@media screen and (max-width: 480px) {
+	.forum-logo {
+		width: 70%;
+		margin: 1em auto !important;
+		float: none;
+		display: block;
+	}
+}
+.main-stats img.stat-thumb { max-width: 50%; border-radius: 25%; box-shadow: 2px 3px 6px 1px rgba(0,0,0,.2); border: 3px solid #e2ebf1; }
+.main-stats .column h3 anchor { font-size: 14px; color: #046baf; }
+#chart_content { background-color: #eef5f9; text-align: center; margin: 2em 0; padding: 1em 0; box-shadow: 0 0 3px 0 rgba(210, 210, 210, .5); }
+#chart_content .button { color: #ffffff; background-color: #1777bc; border-color: #1777bc; border-radius: 8px; font-size: 13px; margin-top: .5em; margin-right: 1em; }
+#chart_content p anchor, .chart_text p anchor { color: #1777bc; }
+.columns.stats-header { margin: .7em .7em 3em .7em; font-size: 90% !important; }
+.columns.stats-header h1 { margin-bottom: 0px; }
+.column.stats-nav { display: flex; align-items: flex-end; justify-content: flex-end; }
+.column.stats-nav .mobile-button { margin-bottom: .5em; border: 1px solid #2c8cd1; padding: .25em .5em; border-radius: .35em; color: #046baf; }
+.chart_text p { margin: .25em 1em; text-align: left; font-size: .9em; }
+.chart_text ol { margin: .5em 3.75em; }
+.chart_text.chart_notes p, .chart_text.chart_notes ol { font-style: italic; font-size: .9em; }
+#chart_content .chart_text { max-width: 950px; margin-left: auto; margin-right: auto; text-align: left; }
+#chart_content .chart_text p { margin: 0 0 1em 0; padding: 1em; font-size: 12px; border-bottom: 1px solid #d6dce0; margin-bottom: 1em; }
+.stats-nav .tabs { align-items: flex-end; height: 100%; }
+@media screen and (min-width: 769px) {
+  #chart_content .button {
+    margin-right: 0;
+  }
+  .main-stats img.stat-thumb {
+      max-width: 40%;
+  }
+  .main-stats {
+    max-width: 85%;
+    margin: 0 auto;
+  }
+}
+@media screen and (min-width: 550px) {
+  .chart_text p {
+    margin: .25em 5em;
+  }
+}
+.tagline-wrapper { float: left; width: 68%; }
+p.tagline { margin: 0px; padding: 0 0 0.3em 0; }
+.tagline-cta { float: right; width: 30%; margin-bottom: 2em; transition: background-color 0.35s ease; background-color: #ffcc00; border-radius: 30px; height: 60px; align-items: center; display: flex; justify-content: center; box-shadow: 2px 2px 5px 0px rgba(177,142,15,0.25); }
+.tagline-cta:hover { background-color: #d9af0c; text-decoration: none; }
+.tagline-cta:hover p { color: #ffffff; }
+.tagline-cta p { margin: 0 1em; font-size: 12px; transition: color 0.35s ease; color: #8A4504; }
+.tagline-cta .cta-logo { border-right: 1px solid white; display: flex; align-items: center; }
+.tagline-cta .cta-logo img { float: left; max-height: 25px; margin-left: 1em; margin-right: .2em; }
+.home-search { clear: both; border: 1px solid #dddddd; padding: .5em; margin-top: 1em; }
+.home-search label { font-weight: bold; }
+@media screen and (max-width: 768px) {
+  .tagline-cta, .tagline-wrapper {
+    width: 100%;
+  }
+}
+.editbar { background-color: #8080ff; color: white; font-family: monospace; font-weight: bold; line-height: 0.8; text-decoration: none; }
+.errmsg { color: #f00; font-style: italic; }
+#form-interface { background-color: #f0eee4; color: #000; font-size: 120%; padding: 0.2em; }
+#abs-outer, #abs { margin: -0.7em; }
+#abs-outer .leftcolumn { margin: 0 0 1em 0; padding: 0px; width: calc(100% - 18em); float: left; }
+#abs-outer .mobile-submission-download { display: none; }
+#abs-outer .extra-services { float: right; margin: 0px; width: 18em; }
+#abs-outer .extra-services .bib-sidebar { border-left: .35em solid #ddd !important; }
+#abs-outer .extra-services button.bib-cite-button { color: rgb(0, 0, 238); text-transform: capitalize; font-weight: bold; padding: .35em; display: block; background: none; border: none; font-size: inherit; font-family: inherit; text-align: left; }
+#abs-outer .extra-services button.bib-cite-button:hover, #abs-outer .extra-services button.bib-cite-button:focus { text-decoration: underline; cursor: pointer; }
+.bib-modal { position: fixed; z-index: 10; left: 0px; top: 0px; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.4); }
+.bib-modal-content { position: absolute; float: left; left: 50%; top: 50%; transform: translate(-50%, -50%); background-color: #fefefe; padding: 20px; border: 1px solid #888; width: 80%; max-width: 600px; }
+.bib-modal-content .bib-citation-content { width: 100%; min-height: 200px; }
+.bib-modal-title h2 { margin-top: 0px; margin-bottom: 0.3em; display: inline-block; }
+.bib-modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+.bib-modal-close:hover, .bib-modal-close:focus { color: black; text-decoration: none; cursor: pointer; }
+.modal h4 { margin-top: 0.3em; margin-bottom: 0em; }
+.modal textarea { border-width: 2px; }
+#catalyzex-output { padding: 7px; margin-bottom: 10px; }
+#catalyzex-output .cx-icon { width: 23px; height: 23px; position: relative; top: 5px; margin-left: 3px; margin-right: 6px; }
+#catalyzex-output svg#cx-logo { top: 7px; margin-left: 6px; margin-right: 3px; }
+.replicate-model { padding: 15px 0; display: flex; }
+.replicate-model-image { width: 100px; height: 100px; object-position: center; object-fit: cover; flex-grow: 0; flex-shrink: 0; }
+.replicate-model-details { padding: 10px 15px; vertical-align: top; }
+.replicate-model-details-heading { margin: 0px; padding: 0px; }
+.replicate-model-prediction-count { opacity: 0.5; }
+.replicate-model-prediction-icon { height: .9rem; width: .9rem; margin-right: 0px; margin-top: -.15rem; }
+.sciencecast-cast { margin-bottom: 2rem; }
+.sciencecast-thumbnail { border-radius: 0.5rem; border: solid 1px #eee; }
+.gotitpub-logo { margin-left: 0pt; font-weight: 500; letter-spacing: normal; line-height: 100%; font-family: "EB Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+.alphaXiv-logo { margin-left: 0pt; font-weight: 500; letter-spacing: normal; line-height: 100%; font-family: "EB Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+.spaces-summary { margin-bottom: 0.5em; }
+.spaces-model { padding: 15px 0; display: flex; }
+.spaces-thumbnail { height: 5.5rem; border-radius: 0.5rem; }
+.spaces-model-details { padding: 0px 15px; vertical-align: top; }
+.spaces-model-details-heading { margin: 0px; padding: 0px; }
+.spaces-model-subheader { color: gray; }
+.spaces-load-all-link { cursor: pointer; padding: 0.75em; background-color: #eef5f9; border: none; border-radius: 0.5rem; margin: 0.5em 0; display: inline-block; }
+#labstabs { clear: both; margin: 1em 1.5em; }
+#labstabs .labstabs { display: flex; flex-wrap: wrap; white-space: normal; justify-content: flex-start; }
+#labstabs .labstabs > label { order: 1; display: block; padding: .75em 1.5em; font-size: .85em; color: #4a4a4a; margin-right: 0.2rem; cursor: pointer; font-weight: bold; transition: background ease 0.2s; border-radius: 6px 6px 0 0; background-color: #eef5f9; }
+#labstabs .labstabs > label:focus-within, #labstabs .labstabs > input:focus-visible + label { outline: 2px solid #005ea2; outline-offset: 2px; }
+#abs #labstabs .labstabs > label { font-size: .88em; }
+#abs-outer #abs #labstabs blockquote.abstract { margin-left: .5em; margin-right: .5em; }
+#labstabs .labstabs .tab { order: 99; flex-grow: 1; width: 100%; display: none; padding: 1rem; border: 1px solid #828282; z-index: 1; top: -1px; position: relative; }
+#labstabs .labstabs .tab h1 { font-size: 1.25em; font-weight: normal; }
+#labstabs .labstabs .tab p { font-size: .85rem; }
+#labstabs .labstabs .tab #coreRecommenderOutput { padding: 0px; margin: 0px; }
+#labstabs .labstabs .tab .icon-labs { text-align: center; }
+#labstabs .labstabs .tab .icon-labs svg { width: 130px; }
+#labstabs .labstabs input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: -1px; padding: 0px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+#labstabs .labstabs input[type="radio"]:focus-visible + label { outline: 2px solid #005ea2; outline-offset: 2px; }
+#labstabs .labstabs input[type="radio"]:checked + label { background: #ffffff; border: 1px solid #828282; border-bottom: 0; z-index: 2; color: black; }
+#labstabs .labstabs input[type="radio"]:checked + label + .tab { display: block; }
+@media screen and (max-width: 768px) {
+  .column.is-full-mobile {
+    flex: none !important;
+    width: 100% !important;
+  }
+}
+@media (max-width: 45em) {
+  #labstabs {
+    padding-bottom: 1em;
+    margin: 1em;
+  }
+  #labstabs .labstabs .tab,
+  #labstabs .labstabs label {
+    order: initial;
+    width: 100%;
+    margin-right: 0;
+    margin-top: 0.2rem;
+    border-radius: 0;
+  }
+  #labstabs .labstabs > label {
+    font-size: .8em;
+  }
+  #labstabs .labstabs .tab {
+    border-top: 0;
+    margin-top: -10px !important;
+    border: 2px solid #b8b8b8;
+    border-top: 0px;
+    background-color: #ffffff;
+  }
+  #labstabs .labstabs label {
+    background-color: #eef5f9;
+    color: black;
+    padding: 1em .5em;
+  }
+  #labstabs .labstabs .labs-display-bib label {
+    background: transparent;
+    color: black;
+    padding: 0;
+  }
+  #labstabs .labstabs input[type="radio"]:checked + label {
+    background-color: #acd2e8;
+    color: black;
+    border: 2px solid #b8b8b8;
+    border-bottom: 0px;
+    padding: 1em .5em;
+  }
+  #labstabs .labstabs input[type="radio"]:hover, #labstabs .labstabs input[type="radio"]:active {
+    background-color: #abb4b9;
+  }
+  #abs-outer #abs #labstabs blockquote.abstract {
+    margin-left: .25em;
+    margin-right: .25em;
+  }
+}
+#labstabs .toggle { border: 1px dotted #c7d3db; padding: .5em; background-color: #eef5f9; }
+#labstabs .toggle .columns.lab-row { align-items: center; }
+#labstabs .toggle .columns.lab-row .column { padding: .5rem .25rem; }
+#labstabs .column.lab-name { flex-basis: auto; flex-grow: 0; font-size: .75rem; }
+#labstabs .tab anchor { display: inline; }
+#labstabs .column.lab-name em { font-size: 11px; color: black; }
+#labstabs .column.lab-name em anchor { line-height: 18px; text-decoration: none; padding: 0px; border: 0; font-style: normal; font-size: 11px; }
+#labstabs .column.lab-switch { flex-grow: 0; }
+#labstabs .toggle .lab-switch label.switch { position: relative; display: inline-block; width: 38px; height: 20px; padding: 0px; background-color: transparent; margin: 0px; }
+#labstabs .toggle .lab-switch .switch input { opacity: 0; width: 0px; height: 0px; }
+#labstabs .toggle .lab-switch .slider { position: absolute; cursor: pointer; top: 0px; left: 0px; right: 0px; bottom: 0px; border-radius: 24px; background-color: #ccc; transition: .4s; }
+ { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; border-radius: 50%; background-color: white; transition: .4s; }
+#labstabs .toggle .lab-switch input.enabled + .slider { background-color: #1c8bd6; }
+#labstabs .toggle .lab-switch input.enabled + .slider { box-shadow: 0 0 1px #2196F3; }
+ { transform: translateX(18px); }
+#labstabs .toggle .lab-switch input:focus-visible + .slider { outline: 2px solid #005ea2; outline-offset: 2px; }
+#abs-outer .subheader { background-color: #eee; color: #000; padding: .25em 0; border-bottom: 1px solid #ccc; }
+#abs-outer .subheader h1 { margin: 0px; font-size: 1.1em; padding: 0 0 .2em 20px; font-weight: bold; font-style: normal; }
+#abs .descriptor { display: none; }
+#abs-outer .extra-services .descriptor { display: none; }
+#abs-outer #coreRecommenderOutput { max-width: 100%; }
+#abs h1.title { margin: .5em 0 .5em 20px; font-size: x-large; font-weight: bold; line-height: 120%; }
+#abs .authors { margin: .5em 0 .5em 20px; font-size: medium; line-height: 150%; }
+#abs .authors anchor { font-size: medium; }
+div#long-author-list { margin: 0px; display: none; }
+#abs .dateline { margin: .5em 0 .5em 20px; font-style: italic; font-size: small; }
+#abs blockquote.abstract { line-height: 1.55; font-size: 1.05em; margin-bottom: 1.5em; }
+#abs .comments {  }
+#abs .metatable { font-size: 0.92em; line-height: 1.5; margin: 0 0 1.5em 20px; }
+#abs .tablecell { padding: .1em .5em 0em 0em; vertical-align: top; }
+#abs .tablecell .label { text-align: left; }
+#abs .jref .descriptor, #abs .comments .descriptor, #abs .subjects .descriptor, #abs .acm-classes .descriptor, #abs .msc-classes .descriptor { display: inline; }
+#abs .subjects {  }
+#abs .acm-classes, #abs .msc-classes { vertical-align: bottom; font-family: courier; font-size: 100%; }
+#abs .arxivid anchor { font-weight: normal; }
+#abs .arxividv {  }
+#abs .jref { overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; }
+#abs .error { border: 2px solid #B31B1B; background: #efefef; padding: 3px; margin: 20px 10px 10px 20px; font-weight: bold; line-height: 150%; font-size: 110%; display: inline-block; }
+#abs-outer .submission-history { margin: 1.5em 0 1.5em 20px; font-size: 90%; line-height: 1.5em; }
+#abs-outer .submission-history h2 { font-size: 120%; margin: 0 0 .25em 0; font-weight: bold; }
+#abs-outer .submission-history pre { font-family: 'Lucida Grande', helvetica, arial, verdana, sans-serif; margin: 0px; line-height: 1.4em; padding: 0px; }
+#abs-outer .endorsers { margin: 1em 0 1.5em 20px; font-size: small; font-style: italic; clear: both; }
+#abs-outer .header-breadcrumbs-mobile { display: none; }
+#abs-outer #abs .dateline { margin-top: 15px; margin-bottom: 0px; }
+#abs-outer #abs h1.title { margin-top: .25em; }
+.endorsers .help { display: inline-block; }
+@media screen and (max-width: 768px) {
+  #abs-outer .header-breadcrumbs-mobile {
+    display: block;
+    color: black;
+    font-size: .85em;
+    margin: .25em 0 .5em 1em;
+  }
+  #abs-outer #abs a.mobile-submission-download {
+    display: flex;
+    justify-content: center;
+    margin: .7em .25em;
+    border-radius: 10px;
+    background-color: #408bd0;
+    padding: .25em 1em;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    text-align: center;
+  }
+  #abs-outer #abs a.mobile-download-grey {
+    background-color: #eeeeee;
+    color: #565656;
+  }
+  #abs-outer .extra-services h2 {
+    font-size:15px;
+    margin-bottom: .5em;
+  }
+  #abs-outer .extra-services h3 {
+    font-size:14px;
+  }
+  #abs-outer .leftcolumn, #abs-outer .extra-services {
+    width:100%;
+    float:left;
+  }
+  #abs-outer .extra-services, #abs-outer .extra-services .full-text, #abs-outer .extra-services .ancillary, #abs-outer .extra-services .browse, #abs-outer .extra-services .extra-ref-cite {
+    border:0px;
+    font-size:12px;
+  }
+  #abs-outer .extra-services {
+    -webkit-box-shadow: inset 0px 8px 15px 0px rgba(173,173,173,1);
+    -moz-box-shadow: inset 0px 8px 15px 0px rgba(173,173,173,1);
+    box-shadow: inset 0px 8px 15px 0px rgba(173,173,173,1);
+    background-color: #E6E6E6;
+    margin: 0 0 1em 0;
+    padding: 1em 0;
+  }
+  #abs-outer .extra-ref-cite ul li {
+    float: left;
+    height: 50px;
+  }
+  #abs-outer .extra-ref-cite ul li .inspire-links {
+    font-size: 9px;
+  }
+  #abs-outer .extra-ref-cite ul li .inspire-links a {
+    color: #046baf;
+    text-decoration: underline;
+  }
+  #abs-outer .extra-services .full-text ul, #abs-outer .extra-services .extra-ref-cite ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #abs-outer .extra-services .full-text ul li, #abs-outer .extra-services .extra-ref-cite ul li {
+    display: inline-block;
+    margin: 0 0 .25em 0;
+    padding: 0;
+  }
+  #abs-outer .extra-services .bookmarks {
+    margin: 1em 0 0 0;
+    border-left: 0;
+    padding: .25em .5em 0 1em;
+    border-top: 2px solid #cccccc;
+    font-size: 1em;
+  }
+  #abs-outer .extra-services .bookmarks .abs-button-small {
+    margin-top: .25em;
+  }
+  #abs-outer .extra-services .browse {
+    margin-top: .5em;
+    border-top: 2px solid #cccccc;
+    padding-top: 1em;
+  }
+  #abs-outer .extra-services .prevnext {
+    margin-top: .5em;
+  }
+  #abs-outer .extra-services .browse .current {
+    color: #AB4B02;
+    display:inline;
+  }
+  .abs-switch-cat {
+    margin: 0 0 1em 0;
+  }
+  .browse .abs-switch-cat .switch {
+    display: inline;
+  }
+  .browse .abs-switch-cat .switch a {
+    font-weight: bold;
+  }
+  .browse .abs-switch-cat .switch .subclass {
+    padding: 0;
+    margin-left: -3px;
+  }
+  .abs-switch-cat .subclass:before {
+    content: ", ";
+  }
+  .abs-button {
+    display: inline-block;
+    border-radius: 5px;
+    border: 1px solid #046BAF;
+    font-size: 1.25em;
+    color: #046BAF !important;
+    padding: .5em;
+    background: #E6E6E6;
+    margin-right: .3em;
+  }
+  .abs-button-small {
+    font-size: 1em;
+    padding: .25em 1em;
+    margin: .75em .5em 0 0;
+  }
+  .beta-link {
+    font-size:x-small;
+    color:#b31b1b;
+  }
+  .abs-button-grey {
+    border: 1px solid #666666;
+    color: #666666 !important;
+  }
+  #abs-outer .extra-services .bib-sidebar {
+    border: 0 !important;
+  }
+  #abs-outer .extra-services .bib-sidebar a {
+    display: inline-block;
+    border-radius: 5px;
+    background: #E6E6E6;
+    border: 1px solid #666666;
+    color: #666666 !important;
+    font-size: 1em !important;
+    padding: .25em 1em;
+    margin: 0 .5em 0 0;
+  }
+  #abs-outer .extra-services .bib-sidebar .bib-sidebar-paper .bib-sidebar-authors a, #abs-outer .extra-services .bib-sidebar .bib-sidebar-paper .bib-sidebar-title a {
+    display: inline;
+    border-radius: none;
+    background: none;
+    border: 0;
+    color: #000000;
+    font-size: 1em !important;
+    padding: .25em 0;
+    margin: 0;
+  }
+  .bib-sidebar-authors{
+    list-style-type: none;
+  }
+  #abs-outer .extra-services .bib-sidebar .bib-sidebar-paper {
+    margin: 1em 0
+  }
+  #abs-outer .extra-services button.bib-cite-button {
+    margin: .5em .5em 0 0;
+    display: inline-block !important;
+    border-radius: 5px;
+    background: #E6E6E6;
+    border: 1px solid #046BAF;
+    font-size: 1em !important;
+    padding: .25em 1em;
+    font-weight: normal;
+    text-transform: capitalize;
+  }
+  #abs-outer .extra-services .extra-ref-cite ul li {
+    margin: .5em 0;
+    padding: 0;
+    height: auto;
+  }
+  #abs-outer .extra-services .extra-ref-cite ul li a {
+    margin: .25em .5em .25em 0;
+  }
+
+
+
+
+  #abs-outer .subheader {
+    background-color: #fefefe;
+    padding: .25em 0;
+    border-bottom: 1px solid #ccc;
+  }
+  #abs-outer .subheader h1 {
+    margin: 0;
+    font-size: .75em;
+    padding: .2em 0 .2em 1em;
+    font-weight: normal;
+    font-style: normal;
+    color: #b55c06;
+  }
+  #abs-outer #abs .dateline {
+    color: #767676;
+    font-size: .85em;
+    font-style: normal;
+    margin: 2em 0 0 1em;
+  }
+  #abs-outer .submission-history {
+    padding: 1em;
+    margin: 0;
+    background-color: #f5f5f5;
+    -webkit-box-shadow: inset 0px -6px 15px 0px rgba(219,219,219,1);
+    -moz-box-shadow: inset 0px -6px 15px 0px rgba(219,219,219,1);
+    box-shadow: inset 0px -6px 15px 0px rgba(219,219,219,1);
+  }
+  #abs-outer #abs h1.title {
+    margin: 0 .25em 0 .5em;
+    font-size: 1.5em;
+  }
+  #abs-outer #abs .authors {
+    margin: 1em .25em 0 1em;
+    font-size: .9em;
+    line-height: 1.5em;
+  }
+  #abs-outer #abs .authors a {
+    font-size: inherit;
+  }
+  #abs-outer #abs blockquote.abstract {
+    margin: 0 1em;
+  }
+  #abs-outer #abs .metatable {
+    margin: .75em 0 1.5em 1.5em;
+  }
+  #abs-outer #abs a, #abs-outer a, #abs-outer .endorsers a {
+  color: #1777bc;
+  }
+  #abs-outer .abs-license a, #abs-outer .submission-history a, #abs-outer .extra_services a, #abs-outer .extra_services .browse a, #abs-outer .abs-switch-cat .switch a, #abs-outer .extra-services .full-text .abs-license a {
+    color: #046BAF;
+  }
+  #abs-outer .endorsers {
+    display: block;
+    float: left;
+    border: 1px solid #eee;
+    padding: 1em;
+    margin: 1em;
+  }
+  #abs-outer .endorsers .help {
+    display:none;
+  }
+}
+.mobile-header .toggle-target { max-height: 0px; visibility: hidden; }
+.mobile-header .toggle-target.open { max-height: 500px; visibility: visible; }
+.mobile-header { background-color: #b31b1b; }
+.mobile-header .columns { height: 65px; align-items: center; }
+.mobile-header .column { border-left: 1px solid #fc5554; border-right: 1px solid #731515; height: 65px; padding: 0 1em; display: flex; align-items: center; }
+.mobile-header .column:first-child { border-left: 0; }
+.mobile-header .column:last-child { border-right: 0; }
+.mobile-header .column.logo-arxiv { width: 100px; flex: none; }
+.mobile-header .column.logo-arxiv img { height: 25px; }
+.mobile-header .column.logo-cornell { display: flex; }
+.mobile-header .column.logo-cornell img { height: 45px; }
+.mobile-header .column.nav { justify-content: flex-end; align-self: flex-end; }
+.mobile-header #toggle-container button.toggle-control { background-color: transparent; border-radius: 0px; border: 0; font-size: 25px; padding: 3px; margin-left: .5em; }
+.mobile-header #toggle-container button.toggle-control svg.icon { width: 1.25rem; margin: 0px; }
+.mobile-header .mobile-toggle-block { margin: 0px; width: 100%; flex: none; transition: max-height 3s; position: absolute; top: 64px; left: 0px; background-color: #b31a1a; overflow: hidden; }
+.mobile-header .mobile-toggle-block form.mobile-search-form { margin: .5em 1em 1em 1em; }
+ { color: #94908c; }
+ { color: #94908c; }
+ { color: #94908c; }
+.mobile-header .mobile-toggle-block form.mobile-search-form input { width: calc(100% - 50px); background: #fef6f6; border-radius: 10px 0 0 10px; border: 0; padding: 5px; color: black; font-size: 1.5em; }
+.mobile-header .mobile-toggle-block form.mobile-search-form button.button { width: 50px; background: #fc5554; border: 0; border-left: 1px solid #b31b1b; border-radius: 0 10px 10px 0; padding: 3px; font-size: 20px; font-weight: bold; color: #fffaf4; }
+.mobile-header .mobile-toggle-block nav.mobile-menu { padding: .75em 1em; }
+.mobile-header .mobile-toggle-block nav.mobile-menu h2 { margin: 0px; font-size: 12px; color: #fcd7d7; text-transform: uppercase; }
+.mobile-header .mobile-toggle-block nav.mobile-menu ul { list-style: none; margin: .75em 0 0 0; padding: 0px; }
+.mobile-header .mobile-toggle-block nav.mobile-menu ul li { display: inline-flex; align-items: stretch; padding: .1em .2em; margin: 0 0 .5em 0; border-top: 2px solid #fc5554; margin-right: .75em; }
+.mobile-header .mobile-toggle-block nav.mobile-menu ul li anchor { color: #fef6f6; font-weight: normal; font-size: 12px; }
+@media screen and (min-width: 769px) {
+  .mobile-header {
+    display: none;
+  }
+}
+@media screen and (max-width: 425px) {
+  .mobile-header .column.logo-cornell {
+    /* display:none; */
+  }
+}
+@media screen and (min-width: 426px) {
+  .mobile-header .column.nav {
+    flex: none;
+    width: 100px;
+  }
+}
+@media screen and (max-width: 500px) {
+  .mobile-header .columns {
+    height: 80px;
+  }
+  .mobile-header .column {
+    height: 80px;
+    padding: 0 .5em;
+  }
+  .mobile-header .column.logo-arxiv {
+    border-right: 0 !important;
+  }
+  .mobile-header .column.logo-cornell {
+    justify-content: flex-end;
+    border-left: 0 !important;
+  }
+  .mobile-header .column.logo-cornell img {
+    height: 73px;
+  }
+  .mobile-header .column.nav {
+    width: 65px;
+    flex: none;
+  }
+  .mobile-header .mobile-toggle-block {
+    top: 80px;
+  }
+}
+@media screen and (min-width: 501px) {
+  .mobile-header .column {
+    height: 65px;
+  }
+  .mobile-header .column.logo-cornell img {
+    height: 45px;
+  }
+  .mobile-header .column.nav {
+    width: 65px;
+  }
+}
+.extra-services { border-bottom: .35em solid #ddd; }
+.extra-services h3 { font-size: medium; font-weight: normal; margin: 0 0 0.3em 0; padding-top: 0.3em; }
+.full-text { margin: 0px; padding: .5em 1em .5em 1em; font-size: 110%; font-weight: normal; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.full-text h2 { font-size: 140%; font-weight: bold; margin: 0.1em 0 0 0; }
+.full-text .preferred { font-weight: bold; }
+.full-text ul { margin: .3em 0 0 1em; padding: 0px; list-style-type: none; }
+.ancillary { margin: 0px; padding: .0em 0em .5em 1em; font-size: 90%; font-weight: normal; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.ancillary h2 { font-size: 120%; font-weight: bold; margin: 0.15em 0 0 0; }
+.ancillary ul { margin: 0 0 0 1em; padding: 0px; }
+.ancillary .no-bullet li { list-style-type: none; }
+div#long-anc-list { margin: 0px; display: none; }
+div#long-dc-list { margin: 0px; display: none; }
+.extra-general { margin: 0px; padding: 0 1em 0 1em; font-size: 90%; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.extra-third-party { margin: 0px; padding: .5em 1em .5em 1em; font-size: 90%; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.extra-third-party ul { margin: .3em 0 0 1em; padding: 0px; list-style-type: none; }
+.extra-ref-cite { margin: 0px; padding: 0 1em 0 1em; font-size: 90%; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.extra-ref-cite ul { font-weight: normal; margin: 0.3em 0 0 20px; padding-left: 0px; padding-bottom: 0.3em; list-style-type: none; }
+.browse { padding: 0 1em 0 1em; font-size: 90%; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.browse .current { padding: 0px; font-weight: bold; }
+.browse .prevnext { padding: 0.2em 0 0 0; }
+.browse .prevnext anchor {  }
+.browse .prevnext .nolink { font-weight: bold; color: #666; }
+.browse .list { padding: 0.2em 0 0.5em 0; font-weight: normal; }
+.browse .switch { font-weight: normal; padding: .2em 0em .7em 0em; }
+.browse .switch .subclass { padding-left: 1.5em; }
+.dblp { padding: 0 1em 0 1em; font-size: 90%; border-bottom: medium solid #ddd; border-left: .35em solid #ddd; }
+.dblp .list { font-weight: normal; margin: 0.3em 0 0 20px; padding-left: 0px; padding-bottom: 0.3em; }
+.bookmarks { clear: both; margin: 0px; padding: 0 1em .5em 1em; font-size: 90%; border-left: .35em solid #ddd; }
+.what-is-this { font-size: xx-small; padding-bottom: 0.3em; }
+.what-is-this h3 { display: inline; }
+.abs-license { font-size: xx-small; padding-top: 0.3em; }
+.abs-license .has_license { display: flex; align-items: center; gap: 5px; }
+#dlpage .list-dateline { font-style: italic; }
+#dlpage dd { padding-bottom: 1em; }
+#dlpage .meta { line-height: 130%; }
+#dlpage .list-identifier anchor, #dlpage dl#articles dt anchor { font-weight: bold; }
+#dlpage .descriptor { display: inline; }
+#dlpage .list-authors .descriptor { display: none; }
+#dlpage .list-title .descriptor { display: none; }
+#dlpage .list-title { font-size: large; font-weight: bold; margin: .25em 0 0 0; line-height: 120%; }
+#dlpage .list-authors { font-weight: normal; font-size: 110%; }
+#dlpage .list-comments { font-weight: normal; font-size: 90%; }
+#dlpage .list-journal-ref { font-weight: normal; font-size: 90%; }
+#dlpage .list-subjects { font-size: 90%; }
+#header #search { right: -10px; width: 350px; top: 30px; margin-right: 0px; float: right; clear: right; }
+#header #search-arxiv .wrapper-search-arxiv { width: 340px; float: left; }
+#header #search-arxiv .wrapper-search-arxiv .keyword-field { float: left; border: 1px solid #95989A; border-right: none; height: 28px; width: 200px; font-weight: bold; font-size: 12px; padding-left: 10px; color: #222; }
+ { color: #222; }
+ { color: #222; }
+ { color: #222; }
+ { color: #222; }
+#header #search-arxiv .wrapper-search-arxiv .filter-field select { background: transparent; padding: 5px; font-size: 12px; line-height: 1; border: none; border-radius: 0px; height: 27px; border-left: none; width: 110px; }
+#header #search-arxiv .wrapper-search-arxiv .filter-field { float: left; padding-right: 2px; width: 88px; height: 28px; overflow: hidden; background: #fff url("//static.arxiv.org/icons/arrow-down-select.png") no-repeat right 4px; background-size: 20px auto; border: 1px solid #ccc; }
+#header #search-arxiv .wrapper-search-arxiv .btn-search-arxiv { float: left; height: 30px; width: 30px; border: 1px solid #95989A; border-left: none; background-color: #fff; color: #757575; padding-right: 5px; padding-top: 3px; background: #fff url("//static.arxiv.org/icons/search-icon.png") no-repeat right 2px; background-size: 25px auto; cursor: pointer; }
+#header #search-arxiv .wrapper-search-arxiv .links { float: left; padding-top: 3px; }
+#header #search-semantic .wrapper-search-semantic { width: 340px; float: left; }
+#header #search-semantic .wrapper-search-semantic .keyword-field { float: left; border: 1px solid #95989A; border-right: none; height: 28px; width: 290px; font-weight: bold; font-size: 12px; padding-left: 10px; background: #fff url("//static.arxiv.org/icons/semantic-scholar-logo-1.png") no-repeat right 8px; background-size: 130px auto; color: #264D71; }
+ { color: #264D71; }
+ { color: #2B6195; }
+ { color: #264D71; }
+ { color: #264D71; }
+#header #search-semantic .wrapper-search-semantic .btn-search-semantic { float: left; height: 30px; width: 30px; border: 1px solid #95989A; background-color: #fff; color: #757575; padding-right: 5px; padding-top: 3px; background: #fff url("//static.arxiv.org/icons/search-icon.png") no-repeat right 2px; background-size: 25px auto; cursor: pointer; }
+#header.cs { padding-top: 0px; }
+#header.cs #search { position: relative; right: -10px; width: 685px; top: 9px; margin-right: 0px; float: right; clear: right; }
+#header.cs #search-arxiv .wrapper-search-arxiv { width: 340px; float: left; }
+#header.cs #search-arxiv .wrapper-search-arxiv .keyword-field { float: left; border: 1px solid #95989A; border-right: none; height: 28px; width: 200px; font-weight: bold; font-size: 12px; padding-left: 10px; color: #222; }
+ { color: #222; }
+ { color: #222; }
+ { color: #222; }
+ { color: #222; }
+#header.cs #search-arxiv .wrapper-search-arxiv .filter-field select { background: transparent; padding: 5px; font-size: 12px; line-height: 1; border: none; border-radius: 0px; height: 27px; border-left: none; width: 110px; }
+#header.cs #search-arxiv .wrapper-search-arxiv .filter-field { float: left; padding-right: 2px; width: 88px; height: 28px; overflow: hidden; background: #fff url("//static.arxiv.org/icons/arrow-down-select.png") no-repeat right 4px; background-size: 20px auto; border: 1px solid #ccc; }
+#header.cs #search-arxiv .wrapper-search-arxiv .btn-search-arxiv { float: left; height: 30px; width: 30px; border: 1px solid #95989A; border-left: none; background-color: #fff; color: #757575; padding-right: 5px; padding-top: 3px; background: #fff url("//static.arxiv.org/icons/search-icon.png") no-repeat right 2px; background-size: 25px auto; cursor: pointer; }
+#header.cs #search-arxiv .wrapper-search-arxiv .links { float: left; padding-top: 3px; }
+#header.cs #search-semantic .wrapper-search-semantic { width: 330px; float: left; }
+#header.cs #search-semantic .wrapper-search-semantic .keyword-field { float: left; border: 1px solid #95989A; border-right: none; height: 28px; width: 280px; font-weight: bold; font-size: 12px; padding-left: 10px; background: #fff url("//static.arxiv.org/icons/semantic-scholar-logo-1.png") no-repeat right 7px; background-size: 110px auto; color: #264D71; }
+ { color: #264D71; }
+ { color: #2B6195; }
+ { color: #264D71; }
+ { color: #264D71; }
+#header.cs #search-semantic .wrapper-search-semantic .btn-search-semantic { float: left; height: 30px; width: 30px; border: 1px solid #95989A; background-color: #fff; color: #757575; padding-right: 5px; padding-top: 3px; background: #fff url("//static.arxiv.org/icons/search-icon.png") no-repeat right 2px; background-size: 25px auto; cursor: pointer; }
+body.with-cu-identity #header #search { top: 5px; }
+body.with-cu-identity #header.cs #search { top: 10px; }
+body#front.with-cu-identity #header #search { top: 30px; }
+@media screen and (max-width: 768px) {
+  #cu-identity {
+    flex-direction: column;
+  }
+
+  #support-ack, #cu-logo {
+    text-align: center;
+    width: 100%;
+    left: 0px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .is-hidden-mobile {
+    display: none !important;
+  }
+  .columns.is-mobile {
+    display: flex;
+  }
+}
+@media screen and (max-width: 1023px) {
+  .is-hidden-touch {
+    display: none !important;
+  }
+}
+@media screen and (min-width: 1024px) {
+  .is-hidden-desktop {
+    display: none !important;
+  }
+}
+.is-pulled-left { float: left !important; }
+.is-pulled-right { float: right !important; }
+.is-sr-only { border: none !important; clip: rect(0, 0, 0, 0) !important; height: 0.01em !important; overflow: hidden !important; padding: 0px !important; position: absolute !important; white-space: nowrap !important; width: 0.01em !important; }
+.inline-fieldset { border: none; padding: 0px; margin: 0px; }
+.inline-fieldset legend { display: inline; padding: 0px; font-weight: normal; }
+.browse-context-heading { font-size: 1em; font-weight: normal; margin: 0px; display: inline; }
+.button { border-width: 1px; cursor: pointer; justify-content: center; padding-bottom: calc(0.5em - 1px); padding-left: 1em; padding-right: 1em; padding-top: calc(0.5em - 1px); text-align: center; white-space: nowrap; }
+.tabs { align-items: stretch; display: flex; font-size: 1rem; justify-content: space-between; overflow: hidden; overflow-x: auto; white-space: nowrap; }
+.tabs anchor { align-items: center; border-bottom-color: #dbdbdb; border-bottom-style: solid; border-bottom-width: 1px; color: #4a4a4a; display: flex; justify-content: center; margin-bottom: -1px; padding: 0.5em 1em; vertical-align: top; }
+.tabs anchor:hover { border-bottom-color: #363636; color: #363636; }
+.tabs anchor:focus { outline: none; }
+.tabs anchor:focus-visible { outline: 2px solid #005ea2; outline-offset: 2px; }
+.tabs li { display: block; }
+.tabs li.is-active anchor { border-bottom-color: #3273dc; color: #3273dc; }
+.tabs ul { align-items: center; border-bottom-color: #dbdbdb; border-bottom-style: solid; border-bottom-width: 1px; display: flex; flex-grow: 1; flex-shrink: 0; justify-content: flex-start; }
+.tabs ul.is-left { padding-right: 0.75em; }
+.tabs ul.is-center { flex: none; justify-content: center; padding-left: 0.75em; padding-right: 0.75em; }
+.tabs ul.is-right { justify-content: flex-end; padding-left: 0.75em; }
+.tabs .icon:first-child { margin-right: 0.5em; }
+.tabs .icon:last-child { margin-left: 0.5em; }
+.tabs.is-centered ul { justify-content: center; }
+.tabs.is-right ul { justify-content: flex-end; }
+.tabs.is-boxed anchor { border: 1px solid transparent; border-radius: 4px 4px 0 0; }
+.tabs.is-boxed anchor:hover { background-color: whitesmoke; border-bottom-color: #dbdbdb; }
+.tabs.is-boxed li.is-active anchor { background-color: white; border-color: #dbdbdb; border-bottom-color: transparent !important; }
+.column { display: block; flex-basis: 0px; flex-grow: 1; flex-shrink: 1; padding: 0.75rem; }
+#cu-identity .banner-minimal { text-align: center; }
+.columns.is-mobile > .column.is-full { flex: none; width: 100%; }
+.columns.is-mobile > .column.is-three-quarters { flex: none; width: 75%; }
+.columns.is-mobile > .column.is-two-thirds { flex: none; width: 66.6666%; }
+.columns.is-mobile > .column.is-half { flex: none; width: 50%; }
+.columns.is-mobile > .column.is-one-third { flex: none; width: 33.3333%; }
+.columns.is-mobile > .column.is-one-quarter { flex: none; width: 25%; }
+.columns.is-mobile > .column.is-one-fifth { flex: none; width: 20%; }
+.columns.is-mobile > .column.is-two-fifths { flex: none; width: 40%; }
+.columns.is-mobile > .column.is-three-fifths { flex: none; width: 60%; }
+.columns.is-mobile > .column.is-four-fifths { flex: none; width: 80%; }
+.columns .column.is-full { flex: none; width: 100%; }
+.columns .column.is-three-quarters { flex: none; width: 75%; }
+.columns .column.is-two-thirds { flex: none; width: 66.6666%; }
+.columns .column.is-half { flex: none; width: 50%; }
+.columns .column.is-one-third { flex: none; width: 33.3333%; }
+.columns .column.is-one-quarter { flex: none; width: 25%; }
+.columns .column.is-one-fifth { flex: none; width: 20%; }
+.columns .column.is-two-fifths { flex: none; width: 40%; }
+.columns .column.is-three-fifths { flex: none; width: 60%; }
+.columns .column.is-four-fifths { flex: none; width: 80%; }
+.columns.is-vcentered { align-items: center; }
+.columns.is-mobile > .column.is-narrow { flex: none; }
+@media screen and (max-width: 768px) {
+  .column.is-narrow-mobile {
+    flex: none;
+  }
+}
+@media screen and (min-width: 769px), print {
+  .column.is-narrow, .column.is-narrow-tablet {
+    flex: none;
+  }
+  .columns:not(.is-desktop) {
+    display: flex;
+  }
+  .column.is-full, .column.is-full-tablet {
+    flex: none;
+    width: 100%;
+  }
+}
+@media screen and (min-width: 1024px) {
+  .column.is-narrow-desktop {
+    flex: none;
+  }
+  .column.is-full-desktop {
+    flex: none;
+    width: 100%;
+  }
+  .column.is-three-quarters-desktop {
+    flex: none;
+    width: 75%;
+  }
+  .column.is-two-thirds-desktop {
+    flex: none;
+    width: 66.6666%;
+  }
+  .column.is-half-desktop {
+    flex: none;
+    width: 50%;
+  }
+  .columns.is-desktop {
+    display: flex;
+  }
+}
+.accordion-body { display: none; }
+.accordion-body.open { display: block; }
+.large-data-list .accordion-body { margin-top: 1em; }
+.large-data-list .accordion-toggle { background: none; border: none; padding: 0px; margin: 0px; font: inherit; color: inherit; cursor: pointer; text-align: left; width: 100%; display: flex; align-items: center; }
+.large-data-list .accordion-toggle:focus { outline: none; }
+.large-data-list .accordion-toggle:focus-visible { outline: 2px solid #005ea2; outline-offset: 2px; }
+ { content: "\02C5"; padding-right: 0.5em; font-size: 1.25em; font-weight: 100; }
+ { content: "\02C4"; color: #b7b8b9; }
+ { content: "\02C5"; padding-left: 1em; position: relative; top: .25em; font-size: 1.25em; font-weight: 100; }
+ { content: "\02C4"; color: #b7b8b9; }
+ { display: none; }
+.large-data-list { border-bottom: 1px solid #b7b8b9; }
+.large-data-list anchor { color: #1777bc; }
+.large-data-list p { margin: 1em 1em 1em 0; font-size: .85em; color: #000000; }
+.large-data-list .column { padding: 0px; }
+.large-data-list h2 { border-top: 1px solid #e3e5e6; padding: .75em 0; margin: 0px; font-size: 1em; cursor: pointer; }
+.large-data-list h2:first-child { border-top: 1px solid #b7b8b9; }
+.large-data-list h3 { margin: 1em 1em 1em 0; font-size: .9em; font-weight: normal; text-transform: uppercase; }
+.large-data-list h3 span { font-size: .7em; }
+.large-data-list h4 { margin: 1em 1em 1em 0; font-size: 1.1em; }
+.large-data-list h4 span { font-size: .7em; font-weight: normal; }
+.large-data-list .physics { border-bottom: .5px dotted #ccc; }
+.large-data-list .physics:last-child { border-bottom: 0px; }
+.large-data-list .columns.divided { margin-left: .3em; border-bottom: .5px dotted #ccc; }
+.large-data-list .columns.divided:last-child { margin-bottom: 1.5em; border-bottom: 0px; }
+.guide { display: none; }
+.guide .columns.divided .column { border-top: .5px dotted black; }
+.form-trackbacks { padding: .5em 0; border-top: 1px solid #cccccc; }
+.form-trackbacks .button { background-color: #d3e1e6; }
+.trackback-styles { border-top: 1px solid #eae9e7 !important; padding: 1em !important; }
+.trackback-styles h2.trackback-heading { margin-bottom: 1em; font-size: 1.5em; }
+.trackback-styles h2.trackback-heading, .trackback-styles p { margin-left: 0px !important; padding-left: 0px !important; border: 0 !important; }
+.trackback-styles h3.trackback-title { font-size: 1.25em; text-transform: none; margin-bottom: 0px; }
+.trackback-styles .trackback-source { font-size: .85em; }
+.trackback-styles .trackback-source small { font-style: italic; font-size: .9em; }
+.trackback-styles .trackback-source anchor, .trackback-styles .trackback-source anchor:visited { text-decoration: underline; color: #6c6c6c; }
+.trackback-styles .trackback-source anchor:hover, .trackback-styles .trackback-source anchor:active { text-decoration: underline; color: #000000; }
+.trackback-styles blockquote { background-color: #f7f5f3; margin: 1em 0; padding: 1.25em 1em 1em 1em; }
+.trackback-styles #abs h1.title { font-size: 1.1em !important; margin-bottom: 5px; }
+.trackback-styles .authors { line-height: 18px !important; margin-top: 0px !important; }
+.trackback-styles .authors anchor { font-size: .85em; }
+.trackback-styles .accordion-head { font-weight: normal; font-size: .85em; }
+#metadata_list.trackback-styles { padding-top: 0px !important; padding-bottom: 0px !important; }
+.bold-divided-list { margin: 1em .5em; padding: 0 0 .5em 0; }
+.bold-divided-list p { margin-top: 0px; }
+.bold-divided-list .bold-divided-column { padding-left: 1.5em; padding-top: 1em; padding-bottom: 1.75em; border-top: .5px dotted #ccc; }
+.bold-divided-list .bold-divided-column ul { margin: 0px; padding: 0px; font-size: .85em; list-style: none; }
+.bold-divided-list .bold-divided-column ul li { color: black; }
+.bold-divided-list .bold-divided-column ul li anchor { font-weight: bold; }
+ { color: #000; content: "\002D"; margin: 0 6px 0 0; font-weight: bold; }
+.bold-divided-list .bold-divided-header { margin-top: 0px; padding: 1em 0 0 0; border-top: 1px solid black; }
+@media screen and (min-width: 769px) {
+  .trackback-styles {
+    padding: 2em  !important;
+  }
+  .large-data-list {
+    margin: 0 4em;
+  }
+  .large-data-list .accordion-body {
+    margin-left:2em;
+  }
+  .large-data-list h2 {
+    padding-left: 2em;
+  }
+  .guide {
+    display: block;
+    background: #eef5f9;
+    border-radius: 10px 0 0 0;
+    margin-bottom: 2em;
+    margin-top:2em;
+    margin-right: 4em;
+    padding-bottom: 1em;
+    color: black;
+    box-shadow: 0 0 3px 0 rgba(210, 210, 210, .5);
+  }
+  .guide p em {
+    color: #994D04;
+    font-style: italic;
+  }
+  .guide a {
+    color: #046BAF;
+  }
+  .guide h2 {
+    font-size: 1.1em;
+    color: #4c4c4c;
+  }
+  .form-trackbacks {
+    padding: 1em 0 2em 0;
+    text-align: right;
+  }
+  .bold-divided-list {
+    margin-top: 4em;
+    padding-bottom: 2em;
+  }
+}
+.intro-and-news .bb-text { text-align: left !important; }
+.intro-and-news ._pendo-badge_ { cursor: text !important; }
+svg.icon { height: 1em !important; }
+.icon.filter-white { fill: #FFFFFF; }
+.icon.filter-black { fill: #000000; }
+.icon.filter-light_grey { fill: #bfbfbf; }
+.icon.filter-grey { fill: #f5f5f5; }
+.filter-dark_grey { fill: #cccccc; }
+.icon.filter-blue { fill: #1c8bd6; }
+.filter-dark_blue { fill: #005e9d; }
+.icon.filter-red { fill: #cd0200; }
+.icon.filter-light_red { fill: #e30906; }
+.icon.filter-dark_red { fill: #b31b1b; }
+.filter-dark_grey { fill: #cccccc; }
+.filter-orange { fill: #d47500; }
+.filter-dark_orange { fill: #994d04; }
+.filter-light_orange { fill: #d47500; }
+.filter-yellow { fill: #d9af14; }
+.filter-dark_yellow { fill: #8d7109; }
+.filter-green { fill: #009917; }
+.filter-dark_green { fill: #005909; }
+anchor .icon { transition: fill 0.3s ease; }
+anchor:hover .icon.filter-white { fill: #f5f5f5; }
+anchor:hover .icon.filter-black, anchor:hover .icon.filter-grey, anchor:hover .icon.filter-blue, anchor:hover .icon.filter-red { fill: #ffffff; }
+.alert { display: block; background-color: #fff5f5; border: 1px solid #cd0200; color: #970503; border-radius: 1em; font-size: 1em; line-height: 1.5; padding: .3em 1em; }
+.alert svg { fill: #970503; }
+.alert button { float: right; margin-left: 1em; margin-bottom: 1em; border: none; background-color: transparent; border-radius: 4px; padding: 0.5em; }
+#opt-in-status-button-container { margin-left: 1rem; }
+.opt-in-status-wrapper { text-align: right; padding-right: 1rem; }
+.search-block.level-right { display: flex; justify-content: flex-end; clear: right; }
+@media screen and (max-width: 768px) {
+  .search-block.level-right {
+    justify-content: center;
+    clear: left;
+  }
+  .search-block form.level-item {
+    margin-left:12px !important;
+  }
+}
+.search-block form.level-item, .field.has-addons { display: flex; }
+.search-block p.help { margin-bottom: 0px; }
+.search-block .input, .search-block select, .search-block .button { font-size: 0.75rem; line-height: 1.5; height: 2.25em; border-radius: 2px; border: 1px solid transparent; }
+.search-block .button { margin-left: 0px; }
+.search-block .input { border-color: transparent; box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1); border-bottom-right-radius: 0px; border-top-right-radius: 0px; border: 0; width: 100%; max-width: 100%; padding: 0 0.5em; }
+.search-block .control { position: relative; }
+ { position: absolute; display: block; z-index: 4; top: 50%; right: .65em; width: 0.5em; height: 0.5em; content: " "; border: 3px solid #0068AC; border-radius: 2px; border-right: 0; border-top: 0; transform: rotate(-45deg); transform-origin: center; pointer-events: none; margin-top: -1.125em; }
+.search-block .select.is-small select { appearance: none; display: block; width: 100%; max-width: 220px; height: 27px; float: right; margin: 0px; padding: 0px; background-color: #ffffff; background-image: none; word-break: normal; border-color: #ccc; box-shadow: inset 0 1px 2px rgba(10, 10, 10, 0.1); border-radius: 0px; }
+ { display: none; }
+.search-block .button { background-color: #711111; color: #FFF; border-color: transparent; }
+.search-block .button:hover, .search-block .button:focus { background-color: #440A0A; color: #FFF; }
+#header form select, #header form input { padding: 0 0.5em; }
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSans-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSansCondensed-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSansCondensed-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSansCondensed-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSerif-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("fonts/IBMPlexSerif-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexSerif-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "STIX Two Math";
+  font-weight: 400;
+  font-style: normal;
+  font-display: auto;
+  src: local("STIX Two Math"),
+       url("fonts/STIXTwoMath-Regular.woff2") format("woff2");
+}
+.MathJax_Preview { color: #888; }
+#MathJax_Message { position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap; }
+#MathJax_MSIE_Frame { position: absolute; top: 0px; left: 0px; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px; }
+.MathJax_Error { color: #CC0000; font-style: italic; }
+</style><base href="https://arxiv.org/list/cs.AI/recent"></base><base href="https://arxiv.org/list/cs.AI/recent"></base><script>document.documentElement.classList.add('js');</script>  <title>Artificial Intelligence  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/browse/0.3.4/images/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/browse/0.3.4/images/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/browse/0.3.4/images/icons/favicon-16x16.png">
+  <link rel="manifest" href="/static/browse/0.3.4/images/icons/site.webmanifest">
+  <link rel="mask-icon" href="/static/browse/0.3.4/images/icons/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/0.3.4/css/arXiv.css?v=20260318">
+  <link rel="stylesheet" type="text/css" media="print" href="/static/browse/0.3.4/css/arXiv-print.css?v=20260924">
+  <link rel="stylesheet" type="text/css" media="screen" href="/static/browse/0.3.4/css/browse_search.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">  <script language="javascript" src="/static/browse/0.3.4/js/accordion.js"></script>
+  <script language="javascript" src="/static/browse/0.3.4/js/optin-modal.js?v=20250819"></script><script src="/static/browse/0.3.4/js/mathjaxToggle.min.js" type="text/javascript"></script>
+  <script type="text/javascript" language="javascript">mathjaxToggle();</script><script type="text/x-mathjax-config;executed=true">MathJax.Hub.Config({
+  messageStyle: 'none',
+  extensions: ['tex2jax.js'],
+  jax: ['input/TeX','output/HTML-CSS'],
+  tex2jax: {
+    inlineMath: [['$','$']],
+    processEscapes: true,
+    ignoreClass: '.*',
+    processClass: 'mathjax.*',
+  },
+  TeX: {
+    extensions: ['AMSmath.js', 'AMSsymbols.js', 'noErrors.js'],
+    noErrors: {
+      inlineDelimiters: ['$','$'],
+      multiLine: false,
+      style: {
+        'font-size': 'normal',
+        'border': ''
+      }
+    }
+  }
+});</script><script type="text/javascript" src="//static.arxiv.org/MathJax-2.7.3/MathJax.js"></script>
+<style type="text/css">.MathJax_Preview {color: #888}
+#MathJax_Message {position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+</style><script type="text/javascript" src="https://static.arxiv.org/MathJax-2.7.3/jax/input/TeX/config.js?V=2.7.3"></script><script type="text/javascript" src="https://static.arxiv.org/MathJax-2.7.3/jax/output/HTML-CSS/config.js?V=2.7.3"></script><script type="text/javascript" src="https://static.arxiv.org/MathJax-2.7.3/extensions/tex2jax.js?V=2.7.3"></script></head>
+
+<body><div id="MathJax_Message" style="display: none;"></div><div class="flex-wrap-footer">
+    <a href="#content" class="ds-skip-link">Skip to main content</a>
+<div id="ds-announcement" data-ds-wired=""></div>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header is-collapsible" data-ds-wired="">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <span>Search</span>
+  </a>
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle" aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+<a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>  </nav>
+</header>
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off" placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search · <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+    <main>
+      <div id="content">
+<div id="content-inner">
+<div id="dlpage">
+  <h1>Artificial Intelligence</h1>
+
+<h2>Authors and titles for recent submissions</h2>
+  <ul>
+<li>
+        <a href="/list/cs.AI/recent?skip=0&amp;show=50#item1">
+          Fri, 4 Dec 2026
+        </a>
+      </li><li>
+        <a href="/list/cs.AI/recent?skip=250&amp;show=50#item286">
+          Thu, 3 Dec 2026
+        </a>
+      </li><li>
+        <a href="/list/cs.AI/recent?skip=500&amp;show=50#item529">
+          Wed, 2 Dec 2026
+        </a>
+      </li><li>
+        <a href="/list/cs.AI/recent?skip=850&amp;show=50#item884">
+          Tue, 1 Dec 2026
+        </a>
+      </li><li>
+        <a href="/list/cs.AI/recent?skip=1450&amp;show=50#item1484">
+          Mon, 30 Nov 2026
+        </a>
+      </li></ul>
+  <p>See today's <a id="new-cs.AI" aria-labelledby="new-cs.AI" href="/list/cs.AI/new">new</a> changes</p>
+      <div class="paging">Total of 1893 entries :      <span>1-50</span>
+      <a href="/list/cs.AI/recent?skip=50&amp;show=50">51-100</a>
+      <a href="/list/cs.AI/recent?skip=100&amp;show=50">101-150</a>
+      <a href="/list/cs.AI/recent?skip=150&amp;show=50">151-200</a>
+      <span>...</span>
+      <a href="/list/cs.AI/recent?skip=1850&amp;show=50">1851-1893</a>
+
+    </div>
+    <div class="morefewer">Showing up to 50 entries per page:
+      <a href="/list/cs.AI/recent?skip=0&amp;show=25" rel="nofollow">
+      fewer</a>
+ |
+      <a href="/list/cs.AI/recent?skip=0&amp;show=100" rel="nofollow">
+      more</a>
+ |
+      <a href="/list/cs.AI/recent?skip=0&amp;show=2000" rel="nofollow">
+      all</a>
+
+    </div>
+
+
+
+      <dl id="articles">
+    <h3>Fri, 4 Dec 2026 (showing first 50 of 285 entries )</h3>
+
+
+    <dt>
+      <a name="item1">[1]</a>
+      <a href="/abs/2612.06285" title="Abstract" id="2612.06285">
+        arXiv:2612.06285
+      </a>
+      
+        [<a href="/pdf/2612.06285" title="Download PDF" id="pdf-2612.06285" aria-labelledby="pdf-2612.06285">pdf</a>, <a href="https://arxiv.org/html/2612.06285v1" title="View HTML" id="html-2612.06285" aria-labelledby="html-2612.06285" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06285" title="Other formats" id="oth-2612.06285" aria-labelledby="oth-2612.06285">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          FireAnt: Efficient on-device agentic phone control
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jalalirad,+A">Amir Jalalirad</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Orekondy,+T">Tribhuvanesh Orekondy</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Torres-Camps,+A">Aleix Torres-Camps</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Casellas,+A+B">Alex Batlle Casellas</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ermolov,+A">Aleksandr Ermolov</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Masdemont,+A+P">Arnau Padres Masdemont</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Alfarra,+M">Motasem Alfarra</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tailor,+D">Dharmesh Tailor</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rainone,+C">Corrado Rainone</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Belli,+D">Davide Belli</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Nair,+S+S">Suparna S Nair</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Louizos,+C">Christos Louizos</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ros-Giralt,+J">Jordi Ros-Giralt</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=de+Rooij,+O">Ork de Rooij</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Behboodi,+A">Arash Behboodi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Major,+B">Bence Major</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item2">[2]</a>
+      <a href="/abs/2612.06225" title="Abstract" id="2612.06225">
+        arXiv:2612.06225
+      </a>
+      
+        [<a href="/pdf/2612.06225" title="Download PDF" id="pdf-2612.06225" aria-labelledby="pdf-2612.06225">pdf</a>, <a href="https://arxiv.org/html/2612.06225v1" title="View HTML" id="html-2612.06225" aria-labelledby="html-2612.06225" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06225" title="Other formats" id="oth-2612.06225" aria-labelledby="oth-2612.06225">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Asadi,+M">Mehrnaz Asadi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Razmara,+P">Parsa Razmara</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Farahani,+S+A">Saba A. Farahani</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mousavi,+S+A+S">S. Alireza Seyyed Mousavi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cao,+H">Hung Cao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Rahmani,+A+M">Amir M. Rahmani</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sanger,+T+D">Terence D. Sanger</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          21 pages, 3 figures, 11 tables
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item3">[3]</a>
+      <a href="/abs/2612.06175" title="Abstract" id="2612.06175">
+        arXiv:2612.06175
+      </a>
+      
+        [<a href="/pdf/2612.06175" title="Download PDF" id="pdf-2612.06175" aria-labelledby="pdf-2612.06175">pdf</a>, <a href="https://arxiv.org/html/2612.06175v1" title="View HTML" id="html-2612.06175" aria-labelledby="html-2612.06175" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06175" title="Other formats" id="oth-2612.06175" aria-labelledby="oth-2612.06175">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          A Mixed-Integer Optimization Approach for Finite 2D Tiling Problems
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Daniel,+Y">Yossi Daniel</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kugler,+H">Hillel Kugler</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          21 Pages, 9 Figures. Presented at ODS 2026, the International Conference on Optimization and Decision Science (Galzignano Terme, Italy, 7--10 September 2026), currently under review for the Springer AIRO Series proceedings. This is an extended version of the manuscript
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computational Geometry (cs.CG); Optimization and Control (math.OC)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item4">[4]</a>
+      <a href="/abs/2612.06172" title="Abstract" id="2612.06172">
+        arXiv:2612.06172
+      </a>
+      
+        [<a href="/pdf/2612.06172" title="Download PDF" id="pdf-2612.06172" aria-labelledby="pdf-2612.06172">pdf</a>, <a href="https://arxiv.org/html/2612.06172v1" title="View HTML" id="html-2612.06172" aria-labelledby="html-2612.06172" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06172" title="Other formats" id="oth-2612.06172" aria-labelledby="oth-2612.06172">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zahran,+Z+M+A">Zainb Maged Arafa Zahran</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wafa,+F+Y+M+A+A">Fatma Yousuf Mohamed Abu Al Wafa</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ahmed,+W+M+E">Wafaa Mohamed Elsayed Ahmed</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Elsayed,+M+M+M+M">Mostafa Mohamed Mostafa Mohamed Elsayed</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sanko,+T">Timofey Sanko</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tian,+Y">Yuan Tian</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Accepted at the Agentic Software Engineering workshop at AAAI 2027
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL); Software Engineering (cs.SE)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item5">[5]</a>
+      <a href="/abs/2612.06167" title="Abstract" id="2612.06167">
+        arXiv:2612.06167
+      </a>
+      
+        [<a href="/pdf/2612.06167" title="Download PDF" id="pdf-2612.06167" aria-labelledby="pdf-2612.06167">pdf</a>, <a href="https://arxiv.org/html/2612.06167v1" title="View HTML" id="html-2612.06167" aria-labelledby="html-2612.06167" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06167" title="Other formats" id="oth-2612.06167" aria-labelledby="oth-2612.06167">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Waiting for Gödel: Do Self-Improving Agents Improve at Improving?
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Surina,+A">Anja Surina</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Foster,+T">Thomas Foster</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kirsch,+L">Louis Kirsch</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hughes,+E">Edward Hughes</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          29 pages, 10 figures
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item6">[6]</a>
+      <a href="/abs/2612.06157" title="Abstract" id="2612.06157">
+        arXiv:2612.06157
+      </a>
+      
+        [<a href="/pdf/2612.06157" title="Download PDF" id="pdf-2612.06157" aria-labelledby="pdf-2612.06157">pdf</a>, <a href="https://arxiv.org/html/2612.06157v1" title="View HTML" id="html-2612.06157" aria-labelledby="html-2612.06157" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06157" title="Other formats" id="oth-2612.06157" aria-labelledby="oth-2612.06157">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tang,+Z">Zhihao Tang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+C">Chao Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhao,+J">Jun Zhao</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          10 pages, 3 figures, 5 tables (including Appendix Table A1)
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item7">[7]</a>
+      <a href="/abs/2612.06141" title="Abstract" id="2612.06141">
+        arXiv:2612.06141
+      </a>
+      
+        [<a href="/pdf/2612.06141" title="Download PDF" id="pdf-2612.06141" aria-labelledby="pdf-2612.06141">pdf</a>, <a href="https://arxiv.org/html/2612.06141v1" title="View HTML" id="html-2612.06141" aria-labelledby="html-2612.06141" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06141" title="Other formats" id="oth-2612.06141" aria-labelledby="oth-2612.06141">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Elger,+N">Nathan Elger</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+J">Jun Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Torkian,+B">Ben Torkian</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Frederiksen,+A">Adam Frederiksen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Milligan,+M">Myk Milligan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Doran,+B">Bob Doran</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Reddy,+D">David Reddy</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Woods,+B">Beth Woods</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Jenkins,+H">Harry Jenkins</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Drake,+C">Chris Drake</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Blackwell,+A">Austin Blackwell</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sagona,+P">Paul Sagona</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item8">[8]</a>
+      <a href="/abs/2612.06134" title="Abstract" id="2612.06134">
+        arXiv:2612.06134
+      </a>
+      
+        [<a href="/pdf/2612.06134" title="Download PDF" id="pdf-2612.06134" aria-labelledby="pdf-2612.06134">pdf</a>, <a href="/format/2612.06134" title="Other formats" id="oth-2612.06134" aria-labelledby="oth-2612.06134">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lu,+J">Jingyang Lu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+J">Jingwei Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yu,+J">Jialin Yu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+T">Ting Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Xia,+H">Huang Xia</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Huang,+K">Ke Huang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+P">Paul Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yang,+S">Shawn Yang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+Y">Yang Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+H">Huayi Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+Y">Yulong Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yan,+Z">Zhixian Yan</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item9">[9]</a>
+      <a href="/abs/2612.06133" title="Abstract" id="2612.06133">
+        arXiv:2612.06133
+      </a>
+      
+        [<a href="/pdf/2612.06133" title="Download PDF" id="pdf-2612.06133" aria-labelledby="pdf-2612.06133">pdf</a>, <a href="https://arxiv.org/html/2612.06133v1" title="View HTML" id="html-2612.06133" aria-labelledby="html-2612.06133" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06133" title="Other formats" id="oth-2612.06133" aria-labelledby="oth-2612.06133">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bai,+J">Jiahang Bai</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+L">Leyang Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Huang,+Z">Zixuan Huang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Guo,+W">Wenxuan Guo</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Sun,+X">Xutao Sun</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ying,+K">Kaixi Ying</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Qin,+X">Xiaowen Qin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+Z">Ze Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+E">Erjin Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Gao,+Y">Yixing Gao</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Project page: <a href="https://jiahangbai.github.io/S2Mem/" rel="external noopener nofollow" class="link-external link-https">this https URL</a>
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item10">[10]</a>
+      <a href="/abs/2612.06078" title="Abstract" id="2612.06078">
+        arXiv:2612.06078
+      </a>
+      
+        [<a href="/pdf/2612.06078" title="Download PDF" id="pdf-2612.06078" aria-labelledby="pdf-2612.06078">pdf</a>, <a href="https://arxiv.org/html/2612.06078v1" title="View HTML" id="html-2612.06078" aria-labelledby="html-2612.06078" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06078" title="Other formats" id="oth-2612.06078" aria-labelledby="oth-2612.06078">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          HealthOpsBench: Administrative Work in Outpatient Neurology
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Malik,+U">Umang Malik</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bhagat,+S">Sohil Bhagat</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kumar,+M">Mayank Kumar</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Shrivastava,+S">Shuvi Shrivastava</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bedi,+S">Suhana Bedi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Narayan,+A">Aditya Narayan</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          29 pages, 8 figures. Project page: <a href="https://kairosagents.ai/research/healthopsbench" rel="external noopener nofollow" class="link-external link-https">this https URL</a>
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL); Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item11">[11]</a>
+      <a href="/abs/2612.06067" title="Abstract" id="2612.06067">
+        arXiv:2612.06067
+      </a>
+      
+        [<a href="/pdf/2612.06067" title="Download PDF" id="pdf-2612.06067" aria-labelledby="pdf-2612.06067">pdf</a>, <a href="https://arxiv.org/html/2612.06067v1" title="View HTML" id="html-2612.06067" aria-labelledby="html-2612.06067" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06067" title="Other formats" id="oth-2612.06067" aria-labelledby="oth-2612.06067">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Scaling Neural Network Verification with Distributed $αβ$-CROWN
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Huang,+L">Lei Huang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+Y">Yifei Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+X">Xuanle Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chandrasekar,+R">Raghav Chandrasekar</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bates,+R">Robert Bates</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhong,+X">Xiangru Zhong</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yang,+L">Linshu Yang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bhardwaj,+K">Ketan Bhardwaj</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+H">Huan Zhang</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          24 pages, 17 figures, 19 tables
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Distributed, Parallel, and Cluster Computing (cs.DC)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item12">[12]</a>
+      <a href="/abs/2612.06066" title="Abstract" id="2612.06066">
+        arXiv:2612.06066
+      </a>
+      
+        [<a href="/pdf/2612.06066" title="Download PDF" id="pdf-2612.06066" aria-labelledby="pdf-2612.06066">pdf</a>, <a href="https://arxiv.org/html/2612.06066v1" title="View HTML" id="html-2612.06066" aria-labelledby="html-2612.06066" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06066" title="Other formats" id="oth-2612.06066" aria-labelledby="oth-2612.06066">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          EVA-Reason: Learning Adaptive Evidence Acquisition for Neuroimaging Reasoning
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Abbasi,+M+H">Mohammad H. Abbasi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kung,+G+C+L">Gustavo Chau Loo Kung</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Adeli,+E">Ehsan Adeli</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          37 pages, 5 figures, 24 tables. Project page: <a href="https://neuroqa.stanford.edu/evareason/" rel="external noopener nofollow" class="link-external link-https">this https URL</a> Code: <a href="https://github.com/mhabbasiit/eva-reason" rel="external noopener nofollow" class="link-external link-https">this https URL</a>
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item13">[13]</a>
+      <a href="/abs/2612.06029" title="Abstract" id="2612.06029">
+        arXiv:2612.06029
+      </a>
+      
+        [<a href="/pdf/2612.06029" title="Download PDF" id="pdf-2612.06029" aria-labelledby="pdf-2612.06029">pdf</a>, <a href="https://arxiv.org/html/2612.06029v1" title="View HTML" id="html-2612.06029" aria-labelledby="html-2612.06029" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06029" title="Other formats" id="oth-2612.06029" aria-labelledby="oth-2612.06029">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mendelman,+H">Harel Mendelman</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Brody,+S">Shaked Brody</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ronen,+R">Roi Ronen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Blau,+T">Tsachi Blau</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Nayman,+N">Niv Nayman</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mazor,+S">Shai Mazor</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Talmon,+R">Ronen Talmon</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tsiper,+S">Shahar Tsiper</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Golts,+A">Alona Golts</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL); Machine Learning (stat.ML)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item14">[14]</a>
+      <a href="/abs/2612.06025" title="Abstract" id="2612.06025">
+        arXiv:2612.06025
+      </a>
+      
+        [<a href="/pdf/2612.06025" title="Download PDF" id="pdf-2612.06025" aria-labelledby="pdf-2612.06025">pdf</a>, <a href="https://arxiv.org/html/2612.06025v1" title="View HTML" id="html-2612.06025" aria-labelledby="html-2612.06025" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06025" title="Other formats" id="oth-2612.06025" aria-labelledby="oth-2612.06025">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          A Two-Stage LLM-Driven Generalized Framework for Joint Order-Rack Optimization in RMFS
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+H">Hao Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+J">Jiayuan Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yao,+J">Jiyu Yao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Shi,+X">Xiang Shi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Deng,+F">Fang Deng</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          7 pages, 3 figures. Accepted for publication at the 2026 China Automation Congress (CAC)
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item15">[15]</a>
+      <a href="/abs/2612.06015" title="Abstract" id="2612.06015">
+        arXiv:2612.06015
+      </a>
+      
+        [<a href="/pdf/2612.06015" title="Download PDF" id="pdf-2612.06015" aria-labelledby="pdf-2612.06015">pdf</a>, <a href="https://arxiv.org/html/2612.06015v1" title="View HTML" id="html-2612.06015" aria-labelledby="html-2612.06015" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06015" title="Other formats" id="oth-2612.06015" aria-labelledby="oth-2612.06015">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+J">Jiale Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ke,+G">Guanguan Ke</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+S">Shaokun Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+X">Xinchen Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+H">Huazheng Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wu,+Q">Qingyun Wu</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item16">[16]</a>
+      <a href="/abs/2612.06014" title="Abstract" id="2612.06014">
+        arXiv:2612.06014
+      </a>
+      
+        [<a href="/pdf/2612.06014" title="Download PDF" id="pdf-2612.06014" aria-labelledby="pdf-2612.06014">pdf</a>, <a href="https://arxiv.org/html/2612.06014v1" title="View HTML" id="html-2612.06014" aria-labelledby="html-2612.06014" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06014" title="Other formats" id="oth-2612.06014" aria-labelledby="oth-2612.06014">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Cheap Date? Measuring The Cost of Agentic AI Romance Scam
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Francis,+J">John Francis</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bright,+J">Jonathan Bright</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Gallacher,+J+D">John D Gallacher</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item17">[17]</a>
+      <a href="/abs/2612.06002" title="Abstract" id="2612.06002">
+        arXiv:2612.06002
+      </a>
+      
+        [<a href="/pdf/2612.06002" title="Download PDF" id="pdf-2612.06002" aria-labelledby="pdf-2612.06002">pdf</a>, <a href="https://arxiv.org/html/2612.06002v1" title="View HTML" id="html-2612.06002" aria-labelledby="html-2612.06002" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.06002" title="Other formats" id="oth-2612.06002" aria-labelledby="oth-2612.06002">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lu,+W">Wenhao Lu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Spisak,+J">Josua Spisak</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lee,+J+H">Jae Hee Lee</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wermter,+S">Stefan Wermter</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Accepted at EACL 2026. Code: <a href="https://github.com/LukasWill/tracerigor" rel="external noopener nofollow" class="link-external link-https">this https URL</a>
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL); Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item18">[18]</a>
+      <a href="/abs/2612.05953" title="Abstract" id="2612.05953">
+        arXiv:2612.05953
+      </a>
+      
+        [<a href="/pdf/2612.05953" title="Download PDF" id="pdf-2612.05953" aria-labelledby="pdf-2612.05953">pdf</a>, <a href="https://arxiv.org/html/2612.05953v1" title="View HTML" id="html-2612.05953" aria-labelledby="html-2612.05953" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05953" title="Other formats" id="oth-2612.05953" aria-labelledby="oth-2612.05953">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          TraceMetis: Towards Agent Comprehensibility
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+Z">Zhao Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Peng,+C">Chao Peng</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dong,+P">Peijie Dong</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Song,+L">Laiheng Song</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+G">Guoqing Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dong,+H">Hande Dong</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lin,+Q">Qiang Lin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Xiong,+Y">Yingfei Xiong</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Technical report. 23 pages, 14 figures. Project page: <a href="https://tencent.github.io/TraceMetis" rel="external noopener nofollow" class="link-external link-https">this https URL</a> ; code: <a href="https://github.com/tencent/tracemetis" rel="external noopener nofollow" class="link-external link-https">this https URL</a>
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Human-Computer Interaction (cs.HC); Software Engineering (cs.SE)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item19">[19]</a>
+      <a href="/abs/2612.05946" title="Abstract" id="2612.05946">
+        arXiv:2612.05946
+      </a>
+      
+        [<a href="/pdf/2612.05946" title="Download PDF" id="pdf-2612.05946" aria-labelledby="pdf-2612.05946">pdf</a>, <a href="https://arxiv.org/html/2612.05946v1" title="View HTML" id="html-2612.05946" aria-labelledby="html-2612.05946" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05946" title="Other formats" id="oth-2612.05946" aria-labelledby="oth-2612.05946">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          From Static Portfolios to Online Switching: Robust MaxSAT Stochastic Local Search with Trajectory-Aware Selection
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ye,+F">Furong Ye</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+J">Jianqiang Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Luo,+C">Chuan Luo</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chu,+Y">Yi Chu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=B%C3%A4ck,+T">Thomas Bäck</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=van+Stein,+N">Niki van Stein</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item20">[20]</a>
+      <a href="/abs/2612.05939" title="Abstract" id="2612.05939">
+        arXiv:2612.05939
+      </a>
+      
+        [<a href="/pdf/2612.05939" title="Download PDF" id="pdf-2612.05939" aria-labelledby="pdf-2612.05939">pdf</a>, <a href="https://arxiv.org/html/2612.05939v1" title="View HTML" id="html-2612.05939" aria-labelledby="html-2612.05939" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05939" title="Other formats" id="oth-2612.05939" aria-labelledby="oth-2612.05939">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          ESTA-Mem: Compiling Multi-Agent Trajectories into Auditable Memory for High-Resolution Visual Reasoning
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yan,+Z">Ziwei Yan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dang,+Y">Yunkai Dang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ding,+T">Tianyu Ding</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Fan,+Q">Qi Fan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+W">Wenbin Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Gao,+Y">Yang Gao</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item21">[21]</a>
+      <a href="/abs/2612.05912" title="Abstract" id="2612.05912">
+        arXiv:2612.05912
+      </a>
+      
+        [<a href="/pdf/2612.05912" title="Download PDF" id="pdf-2612.05912" aria-labelledby="pdf-2612.05912">pdf</a>, <a href="https://arxiv.org/html/2612.05912v1" title="View HTML" id="html-2612.05912" aria-labelledby="html-2612.05912" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05912" title="Other formats" id="oth-2612.05912" aria-labelledby="oth-2612.05912">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          The Price of Decoupling Recommendation and Exploration in Hybrid Policy Identification
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+K">Kaixiang Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+Z">Zhaojiacheng Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+J">Junjie Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lou,+J">Jiong Lou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+J">Jie Li</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          42pages, ML theory
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item22">[22]</a>
+      <a href="/abs/2612.05893" title="Abstract" id="2612.05893">
+        arXiv:2612.05893
+      </a>
+      
+        [<a href="/pdf/2612.05893" title="Download PDF" id="pdf-2612.05893" aria-labelledby="pdf-2612.05893">pdf</a>, <a href="https://arxiv.org/html/2612.05893v1" title="View HTML" id="html-2612.05893" aria-labelledby="html-2612.05893" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05893" title="Other formats" id="oth-2612.05893" aria-labelledby="oth-2612.05893">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Diagnosing State Validity in Agent-Generated Code
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kaushik,+A">Abhishek Kaushik</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Feldstein,+J">Jordan Feldstein</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=P%C3%AErvu,+D">Dalila Pîrvu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ray,+K">Krishnendu Ray</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tsourides,+L">Leo Tsourides</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          32 pages, 3 figures, 16 tables
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Software Engineering (cs.SE)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item23">[23]</a>
+      <a href="/abs/2612.05882" title="Abstract" id="2612.05882">
+        arXiv:2612.05882
+      </a>
+      
+        [<a href="/pdf/2612.05882" title="Download PDF" id="pdf-2612.05882" aria-labelledby="pdf-2612.05882">pdf</a>, <a href="/format/2612.05882" title="Other formats" id="oth-2612.05882" aria-labelledby="oth-2612.05882">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+M">Mingyu Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+Y">Yan Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+Y">Yanjie Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+S">Siyuan Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tan,+T">Tianxi Tan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wu,+Y">Yuxiang Wu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+M">Mohan Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cai,+T">Tianhao Cai</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ma,+B">Bowen Ma</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=He,+Y">Youbin He</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+K">Kexuan Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+J">Jiaxin Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lu,+C">Cewu Lu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+Y">Yong-Lu Li</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computer Vision and Pattern Recognition (cs.CV); Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item24">[24]</a>
+      <a href="/abs/2612.05852" title="Abstract" id="2612.05852">
+        arXiv:2612.05852
+      </a>
+      
+        [<a href="/pdf/2612.05852" title="Download PDF" id="pdf-2612.05852" aria-labelledby="pdf-2612.05852">pdf</a>, <a href="/format/2612.05852" title="Other formats" id="oth-2612.05852" aria-labelledby="oth-2612.05852">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Using Decision Trees and Neural Networks to assess risk factors towards mediation of IP-related disputes
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Spyratos,+S">Spyridon Spyratos</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Petrov,+A">Anton Petrov</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Aanen,+T">Tamar Aanen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Smets,+R+L">Rubén López Smets</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item25">[25]</a>
+      <a href="/abs/2612.05829" title="Abstract" id="2612.05829">
+        arXiv:2612.05829
+      </a>
+      
+        [<a href="/pdf/2612.05829" title="Download PDF" id="pdf-2612.05829" aria-labelledby="pdf-2612.05829">pdf</a>, <a href="https://arxiv.org/html/2612.05829v1" title="View HTML" id="html-2612.05829" aria-labelledby="html-2612.05829" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05829" title="Other formats" id="oth-2612.05829" aria-labelledby="oth-2612.05829">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          HyFi-Flow: Dependency-Preserving Latent Generation for Hybrid Financial Data Synthesis
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Xu,+Y">Yayun Xu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zheng,+Y">Yongqing Zheng</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Miao,+C">Chunyan Miao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Shi,+Y">Yuliang Shi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Su,+Y">Yuehan Su</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+D">Di Wang</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item26">[26]</a>
+      <a href="/abs/2612.05802" title="Abstract" id="2612.05802">
+        arXiv:2612.05802
+      </a>
+      
+        [<a href="/pdf/2612.05802" title="Download PDF" id="pdf-2612.05802" aria-labelledby="pdf-2612.05802">pdf</a>, <a href="https://arxiv.org/html/2612.05802v1" title="View HTML" id="html-2612.05802" aria-labelledby="html-2612.05802" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05802" title="Other formats" id="oth-2612.05802" aria-labelledby="oth-2612.05802">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Beyond Joint Angles: Exploring Structured Kinematic Representations for LLM-Based Motion Understanding
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cheng,+X">Xiangxin Cheng</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+Y">Yue Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhou,+H">Hongyu Zhou</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+G">Guanglei Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+T">Tao Liu</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item27">[27]</a>
+      <a href="/abs/2612.05792" title="Abstract" id="2612.05792">
+        arXiv:2612.05792
+      </a>
+      
+        [<a href="/pdf/2612.05792" title="Download PDF" id="pdf-2612.05792" aria-labelledby="pdf-2612.05792">pdf</a>, <a href="https://arxiv.org/html/2612.05792v1" title="View HTML" id="html-2612.05792" aria-labelledby="html-2612.05792" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05792" title="Other formats" id="oth-2612.05792" aria-labelledby="oth-2612.05792">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Plato: A Conversational Multimodal Chatbot for Real-World Meal Logging and Nutrition Analysis
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ghosh,+S">Shreyoshi Ghosh</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Abo,+B">Brayden Abo</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kleinberg,+S">Samantha Kleinberg</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computer Vision and Pattern Recognition (cs.CV)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item28">[28]</a>
+      <a href="/abs/2612.05774" title="Abstract" id="2612.05774">
+        arXiv:2612.05774
+      </a>
+      
+        [<a href="/pdf/2612.05774" title="Download PDF" id="pdf-2612.05774" aria-labelledby="pdf-2612.05774">pdf</a>, <a href="/format/2612.05774" title="Other formats" id="oth-2612.05774" aria-labelledby="oth-2612.05774">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          A Traceable, Machine-Checkable RACI Matrix for the Lifecycle of Predictive, Generative and Agentic AI Systems
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Huwyler,+H">Hernan Huwyler</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          32 pages, 1 figure, 1 table. Includes a machine-checkable RACI framework for predictive, generative, and agentic AI governance
+        </div>
+
+        <div class="list-journal-ref"><span class="descriptor">Journal-ref:</span>
+          Open Research Europe (ORE, 2026)
+        </div>
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Cryptography and Security (cs.CR)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item29">[29]</a>
+      <a href="/abs/2612.05770" title="Abstract" id="2612.05770">
+        arXiv:2612.05770
+      </a>
+      
+        [<a href="/pdf/2612.05770" title="Download PDF" id="pdf-2612.05770" aria-labelledby="pdf-2612.05770">pdf</a>, <a href="https://arxiv.org/html/2612.05770v1" title="View HTML" id="html-2612.05770" aria-labelledby="html-2612.05770" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05770" title="Other formats" id="oth-2612.05770" aria-labelledby="oth-2612.05770">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Chance-Constrained Flow Optimization
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+Z">Zifan Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=De+Santi,+R">Riccardo De Santi</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zavlanos,+M+M">Michael M. Zavlanos</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Krause,+A">Andreas Krause</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Johansson,+K+H">Karl H. Johansson</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Optimization and Control (math.OC)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item30">[30]</a>
+      <a href="/abs/2612.05769" title="Abstract" id="2612.05769">
+        arXiv:2612.05769
+      </a>
+      
+        [<a href="/pdf/2612.05769" title="Download PDF" id="pdf-2612.05769" aria-labelledby="pdf-2612.05769">pdf</a>, <a href="https://arxiv.org/html/2612.05769v1" title="View HTML" id="html-2612.05769" aria-labelledby="html-2612.05769" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05769" title="Other formats" id="oth-2612.05769" aria-labelledby="oth-2612.05769">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Agentic AI over Edge-Cloud Networks: Task-Centric Microservice Orchestration under Communication Constraints
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yu,+X">Xinbo Yu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+S">Shuhang Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+H">Hongliang Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Song,+L">Lingyang Song</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Under review in TMC
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Signal Processing (eess.SP)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item31">[31]</a>
+      <a href="/abs/2612.05702" title="Abstract" id="2612.05702">
+        arXiv:2612.05702
+      </a>
+      
+        [<a href="/pdf/2612.05702" title="Download PDF" id="pdf-2612.05702" aria-labelledby="pdf-2612.05702">pdf</a>, <a href="https://arxiv.org/html/2612.05702v1" title="View HTML" id="html-2612.05702" aria-labelledby="html-2612.05702" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05702" title="Other formats" id="oth-2612.05702" aria-labelledby="oth-2612.05702">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+J">Junjie Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+Y">Yawen Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+M">Mengzhuo Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Xie,+X">Xiaofei Xie</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+C">Chunyang Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mu,+F">Fangwen Mu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+Z">Zhe Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+Q">Qing Wang</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Accepted by TSE 2026
+        </div>
+
+        <div class="list-journal-ref"><span class="descriptor">Journal-ref:</span>
+          IEEE Transactions on Software Engineering, vol. 52, no. 11, pp. 3406-3426, 2026
+        </div>
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL); Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item32">[32]</a>
+      <a href="/abs/2612.05687" title="Abstract" id="2612.05687">
+        arXiv:2612.05687
+      </a>
+      
+        [<a href="/pdf/2612.05687" title="Download PDF" id="pdf-2612.05687" aria-labelledby="pdf-2612.05687">pdf</a>, <a href="https://arxiv.org/html/2612.05687v1" title="View HTML" id="html-2612.05687" aria-labelledby="html-2612.05687" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05687" title="Other formats" id="oth-2612.05687" aria-labelledby="oth-2612.05687">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Search Pathology Diagnosis for Automated Discovery
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chuen,+A+C+L">Alistair Cheong Liang Chuen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+Z">Zerui Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Raychaudhuri,+S">Soham Raychaudhuri</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kim,+S">Seungone Kim</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lee,+Y">Young-Jun Lee</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kang,+D">Dongyeop Kang</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Accepted at three NeurIPS 2026 workshops: Managing Agents that Manage Agents (oral), Interpreting Agent Behavior, and New in Machine Learning. Code: <a href="https://github.com/adsinspector" rel="external noopener nofollow" class="link-external link-https">this https URL</a>
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG); Neural and Evolutionary Computing (cs.NE)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item33">[33]</a>
+      <a href="/abs/2612.05682" title="Abstract" id="2612.05682">
+        arXiv:2612.05682
+      </a>
+      
+        [<a href="/pdf/2612.05682" title="Download PDF" id="pdf-2612.05682" aria-labelledby="pdf-2612.05682">pdf</a>, <a href="https://arxiv.org/html/2612.05682v1" title="View HTML" id="html-2612.05682" aria-labelledby="html-2612.05682" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05682" title="Other formats" id="oth-2612.05682" aria-labelledby="oth-2612.05682">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Same Request, Another Script, Opposite Verdicts: LLM Safety Judges on Script-Swapped Jailbreaks
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Senapati,+S">Sarthak Senapati</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chatterjee,+P">Parijat Chatterjee</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Raj,+S+S">Sutanshu Saksena Raj</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Maan,+D">Daksh Maan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Benki,+A">Avinash Benki</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Accepted at the SPF-LLM Workshop, AAAI-27
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item34">[34]</a>
+      <a href="/abs/2612.05675" title="Abstract" id="2612.05675">
+        arXiv:2612.05675
+      </a>
+      
+        [<a href="/pdf/2612.05675" title="Download PDF" id="pdf-2612.05675" aria-labelledby="pdf-2612.05675">pdf</a>, <a href="https://arxiv.org/html/2612.05675v1" title="View HTML" id="html-2612.05675" aria-labelledby="html-2612.05675" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05675" title="Other formats" id="oth-2612.05675" aria-labelledby="oth-2612.05675">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zheng,+T">Tong Zheng</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+Y">Yanshuo Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wu,+X">Xidong Wu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+Z">Zheng Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wei,+R">Ruoqiao Wei</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Guo,+M">Meiqi Guo</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bao,+H">Huiwen Bao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+R">Rui Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+Y">Yisi Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Su,+H">Hance Su</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yu,+K">Kelin Yu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tan,+M">Mingtian Tan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wei,+T">Tianxin Wei</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Qu,+G">Guannan Qu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Cheng,+X">Xinwu Cheng</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Huang,+H">Heng Huang</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          14 pages
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Computation and Language (cs.CL)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item35">[35]</a>
+      <a href="/abs/2612.05668" title="Abstract" id="2612.05668">
+        arXiv:2612.05668
+      </a>
+      
+        [<a href="/pdf/2612.05668" title="Download PDF" id="pdf-2612.05668" aria-labelledby="pdf-2612.05668">pdf</a>, <a href="https://arxiv.org/html/2612.05668v1" title="View HTML" id="html-2612.05668" aria-labelledby="html-2612.05668" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05668" title="Other formats" id="oth-2612.05668" aria-labelledby="oth-2612.05668">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Spiked-Wishart Predictive QDA with Empirical-Bayes Prototype Projection for Exemplar-Free Class-Incremental Learning
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+J">Jia-Rui Chen</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item36">[36]</a>
+      <a href="/abs/2612.05659" title="Abstract" id="2612.05659">
+        arXiv:2612.05659
+      </a>
+      
+        [<a href="/pdf/2612.05659" title="Download PDF" id="pdf-2612.05659" aria-labelledby="pdf-2612.05659">pdf</a>, <a href="https://arxiv.org/html/2612.05659v1" title="View HTML" id="html-2612.05659" aria-labelledby="html-2612.05659" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05659" title="Other formats" id="oth-2612.05659" aria-labelledby="oth-2612.05659">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Trace-Aligned Diagnostics for Agentic AI Pipelines
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Koukas,+A">Anastasios Koukas</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Maruster,+L">Laura Maruster</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Raza,+S">Shaina Raza</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Emmanouilidis,+C">Christos Emmanouilidis</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Presented at IEEE ICE 2026 (Porto, Portugal)
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item37">[37]</a>
+      <a href="/abs/2612.05657" title="Abstract" id="2612.05657">
+        arXiv:2612.05657
+      </a>
+      
+        [<a href="/pdf/2612.05657" title="Download PDF" id="pdf-2612.05657" aria-labelledby="pdf-2612.05657">pdf</a>, <a href="https://arxiv.org/html/2612.05657v1" title="View HTML" id="html-2612.05657" aria-labelledby="html-2612.05657" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05657" title="Other formats" id="oth-2612.05657" aria-labelledby="oth-2612.05657">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          HarnessTax: How Much Does the Harness Matter for Coding Agents?
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Pan,+M+Z">Melissa Z. Pan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yang,+S">Shuo Yang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Arabzadeh,+N">Negar Arabzadeh</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chiang,+W">Wei-Lin Chiang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Stoica,+I">Ion Stoica</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zaharia,+M">Matei Zaharia</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG); Software Engineering (cs.SE)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item38">[38]</a>
+      <a href="/abs/2612.05633" title="Abstract" id="2612.05633">
+        arXiv:2612.05633
+      </a>
+      
+        [<a href="/pdf/2612.05633" title="Download PDF" id="pdf-2612.05633" aria-labelledby="pdf-2612.05633">pdf</a>, <a href="https://arxiv.org/html/2612.05633v1" title="View HTML" id="html-2612.05633" aria-labelledby="html-2612.05633" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05633" title="Other formats" id="oth-2612.05633" aria-labelledby="oth-2612.05633">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          An Evaluation Framework for Agentic AI in Manufacturing Standard Operation and Maintenance Procedures
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Koukas,+A">Anastasios Koukas</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Raza,+S">Shaina Raza</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Maruster,+L">Laura Maruster</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Emmanouilidis,+C">Christos Emmanouilidis</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          Presented at IFAC World Congress 2026 (Busan, South Korea)
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item39">[39]</a>
+      <a href="/abs/2612.05574" title="Abstract" id="2612.05574">
+        arXiv:2612.05574
+      </a>
+      
+        [<a href="/pdf/2612.05574" title="Download PDF" id="pdf-2612.05574" aria-labelledby="pdf-2612.05574">pdf</a>, <a href="https://arxiv.org/html/2612.05574v1" title="View HTML" id="html-2612.05574" aria-labelledby="html-2612.05574" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05574" title="Other formats" id="oth-2612.05574" aria-labelledby="oth-2612.05574">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          SIREN: Semantic Index for REcognition of aNything
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tong,+H">Haonan Tong</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Li,+Z">Zeyu Li</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Pan,+Z">Zheng Pan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+H">Huayu Zhang</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item40">[40]</a>
+      <a href="/abs/2612.05569" title="Abstract" id="2612.05569">
+        arXiv:2612.05569
+      </a>
+      
+        [<a href="/pdf/2612.05569" title="Download PDF" id="pdf-2612.05569" aria-labelledby="pdf-2612.05569">pdf</a>, <a href="https://arxiv.org/html/2612.05569v1" title="View HTML" id="html-2612.05569" aria-labelledby="html-2612.05569" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05569" title="Other formats" id="oth-2612.05569" aria-labelledby="oth-2612.05569">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          See, Plan, Act: Aligning Task Progress and Action Execution in GUI Reinforcement Learning
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Liu,+R">Run Liu</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Guo,+J">Jiaxin Guo</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lun,+Z">Zhongwang Lun</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dong,+H">Haosen Dong</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yang,+X">Xuyi Yang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+C">Chenxu Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+K">KaiKai Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yao,+C">Chen Yao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Hu,+X">Xiaobin Hu</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item41">[41]</a>
+      <a href="/abs/2612.05567" title="Abstract" id="2612.05567">
+        arXiv:2612.05567
+      </a>
+      
+        [<a href="/pdf/2612.05567" title="Download PDF" id="pdf-2612.05567" aria-labelledby="pdf-2612.05567">pdf</a>, <a href="/format/2612.05567" title="Other formats" id="oth-2612.05567" aria-labelledby="oth-2612.05567">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Schmutz,+H">Hugo Schmutz</a> (AMU, LIS, QARMA), <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kadri,+H">Hachem Kadri</a> (QARMA, AMU, LIS), <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Arti%7B%C3%A8%7Dres,+T">Thierry Arti{è}res</a> (ECM, LIS, AMU, QARMA)</div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG); Machine Learning (stat.ML)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item42">[42]</a>
+      <a href="/abs/2612.05557" title="Abstract" id="2612.05557">
+        arXiv:2612.05557
+      </a>
+      
+        [<a href="/pdf/2612.05557" title="Download PDF" id="pdf-2612.05557" aria-labelledby="pdf-2612.05557">pdf</a>, <a href="https://arxiv.org/html/2612.05557v1" title="View HTML" id="html-2612.05557" aria-labelledby="html-2612.05557" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05557" title="Other formats" id="oth-2612.05557" aria-labelledby="oth-2612.05557">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Trading Width for Depth: Exact and Approximate Serialization of Shallow Neural Networks into Deep Narrow Networks, with an Extension to Convolutional Architectures
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Stier,+J">Julian Stier</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG); Neural and Evolutionary Computing (cs.NE)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item43">[43]</a>
+      <a href="/abs/2612.05554" title="Abstract" id="2612.05554">
+        arXiv:2612.05554
+      </a>
+      
+        [<a href="/pdf/2612.05554" title="Download PDF" id="pdf-2612.05554" aria-labelledby="pdf-2612.05554">pdf</a>, <a href="/format/2612.05554" title="Other formats" id="oth-2612.05554" aria-labelledby="oth-2612.05554">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          TurnMaster: A Synthetic Spoken Dialogue Benchmark for Voicebot End-Of-Turn detection
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Lavigne,+C">Camille Lavigne</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dkhissi,+Y">Youness Dkhissi</a> (LIUM), <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Vielzeuf,+V">Valentin Vielzeuf</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Caubri%7B%C3%A8%7Dre,+A">Antoine Caubri{è}re</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhang,+O">Olivier Zhang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dartois,+J">Jean-Emile Dartois</a></div>
+
+
+        <div class="list-journal-ref"><span class="descriptor">Journal-ref:</span>
+          NeurIPS 2026 Workshop on Real-Time Multimodal Conversational AI (ReMuCAI), Dec 2026, Paris, France
+        </div>
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item44">[44]</a>
+      <a href="/abs/2612.05544" title="Abstract" id="2612.05544">
+        arXiv:2612.05544
+      </a>
+      
+        [<a href="/pdf/2612.05544" title="Download PDF" id="pdf-2612.05544" aria-labelledby="pdf-2612.05544">pdf</a>, <a href="https://arxiv.org/html/2612.05544v1" title="View HTML" id="html-2612.05544" aria-labelledby="html-2612.05544" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05544" title="Other formats" id="oth-2612.05544" aria-labelledby="oth-2612.05544">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          MarketingSynth: Grounding and Calibrating Synthetic Audiences for Marketing Research
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ye,+J">Jinyi Ye</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Choudhary,+S">Sunav Choudhary</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dasgupta,+I">Ishita Dasgupta</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Dogan,+M+D">Mustafa Doga Dogan</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item45">[45]</a>
+      <a href="/abs/2612.05542" title="Abstract" id="2612.05542">
+        arXiv:2612.05542
+      </a>
+      
+        [<a href="/pdf/2612.05542" title="Download PDF" id="pdf-2612.05542" aria-labelledby="pdf-2612.05542">pdf</a>, <a href="/format/2612.05542" title="Other formats" id="oth-2612.05542" aria-labelledby="oth-2612.05542">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Mathematical AI-Feedback Map: Making Expert Diagnostic Reasoning Visible in Engineering Mathematics Assessment
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chen,+L">Lili Chen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chow,+W+W">Winn Wing-Yiu Chow</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Chester,+A">Andrew Chester</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Bandara,+S">Sachitha Bandara</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Peng,+S">Stella Peng</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Systems and Control (eess.SY)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item46">[46]</a>
+      <a href="/abs/2612.05538" title="Abstract" id="2612.05538">
+        arXiv:2612.05538
+      </a>
+      
+        [<a href="/pdf/2612.05538" title="Download PDF" id="pdf-2612.05538" aria-labelledby="pdf-2612.05538">pdf</a>, <a href="https://arxiv.org/html/2612.05538v1" title="View HTML" id="html-2612.05538" aria-labelledby="html-2612.05538" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05538" title="Other formats" id="oth-2612.05538" aria-labelledby="oth-2612.05538">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Implementation Variability Makes Sepsis-3 an Inconsistent Measuring Model for Early AI Prediction on Clinical Data
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Mackensen,+J">Jan Mackensen</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Staniek,+M">Michael Staniek</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=He,+Y">Yutong He</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Schneider-Lindner,+V">Verena Schneider-Lindner</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Riezler,+S">Stefan Riezler</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>; Machine Learning (cs.LG)
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item47">[47]</a>
+      <a href="/abs/2612.05535" title="Abstract" id="2612.05535">
+        arXiv:2612.05535
+      </a>
+      
+        [<a href="/pdf/2612.05535" title="Download PDF" id="pdf-2612.05535" aria-labelledby="pdf-2612.05535">pdf</a>, <a href="https://arxiv.org/html/2612.05535v1" title="View HTML" id="html-2612.05535" aria-labelledby="html-2612.05535" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05535" title="Other formats" id="oth-2612.05535" aria-labelledby="oth-2612.05535">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Beyond Character Accuracy: Rewarding Complete Text in Infographic Image Generation
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhao,+Z">Zhaoran Zhao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ma,+B">Bing Ma</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yin,+Y">Yingjie Yin</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+S">Shihao Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Ma,+C">Chenguang Ma</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          20 pages, 10 figures, including appendix
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item48">[48]</a>
+      <a href="/abs/2612.05532" title="Abstract" id="2612.05532">
+        arXiv:2612.05532
+      </a>
+      
+        [<a href="/pdf/2612.05532" title="Download PDF" id="pdf-2612.05532" aria-labelledby="pdf-2612.05532">pdf</a>, <a href="/format/2612.05532" title="Other formats" id="oth-2612.05532" aria-labelledby="oth-2612.05532">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Detecting Student Misalignment through the Analysis of Interactions with an Educational Chatbot
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Segarra,+M">Maria-Teresa Segarra</a> (IMT Atlantique - INFO, Lab-STICC\_MOTEL), <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Smits,+G">Gr{é}gory Smits</a> (IMT Atlantique - INFO, Lab-STICC, Lab-STICC\_MOTEL)</div>
+
+
+        <div class="list-journal-ref"><span class="descriptor">Journal-ref:</span>
+          The 38th IEEE International Conference on Tools with Artificial Intelligence (ICTAI), Nov 2026, Boca Raton FL, United States
+        </div>
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item49">[49]</a>
+      <a href="/abs/2612.05529" title="Abstract" id="2612.05529">
+        arXiv:2612.05529
+      </a>
+      
+        [<a href="/pdf/2612.05529" title="Download PDF" id="pdf-2612.05529" aria-labelledby="pdf-2612.05529">pdf</a>, <a href="https://arxiv.org/html/2612.05529v1" title="View HTML" id="html-2612.05529" aria-labelledby="html-2612.05529" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05529" title="Other formats" id="oth-2612.05529" aria-labelledby="oth-2612.05529">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          Beyond Competence: On the Delegability of Expert Work to AI Agents A Study in Clinical Research
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wang,+Y">Yao Wang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Zhao,+B">Bingkun Zhao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yan,+J">Jun Yan</a></div>
+
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+    <dt>
+      <a name="item50">[50]</a>
+      <a href="/abs/2612.05516" title="Abstract" id="2612.05516">
+        arXiv:2612.05516
+      </a>
+      
+        [<a href="/pdf/2612.05516" title="Download PDF" id="pdf-2612.05516" aria-labelledby="pdf-2612.05516">pdf</a>, <a href="https://arxiv.org/html/2612.05516v1" title="View HTML" id="html-2612.05516" aria-labelledby="html-2612.05516" rel="noopener noreferrer" target="_blank">html</a>, <a href="/format/2612.05516" title="Other formats" id="oth-2612.05516" aria-labelledby="oth-2612.05516">other</a>]
+    </dt>
+    <dd>
+      <div class="meta">
+        <div class="list-title mathjax"><span class="descriptor">Title:</span>
+          SpikeRSI: Recursive Self-Improvement for Spiking Neural Network Design
+        </div>
+        <div class="list-authors"><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tao,+W">Wangcheng Tao</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Yan,+Z">Zhanglu Yan</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Tang,+K">Kaiwen Tang</a>, <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Wong,+W">Weng-Fai Wong</a></div>
+
+        <div class="list-comments mathjax"><span class="descriptor">Comments:</span>
+          17 pages, 5 figures, 8 tables, including supplementary material
+        </div>
+
+
+        <div class="list-subjects"><span class="descriptor">Subjects:</span>
+          <span class="primary-subject">Artificial Intelligence (cs.AI)</span>
+        </div>
+
+      </div>
+    </dd>
+</dl>
+
+
+      <div class="paging">Total of 1893 entries :      <span>1-50</span>
+      <a href="/list/cs.AI/recent?skip=50&amp;show=50">51-100</a>
+      <a href="/list/cs.AI/recent?skip=100&amp;show=50">101-150</a>
+      <a href="/list/cs.AI/recent?skip=150&amp;show=50">151-200</a>
+      <span>...</span>
+      <a href="/list/cs.AI/recent?skip=1850&amp;show=50">1851-1893</a>
+
+    </div>
+    <div class="morefewer">Showing up to 50 entries per page:
+      <a href="/list/cs.AI/recent?skip=0&amp;show=25" rel="nofollow">
+      fewer</a>
+ |
+      <a href="/list/cs.AI/recent?skip=0&amp;show=100" rel="nofollow">
+      more</a>
+ |
+      <a href="/list/cs.AI/recent?skip=0&amp;show=2000" rel="nofollow">
+      all</a>
+
+    </div>
+
+</div>
+</div>      </div>
+    </main>
+
+<footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">·</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>  </div>
+
+
+
+</body></html>

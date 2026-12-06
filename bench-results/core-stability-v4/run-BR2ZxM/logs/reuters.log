@@ -1,0 +1,464 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-2mW8ea/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+35ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-2mW8ea/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+78ms]
+      url = https://www.reuters.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1328ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1328ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1329ms]
+      0 = 
+  arg(1): data!!!!geolocation_received (string)
+  arg(2): undefined
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1329ms]
+      0 = 
+  arg(1): 1250.09 (number)
+  arg(2): data!!!otSDKStub_script_load_start (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1329ms]
+      0 = 
+  arg(1): 1250.588 (number)
+  arg(2): data!!!otCCPAiab_script_load_start (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1329ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1330ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1330ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1330ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1332ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1332ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1333ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1333ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1334ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1354ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1363ms]
+      src = https://www.reuters.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1725ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1729ms]
+      source = fetch
+      url = https://cdn.cookielaw.org/consent/38cb75bd-fbe1-4ac8-b4af-e531ab368caf/38cb75bd-fbe1-4ac8-b4af-e531ab368caf.json?v=banner-sdk-preload
+      status = 200
+      len = 8961
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1730ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1730ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+1730ms]
+      url = https://cdn.cookielaw.org/consent/38cb75bd-fbe1-4ac8-b4af-e531ab368caf/38cb75bd-fbe1-4ac8-b4af-e531ab368caf.json?v=banner-sdk-preload
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1730ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+1730ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1730ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2044ms]
+      src = https://www.reuters.com/pf/dist/engine/react.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2071ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/runtime-4a235fa59fb03b703bb8.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2078ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/group-ads-02af44f83e99cdce7d6f.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2291ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/shared-misc-4363fb18ec0af471c408.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2313ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/layouts/slices/index-44ef96a61c1c67c65c36.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2328ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/group-core-d9e88092ff08e8af64ca.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2344ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/markets/refinitivpromobar/index-0b8b337bcf683f16b6b4.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2346ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/feat-markets-fef7331916dfd40e33b5.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2346ms]
+      src = https://www.reuters.com/pf/resources/dist/static/markets/features/markets/cf-quote-ticker-with-lseg/index-3a738c08f9f293c89752.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2348ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/group-landing-6dc5b945ec0cab9a71f4.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2348ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/chains/story-cluster/index-950c17ec6356f836c5a0.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2352ms]
+      src = https://www.reuters.com/pf/resources/dist/static/chunks/feat-common-04ab35016e9b6852ac66.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2352ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/common/single-section-block/index-2008ed04b0858ba64546.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2352ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/verticals/text-only-cluster/index-515d1b69b202e7708714.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2356ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/verticals/visual-story/index-9c4ecb6019a24bbc9d69.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2356ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/video/video-shorts-carousel/index-4e903ba7b5a11b6aebbf.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2358ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/common/four-section-block/index-e479f12d842981c5aba7.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2358ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/home/videohub/index-64b3064f56d46379d449.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2359ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/mobile/newsletter/index-ef452d945cc7f9eacd12.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2359ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/mobile/podcasts/index-98171e8e5f7cdbf584d8.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2359ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/common/section-story-grid/index-c56c9172593a0d0cea41.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2361ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/chains/talking-points-v2/index-3106b2d5b7a0ace72cf3.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2361ms]
+      src = https://www.reuters.com/pf/resources/dist/static/default/features/common/dianomi/index-0e3baa937d90a690d208.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2369ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2370ms]
+      0 = 
+  arg(1): 2291.401 (number)
+  arg(2): data!!!otSDKStub_script_load_end (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2370ms]
+      src = https://cdn.cookielaw.org/opt-out/otCCPAiab.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2394ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 44
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2396ms]
+      0 = 
+  arg(1): 2317.2 (number)
+  arg(2): data!!!otCCPAiab_script_load_end (string)
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2396ms]
+      src = https://www.reuters.com/pf/resources/dist/reuters/js/main.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2426ms]
+      src = https://www.reuters.com/pf/resources/dist/cf/js/main.js?d=396&mxId=00000000
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2432ms]
+      src = https://dd.reuters.com/tags.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2441ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2443ms]
+      src = https://www.reuters.com/arc/subs/p.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2478ms]
+      url = about:srcdoc
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 47
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : blob URL created . . . . . . . . . . . . . .  [0m[+2648ms]
+      url = blob:https://www.reuters.com/64e3ef30-f36c-4957-8f6a-70a926e116ae
+      origin = https://www.reuters.com
+      len = 1071
+      mime = text/javascript
+
+[0;32mINFO[0m  browser : blob worker resolved . . . . . . . . . . . .  [0m[+2649ms]
+      worker_id = 4
+      shared = false
+      url = blob:https://www.reuters.com/64e3ef30-f36c-4957-8f6a-70a926e116ae
+      script_len = 1071
+
+[0;32mINFO[0m  browser : blob worker eval scheduled . . . . . . . . .  [0m[+2649ms]
+      worker_id = 4
+      shared = false
+      url = blob:https://www.reuters.com/64e3ef30-f36c-4957-8f6a-70a926e116ae
+      script_len = 1071
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2650ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2650ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2650ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2651ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2653ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : blob worker eval start . . . . . . . . . . .  [0m[+2943ms]
+      worker_id = 4
+      shared = false
+      url = blob:https://www.reuters.com/64e3ef30-f36c-4957-8f6a-70a926e116ae
+      script_len = 1071
+
+[0;32mINFO[0m  browser : blob worker eval complete . . . . . . . . . . [0m[+2944ms]
+      worker_id = 4
+      shared = false
+      url = blob:https://www.reuters.com/64e3ef30-f36c-4957-8f6a-70a926e116ae
+      script_len = 1071
+
+[0;32mINFO[0m  browser : worker postMessage to page . . . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 1
+
+[0;32mINFO[0m  browser : worker enqueue inbound message . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 1
+      queue_len = 0
+
+[0;32mINFO[0m  browser : worker postMessage to page . . . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 2
+
+[0;32mINFO[0m  browser : worker enqueue inbound message . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 2
+      queue_len = 0
+
+[0;32mINFO[0m  browser : worker postMessage to page . . . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 3
+
+[0;32mINFO[0m  browser : worker enqueue inbound message . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 3
+      queue_len = 0
+
+[0;32mINFO[0m  browser : worker dispatch parent message . . . . . . .  [0m[+2944ms]
+      worker_id = 4
+      message_id = 1
+      queue_len = 0
+
+[0;32mINFO[0m  browser : worker dispatch parent message . . . . . . .  [0m[+2945ms]
+      worker_id = 4
+      message_id = 2
+      queue_len = 0
+
+[0;32mINFO[0m  browser : worker dispatch parent message . . . . . . .  [0m[+2945ms]
+      worker_id = 4
+      message_id = 3
+      queue_len = 0
+
+[0;32mINFO[0m  browser : blob URL revoked . . . . . . . . . . . . . .  [0m[+2945ms]
+      url = blob:https://www.reuters.com/64e3ef30-f36c-4957-8f6a-70a926e116ae
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+3102ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+3102ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+3102ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false

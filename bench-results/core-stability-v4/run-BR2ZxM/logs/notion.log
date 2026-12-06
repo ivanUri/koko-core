@@ -1,0 +1,288 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-f5KwwK/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-f5KwwK/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+79ms]
+      url = https://www.notion.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+448ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+448ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+495ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 2
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+495ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+499ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+900ms]
+      src = https://www.notion.com/_next/static/chunks/0gegtpyca7n7b.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+900ms]
+      src = https://www.notion.com/_next/static/chunks/3-rly-xwn63ek.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+901ms]
+      src = https://www.notion.com/_next/static/chunks/398xs5vgfrgf3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+907ms]
+      src = https://www.notion.com/_next/static/chunks/2w91a9nr2-kwf.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+908ms]
+      src = https://www.notion.com/_next/static/chunks/0-q1pg15sa794.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+909ms]
+      src = https://www.notion.com/_next/static/chunks/41e8u_gn54e90.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+911ms]
+      src = https://www.notion.com/_next/static/chunks/20-5a5dc2ae_g.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+911ms]
+      src = https://www.notion.com/_next/static/chunks/3blruafri-i33.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+912ms]
+      src = https://www.notion.com/_next/static/chunks/02heof1rxf2xg.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+913ms]
+      src = https://www.notion.com/_next/static/chunks/2m87sc1zhb3_e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+914ms]
+      src = https://www.notion.com/_next/static/chunks/0vgaidrug0d-7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+915ms]
+      src = https://www.notion.com/_next/static/chunks/0xrelnpv11iu5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+917ms]
+      src = https://www.notion.com/_next/static/chunks/213c0a1mdk_8k.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+917ms]
+      src = https://www.notion.com/_next/static/chunks/303iy02yn-5mk.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+918ms]
+      src = https://www.notion.com/_next/static/chunks/2ts_45nn3xdfe.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+919ms]
+      src = https://www.notion.com/_next/static/chunks/0lev8wrdnzl05.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+921ms]
+      src = https://www.notion.com/_next/static/chunks/23rfu-3ee77js.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+924ms]
+      src = https://www.notion.com/_next/static/chunks/3xvfjyd3ri739.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+929ms]
+      src = https://www.notion.com/_next/static/chunks/42f93tes-7r6p.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+930ms]
+      src = https://www.notion.com/_next/static/chunks/1elgmpwklw_ni.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+930ms]
+      src = https://www.notion.com/_next/static/chunks/3n-72vtepnh4l.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+931ms]
+      src = https://www.notion.com/_next/static/chunks/36vywl9t8n9ya.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+932ms]
+      src = https://www.notion.com/_next/static/chunks/turbopack-0rw29v8dsd-kr.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+982ms]
+      src = https://www.notion.com/_next/static/chunks/2jzgc6byb0b_y.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+990ms]
+      src = https://www.notion.com/_next/static/chunks/0_g6ygc26zsvl.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+990ms]
+      src = https://www.notion.com/_next/static/chunks/071q7vz9x5v8b.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1007ms]
+      src = https://www.notion.com/_next/static/chunks/0-jradei9n6f8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1010ms]
+      src = https://www.notion.com/_next/static/chunks/0-eqchomzsud2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1010ms]
+      src = https://www.notion.com/_next/static/chunks/1ermpgwlk2b7i.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1011ms]
+      src = https://www.notion.com/_next/static/chunks/29dwvberwnu4m.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1012ms]
+      src = https://www.notion.com/_next/static/chunks/38ie7nwn24a9o.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1013ms]
+      src = https://www.notion.com/_next/static/chunks/0akn878nw62kw.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1017ms]
+      src = https://www.notion.com/_next/static/chunks/19opv_7p0dn_a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1018ms]
+      src = https://www.notion.com/_next/static/chunks/1pppn5mumor96.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1019ms]
+      src = https://www.notion.com/_next/static/chunks/28w-pxzmxxjd6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1020ms]
+      src = https://www.notion.com/_next/static/chunks/1slnmuwsxwokq.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1021ms]
+      src = https://www.notion.com/_next/static/chunks/0ecr__g9psyfx.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1022ms]
+      src = https://www.notion.com/_next/static/chunks/1wogd64t-ublv.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1024ms]
+      src = https://www.notion.com/_next/static/chunks/2chu-1bd9pykg.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1027ms]
+      src = https://www.notion.com/_next/static/chunks/0b70nwkfrg9z7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1032ms]
+      src = https://www.notion.com/_next/static/chunks/3fua08d2bccx_.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1032ms]
+      src = https://www.notion.com/_next/static/chunks/1tr_i-xf4wduv.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1035ms]
+      src = https://www.notion.com/_next/static/chunks/1mnw1raviqm0y.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1037ms]
+      src = https://www.notion.com/_next/static/chunks/3z5xqgrqziwfn.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1038ms]
+      src = https://www.notion.com/_next/static/chunks/3c-r3fczc7usq.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1074ms]
+      src = https://www.notion.com/_next/static/34bd6ff669d1388e53aae3d7dba2fb8ca4e59fef/_buildManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1075ms]
+      src = https://www.notion.com/_next/static/34bd6ff669d1388e53aae3d7dba2fb8ca4e59fef/_ssgManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1075ms]
+      src = https://www.notion.com/_next/static/34bd6ff669d1388e53aae3d7dba2fb8ca4e59fef/_clientMiddlewareManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+4048ms]

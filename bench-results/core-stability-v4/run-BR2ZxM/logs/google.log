@@ -1,0 +1,82 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-neGZKN/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-neGZKN/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+78ms]
+      url = https://www.google.com/search?q=web+standards
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+277ms]
+      src = https://www.google.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+277ms]
+      src = https://www.google.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+278ms]
+      src = https://www.google.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+287ms]
+      src = https://www.google.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : schedule navigation . . . . . . . . . . . . . [0m[+302ms]
+      url = https://www.google.com/search?q=web+standards&sei=SC0Va83ROoeWvr0PxfO_qQk
+      reason = script
+      type = root
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+334ms]
+      url = https://www.google.com/search?q=web+standards&sei=SC0Va83ROoeWvr0PxfO_qQk
+      method = GET
+      reason = script
+      body = false
+      req_id = 2
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  frame : navigate non-2xx document . . . . . . . . . . . [0m[+931ms]
+      url = https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dweb%2Bstandards%26sei%3DSC0Va83ROoeWvr0PxfO_qQk&q=EhAkAggAYcOBj8mFNlo6sQwYGMna1NgGIjBCjGgP7rYjyhnsJXvKp5kCEUsSxV3vXLoxam6jys2uubCXAmGSpm-y_w7O6u8n__EyAVJaAUNg24u_yvuJ4boh
+      status = 429
+      type = root
+      content_type = text/html
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+934ms]
+      src = https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dweb%2Bstandards%26sei%3DSC0Va83ROoeWvr0PxfO_qQk&q=EhAkAggAYcOBj8mFNlo6sQwYGMna1NgGIjBCjGgP7rYjyhnsJXvKp5kCEUsSxV3vXLoxam6jys2uubCXAmGSpm-y_w7O6u8n__EyAVJaAUNg24u_yvuJ4boh
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+939ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+939ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+939ms]
+      status = rate_limited
+      http_status = 429
+      recommendation = honor_rate_limit
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+939ms]
+      provider = recaptcha
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false

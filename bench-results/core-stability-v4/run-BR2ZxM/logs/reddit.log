@@ -1,0 +1,192 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-EF8TUL/Default
+      fingerprint = koko
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+36ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-EF8TUL/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+79ms]
+      url = https://www.reddit.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+309ms]
+      src = https://www.reddit.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : schedule navigation . . . . . . . . . . . . . [0m[+310ms]
+      url = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      reason = form
+      type = root
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+346ms]
+      url = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      method = GET
+      reason = form
+      body = false
+      req_id = 2
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1309ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1309ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1310ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1310ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1310ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1310ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1311ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1311ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1313ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1313ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1316ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1316ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1316ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1316ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1316ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1317ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1318ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1318ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1319ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1319ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1321ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1321ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1322ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1322ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1322ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1336ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = module
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1339ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = module
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1340ms]
+      src = https://www.reddit.com/?solution=48d790dc11482c0448d790dc11482c04&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c33137d10a019f12bf7fb0bf22e5fa59daa9&jsc_orig_r=
+      kind = module
+      cacheable = false
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1342ms]
+      name = faceplate-perfmark
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+1376ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+1376ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+1376ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
