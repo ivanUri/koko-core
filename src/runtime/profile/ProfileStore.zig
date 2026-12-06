@@ -739,19 +739,24 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         .surfaces = .{ .plugins = profile.plugins },
     };
 
-    profile.canvas_probe_data_url = try loadCanvasProbe(allocator, asset_root, doc.canvasProbe);
-    try loadCanvasProbes(allocator, asset_root, doc.canvasProbe, &profile);
-    try loadAudioProbe(allocator, asset_root, doc.audioProbe, &profile);
-    profile.speech_voices = try loadSpeechVoices(allocator, asset_root, doc.speechVoicesFile);
-    profile.measure_text_baseline = try loadMeasureTextBaseline(allocator, asset_root, doc.measureTextBaseline);
-    try loadWebGLProbe(allocator, asset_root, doc.webglProbe, &profile);
-    profile.window_keys = try loadWindowKeys(allocator, asset_root, doc.windowKeys);
-    profile.navigator_keys = try loadNavigatorKeys(allocator, asset_root, doc.navigatorKeys);
-    profile.html_element_keys = try loadHtmlElementKeys(allocator, asset_root, doc.htmlElementKeys);
-    try loadCssComputedKeys(allocator, asset_root, doc.cssComputedKeys, &profile);
-    profile.maths_baseline = try loadMathsBaseline(allocator, asset_root, doc.mathsBaseline);
-    try loadClientRectsBaseline(allocator, asset_root, doc.clientRectsBaseline, &profile);
-    try loadSvgBaseline(allocator, asset_root, doc.svgBaseline, &profile);
+    // Captured probe payloads are only consumed by the antidetect adapters.
+    // Native and Koko modes use their own implementations and must not pay the
+    // startup or resident-memory cost of loading unrelated captured probes.
+    if (mode == .antidetect) {
+        profile.canvas_probe_data_url = try loadCanvasProbe(allocator, asset_root, doc.canvasProbe);
+        try loadCanvasProbes(allocator, asset_root, doc.canvasProbe, &profile);
+        try loadAudioProbe(allocator, asset_root, doc.audioProbe, &profile);
+        profile.speech_voices = try loadSpeechVoices(allocator, asset_root, doc.speechVoicesFile);
+        profile.measure_text_baseline = try loadMeasureTextBaseline(allocator, asset_root, doc.measureTextBaseline);
+        try loadWebGLProbe(allocator, asset_root, doc.webglProbe, &profile);
+        profile.window_keys = try loadWindowKeys(allocator, asset_root, doc.windowKeys);
+        profile.navigator_keys = try loadNavigatorKeys(allocator, asset_root, doc.navigatorKeys);
+        profile.html_element_keys = try loadHtmlElementKeys(allocator, asset_root, doc.htmlElementKeys);
+        try loadCssComputedKeys(allocator, asset_root, doc.cssComputedKeys, &profile);
+        profile.maths_baseline = try loadMathsBaseline(allocator, asset_root, doc.mathsBaseline);
+        try loadClientRectsBaseline(allocator, asset_root, doc.clientRectsBaseline, &profile);
+        try loadSvgBaseline(allocator, asset_root, doc.svgBaseline, &profile);
+    }
 
     profile.persona.surfaces.has_canvas_probe = hasCanvasProbe(&profile);
     profile.persona.surfaces.has_audio_probe =
