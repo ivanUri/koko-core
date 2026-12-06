@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const RuntimeBudget = @import("../../runtime/RuntimeBudget.zig");
 const builtin = @import("builtin");
 const milliTimestamp = @import("../../support/datetime.zig").milliTimestamp;
 
@@ -32,8 +33,8 @@ const Scheduler = @This();
 
 // Keep ordinary priority preference, but yield to ready lower bands under
 // sustained load. Parser-only turns still never admit timer tasks.
-const max_priority_burst: u8 = 8;
-const max_queue_drain: u32 = 64;
+const max_priority_burst = RuntimeBudget.priority_burst;
+const max_queue_drain = RuntimeBudget.queue_drain;
 
 _sequence: u64,
 high_burst: u8 = 0,
