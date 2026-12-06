@@ -208,6 +208,7 @@ fn run(allocator: Allocator, main_arena: Allocator, process_args: std.process.Ar
                     .frame_srcdoc = opts.frame_srcdoc,
                 },
                 .dump_html_file = opts.dump_html_file,
+                .dump_response_html_file = opts.dump_response_html_file,
             };
 
             const stdout = std.Io.File.stdout();
