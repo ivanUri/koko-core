@@ -406,6 +406,24 @@ pub fn initInPlace(self: *Config, allocator: Allocator, exec_name: []const u8, m
         self.userAgent(),
         self.userAgentSuffix(),
     );
+    const profile_report = self.profile.engine.report();
+    log.info(.app, "profile.engine.ready", .{
+        .profile_id = self.profile.id,
+        .mode = @tagName(self.profile.mode),
+        .profile_baselines = profile_report.profile_baseline,
+        .native_surfaces = profile_report.native,
+        .lightweight_surfaces = profile_report.lightweight,
+        .unsupported_surfaces = profile_report.unsupported,
+    });
+    if (self.profile.capture) |capture| {
+        log.info(.app, "profile.capture.loaded", .{
+            .browser = capture.browser,
+            .channel = capture.channel,
+            .platform = capture.platform,
+            .architecture = capture.architecture,
+            .browser_version = capture.browser_version,
+        });
+    }
     self.profile_runtime = try ProfileRuntime.ProfileRuntime.init(allocator, &self.profile);
     errdefer self.profile_runtime.deinit(allocator);
     self.http_headers = try HttpHeaders.init(allocator, self);
