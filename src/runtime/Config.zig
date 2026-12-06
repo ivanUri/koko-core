@@ -290,6 +290,7 @@ const Commands = cli.Builder(.{
             .{ .name = "telemetry_capture_bodies", .type = bool },
             .{ .name = "extra_headers_file", .type = ?[]const u8 },
             .{ .name = "dump_html_file", .type = ?[]const u8 },
+            .{ .name = "dump_response_html_file", .type = ?[]const u8 },
         },
         .shared_options = CommonOptions,
     },
@@ -1283,6 +1284,9 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\--dump-html-file  Writes the final hydrated HTML DOM to a sidecar file.
         \\                Useful when stdout is used for a different dump format.
         \\                Defaults to no sidecar file.
+        \\
+        \\--dump-response-html-file  Save the root HTML response before JS parsing.
+        \\                Optional raw response evidence, not a hydrated DOM.
         \\
         \\--strip-mode    Comma separated list of tag groups to remove from dump
         \\                the dump. e.g. --strip-mode js,css
