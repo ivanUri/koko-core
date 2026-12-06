@@ -75,10 +75,21 @@ var audio: Counter = .{};
 var webgl: Counter = .{};
 var text: Counter = .{};
 
-pub fn recordCanvas(source: Source) void { canvas.record(source); }
-pub fn recordAudio(source: Source) void { audio.record(source); }
-pub fn recordWebGL(source: Source) void { webgl.record(source); }
-pub fn recordText(source: Source) void { text.record(source); }
+pub fn recordCanvas(source: Source) void {
+    canvas.record(source);
+}
+
+pub fn recordAudio(source: Source) void {
+    audio.record(source);
+}
+
+pub fn recordWebGL(source: Source) void {
+    webgl.record(source);
+}
+
+pub fn recordText(source: Source) void {
+    text.record(source);
+}
 
 pub fn snapshot() Snapshot {
     return .{
@@ -103,10 +114,22 @@ pub fn snapshot() Snapshot {
 
 test "ProfileMetrics: hit rate uses observed adapter lookups only" {
     var sample: Snapshot = .{
-        .canvas_captured = 3, .canvas_native = 1, .canvas_lightweight = 0, .canvas_unsupported = 0,
-        .audio_captured = 0, .audio_native = 2, .audio_lightweight = 0, .audio_unsupported = 0,
-        .webgl_captured = 0, .webgl_native = 0, .webgl_lightweight = 1, .webgl_unsupported = 0,
-        .text_captured = 0, .text_native = 0, .text_lightweight = 0, .text_unsupported = 1,
+        .canvas_captured = 3,
+        .canvas_native = 1,
+        .canvas_lightweight = 0,
+        .canvas_unsupported = 0,
+        .audio_captured = 0,
+        .audio_native = 2,
+        .audio_lightweight = 0,
+        .audio_unsupported = 0,
+        .webgl_captured = 0,
+        .webgl_native = 0,
+        .webgl_lightweight = 1,
+        .webgl_unsupported = 0,
+        .text_captured = 0,
+        .text_native = 0,
+        .text_lightweight = 0,
+        .text_unsupported = 1,
     };
     try std.testing.expectApproxEqAbs(@as(f64, 0.375), sample.hitRate(), 0.0001);
     sample.canvas_captured = 0;
