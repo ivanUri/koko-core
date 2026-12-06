@@ -188,21 +188,16 @@ pub fn getExtentOfChar(self: *Svg, char_num: u32, frame: *Frame) !*SVGRect {
     const element = self.asElement();
     const owner = svgFrame(self, frame);
     const profile = owner.loadedProfile();
-    const use_profile_baseline = profile.engine.provider(.svg) == .profile_baseline;
-    const use_legacy_probe = profile.mode.usesAntidetectOverrides();
 
-    if (use_profile_baseline or use_legacy_probe) {
-        if (SvgIntelligent.isCreepSvgEmojiText(element)) {
-            if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
-                return SvgIntelligent.extentToSvgRect(ext, owner);
-            }
-            if (use_legacy_probe) {
-                return SvgIntelligent.extentToSvgRect(SvgIntelligent.creepSvgExtent(), owner);
-            }
-        }
-        if (use_profile_baseline and SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
+    if (profile.engine.provider(.svg) == .profile_baseline) {
+        if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
             return SvgIntelligent.extentToSvgRect(ext, owner);
         }
+    } else if (profile.mode.usesAntidetectOverrides() and SvgIntelligent.isCreepSvgEmojiText(element)) {
+        if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
+            return SvgIntelligent.extentToSvgRect(ext, owner);
+        }
+        return SvgIntelligent.extentToSvgRect(SvgIntelligent.creepSvgExtent(), owner);
     }
 
     const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch {
