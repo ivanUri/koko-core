@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const RuntimeBudget = @import("../../runtime/RuntimeBudget.zig");
 const sync = @import("../../support/sync.zig");
 
 const Allocator = std.mem.Allocator;
@@ -181,8 +182,8 @@ pub fn runMacrotasks(self: *Browser) !void {
     var turn_timer = try @import("../../support/timer.zig").start();
     turn_timer.reset();
     var slices: u8 = 0;
-    while (slices < 64) : (slices += 1) {
-        if (turn_timer.read() >= 10 * std.time.ns_per_ms) break;
+    while (slices < RuntimeBudget.browser_turn_slices) : (slices += 1) {
+        if (turn_timer.read() >= @as(u64, RuntimeBudget.browser_turn_ms) * std.time.ns_per_ms) break;
         if (self.isHostTerminationRequested()) return;
         if (!try self.env.runOneMacrotaskRound()) break;
     }
