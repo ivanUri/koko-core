@@ -66,6 +66,9 @@ fingerprint_seed: u64 = 0,
 /// Observatory integration; CDP callers leave this unset.
 injected_script: ?[]const u8 = null,
 
+/// Opt-in one-shot fetch evidence; borrowed for the lifetime of fetch().
+fetch_response_html_file: ?[]const u8 = null,
+
 /// CDP Emulation overrides for this session (set when attached via BrowserContext).
 emulation: ?*const @import("EmulationState.zig").State = null,
 
