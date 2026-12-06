@@ -58,8 +58,8 @@ function documentState(html, url) {
 export function coreFetchBudget({timeoutMs, settleMs, waitMs, hardDeadline = false}) {
   if (!hardDeadline) return {waitMs, nativeMs:timeoutMs+settleMs+5000, externalMs:timeoutMs+settleMs+10000};
   const nativeMs = timeoutMs - 1000;
-  if (nativeMs <= settleMs) throw new Error("Hard deadline must exceed settle time plus 1000ms cancellation reserve");
-  return {waitMs:Math.min(waitMs, nativeMs-settleMs), nativeMs, externalMs:timeoutMs};
+  if (nativeMs <= settleMs+500) throw new Error("Hard deadline must exceed observation plus 1500ms export/cancellation reserve");
+  return {waitMs:Math.min(waitMs, nativeMs-settleMs-500), nativeMs, externalMs:timeoutMs};
 }
 
 function runFetch(binary, args, { cwd, timeoutMs, sampleOnTimeout = false, sampleMs = 100, hardDeadline = false }) {
@@ -194,11 +194,11 @@ class KokoCoreSession {
       captureEvidence ? await readFile(responseFile,"utf8").catch(()=> "") : "");
     try {
       result = await runFetch(this.adapter.binary, args, {
-      cwd: this.adapter.options.projectRoot,
-      timeoutMs: budget.externalMs,
-      hardDeadline,
-      sampleOnTimeout: this.adapter.options.sampleOnTimeout ?? false,
-      sampleMs: this.adapter.options.sampleMs ?? 100,
+        cwd: this.adapter.options.projectRoot,
+        timeoutMs: budget.externalMs,
+        hardDeadline,
+        sampleOnTimeout: this.adapter.options.sampleOnTimeout ?? false,
+        sampleMs: this.adapter.options.sampleMs ?? 100,
       });
     } catch (error) {
       const evidence = await recover(error.partialHtml ?? "");
