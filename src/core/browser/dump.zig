@@ -568,7 +568,6 @@ test "dump: srcdoc captures live nested frames without changing source DOM" {
     , 2000);
 }
 
-
 test "dump: repeated base export does not mutate the live document" {
     const testing = @import("../../testing/testing.zig");
     defer testing.reset();
