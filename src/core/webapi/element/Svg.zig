@@ -66,10 +66,9 @@ pub fn asNode(self: *Svg) *Node {
 // without requiring a full SVG rendering engine.
 
 fn estimateSvgFontSize(self: *Svg) f64 {
-    if (self.asElement().getAttributeSafe(comptime .wrap("class"))) |class| {
-        if (std.mem.indexOf(u8, class, "svgrect-emoji") != null) return 200.0;
-    }
-    return 16.0;
+    const raw = self.asElement().getAttributeSafe(comptime .wrap("font-size")) orelse return 16.0;
+    const value = std.fmt.parseFloat(f64, raw) catch return 16.0;
+    return if (std.math.isFinite(value) and value > 0) value else 16.0;
 }
 
 fn estimateSvgTextWidth(self: *Svg, frame: *Frame) f64 {
