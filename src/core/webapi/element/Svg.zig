@@ -22,7 +22,6 @@ const SVGRect = @import("../../dom/SVGRect.zig");
 pub const Generic = @import("svg/Generic.zig");
 
 const String = @import("../../../support/string.zig").String;
-const SvgIntelligent = @import("../../../runtime/profile/SvgIntelligent.zig");
 
 const Svg = @This();
 _type: Type,
@@ -60,35 +59,32 @@ pub fn asNode(self: *Svg) *Node {
 // SVGGraphicsElement / SVGTextContentElement geometry surface
 // ---------------------------------------------------------------------------
 //
-// Koko is headless and does not perform SVG layout, so geometry queries
-// return heuristic estimates based on text content and character counting.
-// This provides deterministic values for fingerprinting and basic layout code
-// without requiring a full SVG rendering engine.
+// SVG text geometry remains an approximation until a full SVG layout engine
+// exists. Derive it from document text and presentation attributes, never
+// from element IDs, CSS class names or recorded browser probe results.
+const default_font_size: f64 = 16;
+const estimated_glyph_width_ratio: f64 = 0.55;
+
+fn numericAttribute(element: *const Element, comptime name: []const u8) ?f64 {
+    const raw = element.getAttributeSafe(comptime .wrap(name)) orelse return null;
+    const trimmed = std.mem.trim(u8, raw, " \t\r\n");
+    const number = if (std.mem.endsWith(u8, trimmed, "px")) trimmed[0 .. trimmed.len - 2] else trimmed;
+    const value = std.fmt.parseFloat(f64, number) catch return null;
+    return if (std.math.isFinite(value)) value else null;
+}
 
 fn estimateSvgFontSize(self: *Svg) f64 {
-    if (self.asElement().getAttributeSafe(comptime .wrap("class"))) |class| {
-        if (std.mem.indexOf(u8, class, "svgrect-emoji") != null) return 200.0;
-    }
-    return 16.0;
+    const size = numericAttribute(self.asElement(), "font-size") orelse default_font_size;
+    return @max(0, size);
+}
+
+fn textLength(self: *Svg, frame: *Frame) usize {
+    const text = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0;
+    return std.unicode.utf8CountCodepoints(text) catch text.len;
 }
 
 fn estimateSvgTextWidth(self: *Svg, frame: *Frame) f64 {
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
-    if (text_content.len == 0) return 0.0;
-
-    const font_size = estimateSvgFontSize(self);
-    const avg_char_width = font_size * 0.55;
-    return @as(f64, @floatFromInt(text_content.len)) * avg_char_width;
-}
-
-fn estimateSvgTextHeight(self: *Svg) f64 {
-    return estimateSvgFontSize(self);
-}
-
-fn creepSvgProbeActive(element: *const Element, frame: *Frame) bool {
-    const el: *Element = @constCast(element);
-    const doc = el.asNode().ownerDocument(frame) orelse frame.document;
-    return doc.getElementById("svgBox", frame) != null;
+    return @as(f64, @floatFromInt(self.textLength(frame))) * self.estimateSvgFontSize() * estimated_glyph_width_ratio;
 }
 
 fn svgFrame(self: *Svg, frame: *Frame) *Frame {
@@ -97,99 +93,57 @@ fn svgFrame(self: *Svg, frame: *Frame) *Frame {
 
 /// https://svgwg.org/svg2-draft/coords.html#__svg__SVGGraphicsElement__getBBox
 pub fn getBBox(self: *Svg, frame: *Frame) !*SVGRect {
-    const element = self.asElement();
     const owner = svgFrame(self, frame);
-
-    if (SvgIntelligent.isSvgBoxElement(element)) {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
+    const element = self.asElement();
+    const tag = self._tag_name.str();
+    if (std.mem.eql(u8, tag, "rect") or std.mem.eql(u8, tag, "image")) {
+        return SVGRect.init(numericAttribute(element, "x") orelse 0, numericAttribute(element, "y") orelse 0, @max(0, numericAttribute(element, "width") orelse 0), @max(0, numericAttribute(element, "height") orelse 0), owner);
     }
-    if (creepSvgProbeActive(element, owner) or
-        SvgIntelligent.isCreepSvgGraphicsGroup(element, owner) or
-        SvgIntelligent.isCreepEmojiContainer(element, owner))
-    {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
+    if (std.mem.eql(u8, tag, "circle") or std.mem.eql(u8, tag, "ellipse")) {
+        const r = @max(0, numericAttribute(element, "r") orelse 0);
+        const rx = @max(0, numericAttribute(element, "rx") orelse r);
+        const ry = @max(0, numericAttribute(element, "ry") orelse r);
+        return SVGRect.init((numericAttribute(element, "cx") orelse 0) - rx, (numericAttribute(element, "cy") orelse 0) - ry, rx * 2, ry * 2, owner);
     }
-    if (SvgIntelligent.lookupBBox(element, owner)) |box| {
-        return SvgIntelligent.bboxToSvgRect(box, owner);
+    if (std.mem.eql(u8, tag, "line")) {
+        const x1 = numericAttribute(element, "x1") orelse 0;
+        const y1 = numericAttribute(element, "y1") orelse 0;
+        const x2 = numericAttribute(element, "x2") orelse 0;
+        const y2 = numericAttribute(element, "y2") orelse 0;
+        return SVGRect.init(@min(x1, x2), @min(y1, y2), @abs(x2 - x1), @abs(y2 - y1), owner);
     }
-
     const width = self.estimateSvgTextWidth(owner);
-    const height = self.estimateSvgTextHeight();
-    // CreepJS calls getBBox before its first await while call_arena is hot.
-    if (width > 400.0) {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
-    }
-    return SVGRect.init(0, 0, width, height, owner);
+    const height = if (width > 0) self.estimateSvgFontSize() else 0;
+    return SVGRect.init(numericAttribute(element, "x") orelse 0, (numericAttribute(element, "y") orelse 0) - height, width, height, owner);
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getComputedTextLength
 pub fn getComputedTextLength(self: *Svg, frame: *Frame) f64 {
-    const element = self.asElement();
-    const owner = svgFrame(self, frame);
-    if (SvgIntelligent.lookupComputedTextLength(element, owner)) |len| {
-        return DOMRect.quantizeCoord(len);
-    }
-    return self.estimateSvgTextWidth(owner);
+    return self.estimateSvgTextWidth(svgFrame(self, frame));
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getSubStringLength
 pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame) f64 {
-    const element = self.asElement();
-    if (SvgIntelligent.lookupSubStringLength(element, char_num, n_chars, frame)) |len| return len;
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0.0;
-    const start = @min(char_num, @as(u32, @intCast(text_content.len)));
-    const end = @min(start + n_chars, @as(u32, @intCast(text_content.len)));
-    const length = end - start;
-
-    const font_size = estimateSvgFontSize(self);
-    const avg_char_width = font_size * 0.55;
-    return @as(f64, @floatFromInt(length)) * avg_char_width;
+    const count = self.textLength(svgFrame(self, frame));
+    const start = @min(@as(usize, char_num), count);
+    const length = @min(@as(usize, n_chars), count - start);
+    return @as(f64, @floatFromInt(length)) * self.estimateSvgFontSize() * estimated_glyph_width_ratio;
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getNumberOfChars
 pub fn getNumberOfChars(self: *Svg, frame: *Frame) i32 {
-    const element = self.asElement();
-    if (SvgIntelligent.lookupNumberOfChars(element, frame)) |n| return n;
-    const text_content = self.asNode().getTextContentAlloc(frame.call_arena) catch return 0;
-    return @intCast(text_content.len);
+    return @intCast(@min(self.textLength(svgFrame(self, frame)), std.math.maxInt(i32)));
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getExtentOfChar
 pub fn getExtentOfChar(self: *Svg, char_num: u32, frame: *Frame) !*SVGRect {
-    const element = self.asElement();
     const owner = svgFrame(self, frame);
-
-    if (SvgIntelligent.isCreepSvgEmojiText(element)) {
-        if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
-            return SvgIntelligent.extentToSvgRect(ext, owner);
-        }
-        return SvgIntelligent.extentToSvgRect(SvgIntelligent.creepSvgExtent(), owner);
-    }
-    if (SvgIntelligent.lookupComputedTextLength(element, owner)) |_| {
-        if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
-            return SvgIntelligent.extentToSvgRect(ext, owner);
-        }
-        return SvgIntelligent.extentToSvgRect(SvgIntelligent.creepSvgExtent(), owner);
-    }
-    if (SvgIntelligent.lookupExtentOfChar(element, owner)) |ext| {
-        return SvgIntelligent.extentToSvgRect(ext, owner);
-    }
-    const text_content = self.asNode().getTextContentAlloc(owner.call_arena) catch {
-        return SVGRect.init(0, 0, 0, 0, owner);
-    };
-
-    if (char_num >= text_content.len) {
-        return SVGRect.init(0, 0, 0, 0, owner);
-    }
-
-    const font_size = estimateSvgFontSize(self);
-    const avg_char_width = font_size * 0.55;
-
-    const x = @as(f64, @floatFromInt(char_num)) * avg_char_width;
-    const y: f64 = 0;
-    const width = avg_char_width;
-    const height = font_size;
-
+    if (char_num >= self.textLength(owner)) return SVGRect.init(0, 0, 0, 0, owner);
+    const element = self.asElement();
+    const height = self.estimateSvgFontSize();
+    const width = height * estimated_glyph_width_ratio;
+    const x = (numericAttribute(element, "x") orelse 0) + @as(f64, @floatFromInt(char_num)) * width;
+    const y = (numericAttribute(element, "y") orelse 0) - height;
     return SVGRect.init(x, y, width, height, owner);
 }
 
