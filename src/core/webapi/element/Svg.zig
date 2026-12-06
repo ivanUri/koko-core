@@ -100,8 +100,6 @@ pub fn getBBox(self: *Svg, frame: *Frame) !*SVGRect {
     const owner = svgFrame(self, frame);
     const profile = owner.loadedProfile();
 
-    // A captured SVG baseline is only applied when this profile actually has
-    // one. Otherwise use Koko's generic geometry path.
     if (profile.engine.provider(.svg) == .profile_baseline) {
         if (SvgIntelligent.lookupBBox(element, owner)) |box| {
             return SvgIntelligent.bboxToSvgRect(box, owner);
@@ -116,13 +114,37 @@ pub fn getBBox(self: *Svg, frame: *Frame) !*SVGRect {
         }
     }
 
-    const width = self.estimateSvgTextWidth(owner);
-    const height = self.estimateSvgTextHeight();
-    // Keep the old broad CreepJS fallback confined to explicit antidetect mode.
-    if (profile.mode.usesAntidetectOverrides() and width > 400.0) {
-        return SvgIntelligent.bboxToSvgRect(SvgIntelligent.creepSvgBBox(owner), owner);
+    const tag = self._tag_name.str();
+    if (std.mem.eql(u8, tag, "rect") or std.mem.eql(u8, tag, "image")) {
+        const x = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x")) orelse "0") catch 0;
+        const y = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y")) orelse "0") catch 0;
+        const width = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("width")) orelse "0") catch 0;
+        const height = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("height")) orelse "0") catch 0;
+        return SVGRect.init(x, y, @max(0, width), @max(0, height), owner);
     }
-    return SVGRect.init(0, 0, width, height, owner);
+    if (std.mem.eql(u8, tag, "circle") or std.mem.eql(u8, tag, "ellipse")) {
+        const r = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("r")) orelse "0") catch 0;
+        const rx = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("rx")) orelse "") catch @max(0, r);
+        const ry = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("ry")) orelse "") catch @max(0, r);
+        const cx = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("cx")) orelse "0") catch 0;
+        const cy = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("cy")) orelse "0") catch 0;
+        return SVGRect.init(cx - rx, cy - ry, rx * 2, ry * 2, owner);
+    }
+    if (std.mem.eql(u8, tag, "line")) {
+        const x1 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x1")) orelse "0") catch 0;
+        const y1 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y1")) orelse "0") catch 0;
+        const x2 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x2")) orelse "0") catch 0;
+        const y2 = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y2")) orelse "0") catch 0;
+        return SVGRect.init(@min(x1, x2), @min(y1, y2), @abs(x2 - x1), @abs(y2 - y1), owner);
+    }
+    if (std.mem.eql(u8, tag, "text") or std.mem.eql(u8, tag, "tspan")) {
+        const width = self.estimateSvgTextWidth(owner);
+        const height = self.estimateSvgTextHeight();
+        const x = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("x")) orelse "0") catch 0;
+        const y = std.fmt.parseFloat(f64, element.getAttributeSafe(comptime .wrap("y")) orelse "0") catch 0;
+        return SVGRect.init(x, y - height, width, height, owner);
+    }
+    return SVGRect.init(0, 0, 0, 0, owner);
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getComputedTextLength
