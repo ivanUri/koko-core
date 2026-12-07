@@ -13,6 +13,8 @@ const WebGLParameters = @import("WebGLParameters.zig");
 const MathsNative = @import("MathsNative.zig");
 const FingerprintStore = @import("FingerprintStore.zig");
 const AssetCache = @import("AssetCache.zig");
+const sync = @import("../../support/sync.zig");
+const log = @import("../../support/log.zig");
 const BrowserPersonaModule = @import("BrowserPersona.zig");
 const BrowserPersona = BrowserPersonaModule.BrowserPersona;
 
@@ -38,7 +40,10 @@ fn readAssetFile(allocator: std.mem.Allocator, root: []const u8, path: []const u
     const resolved = try resolveAssetPath(allocator, root, path);
     defer allocator.free(resolved);
 
-    if (try AssetCache.get(allocator, resolved)) |cached| return cached;
+    if (try AssetCache.get(allocator, resolved)) |cached| {
+        if (cached.len <= limit) return cached;
+        allocator.free(cached);
+    }
 
     const bytes = try std.Io.Dir.cwd().readFileAlloc(runtime_io.get(), resolved, allocator, .limited(limit));
     AssetCache.put(resolved, bytes);
@@ -88,28 +93,7 @@ pub const LoadedProfile = struct {
     webgl_extensions: []const []const u8,
     webgl_extensions2: []const []const u8 = &.{},
     plugins: []const PluginSpec,
-    /// Chrome-captured data URL for the standard 240×60 canvas probe (antidetect only).
-    canvas_probe_data_url: ?[]const u8 = null,
-    canvas_probe_50_text: ?[]const u8 = null,
-    canvas_probe_50_emoji: ?[]const u8 = null,
-    canvas_probe_75_data: ?[]const u8 = null,
-    canvas_probe_75_paint: ?[]const u8 = null,
-    canvas_probe_75_paint_cpu: ?[]const u8 = null,
-    canvas_probe_mods_pixel_image: ?[]const u8 = null,
-    canvas_probe_2_pixels: ?[]const u8 = null,
-    /// Chrome-captured OfflineAudioContext probe (5000 samples + FFT bins).
-    audio_probe_samples: ?[]const f32 = null,
-    audio_probe_freq: ?[]const f32 = null,
-    audio_probe_time_domain: ?[]const f32 = null,
-    speech_voices: []const SpeechVoiceSpec = &.{},
-    measure_text_baseline: []const MeasureTextIntelligent.Entry = &.{},
-    webgl_probe_read_width: i32 = 0,
-    webgl_probe_read_height: i32 = 0,
-    webgl_probe_pixels: ?[]const u8 = null,
-    webgl_probe_pixels2: ?[]const u8 = null,
-    webgl_probe_data_uri: ?[]const u8 = null,
-    webgl_probe_data_uri2: ?[]const u8 = null,
-    webgl_probe_parameters: WebGLParameters.Map = .empty,
+    deferred_probes: ?*DeferredProbes = null,
     window_keys: []const []const u8 = &.{},
     navigator_keys: []const []const u8 = &.{},
     html_element_keys: []const []const u8 = &.{},
@@ -133,6 +117,7 @@ pub const LoadedProfile = struct {
     }
 
     pub fn deinit(self: *LoadedProfile) void {
+        if (self.deferred_probes) |deferred| deferred.deinit();
         self.arena.deinit();
         self.* = undefined;
     }
@@ -158,24 +143,15 @@ pub const LoadedProfile = struct {
         return self.persona.family == .chrome;
     }
 
-    pub fn canvas_probe_data_url_for(self: *const LoadedProfile, probe: CanvasIntelligent.ProbeId) ?[]const u8 {
-        return switch (probe) {
-            .canvas_240_koko => self.canvas_probe_data_url,
-            .canvas_50_text => self.canvas_probe_50_text,
-            .canvas_50_emoji => self.canvas_probe_50_emoji,
-            .canvas_75_data => self.canvas_probe_75_data,
-            .canvas_75_paint => self.canvas_probe_75_paint,
-            .canvas_75_paint_cpu => self.canvas_probe_75_paint_cpu,
-            .canvas_mods_pixel_image => self.canvas_probe_mods_pixel_image,
-            else => null,
-        };
+    /// Returned slices are owned by the profile, never by the byte cache.
+    pub fn probeData(self: *const LoadedProfile, group: ProbeGroup) ?*const ProbeData {
+        const deferred = self.deferred_probes orelse return null;
+        return deferred.get(group);
     }
 
-    pub fn canvas_image_data_for(self: *const LoadedProfile, probe: CanvasIntelligent.ProbeId) ?[]const u8 {
-        return switch (probe) {
-            .canvas_2_low_entropy => self.canvas_probe_2_pixels,
-            else => null,
-        };
+    pub fn speechVoices(self: *const LoadedProfile) []const SpeechVoiceSpec {
+        const data = self.probeData(.speech) orelse return &.{};
+        return data.speech_voices;
     }
 };
 
@@ -398,6 +374,144 @@ const JsonProfile = struct {
     policies: []const []const u8 = &.{},
 };
 
+pub const ProbeGroup = enum { canvas, audio, webgl, text, speech };
+
+pub const ProbeData = struct {
+    /// Chrome-captured data URL for the standard 240×60 canvas probe (antidetect only).
+    canvas_probe_data_url: ?[]const u8 = null,
+    canvas_probe_50_text: ?[]const u8 = null,
+    canvas_probe_50_emoji: ?[]const u8 = null,
+    canvas_probe_75_data: ?[]const u8 = null,
+    canvas_probe_75_paint: ?[]const u8 = null,
+    canvas_probe_75_paint_cpu: ?[]const u8 = null,
+    canvas_probe_mods_pixel_image: ?[]const u8 = null,
+    canvas_probe_2_pixels: ?[]const u8 = null,
+    /// Chrome-captured OfflineAudioContext probe (5000 samples + FFT bins).
+    audio_probe_samples: ?[]const f32 = null,
+    audio_probe_freq: ?[]const f32 = null,
+    audio_probe_time_domain: ?[]const f32 = null,
+    speech_voices: []const SpeechVoiceSpec = &.{},
+    measure_text_baseline: []const MeasureTextIntelligent.Entry = &.{},
+    webgl_probe_read_width: i32 = 0,
+    webgl_probe_read_height: i32 = 0,
+    webgl_probe_pixels: ?[]const u8 = null,
+    webgl_probe_pixels2: ?[]const u8 = null,
+    webgl_probe_data_uri: ?[]const u8 = null,
+    webgl_probe_data_uri2: ?[]const u8 = null,
+    webgl_probe_parameters: WebGLParameters.Map = .empty,
+
+    pub fn canvas_probe_data_url_for(self: *const ProbeData, probe: CanvasIntelligent.ProbeId) ?[]const u8 {
+        return switch (probe) {
+            .canvas_240_koko => self.canvas_probe_data_url,
+            .canvas_50_text => self.canvas_probe_50_text,
+            .canvas_50_emoji => self.canvas_probe_50_emoji,
+            .canvas_75_data => self.canvas_probe_75_data,
+            .canvas_75_paint => self.canvas_probe_75_paint,
+            .canvas_75_paint_cpu => self.canvas_probe_75_paint_cpu,
+            .canvas_mods_pixel_image => self.canvas_probe_mods_pixel_image,
+            else => null,
+        };
+    }
+
+    pub fn canvas_image_data_for(self: *const ProbeData, probe: CanvasIntelligent.ProbeId) ?[]const u8 {
+        return switch (probe) {
+            .canvas_2_low_entropy => self.canvas_probe_2_pixels,
+            else => null,
+        };
+    }
+};
+
+const ProbeState = enum { pending, ready, failed };
+
+const ProbeSlot = struct {
+    mutex: sync.Mutex = .{},
+    arena: std.heap.ArenaAllocator,
+    state: ProbeState = .pending,
+    data: ProbeData = .{},
+
+    fn init() ProbeSlot {
+        return .{ .arena = std.heap.ArenaAllocator.init(std.heap.page_allocator) };
+    }
+};
+
+/// A stable, profile-owned descriptor and one independent arena per asset
+/// group. A group is parsed at most once and only published on success.
+/// The runtime may share the immutable LoadedProfile across worker threads.
+const DeferredProbes = struct {
+    root: []const u8,
+    canvas: JsonCanvasProbe,
+    audio: JsonAudioProbe,
+    webgl: JsonWebGLProbe,
+    text: JsonMeasureTextBaseline,
+    speech: []const u8,
+    slots: [5]ProbeSlot,
+
+    fn init(allocator: std.mem.Allocator, root: []const u8, doc: JsonProfile, mode: Mode) !*DeferredProbes {
+        const self = try allocator.create(DeferredProbes);
+        const canvas: JsonCanvasProbe = if (mode == .antidetect) .{
+            .dataUrl = try allocator.dupe(u8, doc.canvasProbe.dataUrl),
+            .dataUrlFile = try allocator.dupe(u8, doc.canvasProbe.dataUrlFile),
+            .probesFile = try allocator.dupe(u8, doc.canvasProbe.probesFile),
+        } else .{};
+        self.* = .{
+            .root = try allocator.dupe(u8, root),
+            .canvas = canvas,
+            .audio = .{ .dataFile = if (mode == .antidetect) try allocator.dupe(u8, doc.audioProbe.dataFile) else "" },
+            .webgl = .{ .dataFile = if (mode == .antidetect) try allocator.dupe(u8, doc.webglProbe.dataFile) else "" },
+            .text = .{ .dataFile = if (mode == .antidetect) try allocator.dupe(u8, doc.measureTextBaseline.dataFile) else "" },
+            .speech = try allocator.dupe(u8, doc.speechVoicesFile),
+            .slots = undefined,
+        };
+        for (&self.slots) |*slot| slot.* = ProbeSlot.init();
+        return self;
+    }
+
+    fn deinit(self: *DeferredProbes) void {
+        // Config teardown takes place after its workers have exited.
+        for (&self.slots) |*slot| slot.arena.deinit();
+    }
+
+    fn get(self: *DeferredProbes, group: ProbeGroup) ?*const ProbeData {
+        const slot = &self.slots[@intFromEnum(group)];
+        slot.mutex.lock();
+        defer slot.mutex.unlock();
+        switch (slot.state) {
+            .ready => return &slot.data,
+            .failed => return null,
+            .pending => {},
+        }
+        self.load(group, slot) catch |err| {
+            slot.arena.deinit();
+            slot.arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
+            slot.data = .{};
+            slot.state = .failed;
+            log.warn(.app, "profile asset load failed", .{ .group = @tagName(group), .err = err });
+            return null;
+        };
+        slot.state = .ready;
+        return &slot.data;
+    }
+
+    fn load(self: *DeferredProbes, group: ProbeGroup, slot: *ProbeSlot) !void {
+        const allocator = slot.arena.allocator();
+        switch (group) {
+            .canvas => {
+                slot.data.canvas_probe_data_url = try loadCanvasProbe(allocator, self.root, self.canvas);
+                try loadCanvasProbes(allocator, self.root, self.canvas, &slot.data);
+            },
+            .audio => try loadAudioProbe(allocator, self.root, self.audio, &slot.data),
+            .webgl => {
+                try loadWebGLProbe(allocator, self.root, self.webgl, &slot.data);
+                if (slot.data.webgl_probe_pixels != null and
+                    (slot.data.webgl_probe_read_width <= 0 or slot.data.webgl_probe_read_height <= 0))
+                    return error.PersonaWebGlProbeDimensionsInvalid;
+            },
+            .text => slot.data.measure_text_baseline = try loadMeasureTextBaseline(allocator, self.root, self.text),
+            .speech => slot.data.speech_voices = try loadSpeechVoices(allocator, self.root, self.speech),
+        }
+    }
+};
+
 pub fn resolve(paths: *const ProfilePaths.ProfilePaths) !LoadedProfile {
     var fp_src = try FingerprintStore.resolve(
         std.heap.page_allocator,
@@ -410,8 +524,8 @@ pub fn resolve(paths: *const ProfilePaths.ProfilePaths) !LoadedProfile {
     defer std.heap.page_allocator.free(bytes);
 
     var loaded = try parseJson(bytes, fp_src.root);
+    errdefer loaded.deinit();
     if (fp_src.id.len > 0 and !std.mem.eql(u8, loaded.id, fp_src.id)) {
-        loaded.deinit();
         return error.FingerprintIdMismatch;
     }
     try applyHostEnvironment(&loaded);
@@ -739,16 +853,9 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         .surfaces = .{ .plugins = profile.plugins },
     };
 
-    // Captured probe payloads are only consumed by the antidetect adapters.
-    // Native and Koko modes use their own implementations and must not pay the
-    // startup or resident-memory cost of loading unrelated captured probes.
+    // The core identity stays eager; large optional probe groups are deferred.
+    profile.deferred_probes = try DeferredProbes.init(allocator, asset_root, doc, mode);
     if (mode == .antidetect) {
-        profile.canvas_probe_data_url = try loadCanvasProbe(allocator, asset_root, doc.canvasProbe);
-        try loadCanvasProbes(allocator, asset_root, doc.canvasProbe, &profile);
-        try loadAudioProbe(allocator, asset_root, doc.audioProbe, &profile);
-        profile.speech_voices = try loadSpeechVoices(allocator, asset_root, doc.speechVoicesFile);
-        profile.measure_text_baseline = try loadMeasureTextBaseline(allocator, asset_root, doc.measureTextBaseline);
-        try loadWebGLProbe(allocator, asset_root, doc.webglProbe, &profile);
         profile.window_keys = try loadWindowKeys(allocator, asset_root, doc.windowKeys);
         profile.navigator_keys = try loadNavigatorKeys(allocator, asset_root, doc.navigatorKeys);
         profile.html_element_keys = try loadHtmlElementKeys(allocator, asset_root, doc.htmlElementKeys);
@@ -756,40 +863,15 @@ fn parseJson(bytes: []const u8, asset_root: []const u8) !LoadedProfile {
         profile.maths_baseline = try loadMathsBaseline(allocator, asset_root, doc.mathsBaseline);
         try loadClientRectsBaseline(allocator, asset_root, doc.clientRectsBaseline, &profile);
         try loadSvgBaseline(allocator, asset_root, doc.svgBaseline, &profile);
+
+        // These manifest flags describe declared assets, not runtime lookup hits.
+        profile.persona.surfaces.has_canvas_probe = doc.canvasProbe.dataUrl.len != 0 or
+            doc.canvasProbe.dataUrlFile.len != 0 or doc.canvasProbe.probesFile.len != 0;
+        profile.persona.surfaces.has_audio_probe = doc.audioProbe.dataFile.len != 0;
+        profile.persona.surfaces.has_webgl_probe = doc.webglProbe.dataFile.len != 0;
     }
-
-    profile.persona.surfaces.has_canvas_probe = hasCanvasProbe(&profile);
-    profile.persona.surfaces.has_audio_probe =
-        profile.audio_probe_samples != null and profile.audio_probe_freq != null;
-    profile.persona.surfaces.has_webgl_probe =
-        profile.webgl_probe_pixels != null or profile.webgl_probe_pixels2 != null;
     try profile.persona.validate();
-    try validateProbeConsistency(&profile);
     return profile;
-}
-
-fn validateProbeConsistency(profile: *const LoadedProfile) !void {
-    const has_canvas_probe = hasCanvasProbe(profile);
-    if (has_canvas_probe and profile.fonts.len == 0)
-        return error.PersonaCanvasFontsMismatch;
-
-    if (profile.webgl_probe_pixels != null and
-        (profile.webgl_probe_read_width <= 0 or profile.webgl_probe_read_height <= 0))
-        return error.PersonaWebGlProbeDimensionsInvalid;
-
-    const has_audio_samples = profile.audio_probe_samples != null;
-    const has_audio_frequency = profile.audio_probe_freq != null;
-    if (has_audio_samples != has_audio_frequency)
-        return error.PersonaAudioProbeIncomplete;
-}
-
-fn hasCanvasProbe(profile: *const LoadedProfile) bool {
-    return profile.canvas_probe_data_url != null or
-        profile.canvas_probe_50_text != null or
-        profile.canvas_probe_50_emoji != null or
-        profile.canvas_probe_75_data != null or
-        profile.canvas_probe_75_paint != null or
-        profile.canvas_probe_2_pixels != null;
 }
 
 fn loadMeasureTextBaseline(allocator: std.mem.Allocator, root: []const u8, spec: JsonMeasureTextBaseline) ![]const MeasureTextIntelligent.Entry {
@@ -817,7 +899,7 @@ fn loadMeasureTextBaseline(allocator: std.mem.Allocator, root: []const u8, spec:
     return out;
 }
 
-fn loadWebGLProbe(allocator: std.mem.Allocator, asset_root: []const u8, probe: JsonWebGLProbe, profile: *LoadedProfile) !void {
+fn loadWebGLProbe(allocator: std.mem.Allocator, asset_root: []const u8, probe: JsonWebGLProbe, profile: *ProbeData) !void {
     if (probe.dataFile.len == 0) return;
     const bytes = readAssetFile(allocator, asset_root, probe.dataFile, 4 * 1024 * 1024) catch return;
     defer allocator.free(bytes);
@@ -1125,7 +1207,7 @@ fn loadSpeechVoices(allocator: std.mem.Allocator, root: []const u8, file_path: [
     return out;
 }
 
-fn loadAudioProbe(allocator: std.mem.Allocator, root: []const u8, probe: JsonAudioProbe, profile: *LoadedProfile) !void {
+fn loadAudioProbe(allocator: std.mem.Allocator, root: []const u8, probe: JsonAudioProbe, profile: *ProbeData) !void {
     if (probe.dataFile.len == 0) return;
     const bytes = readAssetFile(allocator, root, probe.dataFile, 4 * 1024 * 1024) catch return;
     defer allocator.free(bytes);
@@ -1169,7 +1251,7 @@ const JsonCanvasProbesFile = struct {
     canvas_2_low_entropy: []const f64 = &.{},
 };
 
-fn loadCanvasProbes(allocator: std.mem.Allocator, root: []const u8, probe: JsonCanvasProbe, profile: *LoadedProfile) !void {
+fn loadCanvasProbes(allocator: std.mem.Allocator, root: []const u8, probe: JsonCanvasProbe, profile: *ProbeData) !void {
     if (probe.probesFile.len == 0) return;
     const bytes = try readAssetFile(allocator, root, probe.probesFile, 2 * 1024 * 1024);
     const parsed = try std.json.parseFromSlice(JsonCanvasProbesFile, allocator, bytes, .{ .ignore_unknown_fields = true });
@@ -1380,10 +1462,13 @@ test "ProfileStore: load native Chrome profile" {
     try testing.expectEqualStrings("64", profile.persona.identity.ua_bitness);
     try testing.expectEqualStrings("Asia/Saigon", profile.persona.identity.timezone);
     // Native mode must not eagerly retain captured anti-detect probe payloads.
-    try testing.expect(profile.canvas_probe_data_url == null);
-    try testing.expect(profile.audio_probe_samples == null);
-    try testing.expect(profile.webgl_probe_pixels == null);
-    try testing.expectEqual(@as(usize, 0), profile.measure_text_baseline.len);
+    const deferred = profile.deferred_probes.?;
+    for (&deferred.slots) |*slot| try testing.expectEqual(ProbeState.pending, slot.state);
+    try testing.expectEqual(@as(usize, 0), deferred.audio.dataFile.len);
+    try testing.expectEqual(@as(usize, 0), deferred.webgl.dataFile.len);
+    try testing.expect(profile.speechVoices().len > 0);
+    try testing.expectEqual(ProbeState.ready, deferred.slots[@intFromEnum(ProbeGroup.speech)].state);
+    try testing.expectEqual(ProbeState.pending, deferred.slots[@intFromEnum(ProbeGroup.audio)].state);
 }
 
 test "ProfileStore: chrome-current remains antidetect" {
@@ -1392,6 +1477,12 @@ test "ProfileStore: chrome-current remains antidetect" {
     var profile = try resolve(&paths);
     defer profile.deinit();
     try testing.expectEqual(Mode.antidetect, profile.mode);
+    const deferred = profile.deferred_probes.?;
+    for (&deferred.slots) |*slot| try testing.expectEqual(ProbeState.pending, slot.state);
+    const first = profile.probeData(.text).?;
+    try testing.expect(first.measure_text_baseline.len > 0);
+    try testing.expectEqual(first, profile.probeData(.text).?);
+    try testing.expectEqual(ProbeState.pending, deferred.slots[@intFromEnum(ProbeGroup.audio)].state);
 }
 
 test "ProfileStore: load captured Chrome profile with transport" {
@@ -1406,7 +1497,7 @@ test "ProfileStore: load captured Chrome profile with transport" {
     try testing.expectEqual(@as(usize, 5), profile.plugins.len);
     try testing.expectEqual(profile.plugins.len, profile.persona.surfaces.plugins.len);
     try testing.expect(profile.fonts.len > 0);
-    try testing.expect(profile.speech_voices.len > 0);
+    try testing.expect(profile.speechVoices().len > 0);
     try testing.expectEqual(@as(u8, 24), profile.persona.identity.screen.color_depth);
 }
 
