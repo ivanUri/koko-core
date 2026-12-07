@@ -21,7 +21,11 @@ pub fn lookup(frame: *Frame, font: []const u8, text: []const u8) ?Entry {
         ProfileMetrics.recordText(.native);
         return null;
     }
-    const table = profile.measure_text_baseline;
+    const data = profile.probeData(.text) orelse {
+        ProfileMetrics.recordText(.lightweight_fallback);
+        return null;
+    };
+    const table = data.measure_text_baseline;
     if (table.len == 0) {
         ProfileMetrics.recordText(.lightweight_fallback);
         return null;
