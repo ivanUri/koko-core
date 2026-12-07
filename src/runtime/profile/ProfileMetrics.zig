@@ -62,7 +62,7 @@ const Counter = struct {
 };
 
 pub const Counters = struct {
-    surfaces: [4]Counter = [_]Counter{.{}} ** 4,
+    surfaces: [4]Counter = .{ .{}, .{}, .{}, .{} },
 
     pub fn record(self: *Counters, surface: Surface, outcome: Outcome) void {
         self.surfaces[@backingInt(surface)].record(outcome);
