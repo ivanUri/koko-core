@@ -472,7 +472,7 @@ const DeferredProbes = struct {
     }
 
     fn get(self: *DeferredProbes, group: ProbeGroup) ?*const ProbeData {
-        const slot = &self.slots[@intFromEnum(group)];
+        const slot = &self.slots[@backingInt(group)];
         slot.mutex.lock();
         defer slot.mutex.unlock();
         switch (slot.state) {
@@ -1467,8 +1467,8 @@ test "ProfileStore: load native Chrome profile" {
     try testing.expectEqual(@as(usize, 0), deferred.audio.dataFile.len);
     try testing.expectEqual(@as(usize, 0), deferred.webgl.dataFile.len);
     try testing.expect(profile.speechVoices().len > 0);
-    try testing.expectEqual(ProbeState.ready, deferred.slots[@intFromEnum(ProbeGroup.speech)].state);
-    try testing.expectEqual(ProbeState.pending, deferred.slots[@intFromEnum(ProbeGroup.audio)].state);
+    try testing.expectEqual(ProbeState.ready, deferred.slots[@backingInt(ProbeGroup.speech)].state);
+    try testing.expectEqual(ProbeState.pending, deferred.slots[@backingInt(ProbeGroup.audio)].state);
 }
 
 test "ProfileStore: chrome-current remains antidetect" {
@@ -1482,7 +1482,7 @@ test "ProfileStore: chrome-current remains antidetect" {
     const first = profile.probeData(.text).?;
     try testing.expect(first.measure_text_baseline.len > 0);
     try testing.expectEqual(first, profile.probeData(.text).?);
-    try testing.expectEqual(ProbeState.pending, deferred.slots[@intFromEnum(ProbeGroup.audio)].state);
+    try testing.expectEqual(ProbeState.pending, deferred.slots[@backingInt(ProbeGroup.audio)].state);
 }
 
 test "ProfileStore: load captured Chrome profile with transport" {
