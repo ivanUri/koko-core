@@ -37,6 +37,7 @@ const QueuedNavigation = Frame.QueuedNavigation;
 
 const log = @import("../../support/log.zig");
 const FingerprintSeed = @import("../../runtime/profile/FingerprintSeed.zig");
+const ProfileMetrics = @import("../../runtime/profile/ProfileMetrics.zig");
 const ArenaPool = App.ArenaPool;
 const Allocator = std.mem.Allocator;
 const IS_DEBUG = builtin.optimize == .debug;
@@ -61,6 +62,7 @@ storage_shed: storage.Shed,
 notification: *Notification,
 cookie_jar: storage.Cookie.Jar,
 fingerprint_seed: u64 = 0,
+profile_metrics: ProfileMetrics.Counters = .{},
 
 /// Optional source injected before every parsed document. Used by the CLI
 /// Observatory integration; CDP callers leave this unset.
