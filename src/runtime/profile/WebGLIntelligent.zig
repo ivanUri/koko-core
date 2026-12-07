@@ -16,22 +16,22 @@ pub const Baseline = struct {
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
     if (profile.mode != .antidetect) {
-        ProfileMetrics.recordWebGL(.native);
+        ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .bypassed);
         return null;
     }
     const data = profile.probeData(.webgl) orelse {
-        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .miss);
         return null;
     };
     const pixels = data.webgl_probe_pixels orelse {
-        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .miss);
         return null;
     };
     if (pixels.len == 0) {
-        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .miss);
         return null;
     }
-    ProfileMetrics.recordWebGL(.captured_profile);
+    ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .hit);
     return .{
         .read_width = data.webgl_probe_read_width,
         .read_height = data.webgl_probe_read_height,
@@ -66,15 +66,15 @@ fn canvasDimensions(ctx: *const WebGLRenderingContext) ?struct { width: u32, hei
 pub fn parameterValue(frame: *Frame, pname: u32) ?WebGLParameters.Value {
     const profile = frame.loadedProfile();
     if (profile.mode != .antidetect) {
-        ProfileMetrics.recordWebGL(.native);
+        ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .bypassed);
         return null;
     }
     const data = profile.probeData(.webgl) orelse {
-        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .webgl, .miss);
         return null;
     };
     const value = WebGLParameters.get(&data.webgl_probe_parameters, pname);
-    ProfileMetrics.recordWebGL(if (value != null) .captured_profile else .lightweight_fallback);
+    ProfileMetrics.record(&frame._session.profile_metrics, .webgl, if (value != null) .hit else .miss);
     return value;
 }
 
