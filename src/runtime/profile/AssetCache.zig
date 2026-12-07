@@ -26,9 +26,8 @@ var mutex: sync.Mutex = .{};
 var entries: std.ArrayList(Entry) = .empty;
 var stats: Stats = .{};
 
-/// Returns a caller-owned copy on hit. The cache lock is never held while
-/// allocating from the caller's arena.
-pub fn get(allocator: Allocator, path: []const u8) !?[]u8 {
+/// Returns a caller-owned copy while holding the lock to prevent eviction.
+pub fn get(allocator: std.mem.Allocator, path: []const u8) !?[]u8 {
     mutex.lock();
     defer mutex.unlock();
 
@@ -63,8 +62,10 @@ pub fn put(path: []const u8, bytes: []const u8) void {
     }
 
     const owned_path = std.heap.page_allocator.dupe(u8, path) catch return;
-    errdefer std.heap.page_allocator.free(owned_path);
-    const owned_bytes = std.heap.page_allocator.dupe(u8, bytes) catch return;
+    const owned_bytes = std.heap.page_allocator.dupe(u8, bytes) catch {
+        std.heap.page_allocator.free(owned_path);
+        return;
+    };
     entries.append(std.heap.page_allocator, .{
         .path = owned_path,
         .bytes = owned_bytes,
