@@ -62,10 +62,13 @@ pub const SpeechSynthesisUtterance = struct {
     _text: []const u8 = "",
     _lang: []const u8 = "",
     _voice: ?*SpeechSynthesisVoice = null,
+    _volume: f64 = 1,
+    _rate: f64 = 1,
+    _pitch: f64 = 1,
 
     pub fn constructor(text: ?[]const u8, frame: *Frame) !*SpeechSynthesisUtterance {
         return frame._factory.create(SpeechSynthesisUtterance{
-            ._text = text orelse "",
+            ._text = try frame.arena.dupe(u8, text orelse ""),
         });
     }
 
@@ -73,16 +76,48 @@ pub const SpeechSynthesisUtterance = struct {
         return self._text;
     }
 
-    pub fn setText(self: *SpeechSynthesisUtterance, text: []const u8) void {
-        self._text = text;
+    pub fn setText(self: *SpeechSynthesisUtterance, text: []const u8, frame: *Frame) !void {
+        self._text = try frame.arena.dupe(u8, text);
     }
 
     pub fn getLang(self: *const SpeechSynthesisUtterance) []const u8 {
         return self._lang;
     }
 
-    pub fn setLang(self: *SpeechSynthesisUtterance, lang: []const u8) void {
-        self._lang = lang;
+    pub fn setLang(self: *SpeechSynthesisUtterance, lang: []const u8, frame: *Frame) !void {
+        self._lang = try frame.arena.dupe(u8, lang);
+    }
+
+    pub fn getVoice(self: *const SpeechSynthesisUtterance) ?*SpeechSynthesisVoice {
+        return self._voice;
+    }
+
+    pub fn setVoice(self: *SpeechSynthesisUtterance, voice: ?*SpeechSynthesisVoice) void {
+        self._voice = voice;
+    }
+
+    pub fn getVolume(self: *const SpeechSynthesisUtterance) f64 {
+        return self._volume;
+    }
+
+    pub fn setVolume(self: *SpeechSynthesisUtterance, value: f64) void {
+        self._volume = value;
+    }
+
+    pub fn getRate(self: *const SpeechSynthesisUtterance) f64 {
+        return self._rate;
+    }
+
+    pub fn setRate(self: *SpeechSynthesisUtterance, value: f64) void {
+        self._rate = value;
+    }
+
+    pub fn getPitch(self: *const SpeechSynthesisUtterance) f64 {
+        return self._pitch;
+    }
+
+    pub fn setPitch(self: *SpeechSynthesisUtterance, value: f64) void {
+        self._pitch = value;
     }
 
     pub const JsApi = struct {
@@ -95,6 +130,10 @@ pub const SpeechSynthesisUtterance = struct {
         pub const constructor = bridge.constructor(SpeechSynthesisUtterance.constructor, .{});
         pub const text = bridge.accessor(SpeechSynthesisUtterance.getText, SpeechSynthesisUtterance.setText, .{});
         pub const lang = bridge.accessor(SpeechSynthesisUtterance.getLang, SpeechSynthesisUtterance.setLang, .{});
+        pub const voice = bridge.accessor(SpeechSynthesisUtterance.getVoice, SpeechSynthesisUtterance.setVoice, .{});
+        pub const volume = bridge.accessor(SpeechSynthesisUtterance.getVolume, SpeechSynthesisUtterance.setVolume, .{});
+        pub const rate = bridge.accessor(SpeechSynthesisUtterance.getRate, SpeechSynthesisUtterance.setRate, .{});
+        pub const pitch = bridge.accessor(SpeechSynthesisUtterance.getPitch, SpeechSynthesisUtterance.setPitch, .{});
     };
 };
 
@@ -232,35 +271,6 @@ pub const SpeechSynthesis = struct {
         }.run, 0, .{ .name = "SpeechSynthesis.loadVoices" });
     }
 
-    /// Chrome loads macOS remote voices after the first getVoices snapshot CreepJS takes.
-    fn scheduleRemoteVoiceLoad(self: *const SpeechSynthesis, frame: *Frame) !void {
-        if (frame._speech_remote_load_scheduled) return;
-        const profile_voices = frame.loadedProfile().speechVoices();
-        var remote_count: usize = 0;
-        for (profile_voices) |spec| {
-            if (!spec.local_service) remote_count += 1;
-        }
-        if (remote_count == 0) return;
-        frame._speech_remote_load_scheduled = true;
-
-        const TaskData = struct {
-            synth: *const SpeechSynthesis,
-            frame: *Frame,
-        };
-        const data = try frame.arena.create(TaskData);
-        data.* = .{ .synth = self, .frame = frame };
-
-        // Delay past typical CreepJS voices probe (Chrome ~800ms, Koko ~2s).
-        try frame.js.scheduler.add(data, struct {
-            fn run(ctx: *anyopaque) !?u32 {
-                const d: *TaskData = @ptrCast(@alignCast(ctx));
-                loadRemoteVoices(d.frame) catch return null;
-                fireVoicesChanged(d.synth, d.frame) catch {};
-                return null;
-            }
-        }.run, 3500, .{ .name = "SpeechSynthesis.loadRemoteVoices", .low_priority = true });
-    }
-
     fn loadLocalVoices(frame: *Frame) !void {
         if (frame._speech_voices_ready) return;
 
@@ -344,6 +354,7 @@ pub const SpeechSynthesis = struct {
         const handler = self._on_voices_changed orelse return;
         var ls: js.Local.Scope = undefined;
         frame.js.localScope(&ls);
+        defer ls.deinit();
         ls.toLocal(handler).call(void, .{}) catch {};
     }
 
@@ -384,3 +395,9 @@ pub const SpeechSynthesis = struct {
         pub const @"resume" = bridge.function(SpeechSynthesis.resumeSpeaking, .{});
     };
 };
+
+const testing = @import("../../../testing/testing.zig");
+
+test "SpeechSynthesisUtterance: properties and owned text" {
+    try testing.htmlRunner("speech/utterance.html", .{});
+}

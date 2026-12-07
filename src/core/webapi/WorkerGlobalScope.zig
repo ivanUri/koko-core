@@ -183,7 +183,7 @@ pub fn realmEpoch(self: *const WorkerGlobalScope) RealmLifecycleKernel.Epoch {
 }
 
 pub fn realmSchedulingActive(self: *const WorkerGlobalScope) bool {
-    return self._realm_state == .active;
+    return self._realm_state == .active and !self._closed;
 }
 
 pub fn realmState(self: *const WorkerGlobalScope) RealmLifecycleKernel.State {
@@ -874,9 +874,10 @@ pub fn notifyPromiseRejection(self: *WorkerGlobalScope, no_handler: bool, promis
 }
 
 pub fn close(self: *WorkerGlobalScope) void {
-    // TOOD: we should also stop new tasks from being scheduled
-    self.js.scheduler.reset();
+    if (self._closed) return;
     self._closed = true;
+    self.js.scheduler.reset();
+    self.releasePendingUndelivered();
 }
 
 fn _debug_nextMessageId(self: *WorkerGlobalScope) u64 {
@@ -1395,7 +1396,7 @@ const ReceiveMessageCallback = struct {
         defer worker.endTask();
         const exec = &worker_scope.js.execution;
         if (exec.isTaskOwnerStale(self.task_owner) or
-            exec.realmState() != .active or
+            !worker_scope.realmSchedulingActive() or
             !exec.canEnterJs(.strict_active))
         {
             if (self.data) |d| d.release();

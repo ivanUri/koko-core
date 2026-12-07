@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+const utterance = new SpeechSynthesisUtterance("initial");
+const defaults = utterance.text === "initial" && utterance.lang === "" &&
+  utterance.voice === null && utterance.volume === 1 &&
+  utterance.rate === 1 && utterance.pitch === 1;
+utterance.text = ["hello", "world"].join(" ");
+utterance.lang = ["en", "US"].join("-");
+utterance.volume = 0.5;
+utterance.rate = 1.5;
+utterance.pitch = 0.75;
+utterance.voice = null;
+setTimeout(() => {
+  const passed = defaults && utterance.text === "hello world" &&
+    utterance.lang === "en-US" && utterance.volume === 0.5 &&
+    utterance.rate === 1.5 && utterance.pitch === 0.75 && utterance.voice === null;
+  document.body.id = passed ? "pass" : "fail";
+  document.body.textContent = document.body.id;
+}, 0);
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+</script>

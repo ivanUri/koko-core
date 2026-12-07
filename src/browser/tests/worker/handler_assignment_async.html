@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+const url = URL.createObjectURL(new Blob([
+  'postMessage({ sequence: 1 }); postMessage({ sequence: 2 });'
+], { type: "text/javascript" }));
+const worker = new Worker(url);
+let installing = false;
+let seen = 0;
+let failed = false;
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+function fail(reason) {
+  failed = true;
+  worker.terminate();
+  URL.revokeObjectURL(url);
+  document.body.id = "fail";
+  document.body.textContent = reason;
+}
+worker.onerror = event => fail(event.message || "worker error");
+// A queued callback must run after the handler assignment returns. Changing
+// the handler inside delivery must not recursively deliver the same message.
+setTimeout(() => {
+  installing = true;
+  worker.onmessage = ({ data }) => {
+    if (installing || seen !== 0 || data.sequence !== 1) return fail("first message reentered");
+    seen++;
+    installing = true;
+    worker.onmessage = ({ data }) => {
+      if (installing || seen !== 1 || data.sequence !== 2) return fail("second message reentered");
+      seen++;
+      worker.terminate();
+      URL.revokeObjectURL(url);
+      setTimeout(() => {
+        if (!failed && seen === 2) {
+          document.body.id = "pass";
+          document.body.textContent = "pass";
+        }
+      }, 10);
+    };
+    installing = false;
+  };
+  installing = false;
+}, 20);
+</script>

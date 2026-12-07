@@ -3,15 +3,33 @@
 <canvas id="canvas"></canvas>
 <script>
   const canvas = document.getElementById("canvas");
+  // Failed GPU context creation must not lock the canvas to a context type.
   const webgl = canvas.getContext("webgl");
   const webgl2 = canvas.getContext("webgl2");
-  const canvas2d = document.createElement("canvas").getContext("2d");
-  const offscreenWebgl = typeof OffscreenCanvas === "function"
-    ? new OffscreenCanvas(1, 1).getContext("webgl")
+  const experimental = canvas.getContext("experimental-webgl");
+  const canvas2d = canvas.getContext("2d");
+  const same2d = canvas.getContext("2d") === canvas2d;
+  const incompatible = canvas.getContext("webgl") === null;
+  const offscreen = typeof OffscreenCanvas === "function"
+    ? new OffscreenCanvas(1, 1)
     : null;
+  const offscreenWebgl = offscreen ? offscreen.getContext("webgl") : null;
+  const offscreenWebgl2 = offscreen ? offscreen.getContext("webgl2") : null;
+  const offscreen2d = offscreen ? offscreen.getContext("2d") : null;
+  const offscreenFallback = !offscreen || (
+    offscreen2d !== null &&
+    offscreen.getContext("2d") === offscreen2d &&
+    offscreen.getContext("webgl") === null
+  );
 
+  const passed = webgl === null && webgl2 === null && experimental === null &&
+    canvas2d !== null && same2d && incompatible &&
+    offscreenWebgl === null && offscreenWebgl2 === null && offscreenFallback;
   window.testing = {
-    assertOk: () => webgl === null && webgl2 === null && offscreenWebgl === null && canvas2d !== null,
-    printTimeoutState: () => console.log(`webgl=${webgl}, webgl2=${webgl2}, offscreenWebgl=${offscreenWebgl}, canvas2d=${canvas2d !== null}`),
+    assertOk: () => passed,
+    printTimeoutState: () => console.log(JSON.stringify({
+      webgl: webgl !== null, webgl2: webgl2 !== null,
+      canvas2d: canvas2d !== null, same2d, incompatible, offscreenFallback
+    })),
   };
 </script>

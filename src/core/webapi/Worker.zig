@@ -1385,9 +1385,7 @@ pub fn getOnMessage(self: *const Worker) ?js.Function.Global {
 
 pub fn setOnMessage(self: *Worker, setter: ?FunctionSetter) void {
     self._on_message = getFunctionFromSetter(setter);
-    self.flushPendingUndelivered() catch |err| {
-        log.warn(.browser, "Worker.flushPendingUndelivered", .{ .err = err });
-    };
+    // Assigning an event handler must never invoke a queued message inline.
     self.scheduleDeferredFlushUndelivered() catch |err| {
         log.warn(.browser, "Worker.scheduleDeferredFlushUndelivered", .{ .err = err });
     };
@@ -1407,6 +1405,7 @@ pub fn scheduleDeferredFlushUndelivered(self: *Worker) !void {
         .low_priority = false,
         .finalizer = DeferFlushUndeliveredCallback.cancelled,
     });
+    pumpMessageDelivery(frame);
 }
 
 const DeferFlushUndeliveredCallback = struct {
@@ -1440,10 +1439,9 @@ pub fn flushPendingUndelivered(self: *Worker) !void {
             break;
         }
         const pending = self._pending_undelivered.items[0];
-        if (try self.dispatchInboundTempNow(pending.data, pending.message_id, pending.ports)) {
-            _ = self._pending_undelivered.orderedRemove(0);
-            continue;
-        }
+        // Transfer ownership to a scheduled delivery before removing the
+        // queue entry. No JS runs here, so a handler cannot recursively
+        // mutate the pending queue or terminate the Worker during removal.
         try self.enqueueInboundTempMessage(pending.data, pending.message_id, pending.ports);
         _ = self._pending_undelivered.orderedRemove(0);
     }
@@ -1643,7 +1641,12 @@ const ReceiveMessageCallback = struct {
         defer self.deinit();
 
         const worker = self.worker;
-        if (!worker.beginTask()) return null;
+        if (!worker.beginTask()) {
+            if (self.data) |data| {
+                data.release();
+            } else |_| {}
+            return null;
+        }
         defer worker.endTask();
         const frame = worker._frame;
         const target = worker.asEventTarget();
