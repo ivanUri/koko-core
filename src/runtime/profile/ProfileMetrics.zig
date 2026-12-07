@@ -65,15 +65,15 @@ pub const Counters = struct {
     surfaces: [4]Counter = [_]Counter{.{}} ** 4,
 
     pub fn record(self: *Counters, surface: Surface, outcome: Outcome) void {
-        self.surfaces[@intFromEnum(surface)].record(outcome);
+        self.surfaces[@backingInt(surface)].record(outcome);
     }
 
     pub fn snapshot(self: *const Counters) Snapshot {
         return .{
-            .canvas = self.surfaces[@intFromEnum(Surface.canvas)].snapshot(),
-            .audio = self.surfaces[@intFromEnum(Surface.audio)].snapshot(),
-            .webgl = self.surfaces[@intFromEnum(Surface.webgl)].snapshot(),
-            .text = self.surfaces[@intFromEnum(Surface.text)].snapshot(),
+            .canvas = self.surfaces[@backingInt(Surface.canvas)].snapshot(),
+            .audio = self.surfaces[@backingInt(Surface.audio)].snapshot(),
+            .webgl = self.surfaces[@backingInt(Surface.webgl)].snapshot(),
+            .text = self.surfaces[@backingInt(Surface.text)].snapshot(),
         };
     }
 };
