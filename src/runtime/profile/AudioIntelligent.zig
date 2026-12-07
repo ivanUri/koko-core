@@ -66,11 +66,15 @@ pub fn baseline(frame: *Frame) ?Baseline {
         ProfileMetrics.recordAudio(.native);
         return null;
     }
-    const samples = profile.audio_probe_samples orelse {
+    const data = profile.probeData(.audio) orelse {
         ProfileMetrics.recordAudio(.lightweight_fallback);
         return null;
     };
-    const freq = profile.audio_probe_freq orelse {
+    const samples = data.audio_probe_samples orelse {
+        ProfileMetrics.recordAudio(.lightweight_fallback);
+        return null;
+    };
+    const freq = data.audio_probe_freq orelse {
         ProfileMetrics.recordAudio(.lightweight_fallback);
         return null;
     };
@@ -82,7 +86,7 @@ pub fn baseline(frame: *Frame) ?Baseline {
     return .{
         .samples = samples,
         .freq = freq,
-        .time_domain = profile.audio_probe_time_domain,
+        .time_domain = data.audio_probe_time_domain,
     };
 }
 
