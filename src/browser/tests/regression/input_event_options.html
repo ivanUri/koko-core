@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+const e=new InputEvent("input",{data:"x",isComposing:true});
+const explicit=new InputEvent("beforeinput",{bubbles:true,cancelable:true,composed:true});
+const input=document.createElement("input");
+input.webkitdirectory=true;
+const added=input.hasAttribute("webkitdirectory");
+input.webkitdirectory=false;
+window.testing={
+  assertOk:()=>e.data==="x" && e.isComposing && !e.bubbles && !e.cancelable && !e.composed &&
+    explicit.bubbles && explicit.cancelable && explicit.composed &&
+    added && !input.hasAttribute("webkitdirectory") && input.webkitdirectory===false,
+};
+</script>

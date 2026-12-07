@@ -95,14 +95,35 @@ export const behaviorCases = [
   ["scripts","document.scripts.length === 1 && document.scripts[0].id === 'compat-script'"],
   ["location","document.location === window.location && document.location.href === document.URL"],
 ];
+// These examples deliberately use detached DOM or local in-memory objects.
+// They measure selected semantics, not full conformance or site-specific behavior.
+export const extraBehaviorCases = [
+  ["DOMStringMap","getter","special-operation","(() => { const e=document.createElement('div'); e.setAttribute('data-user-name','Ada'); return e.dataset.userName === 'Ada' && e.dataset.missing === undefined; })()"],
+  ["DOMStringMap","setter","special-operation","(() => { const e=document.createElement('div'); e.dataset.userName='Ada'; return e.getAttribute('data-user-name') === 'Ada'; })()"],
+  ["DOMStringMap","deleter","special-operation","(() => { const e=document.createElement('div'); e.dataset.userName='Ada'; delete e.dataset.userName; return !e.hasAttribute('data-user-name'); })()"],
+  ["FormData","iterable","iterable","(() => { const f=new FormData(); f.append('a','1'); f.append('a','2'); const expected=[['a','1'],['a','2']]; const seen=[]; f.forEach((v,k,o)=>seen.push([k,v,o===f])); return JSON.stringify([...f])===JSON.stringify(expected) && JSON.stringify([...f.entries()])===JSON.stringify(expected) && [...f.keys()].join(',')==='a,a' && [...f.values()].join(',')==='1,2' && JSON.stringify(seen)===JSON.stringify([['a','1',true],['a','2',true]]); })()"],
+  ["Headers","iterable","iterable","(() => { const h=new Headers(); h.append('b','2'); h.append('a','1'); h.append('a','3'); const expected=[['a','1, 3'],['b','2']]; const seen=[]; h.forEach((v,k,o)=>seen.push([k,v,o===h])); return JSON.stringify([...h])===JSON.stringify(expected) && JSON.stringify([...h.entries()])===JSON.stringify(expected) && [...h.keys()].join(',')==='a,b' && [...h.values()].join('|')==='1, 3|2' && JSON.stringify(seen)===JSON.stringify([['a','1, 3',true],['b','2',true]]); })()"],
+  ["URLSearchParams","iterable","iterable","(() => { const p=new URLSearchParams('a=1&a=2'); const expected=[['a','1'],['a','2']]; const seen=[]; p.forEach((v,k,o)=>seen.push([k,v,o===p])); return JSON.stringify([...p])===JSON.stringify(expected) && JSON.stringify([...p.entries()])===JSON.stringify(expected) && [...p.keys()].join(',')==='a,a' && [...p.values()].join(',')==='1,2' && JSON.stringify(seen)===JSON.stringify([['a','1',true],['a','2',true]]); })()"],
+  ["NodeList","iterable","iterable","(() => { const e=document.createElement('div'); e.innerHTML='<b></b><i></i>'; const n=e.querySelectorAll('*'); const tags=a=>Array.from(a,x=>x.tagName).join(','); const seen=[]; n.forEach((v,k,o)=>seen.push([k,v.tagName,o===n])); return tags(n)==='B,I' && tags(n.values())==='B,I' && [...n.keys()].join(',')==='0,1' && JSON.stringify([...n.entries()].map(([k,v])=>[k,v.tagName]))===JSON.stringify([[0,'B'],[1,'I']]) && JSON.stringify(seen)===JSON.stringify([[0,'B',true],[1,'I',true]]); })()"],
+  ["ReadableStream","async-iterable","async-iterable","(async () => { const s=new ReadableStream({start(c){c.enqueue(1);c.enqueue(2);c.close();}}); const seen=[]; for await (const v of s) seen.push(v); return seen.join(',')==='1,2' && s.locked===false; })()"],
+  ["HTMLInputElement","webkitdirectory","attribute","(() => { const e=document.createElement('input'); e.webkitdirectory=true; const a=e.hasAttribute('webkitdirectory'); e.webkitdirectory=false; return a && !e.hasAttribute('webkitdirectory') && e.webkitdirectory===false; })()"],
+  ["InputEvent","isComposing","attribute","(() => { const e=new InputEvent('input',{isComposing:true,data:'x'}); return e.isComposing && e.data==='x' && !e.bubbles && !e.cancelable && !e.composed; })()"],
+  ["HTMLInputElement","constructor","constructor","(() => { try { new HTMLInputElement(); return false; } catch(e) { return e instanceof TypeError; } })()"],
+];
 export async function collectBehavior(evaluate) {
   const ready=await evaluate("document.title === 'Koko compatibility fixture' && !!document.getElementById('compat-form')");
   if(ready!==true) throw new Error("Behavior fixture not loaded");
   const rows=[];
-  for(const [name,expression] of behaviorCases){
-    const result=await evaluate("(() => { try { return { status: ("+expression+") === true ? 'PASS' : 'FAIL' }; } catch(e) { return {status:'FAIL',error:String(e).slice(0,250)}; } })()");
-    if(!["PASS","FAIL"].includes(result?.status)) throw new Error("Invalid behavior result: "+name);
-    rows.push({owner:"Document",name,caseId:"document-fixture/"+name,...result});
+  const cases=[...behaviorCases.map(([name,expression])=>["Document",name,"attribute",expression]),...extraBehaviorCases];
+  for(const [owner,name,kind,expression] of cases){
+    let result;
+    try {
+      result=await evaluate("(async () => { try { return { status: (await ("+expression+")) === true ? 'PASS' : 'FAIL' }; } catch(e) { return {status:'FAIL',error:String(e).slice(0,250)}; } })()");
+      if(!["PASS","FAIL"].includes(result?.status)) throw new Error("Invalid behavior result");
+    } catch(error) {
+      result={status:"HARNESS_ERROR",error:String(error).slice(0,250)};
+    }
+    rows.push({owner,name,kind,caseId:owner==="Document"?"document-fixture/"+name:"local-fixture/"+owner+"/"+name,...result});
   }
   return rows;
 }
@@ -115,7 +136,7 @@ export function compareMembers(plan, chromium, koko, source, referenceBehavior=[
   }
   const ref=index(chromium,"Chromium"), actual=index(koko,"Koko");
   const sourceById=new Map(source.apis.map(a=>[a.id,a]));
-  const key=x=>x.owner+"."+x.name;
+  const key=x=>x.owner+"."+x.name+"."+(x.kind??"attribute");
   const rb=new Map(referenceBehavior.map(x=>[key(x),x])), ab=new Map(actualBehavior.map(x=>[key(x),x]));
   const placement=x=>x.live??x.declared;
   const entries=plan.map(p=>{
@@ -133,9 +154,9 @@ export function compareMembers(plan, chromium, koko, source, referenceBehavior=[
         Boolean(c.declared)!==Boolean(k.declared) || Boolean(c.live)!==Boolean(k.live)
         ? "PRESENT_DESCRIPTOR_DIFFERENCE":"PRESENT_MATCH";
     }
-    const behavior=rb.has(key(p)) && ab.has(key(p)) && p.kind==="attribute" ? {
+    const behavior=rb.has(key(p)) && ab.has(key(p)) ? {
       reference:rb.get(key(p)),koko:ab.get(key(p)),
-      verdict:rb.get(key(p)).status!=="PASS"?"INCONCLUSIVE":ab.get(key(p)).status==="PASS"?"CASE_PASS":"CASE_FAIL",
+      verdict:rb.get(key(p)).status!=="PASS"||!["PASS","FAIL"].includes(ab.get(key(p)).status)?"INCONCLUSIVE":ab.get(key(p)).status==="PASS"?"CASE_PASS":"CASE_FAIL",
     }:null;
     return {...p,sourceStatus:s.status,sourcePlacementCandidate:s.evidence?.placementCandidate??null,chromium:c,koko:k,verdict,behavior,
       sourceMissingRuntimePresent:s.presence===false&&k.state==="PRESENT"};
@@ -147,6 +168,6 @@ export function compareMembers(plan, chromium, koko, source, referenceBehavior=[
   return {requested:entries.length,comparable:comparable.length,present,
     chromiumRelativePresencePct:comparable.length?Number((100*present/comparable.length).toFixed(2)):null,
     byVerdict,sourceMissingRuntimePresent:entries.filter(e=>e.sourceMissingRuntimePresent).map(e=>e.id),
-    behaviorCasesPassed:entries.filter(e=>e.behavior?.verdict==="CASE_PASS").length,
-    behaviorCasesFailed:entries.filter(e=>e.behavior?.verdict==="CASE_FAIL").length,entries};
+    behaviorCasesPassed:new Set(entries.filter(e=>e.behavior?.verdict==="CASE_PASS").map(e=>key(e))).size,
+    behaviorCasesFailed:new Set(entries.filter(e=>e.behavior?.verdict==="CASE_FAIL").map(e=>key(e))).size,entries};
 }

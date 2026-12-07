@@ -72,10 +72,12 @@ fn initWithTrusted(arena: Allocator, typ: String, _opts: ?Options, trusted: bool
     Event.populatePrototypes(event, opts, trusted);
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event
-    const rootevt = event._proto._proto;
-    rootevt._bubbles = true;
-    rootevt._cancelable = typ.eql(comptime .wrap("beforeinput"));
-    rootevt._composed = true;
+    if (trusted) {
+        const rootevt = event._proto._proto;
+        rootevt._bubbles = true;
+        rootevt._cancelable = typ.eql(comptime .wrap("beforeinput"));
+        rootevt._composed = true;
+    }
 
     return event;
 }
@@ -110,3 +112,7 @@ pub const JsApi = struct {
     pub const inputType = bridge.accessor(InputEvent.getInputType, null, .{});
     pub const isComposing = bridge.accessor(InputEvent.getIsComposing, null, .{});
 };
+
+test "InputEvent: constructor options and input directory reflection" {
+    try @import("../../../testing/testing.zig").htmlRunner("regression/input_event_options.html", .{});
+}

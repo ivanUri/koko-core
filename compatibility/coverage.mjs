@@ -81,8 +81,8 @@ try {
       metrics, memberMetrics, descriptorDifferenceCount:differences.differences.length,
       limitations:["Own globals and selected named member descriptors in a fresh loopback HTTP Window; not general WebIDL conformance.",
       "Member presence includes observed Document/Window instance and inherited placements; descriptor differences do not prove incorrect behavior.",
-      "Constructor, special operation, iterable and other composite probes are unsupported; overload entries share descriptor evidence.",
-      "Only seven explicit Document fixture cases are behavioral evidence; a passing case is not full API verification.",
+      "Descriptor probes for constructors and composite bindings remain unsupported; selected semantic cases are reported separately. Overloads share descriptor evidence.",
+      "Explicit local fixture cases cover selected Document, iterable, special-operation, input and constructor behavior; a passing case is not full API verification.",
       "Chromium is a comparison oracle, not the specification; secure-context and feature flags may differ.",
       "Source inventory describes the checkout; an externally supplied binary may not match that source."]};
     await writeJson(join(output,"report.json"),report);
@@ -99,7 +99,7 @@ try {
       "", "Chromium-relative member presence: "+(memberMetrics.chromiumRelativePresencePct??"N/A")+"% ("+memberMetrics.present+"/"+memberMetrics.comparable+")",
       "", "## Source missing but runtime present", ...memberEntries.filter(e=>e.sourceMissingRuntimePresent).map(e=>"- "+e.owner+"."+e.name+" — "+e.verdict),
       "", "## Members missing relative to Chromium", ...memberEntries.filter(e=>e.verdict==="MISSING_IN_KOKO").map(e=>"- "+e.owner+"."+e.name),
-      "", "## Document fixture behavior", ...memberEntries.filter(e=>e.behavior).map(e=>"- "+e.owner+"."+e.name+" — "+e.behavior.verdict),
+      "", "## Local fixture behavior", ...memberEntries.filter(e=>e.behavior).map(e=>"- "+e.owner+"."+e.name+" — "+e.behavior.verdict),
       "", "Full descriptor evidence: members.json.",
       "", "## Limitations", ...report.limitations.map(x=>"- "+x)].join("\n"));
     console.log("[coverage] Runtime global and member surface: "+join(output,"report.md"));

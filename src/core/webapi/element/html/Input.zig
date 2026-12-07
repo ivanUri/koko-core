@@ -1494,6 +1494,7 @@ pub const JsApi = struct {
     };
 
     pub const dirName = bridge.accessor(DirNameReflection.get, DirNameReflection.set, .{});
+    pub const webkitdirectory = bridge.accessor(AttributeReflection.Boolean(Input, "webkitdirectory").get, AttributeReflection.Boolean(Input, "webkitdirectory").set, .{});
 
     /// Handles [LegacyNullToEmptyString]: null → "" per HTML spec.
     fn setValueFromJS(self: *Input, js_value: js.Value, frame: *Frame) !void {

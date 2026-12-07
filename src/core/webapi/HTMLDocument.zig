@@ -58,28 +58,11 @@ fn isHtmlElementWithLocalName(el: *Element, local: []const u8) bool {
 }
 
 pub fn getHead(self: *HTMLDocument) ?*Element {
-    const doc_el = self._proto.getDocumentElement() orelse return null;
-    var child = doc_el.asNode().firstChild();
-    while (child) |node| {
-        if (node.is(Element)) |el| {
-            if (isHtmlElementWithLocalName(el, "head")) return el;
-        }
-        child = node.nextSibling();
-    }
-    return null;
+    return self._proto.getHead();
 }
 
 pub fn getBody(self: *HTMLDocument) ?*Element {
-    const document_element = self._proto.getDocumentElement() orelse return null;
-    if (findBodyForDoc(document_element)) |body| return body;
-
-    // Turnstile / challenge widgets often run inline scripts before the parser
-    // inserts an explicit <body>. Chrome exposes a live body element once
-    // <html> exists; synthesize one so `document.body.appendChild` does not throw.
-    const frame = self._proto._frame orelse return null;
-    const body_node = frame.createElementNS(.html, "body", null) catch return null;
-    _ = document_element.asNode().appendChild(body_node, frame) catch return null;
-    return body_node.is(Element);
+    return self._proto.getBody();
 }
 
 pub fn setBody(self: *HTMLDocument, html: []const u8, frame: *Frame) !void {
@@ -352,20 +335,13 @@ pub const JsApi = struct {
     }
 
     pub const dir = bridge.accessor(HTMLDocument.getDir, HTMLDocument.setDir, .{});
-    pub const head = bridge.accessor(HTMLDocument.getHead, null, .{});
-    pub const body = bridge.accessor(HTMLDocument.getBody, HTMLDocument.setBody, .{ .dom_exception = true });
     pub const lang = bridge.accessor(HTMLDocument.getLang, HTMLDocument.setLang, .{});
     // `title` is defined on Document so SVG/XML documents see it too.
-    pub const images = bridge.accessor(HTMLDocument.getImages, null, .{});
-    pub const scripts = bridge.accessor(HTMLDocument.getScripts, null, .{});
-    pub const links = bridge.accessor(HTMLDocument.getLinks, null, .{});
     pub const anchors = bridge.accessor(HTMLDocument.getAnchors, null, .{});
-    pub const forms = bridge.accessor(HTMLDocument.getForms, null, .{});
     pub const embeds = bridge.accessor(HTMLDocument.getEmbeds, null, .{});
     pub const applets = bridge.accessor(HTMLDocument.getApplets, null, .{});
     pub const plugins = bridge.accessor(HTMLDocument.getEmbeds, null, .{});
     // currentScript is on Document (HTML IDL) — see Document.JsApi.currentScript.
-    pub const location = bridge.accessor(HTMLDocument.getLocation, HTMLDocument.setLocation, .{});
     pub const all = bridge.accessor(HTMLDocument.getAll, null, .{});
     // `cookie` is defined on Document (HTML spec).
     pub const doctype = bridge.accessor(HTMLDocument.getDocType, null, .{});

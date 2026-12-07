@@ -84,3 +84,17 @@ test("static subclass placement is evidence only, not source coverage inflation"
   assert.equal(member.evidence.placementCandidate.owner,"HTMLDocument");
   assert.equal(member.evidence.reviewAction,"VERIFY_RUNTIME_PLACEMENT");
 });
+
+test("composite behavior cases remain separate from descriptor presence and harness failures",()=>{
+  const p=[{id:"iter",owner:"FormData",name:"iterable",kind:"iterable",supported:false}];
+  const rows=[{id:"iter",state:"UNSUPPORTED_PROBE"}];
+  const source={apis:[{id:"iter",status:"PARTIAL",presence:true}]};
+  const pass={owner:"FormData",name:"iterable",kind:"iterable",status:"PASS"};
+  const report=compareMembers(p,rows,rows,source,[pass],[pass]);
+  assert.equal(report.entries[0].verdict,"UNSUPPORTED_PROBE");
+  assert.equal(report.entries[0].behavior.verdict,"CASE_PASS");
+  assert.equal(report.entries[0].sourceStatus,"PARTIAL");
+  const error=compareMembers(p,rows,rows,source,[pass],[{...pass,status:"HARNESS_ERROR"}]);
+  assert.equal(error.entries[0].behavior.verdict,"INCONCLUSIVE");
+  assert.equal(error.behaviorCasesFailed,0);
+});

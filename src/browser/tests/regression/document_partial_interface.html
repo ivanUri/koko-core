@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Document interface</title>
+<body><form></form><img><a href="#test">link</a>
+<script>
+const members=["body","head","forms","images","links","scripts","location"];
+const descriptors=members.every(name=>Object.getOwnPropertyDescriptor(Document.prototype,name)?.get);
+const xml=document.implementation.createDocument(null,"root",null);
+const old=document.body;
+const replacement=document.createElement("body");
+let correct=false;
+let rejected=false;
+try {
+  document.body=replacement;
+  correct=document.body===replacement;
+  document.body=old;
+  try { document.body=document.createElement("div"); } catch(e) { rejected=true; }
+} catch(e) { console.log(String(e)); }
+window.testing={
+  assertOk:()=>descriptors && xml.body===null && xml.head===null &&
+    xml.forms.length===0 && xml.location===null && correct && rejected && document.body===old,
+  printTimeoutState:()=>console.log(JSON.stringify({descriptors,correct,rejected})),
+};
+</script>

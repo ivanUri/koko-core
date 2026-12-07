@@ -1420,6 +1420,78 @@ const ReadyState = enum {
     complete,
 };
 
+// HTML's partial Document interface is exposed on Document.prototype,
+// including for XML documents. These accessors must not mutate the tree.
+fn htmlDocumentChild(self: *Document, first: []const u8, second: ?[]const u8) ?*Element {
+    const root = self.getDocumentElement() orelse return null;
+    if (root._namespace != .html or !std.mem.eql(u8, root.getLocalName(), "html")) return null;
+    var child = root.asNode().firstChild();
+    while (child) |node| {
+        if (node.is(Element)) |element| {
+            if (element._namespace == .html) {
+                const name = element.getLocalName();
+                if (std.mem.eql(u8, name, first)) return element;
+                if (second) |other| {
+                    if (std.mem.eql(u8, name, other)) return element;
+                }
+            }
+        }
+        child = node.nextSibling();
+    }
+    return null;
+}
+
+pub fn getHead(self: *Document) ?*Element {
+    return self.htmlDocumentChild("head", null);
+}
+
+pub fn getBody(self: *Document) ?*Element {
+    return self.htmlDocumentChild("body", "frameset");
+}
+
+pub fn setBody(self: *Document, value: ?*Element, frame: *Frame) !void {
+    const body = value orelse return error.HierarchyError;
+    const name = body.getLocalName();
+    if (body._namespace != .html or
+        (!std.mem.eql(u8, name, "body") and !std.mem.eql(u8, name, "frameset")))
+        return error.HierarchyError;
+    const root = self.getDocumentElement() orelse return error.HierarchyError;
+    if (root._namespace != .html or !std.mem.eql(u8, root.getLocalName(), "html")) return error.HierarchyError;
+    const owner = self._frame orelse frame;
+    if (self.getBody()) |old| {
+        if (old == body) return;
+        _ = try root.asNode().replaceChild(body.asNode(), old.asNode(), owner);
+    } else {
+        _ = try root.asNode().appendChild(body.asNode(), owner);
+    }
+}
+
+pub fn getImages(self: *Document, frame: *Frame) !collections.NodeLive(.tag_name_ns) {
+    return self.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "img", frame);
+}
+
+pub fn getScripts(self: *Document, frame: *Frame) !collections.NodeLive(.tag_name_ns) {
+    return self.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "script", frame);
+}
+
+pub fn getForms(self: *Document, frame: *Frame) !collections.NodeLive(.tag_name_ns) {
+    return self.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "form", frame);
+}
+
+pub fn getLinks(self: *Document, frame: *Frame) !collections.NodeLive(.links) {
+    return collections.NodeLive(.links).init(self.asNode(), {}, frame);
+}
+
+pub fn getLocation(self: *const Document) ?*Location {
+    const owner = self._frame orelse return null;
+    return owner.window._location;
+}
+
+pub fn setLocation(self: *Document, url: [:0]const u8, frame: *Frame) !void {
+    const owner = self._frame orelse return;
+    return owner.scheduleNavigation(url, .{ .reason = .script, .kind = .{ .push = null } }, .{ .script = frame });
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Document);
 
@@ -1443,6 +1515,13 @@ pub const JsApi = struct {
     pub const URL = bridge.accessor(Document.getURL, null, .{});
     pub const documentURI = bridge.accessor(Document.getURL, null, .{});
     pub const documentElement = bridge.accessor(Document.getDocumentElement, null, .{});
+    pub const head = bridge.accessor(Document.getHead, null, .{});
+    pub const body = bridge.accessor(Document.getBody, Document.setBody, .{ .dom_exception = true });
+    pub const images = bridge.accessor(Document.getImages, null, .{});
+    pub const scripts = bridge.accessor(Document.getScripts, null, .{});
+    pub const forms = bridge.accessor(Document.getForms, null, .{});
+    pub const links = bridge.accessor(Document.getLinks, null, .{});
+    pub const location = bridge.accessor(Document.getLocation, Document.setLocation, .{});
     pub const scrollingElement = bridge.accessor(Document.getDocumentElement, null, .{});
     pub const children = bridge.accessor(Document.getChildren, null, .{ .cache = .{ .private = "children" } });
     pub const readyState = bridge.accessor(Document.getReadyState, null, .{});
@@ -1540,4 +1619,8 @@ pub const JsApi = struct {
 const testing = @import("../../testing/testing.zig");
 test "WebApi: Document" {
     try testing.htmlRunner("document", .{});
+}
+
+test "Document: HTML partial interface and body replacement" {
+    try @import("../../testing/testing.zig").htmlRunner("regression/document_partial_interface.html", .{});
 }
