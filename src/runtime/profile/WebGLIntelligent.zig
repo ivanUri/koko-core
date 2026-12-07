@@ -19,7 +19,11 @@ pub fn baseline(frame: *Frame) ?Baseline {
         ProfileMetrics.recordWebGL(.native);
         return null;
     }
-    const pixels = profile.webgl_probe_pixels orelse {
+    const data = profile.probeData(.webgl) orelse {
+        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        return null;
+    };
+    const pixels = data.webgl_probe_pixels orelse {
         ProfileMetrics.recordWebGL(.lightweight_fallback);
         return null;
     };
@@ -29,12 +33,12 @@ pub fn baseline(frame: *Frame) ?Baseline {
     }
     ProfileMetrics.recordWebGL(.captured_profile);
     return .{
-        .read_width = profile.webgl_probe_read_width,
-        .read_height = profile.webgl_probe_read_height,
+        .read_width = data.webgl_probe_read_width,
+        .read_height = data.webgl_probe_read_height,
         .pixels = pixels,
-        .pixels2 = profile.webgl_probe_pixels2 orelse &.{},
-        .data_uri = profile.webgl_probe_data_uri,
-        .data_uri2 = profile.webgl_probe_data_uri2,
+        .pixels2 = data.webgl_probe_pixels2 orelse &.{},
+        .data_uri = data.webgl_probe_data_uri,
+        .data_uri2 = data.webgl_probe_data_uri2,
     };
 }
 
@@ -65,7 +69,11 @@ pub fn parameterValue(frame: *Frame, pname: u32) ?WebGLParameters.Value {
         ProfileMetrics.recordWebGL(.native);
         return null;
     }
-    const value = WebGLParameters.get(&profile.webgl_probe_parameters, pname);
+    const data = profile.probeData(.webgl) orelse {
+        ProfileMetrics.recordWebGL(.lightweight_fallback);
+        return null;
+    };
+    const value = WebGLParameters.get(&data.webgl_probe_parameters, pname);
     ProfileMetrics.recordWebGL(if (value != null) .captured_profile else .lightweight_fallback);
     return value;
 }
