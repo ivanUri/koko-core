@@ -63,26 +63,26 @@ pub const Baseline = struct {
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
     if (profile.mode != .antidetect) {
-        ProfileMetrics.recordAudio(.native);
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .bypassed);
         return null;
     }
     const data = profile.probeData(.audio) orelse {
-        ProfileMetrics.recordAudio(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
         return null;
     };
     const samples = data.audio_probe_samples orelse {
-        ProfileMetrics.recordAudio(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
         return null;
     };
     const freq = data.audio_probe_freq orelse {
-        ProfileMetrics.recordAudio(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
         return null;
     };
     if (samples.len == 0 or freq.len == 0) {
-        ProfileMetrics.recordAudio(.lightweight_fallback);
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
         return null;
     }
-    ProfileMetrics.recordAudio(.captured_profile);
+    ProfileMetrics.record(&frame._session.profile_metrics, .audio, .hit);
     return .{
         .samples = samples,
         .freq = freq,
