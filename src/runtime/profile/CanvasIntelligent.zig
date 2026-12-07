@@ -2,6 +2,7 @@ const std = @import("std");
 
 const Frame = @import("../../core/browser/Frame.zig");
 const NativeCanvas = @import("NativeCanvas.zig");
+const ProfileMetrics = @import("ProfileMetrics.zig");
 
 pub const ProbeId = enum {
     none,
@@ -110,14 +111,16 @@ fn fontFamilyMatchesArial(family: []const u8) bool {
 
 pub fn baselineDataUrl(frame: *Frame, probe: ProbeId) ?[]const u8 {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    return profile.canvas_probe_data_url_for(probe);
+    const value = if (profile.mode == .antidetect) if (profile.probeData(.canvas)) |data| data.canvas_probe_data_url_for(probe) else null else null;
+    ProfileMetrics.record(&frame._session.profile_metrics, .canvas, if (value != null) .hit else if (profile.mode == .antidetect) .miss else .bypassed);
+    return value;
 }
 
 pub fn baselineImageData(frame: *Frame, probe: ProbeId) ?[]const u8 {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    return profile.canvas_image_data_for(probe);
+    const value = if (profile.mode == .antidetect) if (profile.probeData(.canvas)) |data| data.canvas_image_data_for(probe) else null else null;
+    ProfileMetrics.record(&frame._session.profile_metrics, .canvas, if (value != null) .hit else if (profile.mode == .antidetect) .miss else .bypassed);
+    return value;
 }
 
 pub fn consumeCanvas75DataUrl(state: *ProbeState, frame: *Frame, desynchronized: bool) ?[]const u8 {

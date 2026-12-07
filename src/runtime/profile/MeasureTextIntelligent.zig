@@ -1,5 +1,6 @@
 const std = @import("std");
 const Frame = @import("../../core/browser/Frame.zig");
+const ProfileMetrics = @import("ProfileMetrics.zig");
 
 pub const Entry = struct {
     family: []const u8,
@@ -16,24 +17,42 @@ pub const Entry = struct {
 
 pub fn lookup(frame: *Frame, font: []const u8, text: []const u8) ?Entry {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    const table = profile.measure_text_baseline;
-    if (table.len == 0) return null;
+    if (profile.mode != .antidetect) {
+        ProfileMetrics.record(&frame._session.profile_metrics, .text, .bypassed);
+        return null;
+    }
+    const data = profile.probeData(.text) orelse {
+        ProfileMetrics.record(&frame._session.profile_metrics, .text, .miss);
+        return null;
+    };
+    const table = data.measure_text_baseline;
+    if (table.len == 0) {
+        ProfileMetrics.record(&frame._session.profile_metrics, .text, .miss);
+        return null;
+    }
 
     for (table) |entry| {
         if (!std.mem.eql(u8, entry.text, text)) continue;
         if (std.mem.eql(u8, entry.family, "creep-css-font")) {
-            if (normalizedStartsWith(font, "10px")) return entry;
+            if (normalizedStartsWith(font, "10px")) {
+                ProfileMetrics.record(&frame._session.profile_metrics, .text, .hit);
+                return entry;
+            }
             continue;
         }
         if (entry.font) |stored| {
-            if (normalizedEql(stored, font)) return entry;
+            if (normalizedEql(stored, font)) {
+                ProfileMetrics.record(&frame._session.profile_metrics, .text, .hit);
+                return entry;
+            }
             continue;
         }
         const family = extractPrimaryFamily(font) orelse continue;
         if (!std.ascii.eqlIgnoreCase(entry.family, family)) continue;
+        ProfileMetrics.record(&frame._session.profile_metrics, .text, .hit);
         return entry;
     }
+    ProfileMetrics.record(&frame._session.profile_metrics, .text, .miss);
     return null;
 }
 

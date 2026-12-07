@@ -1,6 +1,7 @@
 const std = @import("std");
 
 const Frame = @import("../../core/browser/Frame.zig");
+const ProfileMetrics = @import("ProfileMetrics.zig");
 
 /// Shape of the optional captured OfflineAudioContext profile graph.
 pub const ProbeState = struct {
@@ -61,14 +62,31 @@ pub const Baseline = struct {
 
 pub fn baseline(frame: *Frame) ?Baseline {
     const profile = frame.loadedProfile();
-    if (profile.mode != .antidetect) return null;
-    const samples = profile.audio_probe_samples orelse return null;
-    const freq = profile.audio_probe_freq orelse return null;
-    if (samples.len == 0 or freq.len == 0) return null;
+    if (profile.mode != .antidetect) {
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .bypassed);
+        return null;
+    }
+    const data = profile.probeData(.audio) orelse {
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
+        return null;
+    };
+    const samples = data.audio_probe_samples orelse {
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
+        return null;
+    };
+    const freq = data.audio_probe_freq orelse {
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
+        return null;
+    };
+    if (samples.len == 0 or freq.len == 0) {
+        ProfileMetrics.record(&frame._session.profile_metrics, .audio, .miss);
+        return null;
+    }
+    ProfileMetrics.record(&frame._session.profile_metrics, .audio, .hit);
     return .{
         .samples = samples,
         .freq = freq,
-        .time_domain = profile.audio_probe_time_domain,
+        .time_domain = data.audio_probe_time_domain,
     };
 }
 

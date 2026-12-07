@@ -1,4 +1,5 @@
 const std = @import("std");
+const builtin = @import("builtin");
 const runtime_io = @import("../../support/io.zig");
 const ProfilePaths = @import("ProfilePaths.zig");
 const FingerprintStore = @import("FingerprintStore.zig");
@@ -20,9 +21,14 @@ pub const ProfileEntry = struct {
     profile_dir: []const u8,
 };
 
+/// Select a bundled default that matches the host ABI. The captured macOS
+/// Apple-Silicon persona must never be applied to Linux, Windows or Intel Macs.
 pub fn defaultFingerprintForName(name: []const u8) []const u8 {
-    if (std.mem.eql(u8, name, ProfilePaths.default_profile_name)) return "koko";
-    return name;
+    if (!std.mem.eql(u8, name, ProfilePaths.default_profile_name)) return name;
+    if (builtin.target.os.tag == .macos and builtin.target.cpu.arch == .aarch64) {
+        return "chrome-macos-native";
+    }
+    return "koko";
 }
 
 pub fn localStatePath(user_data_dir: []const u8, buf: []u8) ?[]const u8 {
@@ -349,11 +355,19 @@ pub fn freeProfileEntries(allocator: Allocator, entries: []ProfileEntry) void {
 
 pub fn ensureFirstRun(allocator: Allocator, user_data_dir: []const u8) !void {
     try std.Io.Dir.cwd().createDirPath(runtime_io.get(), user_data_dir);
-    if (!try fingerprintExists("koko")) return;
+    const default_fingerprint = defaultFingerprintForName(ProfilePaths.default_profile_name);
+    // A source checkout may omit optional browser bundles. Keep first-run
+    // usable by falling back to Koko's built-in baseline in that case.
+    const selected_fingerprint = if (try fingerprintExists(default_fingerprint))
+        default_fingerprint
+    else if (try fingerprintExists("koko"))
+        "koko"
+    else
+        return;
 
     var default_paths = try ProfilePaths.ProfilePaths.init(allocator, user_data_dir, ProfilePaths.default_profile_name, null);
     defer default_paths.deinit();
-    try default_paths.ensureProfileReadyWithFingerprint("koko");
+    try default_paths.ensureProfileReadyWithFingerprint(selected_fingerprint);
 
     var state = try syncLocalState(allocator, user_data_dir);
     defer freeLocalState(allocator, &state);
@@ -377,7 +391,11 @@ fn writePreferences(path: []const u8, prefs: ProfilePaths.Preferences) !void {
 
 const testing = @import("../../testing/testing.zig");
 
-test "ProfileManager: default fingerprint mapping" {
-    try testing.expectEqualStrings("koko", defaultFingerprintForName("Default"));
+test "ProfileManager: default fingerprint mapping follows host ABI" {
+    if (builtin.target.os.tag == .macos and builtin.target.cpu.arch == .aarch64) {
+        try testing.expectEqualStrings("chrome-macos-native", defaultFingerprintForName("Default"));
+    } else {
+        try testing.expectEqualStrings("koko", defaultFingerprintForName("Default"));
+    }
     try testing.expectEqualStrings("chrome-macos-sonoma", defaultFingerprintForName("chrome-macos-sonoma"));
 }

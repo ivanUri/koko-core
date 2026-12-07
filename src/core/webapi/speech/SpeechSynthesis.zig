@@ -187,7 +187,7 @@ pub const SpeechSynthesis = struct {
 
     pub fn getVoices(self: *const SpeechSynthesis, frame: *Frame) ![]*SpeechSynthesisVoice {
         if (!frame._speech_voices_ready) {
-            if (frame.loadedProfile().speech_voices.len > 0) {
+            if (frame.loadedProfile().speechVoices().len > 0) {
                 try loadLocalVoices(frame);
                 try loadRemoteVoices(frame);
             } else {
@@ -235,7 +235,7 @@ pub const SpeechSynthesis = struct {
     /// Chrome loads macOS remote voices after the first getVoices snapshot CreepJS takes.
     fn scheduleRemoteVoiceLoad(self: *const SpeechSynthesis, frame: *Frame) !void {
         if (frame._speech_remote_load_scheduled) return;
-        const profile_voices = frame.loadedProfile().speech_voices;
+        const profile_voices = frame.loadedProfile().speechVoices();
         var remote_count: usize = 0;
         for (profile_voices) |spec| {
             if (!spec.local_service) remote_count += 1;
@@ -264,7 +264,7 @@ pub const SpeechSynthesis = struct {
     fn loadLocalVoices(frame: *Frame) !void {
         if (frame._speech_voices_ready) return;
 
-        const profile_voices = frame.loadedProfile().speech_voices;
+        const profile_voices = frame.loadedProfile().speechVoices();
         var local_count: usize = 0;
         for (profile_voices) |spec| {
             if (spec.local_service) local_count += 1;
@@ -289,7 +289,7 @@ pub const SpeechSynthesis = struct {
 
     fn loadRemoteVoices(frame: *Frame) !void {
         if (frame._speech_remote_ready) return;
-        const profile_voices = frame.loadedProfile().speech_voices;
+        const profile_voices = frame.loadedProfile().speechVoices();
 
         var remote_count: usize = 0;
         for (profile_voices) |spec| {

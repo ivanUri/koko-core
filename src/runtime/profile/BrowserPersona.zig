@@ -175,7 +175,7 @@ pub const BrowserPersona = struct {
         if (!std.mem.eql(u8, self.version.full, self.identity.ua_full_version))
             return error.PersonaVersionMismatch;
         switch (self.identity.persona_id) {
-            .macos_catalina_intel, .macos_sonoma_intel => {
+            .macos_catalina_intel, .macos_sonoma_intel, .macos_arm64 => {
                 if (!std.mem.eql(u8, self.identity.navigator_platform, "MacIntel"))
                     return error.PersonaOsPlatformMismatch;
             },
