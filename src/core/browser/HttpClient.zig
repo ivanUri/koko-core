@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const RuntimeBudget = @import("../../runtime/RuntimeBudget.zig");
 const assert = @import("../../support/assert.zig").assert;
 const builtin = @import("builtin");
 
@@ -1307,7 +1308,7 @@ pub fn syncRequest(self: *Client, allocator: Allocator, params: RequestParams) !
             }
         }
 
-        const status = self.tick(200) catch |err| {
+        const status = self.tick(RuntimeBudget.network_poll_ms) catch |err| {
             // tick can fail before this request receives a terminal callback.
             // The transfer must not retain the address of stack-owned sync_ctx
             // after syncRequest returns. Use the same targeted abort path as
@@ -1878,7 +1879,7 @@ pub fn pumpDeferredDocumentParse(self: *Client, session: *Session) void {
     if (frame._document_parse_active) return;
 
     var slices: u8 = 0;
-    while (slices < 48) : (slices += 1) {
+    while (slices < RuntimeBudget.http_scheduler_slices) : (slices += 1) {
         if (frame._document_parse_active) break;
         if (!frame.canRunOwnedScheduler()) {
             frame.cancelOwnedSchedulerWork();
@@ -1909,7 +1910,7 @@ pub fn pumpCdpMacrotasks(self: *Client, session: *Session) void {
     }
 
     var slices: u8 = 0;
-    while (slices < 48) : (slices += 1) {
+    while (slices < RuntimeBudget.http_scheduler_slices) : (slices += 1) {
         if (!frame.canRunOwnedScheduler()) break;
         env.runMicrotasks(.macrotask_loop);
         if (!frame.js.scheduler.hasReadyTasks()) break;

@@ -28,7 +28,6 @@ const Animation = @import("../webapi/animation/Animation.zig");
 const DOMStringMap = @import("../webapi/element/DOMStringMap.zig");
 const CSSStyleProperties = @import("../webapi/css/CSSStyleProperties.zig");
 const TypedOM = @import("../webapi/css/TypedOM.zig");
-const ClientRectsIntelligent = @import("../../runtime/profile/ClientRectsIntelligent.zig");
 const TextMetrics = @import("../webapi/canvas/TextMetrics.zig");
 const testing = @import("../../testing/testing.zig");
 
@@ -2619,10 +2618,6 @@ fn readClientGeometryForVisible(self: *Element, frame: *Frame) GeometryEngine.Sa
 // Existing compatibility path, deliberately unchanged. The source tag lets
 // inspection callers distinguish estimates from a projected layout box.
 fn legacyClientRect(self: *Element, frame: *Frame) DOMRect {
-    if (ClientRectsIntelligent.lookup(self, frame)) |golden| {
-        return golden;
-    }
-
     const pos_kind = layoutPositionKind(self, frame);
     if (pos_kind == .absolute or pos_kind == .fixed) {
         return self.getPositionedBoundingClientRect(frame);

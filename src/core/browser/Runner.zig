@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const RuntimeBudget = @import("../../runtime/RuntimeBudget.zig");
 const Timer = @import("../../support/timer.zig");
 const builtin = @import("builtin");
 
@@ -198,7 +199,7 @@ pub fn pumpFor(self: *Runner, ms: u32) !void {
         if (self.session.browser.isHostTerminationRequested()) return;
         const elapsed: u32 = @intCast(timer.read() / std.time.ns_per_ms);
         if (elapsed >= ms) return;
-        const result = self._tick(false, .{ .ms = @min(ms - elapsed, 50), .until = .done, .bounded_observation = true }) catch |err| {
+        const result = self._tick(false, .{ .ms = @min(ms - elapsed, RuntimeBudget.observation_poll_ms), .until = .done, .bounded_observation = true }) catch |err| {
             if (self.session.browser.isHostTerminationRequested()) return;
             return err;
         };
@@ -208,7 +209,7 @@ pub fn pumpFor(self: *Runner, ms: u32) !void {
         if (after_tick_elapsed >= ms) return;
         const remaining: u32 = ms - after_tick_elapsed;
         const sleep_ms = switch (result) {
-            .done => @min(remaining, 50),
+            .done => @min(remaining, RuntimeBudget.observation_poll_ms),
             .ok => |next_ms| @min(remaining, next_ms),
             .cdp_socket => @min(remaining, 5),
         };
@@ -318,7 +319,7 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
 
         const elapsed_before_tick = timer.read() / std.time.ns_per_ms;
         const remaining: u32 = @intCast(@as(u64, opts.ms) -| elapsed_before_tick);
-        const tick_result = self._tick(is_cdp, .{ .ms = @min(remaining, 200), .until = opts.until }) catch |err| {
+        const tick_result = self._tick(is_cdp, .{ .ms = @min(remaining, RuntimeBudget.network_poll_ms), .until = opts.until }) catch |err| {
             if (self.session.browser.isHostTerminationRequested()) return .terminated;
             switch (err) {
                 error.JsError => {}, // already logged (with hopefully more context)
@@ -344,7 +345,7 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
                     done_confirmations += 1;
                     const js_mod = @import("../js/js.zig");
                     js_mod.EventLoop.spin(&self.frame.js.execution, .{
-                        .max_tasks = 48,
+                        .max_tasks = RuntimeBudget.interleaved_tasks,
                         .stop_when_idle = true,
                     });
                     self.session.browser.env.runMicrotasks(.macrotask_loop);
@@ -462,7 +463,7 @@ fn drainDeferredDocumentParseFrame(self: *Runner, frame: *Frame) void {
 
         const env = &self.session.browser.env;
         var slices: u8 = 0;
-        while (slices < 48) : (slices += 1) {
+        while (slices < RuntimeBudget.deferred_parse_slices) : (slices += 1) {
             if (self.session.browser.isHostTerminationRequested()) return;
             if (!frame.canRunOwnedScheduler()) {
                 frame.cancelOwnedSchedulerWork();
@@ -605,7 +606,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             // it AFTER.
             if (comptime is_cdp) {
                 var slices: u8 = 0;
-                while (slices < 64) : (slices += 1) {
+                while (slices < RuntimeBudget.browser_turn_slices) : (slices += 1) {
                     const early = try http_client.tick(0);
                     if (early == .cdp_socket) return .cdp_socket;
                     if (!browser.hasReadyMacrotasks()) break;
@@ -640,7 +641,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             // chains. Do not also spin inside Browser.runMacrotasks.
             const js_mod = @import("../js/js.zig");
             js_mod.EventLoop.spin(&live_frame.js.execution, .{
-                .max_tasks = 48,
+                .max_tasks = RuntimeBudget.interleaved_tasks,
                 .stop_when_idle = true,
             });
             if (browser.isHostTerminationRequested()) return error.HostTerminationRequested;
@@ -737,7 +738,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
             }
 
             // Keep ticking: network, scripts, or macrotasks still in flight (or CDP).
-            var ms_to_wait = @min(opts.ms, ms_to_next_macrotask orelse 200);
+            var ms_to_wait = @min(opts.ms, ms_to_next_macrotask orelse RuntimeBudget.network_poll_ms);
             if (comptime is_cdp) {
                 ms_to_wait = @min(ms_to_wait, 5);
             } else if (script_pending) {
@@ -834,7 +835,7 @@ pub fn waitForSelectorDeep(self: *Runner, selector: []const u8, timeout_ms: u32)
         const elapsed = timer.read() / std.time.ns_per_ms;
         if (elapsed >= timeout_ms) return error.Timeout;
         const remaining: u32 = timeout_ms - @as(u32, @intCast(elapsed));
-        switch (try self.tick(.{ .ms = @min(remaining, 50) })) {
+        switch (try self.tick(.{ .ms = @min(remaining, RuntimeBudget.observation_poll_ms) })) {
             .done => Timer.sleepNanoseconds(std.time.ns_per_ms * @as(u64, @min(remaining, 5))),
             .ok => |recommended_sleep_ms| {
                 if (recommended_sleep_ms > 0)

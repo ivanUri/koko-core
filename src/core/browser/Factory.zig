@@ -501,7 +501,6 @@ pub fn svgRect(self: *Factory, x: f64, y: f64, width: f64, height: f64) !*@impor
         ._y = y,
         ._width = width,
         ._height = height,
-        ._skip_quantize = true,
     };
     chain.setLeaf(1, @as(SVGRect, .{ ._proto = undefined }));
     return chain.get(1);

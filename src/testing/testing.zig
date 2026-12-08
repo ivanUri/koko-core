@@ -976,6 +976,10 @@ test "SPA P2 key derivation" {
     try htmlRunner("regression/spa_p2_key_derivation.html", .{});
 }
 
+test "Regression: probe independent geometry" {
+    try htmlRunner("regression/probe_independent_geometry.html", .{});
+}
+
 test "WebApi: real-world stream fetch and animation event" {
     try htmlRunner("regression/real_world_stream_fetch_event.html", .{});
 }
