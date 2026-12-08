@@ -191,7 +191,16 @@ fn getResolvedHref(self: *Area, frame: *Frame) !?[:0]const u8 {
     return try self.asNode().resolveURL(href, frame, .{});
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+
 pub const JsApi = struct {
+    // BEGIN GENERATED WEBIDL BINDINGS
+    pub const alt = bridge.accessor(AttributeReflection.String(Area, "alt").get, AttributeReflection.String(Area, "alt").set, .{});
+    pub const coords = bridge.accessor(AttributeReflection.String(Area, "coords").get, AttributeReflection.String(Area, "coords").set, .{});
+    pub const shape = bridge.accessor(AttributeReflection.String(Area, "shape").get, AttributeReflection.String(Area, "shape").set, .{});
+    pub const download = bridge.accessor(AttributeReflection.String(Area, "download").get, AttributeReflection.String(Area, "download").set, .{});
+    pub const noHref = bridge.accessor(AttributeReflection.Boolean(Area, "nohref").get, AttributeReflection.Boolean(Area, "nohref").set, .{});
+    // END GENERATED WEBIDL BINDINGS
     pub const bridge = js.Bridge(Area);
 
     pub const Meta = struct {
@@ -224,3 +233,8 @@ pub const JsApi = struct {
         return element.getRelList(frame);
     }
 };
+
+const testing = @import("../../../../testing/testing.zig");
+test "WebApi: generated HTML reflection bindings" {
+    try testing.htmlRunner("regression/generated_html_reflection.html", .{});
+}

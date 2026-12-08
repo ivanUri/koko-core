@@ -29,3 +29,17 @@ test("requires an explicit allowlist and rejects changed IDL semantics", () => {
   assert.throws(() => validatePolicy({...policy, groups:[{...group,file:"../../outside.zig"}]}), /Invalid/);
   assert.throws(() => validatePolicy({...policy, groups:[{...group,members:["charset","charset"]}]}), /Invalid/);
 });
+
+test("v2 emits typed reflected bindings with explicit content names",()=>{
+  const g={...group,members:[{name:"noWrap",type:"boolean",attribute:"nowrap"},{name:"chOff",type:"DOMString",attribute:"charoff"}]};
+  const p={...policy,schemaVersion:2,groups:[g]};
+  const bool={...member,name:"noWrap",type:"boolean"};
+  const alias={...member,name:"chOff",extendedAttributes:[{name:"Reflect",value:'"charoff"'},{name:"CEReactions"}]};
+  const inv={...inventory(bool),definitions:[{...inventory(bool).definitions[0],members:[bool,alias]}]};
+  verifyInventory(p,inv);
+  assert.match(renderBlock(g),/AttributeReflection.Boolean\(Example, "nowrap"\)/);
+  assert.match(renderBlock(g),/AttributeReflection.String\(Example, "charoff"\)/);
+  assert.throws(()=>verifyInventory(p,{...inv,definitions:[{...inv.definitions[0],members:[bool,{...alias,extendedAttributes:[{name:"Reflect"}]}]}]}),/Unsupported or changed IDL/);
+  assert.throws(()=>verifyInventory(p,{...inv,definitions:[{...inv.definitions[0],members:[bool,{...alias,typeAnnotations:{extendedAttributes:[{name:"LegacyNullToEmptyString"}]}}]}]}),/Unsupported or changed IDL/);
+  assert.throws(()=>validatePolicy({...p,groups:[{...g,members:[{name:"noWrap",type:"boolean",attribute:"../invalid"}]}]}),/Invalid/);
+});

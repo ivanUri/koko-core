@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "webrefCommit": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
   "context": "Window",
   "groups": [
@@ -23,6 +23,82 @@
         "rev",
         "target"
       ]
+    },
+    {
+      "interface": "HTMLAreaElement",
+      "zigType": "Area",
+      "members": [
+        "alt",
+        "coords",
+        "shape",
+        "download",
+        {
+          "name": "noHref",
+          "type": "boolean",
+          "attribute": "nohref"
+        }
+      ],
+      "file": "src/core/webapi/element/html/Area.zig"
+    },
+    {
+      "interface": "HTMLTableCellElement",
+      "zigType": "TableCell",
+      "members": [
+        "headers",
+        "abbr",
+        "align",
+        "axis",
+        "height",
+        "width",
+        {
+          "name": "ch",
+          "type": "DOMString",
+          "attribute": "char"
+        },
+        {
+          "name": "chOff",
+          "type": "DOMString",
+          "attribute": "charoff"
+        },
+        {
+          "name": "noWrap",
+          "type": "boolean",
+          "attribute": "nowrap"
+        },
+        {
+          "name": "vAlign",
+          "type": "DOMString",
+          "attribute": "valign"
+        }
+      ],
+      "file": "src/core/webapi/element/html/TableCell.zig"
+    },
+    {
+      "interface": "HTMLTableElement",
+      "zigType": "Table",
+      "members": [
+        "align",
+        "border",
+        "frame",
+        "rules",
+        "summary",
+        "width"
+      ],
+      "file": "src/core/webapi/element/html/Table.zig"
+    },
+    {
+      "interface": "HTMLScriptElement",
+      "zigType": "Script",
+      "members": [
+        "integrity",
+        "event",
+        {
+          "name": "htmlFor",
+          "type": "DOMString",
+          "attribute": "for"
+        }
+      ],
+      "file": "src/core/webapi/element/html/Script.zig"
     }
   ]
 }

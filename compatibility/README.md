@@ -286,3 +286,17 @@ bundle checked into WPT (upstream commit e6d8ab852ec4e76596f6e308eb7f2efc8b613bf
 version 24.5.0, not the npm tag commit), the adapter parsed seven files at the
 locked WebRef revision: dom, html, fetch, streams, url, cssom, and webidl.
 This is not an npm installation or the full migration gate.
+
+### Native reflection batch
+
+The v2 allowlist generates ordinary writable DOMString and boolean [Reflect]
+bindings through the existing Zig AttributeReflection helpers. Explicit content
+names must match the IDL (including quoted aliases). Special reflection,
+nullable/USVString conversion, secure-context, and nested annotations are rejected.
+The generated declarations are compiled into the real JsApi surfaces, not mocks.
+This batch adds 21 previously absent reflected attributes in HTMLAreaElement,
+HTMLTableCellElement and HTMLTableElement, and migrates three existing script
+attributes to generated code. It does not implement table collection algorithms,
+image map navigation or additional layout behavior. A native HTML regression
+fixture covers live get/set, removal, aliases, boolean truthiness and descriptors.
+Native compilation and runtime verification remain pending.
