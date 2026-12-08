@@ -104,7 +104,7 @@ pub const Options = struct {
     composed: bool = false,
 };
 
-pub const InitDictionaryFields = &.{ "bubbles", "cancelable", "composed" };
+pub const InitDictionaryFields: []const []const u8 = &.{ "bubbles", "cancelable", "composed" };
 const InitDictionary = js.WebIDLDictionary.Argument(Options, &.{InitDictionaryFields});
 
 fn initWebIDL(typ: []const u8, opts: ?InitDictionary, page: *Page) !*Event {

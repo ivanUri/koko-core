@@ -17,7 +17,7 @@
 - Nhánh làm việc: `feature/webidl2-compiler-p0`.
 - Draft PR: https://github.com/ivanUri/koko-core/pull/15
 - Main tại thời điểm ghi tài liệu: `747e76d699cd508adeccbd7af3782eb6fcdba235`.
-- Commit code gần nhất trước tài liệu: `d6228a9579295d86edd785a7b3832702b5f11cb2`.
+- Commit batch Dictionary: `80d00b7d25ea3e9b47f0cac20fa38f1b00b6bad3`. Đọc HEAD mới nhất để lấy follow-up fixes.
 - WebRef pin: `fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731`, tree `8c6e2999f447b521d76e501744df82741761393f`.
 - Dependency tooling: webidl2@24.5.0, checksum đã đối chiếu với WebRef/GoogleChrome lockfiles. webidl-conversions v8.0.0 (BSD-2-Clause) dùng làm oracle tạo expected values; không phải dependency native.
 - Chưa merge main. Chưa chạy npm ci, full Node suite, native Zig/V8 build hoặc WPT runtime suite trong phiên tác giả. Không dùng GitHub Actions thay thế cho xác minh local khi không cần.
@@ -57,7 +57,8 @@ WebRef IDL (immutable pin)
 | Native integer conversion | fbb6248, a95df75 | Code written; 638 oracle vectors + 4 exact native cases |
 | Native string conversion | c31c336 | Code written; 18 input vectors x 4 entry points |
 | Native floating-point conversion | d6228a9 | Code written; 96 oracle vectors |
-| Handoff | commit chứa file này | Documentation |
+| Handoff ban đầu | e754fe9 | Documentation |
+| Native dictionary pilot | 80d00b7 | Code written; EventInit / CustomEventInit |
 
 ### 4.1 Parser và migration audit
 
@@ -113,7 +114,7 @@ WebRef IDL (immutable pin)
 - Native consumer: EventInit and CustomEventInit; preserve existing native constructor signatures. CustomEvent detail is borrowed until all getters succeed, then converted to Temp; errdefer releases on native constructor failure.
 - Local probe recognizes dictionary without invoking getters. Fixture `src/browser/tests/regression/webidl_dictionary_event.html`, informed by upstream WPT `dom/events/Event-constructors.any.js` and additional local cases.
 - MutationObserverInit deferred until Sequence/Iterable conversion (attributeFilter) can be implemented correctly; other dictionary member types, required member integration tests and native verification pending.
-- No Zig compiler in authoring environment (checked `command -v zig`); no native build or test result claimed. Keep PR draft.
+- Fixture JavaScript syntax checked using JS Function compilation (not executed against Koko). No Zig compiler in authoring environment (checked `command -v zig`); no native build or test result claimed. Keep PR draft.
 
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification
 
@@ -145,7 +146,7 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 - [x] P0: native integer, string, floating-point conversion helpers (code only).
 - [ ] P0: local native compile + tests, full migration audit, fix regressions.
 - [x] P1: Dictionary Engine pilot — EventInit/CustomEventInit (code only).
-- [ ] P1: **Dictionary Engine mở rộng** — tiếp tục MutationObserverInit sau Sequence/Iterable. WebIDL dictionary: null/undefined empty dictionary; primitive non-object reject; required/default semantics; kế thừa base-to-derived và lexicographic order trong mỗi dictionary; Get mỗi field đúng một lần; inherited getter; preserve JS exceptions. Không áp dụng generic struct conversion mặc định cho mọi internal Zig struct. Dùng explicit IDL metadata/typed wrappers; lấy WPT có sẵn làm test. Sau đó EventInit, IntersectionObserverInit, Fetch RequestInit.
+- [ ] P1: **Dictionary Engine mở rộng** — tiếp tục MutationObserverInit sau Sequence/Iterable. WebIDL dictionary: null/undefined empty dictionary; primitive non-object reject; required/default semantics; kế thừa base-to-derived và lexicographic order trong mỗi dictionary; Get mỗi field đúng một lần; inherited getter; preserve JS exceptions. Không áp dụng generic struct conversion mặc định cho mọi internal Zig struct. Dùng explicit IDL metadata/typed wrappers; lấy WPT có sẵn làm test. Sau đó IntersectionObserverInit, Fetch RequestInit.
 - [ ] P1: Sequence/Iterable Engine — ECMAScript iterator protocol, iterator closing, exception identity, allocation/lifecycle safety, distinguish BufferSource vs sequence. Không coi JS array hoặc variadic là mọi sequence.
 - [ ] P1: Union/Overload Resolution — type distinguishability, required/optional arity, nullable/default, probe không gọi user coercion/getters; tránh convert thử nhiều lần.
 - [ ] P1: generator sinh conversion metadata và native mapping (các helper đã có). Mở rộng constants/enums/prototype registration có review, tránh đổi class IDs/snapshot ordering.
