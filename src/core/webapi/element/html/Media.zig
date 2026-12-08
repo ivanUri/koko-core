@@ -294,6 +294,20 @@ pub fn setPreload(self: *Media, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("preload"), .wrap(value), frame);
 }
 
+// IDL declares these setters as restricted double, not unrestricted double.
+// Keep native setter signatures intact for internal callers.
+fn setVolumeWebIDL(self: *Media, value: js.WebIDLFloat.Double) void {
+    self.setVolume(value.value);
+}
+
+fn setPlaybackRateWebIDL(self: *Media, value: js.WebIDLFloat.Double) void {
+    self.setPlaybackRate(value.value);
+}
+
+fn setCurrentTimeWebIDL(self: *Media, value: js.WebIDLFloat.Double) void {
+    self.setCurrentTime(value.value);
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Media);
 
@@ -321,9 +335,9 @@ pub const JsApi = struct {
     pub const loop = bridge.accessor(Media.getLoop, Media.setLoop, .{});
     pub const muted = bridge.accessor(Media.getMuted, Media.setMuted, .{});
     pub const preload = bridge.accessor(Media.getPreload, Media.setPreload, .{});
-    pub const volume = bridge.accessor(Media.getVolume, Media.setVolume, .{});
-    pub const playbackRate = bridge.accessor(Media.getPlaybackRate, Media.setPlaybackRate, .{});
-    pub const currentTime = bridge.accessor(Media.getCurrentTime, Media.setCurrentTime, .{});
+    pub const volume = bridge.accessor(Media.getVolume, Media.setVolumeWebIDL, .{});
+    pub const playbackRate = bridge.accessor(Media.getPlaybackRate, Media.setPlaybackRateWebIDL, .{});
+    pub const currentTime = bridge.accessor(Media.getCurrentTime, Media.setCurrentTimeWebIDL, .{});
     pub const duration = bridge.accessor(Media.getDuration, null, .{});
     pub const paused = bridge.accessor(Media.getPaused, null, .{});
     pub const ended = bridge.accessor(Media.getEnded, null, .{});
@@ -341,4 +355,8 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: Media" {
     try testing.htmlRunner("element/html/media.html", .{});
+}
+
+test "WebApi: media WebIDL floating-point conversion" {
+    try testing.htmlRunner("regression/webidl_float_conversion.html", .{});
 }

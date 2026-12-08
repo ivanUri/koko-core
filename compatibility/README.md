@@ -327,3 +327,21 @@ semantics are audited. The legacy generic Value.toString and byte-slice mapping
 are unchanged. The HTML fixture contains 18 input vectors derived by
 executing jsdom/webidl-conversions v8.0.0 and covers four native entry points.
 Native Zig/V8 compilation and execution remain pending.
+
+### Native WebIDL floating-point conversion batch
+
+WebIDLFloat.zig distinguishes restricted float/double from unrestricted
+float/double, using V8 ToNumber and native IEEE rounding. Restricted inputs
+reject NaN, Infinity and binary32 overflow; unrestricted inputs preserve
+nonfinite values and signed zero. Local accepts explicit argument wrappers;
+legacy f32/f64 mappings and native return paths remain unchanged. First
+consumers are HTMLMediaElement.volume, playbackRate and currentTime (pinned
+HTML IDL declares double). This does not fix media-specific range rules,
+playback algorithms, or dictionary conversion. 96 expected numeric
+vectors were produced by running the float/double exports from
+jsdom/webidl-conversions v8.0.0; the native HTML regression checks rejection,
+coercion, exception identity and absence of mutation on audio/video.
+Native Zig compilation and V8 runtime tests remain pending.
+
+For the complete project handoff and remaining roadmap, see
+[WEBIDL_CORE_HANDOFF.md](../WEBIDL_CORE_HANDOFF.md).
