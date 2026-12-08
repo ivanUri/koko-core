@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+// Expected values generated with jsdom/webidl-conversions v8.0.0.
+// Each entry: input, DOMString UTF-16 units, USVString UTF-8 bytes,
+// LegacyNullToEmptyString UTF-16 units. null expected denotes TypeError.
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  function eq(a,b,label) {
+    if(JSON.stringify(a)!==JSON.stringify(b)) throw new Error(label+": expected "+JSON.stringify(b)+", got "+JSON.stringify(a));
+  }
+  function units(s) { return Array.from({length:s.length},(_,i)=>s.charCodeAt(i)); }
+  function check(fn,expected,label) {
+    if(expected===null) {
+      let thrown=false;
+      try { fn(); } catch(e) { thrown=true; eq(e instanceof TypeError,true,label+" TypeError"); }
+      eq(thrown,true,label+" must throw");
+    } else eq(fn(),expected,label);
+  }
+  const encoder=new TextEncoder();
+  const node=document.createTextNode("");
+  const cases=[
+    ["", [], [], []],
+    ["abc", [97,98,99], [97,98,99], [97,98,99]],
+    ["\u0000", [0], [0], [0]],
+    ["é", [233], [195,169], [233]],
+    ["中文", [20013,25991], [228,184,173,230,150,135], [20013,25991]],
+    ["😀", [55357,56832], [240,159,152,128], [55357,56832]],
+    ["\ud800", [55296], [239,191,189], [55296]],
+    ["\udfff", [57343], [239,191,189], [57343]],
+    ["x\ud800y", [120,55296,121], [120,239,191,189,121], [120,55296,121]],
+    ["𐀀", [55296,56320], [240,144,128,128], [55296,56320]],
+    ["\udc00\ud800", [56320,55296], [239,191,189,239,191,189], [56320,55296]],
+    [null, [110,117,108,108], [110,117,108,108], []],
+    [undefined, [117,110,100,101,102,105,110,101,100], [117,110,100,101,102,105,110,101,100], [117,110,100,101,102,105,110,101,100]],
+    [false, [102,97,108,115,101], [102,97,108,115,101], [102,97,108,115,101]],
+    [42, [52,50], [52,50], [52,50]],
+    [-0, [48], [48], [48]],
+    [1n, [49], [49], [49]],
+    [Symbol("s"), null, null, null],
+  ];
+  for(let i=0;i<cases.length;i++) {
+    const [input,dom,usv,legacy]=cases[i];
+    node.data="";
+    check(()=>{node.appendData(input);return units(node.data);},dom,"appendData "+i);
+    check(()=>{node.data=input;return units(node.data);},legacy,"data "+i);
+    check(()=>Array.from(encoder.encode(input)),input===undefined?[]:usv,"encode "+i);
+    check(()=>{
+      const dest=new Uint8Array(64);
+      const result=encoder.encodeInto(input,dest);
+      eq(result.read,dom===null?0:dom.length,"encodeInto read "+i);
+      return Array.from(dest.slice(0,result.written));
+    },usv,"encodeInto "+i);
+  }
+  const sentinel=new Error("coercion");
+  let calls=0;
+  const bad={toString(){calls++;throw sentinel;}};
+  for(const invoke of [()=>node.appendData(bad),()=>{node.data=bad;},()=>encoder.encode(bad),()=>encoder.encodeInto(bad,new Uint8Array(16))]) {
+    try {invoke();throw new Error("missing exception");}
+    catch(e) {eq(e===sentinel,true,"coercion exception identity");}
+  }
+  eq(calls,4,"single coercion per call");
+  document.body.id="pass";
+} catch(error) {document.body.textContent=String(error.stack||error);}
+</script>

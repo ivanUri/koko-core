@@ -1203,6 +1203,10 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
                 @field(args, tupleFieldName(field_index)) = try WebIDLInteger.fromValue(param.?, js_val, integer_mode.?);
             } else {
                 @field(args, tupleFieldName(field_index)) = local.jsValueToZig(param.?, js_val) catch |err| {
+                    // ToString/ToNumber may throw a user exception. Preserve
+                    // V8's pending exception instead of replacing it with TypeError.
+                    const conversion_error: anyerror = err;
+                    if (conversion_error == error.JsException or conversion_error == error.OutOfMemory or conversion_error == error.TypeError) return err;
                     const DOMException = @import("../dom/DOMException.zig");
                     if (DOMException.fromError(err) != null) {
                         // I don't love this. But we have [a few] cases when trying to

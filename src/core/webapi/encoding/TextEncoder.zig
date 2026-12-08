@@ -33,16 +33,7 @@ pub fn encode(_: *const TextEncoder, v_: ?js.Value) !js.TypedArray(u8) {
         return .{ .values = "" };
     }
 
-    if (v.isNull()) {
-        return .{ .values = "null" };
-    }
-
-    const str = try v.toStringSlice();
-    if (!std.unicode.utf8ValidateSlice(str)) {
-        return error.InvalidUtf8;
-    }
-
-    return .{ .values = str };
+    return .{ .values = try js.WebIDLString.usvString(v) };
 }
 
 /// Encode a string into an existing Uint8Array without allocating a second
@@ -73,6 +64,12 @@ pub fn encodeInto(_: *const TextEncoder, source: []const u8, destination: js.Typ
     return result.toValue();
 }
 
+// Convert through Caller before resolving the destination argument. Keep the
+// native encodeInto implementation available to internal Zig callers.
+fn encodeIntoWebIDL(self: *const TextEncoder, source: js.USVString, destination: js.TypedArray(u8), exec: *const js.Execution) !js.Value {
+    return self.encodeInto(source.value, destination, exec);
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(TextEncoder);
 
@@ -85,11 +82,15 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(TextEncoder.init, .{});
     pub const encode = bridge.function(TextEncoder.encode, .{ .as_typed_array = true });
-    pub const encodeInto = bridge.function(TextEncoder.encodeInto, .{});
+    pub const encodeInto = bridge.function(TextEncoder.encodeIntoWebIDL, .{});
     pub const encoding = bridge.accessor(TextEncoder.getEncoding, null, .{});
 };
 
 const testing = @import("../../../testing/testing.zig");
 test "WebApi: TextEncoder" {
     try testing.htmlRunner("encoding/text_encoder.html", .{});
+}
+
+test "WebApi: native WebIDL string conversions" {
+    try testing.htmlRunner("regression/webidl_string_conversion.html", .{});
 }

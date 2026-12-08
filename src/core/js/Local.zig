@@ -971,10 +971,9 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
             if (!js_str.containsOnlyOneByte()) return error.InvalidCharacterError;
             return .{ .bytes = try js_str.toOneByteSlice(self.call_arena) };
         },
-        js.Wtf8String => {
-            const js_str = if (js_val.isString()) |s| s else try js_val.toString();
-            return .{ .value = try js_str.toWtf8Slice(self.call_arena) };
-        },
+        js.Wtf8String => return .{ .value = try js.WebIDLString.domString(js_val) },
+        js.USVString => return .{ .value = try js.WebIDLString.usvString(js_val) },
+        js.ByteString => return .{ .bytes = try js.WebIDLString.byteString(js_val) },
         string.String => {
             const js_str = js_val.isString() orelse return null;
             return try js_str.toSSO(false);
@@ -1325,7 +1324,7 @@ fn probeJsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !Pr
                 // Anything can be coerced to a string
                 return .{ .coerce = {} };
             }
-            if (T == js.Wtf8String) {
+            if (T == js.Wtf8String or T == js.USVString or T == js.ByteString) {
                 if (v8.v8__Value__IsString(js_val.handle)) {
                     return .{ .ok = {} };
                 }

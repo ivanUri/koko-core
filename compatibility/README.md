@@ -313,3 +313,17 @@ results outside the JS safe integer range. Exact native 64-bit boundary tests
 and a Blob HTML fixture supplement these vectors. Zig/V8 execution is pending.
 Do not use this opt-in policy for nullable or variadic arguments without
 reviewing their separate IDL semantics.
+
+### Native WebIDL string conversion batch
+
+WebIDLString.zig uses V8 ToString and the existing WTF-8, scalar UTF-8 and
+Latin-1 string primitives. Explicit DOMString, USVString and ByteString
+conversion paths reject symbols and preserve exceptions thrown by user
+coercion. CharacterData uses the DOMString and LegacyNullToEmptyString paths;
+TextEncoder.encode and encodeInto use USVString. Caller preserves pending
+conversion exceptions. The ByteString backend is available for reviewed
+consumers but Headers is intentionally unchanged until byte storage and output
+semantics are audited. The legacy generic Value.toString and byte-slice mapping
+are unchanged. The HTML fixture contains 18 input vectors derived by
+executing jsdom/webidl-conversions v8.0.0 and covers four native entry points.
+Native Zig/V8 compilation and execution remain pending.
