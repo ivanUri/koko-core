@@ -35,6 +35,28 @@ const CustomEventOptions = struct {
 
 const Options = Event.inheritOptions(CustomEvent, CustomEventOptions);
 
+// Keep detail borrowed during dictionary conversion. Only persist it after
+// all getters succeeded; release the temporary handle if event creation fails.
+const InitFields = struct {
+    bubbles: bool = false,
+    cancelable: bool = false,
+    composed: bool = false,
+    detail: ?js.Value = null,
+};
+const InitDictionary = js.WebIDLDictionary.Argument(InitFields, &.{ Event.InitDictionaryFields, &.{"detail"} });
+
+fn initWebIDL(typ: []const u8, opts: ?InitDictionary, page: *Page) !*CustomEvent {
+    const fields = if (opts) |arg| arg.value else InitFields{};
+    const detail = if (fields.detail) |value| try value.temp() else null;
+    errdefer if (detail) |handle| handle.release();
+    return init(typ, .{
+        .bubbles = fields.bubbles,
+        .cancelable = fields.cancelable,
+        .composed = fields.composed,
+        .detail = detail,
+    }, page);
+}
+
 pub fn init(typ: []const u8, opts_: ?Options, page: *Page) !*CustomEvent {
     const arena = try page.getArena(.tiny, "CustomEvent");
     errdefer page.releaseArena(arena);
@@ -104,7 +126,7 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
 
-    pub const constructor = bridge.constructor(CustomEvent.init, .{});
+    pub const constructor = bridge.constructor(CustomEvent.initWebIDL, .{});
     pub const detail = bridge.accessor(CustomEvent.getDetail, null, .{});
     pub const initCustomEvent = bridge.function(CustomEvent.initCustomEvent, .{});
 };

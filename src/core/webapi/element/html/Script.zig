@@ -127,12 +127,14 @@ pub fn supportsType(value: []const u8) bool {
 }
 
 pub const JsApi = struct {
+    // BEGIN GENERATED WEBIDL BINDINGS
     pub const integrity = bridge.accessor(AttributeReflection.String(Script, "integrity").get, AttributeReflection.String(Script, "integrity").set, .{});
+    pub const event = bridge.accessor(AttributeReflection.String(Script, "event").get, AttributeReflection.String(Script, "event").set, .{});
+    pub const htmlFor = bridge.accessor(AttributeReflection.String(Script, "for").get, AttributeReflection.String(Script, "for").set, .{});
+    // END GENERATED WEBIDL BINDINGS
     pub const crossOrigin = bridge.accessor(AttributeReflection.CrossOrigin(Script).get, AttributeReflection.CrossOrigin(Script).set, .{});
     pub const blocking = bridge.accessor(AttributeReflection.Blocking(Script).get, AttributeReflection.Blocking(Script).set, .{});
     pub const supports = bridge.function(Script.supportsType, .{ .static = true });
-    pub const event = bridge.accessor(AttributeReflection.String(Script, "event").get, AttributeReflection.String(Script, "event").set, .{});
-    pub const htmlFor = bridge.accessor(AttributeReflection.String(Script, "for").get, AttributeReflection.String(Script, "for").set, .{});
     pub const textContent = bridge.accessor(_innerText, _setTextContent, .{});
     fn _setTextContent(self: *Script, value: js.Value, frame: *Frame) !void {
         if (value.isNull() or value.isUndefined()) return self.setInnerText("", frame);

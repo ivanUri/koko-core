@@ -104,6 +104,13 @@ pub const Options = struct {
     composed: bool = false,
 };
 
+pub const InitDictionaryFields: []const []const u8 = &.{ "bubbles", "cancelable", "composed" };
+const InitDictionary = js.WebIDLDictionary.Argument(Options, &.{InitDictionaryFields});
+
+fn initWebIDL(typ: []const u8, opts: ?InitDictionary, page: *Page) !*Event {
+    return init(typ, if (opts) |arg| arg.value else null, page);
+}
+
 pub fn init(typ: []const u8, opts_: ?Options, page: *Page) !*Event {
     const arena = try page.getArena(.tiny, "Event");
     errdefer page.releaseArena(arena);
@@ -496,7 +503,7 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
 
-    pub const constructor = bridge.constructor(Event.init, .{});
+    pub const constructor = bridge.constructor(Event.initWebIDL, .{});
     pub const @"type" = bridge.accessor(Event.getType, null, .{});
     pub const bubbles = bridge.accessor(Event.getBubbles, null, .{});
     pub const cancelable = bridge.accessor(Event.getCancelable, null, .{});
@@ -526,3 +533,7 @@ pub const JsApi = struct {
 };
 
 // tested in event_target
+
+test "WebApi: WebIDL dictionary Event constructors" {
+    try testing.htmlRunner("regression/webidl_dictionary_event.html", .{});
+}

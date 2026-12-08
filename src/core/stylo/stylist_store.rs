@@ -93,14 +93,18 @@ pub(crate) struct StylistStore {
 
 impl StylistStore {
     pub(crate) fn new(frame_id: u64, lock: Rc<SharedRwLock>) -> Self {
+        Self::with_media(frame_id, lock, super::MediaDevice::default())
+    }
+
+    pub(crate) fn with_media(frame_id: u64, lock: Rc<SharedRwLock>, config: super::MediaDevice) -> Self {
         let defaults = ComputedValues::initial_values_with_font_override(Font::initial_values());
         let media = MediaData {
             media_type: MediaType::screen(),
-            viewport_size: Size2D::<f32, CSSPixel>::new(1280.0, 720.0),
-            device_size: Size2D::<f32, DevicePixel>::new(1280.0, 720.0),
-            device_pixel_ratio: Scale::<f32, CSSPixel, DevicePixel>::new(1.0),
+            viewport_size: Size2D::<f32, CSSPixel>::new(config.width, config.height),
+            device_size: Size2D::<f32, DevicePixel>::new(config.screen_width * config.dpr, config.screen_height * config.dpr),
+            device_pixel_ratio: Scale::<f32, CSSPixel, DevicePixel>::new(config.dpr),
             quirks_mode: QuirksMode::NoQuirks,
-            prefers_color_scheme: PrefersColorScheme::Light,
+            prefers_color_scheme: if config.dark == 1 { PrefersColorScheme::Dark } else { PrefersColorScheme::Light },
             prefers_contrast: PrefersContrast::NoPreference,
             prefers_reduced_motion: PrefersReducedMotion::NoPreference,
             prefers_reduced_transparency: PrefersReducedTransparency::NoPreference,

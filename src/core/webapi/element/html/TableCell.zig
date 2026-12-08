@@ -44,7 +44,21 @@ pub fn setRowSpan(self: *TableCell, value: u32, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("rowspan"), .wrap(str), frame);
 }
 
+const AttributeReflection = @import("AttributeReflection.zig");
+
 pub const JsApi = struct {
+    // BEGIN GENERATED WEBIDL BINDINGS
+    pub const headers = bridge.accessor(AttributeReflection.String(TableCell, "headers").get, AttributeReflection.String(TableCell, "headers").set, .{});
+    pub const abbr = bridge.accessor(AttributeReflection.String(TableCell, "abbr").get, AttributeReflection.String(TableCell, "abbr").set, .{});
+    pub const @"align" = bridge.accessor(AttributeReflection.String(TableCell, "align").get, AttributeReflection.String(TableCell, "align").set, .{});
+    pub const axis = bridge.accessor(AttributeReflection.String(TableCell, "axis").get, AttributeReflection.String(TableCell, "axis").set, .{});
+    pub const height = bridge.accessor(AttributeReflection.String(TableCell, "height").get, AttributeReflection.String(TableCell, "height").set, .{});
+    pub const width = bridge.accessor(AttributeReflection.String(TableCell, "width").get, AttributeReflection.String(TableCell, "width").set, .{});
+    pub const ch = bridge.accessor(AttributeReflection.String(TableCell, "char").get, AttributeReflection.String(TableCell, "char").set, .{});
+    pub const chOff = bridge.accessor(AttributeReflection.String(TableCell, "charoff").get, AttributeReflection.String(TableCell, "charoff").set, .{});
+    pub const noWrap = bridge.accessor(AttributeReflection.Boolean(TableCell, "nowrap").get, AttributeReflection.Boolean(TableCell, "nowrap").set, .{});
+    pub const vAlign = bridge.accessor(AttributeReflection.String(TableCell, "valign").get, AttributeReflection.String(TableCell, "valign").set, .{});
+    // END GENERATED WEBIDL BINDINGS
     pub const bridge = js.Bridge(TableCell);
 
     pub const Meta = struct {

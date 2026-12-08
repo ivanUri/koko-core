@@ -35,10 +35,10 @@ function categoryFor(file, override) {
   return "OTHER";
 }
 
-export async function buildWebIDLInventory({ root, source = "unknown", category = null, context = "Window" }) {
+export async function buildWebIDLInventory({ root, source = "unknown", category = null, context = "Window", parseFile = parseWebIDLFile }) {
   const absoluteRoot = resolve(root);
   const files = await idlFiles(absoluteRoot);
-  const parsed = await Promise.all(files.map((file) => parseWebIDLFile(file, absoluteRoot)));
+  const parsed = await Promise.all(files.map((file) => parseFile(file, absoluteRoot)));
   const definitions = parsed.flatMap((file) => file.definitions.map((definition) => ({
     ...definition,
     id: stableId([source, definition.kind, definition.name]),

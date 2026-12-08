@@ -1,0 +1,7 @@
+[Exposed=Window] interface Example {
+  readonly attribute boolean enabled;
+};
+interface mixin ExampleMixin {
+  attribute DOMString label;
+};
+Example includes ExampleMixin;

@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  function eq(a,b,label) {
+    if (a !== b) throw new Error(label + ": expected " + b + ", got " + a);
+  }
+  const blob = new Blob(["abcdef"]);
+  for (const [args,expected] of [
+    [[1.5,4.5],"cd"], [[2.5,5.5],"cdef"], [[-2.5],"ef"],
+    [[4294967296],""], [[-4294967296],"abcdef"],
+    [[Infinity],""], [[-Infinity],"abcdef"], [[NaN],"abcdef"],
+    [[0,null],""], [[0,undefined],"abcdef"], [[undefined,2],"ab"],
+    [["2.5",4],"cd"]
+  ]) eq(await blob.slice(...args).text(),expected,JSON.stringify(args));
+  const sentinel = new Error("coercion sentinel");
+  let count=0;
+  try {
+    blob.slice({valueOf(){count++;throw sentinel;}});
+    throw new Error("expected coercion exception");
+  } catch (e) { eq(e,sentinel,"original exception identity"); }
+  eq(count,1,"coercion exactly once");
+  for(const value of [1n,Symbol("x")]) {
+    try { blob.slice(value); throw new Error("expected TypeError"); }
+    catch(e) { eq(e instanceof TypeError,true,"non-number input"); }
+  }
+  document.body.id="pass";
+})().catch(error => { document.body.textContent=String(error.stack||error); });
+</script>

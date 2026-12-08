@@ -83,6 +83,48 @@ pub const ObserverInit = struct {
     };
 };
 
+const RootMember = struct {
+    node: ?*Node,
+    pub const webidl_dictionary_member = true;
+
+    pub fn fromValue(value: js.Value) !RootMember {
+        if (value.isNull()) return .{ .node = null };
+        const node = value.toZig(*Node) catch return error.TypeError;
+        switch (node._type) {
+            .element, .document => return .{ .node = node },
+            else => return error.TypeError,
+        }
+    }
+};
+
+// Only options currently supported by the observer are migrated. delay,
+// scrollMargin and trackVisibility remain unimplemented native features.
+const InitFields = struct {
+    root: RootMember = .{ .node = null },
+    rootMargin: js.Wtf8String = .{ .value = "0px" },
+    threshold: js.WebIDLUnion.DoubleOrSequence = .{ .value = .{ .scalar = 0.0 } },
+};
+const InitDictionary = js.WebIDLDictionary.Argument(InitFields, &.{&.{ "root", "rootMargin", "threshold" }});
+
+fn initWebIDL(callback: js.WebIDLCallback.Function, options: ?InitDictionary, frame: *Frame) !*IntersectionObserver {
+    const fields = if (options) |arg| arg.value else InitFields{};
+    const threshold: ObserverInit.Threshold = switch (fields.threshold.value) {
+        .scalar => |scalar| .{ .scalar = scalar },
+        .sequence => |sequence| blk: {
+            const values = try frame.call_arena.alloc(f64, sequence.len);
+            for (sequence, values) |item, *slot| slot.* = item.value;
+            break :blk .{ .array = values };
+        },
+    };
+    const retained = try callback.retain();
+    errdefer retained.release();
+    return init(retained, .{
+        .root = fields.root.node,
+        .rootMargin = fields.rootMargin.value,
+        .threshold = threshold,
+    }, frame);
+}
+
 pub fn init(callback: js.Function.Temp, options: ?ObserverInit, frame: *Frame) !*IntersectionObserver {
     const arena = try frame.getArena(.small, "IntersectionObserver");
     errdefer frame.releaseArena(arena);
@@ -576,7 +618,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(init, .{ .dom_exception = true });
+    pub const constructor = bridge.constructor(initWebIDL, .{ .dom_exception = true });
     pub const root = bridge.accessor(IntersectionObserver.getRoot, null, .{});
     pub const rootMargin = bridge.accessor(IntersectionObserver.getRootMargin, null, .{});
     pub const thresholds = bridge.accessor(IntersectionObserver.getThresholds, null, .{});

@@ -15,6 +15,7 @@ const std = @import("std");
 const js = @import("../js/js.zig");
 
 const U = @import("../browser/URL.zig");
+const Backend = @import("../browser/URLBackend.zig");
 const URLSearchParams = @import("net/URLSearchParams.zig");
 const Blob = @import("Blob.zig");
 const Execution = js.Execution;
@@ -32,50 +33,25 @@ _search_params: ?*URLSearchParams = null,
 pub const resolve = @import("../browser/URL.zig").resolve;
 pub const eqlDocument = @import("../browser/URL.zig").eqlDocument;
 
-pub fn init(url: [:0]const u8, base_: ?[:0]const u8, exec: *const Execution) !*URL {
-    const arena = exec.arena;
+pub fn init(url: [:0]const u8, base: ?[:0]const u8, exec: *const Execution) !*URL {
+    return initParsed(url, if (base) |b| b else null, exec);
+}
 
-    if (std.mem.eql(u8, url, "about:blank") or std.mem.eql(u8, url, "about:srcdoc")) {
-        return exec._factory.create(URL{
-            ._raw = url,
-            ._arena = arena,
-        });
-    }
+fn initParsed(url: []const u8, base: ?[]const u8, exec: *const Execution) !*URL {
+    const raw = try Backend.parse(exec.arena, url, base);
+    return exec._factory.create(URL{ ._raw = raw, ._arena = exec.arena });
+}
 
-    if (url.len == 0) {
-        const base = base_ orelse return error.TypeError;
-        const base_z = try std.fmt.allocPrintSentinel(arena, "{s}", .{base}, 0);
-        if (!U.isValidBaseURL(base_z)) return error.TypeError;
-        return exec._factory.create(URL{
-            ._raw = base_z,
-            ._arena = arena,
-        });
-    }
+// Optional non-nullable USVString: undefined/omitted means absent;
+// explicit null must be converted to the string "null".
+fn optionalBase(value: ?js.Value) !?[]const u8 {
+    const v = value orelse return null;
+    if (v.isUndefined()) return null;
+    return try js.WebIDLString.usvString(v);
+}
 
-    const url_processed = if (base_ != null)
-        try U.preprocessInput(arena, url)
-    else
-        try U.preprocessAbsoluteInput(arena, url);
-    const url_is_absolute = U.isAbsoluteUrl(url_processed);
-
-    const resolve_base: [:0]const u8 = if (base_) |b| blk: {
-        if (url_is_absolute and !U.shouldResolveAgainstBase(url_processed, b)) {
-            break :blk "";
-        }
-        const base_z = try std.fmt.allocPrintSentinel(arena, "{s}", .{b}, 0);
-        if (!U.isValidParserBase(base_z)) return error.TypeError;
-        break :blk base_z;
-    } else blk: {
-        if (!url_is_absolute) return error.TypeError;
-        break :blk "";
-    };
-
-    const raw = try resolve(arena, resolve_base, url_processed, .{ .always_dupe = true });
-
-    return exec._factory.create(URL{
-        ._raw = raw,
-        ._arena = arena,
-    });
+fn initWebIDL(url: js.USVString, base: ?js.Value, exec: *const Execution) !*URL {
+    return initParsed(url.value, try optionalBase(base), exec);
 }
 
 pub fn getUsername(self: *const URL) []const u8 {
@@ -166,10 +142,7 @@ pub fn getSearchParams(self: *URL, exec: *const Execution) !*URLSearchParams {
 
 pub fn setHref(self: *URL, value: []const u8, exec: *const Execution) !void {
     // URL.href setter parses with no base (relative values must throw).
-    if (!U.isCompleteHTTPUrl(value)) {
-        return error.TypeError;
-    }
-    const raw = try U.resolve(self._arena orelse exec.arena, exec.url.*, value, .{ .always_dupe = true });
+    const raw = try Backend.parse(self._arena orelse exec.arena, value, null);
     self._raw = raw;
 
     // Update existing searchParams if it exists
@@ -178,6 +151,10 @@ pub fn setHref(self: *URL, value: []const u8, exec: *const Execution) !void {
         const search_value = if (search.len > 0) search[1..] else "";
         try sp.updateFromString(search_value, exec);
     }
+}
+
+fn setHrefWebIDL(self: *URL, value: js.USVString, exec: *const Execution) !void {
+    return self.setHref(value.value, exec);
 }
 
 pub fn setProtocol(self: *URL, value: []const u8) !void {
@@ -220,6 +197,42 @@ pub fn setSearch(self: *URL, value: []const u8, exec: *const Execution) !void {
 pub fn setHash(self: *URL, value: []const u8) !void {
     const allocator = self._arena orelse return error.NoAllocator;
     self._raw = try U.setHash(self._raw, value, allocator);
+}
+
+fn setProtocolWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setProtocol(value.value);
+}
+
+fn setHostWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setHost(value.value);
+}
+
+fn setHostnameWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setHostname(value.value);
+}
+
+fn setPortWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setPort(value.value);
+}
+
+fn setPathnameWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setPathname(value.value);
+}
+
+fn setSearchWebIDL(self: *URL, value: js.USVString, exec: *const Execution) !void {
+    return self.setSearch(value.value, exec);
+}
+
+fn setHashWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setHash(value.value);
+}
+
+fn setUsernameWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setUsername(value.value);
+}
+
+fn setPasswordWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setPassword(value.value);
 }
 
 pub fn toString(self: *const URL, exec: *const Execution) ![:0]const u8 {
@@ -273,41 +286,23 @@ pub fn toString(self: *const URL, exec: *const Execution) ![:0]const u8 {
     return buf.written()[0 .. buf.written().len - 1 :0];
 }
 
-/// WebIDL USVString: JS `undefined` arrives as null. Required arg → `"undefined"`;
-/// optional base omitted (`url` present, `base` null) → no base (`""`).
-fn usvUrlAndBase(url_: ?[]const u8, base_: ?[]const u8) struct { []const u8, []const u8 } {
-    const url = url_ orelse "undefined";
-    const base = if (base_ != null) base_.? else if (url_ == null) "undefined" else "";
-    return .{ url, base };
+pub fn canParse(url: ?[]const u8, base: ?[]const u8) !bool {
+    return Backend.canParse(url orelse "undefined", base);
 }
 
-pub fn canParse(url_: ?[]const u8, base_: ?[]const u8) !bool {
-    const pair = usvUrlAndBase(url_, base_);
-    return U.canParse(pair[0], pair[1]);
+fn canParseWebIDL(url: js.USVString, base: ?js.Value) !bool {
+    return Backend.canParse(url.value, try optionalBase(base));
 }
 
-pub fn parse(url_: ?[]const u8, base_: ?[]const u8, exec: *const Execution) !?*URL {
-    const pair = usvUrlAndBase(url_, base_);
-    const url = pair[0];
-    const base = pair[1];
-    if (!U.canParse(url, base)) return null;
-
-    const arena = exec.arena;
-
-    const raw: [:0]const u8 = if (url.len == 0)
-        try std.fmt.allocPrintSentinel(arena, "{s}", .{base}, 0)
-    else blk: {
-        const base_z: [:0]const u8 = if (base.len > 0)
-            try std.fmt.allocPrintSentinel(arena, "{s}", .{base}, 0)
-        else
-            "";
-        break :blk try resolve(arena, base_z, url, .{ .always_dupe = true });
+pub fn parse(url: ?[]const u8, base: ?[]const u8, exec: *const Execution) !?*URL {
+    return initParsed(url orelse "undefined", base, exec) catch |err| switch (err) {
+        error.TypeError => null,
+        else => return err,
     };
+}
 
-    return exec._factory.create(URL{
-        ._raw = raw,
-        ._arena = arena,
-    });
+fn parseWebIDL(url: js.USVString, base: ?js.Value, exec: *const Execution) !?*URL {
+    return parse(url.value, try optionalBase(base), exec);
 }
 
 pub fn createObjectURL(blob: *Blob, exec: *const Execution) ![]const u8 {
@@ -361,28 +356,36 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(URL.init, .{});
-    pub const canParse = bridge.function(URL.canParse, .{ .static = true, .length = 1 });
-    pub const parse = bridge.function(URL.parse, .{ .static = true, .length = 1 });
+    pub const constructor = bridge.constructor(URL.initWebIDL, .{});
+    pub const canParse = bridge.function(URL.canParseWebIDL, .{ .static = true, .length = 1 });
+    pub const parse = bridge.function(URL.parseWebIDL, .{ .static = true, .length = 1 });
     pub const createObjectURL = bridge.function(URL.createObjectURL, .{ .static = true });
     pub const revokeObjectURL = bridge.function(URL.revokeObjectURL, .{ .static = true });
     pub const toString = bridge.function(URL.toString, .{});
     pub const toJSON = bridge.function(URL.toString, .{});
-    pub const href = bridge.accessor(URL.toString, URL.setHref, .{});
-    pub const search = bridge.accessor(URL.getSearch, URL.setSearch, .{});
-    pub const hash = bridge.accessor(URL.getHash, URL.setHash, .{});
-    pub const pathname = bridge.accessor(URL.getPathname, URL.setPathname, .{});
-    pub const username = bridge.accessor(URL.getUsername, URL.setUsername, .{});
-    pub const password = bridge.accessor(URL.getPassword, URL.setPassword, .{});
-    pub const hostname = bridge.accessor(URL.getHostname, URL.setHostname, .{});
-    pub const host = bridge.accessor(URL.getHost, URL.setHost, .{});
-    pub const port = bridge.accessor(URL.getPort, URL.setPort, .{});
+    pub const href = bridge.accessor(URL.toString, URL.setHrefWebIDL, .{});
+    pub const search = bridge.accessor(URL.getSearch, URL.setSearchWebIDL, .{});
+    pub const hash = bridge.accessor(URL.getHash, URL.setHashWebIDL, .{});
+    pub const pathname = bridge.accessor(URL.getPathname, URL.setPathnameWebIDL, .{});
+    pub const username = bridge.accessor(URL.getUsername, URL.setUsernameWebIDL, .{});
+    pub const password = bridge.accessor(URL.getPassword, URL.setPasswordWebIDL, .{});
+    pub const hostname = bridge.accessor(URL.getHostname, URL.setHostnameWebIDL, .{});
+    pub const host = bridge.accessor(URL.getHost, URL.setHostWebIDL, .{});
+    pub const port = bridge.accessor(URL.getPort, URL.setPortWebIDL, .{});
     pub const origin = bridge.accessor(URL.getOrigin, null, .{});
-    pub const protocol = bridge.accessor(URL.getProtocol, URL.setProtocol, .{});
+    pub const protocol = bridge.accessor(URL.getProtocol, URL.setProtocolWebIDL, .{});
     pub const searchParams = bridge.accessor(URL.getSearchParams, null, .{});
 };
 
 const testing = @import("../../testing/testing.zig");
 test "WebApi: URL" {
     try testing.htmlRunner("url.html", .{});
+}
+
+test "WebApi: Rust URL parser migration" {
+    try testing.htmlRunner("regression/rust_url_backend.html", .{});
+}
+
+test "WebApi: Rust URL component setter conversion" {
+    try testing.htmlRunner("regression/rust_url_setters.html", .{});
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+// Cases informed by WPT dom/events/Event-constructors.any.js:
+// https://github.com/web-platform-tests/wpt/blob/master/dom/events/Event-constructors.any.js
+// Plus local dictionary ordering, inherited getters, defaults and lifetime regression.
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  function eq(actual,expected,label) {
+    if(!Object.is(actual,expected)) throw new Error(label+": expected "+expected+", got "+actual);
+  }
+  function throwsType(fn,label) {
+    let thrown=false;
+    try {fn();} catch(e) {thrown=true;eq(e instanceof TypeError,true,label);}
+    eq(thrown,true,label+" must throw");
+  }
+  const detail={token:42};
+  for(const C of [Event,CustomEvent]) {
+    eq(C.length,1,"constructor length");
+    for(const input of [null,undefined,{},Object.create(null)]) {
+      const e=new C("x",input);
+      eq(e.bubbles,false,"default bubbles");
+      eq(e.cancelable,false,"default cancelable");
+      eq(e.composed,false,"default composed");
+      if(C===CustomEvent)eq(e.detail,null,"default detail");
+    }
+    for(const input of [false,0,1,"", "abc",1n,Symbol("x")])
+      throwsType(()=>new C("x",input),"primitive dictionary");
+    const order=[];
+    const proto={get bubbles(){order.push("bubbles");return true;}};
+    const options=Object.create(proto);
+    Object.defineProperties(options,{
+      detail:{get(){order.push("detail");return detail;}},
+      composed:{get(){order.push("composed");return null;}},
+      cancelable:{get(){order.push("cancelable");return "false";}},
+      unknown:{get(){throw new Error("unknown getter");}}
+    });
+    const e=new C("x",options);
+    eq(order.join(","),C===CustomEvent?"bubbles,cancelable,composed,detail":"bubbles,cancelable,composed","base-to-derived Get order");
+    eq(e.bubbles,true,"inherited getter");
+    eq(e.cancelable,true,"boolean ToBoolean");
+    eq(e.composed,false,"null bool");
+    if(C===CustomEvent)eq(e.detail,detail,"detail identity");
+    const sentinel={name:"getter exception"};
+    let gets=0;
+    try {
+      new C("x",{get bubbles(){gets++;throw sentinel;},get cancelable(){gets++;return true;}});
+      throw new Error("expected getter exception");
+    } catch(e) {eq(e,sentinel,"exception identity");}
+    eq(gets,1,"stop after abrupt completion");
+    const fn=()=>{};
+    fn.bubbles=true;
+    eq(new C("x",fn).bubbles,true,"callable dictionary object");
+    eq(new C("x",{bubbles:undefined}).bubbles,false,"undefined uses default");
+  }
+  for(const v of [null,undefined,false,0,"",detail,Symbol("detail")]) {
+    const e=new CustomEvent("x",{detail:v});
+    eq(e.detail,v===undefined?null:v,"any detail");
+  }
+  document.body.id="pass";
+} catch(e) {document.body.textContent=String(e.stack||e);}
+</script>

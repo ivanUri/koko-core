@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  function eq(a,b,label) {
+    if (a !== b) throw new Error(label + ": expected " + b + ", got " + a);
+  }
+  function check(tag,prop,attr,boolean=false) {
+    const e = document.createElement(tag);
+    const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e),prop);
+    eq(typeof d?.get,"function",tag+"."+prop+" getter");
+    eq(typeof d?.set,"function",tag+"."+prop+" setter");
+    eq(e[prop],boolean?false:"",prop+" absent");
+    e[prop] = boolean?true:"example";
+    eq(e.getAttribute(attr),boolean?"":"example",prop+" reflected setter");
+    e.setAttribute(attr,"changed");
+    eq(e[prop],boolean?true:"changed",prop+" reflected getter");
+    if (boolean) {
+      e[prop]=false;
+      eq(e.hasAttribute(attr),false,prop+" false removes");
+      e[prop]="false";
+      eq(e.hasAttribute(attr),true,prop+" truthy");
+    } else {
+      e[prop]=null;
+      eq(e.getAttribute(attr),"null",prop+" DOMString null");
+    }
+    e.removeAttribute(attr);
+    eq(e[prop],boolean?false:"",prop+" removed");
+  }
+  for(const prop of ["alt","coords","shape","download"]) check("area",prop,prop);
+  check("area","noHref","nohref",true);
+  for(const tag of ["td","th"]) {
+    for(const prop of ["headers","abbr","align","axis","height","width"]) check(tag,prop,prop);
+    check(tag,"ch","char");
+    check(tag,"chOff","charoff");
+    check(tag,"vAlign","valign");
+    check(tag,"noWrap","nowrap",true);
+  }
+  for(const prop of ["align","border","frame","rules","summary","width"]) check("table",prop,prop);
+  for(const [prop,attr] of [["integrity","integrity"],["event","event"],["htmlFor","for"]]) check("script",prop,attr);
+  document.body.id="pass";
+} catch(error) {
+  document.body.textContent=String(error.stack||error);
+}
+</script>

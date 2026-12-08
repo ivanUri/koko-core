@@ -301,8 +301,8 @@ pub fn bytes(self: *const Blob, exec: *Execution) !js.Promise {
 /// from a subset of the blob on which it's called.
 pub fn slice(
     self: *const Blob,
-    start_: ?i32,
-    end_: ?i32,
+    start_: ?i64,
+    end_: ?i64,
     content_type_: ?[]const u8,
     page: *Page,
 ) !*Blob {
@@ -311,18 +311,18 @@ pub fn slice(
     const start = blk: {
         const requested_start = start_ orelse break :blk 0;
         if (requested_start < 0) {
-            break :blk data.len -| @abs(requested_start);
+            break :blk data.len - @as(usize, @intCast(@min(@as(u64, data.len), @abs(requested_start))));
         }
-        break :blk @min(data.len, @as(u31, @intCast(requested_start)));
+        break :blk @as(usize, @intCast(@min(@as(u64, data.len), @as(u64, @intCast(requested_start)))));
     };
 
     const end: usize = blk: {
         const requested_end = end_ orelse break :blk data.len;
         if (requested_end < 0) {
-            break :blk @max(start, data.len -| @abs(requested_end));
+            break :blk @max(start, data.len - @as(usize, @intCast(@min(@as(u64, data.len), @abs(requested_end)))));
         }
 
-        break :blk @min(data.len, @max(start, @as(u31, @intCast(requested_end))));
+        break :blk @max(start, @as(usize, @intCast(@min(@as(u64, data.len), @as(u64, @intCast(requested_end))))));
     };
 
     return Blob.initFromBytes(data[start..end], content_type_ orelse "", false, page);
@@ -360,7 +360,7 @@ pub const JsApi = struct {
     pub const text = bridge.function(Blob.text, .{});
     pub const textStream = bridge.function(Blob.textStream, .{});
     pub const bytes = bridge.function(Blob.bytes, .{});
-    pub const slice = bridge.function(Blob.slice, .{});
+    pub const slice = bridge.function(Blob.slice, .{ .webidl_integer_modes = &.{ .clamp, .clamp } });
     pub const size = bridge.accessor(Blob.getSize, null, .{});
     pub const @"type" = bridge.accessor(Blob.getType, null, .{});
     pub const stream = bridge.function(Blob.stream, .{});
@@ -370,4 +370,8 @@ pub const JsApi = struct {
 const testing = @import("../../testing/testing.zig");
 test "WebApi: Blob" {
     try testing.htmlRunner("blob.html", .{});
+}
+
+test "WebApi: Blob WebIDL clamp conversion" {
+    try testing.htmlRunner("regression/blob_webidl_integer.html", .{});
 }

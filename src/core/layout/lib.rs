@@ -23,6 +23,7 @@ mod taffy_mapping;
 pub mod inline_layout;
 pub mod formatting_tree;
 mod inline_live;
+mod url_backend;
 
 // Experimental, measured-fragment projection; not part of live DOM geometry.
 pub mod inline_projection;

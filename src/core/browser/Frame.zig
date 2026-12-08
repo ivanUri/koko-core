@@ -231,6 +231,16 @@ extern fn koko_stylo_engine_new(
     out_engine: *?*anyopaque,
 ) StyloCStatus;
 extern fn koko_stylo_engine_destroy(engine: ?*anyopaque) StyloCStatus;
+extern fn koko_stylo_engine_set_media_device(engine: ?*anyopaque, device: MediaDevice) u32;
+pub const MediaDevice = extern struct {
+    width: f32,
+    height: f32,
+    screen_width: f32,
+    screen_height: f32,
+    dpr: f32,
+    dark: u32,
+};
+
 extern fn koko_stylo_engine_replace_stylesheets(
     engine: ?*anyopaque,
     inputs: [*c]const Abi.StylesheetInput,
@@ -607,6 +617,7 @@ _style_engine_document: ?*Document = null,
 _style_engine_generation: u64 = 0,
 _style_engine_active: bool = false,
 _stylo_prepared_stylesheet_generation: u64 = 0,
+_stylo_prepared_media: ?MediaDevice = null,
 _stylo_adopted_stylesheet_signature: u64 = 0,
 _style_node_sequence: u32 = 1,
 // Monotonic identities for Core selector handles; never a DOM pointer key.
@@ -1979,8 +1990,12 @@ fn styloPrepareForLayout(
     // getComputedStyle()/layout read in a stable generation.
     const stylesheet_generation = frame._style_engine.stylesheetGeneration();
     const adopted_signature = styloAdoptedStylesheetSignature(frame);
+    const media = frame.mediaDevice();
+    const media_unchanged = if (frame._stylo_prepared_media) |previous| std.meta.eql(previous, media) else false;
     if (frame._stylo_prepared_stylesheet_generation == stylesheet_generation and
-        frame._stylo_adopted_stylesheet_signature == adopted_signature) return Abi.status_ok;
+        frame._stylo_adopted_stylesheet_signature == adopted_signature and media_unchanged) return Abi.status_ok;
+    const media_status = styloMapStatus(koko_stylo_engine_set_media_device(engine, media));
+    if (media_status != Abi.status_ok) return media_status;
     // Parser-time <style> callbacks intentionally defer CSSStyleSheet
     // allocation. Materialize those deferred sheets before taking the Stylo
     // snapshot so the first computed-style read sees the authoritative CSS.
@@ -2023,6 +2038,7 @@ fn styloPrepareForLayout(
     if (status == Abi.status_ok) {
         frame._stylo_prepared_stylesheet_generation = frame._style_engine.stylesheetGeneration();
         frame._stylo_adopted_stylesheet_signature = adopted_signature;
+        frame._stylo_prepared_media = media;
     }
     return status;
 }
@@ -2785,6 +2801,19 @@ pub fn windowProfile(self: *const Frame) FingerprintProfile.WindowProfile {
         result.inner_height = viewport.height;
     }
     return result;
+}
+
+pub fn mediaDevice(self: *const Frame) MediaDevice {
+    const window = self.windowProfile();
+    const screen = self.identityProfile().screen;
+    return .{
+        .width = @floatFromInt(window.inner_width),
+        .height = @floatFromInt(window.inner_height),
+        .screen_width = @floatFromInt(screen.width),
+        .screen_height = @floatFromInt(screen.height),
+        .dpr = @floatCast(self.devicePixelRatio()),
+        .dark = @intFromBool(std.ascii.eqlIgnoreCase(self.loadedProfile().persona.network.prefers_color_scheme, "dark")),
+    };
 }
 
 pub fn devicePixelRatio(self: *const Frame) f64 {

@@ -34,6 +34,14 @@ pub const Isolate = @import("Isolate.zig");
 pub const HandleScope = @import("HandleScope.zig");
 
 pub const Value = @import("Value.zig");
+pub const WebIDLString = @import("WebIDLString.zig");
+pub const WebIDLFloat = @import("WebIDLFloat.zig");
+pub const WebIDLDictionary = @import("WebIDLDictionary.zig");
+pub const WebIDLInteger = @import("WebIDLInteger.zig");
+pub const WebIDLSequence = @import("WebIDLSequence.zig");
+pub const WebIDLUnion = @import("WebIDLUnion.zig");
+pub const WebIDLOverload = @import("WebIDLOverload.zig");
+pub const WebIDLCallback = @import("WebIDLCallback.zig");
 pub const Array = @import("Array.zig");
 pub const String = @import("String.zig");
 pub const Object = @import("Object.zig");
@@ -184,6 +192,16 @@ pub const NullableString = struct {
 /// CharacterData semantics. Non-string values are coerced via ToString.
 pub const Wtf8String = struct {
     value: []const u8,
+};
+
+/// Explicit WebIDL USVString parameter, stored as scalar-value UTF-8.
+pub const USVString = struct {
+    value: []const u8,
+};
+
+/// Explicit WebIDL ByteString parameter, stored as Latin-1 bytes.
+pub const ByteString = struct {
+    bytes: []const u8,
 };
 
 /// DOM string return value that may contain lone UTF-16 surrogates (WTF-8 storage).

@@ -361,10 +361,7 @@ pub fn setData(self: *CData, value: ?[]const u8, frame: *Frame) !void {
 /// which includes live range updates.
 /// Handles [LegacyNullToEmptyString]: null → "" per spec.
 pub fn _setData(self: *CData, value: js.Value, frame: *Frame) !void {
-    const new_data: js.Wtf8String = if (value.isNull())
-        .{ .value = "" }
-    else
-        try value.toZig(js.Wtf8String);
+    const new_data: js.Wtf8String = .{ .value = try js.WebIDLString.legacyNullToEmptyString(value) };
     const length = self.getLength();
     try self.replaceData(0, length, new_data, frame);
 }

@@ -1,4 +1,8 @@
 // Generate reviewable metadata, not fabricated native implementations.
+function hasTypeAnnotations(value) {
+  if (Array.isArray(value)) return value.some(hasTypeAnnotations);
+  return !!value && (!!value.extendedAttributes?.length || !!value.children?.some(hasTypeAnnotations));
+}
 export function generateBindingMetadata(inventory) {
   if (inventory?.kind !== "webidl-inventory" || !Array.isArray(inventory.members)) throw new TypeError("Expected WebIDL inventory");
   const groups = new Map();
@@ -10,6 +14,7 @@ export function generateBindingMetadata(inventory) {
     const args = (member.arguments ?? []).map(a => ({
       name: a.name, type: a.type, optional: !!a.optional, variadic: !!a.variadic,
       default: a.default ?? null, extendedAttributes: a.extendedAttributes ?? [],
+      ...(hasTypeAnnotations(a.typeAnnotations) ? {typeAnnotations:a.typeAnnotations} : {}),
     }));
     const signature = {
       arguments: args,
@@ -17,6 +22,7 @@ export function generateBindingMetadata(inventory) {
       returnType: member.returnType ?? member.type ?? null,
       readonly: !!member.readonly,
       extendedAttributes: member.extendedAttributes ?? [],
+      ...(hasTypeAnnotations(member.typeAnnotations) ? {typeAnnotations:member.typeAnnotations} : {}),
     };
     if (!group.signatures.some(s => JSON.stringify(s) === JSON.stringify(signature))) group.signatures.push(signature);
     groups.set(key, group);
@@ -24,7 +30,7 @@ export function generateBindingMetadata(inventory) {
   const bindings = [...groups.values()].map(group => {
     group.signatures.sort((a,b) => JSON.stringify(a).localeCompare(JSON.stringify(b), "en"));
     return {...group, length: Math.min(...group.signatures.map(s=>s.required)),
-      requiresManualReview: group.signatures.length > 1 || group.signatures.some(s=>s.arguments.some(a=>a.variadic || a.extendedAttributes.length || /[<(]/.test(a.type ?? "")))};
+      requiresManualReview: group.signatures.length > 1 || group.signatures.some(s=>hasTypeAnnotations(s.typeAnnotations) || s.arguments.some(a=>a.variadic || a.extendedAttributes.length || hasTypeAnnotations(a.typeAnnotations) || /[<(]/.test(a.type ?? "")))};
   }).sort((a,b)=>JSON.stringify([a.interface,a.kind,a.name,a.static]).localeCompare(JSON.stringify([b.interface,b.kind,b.name,b.static]),"en"));
   return {schemaVersion: 1, kind: "webidl-binding-metadata", source: inventory.source, bindings};
 }

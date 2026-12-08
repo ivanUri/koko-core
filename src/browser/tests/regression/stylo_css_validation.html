@@ -1,0 +1,19 @@
+<!doctype html>
+<body id="pending"></body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+try {
+ function eq(a,b){if(a!==b)throw Error(a+" != "+b);}
+ eq(CSS.supports("display","grid"),true);
+ eq(CSS.supports("color","not-a-color"),false);
+ eq(CSS.supports("unknown-koko-property","1"),false);
+ eq(CSS.supports("(display: grid) and (color: red)"),true);
+ eq(CSS.supports("not (display: invalid-value)"),true);
+ eq(CSS.supports("color","red; width: 1px"),false);
+ const el=document.createElement("div");
+ el.style.setProperty("color","red");
+ el.style.setProperty("color","not-a-color");
+ eq(el.style.getPropertyValue("color"),"red");
+ document.body.id="pass";
+}catch(e){document.body.textContent=String(e.stack||e);}
+</script>
