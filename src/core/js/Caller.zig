@@ -1202,19 +1202,19 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
                 // Preserve pending JS coercion exceptions.
                 @field(args, tupleFieldName(field_index)) = try WebIDLInteger.fromValue(param.?, js_val, integer_mode.?);
             } else {
-            @field(args, tupleFieldName(field_index)) = local.jsValueToZig(param.?, js_val) catch |err| {
-                const DOMException = @import("../dom/DOMException.zig");
-                if (DOMException.fromError(err) != null) {
-                    // I don't love this. But we have [a few] cases when trying to
-                    // map a JS Value that we have a specific DOMException to throw.
-                    // Ideally we should only do this if dom_exception = true in the
-                    // bridge definition. But we don't have access to that here.
-                    // Instead, we just rely on the fact that local.jsValueToZig
-                    // only throws a DOMException-known error when it should.
-                    return err;
-                }
-                return error.InvalidArgument;
-            };
+                @field(args, tupleFieldName(field_index)) = local.jsValueToZig(param.?, js_val) catch |err| {
+                    const DOMException = @import("../dom/DOMException.zig");
+                    if (DOMException.fromError(err) != null) {
+                        // I don't love this. But we have [a few] cases when trying to
+                        // map a JS Value that we have a specific DOMException to throw.
+                        // Ideally we should only do this if dom_exception = true in the
+                        // bridge definition. But we don't have access to that here.
+                        // Instead, we just rely on the fact that local.jsValueToZig
+                        // only throws a DOMException-known error when it should.
+                        return err;
+                    }
+                    return error.InvalidArgument;
+                };
             }
         }
     }
