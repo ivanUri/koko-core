@@ -56,3 +56,21 @@ test "Rust URL backend copies canonical href into the caller allocator" {
     try std.testing.expect(try canParse("https://example.com", null));
     try std.testing.expectError(error.TypeError, parse(allocator, "bad", null));
 }
+
+pub const Component = enum(u8) { protocol, host, hostname, port, pathname, search, hash, username, password };
+extern fn koko_url_set(current: [*]const u8, current_len: usize, component: u8, value: [*]const u8, value_len: usize, out: *?*Handle) i32;
+
+pub fn set(allocator: std.mem.Allocator, current: []const u8, component: Component, value: []const u8) (Error || std.mem.Allocator.Error)![:0]const u8 {
+    var out: ?*Handle = null;
+    const status = koko_url_set(current.ptr, current.len, @intFromEnum(component), value.ptr, value.len, &out);
+    const handle = switch (status) {
+        0 => out orelse return error.UrlBackendFailure,
+        1 => return error.TypeError,
+        2 => return error.InvalidUtf8,
+        else => return error.UrlBackendFailure,
+    };
+    defer koko_url_free(handle);
+    var len: usize = 0;
+    const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
+    return allocator.dupeZ(u8, ptr[0..len]);
+}

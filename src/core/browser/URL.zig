@@ -1993,234 +1993,40 @@ pub fn buildUrl(
     }, 0);
 }
 
-/// URL Standard protocol setter: basic URL parser with scheme start state.
-/// Strips leading C0/space, lowercases ASCII scheme, validates, then applies
-/// special-scheme / cannot-be-a-base / file-empty-host rules (no test hardcoding).
 pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    // 1) leading C0 controls + spaces (URL basic URL parser buffer prep)
-    var i: usize = 0;
-    while (i < value.len and isC0ControlOrSpace(value[i])) : (i += 1) {}
-    const trimmed = value[i..];
-
-    // 2) collect scheme characters; trailing ':' is optional in the setter input
-    var end: usize = 0;
-    while (end < trimmed.len) : (end += 1) {
-        const c = trimmed[end];
-        if (c == ':') break;
-        // scheme state: ALPHA / DIGIT / + / - / .
-        const ok = std.ascii.isAlphanumeric(c) or c == '+' or c == '-' or c == '.';
-        if (!ok) {
-            // invalid scheme → no-op
-            return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-        }
-    }
-    const scheme_raw = trimmed[0..end];
-    if (scheme_raw.len == 0) {
-        // empty scheme (including empty string after strip) → no-op
-        return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    }
-    if (!std.ascii.isAlphabetic(scheme_raw[0])) {
-        return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    }
-
-    // 3) lowercase ASCII scheme + colon
-    var scheme_buf: [64]u8 = undefined;
-    if (scheme_raw.len >= scheme_buf.len) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    for (scheme_raw, 0..) |c, idx| {
-        scheme_buf[idx] = if (c >= 'A' and c <= 'Z') c + 32 else c;
-    }
-    scheme_buf[scheme_raw.len] = ':';
-    const protocol = scheme_buf[0 .. scheme_raw.len + 1];
-
-    const pathname = getPathname(current);
-    const search = getSearch(current);
-    const hash = getHash(current);
-    const current_protocol = getProtocol(current);
-    const new_is_special = isSpecialScheme(protocol);
-
-    // cannot-be-a-base-URL: special scheme switch is a no-op; non-special rewrites scheme.
-    if (isCannotBeABase(current)) {
-        if (new_is_special) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-        return buildOpaqueUrl(allocator, protocol, pathname, search, hash);
-    }
-
-    // file URL with empty / localhost host cannot switch to another special scheme
-    // (URL Standard: "file" + no host).
-    if (std.ascii.eqlIgnoreCase(current_protocol, "file:")) {
-        const host = getHost(current);
-        const empty_or_localhost = host.len == 0 or std.ascii.eqlIgnoreCase(host, "localhost");
-        if (empty_or_localhost and new_is_special and !std.ascii.eqlIgnoreCase(protocol, "file:")) {
-            return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-        }
-    }
-
-    // Cannot switch to file: if URL has username, password, or non-default port
-    // (URL Standard protocol setter).
-    if (std.ascii.eqlIgnoreCase(protocol, "file:")) {
-        const username = getUsername(current);
-        const password = getPassword(current);
-        const port = getPort(current);
-        if (username.len > 0 or password.len > 0 or port.len > 0) {
-            return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-        }
-    }
-
-    const host = getHost(current);
-    return buildUrl(allocator, protocol, host, pathname, search, hash);
+    return Backend.set(allocator, current, .protocol, value);
 }
 
 pub fn setHost(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    const protocol = getProtocol(current);
-    const pathname = getPathname(current);
-    const search = getSearch(current);
-    const hash = getHash(current);
-
-    // Check if the new value includes a port
-    const colon_pos = std.mem.lastIndexOfScalar(u8, value, ':');
-    const clean_host = if (colon_pos) |pos| blk: {
-        const port_str = value[pos + 1 ..];
-        // Remove default ports
-        if (std.mem.eql(u8, protocol, "https:") and std.mem.eql(u8, port_str, "443")) {
-            break :blk value[0..pos];
-        }
-        if (std.mem.eql(u8, protocol, "http:") and std.mem.eql(u8, port_str, "80")) {
-            break :blk value[0..pos];
-        }
-        break :blk value;
-    } else blk: {
-        // No port in new value - preserve existing port
-        const current_port = getPort(current);
-        if (current_port.len > 0) {
-            break :blk try std.fmt.allocPrint(allocator, "{s}:{s}", .{ value, current_port });
-        }
-        break :blk value;
-    };
-
-    return buildUrl(allocator, protocol, clean_host, pathname, search, hash);
+    return Backend.set(allocator, current, .host, value);
 }
 
 pub fn setHostname(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    const current_port = getPort(current);
-    const new_host = if (current_port.len > 0)
-        try std.fmt.allocPrint(allocator, "{s}:{s}", .{ value, current_port })
-    else
-        value;
-
-    return setHost(current, new_host, allocator);
+    return Backend.set(allocator, current, .hostname, value);
 }
 
 pub fn setPort(current: [:0]const u8, value: ?[]const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    const hostname = getHostname(current);
-    const protocol = getProtocol(current);
-    const pathname = getPathname(current);
-    const search = getSearch(current);
-    const hash = getHash(current);
-
-    // Handle null or default ports
-    const new_host = if (value) |port_str| blk: {
-        if (port_str.len == 0) {
-            break :blk hostname;
-        }
-        // Check if this is a default port for the protocol
-        if (std.mem.eql(u8, protocol, "https:") and std.mem.eql(u8, port_str, "443")) {
-            break :blk hostname;
-        }
-        if (std.mem.eql(u8, protocol, "http:") and std.mem.eql(u8, port_str, "80")) {
-            break :blk hostname;
-        }
-        break :blk try std.fmt.allocPrint(allocator, "{s}:{s}", .{ hostname, port_str });
-    } else hostname;
-
-    return buildUrl(allocator, protocol, new_host, pathname, search, hash);
+    return Backend.set(allocator, current, .port, value orelse "");
 }
 
 pub fn setPathname(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    const protocol = getProtocol(current);
-    const host = getHost(current);
-    const search = getSearch(current);
-    const hash = getHash(current);
-
-    const encoded = try percentEncodeSegment(allocator, value, .path);
-
-    // Add / prefix if not present and value is not empty
-    const pathname = if (encoded.len > 0 and encoded[0] != '/')
-        try std.fmt.allocPrint(allocator, "/{s}", .{encoded})
-    else
-        encoded;
-
-    return buildUrl(allocator, protocol, host, pathname, search, hash);
+    return Backend.set(allocator, current, .pathname, value);
 }
 
 pub fn setSearch(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    const protocol = getProtocol(current);
-    const pathname = getPathname(current);
-    const hash = getHash(current);
-
-    const encoded = try percentEncodeSegment(allocator, value, .query);
-
-    // Add ? prefix if not present and value is not empty
-    const search = if (encoded.len > 0 and value[0] != '?')
-        try std.fmt.allocPrint(allocator, "?{s}", .{encoded})
-    else
-        encoded;
-
-    if (isCannotBeABase(current)) {
-        return buildOpaqueUrl(allocator, protocol, pathname, search, hash);
-    }
-
-    const host = getHost(current);
-    return buildUrl(allocator, protocol, host, pathname, search, hash);
+    return Backend.set(allocator, current, .search, value);
 }
 
 pub fn setHash(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    const protocol = getProtocol(current);
-    const pathname = getPathname(current);
-    const search = getSearch(current);
-
-    const encoded = try percentEncodeSegment(allocator, value, .fragment);
-
-    // Add # prefix if not present and value is not empty
-    const hash = if (encoded.len > 0 and encoded[0] != '#')
-        try std.fmt.allocPrint(allocator, "#{s}", .{encoded})
-    else
-        encoded;
-
-    if (isCannotBeABase(current)) {
-        return buildOpaqueUrl(allocator, protocol, pathname, search, hash);
-    }
-
-    const host = getHost(current);
-    return buildUrl(allocator, protocol, host, pathname, search, hash);
+    return Backend.set(allocator, current, .hash, value);
 }
 
 pub fn setUsername(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    const protocol = getProtocol(current);
-    const host = getHost(current);
-    const pathname = getPathname(current);
-    const search = getSearch(current);
-    const hash = getHash(current);
-    const password = getPassword(current);
-
-    const encoded_username = try percentEncodeSegment(allocator, value, .userinfo);
-    return buildUrlWithUserInfo(allocator, protocol, encoded_username, password, host, pathname, search, hash);
+    return Backend.set(allocator, current, .username, value);
 }
 
 pub fn setPassword(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
-    if (isCannotBeABase(current)) return std.fmt.allocPrintSentinel(allocator, "{s}", .{current}, 0);
-    const protocol = getProtocol(current);
-    const host = getHost(current);
-    const pathname = getPathname(current);
-    const search = getSearch(current);
-    const hash = getHash(current);
-    const username = getUsername(current);
-
-    const encoded_password = try percentEncodeSegment(allocator, value, .userinfo);
-    return buildUrlWithUserInfo(allocator, protocol, username, encoded_password, host, pathname, search, hash);
+    return Backend.set(allocator, current, .password, value);
 }
 
 fn buildUrlWithUserInfo(
@@ -3378,4 +3184,15 @@ test "URL: shared backend resolves absolute bases and rejects invalid URLs" {
     try testing.expectError(error.TypeError, resolve(allocator, "https://[::", "https://example.com/", .{}));
     try testing.expectString("some/hello", try resolve(allocator, "some/page", "hello", .{}));
     try testing.expectString("http://example.com/", try resolve(allocator, "http:", "//example.com/", .{}));
+}
+
+test "URL: shared browser component setters" {
+    defer testing.reset();
+    const a = testing.arena_allocator;
+    const url = "https://user:pass@example.com:8443/a?x#f";
+    try testing.expectString("https://user:pass@example.com:8443/b?x#f", try setPathname(url, "/a/../b", a));
+    try testing.expectString("https://user:pass@example.com:8443/a?y#f", try setSearch(url, "?y", a));
+    try testing.expectString("https://user:pass@example.com:8443/a?x", try setHash(url, "", a));
+    try testing.expectString(url, try setPort(url, "99999", a));
+    try testing.expectString("https://user:pass@example.com/a?x#f", try setPort(url, "443", a));
 }

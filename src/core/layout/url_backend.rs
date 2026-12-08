@@ -123,3 +123,33 @@ mod tests {
         assert!(handle.is_null());
     }
 }
+
+// Browser-specific setter semantics are provided by url::quirks, not the
+// generic Url setters. Invalid component assignments leave the URL unchanged.
+#[no_mangle]
+pub unsafe extern "C" fn koko_url_set(current: *const u8, current_len: usize, component: u8, value: *const u8, value_len: usize, out: *mut *mut Url) -> i32 {
+    if out.is_null() { return INVALID_ARGUMENT; }
+    unsafe { *out = std::ptr::null_mut() };
+    match catch_unwind(AssertUnwindSafe(|| -> Result<Url, i32> {
+        let mut url = Url::parse(unsafe { input(current, current_len) }?).map_err(|_| INVALID_URL)?;
+        let value = unsafe { input(value, value_len) }?;
+        let original = url.clone();
+        let result = match component {
+            0 => url::quirks::set_protocol(&mut url, value),
+            1 => url::quirks::set_host(&mut url, value),
+            2 => url::quirks::set_hostname(&mut url, value),
+            3 => url::quirks::set_port(&mut url, value),
+            4 => { url::quirks::set_pathname(&mut url, value); Ok(()) },
+            5 => { url::quirks::set_search(&mut url, value); Ok(()) },
+            6 => { url::quirks::set_hash(&mut url, value); Ok(()) },
+            7 => url::quirks::set_username(&mut url, value),
+            8 => url::quirks::set_password(&mut url, value),
+            _ => return Err(INVALID_ARGUMENT),
+        };
+        Ok(if result.is_ok() { url } else { original })
+    })) {
+        Ok(Ok(url)) => { unsafe { *out = Box::into_raw(Box::new(url)) }; OK }
+        Ok(Err(status)) => status,
+        Err(_) => PANIC,
+    }
+}

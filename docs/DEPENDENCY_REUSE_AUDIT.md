@@ -228,3 +228,9 @@ Nguồn chính là các file repository được đọc tại snapshot đã ghi 
 - Existing relative-path utility, scheme-only base shorthand and explicit document encoding remain on the named resolveLegacy path. This is a deliberate migration boundary, not a claim that the old algorithm is removed.
 - Internal canParse now uses rust-url instead of the duplicated fixed 8192-byte buffer, resolve and validation sequence. Its empty-base sentinel remains for internal compatibility; JS bindings retain explicit empty-base rejection.
 - Added deterministic native regression cases for encoded dot segments, fragment removal, IPv4 normalization, invalid base/input, and retained legacy relative paths. Native execution pending. Source size 3354 -> 3382 lines; no overall reduction claimed. Next retire explicit encoding path using rust-url encoding override and audit relative-path callers before deleting resolveLegacy.
+
+## 15. Implementation batch 1C — URL component setters
+
+- Verified the locked rust-url v2.5.9 upstream quirks.rs exports all nine browser-specific setters. Replaced handwritten Zig protocol/host/hostname/port/pathname/search/hash/username/password implementations with shared C ABI calls to those functions. Invalid component assignments preserve the original parsed URL; no legacy fallback.
+- browser/URL.zig: 3382 -> 3199 lines (includes new regression test). Shared legacy helpers remain for resolver and serialization. Rust/Zig bridge grows to support nine operations; no dependency changes.
+- Native build, WPT setters and integration tests pending. Existing native callers with noncanonical or invalid current URLs require verification; USVString conversion of all DOM setters is a separate follow-up. No runtime parity claimed.
