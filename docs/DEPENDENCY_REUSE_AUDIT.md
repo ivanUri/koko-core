@@ -240,3 +240,7 @@ Nguồn chính là các file repository được đọc tại snapshot đã ghi 
 - Removed private buildOpaqueUrl helper after confirming no references remain in browser/URL.zig. Source 3199 -> 3184 lines.
 - All nine DOM component setters now use explicit USVString conversion before Rust; native signatures retained. Added regression for surrogate replacement, null/undefined conversion, invalid/default ports, Symbol rejection and live searchParams identity. Fixture syntax checked only.
 - Kept borrowed-slice getters deliberately: reparsing canonical href and allocating for each getter would add overhead. Origin/security and legacy encoding remain pending; no native test run or full parser deletion claimed.
+
+## 17. Implementation batch 1E — document encoding backend
+
+Standard absolute URL resolution now uses rust-url for explicit UTF-8 and legacy charset labels as well as absent encoding. The legacy query override uses the existing encoding_rs crate, output encoding normalization and NCR fallback supplied by encoding_rs. Unknown labels use UTF-8. No new dependency. Relative utility and scheme-only shorthand remain on resolveLegacy; standalone ensureEncoded callers have not been migrated. Added native expected-value cases for UTF-8 path and Windows-1252 query. Native compilation and WPT remain pending; verify closure lifetime/type, NCR behavior and all legacy encoding vectors before deleting old parser. browser/URL.zig 3184 -> 3197 lines; this batch adds bridge/test code rather than claiming net deletion.

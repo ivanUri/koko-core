@@ -74,3 +74,21 @@ pub fn set(allocator: std.mem.Allocator, current: []const u8, component: Compone
     const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
     return allocator.dupeZ(u8, ptr[0..len]);
 }
+
+extern fn koko_url_parse_encoded(text: [*]const u8, len: usize, base: [*]const u8, base_len: usize, has_base: u8, label: [*]const u8, label_len: usize, out: *?*Handle) i32;
+
+pub fn parseEncoded(allocator: std.mem.Allocator, text: []const u8, base: ?[]const u8, label: []const u8) (Error || std.mem.Allocator.Error)![:0]const u8 {
+    var out: ?*Handle = null;
+    const b = base orelse "";
+    const status = koko_url_parse_encoded(text.ptr, text.len, b.ptr, b.len, @intFromBool(base != null), label.ptr, label.len, &out);
+    const handle = switch (status) {
+        0 => out orelse return error.UrlBackendFailure,
+        1 => return error.TypeError,
+        2 => return error.InvalidUtf8,
+        else => return error.UrlBackendFailure,
+    };
+    defer koko_url_free(handle);
+    var len: usize = 0;
+    const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
+    return allocator.dupeZ(u8, ptr[0..len]);
+}

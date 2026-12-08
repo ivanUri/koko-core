@@ -116,16 +116,22 @@ pub fn resolve(allocator: Allocator, base: [:0]const u8, source_path: anytype, o
     // shorthand (e.g. http: + //host) explicitly separate.
     const scheme_only_base = base.len > 0 and base[base.len - 1] == ':' and
         std.mem.indexOfScalar(u8, base, ':') == base.len - 1;
-    if (opts.encoding == null and (opts.always_dupe or
+    if (opts.always_dupe or
         (base.len > 0 and hasSchemePrefix(base) and !scheme_only_base) or
-        (base.len == 0 and hasSchemePrefix(path))))
+        (base.len == 0 and hasSchemePrefix(path)))
     {
-        return Backend.parse(allocator, path, if (base.len == 0) null else base);
+        const parsed_base: ?[]const u8 = if (base.len == 0) null else base;
+        if (opts.encoding) |encoding| {
+            if (!std.ascii.eqlIgnoreCase(encoding, "UTF-8")) {
+                return Backend.parseEncoded(allocator, path, parsed_base, encoding);
+            }
+        }
+        return Backend.parse(allocator, path, parsed_base);
     }
     return resolveLegacy(allocator, base, source_path, opts);
 }
 
-// Compatibility-only resolver: document encoding, relative filesystem-like
+// Compatibility-only resolver: relative filesystem-like
 // references and scheme-only bases. Retire after callers are migrated.
 fn resolveLegacy(allocator: Allocator, base: [:0]const u8, source_path: anytype, opts: ResolveOpts) ![:0]const u8 {
     const PT = @TypeOf(source_path);
@@ -3180,4 +3186,11 @@ test "URL: shared browser component setters" {
     try testing.expectString("https://user:pass@example.com:8443/a?x", try setHash(url, "", a));
     try testing.expectString(url, try setPort(url, "99999", a));
     try testing.expectString("https://user:pass@example.com/a?x#f", try setPort(url, "443", a));
+}
+
+test "URL: shared backend document encoding" {
+    defer testing.reset();
+    const a = testing.arena_allocator;
+    try testing.expectString("https://example.com/%C3%A9?q=%E9", try resolve(a, "https://example.com/", "é?q=é", .{ .encoding = "windows-1252" }));
+    try testing.expectString("https://example.com/%C3%A9?q=%C3%A9", try resolve(a, "https://example.com/", "é?q=é", .{ .encoding = "UTF-8" }));
 }

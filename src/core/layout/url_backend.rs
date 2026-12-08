@@ -153,3 +153,33 @@ pub unsafe extern "C" fn koko_url_set(current: *const u8, current_len: usize, co
         Err(_) => PANIC,
     }
 }
+
+#[no_mangle]
+pub unsafe extern "C" fn koko_url_parse_encoded(
+    text: *const u8, len: usize, base: *const u8, base_len: usize,
+    has_base: u8, label: *const u8, label_len: usize, out: *mut *mut Url,
+) -> i32 {
+    if out.is_null() { return INVALID_ARGUMENT; }
+    unsafe { *out = std::ptr::null_mut() };
+    match catch_unwind(AssertUnwindSafe(|| -> Result<Url, i32> {
+        let text = unsafe { input(text, len) }?;
+        let base = match has_base {
+            0 => None,
+            1 => Some(Url::parse(unsafe { input(base, base_len) }?).map_err(|_| INVALID_URL)?),
+            _ => return Err(INVALID_ARGUMENT),
+        };
+        let label = unsafe { input(label, label_len) }?;
+        let encoding = encoding_rs::Encoding::for_label(label.as_bytes())
+            .unwrap_or(encoding_rs::UTF_8).output_encoding();
+        let encode = |query: &str| -> std::borrow::Cow<'static, [u8]> {
+            std::borrow::Cow::Owned(encoding.encode(query).0.into_owned())
+        };
+        Url::options().base_url(base.as_ref())
+            .encoding_override(Some(&encode))
+            .parse(text).map_err(|_| INVALID_URL)
+    })) {
+        Ok(Ok(url)) => { unsafe { *out = Box::into_raw(Box::new(url)) }; OK }
+        Ok(Err(status)) => status,
+        Err(_) => PANIC,
+    }
+}
