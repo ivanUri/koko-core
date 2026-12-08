@@ -17,7 +17,7 @@
 - Nhánh làm việc: `feature/webidl2-compiler-p0`.
 - Draft PR: https://github.com/ivanUri/koko-core/pull/15
 - Main tại thời điểm ghi tài liệu: `747e76d699cd508adeccbd7af3782eb6fcdba235`.
-- Commit batch Dictionary: `80d00b7d25ea3e9b47f0cac20fa38f1b00b6bad3`. Đọc HEAD mới nhất để lấy follow-up fixes.
+- Commit advanced native core: `4cfde548251660e474cea69868cb0e7bd904f80a`; WPT + threshold integration: `9dda2510d7bc3d89b550182265677a4294cecf07`. Đọc HEAD mới nhất để lấy follow-up fixes.
 - WebRef pin: `fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731`, tree `8c6e2999f447b521d76e501744df82741761393f`.
 - Dependency tooling: webidl2@24.5.0, checksum đã đối chiếu với WebRef/GoogleChrome lockfiles. webidl-conversions v8.0.0 (BSD-2-Clause) dùng làm oracle tạo expected values; không phải dependency native.
 - Chưa merge main. Chưa chạy npm ci, full Node suite, native Zig/V8 build hoặc WPT runtime suite trong phiên tác giả. Không dùng GitHub Actions thay thế cho xác minh local khi không cần.
@@ -59,7 +59,8 @@ WebRef IDL (immutable pin)
 | Native floating-point conversion | d6228a9 | Code written; 96 oracle vectors |
 | Handoff ban đầu | e754fe9 | Documentation |
 | Native dictionary pilot | 80d00b7, 8b98c59 | Code written; EventInit / CustomEventInit |
-| Advanced conversion pilots | 4cfde54 | Code written; follow-up WPT integration in same PR |
+| Advanced conversion pilots | 4cfde54 | Code written; sequence, union, overload, callback |
+| WPT smoke + threshold union | 9dda251 | Code written; 6 pure JS smoke assertions |
 
 ### 4.1 Parser và migration audit
 
@@ -114,7 +115,7 @@ WebRef IDL (immutable pin)
 - `src/core/js/WebIDLDictionary.zig`: explicit groups base-to-derived, sorted and checked at comptime, one Get per field, default/required, null/undefined empty, primitive rejection. Initial support limited to boolean and borrowed any; no generic struct rewrite.
 - Native consumer: EventInit and CustomEventInit; preserve existing native constructor signatures. CustomEvent detail is borrowed until all getters succeed, then converted to Temp; errdefer releases on native constructor failure.
 - Local probe recognizes dictionary without invoking getters. Fixture `src/browser/tests/regression/webidl_dictionary_event.html`, informed by upstream WPT `dom/events/Event-constructors.any.js` and additional local cases.
-- MutationObserverInit deferred until Sequence/Iterable conversion (attributeFilter) can be implemented correctly; other dictionary member types, required member integration tests and native verification pending.
+- At this pilot stage MutationObserverInit was deferred; subsequently implemented in 4cfde54. Other dictionary member types, required member integration tests and native verification remain pending.
 - Fixture JavaScript syntax checked using JS Function compilation (not executed against Koko). No Zig compiler in authoring environment (checked `command -v zig`); no native build or test result claimed. Keep PR draft.
 
 ### 4.7 Advanced native conversion + WPT smoke (2026-12-09)
@@ -124,7 +125,7 @@ WebRef IDL (immutable pin)
 - Union: explicit interface-or-long and double-or-sequence families; no claim of generic union resolution. Overload: arity-only disjoint effective signatures, actual Select.remove consumer; type-distinguished and variadic overloads pending.
 - Callback: borrowed function argument then Temp promotion after all argument conversion, errdefer on failed native creation; MutationObserver/IntersectionObserver. Callback interfaces, callback realm invocation semantics and Promise remain pending.
 - Dictionary: MutationObserverInit now converts sequence attributeFilter; IntersectionObserverInit supports current root/rootMargin/threshold subset. delay/scrollMargin/trackVisibility remain unsupported.
-- Fixture: src/browser/tests/regression/webidl_advanced_conversion.html, JS syntax checked. WPT: compatibility/wpt/webidl-smoke.json pins WPT commit 8443715216f9912d4269ee388b216f279a308a1f; CDP adapter captures genuine testharness callback; 10 Window test IDs including idlharness. No WPT results yet.
+- Fixture: src/browser/tests/regression/webidl_advanced_conversion.html, JS syntax checked. WPT: compatibility/wpt/webidl-smoke.json pins WPT commit 8443715216f9912d4269ee388b216f279a308a1f; CDP adapter captures genuine testharness callback; 10 Window test IDs including idlharness. 10/10 corresponding WPT sources checked at pin and Window variants checked; 6 JS smoke assertions passed for status mapping and mocked completion registration. No WPT runtime results yet.
 - Local check: Node v22 available; Zig absent; git DNS to github.com failed. No native build or full test run. Do not merge or claim conformance yet.
 
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification

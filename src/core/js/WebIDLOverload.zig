@@ -29,7 +29,7 @@ pub fn select(comptime signatures: []const Signature, count: usize) error{TypeEr
 
 test "WebIDL arity overload selection" {
     const testing = std.testing;
-    const signatures = &.{ Signature{ .required = 0, .maximum = 0 }, Signature{ .required = 1, .maximum = 1 } };
+    const signatures: []const Signature = &.{ Signature{ .required = 0, .maximum = 0 }, Signature{ .required = 1, .maximum = 1 } };
     try testing.expectEqual(@as(usize, 0), try select(signatures, 0));
     try testing.expectEqual(@as(usize, 1), try select(signatures, 1));
     try testing.expectEqual(@as(usize, 1), try select(signatures, 5));

@@ -24,6 +24,25 @@ try {
   throwsType(()=>observer.observe(target,{attributeFilter:null}));
   throwsType(()=>new MutationObserver({}));
   throwsType(()=>new IntersectionObserver(null));
+  let thresholdGets=0, thresholdCoercions=0;
+  const threshold={get [Symbol.iterator](){thresholdGets++;return function*(){yield 0.75;yield 0.25;};},valueOf(){thresholdCoercions++;return 0.5;}};
+  const intersection=new IntersectionObserver(()=>{}, {threshold});
+  eq(Array.from(intersection.thresholds).join(","),"0.25,0.75","sequence union");
+  eq(thresholdGets,1,"union iterator lookup once");
+  eq(thresholdCoercions,0,"no speculative numeric conversion");
+  const scalar=new IntersectionObserver(()=>{}, {threshold:{valueOf(){thresholdCoercions++;return 0.5;}}});
+  eq(scalar.thresholds[0],0.5,"scalar union");
+  eq(thresholdCoercions,1,"scalar conversion once");
+  throwsType(()=>new IntersectionObserver(()=>{}, {threshold:NaN}));
+  const sentinel={name:"original conversion error"};
+  let closedAfterThrow=0;
+  const invalidNames={ [Symbol.iterator](){return {
+    next(){return {done:false,value:{toString(){throw sentinel;}}};},
+    return(){closedAfterThrow++;throw new Error("close exception must not replace original");}
+  };}};
+  try {observer.observe(target,{attributeFilter:invalidNames});throw new Error("expected exception");}
+  catch(error){eq(error,sentinel,"iterator original exception");}
+  eq(closedAfterThrow,1,"iterator closed once");
   const select=document.createElement("select");
   const a=document.createElement("option"),b=document.createElement("option");
   select.add(a);select.add(b,a);eq(select.options[0],b,"interface union");

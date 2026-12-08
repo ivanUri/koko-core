@@ -10,7 +10,7 @@
     "/dom/nodes/MutationObserver-callback-arguments.html",
     "/html/semantics/forms/the-select-element/select-add.html",
     "/html/semantics/forms/the-select-element/select-remove.html",
-    "/dom/idlharness.any.html",
+    "/dom/events/EventTarget-constructible.any.html",
     "/dom/idlharness.window.html",
     "/intersection-observer/idlharness.window.html",
     "/webidl/idlharness.any.html"

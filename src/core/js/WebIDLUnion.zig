@@ -34,5 +34,5 @@ pub const DoubleOrSequence = struct {
 };
 
 pub fn isArgument(comptime T: type) bool {
-    return @hasDecl(T, "webidl_union_argument");
+    return @typeInfo(T) == .@"struct" and @hasDecl(T, "webidl_union_argument");
 }

@@ -86,5 +86,5 @@ pub fn Argument(comptime T: type) type {
 }
 
 pub fn isArgument(comptime T: type) bool {
-    return @hasDecl(T, "webidl_sequence_argument");
+    return @typeInfo(T) == .@"struct" and @hasDecl(T, "webidl_sequence_argument");
 }

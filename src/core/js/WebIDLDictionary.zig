@@ -29,7 +29,7 @@ pub fn Argument(comptime T: type, comptime groups: []const []const []const u8) t
         if (seen != info.field_names.len) @compileError("Every native dictionary field must appear in the IDL order");
         for (info.field_types) |P| {
             const Field = if (@typeInfo(P) == .optional) @typeInfo(P).optional.child else P;
-            if (Field != bool and Field != js.Value and Field != js.Wtf8String and !js.WebIDLSequence.isArgument(Field) and !js.WebIDLUnion.isArgument(Field) and !@hasDecl(Field, "webidl_dictionary_member"))
+            if (Field != bool and Field != js.Value and Field != js.Wtf8String and !js.WebIDLSequence.isArgument(Field) and !js.WebIDLUnion.isArgument(Field) and !(@typeInfo(Field) == .@"struct" and @hasDecl(Field, "webidl_dictionary_member")))
                 @compileError("Unsupported WebIDL dictionary member; review conversion and ownership first");
         }
     }
@@ -84,5 +84,5 @@ fn indexOfField(comptime T: type, comptime name: []const u8) usize {
 }
 
 pub fn isArgument(comptime T: type) bool {
-    return @hasDecl(T, "webidl_dictionary_argument");
+    return @typeInfo(T) == .@"struct" and @hasDecl(T, "webidl_dictionary_argument");
 }
