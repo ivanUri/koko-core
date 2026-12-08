@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "wptCommit": "8443715216f9912d4269ee388b216f279a308a1f",
+  "wptTree": "bb6415406318b053352c8a4507e120d45bf8c3e3",
+  "scope": "Window testharness smoke (not full WPT conformance)",
+  "ids": [
+    "/dom/events/Event-constructors.any.html",
+    "/dom/abort/abort-signal-any.any.html",
+    "/dom/nodes/MutationObserver-attributes.html",
+    "/dom/nodes/MutationObserver-callback-arguments.html",
+    "/html/semantics/forms/the-select-element/select-add.html",
+    "/html/semantics/forms/the-select-element/select-remove.html",
+    "/dom/idlharness.any.html",
+    "/dom/idlharness.window.html",
+    "/intersection-observer/idlharness.window.html",
+    "/webidl/idlharness.any.html"
+  ]
+}

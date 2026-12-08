@@ -58,7 +58,8 @@ WebRef IDL (immutable pin)
 | Native string conversion | c31c336 | Code written; 18 input vectors x 4 entry points |
 | Native floating-point conversion | d6228a9 | Code written; 96 oracle vectors |
 | Handoff ban đầu | e754fe9 | Documentation |
-| Native dictionary pilot | 80d00b7 | Code written; EventInit / CustomEventInit |
+| Native dictionary pilot | 80d00b7, 8b98c59 | Code written; EventInit / CustomEventInit |
+| Advanced conversion pilots | 4cfde54 | Code written; follow-up WPT integration in same PR |
 
 ### 4.1 Parser và migration audit
 
@@ -116,6 +117,16 @@ WebRef IDL (immutable pin)
 - MutationObserverInit deferred until Sequence/Iterable conversion (attributeFilter) can be implemented correctly; other dictionary member types, required member integration tests and native verification pending.
 - Fixture JavaScript syntax checked using JS Function compilation (not executed against Koko). No Zig compiler in authoring environment (checked `command -v zig`); no native build or test result claimed. Keep PR draft.
 
+### 4.7 Advanced native conversion + WPT smoke (2026-12-09)
+
+- Native batch commit 4cfde54: WebIDLSequence, WebIDLUnion, WebIDLOverload, WebIDLCallback; Local integration, dictionary sequence member support, AbortSignal.any, MutationObserverInit, Select.add/remove, IntersectionObserver callback. Follow-up commit contains IntersectionObserver threshold union integration and WPT tooling.
+- Sequence: V8 Symbol.iterator and cached next; conversion once, close on member conversion failure; native call-arena sequence; deep copy when retained. Arbitrary persistent member types, iterator edge cases and reentrancy require native validation.
+- Union: explicit interface-or-long and double-or-sequence families; no claim of generic union resolution. Overload: arity-only disjoint effective signatures, actual Select.remove consumer; type-distinguished and variadic overloads pending.
+- Callback: borrowed function argument then Temp promotion after all argument conversion, errdefer on failed native creation; MutationObserver/IntersectionObserver. Callback interfaces, callback realm invocation semantics and Promise remain pending.
+- Dictionary: MutationObserverInit now converts sequence attributeFilter; IntersectionObserverInit supports current root/rootMargin/threshold subset. delay/scrollMargin/trackVisibility remain unsupported.
+- Fixture: src/browser/tests/regression/webidl_advanced_conversion.html, JS syntax checked. WPT: compatibility/wpt/webidl-smoke.json pins WPT commit 8443715216f9912d4269ee388b216f279a308a1f; CDP adapter captures genuine testharness callback; 10 Window test IDs including idlharness. No WPT results yet.
+- Local check: Node v22 available; Zig absent; git DNS to github.com failed. No native build or full test run. Do not merge or claim conformance yet.
+
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification
 
 Chạy local trên môi trường Zig/V8 đúng phiên bản của checkout. Đọc AGENTS.md, .zigversion, build.zig và package.json trước khi chọn command.
@@ -146,13 +157,18 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 - [x] P0: native integer, string, floating-point conversion helpers (code only).
 - [ ] P0: local native compile + tests, full migration audit, fix regressions.
 - [x] P1: Dictionary Engine pilot — EventInit/CustomEventInit (code only).
-- [ ] P1: **Dictionary Engine mở rộng** — tiếp tục MutationObserverInit sau Sequence/Iterable. WebIDL dictionary: null/undefined empty dictionary; primitive non-object reject; required/default semantics; kế thừa base-to-derived và lexicographic order trong mỗi dictionary; Get mỗi field đúng một lần; inherited getter; preserve JS exceptions. Không áp dụng generic struct conversion mặc định cho mọi internal Zig struct. Dùng explicit IDL metadata/typed wrappers; lấy WPT có sẵn làm test. Sau đó IntersectionObserverInit, Fetch RequestInit.
-- [ ] P1: Sequence/Iterable Engine — ECMAScript iterator protocol, iterator closing, exception identity, allocation/lifecycle safety, distinguish BufferSource vs sequence. Không coi JS array hoặc variadic là mọi sequence.
-- [ ] P1: Union/Overload Resolution — type distinguishability, required/optional arity, nullable/default, probe không gọi user coercion/getters; tránh convert thử nhiều lần.
+- [x] P1: Dictionary Engine — MutationObserverInit and supported IntersectionObserverInit members (code only).
+- [ ] P1: **Dictionary Engine mở rộng** — tiếp tục các IDL member kinds và Fetch RequestInit. WebIDL dictionary: null/undefined empty dictionary; primitive non-object reject; required/default semantics; kế thừa base-to-derived và lexicographic order trong mỗi dictionary; Get mỗi field đúng một lần; inherited getter; preserve JS exceptions. Không áp dụng generic struct conversion mặc định cho mọi internal Zig struct. Dùng explicit IDL metadata/typed wrappers; lấy WPT có sẵn làm test. Sau đó IntersectionObserverInit, Fetch RequestInit.
+- [x] P1: Sequence/Iterable pilot — code written, native consumers integrated.
+- [ ] P1: Sequence/Iterable verification and expansion — ECMAScript iterator protocol, iterator closing, exception identity, allocation/lifecycle safety, distinguish BufferSource vs sequence. Không coi JS array hoặc variadic là mọi sequence.
+- [x] P1: Union/Overload pilot — explicit union families and arity-only overloads (code only).
+- [ ] P1: Union/Overload expansion — type distinguishability, required/optional arity, nullable/default, probe không gọi user coercion/getters; tránh convert thử nhiều lần.
 - [ ] P1: generator sinh conversion metadata và native mapping (các helper đã có). Mở rộng constants/enums/prototype registration có review, tránh đổi class IDs/snapshot ordering.
 - [ ] P1: migrate selected existing API groups theo WebIDL/WPT evidence; ưu tiên DOM/event/observer/fetch/streams/CSSOM, không tăng phạm vi sang API thiết bị.
+- [x] P2: Callback function conversion pilot (code only).
 - [ ] P2: Callback interfaces/Promise, realm/lifetime ownership, reentrancy.
-- [ ] P2: upstream WPT idlharness và behavioral suites chạy local, pin nguồn; phân biệt presence, descriptor conformance và behavior.
+- [x] P2: pinned Window WPT CDP adapter and smoke manifest (code only).
+- [ ] P2: execute upstream WPT idlharness và behavioral suites chạy local, pin nguồn; phân biệt presence, descriptor conformance và behavior.
 - [ ] P2: ByteString end-to-end ở Fetch Headers, sau khi audit byte representation.
 
 ## 7. Nguyên tắc bắt buộc
@@ -167,4 +183,4 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 
 ## 8. Prompt mở chat mới
 
-> Đọc repository https://github.com/ivanUri/koko-core, nhánh feature/webidl2-compiler-p0, file WEBIDL_CORE_HANDOFF.md và các commit mới nhất của PR #15. Tiếp tục dự án WebIDL Core theo file handoff; ưu tiên sửa core native, tái sử dụng thư viện và WPT cộng đồng. Kiểm tra và sửa các lỗi build/test còn tồn đọng trước khi tiếp tục Sequence/Iterable và mở rộng Dictionary Engine. Không giả định test đã pass, không merge main khi chưa xác minh. Push lên nhánh đang làm và cập nhật file handoff sau mỗi batch.
+> Đọc repository https://github.com/ivanUri/koko-core, nhánh feature/webidl2-compiler-p0, file WEBIDL_CORE_HANDOFF.md và các commit mới nhất của PR #15. Tiếp tục dự án WebIDL Core theo file handoff; ưu tiên sửa core native, tái sử dụng thư viện và WPT cộng đồng. Kiểm tra và sửa các lỗi build/test còn tồn đọng trước khi mở rộng conversion engine và chạy WPT smoke. Không giả định test đã pass, không merge main khi chưa xác minh. Push lên nhánh đang làm và cập nhật file handoff sau mỗi batch.

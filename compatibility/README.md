@@ -359,3 +359,28 @@ read getters. Regression fixture is informed by WPT Event-constructors.any.js
 plus targeted dictionary/identity tests. Sequence, nullable, nested and
 persistent-handle members and MutationObserver migration are pending. Native
 build and execution are not yet verified.
+
+### Advanced native conversion and WPT pilot
+
+Sequence uses V8's actual Symbol.iterator, cached next, and iterator close on
+member conversion failure. AbortSignal.any and MutationObserverInit are native
+consumers. Explicit interface-or-long and double-or-sequence unions avoid the
+legacy conversion-probing heuristic; Select.add and IntersectionObserverInit
+consume them. Select.remove uses an arity-only overload selector, distinguishing
+omitted from explicitly undefined. Observer callback functions are borrowed
+during conversion and retained only after successful arguments, with errdefer
+on native construction failure. General type-distinguished overloads, callback
+interfaces, Promise conversion, all IDL member kinds and full conformance are
+not complete. IntersectionObserver still lacks delay, scrollMargin and
+trackVisibility semantics. No global conversion rewrite.
+
+Run the pinned Window WPT smoke with a running Koko CDP instance and WPT server
+from the exact clean checkout listed in compatibility/wpt/webidl-smoke.json:
+
+    WPT_ROOT=/path/to/wpt WPT_ADDR=http://localhost:8000 KOKO_CDP_HTTP=http://127.0.0.1:9222 npm run webidl:wpt -- /tmp/webidl-wpt.json
+
+The adapter uses CDP new-document injection to register the real testharness
+completion callback. No completion, empty subtests, unknown status, failing
+subtests or missing executable cannot count as PASS. Window-only smoke; worker
+variants, full manifest expansion and server/binary provenance automation
+remain pending. Native execution and actual CDP/WPT results are unverified.
