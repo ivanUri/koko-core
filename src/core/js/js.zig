@@ -36,6 +36,7 @@ pub const HandleScope = @import("HandleScope.zig");
 pub const Value = @import("Value.zig");
 pub const WebIDLString = @import("WebIDLString.zig");
 pub const WebIDLFloat = @import("WebIDLFloat.zig");
+pub const WebIDLDictionary = @import("WebIDLDictionary.zig");
 pub const Array = @import("Array.zig");
 pub const String = @import("String.zig");
 pub const Object = @import("Object.zig");

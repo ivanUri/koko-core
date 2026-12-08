@@ -345,3 +345,17 @@ Native Zig compilation and V8 runtime tests remain pending.
 
 For the complete project handoff and remaining roadmap, see
 [WEBIDL_CORE_HANDOFF.md](../WEBIDL_CORE_HANDOFF.md).
+
+### Native WebIDL dictionary pilot
+
+WebIDLDictionary.zig introduces explicit, compile-time validated member groups
+(base first, lexicographic within each group). Reads use V8 Get once per
+member; null/undefined are empty dictionaries, primitives reject, missing
+members use declared defaults or TypeError. Initial members are boolean and
+borrowed any only; generic Local struct conversion is unchanged. Event and
+CustomEvent constructors opt in; CustomEvent detail is persisted only after
+successful conversion, with cleanup on construction failure. Probe does not
+read getters. Regression fixture is informed by WPT Event-constructors.any.js
+plus targeted dictionary/identity tests. Sequence, nullable, nested and
+persistent-handle members and MutationObserver migration are pending. Native
+build and execution are not yet verified.

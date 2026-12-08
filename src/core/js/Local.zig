@@ -901,6 +901,7 @@ pub fn jsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !T {
 // probeJsValueToZig. Avoids having to duplicate this logic when probing.
 fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
     if (comptime js.WebIDLFloat.isArgument(T)) return try T.fromValue(js_val);
+    if (comptime js.WebIDLDictionary.isArgument(T)) return try T.fromValue(js_val);
     return switch (T) {
         js.Function, js.Function.Global, js.Function.Temp => {
             if (!js_val.isFunction()) {
@@ -1324,6 +1325,11 @@ fn probeJsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !Pr
                 }
                 // Anything can be coerced to a string
                 return .{ .coerce = {} };
+            }
+            // Dictionary probing must never invoke property getters.
+            if (comptime js.WebIDLDictionary.isArgument(T)) {
+                if (js_val.isObject() or js_val.isNullOrUndefined()) return .{ .compatible = {} };
+                return .{ .invalid = {} };
             }
             // Probing must not execute user-defined numeric coercion.
             if (comptime js.WebIDLFloat.isArgument(T)) {
