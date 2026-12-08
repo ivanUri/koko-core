@@ -1745,21 +1745,6 @@ fn appendLowercaseOriginHost(buf: *std.ArrayList(u8), allocator: Allocator, host
     try buf.appendSlice(allocator, port_suffix);
 }
 
-fn buildOpaqueUrl(
-    allocator: Allocator,
-    protocol: []const u8,
-    pathname: []const u8,
-    search: []const u8,
-    hash: []const u8,
-) ![:0]const u8 {
-    return std.fmt.allocPrintSentinel(allocator, "{s}{s}{s}{s}", .{
-        protocol,
-        pathname,
-        search,
-        hash,
-    }, 0);
-}
-
 /// Serialize an opaque (cannot-be-a-base) path for URLSearchParams-driven href updates.
 /// Uses the cannot-be-a-base-URL path percent-encode set (C0 + non-ASCII only);
 /// a single trailing U+0020 is percent-encoded, earlier spaces stay U+0020.

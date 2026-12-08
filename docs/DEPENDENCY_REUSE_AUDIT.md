@@ -234,3 +234,9 @@ Nguồn chính là các file repository được đọc tại snapshot đã ghi 
 - Verified the locked rust-url v2.5.9 upstream quirks.rs exports all nine browser-specific setters. Replaced handwritten Zig protocol/host/hostname/port/pathname/search/hash/username/password implementations with shared C ABI calls to those functions. Invalid component assignments preserve the original parsed URL; no legacy fallback.
 - browser/URL.zig: 3382 -> 3199 lines (includes new regression test). Shared legacy helpers remain for resolver and serialization. Rust/Zig bridge grows to support nine operations; no dependency changes.
 - Native build, WPT setters and integration tests pending. Existing native callers with noncanonical or invalid current URLs require verification; USVString conversion of all DOM setters is a separate follow-up. No runtime parity claimed.
+
+## 16. Implementation batch 1D — setter boundary cleanup
+
+- Removed private buildOpaqueUrl helper after confirming no references remain in browser/URL.zig. Source 3199 -> 3184 lines.
+- All nine DOM component setters now use explicit USVString conversion before Rust; native signatures retained. Added regression for surrogate replacement, null/undefined conversion, invalid/default ports, Symbol rejection and live searchParams identity. Fixture syntax checked only.
+- Kept borrowed-slice getters deliberately: reparsing canonical href and allocating for each getter would add overhead. Origin/security and legacy encoding remain pending; no native test run or full parser deletion claimed.

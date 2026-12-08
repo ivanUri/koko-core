@@ -199,6 +199,42 @@ pub fn setHash(self: *URL, value: []const u8) !void {
     self._raw = try U.setHash(self._raw, value, allocator);
 }
 
+fn setProtocolWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setProtocol(value.value);
+}
+
+fn setHostWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setHost(value.value);
+}
+
+fn setHostnameWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setHostname(value.value);
+}
+
+fn setPortWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setPort(value.value);
+}
+
+fn setPathnameWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setPathname(value.value);
+}
+
+fn setSearchWebIDL(self: *URL, value: js.USVString, exec: *const Execution) !void {
+    return self.setSearch(value.value, exec);
+}
+
+fn setHashWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setHash(value.value);
+}
+
+fn setUsernameWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setUsername(value.value);
+}
+
+fn setPasswordWebIDL(self: *URL, value: js.USVString) !void {
+    return self.setPassword(value.value);
+}
+
 pub fn toString(self: *const URL, exec: *const Execution) ![:0]const u8 {
     const sp = self._search_params orelse {
         return self._raw;
@@ -328,16 +364,16 @@ pub const JsApi = struct {
     pub const toString = bridge.function(URL.toString, .{});
     pub const toJSON = bridge.function(URL.toString, .{});
     pub const href = bridge.accessor(URL.toString, URL.setHrefWebIDL, .{});
-    pub const search = bridge.accessor(URL.getSearch, URL.setSearch, .{});
-    pub const hash = bridge.accessor(URL.getHash, URL.setHash, .{});
-    pub const pathname = bridge.accessor(URL.getPathname, URL.setPathname, .{});
-    pub const username = bridge.accessor(URL.getUsername, URL.setUsername, .{});
-    pub const password = bridge.accessor(URL.getPassword, URL.setPassword, .{});
-    pub const hostname = bridge.accessor(URL.getHostname, URL.setHostname, .{});
-    pub const host = bridge.accessor(URL.getHost, URL.setHost, .{});
-    pub const port = bridge.accessor(URL.getPort, URL.setPort, .{});
+    pub const search = bridge.accessor(URL.getSearch, URL.setSearchWebIDL, .{});
+    pub const hash = bridge.accessor(URL.getHash, URL.setHashWebIDL, .{});
+    pub const pathname = bridge.accessor(URL.getPathname, URL.setPathnameWebIDL, .{});
+    pub const username = bridge.accessor(URL.getUsername, URL.setUsernameWebIDL, .{});
+    pub const password = bridge.accessor(URL.getPassword, URL.setPasswordWebIDL, .{});
+    pub const hostname = bridge.accessor(URL.getHostname, URL.setHostnameWebIDL, .{});
+    pub const host = bridge.accessor(URL.getHost, URL.setHostWebIDL, .{});
+    pub const port = bridge.accessor(URL.getPort, URL.setPortWebIDL, .{});
     pub const origin = bridge.accessor(URL.getOrigin, null, .{});
-    pub const protocol = bridge.accessor(URL.getProtocol, URL.setProtocol, .{});
+    pub const protocol = bridge.accessor(URL.getProtocol, URL.setProtocolWebIDL, .{});
     pub const searchParams = bridge.accessor(URL.getSearchParams, null, .{});
 };
 
@@ -348,4 +384,8 @@ test "WebApi: URL" {
 
 test "WebApi: Rust URL parser migration" {
     try testing.htmlRunner("regression/rust_url_backend.html", .{});
+}
+
+test "WebApi: Rust URL component setter conversion" {
+    try testing.htmlRunner("regression/rust_url_setters.html", .{});
 }
