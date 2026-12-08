@@ -263,3 +263,26 @@ Migration checklist:
       differences, and compare SPA profile identities and coverage.
 - [ ] Switch the default only after the migration gate and coverage gate pass.
 - [ ] Extend native binding generation using reviewed semantic policy and WPT.
+
+
+### Migration gate hardening
+
+The audit now verifies the exact clean WebRef checkout against its locked Git
+commit and tree, checks that all contexts use the same content hash, and reports
+full member/definition differences, includes and semantic diagnostics. The Window
+audit also compares spa-core and spa-extended scopes separately. A non-empty
+type-position annotation is a semantic difference, not silently discarded.
+Binding metadata preserves such annotations and requires manual review until
+the native conversion backend implements them.
+
+To test the audit without a WebRef checkout, use:
+
+    npm run webidl:audit -- --fixture compatibility/tests/fixtures/webidl-upstream /tmp/koko-webidl-fixture.json
+
+Fixture mode is explicitly marked unlocked; it cannot establish WebRef parity.
+The default parser is still unchanged. No WPT pass or runtime compatibility is
+claimed from AST parsing. In a source-level smoke run using the WebIDL2.js
+bundle checked into WPT (upstream commit e6d8ab852ec4e76596f6e308eb7f2efc8b613bfd,
+version 24.5.0, not the npm tag commit), the adapter parsed seven files at the
+locked WebRef revision: dom, html, fetch, streams, url, cssom, and webidl.
+This is not an npm installation or the full migration gate.

@@ -13,6 +13,12 @@ function firstLine(node, includeAttrs = true) {
       if (Number.isInteger(line)) tokens.push({line});
     }
   }
+  // Return-type tokens may precede the operation name on another line.
+  if (node.idlType && typeof node.idlType === "object") {
+    for (const type of Array.isArray(node.idlType) ? node.idlType : [node.idlType]) {
+      if (type.tokens) tokens.push({line:firstLine(type,includeAttrs)});
+    }
+  }
   return tokens.length ? Math.min(...tokens.map(t => t.line)) : 1;
 }
 function attrs(list = []) {
@@ -70,7 +76,7 @@ function member(m,file) {
   const typed = () => ({type:typeText(m.idlType),typeAnnotations:typeAnnotations(m.idlType)});
   switch(m.type) {
     case "attribute": return {...result,kind:"attribute",name:m.name,...typed(),readonly:!!m.readonly};
-    case "const": return {...result,kind:"constant",name:m.name,...typed(),value:defaultText(m.value)};
+    case "const": return {...result,kind:"constant",name:m.name,...typed(),value:m.tokens?.value?.value??defaultText(m.value)};
     case "field": return {...result,kind:"dictionary-member",name:m.name,...typed(),required:!!m.required,default:defaultText(m.default)};
     case "constructor": return {...result,kind:"constructor",name:"constructor",arguments:m.arguments.map(argument)};
     case "operation": {

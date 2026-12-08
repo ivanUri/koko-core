@@ -38,3 +38,9 @@ test("inventory supports explicit upstream parser injection",async()=>{
   assert.equal(model.members.find(m=>m.interface==="Example"&&m.name==="enabled").readonly,true);
   assert.equal(model.members.find(m=>m.interface==="Example"&&m.name==="label").includedFrom,"ExampleMixin");
 });
+
+test("upstream AST preserves constant literals and multiline source references",()=>{
+  const {definitions}=parseUpstream("interface Example {\n  unsigned long\n    read();\n  const unsigned long X = 0x10;\n};","multi.idl");
+  assert.equal(definitions[0].members[0].source.line,2);
+  assert.equal(definitions[0].members[1].value,"0x10");
+});
