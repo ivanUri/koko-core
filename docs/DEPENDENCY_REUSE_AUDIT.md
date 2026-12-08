@@ -221,3 +221,10 @@ Nguồn chính là các file repository được đọc tại snapshot đã ghi 
 - Node.js v22.16.0: 45 reference assertions passed (10 valid URL/base pairs and 5 invalid pairs, each checked through constructor, canParse and parse). This establishes expected JS behavior for the new fixture, not rust-url or Koko runtime results.
 - Source inspection at 7d349450b3883a5be5328cdf774cb3ef13eb91a1 confirms four Web API binding entries route to the new backend and the new Rust module is tracked in Zig build inputs.
 - Reproduce native tests locally: `cargo test --locked --manifest-path src/core/layout/Cargo.toml url_backend`; `npm run engine:build`; run native regression fixture `regression/rust_url_backend.html` via existing htmlRunner test target. Then execute pinned URL WPT parser/setter/origin/searchParams variants; record failures and performance before deleting legacy navigation code.
+
+## 14. Implementation batch 1B — Core URL resolution
+
+- Standard no-explicit-encoding resolution with absolute bases or absolute input now routes through URLBackend, including strict always_dupe calls. No retry through the old parser on failure.
+- Existing relative-path utility, scheme-only base shorthand and explicit document encoding remain on the named resolveLegacy path. This is a deliberate migration boundary, not a claim that the old algorithm is removed.
+- Internal canParse now uses rust-url instead of the duplicated fixed 8192-byte buffer, resolve and validation sequence. Its empty-base sentinel remains for internal compatibility; JS bindings retain explicit empty-base rejection.
+- Added deterministic native regression cases for encoded dot segments, fragment removal, IPv4 normalization, invalid base/input, and retained legacy relative paths. Native execution pending. Source size 3354 -> 3382 lines; no overall reduction claimed. Next retire explicit encoding path using rust-url encoding override and audit relative-path callers before deleting resolveLegacy.

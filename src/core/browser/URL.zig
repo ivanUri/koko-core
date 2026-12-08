@@ -95,7 +95,39 @@ pub fn preprocessAbsoluteInput(allocator: Allocator, input: []const u8) ![:0]con
     return normalizeSpecialSchemeForm(allocator, normalized_input);
 }
 
+const Backend = @import("URLBackend.zig");
+
+// A scheme prefix is a lexical classification, not URL validation.
+// rust-url owns validation on the standard path.
+fn hasSchemePrefix(input: []const u8) bool {
+    const colon = std.mem.indexOfScalar(u8, input, ':') orelse return false;
+    if (colon == 0 or !std.ascii.isAlphabetic(input[0])) return false;
+    for (input[1..colon]) |c| {
+        if (!std.ascii.isAlphanumeric(c) and c != '+' and c != '-' and c != '.') return false;
+    }
+    return true;
+}
+
 pub fn resolve(allocator: Allocator, base: [:0]const u8, source_path: anytype, opts: ResolveOpts) ![:0]const u8 {
+    const path: []const u8 = source_path;
+    // The strict API and ordinary absolute-base resolution use the same
+    // parser as the URL Web API. No fallback after a Rust parse failure.
+    // Keep the historical relative-path utility and scheme-only base
+    // shorthand (e.g. http: + //host) explicitly separate.
+    const scheme_only_base = base.len > 0 and base[base.len - 1] == ':' and
+        std.mem.indexOfScalar(u8, base, ':') == base.len - 1;
+    if (opts.encoding == null and (opts.always_dupe or
+        (base.len > 0 and hasSchemePrefix(base) and !scheme_only_base) or
+        (base.len == 0 and hasSchemePrefix(path))))
+    {
+        return Backend.parse(allocator, path, if (base.len == 0) null else base);
+    }
+    return resolveLegacy(allocator, base, source_path, opts);
+}
+
+// Compatibility-only resolver: document encoding, relative filesystem-like
+// references and scheme-only bases. Retire after callers are migrated.
+fn resolveLegacy(allocator: Allocator, base: [:0]const u8, source_path: anytype, opts: ResolveOpts) ![:0]const u8 {
     const PT = @TypeOf(source_path);
 
     const needs_dupe = comptime !isNullTerminated(PT);
@@ -1409,27 +1441,10 @@ fn isNullTerminated(comptime value: type) bool {
 }
 
 pub fn canParse(url_: ?[]const u8, base_: ?[]const u8) bool {
-    const url = url_ orelse "";
     const base = base_ orelse "";
-
-    if (url.len == 0 and base.len == 0) return false;
-
-    var buf: [8192]u8 = undefined;
-    var fba = std.heap.FixedBufferAllocator.init(&buf);
-    const allocator = fba.allocator();
-
-    if (url.len == 0) {
-        const base_z = std.fmt.allocPrintSentinel(allocator, "{s}", .{base}, 0) catch return false;
-        return isValidBaseURL(base_z);
-    }
-
-    const base_z: [:0]const u8 = if (base.len > 0)
-        std.fmt.allocPrintSentinel(allocator, "{s}", .{base}, 0) catch return false
-    else
-        "";
-
-    const resolved = resolve(allocator, base_z, url, .{}) catch return false;
-    return isValidForCanParse(resolved);
+    // Preserve this internal helper's historical empty-base sentinel.
+    // Web API bindings use Backend directly and distinguish absent/empty.
+    return Backend.canParse(url_ orelse "", if (base.len == 0) null else base) catch false;
 }
 
 /// Strict base URL check for `URL.canParse("", base)` — opaque bases need `/` after `:`.
@@ -3350,4 +3365,17 @@ test "URL: resolve path scheme" {
             try testing.expectString(case.expected, result);
         }
     }
+}
+
+test "URL: shared backend resolves absolute bases and rejects invalid URLs" {
+    defer testing.reset();
+    const allocator = testing.arena_allocator;
+    try testing.expectString("https://example.com/b", try resolve(allocator, "https://EXAMPLE.com:443/a/c#old", "../b", .{}));
+    try testing.expectString("https://example.com/a", try resolve(allocator, "https://example.com/a#old", "", .{}));
+    try testing.expectString("https://example.com/b", try resolve(allocator, "https://example.com/a/", "%2e%2e/b", .{}));
+    try testing.expectString("http://127.0.0.1/", try resolve(allocator, "", "http://0x7f.1", .{}));
+    try testing.expectError(error.TypeError, resolve(allocator, "https://example.com/", "http://[::", .{}));
+    try testing.expectError(error.TypeError, resolve(allocator, "https://[::", "https://example.com/", .{}));
+    try testing.expectString("some/hello", try resolve(allocator, "some/page", "hello", .{}));
+    try testing.expectString("http://example.com/", try resolve(allocator, "http:", "//example.com/", .{}));
 }
