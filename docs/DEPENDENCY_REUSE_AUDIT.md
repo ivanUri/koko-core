@@ -259,3 +259,7 @@ Standard absolute URL resolution now uses rust-url for explicit UTF-8 and legacy
 - Promoted already locked cssparser 0.38.0 to direct dependency; no new package version. Shared Stylo feature initialization used by both engines. CSSStyleDeclaration 1318 -> 1295 lines.
 - Native compile and fixture execution pending; JS fixture syntax checked. Current validation context is author/no-quirks/about:blank; document-specific URL/quirks and custom property edge cases require verification. CSS.supports optional null conversion remains separate.
 - Media migration blocked on shared device snapshot: StylistStore currently hardcodes 1280x720, DPR 1, light scheme while matchMedia reads frame identity. Do not replace evaluator with a mismatched device. Next wire a shared device configuration into StylistStore and matchMedia, then retire Zig evaluator.
+
+## Batch 2B — Frame media snapshot
+
+Frame.mediaDevice uses windowProfile (including iframe and CDP emulation), devicePixelRatio, screen profile and color preference. Stylesheet preparation compares the snapshot and rebuilds all scoped Stylo stores when changed, avoiding reuse of stale cascade data. Rust retains a pending device for the next stylesheet replacement. matchMedia remains on the existing evaluator until the shared evaluation API is wired. Native build and viewport regression pending; verify ABI return type, device pixel units, layout invalidation and failed replacement retry. No claim of full migration.
