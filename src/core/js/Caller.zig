@@ -21,6 +21,7 @@ const Session = @import("../browser/Session.zig");
 
 const js = @import("js.zig");
 const Local = @import("Local.zig");
+const WebIDLInteger = @import("WebIDLInteger.zig");
 const Context = @import("Context.zig");
 const TaggedOpaque = @import("TaggedOpaque.zig");
 
@@ -170,7 +171,7 @@ fn _constructor(self: *Caller, func: anytype, info: FunctionCallbackInfo, compti
     const F = @TypeOf(func);
     const local = &self.local;
     const offset: comptime_int = if (opts.new_target) 1 else 0;
-    var args = try getArgs(F, offset, local, info);
+    var args = try getArgs(F, offset, local, info, &.{});
     if (comptime opts.new_target) {
         const new_target_handle = v8.v8__FunctionCallbackInfo__NewTarget(info.handle).?;
         @field(args, "0") = js.Function{ .local = local, .handle = @ptrCast(new_target_handle) };
@@ -873,6 +874,8 @@ pub const Function = struct {
     pub const Opts = struct {
         /// Override WebIDL "length" when Zig optional params under-count required args.
         length: ?usize = null,
+        /// Opt-in integer modes indexed by JavaScript argument; null retains legacy conversion.
+        webidl_integer_modes: []const ?WebIDLInteger.Mode = &.{},
         noop: bool = false,
         static: bool = false,
         wpt_only: bool = false,
@@ -968,19 +971,19 @@ pub const Function = struct {
         var args: ParameterTypes(F) = undefined;
         if (comptime opts.static) {
             if (comptime staticMethodSkipsReceiver(F, T)) {
-                args = try getArgs(F, 1, local, info);
+                args = try getArgs(F, 1, local, info, opts.webidl_integer_modes);
                 @field(args, "0") = undefined;
             } else {
-                args = try getArgs(F, 0, local, info);
+                args = try getArgs(F, 0, local, info, opts.webidl_integer_modes);
             }
         } else if (comptime opts.embedded_receiver) {
-            args = try getArgs(F, 1, local, info);
+            args = try getArgs(F, 1, local, info, opts.webidl_integer_modes);
             @field(args, "0") = @ptrCast(@alignCast(info.getData() orelse unreachable));
         } else {
             // WebIDL brand checking precedes argument conversion: coercion
             // can execute arbitrary JavaScript (toString/valueOf).
             const receiver = try TaggedOpaque.fromJS(*T, info.getThis());
-            args = try getArgs(F, 1, local, info);
+            args = try getArgs(F, 1, local, info, opts.webidl_integer_modes);
             @field(args, "0") = receiver;
         }
         const res = @call(.auto, func, args);
@@ -1098,7 +1101,7 @@ pub const Function = struct {
 // Finally, if the JS function is called with _more_ parameters and
 // the last parameter in Zig is an array, we'll try to slurp the additional
 // parameters into the array.
-fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: FunctionCallbackInfo) !ParameterTypes(F) {
+fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: FunctionCallbackInfo, comptime integer_modes: []const ?WebIDLInteger.Mode) !ParameterTypes(F) {
     var args: ParameterTypes(F) = undefined;
 
     const params = @typeInfo(F).@"fn".param_types[offset..];
@@ -1106,6 +1109,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
     // This isn't something we'll bind from JS, so skip it.
     const params_to_map = blk: {
         if (params.len == 0) {
+            if (integer_modes.len != 0) @compileError("WebIDL integer policy without arguments");
             return args;
         }
 
@@ -1123,6 +1127,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
         break :blk params;
     };
 
+    if (integer_modes.len > params_to_map.len) @compileError("WebIDL integer policy exceeds argument count");
     if (params_to_map.len == 0) {
         return args;
     }
@@ -1160,6 +1165,12 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
 
     inline for (params_to_map, 0..) |param, i| {
         const field_index = comptime i + offset;
+        const integer_mode = comptime if (i < integer_modes.len) integer_modes[i] else null;
+        if (comptime integer_mode != null) {
+            const P = param.?;
+            const I = if (@typeInfo(P) == .optional) @typeInfo(P).optional.child else P;
+            if (@typeInfo(I) != .int) @compileError("WebIDL integer policy requires an integer argument");
+        }
         if (comptime i == params_to_map.len - 1) {
             if (is_variadic) {
                 break;
@@ -1187,6 +1198,10 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
             // to the right DOMException. Compared by name because the per-
             // type instantiation of jsValueToZig may not include such errors
             // in its inferred error set.
+            if (comptime integer_mode != null) {
+                // Preserve pending JS coercion exceptions.
+                @field(args, tupleFieldName(field_index)) = try WebIDLInteger.fromValue(param.?, js_val, integer_mode.?);
+            } else {
             @field(args, tupleFieldName(field_index)) = local.jsValueToZig(param.?, js_val) catch |err| {
                 const DOMException = @import("../dom/DOMException.zig");
                 if (DOMException.fromError(err) != null) {
@@ -1200,6 +1215,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
                 }
                 return error.InvalidArgument;
             };
+            }
         }
     }
 
