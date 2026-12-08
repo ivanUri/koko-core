@@ -229,3 +229,37 @@ inventory content hash still measures actual parser inputs and is checked by
 the regression gate. If that hash differs, investigate checkout/input drift
 rather than bypassing the gate. The initial WebRef lock migration keeps the
 existing upstream commit and historical report IDs unchanged.
+
+
+## WebIDL2 migration (P0, staged)
+
+The upstream parser is pinned to webidl2 24.5.0 (W3C license, tooling only).
+The adapter converts its AST into the existing schema-5 inventory without
+changing native Zig bindings or the default parser. It preserves type-position
+annotations separately. Unsupported AST nodes fail explicitly rather than
+falling back to the old parser.
+
+Install with npm ci, then run:
+
+    npm run compatibility:test
+    npm run coverage:init
+    npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-audit.json
+
+The audit compares the same input hash across Window and worker contexts,
+reports added/removed/changed member identities and definition/diagnostic
+changes, and records upstream validation findings. Use a new report path:
+the audit does not overwrite an existing file. Exit 0 means the projected
+inventories match; exit 1 means differences; exit 2 means an execution or
+parse error. This is not WPT or runtime conformance. Review every semantic
+difference before switching the default; do not regenerate coverage baselines
+just to hide regressions.
+
+Migration checklist:
+- [x] Pin WebIDL2.js and add an AST adapter.
+- [x] Add an explicit parser injection boundary and read-only comparison gate.
+- [x] Add focused adapter regression fixtures.
+- [ ] Execute npm ci and the full compatibility test suite.
+- [ ] Audit the locked WebRef corpus, resolve intentional grammar/metadata
+      differences, and compare SPA profile identities and coverage.
+- [ ] Switch the default only after the migration gate and coverage gate pass.
+- [ ] Extend native binding generation using reviewed semantic policy and WPT.
