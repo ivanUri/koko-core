@@ -215,3 +215,9 @@ Nguồn chính là các file repository được đọc tại snapshot đã ghi 
 - `webapi/URL.zig` source lines: 389 before, 352 after (including tests and wrappers). The old 3,354-line browser/URL.zig remains for navigation, encoding, setters and getters until those call paths are migrated. This batch does not claim overall source-size reduction; bridge and tests add code.
 - Native Rust unit tests and HTML fixture added; JS syntax checked. Zig, Cargo, rustc absent in the authoring environment; GitHub direct clone DNS failed. No native build, Rust test or WPT pass claimed.
 - Next: build and run regression, compare URL WPT vectors, then migrate browser/URL.zig standard UTF-8 resolve and remove unreachable helpers. Legacy document encoding, URL setters, blob/security origin and CSS validation remain separately gated. Stylo specified-property parser currently constructs a declaration string and needs proper property-value/context validation before CSSOM migration; not changed in this batch.
+
+### Reference verification (same batch)
+
+- Node.js v22.16.0: 45 reference assertions passed (10 valid URL/base pairs and 5 invalid pairs, each checked through constructor, canParse and parse). This establishes expected JS behavior for the new fixture, not rust-url or Koko runtime results.
+- Source inspection at 7d349450b3883a5be5328cdf774cb3ef13eb91a1 confirms four Web API binding entries route to the new backend and the new Rust module is tracked in Zig build inputs.
+- Reproduce native tests locally: `cargo test --locked --manifest-path src/core/layout/Cargo.toml url_backend`; `npm run engine:build`; run native regression fixture `regression/rust_url_backend.html` via existing htmlRunner test target. Then execute pinned URL WPT parser/setter/origin/searchParams variants; record failures and performance before deleting legacy navigation code.
