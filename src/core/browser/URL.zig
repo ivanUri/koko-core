@@ -468,34 +468,7 @@ fn hostnameForHostValidation(hostname: []const u8, is_special: bool) bool {
     return true;
 }
 
-fn isTabOrNewline(c: u8) bool {
-    return c == 0x09 or c == 0x0A or c == 0x0D;
-}
 
-fn sanitizeAuthorityC0(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
-    const scheme_end = std.mem.indexOf(u8, url, "://") orelse return url;
-    const authority_start = scheme_end + 3;
-    const rel_end = std.mem.indexOfAny(u8, url[authority_start..], "/?#") orelse url.len - authority_start;
-    const authority_end = authority_start + rel_end;
-
-    var needs_sanitize = false;
-    for (url[authority_start..authority_end]) |c| {
-        if (isTabOrNewline(c)) {
-            needs_sanitize = true;
-            break;
-        }
-    }
-    if (!needs_sanitize) return url;
-
-    var buf = try std.ArrayList(u8).initCapacity(allocator, url.len);
-    try buf.appendSlice(allocator, url[0..authority_start]);
-    for (url[authority_start..authority_end]) |c| {
-        if (!isTabOrNewline(c)) try buf.append(allocator, c);
-    }
-    try buf.appendSlice(allocator, url[authority_end..]);
-    try buf.append(allocator, 0);
-    return buf.items[0 .. buf.items.len - 1 :0];
-}
 
 fn parsePortNumber(port: []const u8) ?u16 {
     if (port.len == 0) return null;
@@ -508,217 +481,26 @@ fn parsePortNumber(port: []const u8) ?u16 {
     return @intCast(val);
 }
 
-fn isDefaultPort(protocol: []const u8, port: u16) bool {
-    return (std.ascii.eqlIgnoreCase(protocol, "http:") and port == 80) or
-        (std.ascii.eqlIgnoreCase(protocol, "https:") and port == 443) or
-        (std.ascii.eqlIgnoreCase(protocol, "ftp:") and port == 21) or
-        (std.ascii.eqlIgnoreCase(protocol, "ws:") and port == 80) or
-        (std.ascii.eqlIgnoreCase(protocol, "wss:") and port == 443);
-}
 
-fn normalizeAuthorityPort(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
-    const scheme_end = std.mem.indexOf(u8, url, "://") orelse return url;
-    const protocol = url[0 .. scheme_end + 1];
-    const authority_start = scheme_end + 3;
-    const rel_end = std.mem.indexOfAny(u8, url[authority_start..], "/?#") orelse url.len - authority_start;
-    const authority_end = authority_start + rel_end;
-
-    const auth = url[authority_start..authority_end];
-    const host_start_in_auth = std.mem.lastIndexOfScalar(u8, auth, '@');
-    const host_start = if (host_start_in_auth) |at| authority_start + at + 1 else authority_start;
-    const host_part = url[host_start..authority_end];
-
-    if (host_part.len > 0 and host_part[host_part.len - 1] == ':') {
-        const is_ipv6_close = host_part[0] == '[' and std.mem.indexOfScalar(u8, host_part, ']') != null;
-        if (!is_ipv6_close) {
-            var buf = try std.ArrayList(u8).initCapacity(allocator, url.len);
-            try buf.appendSlice(allocator, url[0..host_start]);
-            try buf.appendSlice(allocator, host_part[0 .. host_part.len - 1]);
-            try buf.appendSlice(allocator, url[authority_end..]);
-            try buf.append(allocator, 0);
-            return buf.items[0 .. buf.items.len - 1 :0];
-        }
-    }
-
-    const port_sep = findPortSeparator(host_part) orelse return url;
-    const hostname = host_part[0..port_sep];
-    const port_str = host_part[port_sep + 1 ..];
-
-    if (port_str.len == 0) {
-        var buf = try std.ArrayList(u8).initCapacity(allocator, url.len);
-        try buf.appendSlice(allocator, url[0..host_start]);
-        try buf.appendSlice(allocator, hostname);
-        try buf.appendSlice(allocator, url[authority_end..]);
-        try buf.append(allocator, 0);
-        return buf.items[0 .. buf.items.len - 1 :0];
-    }
-
-    const port_num = parsePortNumber(port_str) orelse return url;
-    const normalized = try std.fmt.allocPrint(allocator, "{d}", .{port_num});
-    const drop_default = isDefaultPort(protocol, port_num);
-
-    if (!drop_default and std.mem.eql(u8, port_str, normalized)) return url;
-
-    var buf = try std.ArrayList(u8).initCapacity(allocator, url.len);
-    try buf.appendSlice(allocator, url[0..host_start]);
-    try buf.appendSlice(allocator, hostname);
-    if (!drop_default) {
-        try buf.append(allocator, ':');
-        try buf.appendSlice(allocator, normalized);
-    }
-    try buf.appendSlice(allocator, url[authority_end..]);
-    try buf.append(allocator, 0);
-    return buf.items[0 .. buf.items.len - 1 :0];
-}
 
 fn processResolved(allocator: Allocator, url: [:0]const u8, opts: ResolveOpts) ![:0]const u8 {
-    if (opts.always_dupe and !isValidForCanParse(url)) return error.TypeError;
-    const sanitized = try sanitizeAuthorityC0(allocator, url);
-    const port_norm = try normalizeAuthorityPort(allocator, sanitized);
-    if (opts.always_dupe and !isValidForCanParse(port_norm)) return error.TypeError;
-    const encoding = opts.encoding orelse {
-        return canonicalizeHref(allocator, port_norm) catch |err| {
-            if (opts.always_dupe) return error.TypeError;
-            return err;
-        };
-    };
-    return ensureEncoded(allocator, port_norm, encoding) catch |err| {
-        if (opts.always_dupe) return error.TypeError;
-        return err;
-    };
+    if (hasSchemePrefix(url)) {
+        if (opts.encoding) |encoding| return Backend.parseEncoded(allocator, url, null, encoding);
+        return Backend.parse(allocator, url, null);
+    }
+    if (opts.always_dupe) return error.TypeError;
+    // Relative utility paths are not URL records.
+    if (opts.encoding) |encoding| return ensureEncoded(allocator, url, encoding);
+    return url;
 }
 
-fn serializeOpaqueFragment(allocator: Allocator, fragment: []const u8) ![]const u8 {
-    if (fragment.len == 0) return fragment;
-    if (fragment[fragment.len - 1] != ' ') return fragment;
-    const prefix = fragment[0 .. fragment.len - 1];
-    var buf = try std.ArrayList(u8).initCapacity(allocator, prefix.len + 3);
-    try buf.appendSlice(allocator, prefix);
-    try buf.appendSlice(allocator, "%20");
-    return buf.items;
-}
 
 /// Opaque path: percent-encode C0/non-ASCII only; a single trailing U+0020 is special-cased.
-fn serializeOpaquePath(allocator: Allocator, path: []const u8) ![]const u8 {
-    if (path.len == 0) return path;
-    if (path[path.len - 1] != ' ') {
-        return percentEncodeSegment(allocator, path, .opaque_path);
-    }
-    const prefix = path[0 .. path.len - 1];
-    const encoded_prefix = try percentEncodeSegment(allocator, prefix, .opaque_path);
-    var buf = try std.ArrayList(u8).initCapacity(allocator, encoded_prefix.len + 3);
-    try buf.appendSlice(allocator, encoded_prefix);
-    try buf.appendSlice(allocator, "%20");
-    return buf.items;
-}
 
-fn canonicalizeOpaqueHref(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
-    const protocol = getProtocol(url);
-    const pathname_raw = getPathname(url);
-    const pathname = if (pathname_raw.len > 0)
-        try shortenPathname(allocator, pathname_raw)
-    else
-        pathname_raw;
-    const search = getSearchSerialized(url);
-    const hash = getHashSerialized(url);
 
-    const encoded_path = try serializeOpaquePath(allocator, pathname);
-    const encoded_fragment = if (hash.len > 1)
-        try percentEncodeSegment(allocator, hash[1..], .fragment)
-    else
-        @as([]const u8, "");
 
-    var buf = try std.ArrayList(u8).initCapacity(allocator, protocol.len + encoded_path.len + search.len + encoded_fragment.len + 2);
-    try buf.appendSlice(allocator, protocol);
-    try buf.appendSlice(allocator, encoded_path);
-    try buf.appendSlice(allocator, search);
-    if (hash.len > 0) {
-        try buf.append(allocator, '#');
-        try buf.appendSlice(allocator, encoded_fragment);
-    }
-    try buf.append(allocator, 0);
-    return buf.items[0 .. buf.items.len - 1 :0];
-}
 
-fn segmentIsDot(seg: []const u8) bool {
-    if (seg.len == 1 and seg[0] == '.') return true;
-    return seg.len == 3 and std.ascii.eqlIgnoreCase(seg, "%2e");
-}
 
-fn segmentIsDotDot(seg: []const u8) bool {
-    if (seg.len == 2 and seg[0] == '.' and seg[1] == '.') return true;
-    if (seg.len == 6 and std.ascii.eqlIgnoreCase(seg, "%2e%2e")) return true;
-    if (seg.len == 4 and std.ascii.eqlIgnoreCase(seg, ".%2e")) return true;
-    return seg.len == 4 and std.ascii.eqlIgnoreCase(seg, "%2e.");
-}
-
-fn hasExplicitHierarchicalPath(url: []const u8) bool {
-    const scheme_end = std.mem.indexOf(u8, url, "://") orelse return false;
-    return std.mem.indexOfScalarPos(u8, url, scheme_end + 3, '/') != null;
-}
-
-fn shortenPathname(allocator: Allocator, pathname: []const u8) ![]const u8 {
-    if (pathname.len == 0) return try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0);
-    if (pathname.len == 1 and pathname[0] == '/') return try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0);
-
-    var segments: std.ArrayList([]const u8) = .empty;
-    defer segments.deinit(allocator);
-
-    var ends_with_slash = pathname[pathname.len - 1] == '/';
-    var start: usize = 0;
-    var idx: usize = 0;
-    while (idx <= pathname.len) : (idx += 1) {
-        if (idx == pathname.len or pathname[idx] == '/') {
-            const seg = pathname[start..idx];
-            if (segmentIsDot(seg)) {
-                if (idx >= pathname.len) ends_with_slash = true;
-            } else if (segmentIsDotDot(seg)) {
-                if (segments.items.len > 1) {
-                    const popped = segments.pop().?;
-                    if (idx >= pathname.len) {
-                        if (popped.len > 0) {
-                            ends_with_slash = true;
-                        } else if (segments.items.len > 0 and segments.items[segments.items.len - 1].len > 0) {
-                            ends_with_slash = true;
-                        }
-                    }
-                } else if (segments.items.len == 1 and segments.items[0].len > 0) {
-                    _ = segments.pop();
-                    if (idx >= pathname.len) ends_with_slash = true;
-                }
-            } else {
-                try segments.append(allocator, seg);
-            }
-            start = idx + 1;
-        }
-    }
-
-    var buf: std.ArrayList(u8) = .empty;
-    var all_empty = segments.items.len > 0;
-    for (segments.items) |seg| {
-        if (seg.len > 0) {
-            all_empty = false;
-            break;
-        }
-    }
-    if (all_empty and segments.items.len >= 2) {
-        try buf.append(allocator, '/');
-        try buf.append(allocator, '/');
-    } else if (all_empty and segments.items.len == 1) {
-        try buf.append(allocator, '/');
-    } else {
-        for (segments.items, 0..) |seg, seg_idx| {
-            if (seg_idx > 0) try buf.append(allocator, '/');
-            try buf.appendSlice(allocator, seg);
-        }
-        if (buf.items.len == 0) try buf.append(allocator, '/');
-    }
-    if (ends_with_slash and buf.items.len > 0 and buf.items[buf.items.len - 1] != '/') {
-        try buf.append(allocator, '/');
-    }
-    try buf.append(allocator, 0);
-    return buf.items[0 .. buf.items.len - 1 :0];
-}
 
 const Ipv4Number = struct { value: u32, non_decimal: bool };
 
@@ -827,57 +609,9 @@ fn parseIpv4Address(host: []const u8) ?u32 {
     return @intCast(ipv4);
 }
 
-fn formatIpv4Address(allocator: Allocator, addr: u32) ![]const u8 {
-    return std.fmt.allocPrint(allocator, "{d}.{d}.{d}.{d}", .{
-        (addr >> 24) & 0xFF,
-        (addr >> 16) & 0xFF,
-        (addr >> 8) & 0xFF,
-        addr & 0xFF,
-    });
-}
 
-fn normalizeHostCodepoints(allocator: Allocator, host: []const u8) ![]const u8 {
-    if (!std.unicode.utf8ValidateSlice(host)) return try allocator.dupe(u8, host);
 
-    var needs_norm = false;
-    var iter: std.unicode.Utf8Iterator = .{ .bytes = host, .i = 0 };
-    while (iter.nextCodepointSlice()) |slice| {
-        const cp = std.unicode.utf8Decode(slice) catch return try allocator.dupe(u8, host);
-        if (cp >= 0xFF01 and cp <= 0xFF5E) {
-            needs_norm = true;
-            break;
-        }
-    }
-    if (!needs_norm) return try allocator.dupe(u8, host);
 
-    var buf: std.ArrayList(u8) = .empty;
-    iter = .{ .bytes = host, .i = 0 };
-    while (iter.nextCodepointSlice()) |slice| {
-        const cp = std.unicode.utf8Decode(slice) catch {
-            try buf.appendSlice(allocator, slice);
-            continue;
-        };
-        const mapped: u21 = if (cp >= 0xFF01 and cp <= 0xFF5E) cp - 0xFEE0 else cp;
-        var enc: [4]u8 = undefined;
-        const len = try std.unicode.utf8Encode(mapped, &enc);
-        try buf.appendSlice(allocator, enc[0..len]);
-    }
-    return try buf.toOwnedSlice(allocator);
-}
-
-fn percentDecodeHostSlice(allocator: Allocator, host: []const u8) ![]const u8 {
-    if (std.mem.indexOfScalar(u8, host, '%') == null) return try allocator.dupe(u8, host);
-    const decoded = try unescape(allocator, host);
-    return try allocator.dupe(u8, decoded);
-}
-
-fn readIpv6Hextets(addr: [16]u8) [8]u16 {
-    var parts: [8]u16 = undefined;
-    for (0..8) |i| {
-        parts[i] = std.mem.readInt(u16, addr[i * 2 ..][0..2], .big);
-    }
-    return parts;
-}
 
 fn parseIpv6Hextet(part: []const u8) ?u16 {
     if (part.len == 0 or part.len > 4) return null;
@@ -968,248 +702,19 @@ fn parseIpv6AddressBytes(input: []const u8) ?[16]u8 {
     return addr;
 }
 
-fn formatIpv6Canonical(allocator: Allocator, inner: []const u8) ![]const u8 {
-    const addr = parseIpv6AddressBytes(inner) orelse return error.InvalidIpv6;
-    const parts = readIpv6Hextets(addr);
 
-    var longest_start: usize = 8;
-    var longest_len: usize = 0;
-    var current_start: usize = 0;
-    var current_len: usize = 0;
-    for (parts, 0..) |part, i| {
-        if (part == 0) {
-            if (current_len == 0) current_start = i;
-            current_len += 1;
-            if (current_len > longest_len) {
-                longest_start = current_start;
-                longest_len = current_len;
-            }
-        } else {
-            current_len = 0;
-        }
-    }
-    if (longest_len < 2) {
-        longest_start = 8;
-        longest_len = 0;
-    }
 
-    var buf: std.ArrayList(u8) = .empty;
-    var i: usize = 0;
-    var abbrv = false;
-    while (i < parts.len) : (i += 1) {
-        if (i == longest_start) {
-            if (!abbrv) {
-                try buf.appendSlice(allocator, if (i == 0) "::" else ":");
-                abbrv = true;
-            }
-            i += longest_len - 1;
-            continue;
-        }
-        if (abbrv) abbrv = false;
-        try appendPrint(&buf, allocator, "{x}", .{parts[i]});
-        if (i != parts.len - 1) try buf.append(allocator, ':');
-    }
-    return buf.items;
-}
 
-fn normalizeIpv6HostForHref(allocator: Allocator, host: []const u8) ![]const u8 {
-    const bracket_end = std.mem.indexOfScalar(u8, host, ']') orelse return allocator.dupe(u8, host);
-    const inner = host[1..bracket_end];
-    const port_suffix = host[bracket_end + 1 ..];
-    const canonical = try formatIpv6Canonical(allocator, inner);
-    defer allocator.free(canonical);
-    return std.fmt.allocPrint(allocator, "[{s}]{s}", .{ canonical, port_suffix });
-}
 
-fn normalizeHostForHref(allocator: Allocator, host: []const u8) ![]const u8 {
-    const port_sep = findPortSeparator(host);
-    const hostname = if (port_sep) |sep| host[0..sep] else host;
-    const port_suffix = if (port_sep) |sep| host[sep..] else "";
 
-    if (hostname.len > 0 and hostname[0] == '[') {
-        return normalizeIpv6HostForHref(allocator, host);
-    }
 
-    const decoded = try percentDecodeHostSlice(allocator, hostname);
-    defer allocator.free(decoded);
-    const ascii_host = try normalizeHostCodepoints(allocator, decoded);
-    defer if (!std.mem.eql(u8, ascii_host, decoded)) allocator.free(ascii_host);
 
-    if (parseIpv4Address(ascii_host)) |ipv4| {
-        const formatted = try formatIpv4Address(allocator, ipv4);
-        if (port_suffix.len == 0) return formatted;
-        return std.fmt.allocPrint(allocator, "{s}{s}", .{ formatted, port_suffix });
-    }
-
-    var needs_lower = false;
-    for (ascii_host) |c| {
-        if (c >= 'A' and c <= 'Z') {
-            needs_lower = true;
-            break;
-        }
-    }
-    if (!needs_lower) return allocator.dupe(u8, host);
-
-    var buf = try std.ArrayList(u8).initCapacity(allocator, host.len);
-    for (ascii_host) |c| {
-        try buf.append(allocator, if (c >= 'A' and c <= 'Z') c + 32 else c);
-    }
-    try buf.appendSlice(allocator, port_suffix);
-    return buf.items;
-}
-
-fn serializeQueryForHref(allocator: Allocator, url: [:0]const u8) ![]const u8 {
-    const search = getSearchSerialized(url);
-    if (search.len == 0) return "";
-    const protocol = getProtocol(url);
-    const body = if (isSpecialScheme(protocol))
-        try percentEncodeSegment(allocator, search[1..], .special_query)
-    else
-        try percentEncodeSegment(allocator, search[1..], .query);
-    return std.fmt.allocPrint(allocator, "?{s}", .{body});
-}
-
-fn serializeFragmentForHref(allocator: Allocator, url: [:0]const u8) ![]const u8 {
-    const hash = getHashSerialized(url);
-    if (hash.len == 0) return "";
-    const body = try percentEncodeSegment(allocator, hash[1..], .fragment);
-    return std.fmt.allocPrint(allocator, "#{s}", .{body});
-}
-
-fn percentEncodeHost(allocator: Allocator, host: []const u8) ![]const u8 {
-    const port_sep = findPortSeparator(host);
-    const hostname = if (port_sep) |sep| host[0..sep] else host;
-    const port_suffix = if (port_sep) |sep| host[sep..] else "";
-    if (hostname.len > 0 and hostname[0] == '[') {
-        return normalizeIpv6HostForHref(allocator, host);
-    }
-    const enc = try percentEncodeSegment(allocator, hostname, .host);
-    if (port_suffix.len == 0) return allocator.dupe(u8, enc);
-    return std.fmt.allocPrint(allocator, "{s}{s}", .{ enc, port_suffix });
-}
-
-fn normalizeFilePathname(allocator: Allocator, pathname: []const u8) ![]const u8 {
-    if (pathname.len == 0) return "/";
-    var buf: std.ArrayList(u8) = .empty;
-    try buf.append(allocator, '/');
-    var i: usize = if (pathname[0] == '/') 1 else 0;
-    while (i < pathname.len) : (i += 1) {
-        const c = pathname[i];
-        if (c == '|' and i + 1 < pathname.len and pathname[i + 1] == '/') {
-            try buf.append(allocator, ':');
-            i += 1;
-        } else if (c == '|' and i + 1 < pathname.len and pathname[i + 1] == '|') {
-            try buf.append(allocator, '|');
-            i += 1;
-        } else {
-            try buf.append(allocator, c);
-        }
-    }
-    try buf.append(allocator, 0);
-    return buf.items[0 .. buf.items.len - 1 :0];
-}
-
-fn canonicalizeFileHref(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
-    const protocol = getProtocol(url);
-    var host = getHost(url);
-    var pathname = getPathname(url);
-    const search = getSearchSerialized(url);
-    const hash = getHashSerialized(url);
-
-    if (std.ascii.eqlIgnoreCase(host, "localhost")) {
-        host = "";
-    }
-
-    if (host.len > 0 and pathname.len == 0) pathname = "/";
-
-    if (host.len == 0) {
-        pathname = try normalizeFilePathname(allocator, pathname);
-        return std.fmt.allocPrintSentinel(allocator, "{s}//{s}{s}{s}", .{ protocol, pathname, search, hash }, 0);
-    }
-    return std.fmt.allocPrintSentinel(allocator, "{s}//{s}{s}{s}{s}", .{ protocol, host, pathname, search, hash }, 0);
-}
 
 /// Canonicalize `scheme:/path` URLs without an authority.
 /// Special: `about:/../` style (after special-scheme rewrite elsewhere).
 /// Non-special: `javascript:/../` → path-state shorten → `javascript:/` (URL Standard).
-fn canonicalizeSchemeSlashHref(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
-    const colon = std.mem.indexOfScalar(u8, url, ':') orelse return url;
-    if (colon == 0 or colon + 1 >= url.len or url[colon + 1] != '/') return url;
-    // Non-special scheme:/… still uses path-state segment shortening.
-    // Special schemes with single slash are usually rewritten to :// first.
-
-    const path_start = colon + 1;
-    const fragment_start = std.mem.indexOfScalarPos(u8, url, path_start, '#');
-    const query_start = findQueryStartFrom(url, path_start);
-    const path_end = query_start orelse fragment_start orelse url.len;
-
-    const raw_path = url[path_start..path_end];
-    const shortened = try shortenPathname(allocator, raw_path);
-    const pathname_short = if (shortened.len == 2 and std.mem.eql(u8, shortened, "//") and
-        !std.mem.startsWith(u8, raw_path, "//"))
-        try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0)
-    else
-        shortened;
-    const search = if (query_start) |qs| url[qs .. fragment_start orelse url.len] else @as([]const u8, "");
-    const hash = if (fragment_start) |fs| url[fs..] else @as([]const u8, "");
-
-    // Lowercase scheme for non-special absolute form consistency
-    var buf = try std.ArrayList(u8).initCapacity(allocator, url.len);
-    for (url[0..colon]) |c| {
-        try buf.append(allocator, if (c >= 'A' and c <= 'Z') c + 32 else c);
-    }
-    try buf.append(allocator, ':');
-    try buf.appendSlice(allocator, pathname_short);
-    try buf.appendSlice(allocator, search);
-    try buf.appendSlice(allocator, hash);
-    try buf.append(allocator, 0);
-    return buf.items[0 .. buf.items.len - 1 :0];
-}
 
 /// Re-serialize a parsed hierarchical URL (userinfo, path, query, fragment encoding).
-fn canonicalizeHref(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
-    if (isCannotBeABase(url)) {
-        return canonicalizeOpaqueHref(allocator, url);
-    }
-
-    if (std.mem.indexOf(u8, url, "://") == null) {
-        return canonicalizeSchemeSlashHref(allocator, url);
-    }
-
-    const protocol = getProtocol(url);
-    if (std.ascii.eqlIgnoreCase(protocol, "file:")) {
-        return canonicalizeFileHref(allocator, url);
-    }
-
-    const is_special = isSpecialScheme(protocol);
-    const idn_url = if (is_special) try ensureHostAscii(allocator, url) else url;
-    const host = if (is_special)
-        try normalizeHostForHref(allocator, getHost(idn_url))
-    else
-        try percentEncodeHost(allocator, getHost(idn_url));
-    const pathname_raw = getPathname(idn_url);
-    const pathname_short = if (!hasExplicitHierarchicalPath(idn_url)) blk: {
-        if (is_special) break :blk try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0);
-        break :blk "";
-    } else if (!is_special) blk: {
-        break :blk try std.fmt.allocPrintSentinel(allocator, "{s}", .{pathname_raw}, 0);
-    } else if (pathname_raw.len == 1 and pathname_raw[0] == '/')
-        try std.fmt.allocPrintSentinel(allocator, "{s}", .{"/"}, 0)
-    else
-        try shortenPathname(allocator, pathname_raw);
-    const encoded_path = if (pathname_short.len == 0)
-        ""
-    else
-        try percentEncodeSegment(allocator, pathname_short, .path);
-    const search = try serializeQueryForHref(allocator, idn_url);
-    const hash = try serializeFragmentForHref(allocator, idn_url);
-    const username = getUsername(idn_url);
-    const password = getPassword(idn_url);
-
-    const enc_user = try percentEncodeSegment(allocator, username, .userinfo);
-    const enc_pass = try percentEncodeSegment(allocator, password, .userinfo);
-    return buildUrlWithUserInfo(allocator, protocol, enc_user, enc_pass, host, encoded_path, search, hash);
-}
 
 /// IDNA-only pass: converts a non-ASCII host (`räksmörgås.se`) to its
 /// punycode form (`xn--rksmrgs-5wao1o.se`) and leaves everything else alone.
@@ -1728,29 +1233,6 @@ fn normalizeSpecialSchemeForm(allocator: Allocator, url: [:0]const u8) ![:0]cons
     return url;
 }
 
-fn originBearingScheme(protocol: []const u8) bool {
-    const schemes = [_][]const u8{ "http:", "https:", "ftp:", "ws:", "wss:" };
-    for (schemes) |s| {
-        if (std.ascii.eqlIgnoreCase(protocol, s)) return true;
-    }
-    return false;
-}
-
-fn appendLowercaseOriginHost(buf: *std.ArrayList(u8), allocator: Allocator, host: []const u8) !void {
-    const port_sep = findPortSeparator(host);
-    const hostname = if (port_sep) |sep| host[0..sep] else host;
-    const port_suffix = if (port_sep) |sep| host[sep..] else "";
-
-    if (hostname.len > 0 and hostname[0] == '[') {
-        try buf.appendSlice(allocator, host);
-        return;
-    }
-    for (hostname) |c| {
-        try buf.append(allocator, if (c >= 'A' and c <= 'Z') c + 32 else c);
-    }
-    try buf.appendSlice(allocator, port_suffix);
-}
-
 /// Serialize an opaque (cannot-be-a-base) path for URLSearchParams-driven href updates.
 /// Uses the cannot-be-a-base-URL path percent-encode set (C0 + non-ASCII only);
 /// a single trailing U+0020 is percent-encoded, earlier spaces stay U+0020.
@@ -1862,11 +1344,6 @@ pub fn getSearch(raw: [:0]const u8) []const u8 {
     return raw[pos..query_end];
 }
 
-fn getSearchSerialized(raw: []const u8) []const u8 {
-    const pos = findQueryStartFrom(raw, 0) orelse return "";
-    const query_end = std.mem.indexOfScalarPos(u8, raw, pos, '#') orelse raw.len;
-    return raw[pos..query_end];
-}
 
 pub fn getHash(raw: [:0]const u8) []const u8 {
     const start = std.mem.indexOfScalarPos(u8, raw, 0, '#') orelse return "";
@@ -1874,10 +1351,6 @@ pub fn getHash(raw: [:0]const u8) []const u8 {
     return raw[start..];
 }
 
-fn getHashSerialized(raw: []const u8) []const u8 {
-    const start = std.mem.indexOfScalarPos(u8, raw, 0, '#') orelse return "";
-    return raw[start..];
-}
 
 /// Returns `url` without its fragment (Fetch response URL serialization).
 pub fn withoutFragment(allocator: Allocator, url: []const u8) ![:0]const u8 {
@@ -1886,61 +1359,7 @@ pub fn withoutFragment(allocator: Allocator, url: []const u8) ![:0]const u8 {
 }
 
 pub fn getOrigin(allocator: Allocator, raw: [:0]const u8) !?[]const u8 {
-    if (std.mem.startsWith(u8, raw, "blob:")) {
-        const inner = raw["blob:".len..];
-        if (inner.len == 0) return null;
-        if (!std.mem.startsWith(u8, inner, "http://") and !std.mem.startsWith(u8, inner, "https://")) {
-            return null;
-        }
-        const inner_z = try std.fmt.allocPrintSentinel(allocator, "{s}", .{inner}, 0);
-        return getOrigin(allocator, inner_z);
-    }
-
-    const scheme_end = std.mem.indexOf(u8, raw, "://") orelse return null;
-    const protocol = raw[0 .. scheme_end + 1];
-    if (!originBearingScheme(protocol)) return null;
-
-    const auth = parseAuthority(raw) orelse return null;
-    const has_user_info = auth.has_user_info;
-    var host_part = auth.getHost(raw);
-
-    if (host_part.len > 0 and host_part[host_part.len - 1] == ':' and host_part[0] != '[') {
-        host_part = host_part[0 .. host_part.len - 1];
-    } else if (findPortSeparator(host_part)) |sep| {
-        if (host_part[sep + 1 ..].len == 0) {
-            host_part = host_part[0..sep];
-        }
-    }
-
-    const port_sep = findPortSeparator(host_part);
-    const hostname = if (port_sep) |sep| host_part[0..sep] else host_part;
-    const port = if (port_sep) |sep| host_part[sep + 1 ..] else "";
-
-    const drop_port = if (port.len > 0) blk: {
-        const port_num = parsePortNumber(port) orelse break :blk false;
-        break :blk isDefaultPort(protocol, port_num);
-    } else false;
-    const origin_host = if (drop_port) hostname else host_part;
-
-    var needs_lower = false;
-    if (hostname.len > 0 and hostname[0] != '[') {
-        for (hostname) |c| {
-            if (c >= 'A' and c <= 'Z') {
-                needs_lower = true;
-                break;
-            }
-        }
-    }
-
-    if (!has_user_info and !drop_port and !needs_lower) {
-        return raw[0 .. auth.host_start + origin_host.len];
-    }
-
-    var buf = try std.ArrayList(u8).initCapacity(allocator, 64);
-    try buf.appendSlice(allocator, protocol);
-    try buf.appendSlice(allocator, "//");
-    try appendLowercaseOriginHost(&buf, allocator, origin_host);
-    return try buf.toOwnedSlice(allocator);
+    return try Backend.textResult(allocator, .origin, raw);
 }
 
 fn getUserInfo(raw: [:0]const u8) ?[]const u8 {
@@ -2020,39 +1439,6 @@ pub fn setPassword(current: [:0]const u8, value: []const u8, allocator: Allocato
     return Backend.set(allocator, current, .password, value);
 }
 
-fn buildUrlWithUserInfo(
-    allocator: Allocator,
-    protocol: []const u8,
-    username: []const u8,
-    password: []const u8,
-    host: []const u8,
-    pathname: []const u8,
-    search: []const u8,
-    hash: []const u8,
-) ![:0]const u8 {
-    if (username.len == 0 and password.len == 0) {
-        return buildUrl(allocator, protocol, host, pathname, search, hash);
-    } else if (password.len == 0) {
-        return std.fmt.allocPrintSentinel(allocator, "{s}//{s}@{s}{s}{s}{s}", .{
-            protocol,
-            username,
-            host,
-            pathname,
-            search,
-            hash,
-        }, 0);
-    } else {
-        return std.fmt.allocPrintSentinel(allocator, "{s}//{s}:{s}@{s}{s}{s}{s}", .{
-            protocol,
-            username,
-            password,
-            host,
-            pathname,
-            search,
-            hash,
-        }, 0);
-    }
-}
 
 pub fn concatQueryString(arena: Allocator, url: []const u8, query_string: []const u8) ![:0]const u8 {
     if (query_string.len == 0) {

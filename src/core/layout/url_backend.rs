@@ -183,3 +183,54 @@ pub unsafe extern "C" fn koko_url_parse_encoded(
         Err(_) => PANIC,
     }
 }
+
+type BytesSink = unsafe extern "C" fn(*mut std::ffi::c_void, *const u8, usize) -> u8;
+type PairSink = unsafe extern "C" fn(*mut std::ffi::c_void, *const u8, usize, *const u8, usize) -> u8;
+
+#[no_mangle]
+pub unsafe extern "C" fn koko_url_text(
+    kind: u8, ptr: *const u8, len: usize, ctx: *mut std::ffi::c_void, sink: BytesSink,
+) -> i32 {
+    match catch_unwind(AssertUnwindSafe(|| -> Result<i32, i32> {
+        let text = unsafe { input(ptr, len) }?;
+        let output = match kind {
+            0 => {
+                let url = Url::parse(text).map_err(|_| INVALID_URL)?;
+                // Preserve the browser's blob-origin scheme restriction.
+                if url.scheme() == "blob" {
+                    let inner = Url::parse(url.path()).map_err(|_| INVALID_URL)?;
+                    if !matches!(inner.scheme(), "http" | "https") { return Ok(INVALID_URL); }
+                }
+                let origin = url.origin().ascii_serialization();
+                if origin == "null" { return Ok(INVALID_URL); }
+                origin
+            }
+            1 => url::Host::parse(text).map_err(|_| INVALID_URL)?.to_string(),
+            2 => url::form_urlencoded::byte_serialize(text.as_bytes()).collect::<String>(),
+            _ => return Err(INVALID_ARGUMENT),
+        };
+        Ok(if unsafe { sink(ctx, output.as_ptr(), output.len()) } == 1 { OK } else { INVALID_ARGUMENT })
+    })) {
+        Ok(Ok(status)) | Ok(Err(status)) => status,
+        Err(_) => PANIC,
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn koko_form_parse(
+    ptr: *const u8, len: usize, ctx: *mut std::ffi::c_void, sink: PairSink,
+) -> i32 {
+    if len > isize::MAX as usize || (len != 0 && ptr.is_null()) { return INVALID_ARGUMENT; }
+    match catch_unwind(AssertUnwindSafe(|| {
+        let bytes = if len == 0 { &[] } else { unsafe { std::slice::from_raw_parts(ptr, len) } };
+        for (name, value) in url::form_urlencoded::parse(bytes) {
+            if unsafe { sink(ctx, name.as_ptr(), name.len(), value.as_ptr(), value.len()) } != 1 {
+                return INVALID_ARGUMENT;
+            }
+        }
+        OK
+    })) {
+        Ok(status) => status,
+        Err(_) => PANIC,
+    }
+}

@@ -242,116 +242,36 @@ pub const UrlEncodedParseOpts = struct {
     strip_leading_question_mark: bool = false,
 };
 
-/// Parse an application/x-www-form-urlencoded byte sequence (percent-decode, UTF-8).
-pub fn fromUrlEncodedString(
+const URLBackend = @import("../browser/URLBackend.zig");
+const FormParseContext = struct {
     arena: Allocator,
-    input_: []const u8,
-    buf: []u8,
-    opts: UrlEncodedParseOpts,
-) !KeyValueList {
-    if (input_.len == 0) {
-        return .empty;
-    }
+    list: KeyValueList = .empty,
+    failure: ?anyerror = null,
 
-    var input = input_;
-    if (opts.strip_leading_question_mark and input[0] == '?') {
-        input = input[1..];
-    }
-
-    if (input.len == 0) {
-        return .empty;
-    }
-
-    var params = KeyValueList.init();
-
-    var it = std.mem.splitScalar(u8, input, '&');
-    while (it.next()) |entry| {
-        if (entry.len == 0) continue;
-
-        const name, const value = if (std.mem.indexOfScalarPos(u8, entry, 0, '=')) |idx| .{
-            try percentDecodeField(arena, entry[0..idx], buf),
-            try percentDecodeField(arena, entry[idx + 1 ..], buf),
-        } else .{
-            try percentDecodeField(arena, entry, buf),
-            comptime String.wrap(""),
+    fn receive(raw: *anyopaque, name: [*]const u8, name_len: usize, value: [*]const u8, value_len: usize) callconv(.c) u8 {
+        const self: *FormParseContext = @ptrCast(@alignCast(raw));
+        self.append(name[0..name_len], value[0..value_len]) catch |err| {
+            self.failure = err;
+            return 0;
         };
-
-        try params._entries.append(arena, .{ .name = name, .value = value });
+        return 1;
     }
 
-    return params;
-}
-
-fn percentDecodeField(arena: Allocator, value: []const u8, buf: []u8) !String {
-    if (value.len == 0) {
-        return comptime String.wrap("");
+    fn append(self: *FormParseContext, name: []const u8, value: []const u8) !void {
+        try self.list._entries.append(self.arena, .{
+            .name = try String.init(self.arena, name, .{ .dupe = true }),
+            .value = try String.init(self.arena, value, .{ .dupe = true }),
+        });
     }
-
-    var has_plus = false;
-    var unescaped_len = value.len;
-
-    var in_i: usize = 0;
-    while (in_i < value.len) {
-        const b = value[in_i];
-        if (b == '%') {
-            if (in_i + 2 < value.len and std.ascii.isHex(value[in_i + 1]) and std.ascii.isHex(value[in_i + 2])) {
-                in_i += 3;
-                unescaped_len -= 2;
-            } else {
-                in_i += 1;
-            }
-        } else if (b == '+') {
-            has_plus = true;
-            in_i += 1;
-        } else {
-            in_i += 1;
-        }
-    }
-
-    if (unescaped_len == value.len and !has_plus) {
-        return String.init(arena, value, .{});
-    }
-
-    var out = buf;
-    var duped = false;
-    if (buf.len < unescaped_len) {
-        out = try arena.alloc(u8, unescaped_len);
-        duped = true;
-    }
-
-    in_i = 0;
-    for (0..unescaped_len) |i| {
-        const b = value[in_i];
-        if (b == '%') {
-            if (in_i + 2 < value.len and std.ascii.isHex(value[in_i + 1]) and std.ascii.isHex(value[in_i + 2])) {
-                out[i] = decodePercentHex(value[in_i + 1]) << 4 | decodePercentHex(value[in_i + 2]);
-                in_i += 3;
-            } else {
-                out[i] = '%';
-                in_i += 1;
-            }
-        } else if (b == '+') {
-            out[i] = ' ';
-            in_i += 1;
-        } else {
-            out[i] = b;
-            in_i += 1;
-        }
-    }
-
-    return String.init(arena, out[0..unescaped_len], .{ .dupe = !duped });
-}
-
-const PERCENT_HEX_DECODE_ARRAY = blk: {
-    var all: ['f' - '0' + 1]u8 = undefined;
-    for ('0'..('9' + 1)) |b| all[b - '0'] = b - '0';
-    for ('A'..('F' + 1)) |b| all[b - '0'] = b - 'A' + 10;
-    for ('a'..('f' + 1)) |b| all[b - '0'] = b - 'a' + 10;
-    break :blk all;
 };
 
-inline fn decodePercentHex(char: u8) u8 {
-    return @as([*]const u8, @ptrFromInt((@intFromPtr(&PERCENT_HEX_DECODE_ARRAY) - @as(usize, '0'))))[char];
+/// Parse form bytes using the shared WHATWG parser, copying callback slices.
+pub fn fromUrlEncodedString(arena: Allocator, input_: []const u8, buf: []u8, opts: UrlEncodedParseOpts) !KeyValueList {
+    _ = buf;
+    const input = if (opts.strip_leading_question_mark and input_.len > 0 and input_[0] == '?') input_[1..] else input_;
+    var ctx = FormParseContext{ .arena = arena };
+    URLBackend.parseForm(input, &ctx, FormParseContext.receive) catch |err| return ctx.failure orelse err;
+    return ctx.list;
 }
 
 const Utf16CodeUnitIter = struct {
@@ -439,6 +359,16 @@ pub fn urlEncodeFormValue(value: []const u8, allocator_: ?Allocator, charset: []
 }
 
 fn urlEncodeValue(value: []const u8, comptime mode: URLEncodeMode, allocator_: ?Allocator, charset: []const u8, writer: *std.Io.Writer) !void {
+    // URLSearchParams uses WHATWG form serialization. HTML form mode keeps
+    // its existing CRLF and legacy charset contract.
+    if (comptime mode == .query) {
+        if (std.ascii.eqlIgnoreCase(charset, "UTF-8")) {
+            const allocator = allocator_ orelse std.heap.page_allocator;
+            const encoded = (try URLBackend.textResult(allocator, .form_value, value)) orelse return error.UrlBackendFailure;
+            defer allocator.free(encoded);
+            return writer.writeAll(encoded);
+        }
+    }
     // For UTF-8, do standard percent encoding
     if (std.mem.eql(u8, charset, "UTF-8")) {
         return urlEncodeValueUtf8(value, mode, writer);

@@ -92,3 +92,35 @@ pub fn parseEncoded(allocator: std.mem.Allocator, text: []const u8, base: ?[]con
     const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
     return allocator.dupeZ(u8, ptr[0..len]);
 }
+
+const BytesSink = *const fn (*anyopaque, [*]const u8, usize) callconv(.c) u8;
+extern fn koko_url_text(kind: u8, ptr: [*]const u8, len: usize, ctx: *anyopaque, sink: BytesSink) i32;
+pub const TextKind = enum(u8) { origin, host, form_value };
+const TextContext = struct {
+    allocator: std.mem.Allocator,
+    result: ?[]u8 = null,
+    failed: bool = false,
+    fn receive(raw: *anyopaque, ptr: [*]const u8, len: usize) callconv(.c) u8 {
+        const self: *TextContext = @ptrCast(@alignCast(raw));
+        self.result = self.allocator.dupe(u8, ptr[0..len]) catch {
+            self.failed = true;
+            return 0;
+        };
+        return 1;
+    }
+};
+pub fn textResult(allocator: std.mem.Allocator, kind: TextKind, text: []const u8) !?[]u8 {
+    var ctx = TextContext{ .allocator = allocator };
+    const status = koko_url_text(@intFromEnum(kind), text.ptr, text.len, &ctx, TextContext.receive);
+    if (ctx.failed) return error.OutOfMemory;
+    return switch (status) {
+        0 => ctx.result orelse error.UrlBackendFailure,
+        1 => null,
+        else => error.UrlBackendFailure,
+    };
+}
+pub const PairSink = *const fn (*anyopaque, [*]const u8, usize, [*]const u8, usize) callconv(.c) u8;
+extern fn koko_form_parse(ptr: [*]const u8, len: usize, ctx: *anyopaque, sink: PairSink) i32;
+pub fn parseForm(text: []const u8, ctx: *anyopaque, sink: PairSink) !void {
+    if (koko_form_parse(text.ptr, text.len, ctx, sink) != 0) return error.UrlBackendFailure;
+}
