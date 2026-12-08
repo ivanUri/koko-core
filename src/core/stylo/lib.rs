@@ -202,21 +202,7 @@ struct Engine {
 
 impl Engine {
     fn new(callbacks: StyloDomCallbacks) -> Self {
-        static INIT_STYLO_PREFS: Once = Once::new();
-        INIT_STYLO_PREFS.call_once(|| {
-            // Expose the CSS Text values used by the computed-style bridge.
-            stylo_static_prefs::set_pref!("layout.css.hyphens.enabled", true);
-            stylo_static_prefs::set_pref!("layout.css.text-wrap-style.balance.enabled", true);
-            // Expose actual cascaded writing-mode values, including inherited
-            // vertical modes. This enables CSS parsing/CSSOM, not vertical
-            // layout support in the downstream layout engine.
-            stylo_static_prefs::set_pref!("layout.css.writing-mode.enabled", true);
-            // Level 4 selectors are implemented by Stylo's selector parser and
-            // matcher. Keep the feature gates enabled at the engine boundary so
-            // callers do not need a second selector implementation in Zig.
-            stylo_static_prefs::set_pref!("layout.css.has-selector.enabled", true);
-            stylo_static_prefs::set_pref!("layout.css.nth-child-of.enabled", true);
-        });
+        init_stylo_prefs();
         let shared_lock = Rc::new(style::shared_lock::SharedRwLock::new());
         let mut stylists = HashMap::new();
         stylists.insert(
@@ -2187,4 +2173,59 @@ mod tests {
         );
         assert_eq!(pointer_events_none, 1);
     }
+}
+
+fn init_stylo_prefs() {
+        static INIT_STYLO_PREFS: Once = Once::new();
+        INIT_STYLO_PREFS.call_once(|| {
+            // Expose the CSS Text values used by the computed-style bridge.
+            stylo_static_prefs::set_pref!("layout.css.hyphens.enabled", true);
+            stylo_static_prefs::set_pref!("layout.css.text-wrap-style.balance.enabled", true);
+            // Expose actual cascaded writing-mode values, including inherited
+            // vertical modes. This enables CSS parsing/CSSOM, not vertical
+            // layout support in the downstream layout engine.
+            stylo_static_prefs::set_pref!("layout.css.writing-mode.enabled", true);
+            // Level 4 selectors are implemented by Stylo's selector parser and
+            // matcher. Keep the feature gates enabled at the engine boundary so
+            // callers do not need a second selector implementation in Zig.
+            stylo_static_prefs::set_pref!("layout.css.has-selector.enabled", true);
+            stylo_static_prefs::set_pref!("layout.css.nth-child-of.enabled", true);
+        });
+}
+
+// Stateless CSSOM validation shares Stylo's property grammar and feature prefs.
+// Separate value parsing prevents a second declaration from being injected.
+#[no_mangle]
+pub extern "C" fn koko_css_supports(property: StyloSlice, value: StyloSlice, has_value: u8) -> u8 {
+    catch_unwind(AssertUnwindSafe(|| {
+        use style::parser::ParserContext;
+        use style::properties::{parse_one_declaration_into, SourcePropertyDeclaration};
+        use style::stylesheets::{Origin, supports_rule::parse_condition_or_declaration};
+        use style_traits::ParsingMode;
+        init_stylo_prefs();
+        let Ok(property) = property.as_str() else { return false; };
+        let url_data = UrlExtraData::from(url::Url::parse("about:blank").unwrap());
+        let mut context = ParserContext::new(
+            Origin::Author, &url_data, Some(CssRuleType::Style), ParsingMode::DEFAULT,
+            QuirksMode::NoQuirks, Default::default(), None, None, Default::default(),
+        );
+        match has_value {
+            0 => {
+                let mut parser = cssparser::Parser::new(property);
+                match parser.parse_entirely(parse_condition_or_declaration) {
+                    Ok(condition) => condition.eval(&mut context),
+                    Err(_) => false,
+                }
+            }
+            1 => {
+                let Ok(value) = value.as_str() else { return false; };
+                let Ok(id) = PropertyId::parse(property, &context) else { return false; };
+                parse_one_declaration_into(
+                    &mut SourcePropertyDeclaration::default(), id, value, Origin::Author,
+                    &url_data, None, ParsingMode::DEFAULT, QuirksMode::NoQuirks, CssRuleType::Style,
+                ).is_ok()
+            }
+            _ => false,
+        }
+    })).unwrap_or(false) as u8
 }

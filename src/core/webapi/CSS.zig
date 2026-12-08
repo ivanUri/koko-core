@@ -145,9 +145,7 @@ pub fn escape(_: *const CSS, value: []const u8, frame: *Frame) ![]const u8 {
 }
 
 pub fn supports(_: *const CSS, property_or_condition: []const u8, value: ?[]const u8) bool {
-    _ = property_or_condition;
-    _ = value;
-    return true;
+    return @import("../browser/style_engine/CssValidation.zig").supports(property_or_condition, value);
 }
 
 fn escapeLen(comptime is_first: bool, c: u8) usize {
@@ -242,4 +240,8 @@ test "CSS registerProperty grammar" {
     try std.testing.expect(!valueMatchesSyntax("<length>", "banana"));
     try std.testing.expect(valueMatchesSyntax("<length-percentage>", "25%"));
     try std.testing.expect(valueMatchesSyntax("<color>", "rgb(5, 6, 7)"));
+}
+
+test "WebApi: shared Stylo CSS validation" {
+    try testing.htmlRunner("regression/stylo_css_validation.html", .{});
 }

@@ -570,6 +570,7 @@ name = "koko-layout"
 version = "0.1.0"
 dependencies = [
  "app_units",
+ "cssparser",
  "encoding_rs",
  "euclid",
  "html5ever",

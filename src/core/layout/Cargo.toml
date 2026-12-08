@@ -37,6 +37,8 @@ stylo_static_prefs = { git = "https://github.com/servo/stylo.git", rev = "0ab78c
 selectors = { git = "https://github.com/servo/stylo.git", rev = "0ab78ce95162eca027c874b505b505ef17a85ac8" }
 style_traits = { package = "stylo_traits", git = "https://github.com/servo/stylo.git", rev = "0ab78ce95162eca027c874b505b505ef17a85ac8" }
 url = "2.5"
+# Already present in the locked Stylo dependency graph.
+cssparser = "=0.38.0"
 
 [profile.release]
 lto = true
