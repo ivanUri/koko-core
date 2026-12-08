@@ -185,3 +185,7 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 ## 8. Prompt mở chat mới
 
 > Đọc repository https://github.com/ivanUri/koko-core, nhánh feature/webidl2-compiler-p0, file WEBIDL_CORE_HANDOFF.md và các commit mới nhất của PR #15. Tiếp tục dự án WebIDL Core theo file handoff; ưu tiên sửa core native, tái sử dụng thư viện và WPT cộng đồng. Kiểm tra và sửa các lỗi build/test còn tồn đọng trước khi mở rộng conversion engine và chạy WPT smoke. Không giả định test đã pass, không merge main khi chưa xác minh. Push lên nhánh đang làm và cập nhật file handoff sau mỗi batch.
+
+## Dependency reuse track
+
+See [docs/DEPENDENCY_REUSE_AUDIT.md](docs/DEPENDENCY_REUSE_AUDIT.md), section 13: first native rust-url migration in same draft PR. URL constructor/statics/href now use existing Rust archive via explicit bridge. Native build/WPT pending; do not remove legacy navigation/encoding helpers before parity. No new dependency added.

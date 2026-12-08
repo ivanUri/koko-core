@@ -326,6 +326,7 @@ const layout_inputs = [_][]const u8{
     "src/core/layout/Cargo.lock",
     "src/core/layout/build.rs",
     "src/core/layout/lib.rs",
+    "src/core/layout/url_backend.rs",
     "src/core/layout/layout.h",
     "src/core/html5ever/lib.rs",
     "src/core/html5ever/sink.rs",

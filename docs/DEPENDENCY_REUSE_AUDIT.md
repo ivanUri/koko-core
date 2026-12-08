@@ -206,3 +206,12 @@ Gate chung:
 Nguồn chính là các file repository được đọc tại snapshot đã ghi đầu báo cáo, không dựa vào tên dependency hoặc suy đoán từ kích thước file. Số liệu lịch sử WPT URL: [wpt-url-category-status.md](../knowledge/architecture/wpt-url-category-status.md), ngày 2026-07-04, không phải trạng thái hiện tại. Upstream reference: [rust-url](https://github.com/servo/rust-url), [Stylo](https://github.com/servo/stylo), [Parley](https://github.com/linebender/parley), [Taffy](https://github.com/DioxusLabs/taffy), [WPT](https://github.com/web-platform-tests/wpt). Chưa đánh giá release mới/upstream license hoặc binary linkage thực tế trong phiên này.
 
 Đây là static review có trọng tâm, không phải exhaustive dead-code audit trên mọi file/callgraph. Không có phần code nào đã được xóa hoặc dependency nào được thêm bởi báo cáo. Mọi refactor đề xuất cần chạy validation trên máy build Koko.
+
+## 13. Implementation batch 1A — URL Web API parser migration
+
+- Added `src/core/layout/url_backend.rs` to the existing Rust archive and build inputs. No Cargo dependency or lockfile changes.
+- Added `src/core/browser/URLBackend.zig` (explicit status, Rust-owned transient Url handle, Zig allocator copy, exactly one free).
+- Replaced the duplicated preprocessing/resolution/check path for new URL, URL.canParse, URL.parse and URL.href with the shared rust-url parser. Native signatures retained; JS bindings use USVString and explicit optional base semantics. No parser fallback.
+- `webapi/URL.zig` source lines: 389 before, 352 after (including tests and wrappers). The old 3,354-line browser/URL.zig remains for navigation, encoding, setters and getters until those call paths are migrated. This batch does not claim overall source-size reduction; bridge and tests add code.
+- Native Rust unit tests and HTML fixture added; JS syntax checked. Zig, Cargo, rustc absent in the authoring environment; GitHub direct clone DNS failed. No native build, Rust test or WPT pass claimed.
+- Next: build and run regression, compare URL WPT vectors, then migrate browser/URL.zig standard UTF-8 resolve and remove unreachable helpers. Legacy document encoding, URL setters, blob/security origin and CSS validation remain separately gated. Stylo specified-property parser currently constructs a declaration string and needs proper property-value/context validation before CSSOM migration; not changed in this batch.

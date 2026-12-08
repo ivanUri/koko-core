@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+try {
+  function eq(a,b,msg){if(!Object.is(a,b))throw new Error(msg+": "+a+" != "+b);}
+  function throwsType(fn){let threw=false;try{fn();}catch(e){threw=true;eq(e instanceof TypeError,true,"TypeError");}eq(threw,true,"must throw");}
+  const cases=[
+    ["HTTP://EXAMPLE.COM:80/a/../b",undefined,"http://example.com/b"],
+    ["../b?x=1#f","https://example.com/a/c","https://example.com/b?x=1#f"],
+    ["http://0x7f.1",undefined,"http://127.0.0.1/"],
+    ["https://bücher.example",undefined,"https://xn--bcher-kva.example/"],
+    ["https://[2001:0db8::1]:443",undefined,"https://[2001:db8::1]/"],
+    ["","https://example.com/a#f","https://example.com/a"],
+    ["#next","mailto:user@example.com","mailto:user@example.com#next"],
+    ["https://example.com/\ud800",undefined,"https://example.com/%EF%BF%BD"],
+    [null,"https://example.com/","https://example.com/null"],
+    [undefined,"https://example.com/","https://example.com/undefined"],
+  ];
+  for(const [input,base,expected] of cases){
+    eq(new URL(input,base).href,expected,"constructor");
+    eq(URL.canParse(input,base),true,"canParse");
+    eq(URL.parse(input,base).href,expected,"parse");
+  }
+  for(const [input,base] of [["https://example.com",""],["https://example.com","invalid"],["https://example.com",null],["../a",undefined],["http://[::",undefined]]){
+    throwsType(()=>new URL(input,base));eq(URL.canParse(input,base),false,"invalid canParse");eq(URL.parse(input,base),null,"invalid parse");
+  }
+  throwsType(()=>new URL());throwsType(()=>URL.canParse());throwsType(()=>URL.parse());
+  throwsType(()=>new URL(Symbol()));throwsType(()=>URL.canParse(Symbol()));throwsType(()=>URL.parse(Symbol()));
+  const order=[];
+  eq(new URL({toString(){order.push("input");return "../b";}},{toString(){order.push("base");return "https://example.com/a/c";}}).href,"https://example.com/b","conversion");
+  eq(order.join(","),"input,base","conversion order");
+  const sentinel={name:"original coercion error"};
+  try{URL.parse({toString(){throw sentinel;}});throw Error("expected exception");}catch(e){eq(e,sentinel,"exception identity");}
+  const u=new URL("https://example.com/?x=1");
+  const params=u.searchParams;
+  u.href="https://EXAMPLE.com:443/?y=2";
+  eq(u.href,"https://example.com/?y=2","href normalized");
+  eq(u.searchParams,params,"live identity");
+  eq(params.get("y"),"2","live update");
+  throwsType(()=>{u.href="relative";});eq(u.href,"https://example.com/?y=2","failed setter nonmutation");
+  u.href="mailto:user@example.com";eq(u.href,"mailto:user@example.com","opaque href");
+  document.body.id="pass";
+} catch(e){document.body.textContent=String(e.stack||e);}
+</script>

@@ -1,0 +1,58 @@
+//! Standard UTF-8 URL parsing backed by the locked Rust url crate.
+//! This is separate from navigation's legacy-encoding resolution until that
+//! call graph has passed its own migration gates. No silent fallback.
+const std = @import("std");
+const Handle = opaque {};
+
+extern fn koko_url_parse(
+    text: [*]const u8,
+    len: usize,
+    base: [*]const u8,
+    base_len: usize,
+    has_base: u8,
+    out: *?*Handle,
+) i32;
+extern fn koko_url_serialized(handle: *const Handle, len: *usize) ?[*]const u8;
+extern fn koko_url_free(handle: *Handle) void;
+
+pub const Error = error{ TypeError, InvalidUtf8, UrlBackendFailure };
+
+fn open(text: []const u8, base: ?[]const u8) Error!*Handle {
+    var out: ?*Handle = null;
+    const base_bytes = base orelse "";
+    const status = koko_url_parse(text.ptr, text.len, base_bytes.ptr, base_bytes.len, @intFromBool(base != null), &out);
+    return switch (status) {
+        0 => out orelse error.UrlBackendFailure,
+        1 => error.TypeError,
+        2 => error.InvalidUtf8,
+        else => error.UrlBackendFailure,
+    };
+}
+
+pub fn parse(allocator: std.mem.Allocator, text: []const u8, base: ?[]const u8) (Error || std.mem.Allocator.Error)![:0]const u8 {
+    const handle = try open(text, base);
+    defer koko_url_free(handle);
+    var len: usize = 0;
+    const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
+    return allocator.dupeZ(u8, ptr[0..len]);
+}
+
+pub fn canParse(text: []const u8, base: ?[]const u8) Error!bool {
+    const handle = open(text, base) catch |err| switch (err) {
+        error.TypeError => return false,
+        else => return err,
+    };
+    koko_url_free(handle);
+    return true;
+}
+
+test "Rust URL backend copies canonical href into the caller allocator" {
+    const allocator = std.testing.allocator;
+    const href = try parse(allocator, "../b", "https://example.com/a/c");
+    defer allocator.free(href);
+    try std.testing.expectEqualStrings("https://example.com/b", href);
+    try std.testing.expectEqual(@as(u8, 0), href[href.len]);
+    try std.testing.expect(!(try canParse("https://example.com", "")));
+    try std.testing.expect(try canParse("https://example.com", null));
+    try std.testing.expectError(error.TypeError, parse(allocator, "bad", null));
+}

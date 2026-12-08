@@ -1,0 +1,125 @@
+//! WHATWG URL backend. Uses the existing locked url crate; never owns a DOM.
+//! Inputs are borrowed only during the call. The returned Url is Rust-owned,
+//! and its serialized bytes remain valid until koko_url_free.
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use url::Url;
+
+const OK: i32 = 0;
+const INVALID_URL: i32 = 1;
+const INVALID_ARGUMENT: i32 = 2;
+const PANIC: i32 = 3;
+
+unsafe fn input<'a>(ptr: *const u8, len: usize) -> Result<&'a str, i32> {
+    if len == 0 {
+        return Ok("");
+    }
+    if ptr.is_null() || len > isize::MAX as usize {
+        return Err(INVALID_ARGUMENT);
+    }
+    // SAFETY: the C caller provides a readable slice for this synchronous call.
+    std::str::from_utf8(unsafe { std::slice::from_raw_parts(ptr, len) })
+        .map_err(|_| INVALID_ARGUMENT)
+}
+
+fn parse(input: &str, base: Option<&str>) -> Result<Url, url::ParseError> {
+    // Even an absolute input must reject an explicitly invalid base.
+    let base = base.map(Url::parse).transpose()?;
+    Url::options().base_url(base.as_ref()).parse(input)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn koko_url_parse(
+    text: *const u8,
+    len: usize,
+    base: *const u8,
+    base_len: usize,
+    has_base: u8,
+    out: *mut *mut Url,
+) -> i32 {
+    if out.is_null() {
+        return INVALID_ARGUMENT;
+    }
+    unsafe { *out = std::ptr::null_mut() };
+    match catch_unwind(AssertUnwindSafe(|| -> Result<Url, i32> {
+        let text = unsafe { input(text, len) }?;
+        let base = match has_base {
+            0 => None,
+            1 => Some(unsafe { input(base, base_len) }?),
+            _ => return Err(INVALID_ARGUMENT),
+        };
+        parse(text, base).map_err(|_| INVALID_URL)
+    })) {
+        Ok(Ok(url)) => {
+            unsafe { *out = Box::into_raw(Box::new(url)) };
+            OK
+        }
+        Ok(Err(status)) => status,
+        Err(_) => PANIC,
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn koko_url_serialized(
+    url: *const Url,
+    len: *mut usize,
+) -> *const u8 {
+    if url.is_null() || len.is_null() {
+        return std::ptr::null();
+    }
+    let text = unsafe { &*url }.as_str();
+    unsafe { *len = text.len() };
+    text.as_ptr()
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn koko_url_free(url: *mut Url) {
+    if !url.is_null() {
+        unsafe { drop(Box::from_raw(url)) };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn canonicalization_and_base_validation() {
+        for (text, base, expected) in [
+            ("HTTP://EXAMPLE.COM:80/a/../b", None, "http://example.com/b"),
+            ("../b?x=1#f", Some("https://example.com/a/c"), "https://example.com/b?x=1#f"),
+            ("http://0x7f.1", None, "http://127.0.0.1/"),
+            ("https://bücher.example", None, "https://xn--bcher-kva.example/"),
+            ("https://[2001:0db8::1]:443", None, "https://[2001:db8::1]/"),
+            ("", Some("https://example.com/a#f"), "https://example.com/a"),
+            ("#next", Some("mailto:user@example.com"), "mailto:user@example.com#next"),
+        ] {
+            assert_eq!(parse(text, base).unwrap().as_str(), expected);
+        }
+        assert!(parse("https://example.com", Some("")).is_err());
+        assert!(parse("https://example.com", Some("invalid")).is_err());
+        assert!(parse("../a", None).is_err());
+        assert!(parse("http://[::", None).is_err());
+    }
+
+    #[test]
+    fn abi_ownership_and_failure() {
+        let text = b"https://EXAMPLE.com:443";
+        let mut handle = std::ptr::null_mut();
+        assert_eq!(unsafe {
+            koko_url_parse(text.as_ptr(), text.len(), std::ptr::null(), 0, 0, &mut handle)
+        }, OK);
+        assert!(!handle.is_null());
+        let mut len = 0;
+        let bytes = unsafe { koko_url_serialized(handle, &mut len) };
+        assert_eq!(unsafe { std::slice::from_raw_parts(bytes, len) }, b"https://example.com/");
+        unsafe { koko_url_free(handle) };
+        assert_eq!(unsafe {
+            koko_url_parse([0xffu8].as_ptr(), 1, std::ptr::null(), 0, 0, &mut handle)
+        }, INVALID_ARGUMENT);
+        assert!(handle.is_null());
+        assert_eq!(unsafe {
+            koko_url_parse(b"bad".as_ptr(), 3, std::ptr::null(), 0, 0, &mut handle)
+        }, INVALID_URL);
+        assert!(handle.is_null());
+    }
+}
