@@ -76,6 +76,42 @@ pub const ObserveOptions = struct {
     attributeFilter: ?[]const []const u8 = null,
 };
 
+const FilterSequence = js.WebIDLSequence.Argument(js.Wtf8String);
+const InitFields = struct {
+    attributeFilter: ?FilterSequence = null,
+    attributeOldValue: ?bool = null,
+    attributes: ?bool = null,
+    characterData: ?bool = null,
+    characterDataOldValue: ?bool = null,
+    childList: bool = false,
+    subtree: bool = false,
+};
+const InitDictionary = js.WebIDLDictionary.Argument(InitFields, &.{&.{ "attributeFilter", "attributeOldValue", "attributes", "characterData", "characterDataOldValue", "childList", "subtree" }});
+
+fn initWebIDL(callback: js.WebIDLCallback.Function, frame: *Frame) !*MutationObserver {
+    const retained = try callback.retain();
+    errdefer retained.release();
+    return init(retained, frame);
+}
+
+fn observeWebIDL(self: *MutationObserver, target: *Node, options: ?InitDictionary, frame: *Frame) !void {
+    const fields = if (options) |arg| arg.value else InitFields{};
+    const filter: ?[]const []const u8 = if (fields.attributeFilter) |sequence| blk: {
+        const names = try frame.call_arena.alloc([]const u8, sequence.values.len);
+        for (sequence.values, names) |name, *slot| slot.* = name.value;
+        break :blk names;
+    } else null;
+    return self.observe(target, .{
+        .attributeFilter = filter,
+        .attributeOldValue = fields.attributeOldValue,
+        .attributes = fields.attributes,
+        .characterData = fields.characterData,
+        .characterDataOldValue = fields.characterDataOldValue,
+        .childList = fields.childList,
+        .subtree = fields.subtree,
+    }, frame);
+}
+
 pub fn init(callback: js.Function.Temp, frame: *Frame) !*MutationObserver {
     const arena = try frame.getArena(.small, "MutationObserver");
     errdefer frame.releaseArena(arena);
@@ -490,9 +526,9 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(MutationObserver.init, .{});
+    pub const constructor = bridge.constructor(MutationObserver.initWebIDL, .{});
 
-    pub const observe = bridge.function(MutationObserver.observe, .{ .length = 1 });
+    pub const observe = bridge.function(MutationObserver.observeWebIDL, .{ .length = 1 });
     pub const disconnect = bridge.function(MutationObserver.disconnect, .{});
     pub const takeRecords = bridge.function(MutationObserver.takeRecords, .{});
 };
@@ -500,4 +536,8 @@ pub const JsApi = struct {
 const testing = @import("../../testing/testing.zig");
 test "WebApi: MutationObserver" {
     try testing.htmlRunner("mutation_observer", .{});
+}
+
+test "WebApi: WebIDL sequence union overload callback" {
+    try testing.htmlRunner("regression/webidl_advanced_conversion.html", .{});
 }

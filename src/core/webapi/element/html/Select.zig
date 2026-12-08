@@ -201,6 +201,24 @@ const OptionBefore = union(enum) {
     index: i32,
 };
 
+fn addWebIDL(self: *Select, element: *Element, before: ?js.WebIDLUnion.InterfaceOrLong(Element), frame: *Frame) !void {
+    const resolved: ?OptionBefore = if (before) |arg| switch (arg.value) {
+        .object => |el| .{ .element = el },
+        .number => |index| .{ .index = index },
+    } else null;
+    return self.add(element, resolved, frame);
+}
+
+fn removeWebIDL(self: *Select, args: []const js.Value, frame: *Frame) !void {
+    const signature = try js.WebIDLOverload.select(&.{
+        .{ .required = 0, .maximum = 0 },
+        .{ .required = 1, .maximum = 1 },
+    }, args.len);
+    if (signature == 0) return self.remove(null, frame);
+    const index = try js.WebIDLInteger.fromNumber(i32, try args[0].toF64(), .modulo);
+    return self.remove(index, frame);
+}
+
 pub fn add(self: *Select, element: *Element, before: ?OptionBefore, frame: *Frame) !void {
     if (element.is(Option) == null and element.is(HtmlElement.OptGroup) == null) return error.TypeError;
     const reference: ?*Element = if (before) |b| switch (b) {
@@ -382,8 +400,8 @@ pub const JsApi = struct {
     pub const options = bridge.accessor(Select.getOptions, null, .{ .cache = .{ .private = "options" } });
     pub const item = bridge.function(Select.item, .{});
     pub const namedItem = bridge.function(Select.namedItem, .{});
-    pub const add = bridge.function(Select.add, .{ .dom_exception = true });
-    pub const remove = bridge.function(Select.remove, .{ .dom_exception = true });
+    pub const add = bridge.function(Select.addWebIDL, .{ .dom_exception = true });
+    pub const remove = bridge.function(Select.removeWebIDL, .{ .length = 0, .dom_exception = true });
     pub const selectedOptions = bridge.accessor(Select.getSelectedOptions, null, .{});
     pub const form = bridge.accessor(Select.getForm, null, .{});
     pub const size = bridge.accessor(Select.getSize, Select.setSize, .{});

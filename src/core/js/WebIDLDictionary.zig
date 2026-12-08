@@ -3,8 +3,8 @@
 //! Each group represents one dictionary in the inheritance chain, base first.
 //! Groups are explicitly sorted and validated at comptime; Get is performed
 //! once per member, including inherited properties. No enumeration or HasProperty.
-//! This initial backend supports boolean and borrowed any members only.
-//! Persistent handles, nullable members, and sequences need separate policies.
+//! Supports boolean, borrowed any and explicitly typed sequences.
+//! Persistent handles and nullable members need separate policies.
 const std = @import("std");
 const js = @import("js.zig");
 
@@ -28,7 +28,7 @@ pub fn Argument(comptime T: type, comptime groups: []const []const []const u8) t
         if (seen != info.field_names.len) @compileError("Every native dictionary field must appear in the IDL order");
         for (info.field_types) |P| {
             const Field = if (@typeInfo(P) == .optional) @typeInfo(P).optional.child else P;
-            if (Field != bool and Field != js.Value)
+            if (Field != bool and Field != js.Value and !js.WebIDLSequence.isArgument(Field))
                 @compileError("Unsupported WebIDL dictionary member; review conversion and ownership first");
         }
     }
@@ -58,8 +58,10 @@ pub fn Argument(comptime T: type, comptime groups: []const []const []const u8) t
                         const Child = if (@typeInfo(P) == .optional) @typeInfo(P).optional.child else P;
                         if (Child == bool) {
                             @field(result, name) = val.toBool();
-                        } else {
+                        } else if (Child == js.Value) {
                             @field(result, name) = val;
+                        } else {
+                            @field(result, name) = try Child.fromValue(val);
                         }
                     } else {
                         @field(result, name) = info.field_attrs[index].defaultValue(P) orelse return error.TypeError;

@@ -901,7 +901,7 @@ pub fn jsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !T {
 // probeJsValueToZig. Avoids having to duplicate this logic when probing.
 fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
     if (comptime js.WebIDLFloat.isArgument(T)) return try T.fromValue(js_val);
-    if (comptime js.WebIDLDictionary.isArgument(T)) return try T.fromValue(js_val);
+    if (comptime js.WebIDLDictionary.isArgument(T) or js.WebIDLSequence.isArgument(T) or js.WebIDLUnion.isArgument(T) or T == js.WebIDLCallback.Function) return try T.fromValue(js_val);
     return switch (T) {
         js.Function, js.Function.Global, js.Function.Temp => {
             if (!js_val.isFunction()) {
@@ -1325,6 +1325,16 @@ fn probeJsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !Pr
                 }
                 // Anything can be coerced to a string
                 return .{ .coerce = {} };
+            }
+            // Explicit sequence/union selection must not probe iterator getters.
+            if (comptime js.WebIDLSequence.isArgument(T)) {
+                if (js_val.isObject()) return .{ .compatible = {} };
+                return .{ .invalid = {} };
+            }
+            if (comptime js.WebIDLUnion.isArgument(T)) return .{ .coerce = {} };
+            if (comptime T == js.WebIDLCallback.Function) {
+                if (js_val.isFunction()) return .{ .ok = {} };
+                return .{ .invalid = {} };
             }
             // Dictionary probing must never invoke property getters.
             if (comptime js.WebIDLDictionary.isArgument(T)) {

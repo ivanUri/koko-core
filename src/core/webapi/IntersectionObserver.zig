@@ -83,6 +83,12 @@ pub const ObserverInit = struct {
     };
 };
 
+fn initWebIDL(callback: js.WebIDLCallback.Function, options: ?ObserverInit, frame: *Frame) !*IntersectionObserver {
+    const retained = try callback.retain();
+    errdefer retained.release();
+    return init(retained, options, frame);
+}
+
 pub fn init(callback: js.Function.Temp, options: ?ObserverInit, frame: *Frame) !*IntersectionObserver {
     const arena = try frame.getArena(.small, "IntersectionObserver");
     errdefer frame.releaseArena(arena);
@@ -576,7 +582,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(init, .{ .dom_exception = true });
+    pub const constructor = bridge.constructor(initWebIDL, .{ .dom_exception = true });
     pub const root = bridge.accessor(IntersectionObserver.getRoot, null, .{});
     pub const rootMargin = bridge.accessor(IntersectionObserver.getRootMargin, null, .{});
     pub const thresholds = bridge.accessor(IntersectionObserver.getThresholds, null, .{});

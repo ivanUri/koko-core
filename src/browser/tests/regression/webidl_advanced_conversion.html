@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+try {
+  function eq(a,b,label){if(!Object.is(a,b))throw new Error(label+": "+a+" != "+b);}
+  function throwsType(fn){let thrown=false;try{fn();}catch(e){thrown=true;eq(e instanceof TypeError,true,"TypeError");}eq(thrown,true,"must throw");}
+  const controller=new AbortController();
+  let gets=0, nextGets=0, closed=0;
+  const iterable={get [Symbol.iterator](){gets++;return function(){let i=0;return {get next(){nextGets++;return ()=>i++===0?{done:false,value:controller.signal}:{done:true};},return(){closed++;return {};}};};}};
+  const signal=AbortSignal.any(iterable);
+  eq(gets,1,"iterator lookup");eq(nextGets,1,"next lookup");eq(closed,0,"normal completion");
+  controller.abort("reason");eq(signal.aborted,true,"abort propagation");
+  throwsType(()=>AbortSignal.any({[Symbol.iterator](){return {next(){return {done:false,value:42};},return(){closed++;return {};}};}}));
+  eq(closed,1,"close on conversion failure");
+  const target=document.createElement("div");
+  const observer=new MutationObserver(()=>{});
+  const order=[];
+  observer.observe(target,{get attributes(){order.push("attributes");return true;},get attributeFilter(){order.push("attributeFilter");return new Set(["id"]);}});
+  eq(order.join(","),"attributeFilter,attributes","dictionary order");
+  target.setAttribute("title","x");target.setAttribute("id","a");
+  eq(observer.takeRecords().length,1,"attributeFilter iterable");
+  throwsType(()=>observer.observe(target,{attributeFilter:null}));
+  throwsType(()=>new MutationObserver({}));
+  throwsType(()=>new IntersectionObserver(null));
+  const select=document.createElement("select");
+  const a=document.createElement("option"),b=document.createElement("option");
+  select.add(a);select.add(b,a);eq(select.options[0],b,"interface union");
+  const c=document.createElement("option");let coercions=0;
+  select.add(c,{valueOf(){coercions++;return 0;}});
+  eq(select.options[0],c,"numeric union");eq(coercions,1,"single coercion");
+  document.body.appendChild(select);select.remove(undefined);
+  eq(select.parentNode,document.body,"explicit undefined chooses indexed overload");
+  eq(select.options.length,2,"index zero removed");
+  select.remove();eq(select.parentNode,null,"zero argument overload");
+  document.body.id="pass";
+} catch(e){document.body.textContent=String(e.stack||e);}
+</script>

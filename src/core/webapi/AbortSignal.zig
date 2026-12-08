@@ -358,19 +358,15 @@ pub fn createAborted(reason: ?js.Value, exec: *const Execution) !*AbortSignal {
 
 pub fn createAny(signals_val: js.Value.Temp, exec: *const Execution) !*AbortSignal {
     const local = exec.context.local.?;
-    const val = signals_val.local(local);
-    if (!val.isArray()) return error.TypeError;
-    const arr = val.toArray();
-    const len = arr.len();
+    const arg = try js.WebIDLSequence.Argument(*AbortSignal).fromValue(signals_val.local(local));
+    return createAnyFromSources(arg.values, exec);
+}
 
-    // Convert every sequence element before creating links or considering
-    // aborted sources. An invalid later element must still throw TypeError.
-    const sources = try exec.call_arena.alloc(*AbortSignal, len);
-    for (sources, 0..) |*slot, i| {
-        const item = try arr.get(@intCast(i));
-        slot.* = local.jsValueToZig(*AbortSignal, item) catch return error.TypeError;
-    }
+fn createAnyWebIDL(arg: js.WebIDLSequence.Argument(*AbortSignal), exec: *const Execution) !*AbortSignal {
+    return createAnyFromSources(arg.values, exec);
+}
 
+fn createAnyFromSources(sources: []const *AbortSignal, exec: *const Execution) !*AbortSignal {
     const composite = try init(exec);
     composite._dependent = true;
     for (sources) |source| {
@@ -500,7 +496,7 @@ pub const JsApi = struct {
     // Static methods
     pub const abort = bridge.function(AbortSignal.createAborted, .{ .static = true });
     pub const timeout = bridge.function(AbortSignal.createTimeout, .{ .static = true });
-    pub const any = bridge.function(AbortSignal.createAny, .{ .static = true });
+    pub const any = bridge.function(AbortSignal.createAnyWebIDL, .{ .static = true });
 };
 
 test "AbortSignal runs every registered algorithm" {
