@@ -114,6 +114,19 @@ pub fn build(b: *Build) !void {
         });
         if (!engine_only) mod.addImport("koko", mod); // legacy umbrella import only
         mod.addImport("build_config", opts.createModule());
+        // The standalone Koko libraries are pinned in build.zig.zon and exposed
+        // as leaf modules. Integration code imports these names explicitly;
+        // engine-only embedding keeps its existing dependency boundary.
+        if (!engine_only) {
+            const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
+            const koko_markdown = b.dependency("koko_markdown", .{ .target = target, .optimize = optimize });
+            const koko_websocket = b.dependency("koko_websocket", .{ .target = target, .optimize = optimize });
+            const koko_mcp = b.dependency("koko_mcp", .{ .target = target, .optimize = optimize });
+            mod.addImport("koko_idl", koko_idl.module("koko_idl"));
+            mod.addImport("koko_markdown", koko_markdown.module("koko_markdown"));
+            mod.addImport("websocket", koko_websocket.module("websocket"));
+            mod.addImport("mcp", koko_mcp.module("mcp"));
+        }
 
         // Format check
         const fmt_step = b.step("fmt", "Check code formatting");

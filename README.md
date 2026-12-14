@@ -107,6 +107,10 @@ See the SDK repository for installation, agent APIs, launch profiles, and compat
 
 ## Architecture
 
+The four standalone Koko libraries are pinned and exposed through the core
+integration surface; see [docs/INTEGRATED_LIBRARIES.md](docs/INTEGRATED_LIBRARIES.md)
+for the module boundaries and usage examples.
+
 ```text
           AI agents / automation clients
                        |

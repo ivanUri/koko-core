@@ -4,6 +4,7 @@ const protocol = @import("protocol.zig");
 const resources = @import("resources.zig");
 const Server = @import("Server.zig");
 const tools = @import("tools.zig");
+const external_mcp = @import("mcp");
 
 const log = @import("../../support/log.zig");
 
@@ -54,12 +55,25 @@ const method_map = std.StaticStringMap(Method).initComptime(.{
 });
 
 pub fn handleMessage(server: *Server, arena: std.mem.Allocator, msg: []const u8) !void {
-    const req = std.json.parseFromSliceLeaky(protocol.Request, arena, msg, .{
-        .ignore_unknown_fields = true,
-    }) catch |err| {
+    var parsed = external_mcp.rpc.parse(arena, msg, 16 * 1024 * 1024) catch |err| {
         log.warn(.mcp, "JSON Parse Error", .{ .err = err, .msg = msg });
         try server.sendError(.null, .ParseError, "Parse error");
         return;
+    };
+    defer parsed.deinit();
+
+    if (parsed.envelope.kind != .request and parsed.envelope.kind != .notification) {
+        try server.sendError(.null, .InvalidRequest, "Request expected");
+        return;
+    }
+
+    const req: protocol.Request = .{
+        .id = parsed.envelope.id,
+        .method = parsed.envelope.method orelse {
+            try server.sendError(.null, .InvalidRequest, "Request expected");
+            return;
+        },
+        .params = parsed.envelope.params,
     };
 
     const method = method_map.get(req.method) orelse {
@@ -156,4 +170,12 @@ test "MCP.router - handleMessage - synchronous unit tests" {
         try handleMessage(server, aa, "invalid json");
         try testing.expectJson("{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32700}}", out_alloc.writer.buffered());
     }
+
+    // The shared wire parser rejects duplicate top-level keys before any
+    // browser tool receives the request.
+    out_alloc.writer.end = 0;
+    try handleMessage(server, aa,
+        \\{"jsonrpc":"2.0","jsonrpc":"2.0","id":5,"method":"ping"}
+    );
+    try testing.expectJson("{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32700}}", out_alloc.writer.buffered());
 }
