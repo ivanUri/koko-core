@@ -62,7 +62,7 @@ extern fn koko_url_set(current: [*]const u8, current_len: usize, component: u8, 
 
 pub fn set(allocator: std.mem.Allocator, current: []const u8, component: Component, value: []const u8) (Error || std.mem.Allocator.Error)![:0]const u8 {
     var out: ?*Handle = null;
-    const status = koko_url_set(current.ptr, current.len, @intFromEnum(component), value.ptr, value.len, &out);
+    const status = koko_url_set(current.ptr, current.len, @backingInt(component), value.ptr, value.len, &out);
     const handle = switch (status) {
         0 => out orelse return error.UrlBackendFailure,
         1 => return error.TypeError,
@@ -111,7 +111,7 @@ const TextContext = struct {
 };
 pub fn textResult(allocator: std.mem.Allocator, kind: TextKind, text: []const u8) !?[]u8 {
     var ctx = TextContext{ .allocator = allocator };
-    const status = koko_url_text(@intFromEnum(kind), text.ptr, text.len, &ctx, TextContext.receive);
+    const status = koko_url_text(@backingInt(kind), text.ptr, text.len, &ctx, TextContext.receive);
     if (ctx.failed) return error.OutOfMemory;
     return switch (status) {
         0 => ctx.result orelse error.UrlBackendFailure,

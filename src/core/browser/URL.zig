@@ -468,8 +468,6 @@ fn hostnameForHostValidation(hostname: []const u8, is_special: bool) bool {
     return true;
 }
 
-
-
 fn parsePortNumber(port: []const u8) ?u16 {
     if (port.len == 0) return null;
     var val: u32 = 0;
@@ -480,8 +478,6 @@ fn parsePortNumber(port: []const u8) ?u16 {
     }
     return @intCast(val);
 }
-
-
 
 fn processResolved(allocator: Allocator, url: [:0]const u8, opts: ResolveOpts) ![:0]const u8 {
     if (hasSchemePrefix(url)) {
@@ -494,14 +490,7 @@ fn processResolved(allocator: Allocator, url: [:0]const u8, opts: ResolveOpts) !
     return url;
 }
 
-
 /// Opaque path: percent-encode C0/non-ASCII only; a single trailing U+0020 is special-cased.
-
-
-
-
-
-
 const Ipv4Number = struct { value: u32, non_decimal: bool };
 
 fn parseIpv4Number(part: []const u8) ?Ipv4Number {
@@ -609,10 +598,6 @@ fn parseIpv4Address(host: []const u8) ?u32 {
     return @intCast(ipv4);
 }
 
-
-
-
-
 fn parseIpv6Hextet(part: []const u8) ?u16 {
     if (part.len == 0 or part.len > 4) return null;
     var value: u16 = 0;
@@ -702,20 +687,10 @@ fn parseIpv6AddressBytes(input: []const u8) ?[16]u8 {
     return addr;
 }
 
-
-
-
-
-
-
-
-
 /// Canonicalize `scheme:/path` URLs without an authority.
 /// Special: `about:/../` style (after special-scheme rewrite elsewhere).
 /// Non-special: `javascript:/../` → path-state shorten → `javascript:/` (URL Standard).
-
 /// Re-serialize a parsed hierarchical URL (userinfo, path, query, fragment encoding).
-
 /// IDNA-only pass: converts a non-ASCII host (`räksmörgås.se`) to its
 /// punycode form (`xn--rksmrgs-5wao1o.se`) and leaves everything else alone.
 fn ensureHostAscii(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
@@ -1344,13 +1319,11 @@ pub fn getSearch(raw: [:0]const u8) []const u8 {
     return raw[pos..query_end];
 }
 
-
 pub fn getHash(raw: [:0]const u8) []const u8 {
     const start = std.mem.indexOfScalarPos(u8, raw, 0, '#') orelse return "";
     if (start + 1 >= raw.len) return "";
     return raw[start..];
 }
-
 
 /// Returns `url` without its fragment (Fetch response URL serialization).
 pub fn withoutFragment(allocator: Allocator, url: []const u8) ![:0]const u8 {
@@ -1438,7 +1411,6 @@ pub fn setUsername(current: [:0]const u8, value: []const u8, allocator: Allocato
 pub fn setPassword(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {
     return Backend.set(allocator, current, .password, value);
 }
-
 
 pub fn concatQueryString(arena: Allocator, url: []const u8, query_string: []const u8) ![:0]const u8 {
     if (query_string.len == 0) {
