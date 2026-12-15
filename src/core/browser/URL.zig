@@ -86,15 +86,6 @@ pub fn preprocessInput(allocator: Allocator, input: []const u8) ![:0]const u8 {
     return path;
 }
 
-/// Trim, backslash→slash, and expand http:/ / http: shorthands for absolute parsing.
-pub fn preprocessAbsoluteInput(allocator: Allocator, input: []const u8) ![:0]const u8 {
-    const path = try preprocessInput(allocator, input);
-    const stripped = stripLeadingGarbageBeforeScheme(path);
-    const trimmed = trimTrailingUrlInput(stripped);
-    const normalized_input = try std.fmt.allocPrintSentinel(allocator, "{s}", .{trimmed}, 0);
-    return normalizeSpecialSchemeForm(allocator, normalized_input);
-}
-
 const Backend = @import("URLBackend.zig");
 
 // A scheme prefix is a lexical classification, not URL validation.
@@ -319,50 +310,6 @@ fn isC0ControlOrSpace(c: u8) bool {
     return c <= 0x20 or c == 0x7F;
 }
 
-fn hostnameIsIpv4Literal(hostname: []const u8) bool {
-    if (hostname.len == 0) return false;
-    for (hostname) |c| {
-        const ipv4_char = (c >= '0' and c <= '9') or c == '.' or c == 'x' or c == 'X' or
-            (c >= 'a' and c <= 'f') or (c >= 'A' and c <= 'F');
-        if (!ipv4_char) return false;
-    }
-    if (std.mem.indexOfScalar(u8, hostname, '.')) |_| {
-        for (hostname) |c| {
-            if (c >= '0' and c <= '9') return true;
-        }
-    }
-    var all_decimal = hostname.len > 0;
-    for (hostname) |c| {
-        if (c < '0' or c > '9') {
-            all_decimal = false;
-            break;
-        }
-    }
-    if (all_decimal) return true;
-    if (hostname.len >= 2 and hostname[0] == '0' and
-        (hostname[1] == 'x' or hostname[1] == 'X' or (hostname[1] >= '0' and hostname[1] <= '7')))
-        return true;
-    return parseIpv4Number(hostname) != null;
-}
-
-fn hostPercentEncodingIsValid(hostname: []const u8, is_special: bool) bool {
-    if (!is_special) return true;
-    var i: usize = 0;
-    while (i < hostname.len) : (i += 1) {
-        const c = hostname[i];
-        if (c == '%') {
-            if (i + 2 >= hostname.len) return false;
-            const h1 = hostname[i + 1];
-            const h2 = hostname[i + 2];
-            if (!std.ascii.isHex(h1) or !std.ascii.isHex(h2)) return false;
-            const byte = std.fmt.parseInt(u8, hostname[i + 1 .. i + 3], 16) catch return false;
-            if (isForbiddenHostCodePoint(byte)) return false;
-            i += 2;
-        }
-    }
-    return true;
-}
-
 fn percentDecodeHost(allocator: Allocator, hostname: []const u8) ![]u8 {
     var needs_decode = false;
     for (hostname) |c| {
@@ -392,93 +339,6 @@ fn percentDecodeHost(allocator: Allocator, hostname: []const u8) ![]u8 {
     return buf.items;
 }
 
-fn stripLeadingGarbageBeforeScheme(input: []const u8) []const u8 {
-    const scheme_sep = std.mem.indexOf(u8, input, "://") orelse return input;
-    var scheme_start = scheme_sep;
-    while (scheme_start > 0) {
-        const c = input[scheme_start - 1];
-        if (std.ascii.isAlphanumeric(c) or c == '+' or c == '-' or c == '.') {
-            scheme_start -= 1;
-        } else break;
-    }
-    if (scheme_start == 0 or scheme_start >= scheme_sep) return input;
-    for (input[0..scheme_start]) |c| {
-        if (!isC0ControlOrSpace(c) and c != ' ') return input;
-    }
-    return input[scheme_start..];
-}
-
-fn isForbiddenHostCodePoint(c: u8) bool {
-    return c == 0x00 or c == 0x09 or c == 0x0A or c == 0x0D or c == 0x20 or
-        c == '#' or c == '/' or c == ':' or c == '<' or c == '>' or c == '?' or
-        c == '@' or c == '[' or c == '\\' or c == ']' or c == '^' or c == '|';
-}
-
-fn hostnameForValidation(host: []const u8) []const u8 {
-    const raw = if (findPortSeparator(host)) |sep| host[0..sep] else host;
-    if (raw.len > 0 and raw[raw.len - 1] == ':' and findPortSeparator(host) == null)
-        return raw[0 .. raw.len - 1];
-    return raw;
-}
-
-fn percentDecodeHostInto(hostname: []const u8, out: []u8) ?[]const u8 {
-    var out_i: usize = 0;
-    var i: usize = 0;
-    while (i < hostname.len) : (i += 1) {
-        const c = hostname[i];
-        if (c == '%' and i + 2 < hostname.len) {
-            const h1 = hostname[i + 1];
-            const h2 = hostname[i + 2];
-            if (std.ascii.isHex(h1) and std.ascii.isHex(h2)) {
-                if (out_i >= out.len) return null;
-                const byte = std.fmt.parseInt(u8, hostname[i + 1 .. i + 3], 16) catch return null;
-                out[out_i] = byte;
-                out_i += 1;
-                i += 2;
-                continue;
-            }
-        }
-        if (out_i >= out.len) return null;
-        out[out_i] = c;
-        out_i += 1;
-    }
-    return out[0..out_i];
-}
-
-fn hostnameUnicodeLabelForbidden(cp: u21) bool {
-    return cp == 0xFF05 or cp == 0x00A0 or cp == 0x3000;
-}
-
-fn hostnameForHostValidation(hostname: []const u8, is_special: bool) bool {
-    if (!is_special) return hostPercentEncodingIsValid(hostname, false);
-
-    var decoded_buf: [512]u8 = undefined;
-    const decoded = percentDecodeHostInto(hostname, &decoded_buf) orelse return false;
-    for (decoded) |c| {
-        if (is_special and c == '%') return false;
-        if (is_special and isC0ControlOrSpace(c)) return false;
-        if (isForbiddenHostCodePoint(c)) return false;
-    }
-    if (!std.unicode.utf8ValidateSlice(decoded)) return false;
-    var iter: std.unicode.Utf8Iterator = .{ .bytes = decoded, .i = 0 };
-    while (iter.nextCodepointSlice()) |slice| {
-        const cp = std.unicode.utf8Decode(slice) catch return false;
-        if (is_special and hostnameUnicodeLabelForbidden(cp)) return false;
-    }
-    return true;
-}
-
-fn parsePortNumber(port: []const u8) ?u16 {
-    if (port.len == 0) return null;
-    var val: u32 = 0;
-    for (port) |c| {
-        if (c < '0' or c > '9') return null;
-        val = val * 10 + (c - '0');
-        if (val > 65535) return null;
-    }
-    return @intCast(val);
-}
-
 fn processResolved(allocator: Allocator, url: [:0]const u8, opts: ResolveOpts) ![:0]const u8 {
     if (hasSchemePrefix(url)) {
         if (opts.encoding) |encoding| return Backend.parseEncoded(allocator, url, null, encoding);
@@ -491,202 +351,6 @@ fn processResolved(allocator: Allocator, url: [:0]const u8, opts: ResolveOpts) !
 }
 
 /// Opaque path: percent-encode C0/non-ASCII only; a single trailing U+0020 is special-cased.
-const Ipv4Number = struct { value: u32, non_decimal: bool };
-
-fn parseIpv4Number(part: []const u8) ?Ipv4Number {
-    if (part.len == 0) return null;
-    var non_decimal = false;
-    var radix: u32 = 10;
-    var input = part;
-
-    if (input.len >= 2 and input[0] == '0' and (input[1] == 'x' or input[1] == 'X')) {
-        non_decimal = true;
-        input = input[2..];
-        radix = 16;
-    } else if (input.len >= 2 and input[0] == '0') {
-        non_decimal = true;
-        input = input[1..];
-        radix = 8;
-    }
-
-    if (input.len == 0) return .{ .value = 0, .non_decimal = true };
-
-    var output: u32 = 0;
-    for (input) |c| {
-        const digit: u32 = switch (radix) {
-            10 => blk: {
-                if (c < '0' or c > '9') return null;
-                break :blk c - '0';
-            },
-            8 => blk: {
-                if (c < '0' or c > '7') return null;
-                break :blk c - '0';
-            },
-            16 => blk: {
-                if (c >= '0' and c <= '9') break :blk c - '0';
-                if (c >= 'a' and c <= 'f') break :blk c - 'a' + 10;
-                if (c >= 'A' and c <= 'F') break :blk c - 'A' + 10;
-                return null;
-            },
-            else => unreachable,
-        };
-        const mul = @mulWithOverflow(output, radix);
-        if (mul[1] != 0) return null;
-        output = mul[0];
-        const add = @addWithOverflow(output, digit);
-        if (add[1] != 0) return null;
-        output = add[0];
-    }
-    return .{ .value = output, .non_decimal = non_decimal };
-}
-
-fn ipv4Pow256(exp: u32) u64 {
-    var result: u64 = 1;
-    var i: u32 = 0;
-    while (i < exp) : (i += 1) result *= 256;
-    return result;
-}
-
-fn parseIpv4Address(host: []const u8) ?u32 {
-    var parts: [5][]const u8 = undefined;
-    var part_count: usize = 0;
-    var start: usize = 0;
-
-    for (0..host.len + 1) |i| {
-        if (i < host.len and host[i] != '.') continue;
-        if (part_count == parts.len) return null;
-        parts[part_count] = host[start..i];
-        part_count += 1;
-        start = i + 1;
-    }
-    if (part_count == 0) return null;
-
-    if (parts[part_count - 1].len == 0) {
-        if (part_count > 1) part_count -= 1;
-    }
-    if (part_count > 4) return null;
-
-    var numbers: [4]u32 = undefined;
-    var count: usize = 0;
-    for (parts[0..part_count]) |part| {
-        const parsed = parseIpv4Number(part) orelse return null;
-        _ = parsed.non_decimal;
-        if (count == 4) return null;
-        numbers[count] = parsed.value;
-        count += 1;
-    }
-    if (count == 0) return null;
-
-    for (numbers[0..count]) |n| {
-        if (n > 255) {
-            // validation error; only non-last parts cause hard failure below
-        }
-    }
-    for (numbers[0 .. count - 1]) |n| {
-        if (n > 255) return null;
-    }
-
-    const limit = ipv4Pow256(5 - @as(u32, @intCast(count)));
-    if (numbers[count - 1] >= limit) return null;
-
-    var ipv4: u64 = numbers[count - 1];
-    for (numbers[0 .. count - 1], 0..) |n, counter| {
-        const exp: u32 = 3 - @as(u32, @intCast(counter));
-        ipv4 += n * ipv4Pow256(exp);
-    }
-    if (ipv4 > 0xFFFFFFFF) return null;
-    return @intCast(ipv4);
-}
-
-fn parseIpv6Hextet(part: []const u8) ?u16 {
-    if (part.len == 0 or part.len > 4) return null;
-    var value: u16 = 0;
-    for (part) |c| {
-        const digit: u16 = if (c >= '0' and c <= '9')
-            c - '0'
-        else if (c >= 'a' and c <= 'f')
-            c - 'a' + 10
-        else if (c >= 'A' and c <= 'F')
-            c - 'A' + 10
-        else
-            return null;
-        value = (value << 4) | digit;
-    }
-    return value;
-}
-
-fn segmentLooksLikeIpv4(input: []const u8, pointer: usize) bool {
-    const end = std.mem.indexOfScalarPos(u8, input, pointer, ':') orelse input.len;
-    return std.mem.indexOfScalar(u8, input[pointer..end], '.') != null;
-}
-
-/// WHATWG URL IPv6 parser (incl. IPv4 suffix like `::127.0.0.1`).
-fn parseIpv6AddressBytes(input: []const u8) ?[16]u8 {
-    if (input.len == 0) return null;
-    if (input.len == 1 and input[0] == ':') return null;
-    if (input.len > 0 and input[input.len - 1] == ':' and
-        (input.len < 2 or input[input.len - 2] != ':'))
-        return null;
-    if (std.Io.net.Ip6Address.parse(input, 0)) |ip6| return ip6.bytes else |_| {}
-
-    var pieces: [8]u16 = @splat(0);
-    var piece_index: usize = 0;
-    var compress: ?usize = null;
-    var pointer: usize = 0;
-
-    if (input.len >= 2 and input[0] == ':' and input[1] == ':') {
-        pointer = 2;
-        piece_index = 1;
-        compress = 1;
-    }
-
-    while (pointer < input.len) {
-        if (piece_index > 7) return null;
-
-        if (segmentLooksLikeIpv4(input, pointer)) {
-            const ipv4_part = input[pointer..];
-            if (ipv4_part.len > 0 and ipv4_part[ipv4_part.len - 1] == '.') return null;
-            const ipv4 = parseIpv4Address(ipv4_part) orelse return null;
-            if (piece_index > 6) return null;
-            pieces[piece_index] = @intCast((ipv4 >> 16) & 0xFFFF);
-            pieces[piece_index + 1] = @intCast(ipv4 & 0xFFFF);
-            piece_index += 2;
-            break;
-        }
-
-        if (input[pointer] == ':') {
-            if (compress != null and pointer > 0 and input[pointer - 1] == ':') return null;
-            if (compress == null) compress = piece_index;
-            pointer += 1;
-            continue;
-        }
-
-        const colon = std.mem.indexOfScalarPos(u8, input, pointer, ':') orelse input.len;
-        const hextet = parseIpv6Hextet(input[pointer..colon]) orelse return null;
-        pieces[piece_index] = hextet;
-        piece_index += 1;
-        pointer = if (colon < input.len) colon + 1 else colon;
-    }
-
-    if (compress) |at| {
-        const swaps = piece_index - at;
-        var i: usize = 0;
-        while (i < swaps) : (i += 1) {
-            pieces[7 - i] = pieces[at + swaps - 1 - i];
-        }
-        var j: usize = at;
-        while (j < 8 - swaps) : (j += 1) {
-            pieces[j] = 0;
-        }
-    }
-
-    var addr: [16]u8 = undefined;
-    for (pieces, 0..) |p, i| {
-        std.mem.writeInt(u16, addr[i * 2 ..][0..2], p, .big);
-    }
-    return addr;
-}
-
 /// Canonicalize `scheme:/path` URLs without an authority.
 /// Special: `about:/../` style (after special-scheme rewrite elsewhere).
 /// Non-special: `javascript:/../` → path-state shorten → `javascript:/` (URL Standard).
@@ -933,163 +597,6 @@ pub fn canParse(url_: ?[]const u8, base_: ?[]const u8) bool {
     return Backend.canParse(url_ orelse "", if (base.len == 0) null else base) catch false;
 }
 
-/// Strict base URL check for `URL.canParse("", base)` — opaque bases need `/` after `:`.
-pub fn isValidBaseURL(base: [:0]const u8) bool {
-    if (base.len == 0) return false;
-
-    if (std.mem.indexOf(u8, base, "://")) |_| {
-        return isValidForCanParse(base);
-    }
-
-    const colon = std.mem.indexOfScalar(u8, base, ':') orelse return false;
-    if (colon == 0) return false;
-
-    const after_colon = base[colon + 1 ..];
-    if (after_colon.len == 0) return false;
-    return after_colon[0] == '/';
-}
-
-/// Permissive base check for `new URL(input, base)` — any valid opaque or hierarchical URL.
-pub fn isValidParserBase(base: [:0]const u8) bool {
-    if (base.len == 0) return false;
-
-    if (std.mem.indexOf(u8, base, "://")) |_| {
-        return isValidForCanParse(base);
-    }
-
-    const colon = std.mem.indexOfScalar(u8, base, ':') orelse return false;
-    if (colon == 0) return false;
-
-    const scheme = base[0..colon];
-    if (!std.ascii.isAlphabetic(scheme[0])) return false;
-    for (scheme[1..]) |c| {
-        if (!std.ascii.isAlphanumeric(c) and c != '+' and c != '-' and c != '.') {
-            return false;
-        }
-    }
-    return colon + 1 < base.len;
-}
-
-pub fn isValidParsedUrl(url: [:0]const u8) bool {
-    return isValidForCanParse(url);
-}
-
-fn isValidForCanParse(url: [:0]const u8) bool {
-    if (std.mem.indexOf(u8, url, "://")) |_| {
-        const protocol = getProtocol(url);
-        const is_file = std.ascii.eqlIgnoreCase(protocol, "file:");
-        const auth = parseAuthority(url) orelse return false;
-        const host = auth.getHost(url);
-        const is_special = isSpecialScheme(protocol);
-
-        if (is_file) {
-            if (host.len == 0) return true;
-            if (host[0] == '[') return false;
-            if (std.mem.indexOfScalar(u8, host, '%')) |_| return false;
-            if (findPortSeparator(host)) |_| return false;
-            return true;
-        }
-
-        if (host.len == 0) {
-            if (auth.has_user_info) return false;
-            return !is_special;
-        }
-
-        if (host[0] == '[') {
-            const bracket_end = std.mem.indexOfScalar(u8, host, ']') orelse return false;
-            const inner = host[1..bracket_end];
-            if (parseIpv6AddressBytes(inner) == null) return false;
-            if (bracket_end + 1 < host.len and host[bracket_end + 1] == ':') {
-                const port = host[bracket_end + 2 ..];
-                if (port.len == 0) return false;
-                for (port) |c| {
-                    if (c < '0' or c > '9') return false;
-                }
-            }
-            return true;
-        }
-
-        var colon_count: usize = 0;
-        for (host) |c| {
-            if (c == ':') colon_count += 1;
-        }
-        if (colon_count > 1) return false;
-
-        const hostname = hostnameForValidation(host);
-        if (hostname.len == 0) return false;
-
-        if (is_special and hostnameIsIpv4Literal(hostname)) {
-            if (parseIpv4Address(hostname) == null) return false;
-        }
-        if (!hostPercentEncodingIsValid(hostname, is_special)) return false;
-        if (!hostnameForHostValidation(hostname, is_special)) return false;
-        for (hostname) |c| {
-            if (is_special) {
-                if (isC0ControlOrSpace(c) or isForbiddenHostCodePoint(c)) return false;
-            } else if (isForbiddenHostCodePoint(c)) {
-                return false;
-            }
-        }
-
-        if (std.mem.indexOfScalar(u8, host, ':')) |_| {
-            if (findPortSeparator(host)) |sep| {
-                const port = host[sep + 1 ..];
-                if (port.len == 0) {
-                    // `http://f:/c` — trailing colon on host is normalized away.
-                    return sep + 1 == host.len;
-                }
-                if (parsePortNumber(port) == null) return false;
-            } else if (host.len > 0 and host[host.len - 1] == ':') {
-                // `http://f:/c` — trailing colon on host is normalized away.
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-    const colon = std.mem.indexOfScalar(u8, url, ':') orelse return false;
-    return colon > 0;
-}
-
-/// True when `input` is a same-scheme special URL like `http:/path` that must resolve against `base`.
-pub fn shouldResolveAgainstBase(input: []const u8, base: []const u8) bool {
-    if (!isAbsoluteUrl(input)) return true;
-    if (isCompleteHTTPUrl(input)) return false;
-
-    const in_colon = std.mem.indexOfScalar(u8, input, ':') orelse return false;
-    const base_colon = std.mem.indexOfScalar(u8, base, ':') orelse return false;
-    if (!std.ascii.eqlIgnoreCase(input[0..in_colon], base[0..base_colon])) return false;
-
-    const after = input[in_colon + 1 ..];
-    if (after.len >= 2 and after[0] == '/' and after[1] == '/') return false;
-    return isSpecialSchemeName(input[0..in_colon]);
-}
-
-pub fn isAbsoluteUrl(url: []const u8) bool {
-    if (isCompleteHTTPUrl(url)) return true;
-    if (url.len == 0 or url[0] == '/') return false;
-
-    const colon = std.mem.indexOfScalar(u8, url, ':') orelse return false;
-    if (colon == 0) return false;
-
-    const scheme = url[0..colon];
-    if (!std.ascii.isAlphabetic(scheme[0])) return false;
-    for (scheme[1..]) |c| {
-        if (!std.ascii.isAlphanumeric(c) and c != '+' and c != '-' and c != '.') {
-            return false;
-        }
-    }
-    if (colon + 1 >= url.len) return false;
-
-    const after_colon = url[colon + 1 ..];
-    if (isSpecialSchemeName(scheme)) {
-        if (after_colon.len >= 2 and after_colon[0] == '/' and after_colon[1] == '/') return true;
-        if (after_colon.len >= 1 and after_colon[0] == '/') return true;
-        return false;
-    }
-    return true;
-}
-
 pub fn isCompleteHTTPUrl(url: []const u8) bool {
     if (url.len < 3) { // Minimum is "x://"
         return false;
@@ -1134,12 +641,14 @@ pub fn isCompleteHTTPUrl(url: []const u8) bool {
 }
 
 pub fn getUsername(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .username)) |username| return username;
     const user_info = getUserInfo(raw) orelse return "";
     const pos = std.mem.indexOfScalarPos(u8, user_info, 0, ':') orelse return user_info;
     return user_info[0..pos];
 }
 
 pub fn getPassword(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .password)) |password| return password;
     const user_info = getUserInfo(raw) orelse return "";
     const pos = std.mem.indexOfScalarPos(u8, user_info, 0, ':') orelse return "";
     return user_info[pos + 1 ..];
@@ -1225,6 +734,9 @@ pub fn serializeCannotBeABasePath(allocator: Allocator, path: []const u8) ![]con
 }
 
 pub fn getPathname(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .pathname)) |pathname| return pathname;
+
+    // Legacy/noncanonical inputs retain the borrowed-slice compatibility path.
     // blob: URLs embed an origin-bearing URL; the inner "://" must not be parsed as hierarchical.
     if (std.mem.startsWith(u8, raw, "blob:")) {
         const path = raw["blob:".len..];
@@ -1256,6 +768,7 @@ pub fn getPathname(raw: [:0]const u8) []const u8 {
 }
 
 pub fn getProtocol(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .protocol)) |protocol| return protocol;
     const pos = std.mem.indexOfScalarPos(u8, raw, 0, ':') orelse return "";
     return raw[0 .. pos + 1];
 }
@@ -1270,12 +783,14 @@ pub fn isSecureOrigin(raw: [:0]const u8) bool {
 }
 
 pub fn getHostname(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .hostname)) |hostname| return hostname;
     const host = getHost(raw);
     const port_sep = findPortSeparator(host) orelse return host;
     return host[0..port_sep];
 }
 
 pub fn getPort(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .port)) |port| return port;
     const host = getHost(raw);
     const port_sep = findPortSeparator(host) orelse return "";
     return host[port_sep + 1 ..];
@@ -1313,6 +828,7 @@ fn findQueryStartFrom(raw: []const u8, from: usize) ?usize {
 }
 
 pub fn getSearch(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .search)) |search| return search;
     const pos = findQueryStartFrom(raw, 0) orelse return "";
     const query_end = std.mem.indexOfScalarPos(u8, raw, pos, '#') orelse raw.len;
     if (pos + 1 >= query_end) return "";
@@ -1320,6 +836,7 @@ pub fn getSearch(raw: [:0]const u8) []const u8 {
 }
 
 pub fn getHash(raw: [:0]const u8) []const u8 {
+    if (Backend.componentRange(raw, .hash)) |hash| return hash;
     const start = std.mem.indexOfScalarPos(u8, raw, 0, '#') orelse return "";
     if (start + 1 >= raw.len) return "";
     return raw[start..];
@@ -1346,6 +863,7 @@ fn getUserInfo(raw: [:0]const u8) ?[]const u8 {
 }
 
 pub fn getHost(raw: []const u8) []const u8 {
+    if (Backend.componentRange(raw, .host)) |host| return host;
     const auth = parseAuthority(raw) orelse return "";
     return auth.getHost(raw);
 }
@@ -1356,24 +874,6 @@ pub fn eqlDocument(first: [:0]const u8, second: [:0]const u8) bool {
     const first_hash_index = std.mem.indexOfScalar(u8, first, '#') orelse first.len;
     const second_hash_index = std.mem.indexOfScalar(u8, second, '#') orelse second.len;
     return std.mem.eql(u8, first[0..first_hash_index], second[0..second_hash_index]);
-}
-
-// Helper function to build a URL from components
-pub fn buildUrl(
-    allocator: Allocator,
-    protocol: []const u8,
-    host: []const u8,
-    pathname: []const u8,
-    search: []const u8,
-    hash: []const u8,
-) ![:0]const u8 {
-    return std.fmt.allocPrintSentinel(allocator, "{s}//{s}{s}{s}{s}", .{
-        protocol,
-        host,
-        pathname,
-        search,
-        hash,
-    }, 0);
 }
 
 pub fn setProtocol(current: [:0]const u8, value: []const u8, allocator: Allocator) ![:0]const u8 {

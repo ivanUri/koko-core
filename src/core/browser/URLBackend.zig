@@ -29,12 +29,18 @@ fn open(text: []const u8, base: ?[]const u8) Error!*Handle {
     };
 }
 
+fn dupeSentinel(allocator: std.mem.Allocator, bytes: []const u8) ![:0]u8 {
+    const result = try allocator.allocSentinel(u8, bytes.len, 0);
+    @memcpy(result, bytes);
+    return result;
+}
+
 pub fn parse(allocator: std.mem.Allocator, text: []const u8, base: ?[]const u8) (Error || std.mem.Allocator.Error)![:0]const u8 {
     const handle = try open(text, base);
     defer koko_url_free(handle);
     var len: usize = 0;
     const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
-    return allocator.dupeZ(u8, ptr[0..len]);
+    return dupeSentinel(allocator, ptr[0..len]);
 }
 
 pub fn canParse(text: []const u8, base: ?[]const u8) Error!bool {
@@ -72,7 +78,7 @@ pub fn set(allocator: std.mem.Allocator, current: []const u8, component: Compone
     defer koko_url_free(handle);
     var len: usize = 0;
     const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
-    return allocator.dupeZ(u8, ptr[0..len]);
+    return dupeSentinel(allocator, ptr[0..len]);
 }
 
 extern fn koko_url_parse_encoded(text: [*]const u8, len: usize, base: [*]const u8, base_len: usize, has_base: u8, label: [*]const u8, label_len: usize, out: *?*Handle) i32;
@@ -90,7 +96,30 @@ pub fn parseEncoded(allocator: std.mem.Allocator, text: []const u8, base: ?[]con
     defer koko_url_free(handle);
     var len: usize = 0;
     const ptr = koko_url_serialized(handle, &len) orelse return error.UrlBackendFailure;
-    return allocator.dupeZ(u8, ptr[0..len]);
+    return dupeSentinel(allocator, ptr[0..len]);
+}
+
+pub const ComponentKind = enum(u8) {
+    protocol,
+    username,
+    password,
+    host,
+    hostname,
+    port,
+    pathname,
+    search,
+    hash,
+};
+extern fn koko_url_component_range(text: [*]const u8, len: usize, kind: u8, start: *usize, end: *usize) i32;
+
+/// Returns a zero-copy component for an already canonical URL. Noncanonical
+/// inputs intentionally fall back to the legacy borrowed-slice helpers.
+pub fn componentRange(text: []const u8, kind: ComponentKind) ?[]const u8 {
+    var start: usize = 0;
+    var end: usize = 0;
+    if (koko_url_component_range(text.ptr, text.len, @backingInt(kind), &start, &end) != 0) return null;
+    if (start > end or end > text.len) return null;
+    return text[start..end];
 }
 
 const BytesSink = *const fn (*anyopaque, [*]const u8, usize) callconv(.c) u8;
