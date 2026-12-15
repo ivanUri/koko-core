@@ -867,6 +867,10 @@ pub fn replaceChildren(self: *Document, nodes: []const Node.NodeOrText, frame: *
     return self.asNode().replaceChildren(nodes, frame);
 }
 
+pub fn moveBefore(self: *Document, node: *Node, child: ?*Node, frame: *Frame) !void {
+    return self.asNode().moveBefore(node, child, frame);
+}
+
 pub fn elementFromPoint(self: *Document, x: f64, y: f64, frame: *Frame) !?*Element {
     // Traverse document in depth-first order to find the topmost (last in document order)
     // element that contains the point (x, y). Descend into shadow roots (open or
@@ -1487,6 +1491,11 @@ pub fn getLocation(self: *const Document) ?*Location {
     return owner.window._location;
 }
 
+pub fn getCustomElementRegistry(self: *const Document) ?*@import("../webapi/CustomElementRegistry.zig") {
+    const owner = self._frame orelse return null;
+    return owner.window.getCustomElements();
+}
+
 pub fn setLocation(self: *Document, url: [:0]const u8, frame: *Frame) !void {
     const owner = self._frame orelse return;
     return owner.scheduleNavigation(url, .{ .reason = .script, .kind = .{ .push = null } }, .{ .script = frame });
@@ -1531,6 +1540,7 @@ pub const JsApi = struct {
     pub const fonts = bridge.accessor(Document.getFonts, null, .{});
     pub const contentType = bridge.accessor(Document.getContentType, null, .{});
     pub const domain = bridge.accessor(Document.getDomain, null, .{});
+    pub const customElementRegistry = bridge.accessor(Document.getCustomElementRegistry, null, .{ .null_as_undefined = false });
     // Spec: Document.currentScript (HTML). Keep on Document.prototype so the
     // creepjs_compat_shim never installs a null-returning placeholder.
     pub const currentScript = bridge.accessor(Document.getCurrentScript, null, .{});
@@ -1573,6 +1583,7 @@ pub const JsApi = struct {
     pub const append = bridge.function(Document.append, .{ .length = 0, .dom_exception = true });
     pub const prepend = bridge.function(Document.prepend, .{ .length = 0, .dom_exception = true });
     pub const replaceChildren = bridge.function(Document.replaceChildren, .{ .length = 0, .dom_exception = true });
+    pub const moveBefore = bridge.function(Document.moveBefore, .{ .length = 2, .dom_exception = true });
     pub const elementFromPoint = bridge.function(Document.elementFromPoint, .{});
     pub const elementsFromPoint = bridge.function(Document.elementsFromPoint, .{});
     pub const write = bridge.function(Document.write, .{ .dom_exception = true });

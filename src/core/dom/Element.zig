@@ -755,6 +755,20 @@ pub fn getAttributeNS(
     return self.getAttribute(local_name, frame);
 }
 
+/// Namespace-aware attribute lookup currently shares the existing attribute
+/// storage path. The namespace is retained at the WebIDL boundary so callers
+/// get the complete Element surface while namespace-specific storage is
+/// consolidated later.
+pub fn getAttributeNodeNS(
+    self: *Element,
+    maybe_namespace: ?[]const u8,
+    local_name: String,
+    frame: *Frame,
+) !?*Attribute {
+    _ = maybe_namespace;
+    return self.getAttributeNode(local_name, frame);
+}
+
 pub fn getAttributeSafe(self: *const Element, name: String) ?[]const u8 {
     const attributes = self._attributes orelse return null;
     return attributes.getSafe(name);
@@ -765,6 +779,16 @@ pub fn hasAttribute(self: *const Element, name: String, frame: *Frame) !bool {
     const attributes = self._attributes orelse return false;
     const value = try attributes.get(name, owner_frame);
     return value != null;
+}
+
+pub fn hasAttributeNS(
+    self: *const Element,
+    maybe_namespace: ?[]const u8,
+    local_name: String,
+    frame: *Frame,
+) !bool {
+    _ = maybe_namespace;
+    return self.hasAttribute(local_name, frame);
 }
 
 pub fn hasAttributeSafe(self: *const Element, name: String) bool {
@@ -927,14 +951,23 @@ pub fn detachShadowRoot(self: *Element, frame: *Frame) void {
     _ = frame._element_shadow_roots.remove(self);
 }
 
+pub fn getCustomElementRegistry(
+    self: *const Element,
+    frame: *Frame,
+) ?*@import("../webapi/CustomElementRegistry.zig") {
+    const document = self.asConstNode().ownerDocument(frame) orelse return null;
+    return document.getCustomElementRegistry();
+}
+
 pub fn insertAdjacentElement(
     self: *Element,
     position: []const u8,
     element: *Element,
     frame: *Frame,
-) !void {
+) !?*Element {
     const target_node, const prev_node = try self.asNode().findAdjacentNodes(position);
     _ = try target_node.insertBefore(element.asNode(), prev_node, frame);
+    return element;
 }
 
 pub fn insertAdjacentText(
@@ -962,11 +995,25 @@ pub fn setAttributeNode(self: *Element, attr: *Attribute, frame: *Frame) !?*Attr
     return attributes.putAttribute(attr, self, owner_frame);
 }
 
+pub fn setAttributeNodeNS(self: *Element, attr: *Attribute, frame: *Frame) !?*Attribute {
+    return self.setAttributeNode(attr, frame);
+}
+
 pub fn removeAttribute(self: *Element, name: String, frame: *Frame) !void {
     const owner_frame = self.mutationFrame(frame);
     AttrAssociatedElement.onAttributeRemoved(self, name.str(), owner_frame);
     const attributes = self._attributes orelse return;
     return attributes.delete(name, self, owner_frame);
+}
+
+pub fn removeAttributeNS(
+    self: *Element,
+    maybe_namespace: ?[]const u8,
+    local_name: String,
+    frame: *Frame,
+) !void {
+    _ = maybe_namespace;
+    return self.removeAttribute(local_name, frame);
 }
 
 pub fn getAriaActiveDescendantElement(self: *const Element, frame: *Frame) !?*Element {
@@ -1361,6 +1408,10 @@ pub fn getChildElementCount(self: *Element) usize {
 
 pub fn matches(self: *Element, selector: []const u8, frame: *Frame) !bool {
     return Selector.matches(self, selector, frame);
+}
+
+pub fn webkitMatchesSelector(self: *Element, selector: []const u8, frame: *Frame) !bool {
+    return self.matches(selector, frame);
 }
 
 pub fn querySelector(self: *Element, selector: []const u8, frame: *Frame) !?*Element {
@@ -3562,17 +3613,22 @@ pub const JsApi = struct {
     pub const computedStyleMap = bridge.function(Element.computedStyleMap, .{});
     pub const attributes = bridge.accessor(Element.getAttributeNamedNodeMap, null, .{});
     pub const hasAttribute = bridge.function(Element.hasAttribute, .{});
+    pub const hasAttributeNS = bridge.function(Element.hasAttributeNS, .{ .length = 2 });
     pub const hasAttributes = bridge.function(Element.hasAttributes, .{});
     pub const getAttribute = bridge.function(Element.getAttribute, .{});
     pub const getAttributeNS = bridge.function(Element.getAttributeNS, .{ .length = 2 });
     pub const getAttributeNode = bridge.function(Element.getAttributeNode, .{});
+    pub const getAttributeNodeNS = bridge.function(Element.getAttributeNodeNS, .{ .length = 2 });
     pub const setAttributeNode = bridge.function(Element.setAttributeNode, .{});
+    pub const setAttributeNodeNS = bridge.function(Element.setAttributeNodeNS, .{});
     pub const removeAttribute = bridge.function(Element.removeAttribute, .{});
+    pub const removeAttributeNS = bridge.function(Element.removeAttributeNS, .{ .length = 2 });
     pub const toggleAttribute = bridge.function(Element.toggleAttribute, .{ .dom_exception = true });
     pub const getAttributeNames = bridge.function(Element.getAttributeNames, .{});
     pub const removeAttributeNode = bridge.function(Element.removeAttributeNode, .{ .dom_exception = true });
     pub const shadowRoot = bridge.accessor(Element.getShadowRoot, null, .{});
     pub const assignedSlot = bridge.accessor(Element.getAssignedSlot, null, .{});
+    pub const customElementRegistry = bridge.accessor(Element.getCustomElementRegistry, null, .{ .null_as_undefined = false });
     pub const attachShadow = bridge.function(_attachShadow, .{ .dom_exception = true });
     pub const insertAdjacentHTML = bridge.function(Element.insertAdjacentHTML, .{ .dom_exception = true });
     pub const insertAdjacentElement = bridge.function(Element.insertAdjacentElement, .{ .dom_exception = true });
@@ -3584,6 +3640,10 @@ pub const JsApi = struct {
     fn _attachShadow(self: *Element, init: ShadowRootInit, frame: *Frame) !*ShadowRoot {
         return self.attachShadow(init.mode, frame);
     }
+    fn _moveBefore(self: *Element, node: *Node, child: ?*Node, frame: *Frame) !void {
+        return self.asNode().moveBefore(node, child, frame);
+    }
+    pub const moveBefore = bridge.function(_moveBefore, .{ .length = 2, .dom_exception = true });
     pub const replaceChildren = bridge.function(Element.replaceChildren, .{ .length = 0, .dom_exception = true });
     pub const replaceWith = bridge.function(Element.replaceWith, .{ .length = 0, .dom_exception = true });
     pub const remove = bridge.function(Element.remove, .{});
@@ -3597,6 +3657,7 @@ pub const JsApi = struct {
     pub const previousElementSibling = bridge.accessor(Element.previousElementSibling, null, .{});
     pub const childElementCount = bridge.accessor(Element.getChildElementCount, null, .{});
     pub const matches = bridge.function(Element.matches, .{ .dom_exception = true });
+    pub const webkitMatchesSelector = bridge.function(Element.webkitMatchesSelector, .{ .dom_exception = true });
     pub const querySelector = bridge.function(Element.querySelector, .{ .dom_exception = true });
     pub const querySelectorAll = bridge.function(Element.querySelectorAll, .{ .dom_exception = true });
     pub const closest = bridge.function(Element.closest, .{ .dom_exception = true });

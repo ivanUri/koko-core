@@ -708,6 +708,12 @@ pub fn insertBefore(self: *Node, new_node: *Node, ref_node_: ?*Node, frame: *Fra
     return new_node;
 }
 
+/// ParentNode.moveBefore moves an existing node before the reference child.
+/// Keep the mutation semantics in one place by reusing insertBefore.
+pub fn moveBefore(self: *Node, new_node: *Node, child: ?*Node, frame: *Frame) !void {
+    _ = try self.insertBefore(new_node, child, frame);
+}
+
 pub fn replaceChild(self: *Node, new_child: *Node, old_child: *Node, frame: *Frame) !*Node {
     const owner_frame = self.ownerFrame(frame);
     if (old_child._parent == null or old_child._parent.? != self) {
