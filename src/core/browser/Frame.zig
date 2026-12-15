@@ -231,7 +231,7 @@ extern fn koko_stylo_engine_new(
     out_engine: *?*anyopaque,
 ) StyloCStatus;
 extern fn koko_stylo_engine_destroy(engine: ?*anyopaque) StyloCStatus;
-extern fn koko_stylo_engine_set_media_device(engine: ?*anyopaque, device: MediaDevice) u32;
+extern fn koko_stylo_engine_set_media_device(engine: ?*anyopaque, device: MediaDevice) StyloCStatus;
 pub const MediaDevice = extern struct {
     width: f32,
     height: f32,

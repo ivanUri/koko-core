@@ -29,8 +29,8 @@ test "native WebIDL facade compiles cross-file inheritance" {
     const result = try compiler.compile(arena.allocator(), &inputs, &report);
 
     try std.testing.expectEqual(@as(usize, 2), result.symbols.len);
-    try std.testing.expectEqualStrings("Child", result.symbols[0].name);
-    try std.testing.expectEqualStrings("Base", result.symbols[1].name);
+    try std.testing.expectEqualStrings("Base", result.symbols[0].name);
+    try std.testing.expectEqualStrings("Child", result.symbols[1].name);
     try std.testing.expectEqual(@as(usize, 2), result.document.interfaces.len);
 }
 

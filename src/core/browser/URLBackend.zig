@@ -131,10 +131,14 @@ const TextContext = struct {
     failed: bool = false,
     fn receive(raw: *anyopaque, ptr: [*]const u8, len: usize) callconv(.c) u8 {
         const self: *TextContext = @ptrCast(@alignCast(raw));
-        self.result = self.allocator.dupe(u8, ptr[0..len]) catch {
+        const copy = self.allocator.dupe(u8, ptr[0..len]) catch {
+            if (self.result) |previous| self.allocator.free(previous);
+            self.result = null;
             self.failed = true;
             return 0;
         };
+        if (self.result) |previous| self.allocator.free(previous);
+        self.result = copy;
         return 1;
     }
 };

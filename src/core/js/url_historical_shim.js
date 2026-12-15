@@ -23,14 +23,10 @@
   function URLWrapper() {
     if (new.target) {
       const args = Array.prototype.slice.call(arguments);
-      if (args.length > 0) {
-        if (args[0] == null) {
-          args[0] = "";
-        } else if (typeof args[0] !== "string") {
-          args[0] = String(args[0]);
-        }
+      if (args.length > 0 && typeof args[0] !== "string") {
+        args[0] = String(args[0]);
       }
-      if (args.length > 1 && args[1] != null && typeof args[1] !== "string") {
+      if (args.length > 1 && args[1] !== undefined && typeof args[1] !== "string") {
         args[1] = String(args[1]);
       }
       return Reflect.construct(NativeURL, args, new.target);

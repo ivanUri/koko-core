@@ -372,6 +372,7 @@ fn ensureHostAscii(allocator: Allocator, url: [:0]const u8) ![:0]const u8 {
         allocator.free(ascii);
         return url;
     }
+    defer allocator.free(ascii);
 
     // hostname is a slice of url, so its start offset is just pointer arithmetic.
     const start = @intFromPtr(hostname.ptr) - @intFromPtr(url.ptr);

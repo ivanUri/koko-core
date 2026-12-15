@@ -61,7 +61,9 @@ const SourceList = struct {
 
 fn originsMatch(allocator: Allocator, a_url: [:0]const u8, b_url: [:0]const u8) bool {
     const a_origin = URL.getOrigin(allocator, a_url) catch return false;
+    defer if (a_origin) |origin| allocator.free(origin);
     const b_origin = URL.getOrigin(allocator, b_url) catch return false;
+    defer if (b_origin) |origin| allocator.free(origin);
     return std.mem.eql(u8, a_origin orelse return false, b_origin orelse return false);
 }
 

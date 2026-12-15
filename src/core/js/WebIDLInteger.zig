@@ -63,6 +63,7 @@ test "WebIDL integer exact 64-bit modulo boundaries" {
 }
 
 test "WebIDL integer conversion reference vectors" {
+    @setEvalBranchQuota(10_000);
     const testing = std.testing;
     try testing.expectEqual(@as(i8, 0), try fromNumber(i8, std.math.nan(f64), .modulo));
     try testing.expectEqual(@as(i8, 0), try fromNumber(i8, std.math.inf(f64), .modulo));

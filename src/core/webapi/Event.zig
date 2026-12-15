@@ -17,6 +17,7 @@ const RC = @import("../../support/rc.zig").RC;
 const js = @import("../js/js.zig");
 const Page = @import("../browser/Page.zig");
 const Frame = @import("../browser/Frame.zig");
+const testing = @import("../../testing/testing.zig");
 
 const Node = @import("../dom/Node.zig");
 const EventTarget = @import("EventTarget.zig");
