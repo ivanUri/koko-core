@@ -17,4 +17,21 @@ test "native WebIDL facade compiles a minimal interface" {
     try std.testing.expectEqualStrings("Core", result.symbols[0].name);
 }
 
+test "native WebIDL facade compiles cross-file inheritance" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    var report = diagnostic.Report.init(arena.allocator());
+    const inputs = [_]compiler.Input{
+        .{ .path = "child.idl", .source = "interface Child : Base { Base getBase(); };" },
+        .{ .path = "base.idl", .source = "interface Base {};" },
+    };
+    const result = try compiler.compile(arena.allocator(), &inputs, &report);
+
+    try std.testing.expectEqual(@as(usize, 2), result.symbols.len);
+    try std.testing.expectEqualStrings("Child", result.symbols[0].name);
+    try std.testing.expectEqualStrings("Base", result.symbols[1].name);
+    try std.testing.expectEqual(@as(usize, 2), result.document.interfaces.len);
+}
+
 const std = @import("std");
