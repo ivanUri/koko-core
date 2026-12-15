@@ -17,6 +17,7 @@ pub const parseWithRsv1 = websocket.frame.parseWithRsv1;
 pub const parseHeader = websocket.frame.parseHeader;
 pub const parseHeaderWithRsv1 = websocket.frame.parseHeaderWithRsv1;
 pub const encodedSize = websocket.frame.encodedSize;
+pub const encode = websocket.frame.encode;
 pub const encodeHeader = websocket.frame.encodeHeader;
 pub const encodeHeaderWithRsv1 = websocket.frame.encodeHeaderWithRsv1;
 pub const mask = websocket.frame.mask;

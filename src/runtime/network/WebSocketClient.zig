@@ -22,6 +22,7 @@ const log = @import("../../support/log.zig");
 const URL = @import("../../core/browser/URL.zig");
 const IpFilter = @import("IpFilter.zig");
 const WsConnection = @import("WsConnection.zig");
+const WebSocketProtocol = @import("WebSocketProtocol.zig");
 const TlsIo = @import("TlsIo.zig");
 const H2WsSession = @import("H2WsSession.zig");
 
@@ -473,27 +474,29 @@ pub fn queueFrame(self: *WebSocketClient, frame_type: FrameType, payload: []cons
     var mask_key: [4]u8 = undefined;
     runtime_io.get().random(&mask_key);
 
-    var header_buf: [14]u8 = undefined;
-    const opcode: u8 = switch (frame_type) {
-        .text => 0x01,
-        .binary => 0x02,
-        .close => 0x08,
-        .ping => 0x09,
-        .pong => 0x0a,
-        .cont => 0x00,
+    const opcode: WebSocketProtocol.Opcode = switch (frame_type) {
+        .text => .text,
+        .binary => .binary,
+        .close => .close,
+        .ping => .ping,
+        .pong => .pong,
+        .cont => .continuation,
     };
 
-    // Empty close frames (code 1005 / close() without a code) use payload_len == 0.
-    const header = clientFrameHeader(&header_buf, opcode, payload.len, &mask_key);
+    const frame_len = try WebSocketProtocol.encodedSize(payload.len, true);
     const prev_len = self.outbound.items.len;
-    try self.outbound.ensureTotalCapacity(self.allocator, prev_len + header.len + payload.len);
-    self.outbound.appendSliceAssumeCapacity(header);
+    try self.outbound.ensureTotalCapacity(self.allocator, prev_len + frame_len);
+    self.outbound.items.len = prev_len + frame_len;
+    errdefer self.outbound.items.len = prev_len;
 
-    const payload_start = self.outbound.items.len;
-    if (payload.len > 0) {
-        try self.outbound.appendSlice(self.allocator, payload);
-        maskPayload(mask_key, self.outbound.items[payload_start..]);
-    }
+    const written = try WebSocketProtocol.encode(
+        self.outbound.items[prev_len..],
+        opcode,
+        true,
+        payload,
+        mask_key,
+    );
+    std.debug.assert(written == frame_len);
 
     try self.flushOutbound();
 }
@@ -691,37 +694,6 @@ fn sendHandshake(self: *WebSocketClient, url: [:0]const u8, origin: []const u8, 
 
     try writer.writeAll("\r\n");
     try self.outbound.appendSlice(self.allocator, req.written());
-}
-
-fn clientFrameHeader(buf: []u8, opcode: u8, payload_len: usize, mask_key: *[4]u8) []const u8 {
-    buf[0] = 0x80 | opcode;
-    var header_len: usize = 2;
-
-    if (payload_len <= 125) {
-        buf[1] = 0x80 | @as(u8, @intCast(payload_len));
-    } else if (payload_len <= 65535) {
-        buf[1] = 0x80 | 126;
-        buf[2] = @intCast((payload_len >> 8) & 0xFF);
-        buf[3] = @intCast(payload_len & 0xFF);
-        header_len = 4;
-    } else {
-        buf[1] = 0x80 | 127;
-        @memset(buf[2..6], 0);
-        buf[6] = @intCast((payload_len >> 24) & 0xFF);
-        buf[7] = @intCast((payload_len >> 16) & 0xFF);
-        buf[8] = @intCast((payload_len >> 8) & 0xFF);
-        buf[9] = @intCast(payload_len & 0xFF);
-        header_len = 10;
-    }
-
-    @memcpy(buf[header_len .. header_len + 4], mask_key);
-    return buf[0 .. header_len + 4];
-}
-
-fn maskPayload(mask_key: [4]u8, payload: []u8) void {
-    for (payload, 0..) |*b, i| {
-        b.* ^= mask_key[i & 3];
-    }
 }
 
 fn hostWithoutBrackets(host: []const u8) []const u8 {
