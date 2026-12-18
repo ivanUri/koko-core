@@ -1891,12 +1891,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 100
+              "line": 106
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 9,
-              "line": 100
+              "line": 106
             }
           }
         },
@@ -1923,12 +1923,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 99
+              "line": 105
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 9,
-              "line": 99
+              "line": 105
             }
           }
         },
@@ -1955,12 +1955,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 102
+              "line": 109
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 9,
-              "line": 102
+              "line": 109
             }
           }
         },
@@ -1987,12 +1987,44 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 103
+              "line": 110
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 9,
-              "line": 103
+              "line": 110
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "Attribute.getPrefix",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "Attribute.getPrefix"
+          },
+          "declaredName": "prefix",
+          "id": "koko:member:src/core/webapi/element/Attribute.zig:Attribute.prefix",
+          "kind": "attribute",
+          "name": "prefix",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 72,
+              "line": 107
+            },
+            "file": "src/core/webapi/element/Attribute.zig",
+            "start": {
+              "column": 9,
+              "line": 107
             }
           }
         },
@@ -2019,12 +2051,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 105
+              "line": 112
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 9,
-              "line": 105
+              "line": 112
             }
           }
         },
@@ -2051,12 +2083,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 101
+              "line": 108
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 9,
-              "line": 101
+              "line": 108
             }
           }
         }
@@ -2080,12 +2112,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 109
+          "line": 116
         },
         "file": "src/core/webapi/element/Attribute.zig",
         "start": {
           "column": 11,
-          "line": 89
+          "line": 95
         }
       }
     },
@@ -19525,12 +19557,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 198
+              "line": 202
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 198
+              "line": 202
             }
           }
         }
@@ -19567,12 +19599,12 @@
           "source": {
             "end": {
               "column": 106,
-              "line": 218
+              "line": 222
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 218
+              "line": 222
             }
           }
         },
@@ -19599,12 +19631,12 @@
           "source": {
             "end": {
               "column": 101,
-              "line": 215
+              "line": 219
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 215
+              "line": 219
             }
           }
         },
@@ -19635,12 +19667,12 @@
           "source": {
             "end": {
               "column": 120,
-              "line": 214
+              "line": 218
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 214
+              "line": 218
             }
           }
         },
@@ -19667,12 +19699,12 @@
           "source": {
             "end": {
               "column": 98,
-              "line": 216
+              "line": 220
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 216
+              "line": 220
             }
           }
         },
@@ -19700,12 +19732,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 200
+              "line": 204
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 200
+              "line": 204
             }
           }
         },
@@ -19732,12 +19764,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 221
+              "line": 226
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 221
+              "line": 226
             }
           }
         },
@@ -19764,12 +19796,48 @@
           "source": {
             "end": {
               "column": 96,
-              "line": 217
+              "line": 221
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 217
+              "line": 221
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 2
+            },
+            "factory": "bridge.function",
+            "options": {
+              "dom_exception": true,
+              "length": 2
+            },
+            "static": false,
+            "target": "DocumentFragment.moveBefore"
+          },
+          "declaredName": "moveBefore",
+          "id": "koko:member:src/core/dom/DocumentFragment.zig:DocumentFragment.moveBefore",
+          "kind": "operation",
+          "name": "moveBefore",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 114,
+              "line": 225
+            },
+            "file": "src/core/dom/DocumentFragment.zig",
+            "start": {
+              "column": 9,
+              "line": 225
             }
           }
         },
@@ -19800,12 +19868,12 @@
           "source": {
             "end": {
               "column": 108,
-              "line": 219
+              "line": 223
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 219
+              "line": 223
             }
           }
         },
@@ -19835,12 +19903,12 @@
           "source": {
             "end": {
               "column": 107,
-              "line": 212
+              "line": 216
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 212
+              "line": 216
             }
           }
         },
@@ -19870,12 +19938,12 @@
           "source": {
             "end": {
               "column": 113,
-              "line": 213
+              "line": 217
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 213
+              "line": 217
             }
           }
         },
@@ -19906,12 +19974,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 220
+              "line": 224
             },
             "file": "src/core/dom/DocumentFragment.zig",
             "start": {
               "column": 9,
-              "line": 220
+              "line": 224
             }
           }
         }
@@ -19935,12 +20003,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 228
+          "line": 233
         },
         "file": "src/core/dom/DocumentFragment.zig",
         "start": {
           "column": 11,
-          "line": 188
+          "line": 192
         }
       }
     },
@@ -25735,12 +25803,12 @@
           "source": {
             "end": {
               "column": 95,
-              "line": 340
+              "line": 339
             },
             "file": "src/core/webapi/collections/DOMTokenList.zig",
             "start": {
               "column": 9,
-              "line": 340
+              "line": 339
             }
           }
         },
@@ -25986,6 +26054,34 @@
         },
         {
           "binding": {
+            "factory": "bridge.iterator",
+            "options": {},
+            "target": "DOMTokenList.values"
+          },
+          "declaredName": "symbol_iterator",
+          "id": "koko:member:src/core/webapi/collections/DOMTokenList.zig:DOMTokenList.symbol_iterator",
+          "kind": "iterator",
+          "name": "symbol_iterator",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 75,
+              "line": 338
+            },
+            "file": "src/core/webapi/collections/DOMTokenList.zig",
+            "start": {
+              "column": 9,
+              "line": 338
+            }
+          }
+        },
+        {
+          "binding": {
             "arity": {
               "source": "zig-signature",
               "value": 1
@@ -26104,7 +26200,7 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 341
+          "line": 340
         },
         "file": "src/core/webapi/collections/DOMTokenList.zig",
         "start": {
@@ -33062,12 +33158,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 102
+              "line": 107
             },
             "file": "src/core/webapi/File.zig",
             "start": {
               "column": 9,
-              "line": 102
+              "line": 107
             }
           }
         }
@@ -33102,12 +33198,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 104
+              "line": 109
             },
             "file": "src/core/webapi/File.zig",
             "start": {
               "column": 9,
-              "line": 104
+              "line": 109
             }
           }
         },
@@ -33134,12 +33230,44 @@
           "source": {
             "end": {
               "column": 63,
-              "line": 103
+              "line": 108
             },
             "file": "src/core/webapi/File.zig",
             "start": {
               "column": 9,
-              "line": 103
+              "line": 108
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "File.getWebkitRelativePath",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "File.getWebkitRelativePath"
+          },
+          "declaredName": "webkitRelativePath",
+          "id": "koko:member:src/core/webapi/File.zig:File.webkitRelativePath",
+          "kind": "attribute",
+          "name": "webkitRelativePath",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 91,
+              "line": 110
+            },
+            "file": "src/core/webapi/File.zig",
+            "start": {
+              "column": 9,
+              "line": 110
             }
           }
         }
@@ -33162,12 +33290,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 105
+          "line": 111
         },
         "file": "src/core/webapi/File.zig",
         "start": {
           "column": 11,
-          "line": 93
+          "line": 98
         }
       }
     },
@@ -61331,12 +61459,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 110
+              "line": 121
             },
             "file": "src/core/webapi/event/InputEvent.zig",
             "start": {
               "column": 9,
-              "line": 110
+              "line": 121
             }
           }
         }
@@ -61369,12 +61497,77 @@
           "source": {
             "end": {
               "column": 69,
-              "line": 111
+              "line": 122
             },
             "file": "src/core/webapi/event/InputEvent.zig",
             "start": {
               "column": 9,
-              "line": 111
+              "line": 122
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "InputEvent.getDataTransfer",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "InputEvent.getDataTransfer"
+          },
+          "declaredName": "dataTransfer",
+          "id": "koko:member:src/core/webapi/event/InputEvent.zig:InputEvent.dataTransfer",
+          "kind": "attribute",
+          "name": "dataTransfer",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 85,
+              "line": 123
+            },
+            "file": "src/core/webapi/event/InputEvent.zig",
+            "start": {
+              "column": 9,
+              "line": 123
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "zig-signature",
+              "value": 0
+            },
+            "factory": "bridge.function",
+            "options": {},
+            "static": false,
+            "target": "InputEvent.getTargetRanges"
+          },
+          "declaredName": "getTargetRanges",
+          "id": "koko:member:src/core/webapi/event/InputEvent.zig:InputEvent.getTargetRanges",
+          "kind": "operation",
+          "name": "getTargetRanges",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 82,
+              "line": 126
+            },
+            "file": "src/core/webapi/event/InputEvent.zig",
+            "start": {
+              "column": 9,
+              "line": 126
             }
           }
         },
@@ -61401,12 +61594,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 112
+              "line": 124
             },
             "file": "src/core/webapi/event/InputEvent.zig",
             "start": {
               "column": 9,
-              "line": 112
+              "line": 124
             }
           }
         },
@@ -61433,12 +61626,12 @@
           "source": {
             "end": {
               "column": 83,
-              "line": 113
+              "line": 125
             },
             "file": "src/core/webapi/event/InputEvent.zig",
             "start": {
               "column": 9,
-              "line": 113
+              "line": 125
             }
           }
         }
@@ -61461,12 +61654,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 114
+          "line": 127
         },
         "file": "src/core/webapi/event/InputEvent.zig",
         "start": {
           "column": 11,
-          "line": 101
+          "line": 112
         }
       }
     },
@@ -62757,6 +62950,38 @@
       "members": [
         {
           "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "Location.getAncestorOrigins",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "Location.getAncestorOrigins"
+          },
+          "declaredName": "ancestorOrigins",
+          "id": "koko:member:src/core/webapi/Location.zig:Location.ancestorOrigins",
+          "kind": "attribute",
+          "name": "ancestorOrigins",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 89,
+              "line": 181
+            },
+            "file": "src/core/webapi/Location.zig",
+            "start": {
+              "column": 9,
+              "line": 181
+            }
+          }
+        },
+        {
+          "binding": {
             "arity": {
               "source": "zig-signature",
               "value": 1
@@ -62779,12 +63004,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 173
+              "line": 183
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 173
+              "line": 183
             }
           }
         },
@@ -62811,12 +63036,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 166
+              "line": 175
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 166
+              "line": 175
             }
           }
         },
@@ -62843,12 +63068,12 @@
           "source": {
             "end": {
               "column": 67,
-              "line": 169
+              "line": 178
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 169
+              "line": 178
             }
           }
         },
@@ -62875,12 +63100,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 168
+              "line": 177
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 168
+              "line": 177
             }
           }
         },
@@ -62907,12 +63132,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 160
+              "line": 169
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 160
+              "line": 169
             }
           }
         },
@@ -62939,12 +63164,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 171
+              "line": 180
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 171
+              "line": 180
             }
           }
         },
@@ -62971,12 +63196,12 @@
           "source": {
             "end": {
               "column": 91,
-              "line": 167
+              "line": 176
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 167
+              "line": 176
             }
           }
         },
@@ -63003,12 +63228,12 @@
           "source": {
             "end": {
               "column": 67,
-              "line": 170
+              "line": 179
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 170
+              "line": 179
             }
           }
         },
@@ -63035,12 +63260,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 172
+              "line": 182
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 172
+              "line": 182
             }
           }
         },
@@ -63068,12 +63293,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 175
+              "line": 185
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 175
+              "line": 185
             }
           }
         },
@@ -63101,12 +63326,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 174
+              "line": 184
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 174
+              "line": 184
             }
           }
         },
@@ -63133,12 +63358,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 165
+              "line": 174
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 165
+              "line": 174
             }
           }
         },
@@ -63166,12 +63391,12 @@
           "source": {
             "end": {
               "column": 66,
-              "line": 159
+              "line": 168
             },
             "file": "src/core/webapi/Location.zig",
             "start": {
               "column": 9,
-              "line": 159
+              "line": 168
             }
           }
         }
@@ -63194,12 +63419,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 176
+          "line": 186
         },
         "file": "src/core/webapi/Location.zig",
         "start": {
           "column": 11,
-          "line": 150
+          "line": 159
         }
       }
     },
@@ -65272,12 +65497,12 @@
           "source": {
             "end": {
               "column": 72,
-              "line": 167
+              "line": 188
             },
             "file": "src/core/webapi/event/MessageEvent.zig",
             "start": {
               "column": 9,
-              "line": 167
+              "line": 188
             }
           }
         }
@@ -65312,12 +65537,45 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 168
+              "line": 189
             },
             "file": "src/core/webapi/event/MessageEvent.zig",
             "start": {
               "column": 9,
-              "line": 168
+              "line": 189
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "zig-signature",
+              "value": 1
+            },
+            "factory": "bridge.function",
+            "options": {},
+            "static": false,
+            "target": "MessageEvent.initMessageEvent"
+          },
+          "declaredName": "initMessageEvent",
+          "id": "koko:member:src/core/webapi/event/MessageEvent.zig:MessageEvent.initMessageEvent",
+          "kind": "operation",
+          "name": "initMessageEvent",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 86,
+              "line": 194
+            },
+            "file": "src/core/webapi/event/MessageEvent.zig",
+            "start": {
+              "column": 9,
+              "line": 194
             }
           }
         },
@@ -65344,12 +65602,12 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 170
+              "line": 191
             },
             "file": "src/core/webapi/event/MessageEvent.zig",
             "start": {
               "column": 9,
-              "line": 170
+              "line": 191
             }
           }
         },
@@ -65376,12 +65634,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 169
+              "line": 190
             },
             "file": "src/core/webapi/event/MessageEvent.zig",
             "start": {
               "column": 9,
-              "line": 169
+              "line": 190
             }
           }
         },
@@ -65408,12 +65666,12 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 172
+              "line": 193
             },
             "file": "src/core/webapi/event/MessageEvent.zig",
             "start": {
               "column": 9,
-              "line": 172
+              "line": 193
             }
           }
         },
@@ -65440,12 +65698,12 @@
           "source": {
             "end": {
               "column": 75,
-              "line": 171
+              "line": 192
             },
             "file": "src/core/webapi/event/MessageEvent.zig",
             "start": {
               "column": 9,
-              "line": 171
+              "line": 192
             }
           }
         }
@@ -65468,12 +65726,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 173
+          "line": 195
         },
         "file": "src/core/webapi/event/MessageEvent.zig",
         "start": {
           "column": 11,
-          "line": 158
+          "line": 179
         }
       }
     },
@@ -66291,12 +66549,12 @@
           "source": {
             "end": {
               "column": 70,
-              "line": 275
+              "line": 283
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 275
+              "line": 283
             }
           }
         }
@@ -66329,12 +66587,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 276
+              "line": 284
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 276
+              "line": 284
             }
           }
         },
@@ -66361,12 +66619,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 277
+              "line": 285
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 277
+              "line": 285
             }
           }
         },
@@ -66393,12 +66651,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 278
+              "line": 286
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 278
+              "line": 286
             }
           }
         },
@@ -66425,12 +66683,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 279
+              "line": 287
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 279
+              "line": 287
             }
           }
         },
@@ -66457,12 +66715,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 280
+              "line": 288
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 280
+              "line": 288
             }
           }
         },
@@ -66489,12 +66747,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 283
+              "line": 291
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 283
+              "line": 291
             }
           }
         },
@@ -66522,12 +66780,12 @@
           "source": {
             "end": {
               "column": 84,
-              "line": 297
+              "line": 305
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 297
+              "line": 305
             }
           }
         },
@@ -66555,12 +66813,12 @@
           "source": {
             "end": {
               "column": 80,
-              "line": 298
+              "line": 306
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 298
+              "line": 306
             }
           }
         },
@@ -66587,12 +66845,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 293
+              "line": 301
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 293
+              "line": 301
             }
           }
         },
@@ -66619,12 +66877,12 @@
           "source": {
             "end": {
               "column": 62,
-              "line": 294
+              "line": 302
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 294
+              "line": 302
             }
           }
         },
@@ -66651,12 +66909,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 284
+              "line": 292
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 284
+              "line": 292
             }
           }
         },
@@ -66683,12 +66941,12 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 281
+              "line": 289
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 281
+              "line": 289
             }
           }
         },
@@ -66715,27 +66973,28 @@
           "source": {
             "end": {
               "column": 68,
-              "line": 282
+              "line": 290
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 282
+              "line": 290
             }
           }
         },
         {
           "binding": {
-            "factory": "bridge.property",
-            "options": {
-              "template": false
-            },
-            "target": "0.0",
-            "value": 0
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "MouseEvent.getOffsetX",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "MouseEvent.getOffsetX"
           },
           "declaredName": "offsetX",
           "id": "koko:member:src/core/webapi/event/MouseEvent.zig:MouseEvent.offsetX",
-          "kind": "constant",
+          "kind": "attribute",
           "name": "offsetX",
           "signals": {
             "noop": false,
@@ -66745,28 +67004,29 @@
           },
           "source": {
             "end": {
-              "column": 70,
-              "line": 285
+              "column": 75,
+              "line": 293
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 285
+              "line": 293
             }
           }
         },
         {
           "binding": {
-            "factory": "bridge.property",
-            "options": {
-              "template": false
-            },
-            "target": "0.0",
-            "value": 0
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "MouseEvent.getOffsetY",
+            "options": {},
+            "setter": "null",
+            "static": false,
+            "target": "MouseEvent.getOffsetY"
           },
           "declaredName": "offsetY",
           "id": "koko:member:src/core/webapi/event/MouseEvent.zig:MouseEvent.offsetY",
-          "kind": "constant",
+          "kind": "attribute",
           "name": "offsetY",
           "signals": {
             "noop": false,
@@ -66776,13 +67036,13 @@
           },
           "source": {
             "end": {
-              "column": 70,
-              "line": 286
+              "column": 75,
+              "line": 294
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 286
+              "line": 294
             }
           }
         },
@@ -66809,12 +67069,12 @@
           "source": {
             "end": {
               "column": 60,
-              "line": 287
+              "line": 295
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 287
+              "line": 295
             }
           }
         },
@@ -66841,12 +67101,12 @@
           "source": {
             "end": {
               "column": 60,
-              "line": 288
+              "line": 296
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 288
+              "line": 296
             }
           }
         },
@@ -66873,12 +67133,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 289
+              "line": 297
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 289
+              "line": 297
             }
           }
         },
@@ -66905,12 +67165,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 290
+              "line": 298
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 290
+              "line": 298
             }
           }
         },
@@ -66937,12 +67197,12 @@
           "source": {
             "end": {
               "column": 64,
-              "line": 291
+              "line": 299
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 291
+              "line": 299
             }
           }
         },
@@ -66969,12 +67229,12 @@
           "source": {
             "end": {
               "column": 66,
-              "line": 292
+              "line": 300
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 292
+              "line": 300
             }
           }
         },
@@ -67001,12 +67261,12 @@
           "source": {
             "end": {
               "column": 58,
-              "line": 295
+              "line": 303
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 295
+              "line": 303
             }
           }
         },
@@ -67033,12 +67293,12 @@
           "source": {
             "end": {
               "column": 58,
-              "line": 296
+              "line": 304
             },
             "file": "src/core/webapi/event/MouseEvent.zig",
             "start": {
               "column": 9,
-              "line": 296
+              "line": 304
             }
           }
         }
@@ -67061,12 +67321,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 299
+          "line": 307
         },
         "file": "src/core/webapi/event/MouseEvent.zig",
         "start": {
           "column": 11,
-          "line": 266
+          "line": 274
         }
       }
     },
@@ -67615,12 +67875,12 @@
           "source": {
             "end": {
               "column": 108,
-              "line": 545
+              "line": 552
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 545
+              "line": 552
             }
           }
         },
@@ -67651,12 +67911,12 @@
           "source": {
             "end": {
               "column": 124,
-              "line": 546
+              "line": 553
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 546
+              "line": 553
             }
           }
         },
@@ -67684,12 +67944,47 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 547
+              "line": 554
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 547
+              "line": 554
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 2
+            },
+            "factory": "bridge.function",
+            "options": {
+              "length": 2
+            },
+            "static": false,
+            "target": "NamedNodeMap.getByNameNS"
+          },
+          "declaredName": "getNamedItemNS",
+          "id": "koko:member:src/core/webapi/element/Attribute.zig:NamedNodeMap.getNamedItemNS",
+          "kind": "operation",
+          "name": "getNamedItemNS",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 96,
+              "line": 555
+            },
+            "file": "src/core/webapi/element/Attribute.zig",
+            "start": {
+              "column": 13,
+              "line": 555
             }
           }
         },
@@ -67717,12 +68012,12 @@
           "source": {
             "end": {
               "column": 54,
-              "line": 550
+              "line": 560
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 550
+              "line": 560
             }
           }
         },
@@ -67749,12 +68044,12 @@
           "source": {
             "end": {
               "column": 76,
-              "line": 544
+              "line": 551
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 544
+              "line": 551
             }
           }
         },
@@ -67782,12 +68077,47 @@
           "source": {
             "end": {
               "column": 85,
-              "line": 549
+              "line": 558
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 549
+              "line": 558
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 2
+            },
+            "factory": "bridge.function",
+            "options": {
+              "length": 2
+            },
+            "static": false,
+            "target": "NamedNodeMap.removeByNameNS"
+          },
+          "declaredName": "removeNamedItemNS",
+          "id": "koko:member:src/core/webapi/element/Attribute.zig:NamedNodeMap.removeNamedItemNS",
+          "kind": "operation",
+          "name": "removeNamedItemNS",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 102,
+              "line": 559
+            },
+            "file": "src/core/webapi/element/Attribute.zig",
+            "start": {
+              "column": 13,
+              "line": 559
             }
           }
         },
@@ -67815,12 +68145,47 @@
           "source": {
             "end": {
               "column": 73,
-              "line": 548
+              "line": 556
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 548
+              "line": 556
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 1
+            },
+            "factory": "bridge.function",
+            "options": {
+              "length": 1
+            },
+            "static": false,
+            "target": "NamedNodeMap.setNS"
+          },
+          "declaredName": "setNamedItemNS",
+          "id": "koko:member:src/core/webapi/element/Attribute.zig:NamedNodeMap.setNamedItemNS",
+          "kind": "operation",
+          "name": "setNamedItemNS",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 90,
+              "line": 557
+            },
+            "file": "src/core/webapi/element/Attribute.zig",
+            "start": {
+              "column": 13,
+              "line": 557
             }
           }
         },
@@ -67843,12 +68208,12 @@
           "source": {
             "end": {
               "column": 81,
-              "line": 561
+              "line": 571
             },
             "file": "src/core/webapi/element/Attribute.zig",
             "start": {
               "column": 13,
-              "line": 561
+              "line": 571
             }
           }
         }
@@ -67871,12 +68236,12 @@
       "source": {
         "end": {
           "column": 6,
-          "line": 562
+          "line": 572
         },
         "file": "src/core/webapi/element/Attribute.zig",
         "start": {
           "column": 15,
-          "line": 535
+          "line": 542
         }
       }
     },
@@ -118318,7 +118683,7 @@
     }
   ],
   "kind": "koko-inventory",
-  "memberCount": 3008,
+  "memberCount": 3019,
   "root": "",
   "schemaVersion": 1,
   "source": "koko",

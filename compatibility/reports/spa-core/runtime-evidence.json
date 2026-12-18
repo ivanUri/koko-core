@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "local-runtime-behavior",
   "engine": "koko-cdp",
-  "coreCommit": "087c0aec755516973042c7e2ae75a8f19983c7d8",
+  "coreCommit": "21e33ab4a6d0d738c3fc6c4e70f25f190164d078",
   "command": "node compatibility/introspection/collect.mjs --engines koko-cdp --globals Document,FormData,Headers,NodeList,ReadableStream,URLSearchParams --koko-bin zig-out/bin/koko --timeout 60000 --inventory compatibility/reports/spa-core/webidl.json --output compatibility/reports/spa-core/runtime-evidence.json",
   "cases": 18,
   "passing": 18,
