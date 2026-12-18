@@ -19,6 +19,7 @@ const Frame = @import("../../browser/Frame.zig");
 
 const Event = @import("../Event.zig");
 const UIEvent = @import("UIEvent.zig");
+const DataTransfer = @import("../DataTransfer.zig");
 
 const String = @import("../../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
@@ -27,12 +28,13 @@ const InputEvent = @This();
 
 _proto: *UIEvent,
 _data: ?[]const u8,
-// TODO: add dataTransfer
+_data_transfer: ?*DataTransfer,
 _input_type: []const u8,
 _is_composing: bool,
 
 pub const InputEventOptions = struct {
     data: ?[]const u8 = null,
+    dataTransfer: ?*DataTransfer = null,
     inputType: ?[]const u8 = null,
     isComposing: bool = false,
 };
@@ -64,6 +66,7 @@ fn initWithTrusted(arena: Allocator, typ: String, _opts: ?Options, trusted: bool
         InputEvent{
             ._proto = undefined,
             ._data = if (opts.data) |d| try arena.dupe(u8, d) else null,
+            ._data_transfer = opts.dataTransfer,
             ._input_type = if (opts.inputType) |it| try arena.dupe(u8, it) else "",
             ._is_composing = opts.isComposing,
         },
@@ -94,6 +97,14 @@ pub fn getInputType(self: *const InputEvent) []const u8 {
     return self._input_type;
 }
 
+pub fn getDataTransfer(self: *const InputEvent) ?*DataTransfer {
+    return self._data_transfer;
+}
+
+pub fn getTargetRanges(_: *const InputEvent, frame: *Frame) ![]*@import("../StaticRange.zig") {
+    return frame.call_arena.alloc(*@import("../StaticRange.zig"), 0);
+}
+
 pub fn getIsComposing(self: *const InputEvent) bool {
     return self._is_composing;
 }
@@ -109,8 +120,10 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(InputEvent.init, .{});
     pub const data = bridge.accessor(InputEvent.getData, null, .{});
+    pub const dataTransfer = bridge.accessor(InputEvent.getDataTransfer, null, .{});
     pub const inputType = bridge.accessor(InputEvent.getInputType, null, .{});
     pub const isComposing = bridge.accessor(InputEvent.getIsComposing, null, .{});
+    pub const getTargetRanges = bridge.function(InputEvent.getTargetRanges, .{});
 };
 
 test "InputEvent: constructor options and input directory reflection" {

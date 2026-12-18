@@ -24,6 +24,7 @@ const File = @This();
 _proto: *Blob,
 _name: []const u8,
 _last_modified: i64,
+_webkit_relative_path: []const u8 = "",
 
 pub const InitOptions = struct {
     type: []const u8 = "",
@@ -74,6 +75,10 @@ pub fn getLastModified(self: *const File) f64 {
     return @floatFromInt(self._last_modified);
 }
 
+pub fn getWebkitRelativePath(self: *const File) []const u8 {
+    return self._webkit_relative_path;
+}
+
 pub fn getDataSlice(self: *const File) []const u8 {
     return self._proto.getSlice();
 }
@@ -102,6 +107,7 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(File.init, .{});
     pub const name = bridge.accessor(File.getName, null, .{});
     pub const lastModified = bridge.accessor(File.getLastModified, null, .{});
+    pub const webkitRelativePath = bridge.accessor(File.getWebkitRelativePath, null, .{});
 };
 
 const testing = @import("../../testing/testing.zig");

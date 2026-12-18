@@ -179,6 +179,14 @@ pub fn getPageY(self: *const MouseEvent) f64 {
     return self._client_y;
 }
 
+pub fn getOffsetX(self: *const MouseEvent) f64 {
+    return self._client_x;
+}
+
+pub fn getOffsetY(self: *const MouseEvent) f64 {
+    return self._client_y;
+}
+
 pub fn getRelatedTarget(self: *const MouseEvent) ?*EventTarget {
     return self._related_target;
 }
@@ -282,8 +290,8 @@ pub const JsApi = struct {
     pub const movementY = bridge.accessor(getMovementY, null, .{});
     pub const ctrlKey = bridge.accessor(getCtrlKey, null, .{});
     pub const metaKey = bridge.accessor(getMetaKey, null, .{});
-    pub const offsetX = bridge.property(0.0, .{ .template = false });
-    pub const offsetY = bridge.property(0.0, .{ .template = false });
+    pub const offsetX = bridge.accessor(MouseEvent.getOffsetX, null, .{});
+    pub const offsetY = bridge.accessor(MouseEvent.getOffsetY, null, .{});
     pub const pageX = bridge.accessor(getPageX, null, .{});
     pub const pageY = bridge.accessor(getPageY, null, .{});
     pub const relatedTarget = bridge.accessor(getRelatedTarget, null, .{});

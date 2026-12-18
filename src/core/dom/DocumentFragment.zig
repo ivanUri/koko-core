@@ -141,6 +141,10 @@ pub fn replaceChildren(self: *DocumentFragment, nodes: []const Node.NodeOrText, 
     return self.asNode().replaceChildren(nodes, frame);
 }
 
+pub fn moveBefore(self: *DocumentFragment, node: *Node, child: ?*Node, frame: *Frame) !void {
+    return self.asNode().moveBefore(node, child, frame);
+}
+
 pub fn getInnerHTML(self: *DocumentFragment, writer: *std.Io.Writer, frame: *Frame) !void {
     const dump = @import("../browser/dump.zig");
     return dump.children(self.asNode(), .{ .shadow = .complete }, writer, frame);
@@ -218,6 +222,7 @@ pub const JsApi = struct {
     pub const append = bridge.function(DocumentFragment.append, .{ .length = 0, .dom_exception = true });
     pub const prepend = bridge.function(DocumentFragment.prepend, .{ .length = 0, .dom_exception = true });
     pub const replaceChildren = bridge.function(DocumentFragment.replaceChildren, .{ .length = 0, .dom_exception = true });
+    pub const moveBefore = bridge.function(DocumentFragment.moveBefore, .{ .length = 2, .dom_exception = true });
     pub const innerHTML = bridge.accessor(_innerHTML, DocumentFragment.setInnerHTML, .{});
 
     fn _innerHTML(self: *DocumentFragment, frame: *Frame) ![]const u8 {

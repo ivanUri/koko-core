@@ -69,6 +69,12 @@ pub fn getNamespaceURI(_: *const Attribute) ?[]const u8 {
     return null;
 }
 
+pub fn getPrefix(self: *const Attribute) ?[]const u8 {
+    const name = self._name.str();
+    const colon = std.mem.indexOfScalar(u8, name, ':') orelse return null;
+    return name[0..colon];
+}
+
 pub fn getOwnerElement(self: *const Attribute) ?*Element {
     return self._element;
 }
@@ -98,6 +104,7 @@ pub const JsApi = struct {
 
     pub const name = bridge.accessor(Attribute.getName, null, .{});
     pub const localName = bridge.accessor(Attribute.getName, null, .{});
+    pub const prefix = bridge.accessor(Attribute.getPrefix, null, .{});
     pub const value = bridge.accessor(Attribute.getValue, Attribute.setValue, .{});
     pub const namespaceURI = bridge.accessor(Attribute.getNamespaceURI, null, .{});
     pub const ownerElement = bridge.accessor(Attribute.getOwnerElement, null, .{});
@@ -545,8 +552,11 @@ pub const NamedNodeMap = struct {
         pub const @"[int]" = bridge.indexed(NamedNodeMap.getAtIndex, null, .{ .null_as_undefined = true });
         pub const @"[str]" = bridge.namedIndexed(NamedNodeMap.getByName, null, null, null, .{ .null_as_undefined = true });
         pub const getNamedItem = bridge.function(NamedNodeMap.getByName, .{});
+        pub const getNamedItemNS = bridge.function(NamedNodeMap.getByNameNS, .{ .length = 2 });
         pub const setNamedItem = bridge.function(NamedNodeMap.set, .{});
+        pub const setNamedItemNS = bridge.function(NamedNodeMap.setNS, .{ .length = 1 });
         pub const removeNamedItem = bridge.function(NamedNodeMap.removeByName, .{});
+        pub const removeNamedItemNS = bridge.function(NamedNodeMap.removeByNameNS, .{ .length = 2 });
         pub const item = bridge.function(_item, .{});
         fn _item(self: *const NamedNodeMap, index: i32, frame: *Frame) !?*Attribute {
             // the bridge.indexed handles this, so if we want
@@ -560,6 +570,18 @@ pub const NamedNodeMap = struct {
         }
         pub const symbol_iterator = bridge.iterator(NamedNodeMap.iterator, .{});
     };
+
+    pub fn getByNameNS(self: *const NamedNodeMap, _: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
+        return self.getByName(.wrap(local_name), frame);
+    }
+
+    pub fn setNS(self: *const NamedNodeMap, attribute: *Attribute, frame: *Frame) !?*Attribute {
+        return self.set(attribute, frame);
+    }
+
+    pub fn removeByNameNS(self: *const NamedNodeMap, _: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
+        return self.removeByName(.wrap(local_name), frame);
+    }
 };
 
 // Not meant to be exposed. The "public" iterator is a NamedNodeMap, and it's a

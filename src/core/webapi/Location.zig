@@ -19,6 +19,7 @@ const URL = @import("URL.zig");
 const U = @import("../browser/URL.zig");
 const Frame = @import("../browser/Frame.zig");
 const log = @import("../../support/log.zig");
+const DOMStringList = @import("idb.zig").DOMStringList;
 
 const Location = @This();
 
@@ -26,6 +27,7 @@ _url: *URL,
 // Location is tied to one browsing context. Calls through another WindowProxy
 // must continue to read and navigate this owner, not the caller's frame.
 _frame: ?*Frame = null,
+_ancestor_origins: ?*DOMStringList = null,
 
 pub fn init(raw_url: [:0]const u8, frame: *Frame) !*Location {
     const url = try URL.init(raw_url, null, &frame.js.execution);
@@ -77,6 +79,13 @@ pub fn getSearch(self: *const Location, frame: *Frame) []const u8 {
 
 pub fn getHash(self: *const Location, frame: *Frame) []const u8 {
     return U.getHash(self.liveRaw(frame));
+}
+
+pub fn getAncestorOrigins(self: *Location, frame: *Frame) !*DOMStringList {
+    if (self._ancestor_origins) |origins| return origins;
+    const origins = try frame._factory.create(DOMStringList{});
+    self._ancestor_origins = origins;
+    return origins;
 }
 
 pub fn setPathname(self: *const Location, pathname: []const u8, frame: *Frame) !void {
@@ -169,6 +178,7 @@ pub const JsApi = struct {
     pub const host = bridge.accessor(Location.getHost, null, .{});
     pub const port = bridge.accessor(Location.getPort, null, .{});
     pub const origin = bridge.accessor(Location.getOrigin, null, .{});
+    pub const ancestorOrigins = bridge.accessor(Location.getAncestorOrigins, null, .{});
     pub const protocol = bridge.accessor(Location.getProtocol, null, .{});
     pub const assign = bridge.function(Location.assign, .{});
     pub const replace = bridge.function(Location.replace, .{});

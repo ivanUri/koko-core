@@ -155,6 +155,27 @@ pub fn getPorts(self: *const MessageEvent) []*MessagePort {
     return @constCast(self._ports);
 }
 
+pub fn initMessageEvent(
+    self: *MessageEvent,
+    typ: []const u8,
+    bubbles: ?bool,
+    cancelable: ?bool,
+    data_: ?js.Value.Temp,
+    origin: []const u8,
+    last_event_id: []const u8,
+    source: ?*Window,
+    ports: []const *MessagePort,
+) !void {
+    try self._proto.initEvent(typ, bubbles, cancelable);
+    if (self._data) |old| if (old == .value) old.value.release();
+    self._data = if (data_) |data| .{ .value = data } else null;
+    self._origin = try self._proto._arena.dupe(u8, origin);
+    self._last_event_id = try self._proto._arena.dupe(u8, last_event_id);
+    self._source = source;
+    self._source_context = null;
+    self._ports = ports;
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(MessageEvent);
 
@@ -170,6 +191,7 @@ pub const JsApi = struct {
     pub const lastEventId = bridge.accessor(MessageEvent.getLastEventId, null, .{});
     pub const source = bridge.accessor(MessageEvent.getSource, null, .{});
     pub const ports = bridge.accessor(MessageEvent.getPorts, null, .{});
+    pub const initMessageEvent = bridge.function(MessageEvent.initMessageEvent, .{});
 };
 
 const testing = @import("../../../testing/testing.zig");
