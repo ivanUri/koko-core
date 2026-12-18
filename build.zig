@@ -115,16 +115,19 @@ pub fn build(b: *Build) !void {
         if (!engine_only) mod.addImport("koko", mod); // legacy umbrella import only
         mod.addImport("build_config", opts.createModule());
         // The standalone Koko libraries are pinned in build.zig.zon and exposed
-        // as leaf modules. Integration code imports these names explicitly;
-        // engine-only embedding keeps its existing dependency boundary.
-        if (!engine_only) {
+        // as leaf modules. The engine-only embedder reaches the shared runtime
+        // WebIDL adapter and WebSocket protocol facade, so those two imports
+        // must be available to both regular and embedder builds.
+        {
             const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
-            const koko_markdown = b.dependency("koko_markdown", .{ .target = target, .optimize = optimize });
             const koko_websocket = b.dependency("koko_websocket", .{ .target = target, .optimize = optimize });
-            const koko_mcp = b.dependency("koko_mcp", .{ .target = target, .optimize = optimize });
             mod.addImport("koko_idl", koko_idl.module("koko_idl"));
-            mod.addImport("koko_markdown", koko_markdown.module("koko_markdown"));
             mod.addImport("websocket", koko_websocket.module("websocket"));
+        }
+        if (!engine_only) {
+            const koko_markdown = b.dependency("koko_markdown", .{ .target = target, .optimize = optimize });
+            const koko_mcp = b.dependency("koko_mcp", .{ .target = target, .optimize = optimize });
+            mod.addImport("koko_markdown", koko_markdown.module("koko_markdown"));
             mod.addImport("mcp", koko_mcp.module("mcp"));
         }
 
@@ -175,33 +178,34 @@ pub fn build(b: *Build) !void {
     // separate so this step cannot perturb the canonical ApiRegistry order.
     const webidl_check_step = b.step("webidl-check", "Compile Core WebIDL fixtures with the pinned koko-idl compiler");
     const webidl_bindings_check_step = b.step("webidl-bindings-check", "Generate and compile Core executable WebIDL bindings");
+    const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
+    const compiler = koko_idl.artifact("koko-idl");
+    const generate_bindings = b.addRunArtifact(compiler);
+    generate_bindings.addArg("generate-bindings");
+    generate_bindings.addArg("--runtime-import");
+    generate_bindings.addArg("koko_idl_binding");
+    generate_bindings.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
+    const generated_bindings = generate_bindings.addOutputFileArg("koko-idl-smoke.bindings.zig");
+    const koko_idl_binding = b.createModule(.{
+        .root_source_file = b.path("src/core/js/koko_idl_binding.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{.{ .name = "koko_idl", .module = koko_idl.module("koko_idl") }},
+    });
+    const generated_module = b.createModule(.{
+        .root_source_file = generated_bindings,
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{.{ .name = "koko_idl_binding", .module = koko_idl_binding }},
+    });
+    koko_module.addImport("koko_idl_generated", generated_module);
+
     if (!engine_only) {
-        const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
-        const compiler = koko_idl.artifact("koko-idl");
         const check_fixture = b.addRunArtifact(compiler);
         check_fixture.addArg("check");
         check_fixture.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
         webidl_check_step.dependOn(&check_fixture.step);
 
-        const generate_bindings = b.addRunArtifact(compiler);
-        generate_bindings.addArg("generate-bindings");
-        generate_bindings.addArg("--runtime-import");
-        generate_bindings.addArg("koko_idl_binding");
-        generate_bindings.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
-        const generated_bindings = generate_bindings.addOutputFileArg("koko-idl-smoke.bindings.zig");
-        const koko_idl_binding = b.createModule(.{
-            .root_source_file = b.path("src/core/js/koko_idl_binding.zig"),
-            .target = target,
-            .optimize = optimize,
-            .imports = &.{.{ .name = "koko_idl", .module = koko_idl.module("koko_idl") }},
-        });
-        const generated_module = b.createModule(.{
-            .root_source_file = generated_bindings,
-            .target = target,
-            .optimize = optimize,
-            .imports = &.{.{ .name = "koko_idl_binding", .module = koko_idl_binding }},
-        });
-        koko_module.addImport("koko_idl_generated", generated_module);
         const generated_check = b.addLibrary(.{
             .name = "koko-idl-generated-binding-check",
             .root_module = generated_module,
