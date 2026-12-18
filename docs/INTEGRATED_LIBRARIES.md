@@ -18,8 +18,8 @@ core browser state, sockets, V8 isolates, or protocol sessions.
 
 ## Build and use
 
-The package revisions are fetched by Zig from the pinned archive URLs. A normal
-core build therefore resolves all four dependencies deterministically:
+The package revisions are fetched by Zig from pinned immutable revisions. A
+normal core build therefore resolves all four dependencies deterministically:
 
 ```zig
 const koko = @import("koko");
@@ -32,17 +32,18 @@ const markdown = try koko.markdown_external.convert(allocator, html, .{
 defer allocator.free(markdown);
 ```
 
-The Core build also exposes a focused compiler integration gate for the
-representative WebIDL fixture:
+The Core build also exposes a focused compiler and generated-surface gate for
+the representative WebIDL fixture:
 
 ```sh
 zig build webidl-check -Doptimize=Debug
 ```
 
 This gate proves that the pinned `koko-idl` executable parses and semantically
-validates a Core-owned IDL input. It is intentionally not counted as generated
-binding execution or browser/V8 conformance; those require the later migration
-and native runtime gates.
+validates a Core-owned IDL input, generates the native declaration surface, and
+compiles that generated Zig artifact. It is intentionally not counted as
+generated binding registration or browser/V8 conformance; those require the
+later migration and native runtime gates.
 
 MCP stdio and HTTP session dispatch both pass requests through the strict
 `koko-mcp` JSON-RPC parser. Invalid UTF-8, duplicate top-level keys, malformed

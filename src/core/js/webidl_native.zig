@@ -3,6 +3,8 @@
 pub const compiler = @import("koko_idl").compiler;
 pub const ast = @import("koko_idl").ast;
 pub const diagnostic = @import("koko_idl").diagnostic;
+pub const codegen = @import("koko_idl").codegen;
+pub const binding_codegen = @import("koko_idl").binding_codegen;
 
 test "native WebIDL facade compiles a minimal interface" {
     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);

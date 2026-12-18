@@ -169,10 +169,10 @@ pub fn build(b: *Build) !void {
     };
 
     // The pinned standalone compiler is the canonical WebIDL front end for
-    // Core integration. Keep this as an explicit build gate until generated
-    // bindings are wired into native registration; it already proves that the
-    // package selected by build.zig.zon can compile Core's representative IDL
-    // fixture without a second parser or a runtime dependency.
+    // Core integration. The gate compiles a representative fixture, generates
+    // the native declaration surface, and compiles that generated Zig as an
+    // independent artifact. Runtime registration remains deliberately
+    // separate so this step cannot perturb the canonical ApiRegistry order.
     const webidl_check_step = b.step("webidl-check", "Compile Core WebIDL fixtures with the pinned koko-idl compiler");
     if (!engine_only) {
         const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
@@ -181,6 +181,21 @@ pub fn build(b: *Build) !void {
         check_fixture.addArg("check");
         check_fixture.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
         webidl_check_step.dependOn(&check_fixture.step);
+
+        const generate_bindings = b.addRunArtifact(compiler);
+        generate_bindings.addArg("generate");
+        generate_bindings.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
+        const generated_bindings = generate_bindings.addOutputFileArg("koko-idl-smoke.generated.zig");
+        const generated_module = b.createModule(.{
+            .root_source_file = generated_bindings,
+            .target = target,
+            .optimize = optimize,
+        });
+        const generated_check = b.addLibrary(.{
+            .name = "koko-idl-generated-check",
+            .root_module = generated_module,
+        });
+        webidl_check_step.dependOn(&generated_check.step);
     }
 
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
