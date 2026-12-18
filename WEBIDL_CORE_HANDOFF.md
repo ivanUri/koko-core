@@ -14,9 +14,9 @@
 
 ## 2. Git và trạng thái xác minh
 
-- Nhánh làm việc: `feature/webidl2-compiler-p0`.
+- Nhánh làm việc hiện tại: `main`.
 - Draft PR: https://github.com/ivanUri/koko-core/pull/15
-- Main tại thời điểm ghi tài liệu: `747e76d699cd508adeccbd7af3782eb6fcdba235`.
+- Core main tại checkpoint này: `1a61c12f6177f995164ea89715ef15034223d6f0`.
 - Commit advanced native core: `4cfde548251660e474cea69868cb0e7bd904f80a`; WPT + threshold integration: `9dda2510d7bc3d89b550182265677a4294cecf07`. Đọc HEAD mới nhất để lấy follow-up fixes.
 - WebRef pin: `fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731`, tree `8c6e2999f447b521d76e501744df82741761393f`.
 - Dependency tooling: webidl2@24.5.0, checksum đã đối chiếu với WebRef/GoogleChrome lockfiles. webidl-conversions v8.0.0 (BSD-2-Clause) dùng làm oracle tạo expected values; không phải dependency native.
@@ -128,6 +128,30 @@ WebRef IDL (immutable pin)
 - Fixture: src/browser/tests/regression/webidl_advanced_conversion.html, JS syntax checked. WPT: compatibility/wpt/webidl-smoke.json pins WPT commit 8443715216f9912d4269ee388b216f279a308a1f; CDP adapter captures genuine testharness callback; 10 Window test IDs including idlharness. 10/10 corresponding WPT sources checked at pin and Window variants checked; 6 JS smoke assertions passed for status mapping and mocked completion registration. No WPT runtime results yet.
 - Local check: Node v22 available; Zig absent; git DNS to github.com failed. No native build or full test run. Do not merge or claim conformance yet.
 
+### 4.8 Koko-IDL executable binding integration (2026-12-18)
+
+- Core commit `1a61c12f`: pins the pushed `koko-idl` boolean-binding commit
+  `1a238faf5827dce34d6dbd7dffa839b1c3ff459f` in `build.zig.zon`.
+- `webidl-check` is now the parser/semantic validation gate. The separate
+  `webidl-bindings-check` gate runs `generate-bindings`, imports the pinned
+  `koko_idl` runtime package, and compiles the generated executable binding
+  module into the Core graph. The generated smoke fixture includes a boolean
+  attribute and a native callback ABI check.
+- `src/core/js/WebIDLAdapter.zig` is the first Core-side host adapter. It maps
+  borrowed `js.Value` handles, boolean/long/DOMString/object conversions,
+  native result conversion, error reporting and an explicit brand-check helper
+  onto the engine-neutral `koko-idl` binding host ABI. Handles remain scoped to
+  the active V8 callback; no persistence or ownership transfer is claimed.
+- Verified locally on Zig 0.17.1/macOS arm64: `zig build test` 951/951 passed
+  (123 skipped), `zig build webidl-check` passed, `zig build
+  webidl-bindings-check` passed, architecture audit reported 0 new violations,
+  `bindings:check` passed, and `compatibility:test` passed 73/73.
+- This batch does **not** register generated bindings in `ApiRegistry` or wire
+  a generated constructor/method callback through a live JavaScript invocation.
+  The next runtime batch must resolve constructor/current-`this` context,
+  enforce brands from generated dispatch, map V8 exceptions through Caller and
+  add a real JS regression fixture before claiming end-to-end conformance.
+
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification
 
 Chạy local trên môi trường Zig/V8 đúng phiên bản của checkout. Đọc AGENTS.md, .zigversion, build.zig và package.json trước khi chọn command.
@@ -164,10 +188,12 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 - [ ] P1: Sequence/Iterable verification and expansion — ECMAScript iterator protocol, iterator closing, exception identity, allocation/lifecycle safety, distinguish BufferSource vs sequence. Không coi JS array hoặc variadic là mọi sequence.
 - [x] P1: Union/Overload pilot — explicit union families and arity-only overloads (code only).
 - [ ] P1: Union/Overload expansion — type distinguishability, required/optional arity, nullable/default, probe không gọi user coercion/getters; tránh convert thử nhiều lần.
-- [ ] P1: generator sinh conversion metadata và native mapping (các helper đã có). Mở rộng constants/enums/prototype registration có review, tránh đổi class IDs/snapshot ordering.
+- [x] P1: generator sinh executable conversion metadata và native mapping pilot cho boolean, long, DOMString và object; prototype registration vẫn deferred để bảo toàn class IDs/snapshot ordering.
 - [ ] P1: migrate selected existing API groups theo WebIDL/WPT evidence; ưu tiên DOM/event/observer/fetch/streams/CSSOM, không tăng phạm vi sang API thiết bị.
 - [x] P2: Callback function conversion pilot (code only).
 - [ ] P2: Callback interfaces/Promise, realm/lifetime ownership, reentrancy.
+- [x] P2: Core build integration gate và engine-neutral V8 adapter pilot (code/build verified).
+- [ ] P2: Generated binding registration and live JavaScript invocation through `ApiRegistry`/V8; constructor context and generated brand dispatch remain blockers.
 - [x] P2: pinned Window WPT CDP adapter and smoke manifest (code only).
 - [ ] P2: execute upstream WPT idlharness và behavioral suites chạy local, pin nguồn; phân biệt presence, descriptor conformance và behavior.
 - [ ] P2: ByteString end-to-end ở Fetch Headers, sau khi audit byte representation.
@@ -184,7 +210,7 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 
 ## 8. Prompt mở chat mới
 
-> Đọc repository https://github.com/ivanUri/koko-core, nhánh feature/webidl2-compiler-p0, file WEBIDL_CORE_HANDOFF.md và các commit mới nhất của PR #15. Tiếp tục dự án WebIDL Core theo file handoff; ưu tiên sửa core native, tái sử dụng thư viện và WPT cộng đồng. Kiểm tra và sửa các lỗi build/test còn tồn đọng trước khi mở rộng conversion engine và chạy WPT smoke. Không giả định test đã pass, không merge main khi chưa xác minh. Push lên nhánh đang làm và cập nhật file handoff sau mỗi batch.
+> Đọc repository https://github.com/ivanUri/koko-core, nhánh `main`, file WEBIDL_CORE_HANDOFF.md và commit tích hợp mới nhất. Tiếp tục dự án WebIDL Core theo file handoff; ưu tiên hoàn thiện generated binding registration và live JavaScript regression trên nền adapter đã có. Không tuyên bố end-to-end khi chưa có constructor/method dispatch thật qua V8, brand check và test JS thực thi. Push lên `main` và cập nhật file handoff sau mỗi batch.
 
 ## Dependency reuse track
 
