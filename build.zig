@@ -186,14 +186,20 @@ pub fn build(b: *Build) !void {
         const generate_bindings = b.addRunArtifact(compiler);
         generate_bindings.addArg("generate-bindings");
         generate_bindings.addArg("--runtime-import");
-        generate_bindings.addArg("koko_idl");
+        generate_bindings.addArg("koko_idl_binding");
         generate_bindings.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
         const generated_bindings = generate_bindings.addOutputFileArg("koko-idl-smoke.bindings.zig");
+        const koko_idl_binding = b.createModule(.{
+            .root_source_file = b.path("src/core/js/koko_idl_binding.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{.{ .name = "koko_idl", .module = koko_idl.module("koko_idl") }},
+        });
         const generated_module = b.createModule(.{
             .root_source_file = generated_bindings,
             .target = target,
             .optimize = optimize,
-            .imports = &.{.{ .name = "koko_idl", .module = koko_idl.module("koko_idl") }},
+            .imports = &.{.{ .name = "koko_idl_binding", .module = koko_idl_binding }},
         });
         koko_module.addImport("koko_idl_generated", generated_module);
         const generated_check = b.addLibrary(.{

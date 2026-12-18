@@ -703,6 +703,21 @@ fn handleError(comptime T: type, comptime F: type, local: *const Local, err: any
     _ = isolate.throwException(js_err);
 }
 
+/// Map the engine-neutral executable WebIDL ABI onto Core's existing V8
+/// exception path. Generated callbacks use this instead of inventing a second
+/// exception policy beside Caller.
+pub fn handleWebIDLBindingError(local: *const Local, err: anyerror, info: FunctionCallbackInfo) void {
+    const mapped: anyerror = switch (err) {
+        error.TypeError => error.TypeError,
+        error.RangeError => error.RangeError,
+        error.OutOfMemory => error.OutOfMemory,
+        error.Exception => error.Exception,
+        error.InvalidBinding, error.Unsupported => error.InvalidArgument,
+        else => error.Exception,
+    };
+    handleError(Caller, @TypeOf(handleWebIDLBindingError), local, mapped, info, .{});
+}
+
 // This is extracted to speed up compilation. When left inlined in handleError,
 // this can add as much as 10 seconds of compilation time.
 fn logFunctionCallError(local: *const Local, type_name: []const u8, func: []const u8, err: anyerror, info: FunctionCallbackInfo) void {

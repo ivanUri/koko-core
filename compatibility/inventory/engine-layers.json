@@ -92,6 +92,13 @@
     },
     {
       "layer": "modules",
+      "family": "webidl-generated",
+      "selectors": [
+        "src/core/webapi/KokoIdlSmoke.zig"
+      ]
+    },
+    {
+      "layer": "modules",
       "family": "file",
       "selectors": [
         "src/core/webapi/Blob.zig",

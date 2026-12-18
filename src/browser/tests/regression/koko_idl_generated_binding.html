@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const smoke = new KokoIdlSmoke("generated");
+  const descriptor = Object.getOwnPropertyDescriptor(KokoIdlSmoke.prototype, "enabled");
+  let rejected = false;
+  try { KokoIdlSmoke.prototype.add.call({}); } catch (error) { rejected = error instanceof TypeError; }
+
+  const checks = [
+    smoke.name === "generated",
+    smoke.enabled === false,
+    smoke.add(20, 22) === 42,
+    descriptor?.get instanceof Function,
+    descriptor?.set instanceof Function,
+    rejected,
+  ];
+
+  smoke.enabled = true;
+  checks.push(smoke.enabled === true);
+  document.body.textContent = JSON.stringify(checks);
+  if (checks.every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

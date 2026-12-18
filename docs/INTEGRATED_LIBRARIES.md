@@ -43,9 +43,12 @@ zig build webidl-bindings-check -Doptimize=Debug
 The first gate proves that the pinned `koko-idl` executable parses and
 semantically validates a Core-owned IDL input. The second separately generates
 the executable binding ABI, including boolean attributes, and compiles the
-generated module into the Core build graph. These gates are intentionally not
-counted as JavaScript registration or browser/V8 conformance; those require the
-later adapter and native runtime gates.
+generated module into the Core build graph. The runtime smoke is covered by the
+native suite in `src/browser/tests/regression/koko_idl_generated_binding.html`:
+the generated constructor, method, boolean accessor, borrowed handle mapping,
+brand rejection and Core exception path execute through V8. This is a bounded
+pilot surface, not a claim that the existing Web API inventory has migrated to
+generated registration.
 
 MCP stdio and HTTP session dispatch both pass requests through the strict
 `koko-mcp` JSON-RPC parser. Invalid UTF-8, duplicate top-level keys, malformed
