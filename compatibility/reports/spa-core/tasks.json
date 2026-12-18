@@ -857,69 +857,6 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
-      "DocumentType/attribute/name/369655be3a28402ad5f03890",
-      "DocumentType/attribute/publicId/213d844027c4d8177d0878e5",
-      "DocumentType/attribute/systemId/3c7a07c12865d381dd147d9b",
-      "DocumentType/operation/after/480e32620e8626f443ef826d",
-      "DocumentType/operation/before/08b60505efebbb67b22fe1b0",
-      "DocumentType/operation/remove/acfe40280a28e57c00f51461",
-      "DocumentType/operation/replaceWith/2eb7410a5fb1c2f742a4a48e",
-      "webref/interface/DocumentType"
-    ],
-    "category": "DOM",
-    "dependencies": [],
-    "id": "compat/DocumentType",
-    "interface": "DocumentType",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "dom.idl",
-        "line": 336
-      },
-      {
-        "file": "dom.idl",
-        "line": 337
-      },
-      {
-        "file": "dom.idl",
-        "line": 338
-      },
-      {
-        "file": "dom.idl",
-        "line": 146
-      },
-      {
-        "file": "dom.idl",
-        "line": 145
-      },
-      {
-        "file": "dom.idl",
-        "line": 148
-      },
-      {
-        "file": "dom.idl",
-        "line": 147
-      },
-      {
-        "file": "dom.idl",
-        "line": 335
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 5,
-      "MISSING": 3
-    },
-    "title": "Improve DocumentType compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
       "DOMStringMap/special-operation/deleter/42abd24c29492e87c89c4c32",
       "DOMStringMap/special-operation/getter/f7c72de9fd84c0cb800a5867",
       "DOMStringMap/special-operation/setter/822f3d87e336dd4decff7841",
@@ -4683,54 +4620,6 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
-      "TextEncoder/attribute/encoding/d1e4110c52242e84a936d5ba",
-      "TextEncoder/constructor/constructor/c673147d718f8052da3d52a5",
-      "TextEncoder/operation/encode/9b3d7f642e7d75b0685616ea",
-      "TextEncoder/operation/encodeInto/1a4b8630944acbf5a0e8cc7d",
-      "webref/interface/TextEncoder"
-    ],
-    "category": "OTHER",
-    "dependencies": [],
-    "id": "compat/TextEncoder",
-    "interface": "TextEncoder",
-    "priority": "P2",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "encoding.idl",
-        "line": 30
-      },
-      {
-        "file": "encoding.idl",
-        "line": 40
-      },
-      {
-        "file": "encoding.idl",
-        "line": 42
-      },
-      {
-        "file": "encoding.idl",
-        "line": 43
-      },
-      {
-        "file": "encoding.idl",
-        "line": 39
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 1,
-      "MISSING": 4
-    },
-    "title": "Improve TextEncoder compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
       "TransformStream/attribute/readable/54969fa8e6f1ce896536efe6",
       "TransformStream/attribute/writable/4f9a455f8dc227a3ca399d7e",
       "TransformStream/constructor/constructor/77bb9f89c41b49b83d79c4c4",
@@ -5667,6 +5556,68 @@
       "IMPLEMENTED_UNVERIFIED": 13
     },
     "title": "Improve DocumentFragment compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "DocumentType/attribute/name/369655be3a28402ad5f03890",
+      "DocumentType/attribute/publicId/213d844027c4d8177d0878e5",
+      "DocumentType/attribute/systemId/3c7a07c12865d381dd147d9b",
+      "DocumentType/operation/after/480e32620e8626f443ef826d",
+      "DocumentType/operation/before/08b60505efebbb67b22fe1b0",
+      "DocumentType/operation/remove/acfe40280a28e57c00f51461",
+      "DocumentType/operation/replaceWith/2eb7410a5fb1c2f742a4a48e",
+      "webref/interface/DocumentType"
+    ],
+    "category": "DOM",
+    "dependencies": [],
+    "id": "compat/DocumentType",
+    "interface": "DocumentType",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "dom.idl",
+        "line": 336
+      },
+      {
+        "file": "dom.idl",
+        "line": 337
+      },
+      {
+        "file": "dom.idl",
+        "line": 338
+      },
+      {
+        "file": "dom.idl",
+        "line": 146
+      },
+      {
+        "file": "dom.idl",
+        "line": 145
+      },
+      {
+        "file": "dom.idl",
+        "line": 148
+      },
+      {
+        "file": "dom.idl",
+        "line": 147
+      },
+      {
+        "file": "dom.idl",
+        "line": 335
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 8
+    },
+    "title": "Improve DocumentType compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -7597,6 +7548,53 @@
       "IMPLEMENTED_UNVERIFIED": 6
     },
     "title": "Improve TextDecoder compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "TextEncoder/attribute/encoding/d1e4110c52242e84a936d5ba",
+      "TextEncoder/constructor/constructor/c673147d718f8052da3d52a5",
+      "TextEncoder/operation/encode/9b3d7f642e7d75b0685616ea",
+      "TextEncoder/operation/encodeInto/1a4b8630944acbf5a0e8cc7d",
+      "webref/interface/TextEncoder"
+    ],
+    "category": "OTHER",
+    "dependencies": [],
+    "id": "compat/TextEncoder",
+    "interface": "TextEncoder",
+    "priority": "P3",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "encoding.idl",
+        "line": 30
+      },
+      {
+        "file": "encoding.idl",
+        "line": 40
+      },
+      {
+        "file": "encoding.idl",
+        "line": 42
+      },
+      {
+        "file": "encoding.idl",
+        "line": 43
+      },
+      {
+        "file": "encoding.idl",
+        "line": 39
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 5
+    },
+    "title": "Improve TextEncoder compatibility"
   },
   {
     "acceptanceCriteria": [

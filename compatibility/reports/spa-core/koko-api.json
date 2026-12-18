@@ -20028,6 +20028,76 @@
       "members": [
         {
           "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 0
+            },
+            "factory": "bridge.function",
+            "options": {
+              "length": 0
+            },
+            "static": false,
+            "target": "DocumentType.after"
+          },
+          "declaredName": "after",
+          "id": "koko:member:src/core/dom/DocumentType.zig:DocumentType.after",
+          "kind": "operation",
+          "name": "after",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 77,
+              "line": 127
+            },
+            "file": "src/core/dom/DocumentType.zig",
+            "start": {
+              "column": 9,
+              "line": 127
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 0
+            },
+            "factory": "bridge.function",
+            "options": {
+              "length": 0
+            },
+            "static": false,
+            "target": "DocumentType.before"
+          },
+          "declaredName": "before",
+          "id": "koko:member:src/core/dom/DocumentType.zig:DocumentType.before",
+          "kind": "operation",
+          "name": "before",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 79,
+              "line": 126
+            },
+            "file": "src/core/dom/DocumentType.zig",
+            "start": {
+              "column": 9,
+              "line": 126
+            }
+          }
+        },
+        {
+          "binding": {
             "deletable": true,
             "factory": "bridge.accessor",
             "getter": "DocumentType.getName",
@@ -20049,12 +20119,12 @@
           "source": {
             "end": {
               "column": 71,
-              "line": 88
+              "line": 122
             },
             "file": "src/core/dom/DocumentType.zig",
             "start": {
               "column": 9,
-              "line": 88
+              "line": 122
             }
           }
         },
@@ -20081,12 +20151,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 89
+              "line": 123
             },
             "file": "src/core/dom/DocumentType.zig",
             "start": {
               "column": 9,
-              "line": 89
+              "line": 123
             }
           }
         },
@@ -20114,12 +20184,47 @@
           "source": {
             "end": {
               "column": 66,
-              "line": 91
+              "line": 125
             },
             "file": "src/core/dom/DocumentType.zig",
             "start": {
               "column": 9,
-              "line": 91
+              "line": 125
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 0
+            },
+            "factory": "bridge.function",
+            "options": {
+              "length": 0
+            },
+            "static": false,
+            "target": "DocumentType.replaceWith"
+          },
+          "declaredName": "replaceWith",
+          "id": "koko:member:src/core/dom/DocumentType.zig:DocumentType.replaceWith",
+          "kind": "operation",
+          "name": "replaceWith",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 89,
+              "line": 128
+            },
+            "file": "src/core/dom/DocumentType.zig",
+            "start": {
+              "column": 9,
+              "line": 128
             }
           }
         },
@@ -20146,12 +20251,12 @@
           "source": {
             "end": {
               "column": 79,
-              "line": 90
+              "line": 124
             },
             "file": "src/core/dom/DocumentType.zig",
             "start": {
               "column": 9,
-              "line": 90
+              "line": 124
             }
           }
         }
@@ -20175,12 +20280,12 @@
       "source": {
         "end": {
           "column": 2,
-          "line": 92
+          "line": 129
         },
         "file": "src/core/dom/DocumentType.zig",
         "start": {
           "column": 11,
-          "line": 78
+          "line": 112
         }
       }
     },
@@ -62901,12 +63006,155 @@
           "PageJsApis"
         ]
       },
-      "constructors": [],
+      "constructors": [
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 1
+            },
+            "factory": "bridge.constructor",
+            "options": {
+              "arity": 1,
+              "func": "constructorCallback"
+            },
+            "target": "constructorCallback"
+          },
+          "declaredName": "constructor",
+          "id": "koko:member:src/core/webapi/KokoIdlSmoke.zig:KokoIdlSmoke.constructor",
+          "kind": "constructor",
+          "name": "constructor",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 94,
+              "line": 220
+            },
+            "file": "src/core/webapi/KokoIdlSmoke.zig",
+            "start": {
+              "column": 9,
+              "line": 220
+            }
+          }
+        }
+      ],
       "exposure": [
         "Window"
       ],
       "id": "koko:interface:src/core/webapi/KokoIdlSmoke.zig:KokoIdlSmoke",
-      "members": [],
+      "members": [
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 2
+            },
+            "factory": "bridge.function",
+            "options": {
+              "arity": 2,
+              "func": "addCallback",
+              "static": false
+            },
+            "static": false,
+            "target": "addCallback"
+          },
+          "declaredName": "add",
+          "id": "koko:member:src/core/webapi/KokoIdlSmoke.zig:KokoIdlSmoke.add",
+          "kind": "operation",
+          "name": "add",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 92,
+              "line": 223
+            },
+            "file": "src/core/webapi/KokoIdlSmoke.zig",
+            "start": {
+              "column": 9,
+              "line": 223
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "enabledGetter",
+            "options": {
+              "getter": "enabledGetter",
+              "setter": "enabledSetter"
+            },
+            "setter": "enabledSetter",
+            "static": false,
+            "target": "enabledGetter"
+          },
+          "declaredName": "enabled",
+          "id": "koko:member:src/core/webapi/KokoIdlSmoke.zig:KokoIdlSmoke.enabled",
+          "kind": "attribute",
+          "name": "enabled",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 96,
+              "line": 222
+            },
+            "file": "src/core/webapi/KokoIdlSmoke.zig",
+            "start": {
+              "column": 9,
+              "line": 222
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "nameGetter",
+            "options": {
+              "getter": "nameGetter"
+            },
+            "setter": null,
+            "static": false,
+            "target": "nameGetter"
+          },
+          "declaredName": "name",
+          "id": "koko:member:src/core/webapi/KokoIdlSmoke.zig:KokoIdlSmoke.name",
+          "kind": "attribute",
+          "name": "name",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 65,
+              "line": 221
+            },
+            "file": "src/core/webapi/KokoIdlSmoke.zig",
+            "start": {
+              "column": 9,
+              "line": 221
+            }
+          }
+        }
+      ],
       "meta": {
         "name": "KokoIdlSmoke",
         "prototype_chain": "bridge.prototypeChain()"
@@ -95775,14 +96023,159 @@
           "WorkerJsApis"
         ]
       },
-      "constructors": [],
+      "constructors": [
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 0
+            },
+            "factory": "bridge.constructor",
+            "options": {
+              "arity": 0,
+              "func": "constructorCallback"
+            },
+            "target": "constructorCallback"
+          },
+          "declaredName": "constructor",
+          "id": "koko:member:src/core/webapi/encoding/TextEncoder.zig:TextEncoder.constructor",
+          "kind": "constructor",
+          "name": "constructor",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 94,
+              "line": 241
+            },
+            "file": "src/core/webapi/encoding/TextEncoder.zig",
+            "start": {
+              "column": 9,
+              "line": 241
+            }
+          }
+        }
+      ],
       "exposure": [
         "DedicatedWorker",
         "SharedWorker",
         "Window"
       ],
       "id": "koko:interface:src/core/webapi/encoding/TextEncoder.zig:TextEncoder",
-      "members": [],
+      "members": [
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 1
+            },
+            "factory": "bridge.function",
+            "options": {
+              "arity": 1,
+              "func": "encodeCallback",
+              "static": false
+            },
+            "static": false,
+            "target": "encodeCallback"
+          },
+          "declaredName": "encode",
+          "id": "koko:member:src/core/webapi/encoding/TextEncoder.zig:TextEncoder.encode",
+          "kind": "operation",
+          "name": "encode",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 98,
+              "line": 242
+            },
+            "file": "src/core/webapi/encoding/TextEncoder.zig",
+            "start": {
+              "column": 9,
+              "line": 242
+            }
+          }
+        },
+        {
+          "binding": {
+            "arity": {
+              "source": "binding-option",
+              "value": 2
+            },
+            "factory": "bridge.function",
+            "options": {
+              "arity": 2,
+              "func": "encodeIntoCallback",
+              "static": false
+            },
+            "static": false,
+            "target": "encodeIntoCallback"
+          },
+          "declaredName": "encodeInto",
+          "id": "koko:member:src/core/webapi/encoding/TextEncoder.zig:TextEncoder.encodeInto",
+          "kind": "operation",
+          "name": "encodeInto",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 106,
+              "line": 243
+            },
+            "file": "src/core/webapi/encoding/TextEncoder.zig",
+            "start": {
+              "column": 9,
+              "line": 243
+            }
+          }
+        },
+        {
+          "binding": {
+            "deletable": true,
+            "factory": "bridge.accessor",
+            "getter": "encodingGetter",
+            "options": {
+              "getter": "encodingGetter"
+            },
+            "setter": null,
+            "static": false,
+            "target": "encodingGetter"
+          },
+          "declaredName": "encoding",
+          "id": "koko:member:src/core/webapi/encoding/TextEncoder.zig:TextEncoder.encoding",
+          "kind": "attribute",
+          "name": "encoding",
+          "signals": {
+            "noop": false,
+            "notes": [],
+            "unsupported": false,
+            "wptOnly": false
+          },
+          "source": {
+            "end": {
+              "column": 73,
+              "line": 244
+            },
+            "file": "src/core/webapi/encoding/TextEncoder.zig",
+            "start": {
+              "column": 9,
+              "line": 244
+            }
+          }
+        }
+      ],
       "meta": {
         "empty_with_no_proto": true,
         "name": "TextEncoder",
@@ -118683,7 +119076,7 @@
     }
   ],
   "kind": "koko-inventory",
-  "memberCount": 3019,
+  "memberCount": 3028,
   "root": "",
   "schemaVersion": 1,
   "source": "koko",

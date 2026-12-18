@@ -3851,12 +3851,12 @@
         "bindingSource": {
           "end": {
             "column": 71,
-            "line": 88
+            "line": 122
           },
           "file": "src/core/dom/DocumentType.zig",
           "start": {
             "column": 9,
-            "line": 88
+            "line": 122
           }
         },
         "expected": "DocumentType/attribute/name/369655be3a28402ad5f03890"
@@ -3883,12 +3883,12 @@
         "bindingSource": {
           "end": {
             "column": 79,
-            "line": 89
+            "line": 123
           },
           "file": "src/core/dom/DocumentType.zig",
           "start": {
             "column": 9,
-            "line": 89
+            "line": 123
           }
         },
         "expected": "DocumentType/attribute/publicId/213d844027c4d8177d0878e5"
@@ -3915,12 +3915,12 @@
         "bindingSource": {
           "end": {
             "column": 79,
-            "line": 90
+            "line": 124
           },
           "file": "src/core/dom/DocumentType.zig",
           "start": {
             "column": 9,
-            "line": 90
+            "line": 124
           }
         },
         "expected": "DocumentType/attribute/systemId/3c7a07c12865d381dd147d9b"
@@ -3943,20 +3943,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "DocumentType",
+        "bindingSource": {
+          "end": {
+            "column": 77,
+            "line": 127
+          },
+          "file": "src/core/dom/DocumentType.zig",
+          "start": {
+            "column": 9,
+            "line": 127
+          }
+        },
         "expected": "DocumentType/operation/after/480e32620e8626f443ef826d"
       },
       "id": "DocumentType/operation/after/480e32620e8626f443ef826d",
       "interface": "DocumentType",
       "kind": "operation",
       "name": "DocumentType.after",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "dom.idl",
         "line": 146
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -3965,20 +3975,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "DocumentType",
+        "bindingSource": {
+          "end": {
+            "column": 79,
+            "line": 126
+          },
+          "file": "src/core/dom/DocumentType.zig",
+          "start": {
+            "column": 9,
+            "line": 126
+          }
+        },
         "expected": "DocumentType/operation/before/08b60505efebbb67b22fe1b0"
       },
       "id": "DocumentType/operation/before/08b60505efebbb67b22fe1b0",
       "interface": "DocumentType",
       "kind": "operation",
       "name": "DocumentType.before",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "dom.idl",
         "line": 145
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -3991,12 +4011,12 @@
         "bindingSource": {
           "end": {
             "column": 66,
-            "line": 91
+            "line": 125
           },
           "file": "src/core/dom/DocumentType.zig",
           "start": {
             "column": 9,
-            "line": 91
+            "line": 125
           }
         },
         "expected": "DocumentType/operation/remove/acfe40280a28e57c00f51461"
@@ -4019,20 +4039,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "DocumentType",
+        "bindingSource": {
+          "end": {
+            "column": 89,
+            "line": 128
+          },
+          "file": "src/core/dom/DocumentType.zig",
+          "start": {
+            "column": 9,
+            "line": 128
+          }
+        },
         "expected": "DocumentType/operation/replaceWith/2eb7410a5fb1c2f742a4a48e"
       },
       "id": "DocumentType/operation/replaceWith/2eb7410a5fb1c2f742a4a48e",
       "interface": "DocumentType",
       "kind": "operation",
       "name": "DocumentType.replaceWith",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "dom.idl",
         "line": 147
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -31925,20 +31955,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "TextEncoder",
+        "bindingSource": {
+          "end": {
+            "column": 73,
+            "line": 244
+          },
+          "file": "src/core/webapi/encoding/TextEncoder.zig",
+          "start": {
+            "column": 9,
+            "line": 244
+          }
+        },
         "expected": "TextEncoder/attribute/encoding/d1e4110c52242e84a936d5ba"
       },
       "id": "TextEncoder/attribute/encoding/d1e4110c52242e84a936d5ba",
       "interface": "TextEncoder",
       "kind": "attribute",
       "name": "TextEncoder.encoding",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "encoding.idl",
         "line": 30
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -31947,20 +31987,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "TextEncoder",
+        "bindingSource": {
+          "end": {
+            "column": 94,
+            "line": 241
+          },
+          "file": "src/core/webapi/encoding/TextEncoder.zig",
+          "start": {
+            "column": 9,
+            "line": 241
+          }
+        },
         "expected": "TextEncoder/constructor/constructor/c673147d718f8052da3d52a5"
       },
       "id": "TextEncoder/constructor/constructor/c673147d718f8052da3d52a5",
       "interface": "TextEncoder",
       "kind": "constructor",
       "name": "TextEncoder.constructor",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "encoding.idl",
         "line": 40
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -31969,20 +32019,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "TextEncoder",
+        "bindingSource": {
+          "end": {
+            "column": 98,
+            "line": 242
+          },
+          "file": "src/core/webapi/encoding/TextEncoder.zig",
+          "start": {
+            "column": 9,
+            "line": 242
+          }
+        },
         "expected": "TextEncoder/operation/encode/9b3d7f642e7d75b0685616ea"
       },
       "id": "TextEncoder/operation/encode/9b3d7f642e7d75b0685616ea",
       "interface": "TextEncoder",
       "kind": "operation",
       "name": "TextEncoder.encode",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "encoding.idl",
         "line": 42
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -31991,20 +32051,30 @@
       "context": "Window",
       "coverage": "UNTESTED",
       "evidence": {
-        "actual": null,
-        "bindingSource": null,
+        "actual": "TextEncoder",
+        "bindingSource": {
+          "end": {
+            "column": 106,
+            "line": 243
+          },
+          "file": "src/core/webapi/encoding/TextEncoder.zig",
+          "start": {
+            "column": 9,
+            "line": 243
+          }
+        },
         "expected": "TextEncoder/operation/encodeInto/1a4b8630944acbf5a0e8cc7d"
       },
       "id": "TextEncoder/operation/encodeInto/1a4b8630944acbf5a0e8cc7d",
       "interface": "TextEncoder",
       "kind": "operation",
       "name": "TextEncoder.encodeInto",
-      "presence": false,
+      "presence": true,
       "source": {
         "file": "encoding.idl",
         "line": 43
       },
-      "status": "MISSING"
+      "status": "IMPLEMENTED_UNVERIFIED"
     },
     {
       "behavior": "UNKNOWN",
@@ -33915,12 +33985,12 @@
         "actual": {
           "end": {
             "column": 2,
-            "line": 92
+            "line": 129
           },
           "file": "src/core/dom/DocumentType.zig",
           "start": {
             "column": 11,
-            "line": 78
+            "line": 112
           }
         },
         "expected": "webref/interface/DocumentType"
@@ -37768,14 +37838,14 @@
       "status": "IMPLEMENTED_UNVERIFIED"
     }
   ],
-  "generatedAt": "2026-12-18T08:57:29.214Z",
+  "generatedAt": "2026-12-18T09:38:01.060Z",
   "metadata": {
     "actualSource": "koko",
     "context": "Window",
     "expectedSource": "webref",
     "idlContentHash": "sha256:f52a1aacf8e35db6b4f8de57a1398cf7613527a6c1846dc9628213d64b09b172",
     "inventorySchema": 5,
-    "kokoCommit": "21e33ab4a6d0d738c3fc6c4e70f25f190164d078",
+    "kokoCommit": "b4c04572ea7dcd1b5f3ae2467c5d1f14a2204621",
     "kokoDirty": false,
     "lockMatches": true,
     "profile": "spa-core",
@@ -37787,78 +37857,78 @@
       "selectedDefinitions": 80,
       "selectedMembers": 1124
     },
+    "runtimeVerified": true,
+    "scope": "source-inventory-plus-local-runtime-evidence",
+    "upstreamDirty": false,
+    "upstreamRevision": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
+    "upstreamTreeHash": "git-tree-sha1:8c6e2999f447b521d76e501744df82741761393f",
     "runtimeEvidence": {
       "artifact": "compatibility/reports/spa-core/runtime-evidence.json",
       "cases": 18,
       "engine": "koko-cdp",
       "passing": 18
-    },
-    "runtimeVerified": true,
-    "scope": "source-inventory-plus-local-runtime-evidence",
-    "upstreamDirty": false,
-    "upstreamRevision": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
-    "upstreamTreeHash": "git-tree-sha1:8c6e2999f447b521d76e501744df82741761393f"
+    }
   },
   "metrics": {
     "api": {
-      "behaviorVerified": 17,
-      "bindingCorrect": 0,
-      "byStatus": {
-        "IMPLEMENTED_UNVERIFIED": 1125,
-        "IMPLEMENTED_VERIFIED": 17,
-        "MISSING": 61,
-        "PARTIAL": 1
-      },
-      "comparable": 1204,
-      "coverageTested": 17,
       "expected": 1204,
+      "comparable": 1204,
       "notApplicable": 0,
-      "presence": 1143
+      "byStatus": {
+        "IMPLEMENTED_UNVERIFIED": 1132,
+        "IMPLEMENTED_VERIFIED": 17,
+        "PARTIAL": 1,
+        "MISSING": 54
+      },
+      "presence": 1150,
+      "bindingCorrect": 17,
+      "behaviorVerified": 17,
+      "coverageTested": 17
     },
     "categories": {
-      "CSSOM": {
-        "byStatus": {
-          "IMPLEMENTED_UNVERIFIED": 6
-        },
-        "total": 6
-      },
       "DOM": {
+        "total": 381,
         "byStatus": {
-          "IMPLEMENTED_UNVERIFIED": 366,
+          "IMPLEMENTED_UNVERIFIED": 369,
           "IMPLEMENTED_VERIFIED": 8,
-          "MISSING": 6,
-          "PARTIAL": 1
-        },
-        "total": 381
+          "PARTIAL": 1,
+          "MISSING": 3
+        }
+      },
+      "OTHER": {
+        "total": 666,
+        "byStatus": {
+          "IMPLEMENTED_UNVERIFIED": 609,
+          "IMPLEMENTED_VERIFIED": 6,
+          "MISSING": 51
+        }
       },
       "EVENTS": {
+        "total": 61,
         "byStatus": {
           "IMPLEMENTED_UNVERIFIED": 60,
           "IMPLEMENTED_VERIFIED": 1
-        },
-        "total": 61
+        }
       },
       "FETCH": {
+        "total": 55,
         "byStatus": {
           "IMPLEMENTED_UNVERIFIED": 54,
           "IMPLEMENTED_VERIFIED": 1
-        },
-        "total": 55
+        }
       },
-      "OTHER": {
+      "CSSOM": {
+        "total": 6,
         "byStatus": {
-          "IMPLEMENTED_UNVERIFIED": 605,
-          "IMPLEMENTED_VERIFIED": 6,
-          "MISSING": 55
-        },
-        "total": 666
+          "IMPLEMENTED_UNVERIFIED": 6
+        }
       },
       "STREAMS": {
+        "total": 35,
         "byStatus": {
-          "IMPLEMENTED_UNVERIFIED": 34,
-          "IMPLEMENTED_VERIFIED": 1
-        },
-        "total": 35
+          "IMPLEMENTED_VERIFIED": 1,
+          "IMPLEMENTED_UNVERIFIED": 34
+        }
       }
     },
     "tests": {
@@ -38736,69 +38806,6 @@
         "IMPLEMENTED_UNVERIFIED": 59
       },
       "title": "Improve Document compatibility"
-    },
-    {
-      "acceptanceCriteria": [
-        "Run the relevant WebIDL and deterministic behavior tests",
-        "Preserve the WebIDL exception and receiver semantics",
-        "Add a regression fixture without third-party network"
-      ],
-      "apiIds": [
-        "DocumentType/attribute/name/369655be3a28402ad5f03890",
-        "DocumentType/attribute/publicId/213d844027c4d8177d0878e5",
-        "DocumentType/attribute/systemId/3c7a07c12865d381dd147d9b",
-        "DocumentType/operation/after/480e32620e8626f443ef826d",
-        "DocumentType/operation/before/08b60505efebbb67b22fe1b0",
-        "DocumentType/operation/remove/acfe40280a28e57c00f51461",
-        "DocumentType/operation/replaceWith/2eb7410a5fb1c2f742a4a48e",
-        "webref/interface/DocumentType"
-      ],
-      "category": "DOM",
-      "dependencies": [],
-      "id": "compat/DocumentType",
-      "interface": "DocumentType",
-      "priority": "P2",
-      "priorityBasis": "spa-policy-v1",
-      "sources": [
-        {
-          "file": "dom.idl",
-          "line": 336
-        },
-        {
-          "file": "dom.idl",
-          "line": 337
-        },
-        {
-          "file": "dom.idl",
-          "line": 338
-        },
-        {
-          "file": "dom.idl",
-          "line": 146
-        },
-        {
-          "file": "dom.idl",
-          "line": 145
-        },
-        {
-          "file": "dom.idl",
-          "line": 148
-        },
-        {
-          "file": "dom.idl",
-          "line": 147
-        },
-        {
-          "file": "dom.idl",
-          "line": 335
-        }
-      ],
-      "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-      "statusCounts": {
-        "IMPLEMENTED_UNVERIFIED": 5,
-        "MISSING": 3
-      },
-      "title": "Improve DocumentType compatibility"
     },
     {
       "acceptanceCriteria": [
@@ -42570,54 +42577,6 @@
         "Add a regression fixture without third-party network"
       ],
       "apiIds": [
-        "TextEncoder/attribute/encoding/d1e4110c52242e84a936d5ba",
-        "TextEncoder/constructor/constructor/c673147d718f8052da3d52a5",
-        "TextEncoder/operation/encode/9b3d7f642e7d75b0685616ea",
-        "TextEncoder/operation/encodeInto/1a4b8630944acbf5a0e8cc7d",
-        "webref/interface/TextEncoder"
-      ],
-      "category": "OTHER",
-      "dependencies": [],
-      "id": "compat/TextEncoder",
-      "interface": "TextEncoder",
-      "priority": "P2",
-      "priorityBasis": "spa-policy-v1",
-      "sources": [
-        {
-          "file": "encoding.idl",
-          "line": 30
-        },
-        {
-          "file": "encoding.idl",
-          "line": 40
-        },
-        {
-          "file": "encoding.idl",
-          "line": 42
-        },
-        {
-          "file": "encoding.idl",
-          "line": 43
-        },
-        {
-          "file": "encoding.idl",
-          "line": 39
-        }
-      ],
-      "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-      "statusCounts": {
-        "IMPLEMENTED_UNVERIFIED": 1,
-        "MISSING": 4
-      },
-      "title": "Improve TextEncoder compatibility"
-    },
-    {
-      "acceptanceCriteria": [
-        "Run the relevant WebIDL and deterministic behavior tests",
-        "Preserve the WebIDL exception and receiver semantics",
-        "Add a regression fixture without third-party network"
-      ],
-      "apiIds": [
         "TransformStream/attribute/readable/54969fa8e6f1ce896536efe6",
         "TransformStream/attribute/writable/4f9a455f8dc227a3ca399d7e",
         "TransformStream/constructor/constructor/77bb9f89c41b49b83d79c4c4",
@@ -43554,6 +43513,68 @@
         "IMPLEMENTED_UNVERIFIED": 13
       },
       "title": "Improve DocumentFragment compatibility"
+    },
+    {
+      "acceptanceCriteria": [
+        "Run the relevant WebIDL and deterministic behavior tests",
+        "Preserve the WebIDL exception and receiver semantics",
+        "Add a regression fixture without third-party network"
+      ],
+      "apiIds": [
+        "DocumentType/attribute/name/369655be3a28402ad5f03890",
+        "DocumentType/attribute/publicId/213d844027c4d8177d0878e5",
+        "DocumentType/attribute/systemId/3c7a07c12865d381dd147d9b",
+        "DocumentType/operation/after/480e32620e8626f443ef826d",
+        "DocumentType/operation/before/08b60505efebbb67b22fe1b0",
+        "DocumentType/operation/remove/acfe40280a28e57c00f51461",
+        "DocumentType/operation/replaceWith/2eb7410a5fb1c2f742a4a48e",
+        "webref/interface/DocumentType"
+      ],
+      "category": "DOM",
+      "dependencies": [],
+      "id": "compat/DocumentType",
+      "interface": "DocumentType",
+      "priority": "P3",
+      "priorityBasis": "spa-policy-v1",
+      "sources": [
+        {
+          "file": "dom.idl",
+          "line": 336
+        },
+        {
+          "file": "dom.idl",
+          "line": 337
+        },
+        {
+          "file": "dom.idl",
+          "line": 338
+        },
+        {
+          "file": "dom.idl",
+          "line": 146
+        },
+        {
+          "file": "dom.idl",
+          "line": 145
+        },
+        {
+          "file": "dom.idl",
+          "line": 148
+        },
+        {
+          "file": "dom.idl",
+          "line": 147
+        },
+        {
+          "file": "dom.idl",
+          "line": 335
+        }
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "statusCounts": {
+        "IMPLEMENTED_UNVERIFIED": 8
+      },
+      "title": "Improve DocumentType compatibility"
     },
     {
       "acceptanceCriteria": [
@@ -45484,6 +45505,53 @@
         "IMPLEMENTED_UNVERIFIED": 6
       },
       "title": "Improve TextDecoder compatibility"
+    },
+    {
+      "acceptanceCriteria": [
+        "Run the relevant WebIDL and deterministic behavior tests",
+        "Preserve the WebIDL exception and receiver semantics",
+        "Add a regression fixture without third-party network"
+      ],
+      "apiIds": [
+        "TextEncoder/attribute/encoding/d1e4110c52242e84a936d5ba",
+        "TextEncoder/constructor/constructor/c673147d718f8052da3d52a5",
+        "TextEncoder/operation/encode/9b3d7f642e7d75b0685616ea",
+        "TextEncoder/operation/encodeInto/1a4b8630944acbf5a0e8cc7d",
+        "webref/interface/TextEncoder"
+      ],
+      "category": "OTHER",
+      "dependencies": [],
+      "id": "compat/TextEncoder",
+      "interface": "TextEncoder",
+      "priority": "P3",
+      "priorityBasis": "spa-policy-v1",
+      "sources": [
+        {
+          "file": "encoding.idl",
+          "line": 30
+        },
+        {
+          "file": "encoding.idl",
+          "line": 40
+        },
+        {
+          "file": "encoding.idl",
+          "line": 42
+        },
+        {
+          "file": "encoding.idl",
+          "line": 43
+        },
+        {
+          "file": "encoding.idl",
+          "line": 39
+        }
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "statusCounts": {
+        "IMPLEMENTED_UNVERIFIED": 5
+      },
+      "title": "Improve TextEncoder compatibility"
     },
     {
       "acceptanceCriteria": [
