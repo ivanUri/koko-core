@@ -146,11 +146,28 @@ WebRef IDL (immutable pin)
   (123 skipped), `zig build webidl-check` passed, `zig build
   webidl-bindings-check` passed, architecture audit reported 0 new violations,
   `bindings:check` passed, and `compatibility:test` passed 73/73.
-- This batch does **not** register generated bindings in `ApiRegistry` or wire
-  a generated constructor/method callback through a live JavaScript invocation.
-  The next runtime batch must resolve constructor/current-`this` context,
-  enforce brands from generated dispatch, map V8 exceptions through Caller and
-  add a real JS regression fixture before claiming end-to-end conformance.
+
+### 4.9 Generated binding through Core V8 (2026-12-18)
+
+- Core commit `f58ba1cd`: registers the bounded `KokoIdlSmoke` surface last in
+  `ApiRegistry`, preserving all pre-existing class IDs and snapshot order.
+- `src/core/webapi/KokoIdlSmoke.zig` uses the generated `make_init`,
+  `make_add`, `make_name` and `make_enabled` wrappers from the pinned IDL
+  module. Raw V8 callbacks still enter through `Caller`; `WebIDLAdapter`
+  supplies borrowed value handles and Core conversions; native state is mapped
+  through `TaggedOpaque` and the brand helper runs before native dispatch.
+- The fixture
+  `src/browser/tests/regression/koko_idl_generated_binding.html` executes a
+  real `new KokoIdlSmoke("generated")`, `add(20, 22)`, DOMString getter,
+  boolean getter/setter, prototype descriptor check and primitive-receiver
+  TypeError check.
+- Verified locally: `zig build test` 952/952 passed (124 skipped), generated
+  binding gate passed, architecture audit has 0 unresolved registration
+  sources, `bindings:check` passed and `compatibility:test` passed 73/73.
+- This is an executable registration pilot, not a mass migration. Production
+  Web API rollout still needs generated metadata for real interfaces,
+  constructor/native ownership policies, broader conversion coverage and WPT
+  behavior/idlharness evidence.
 
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification
 
@@ -193,7 +210,8 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 - [x] P2: Callback function conversion pilot (code only).
 - [ ] P2: Callback interfaces/Promise, realm/lifetime ownership, reentrancy.
 - [x] P2: Core build integration gate và engine-neutral V8 adapter pilot (code/build verified).
-- [ ] P2: Generated binding registration and live JavaScript invocation through `ApiRegistry`/V8; constructor context and generated brand dispatch remain blockers.
+- [x] P2: Generated binding registration and live JavaScript invocation pilot through `ApiRegistry`/V8; constructor context and generated brand dispatch are covered for the smoke interface.
+- [ ] P2: Roll generated registration from the smoke interface into production Web API surfaces with ownership, conversion and WPT evidence.
 - [x] P2: pinned Window WPT CDP adapter and smoke manifest (code only).
 - [ ] P2: execute upstream WPT idlharness và behavioral suites chạy local, pin nguồn; phân biệt presence, descriptor conformance và behavior.
 - [ ] P2: ByteString end-to-end ở Fetch Headers, sau khi audit byte representation.
