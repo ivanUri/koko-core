@@ -7,7 +7,7 @@
     "expectedSource": "webref",
     "idlContentHash": "sha256:f52a1aacf8e35db6b4f8de57a1398cf7613527a6c1846dc9628213d64b09b172",
     "inventorySchema": 5,
-    "kokoCommit": "572a04bfaec418e8d6362be3699009bbbf6fa7f3",
+    "kokoCommit": "087c0aec755516973042c7e2ae75a8f19983c7d8",
     "kokoDirty": false,
     "lockMatches": true,
     "profile": "spa-core",
@@ -26,7 +26,7 @@
     "upstreamTreeHash": "git-tree-sha1:8c6e2999f447b521d76e501744df82741761393f",
     "runtimeEvidence": {
       "engine": "koko-cdp",
-      "artifact": "coverage-results/koko-runtime-spa-core.json",
+      "artifact": "compatibility/reports/spa-core/runtime-evidence.json",
       "cases": 18,
       "passing": 18
     }

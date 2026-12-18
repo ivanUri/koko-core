@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-runtime-behavior",
+  "engine": "koko-cdp",
+  "coreCommit": "087c0aec755516973042c7e2ae75a8f19983c7d8",
+  "command": "node compatibility/introspection/collect.mjs --engines koko-cdp --globals Document,FormData,Headers,NodeList,ReadableStream,URLSearchParams --koko-bin zig-out/bin/koko --timeout 60000 --inventory compatibility/reports/spa-core/webidl.json --output compatibility/reports/spa-core/runtime-evidence.json",
+  "cases": 18,
+  "passing": 18,
+  "results": [
+    { "owner": "Document", "name": "body", "kind": "attribute", "caseId": "document-fixture/body", "status": "PASS" },
+    { "owner": "Document", "name": "head", "kind": "attribute", "caseId": "document-fixture/head", "status": "PASS" },
+    { "owner": "Document", "name": "forms", "kind": "attribute", "caseId": "document-fixture/forms", "status": "PASS" },
+    { "owner": "Document", "name": "images", "kind": "attribute", "caseId": "document-fixture/images", "status": "PASS" },
+    { "owner": "Document", "name": "links", "kind": "attribute", "caseId": "document-fixture/links", "status": "PASS" },
+    { "owner": "Document", "name": "scripts", "kind": "attribute", "caseId": "document-fixture/scripts", "status": "PASS" },
+    { "owner": "Document", "name": "location", "kind": "attribute", "caseId": "document-fixture/location", "status": "PASS" },
+    { "owner": "DOMStringMap", "name": "getter", "kind": "special-operation", "caseId": "local-fixture/DOMStringMap/getter", "status": "PASS" },
+    { "owner": "DOMStringMap", "name": "setter", "kind": "special-operation", "caseId": "local-fixture/DOMStringMap/setter", "status": "PASS" },
+    { "owner": "DOMStringMap", "name": "deleter", "kind": "special-operation", "caseId": "local-fixture/DOMStringMap/deleter", "status": "PASS" },
+    { "owner": "FormData", "name": "iterable", "kind": "iterable", "caseId": "local-fixture/FormData/iterable", "status": "PASS" },
+    { "owner": "Headers", "name": "iterable", "kind": "iterable", "caseId": "local-fixture/Headers/iterable", "status": "PASS" },
+    { "owner": "URLSearchParams", "name": "iterable", "kind": "iterable", "caseId": "local-fixture/URLSearchParams/iterable", "status": "PASS" },
+    { "owner": "NodeList", "name": "iterable", "kind": "iterable", "caseId": "local-fixture/NodeList/iterable", "status": "PASS" },
+    { "owner": "ReadableStream", "name": "async-iterable", "kind": "async-iterable", "caseId": "local-fixture/ReadableStream/async-iterable", "status": "PASS" },
+    { "owner": "HTMLInputElement", "name": "webkitdirectory", "kind": "attribute", "caseId": "local-fixture/HTMLInputElement/webkitdirectory", "status": "PASS" },
+    { "owner": "InputEvent", "name": "isComposing", "kind": "attribute", "caseId": "local-fixture/InputEvent/isComposing", "status": "PASS" },
+    { "owner": "HTMLInputElement", "name": "constructor", "kind": "constructor", "caseId": "local-fixture/HTMLInputElement/constructor", "status": "PASS" }
+  ]
+}
