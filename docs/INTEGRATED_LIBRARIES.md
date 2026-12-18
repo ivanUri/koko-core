@@ -32,6 +32,18 @@ const markdown = try koko.markdown_external.convert(allocator, html, .{
 defer allocator.free(markdown);
 ```
 
+The Core build also exposes a focused compiler integration gate for the
+representative WebIDL fixture:
+
+```sh
+zig build webidl-check -Doptimize=Debug
+```
+
+This gate proves that the pinned `koko-idl` executable parses and semantically
+validates a Core-owned IDL input. It is intentionally not counted as generated
+binding execution or browser/V8 conformance; those require the later migration
+and native runtime gates.
+
 MCP stdio and HTTP session dispatch both pass requests through the strict
 `koko-mcp` JSON-RPC parser. Invalid UTF-8, duplicate top-level keys, malformed
 envelopes, over-deep JSON, and oversized messages are rejected before a core

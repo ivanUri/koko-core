@@ -168,6 +168,21 @@ pub fn build(b: *Build) !void {
         break :blk mod;
     };
 
+    // The pinned standalone compiler is the canonical WebIDL front end for
+    // Core integration. Keep this as an explicit build gate until generated
+    // bindings are wired into native registration; it already proves that the
+    // package selected by build.zig.zon can compile Core's representative IDL
+    // fixture without a second parser or a runtime dependency.
+    const webidl_check_step = b.step("webidl-check", "Compile Core WebIDL fixtures with the pinned koko-idl compiler");
+    if (!engine_only) {
+        const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
+        const compiler = koko_idl.artifact("koko-idl");
+        const check_fixture = b.addRunArtifact(compiler);
+        check_fixture.addArg("check");
+        check_fixture.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
+        webidl_check_step.dependOn(&check_fixture.step);
+    }
+
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
     linkStbImageWrite(b, koko_module);
     try addCImportModules(b, koko_module, target, optimize);
@@ -202,6 +217,7 @@ pub fn build(b: *Build) !void {
 
     // Check compilation
     const check = b.step("check", "Check if koko compiles");
+    check.dependOn(webidl_check_step);
 
     const check_lib = b.addLibrary(.{
         .name = "koko_check",

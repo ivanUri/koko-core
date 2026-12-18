@@ -57,6 +57,8 @@ jobs:
         run: mkdir -p .zig-cache/tmp .koko-cache
       - name: Verify pinned V8 release
         run: node scripts/build-with-v8.mjs verify
+      - name: WebIDL compiler integration
+        run: zig build webidl-check -Doptimize=Debug
       - name: Compile check
         run: node scripts/build-with-v8.mjs check
       - name: Build executable

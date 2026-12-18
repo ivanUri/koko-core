@@ -1,0 +1,6 @@
+interface KokoIdlSmoke {
+  constructor(DOMString name);
+  readonly attribute DOMString name;
+  attribute boolean enabled;
+  long add(long left, long right);
+};

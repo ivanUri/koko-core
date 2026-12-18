@@ -39,6 +39,7 @@ const steps = [
   { name: 'Generated binding drift', cmd: [node, 'compatibility/bindings/generate.mjs', '--check'] },
   { name: 'Architecture audit (working tree)', cmd: [node, 'scripts/architecture.mjs', '--base', 'HEAD'] },
   { name: 'Format', cmd: [zig, 'fmt', '--check', 'src', 'build.zig', 'build.zig.zon'] },
+  { name: 'WebIDL compiler integration', cmd: [zig, 'build', 'webidl-check', '-Doptimize=Debug'] },
   { name: 'Verify pinned V8', cmd: v8('verify') },
   { name: 'Compile check', cmd: v8('check') },
 ];
