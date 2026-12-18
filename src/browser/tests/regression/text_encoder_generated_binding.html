@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const encoder = new TextEncoder();
+  if (encoder.encoding !== "utf-8") throw Error("encoding");
+  if (Array.from(encoder.encode("A😀")).join(",") !== "65,240,159,152,128") throw Error("encode");
+
+  const target = new Uint8Array(5);
+  const result = encoder.encodeInto("A😀", target);
+  if (result.read !== 3 || result.written !== 5 || Array.from(target).join(",") !== "65,240,159,152,128") throw Error("encodeInto");
+
+  const encodingDescriptor = Object.getOwnPropertyDescriptor(TextEncoder.prototype, "encoding");
+  if (!encodingDescriptor?.get || encodingDescriptor.set !== undefined) throw Error("encoding descriptor");
+  const encodeDescriptor = Object.getOwnPropertyDescriptor(TextEncoder.prototype, "encode");
+  if (typeof encodeDescriptor?.value !== "function" || encodeDescriptor.value.length !== 1) throw Error("encode descriptor");
+
+  let rejected = false;
+  try { TextEncoder.prototype.encode.call({}); } catch (error) { rejected = error instanceof TypeError; }
+  if (!rejected) throw Error("brand check");
+  document.body.id = "pass";
+} catch (error) { document.body.textContent = String(error); document.body.id = "fail"; }
+</script>

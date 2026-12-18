@@ -712,6 +712,7 @@ pub fn handleWebIDLBindingError(local: *const Local, err: anyerror, info: Functi
         error.RangeError => error.RangeError,
         error.OutOfMemory => error.OutOfMemory,
         error.Exception => error.Exception,
+        error.JsException => error.JsException,
         error.InvalidBinding, error.Unsupported => error.InvalidArgument,
         else => error.Exception,
     };

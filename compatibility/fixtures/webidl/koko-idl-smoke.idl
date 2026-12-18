@@ -4,3 +4,18 @@ interface KokoIdlSmoke {
   attribute boolean enabled;
   long add(long left, long right);
 };
+
+// Production migration pilot. This mirrors the pinned Encoding Standard
+// surface while keeping the dictionary result opaque to the first executable
+// ABI slice; Core still creates and returns the real JS result object.
+dictionary TextEncoderEncodeIntoResult {
+  unsigned long long read;
+  unsigned long long written;
+};
+
+interface TextEncoder {
+  constructor();
+  readonly attribute DOMString encoding;
+  Uint8Array encode(optional USVString input = "");
+  TextEncoderEncodeIntoResult encodeInto(USVString source, Uint8Array destination);
+};

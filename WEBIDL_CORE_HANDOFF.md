@@ -169,6 +169,27 @@ WebRef IDL (immutable pin)
   constructor/native ownership policies, broader conversion coverage and WPT
   behavior/idlharness evidence.
 
+### 4.10 Generated TextEncoder production-surface pilot (2026-12-18)
+
+- Core pins `koko-idl` commit `f7e4e757`; the generated fixture now includes
+  the real Encoding Standard `TextEncoder` surface: constructor, readonly
+  `encoding`, `encode(optional USVString)` and `encodeInto(USVString,
+  Uint8Array)` with an opaque object-valued result dictionary.
+- `src/core/webapi/encoding/TextEncoder.zig` keeps the existing native helpers
+  but routes the registered V8 constructor, methods and accessor through the
+  generated wrappers. The adapter now supports `USVString`, `Uint8Array`,
+  borrowed source values for default handling, and pending JS exception
+  preservation.
+- `src/browser/tests/regression/text_encoder_generated_binding.html` verifies
+  UTF-8 bytes, UTF-16 read counts, descriptor arity, and invalid-receiver
+  TypeError. The existing string-conversion regression also passes, including
+  `encode(undefined)`, Symbol TypeError and user `toString()` exception
+  identity.
+- This is a bounded production-surface pilot. Dictionary member generation,
+  broad BufferSource coverage, ownership/lifetime policy and upstream WPT
+  idlharness evidence remain open before rolling the pattern across API
+  groups.
+
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification
 
 Chạy local trên môi trường Zig/V8 đúng phiên bản của checkout. Đọc AGENTS.md, .zigversion, build.zig và package.json trước khi chọn command.
@@ -211,6 +232,7 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 - [ ] P2: Callback interfaces/Promise, realm/lifetime ownership, reentrancy.
 - [x] P2: Core build integration gate và engine-neutral V8 adapter pilot (code/build verified).
 - [x] P2: Generated binding registration and live JavaScript invocation pilot through `ApiRegistry`/V8; constructor context and generated brand dispatch are covered for the smoke interface.
+- [x] P2: bounded production-surface pilot for `TextEncoder`; generated constructor, `USVString`/`Uint8Array` conversion, default handling and JS exception identity are covered through V8.
 - [ ] P2: Roll generated registration from the smoke interface into production Web API surfaces with ownership, conversion and WPT evidence.
 - [x] P2: pinned Window WPT CDP adapter and smoke manifest (code only).
 - [ ] P2: execute upstream WPT idlharness và behavioral suites chạy local, pin nguồn; phân biệt presence, descriptor conformance và behavior.

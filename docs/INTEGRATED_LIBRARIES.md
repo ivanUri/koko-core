@@ -46,9 +46,11 @@ the executable binding ABI, including boolean attributes, and compiles the
 generated module into the Core build graph. The runtime smoke is covered by the
 native suite in `src/browser/tests/regression/koko_idl_generated_binding.html`:
 the generated constructor, method, boolean accessor, borrowed handle mapping,
-brand rejection and Core exception path execute through V8. This is a bounded
-pilot surface, not a claim that the existing Web API inventory has migrated to
-generated registration.
+brand rejection and Core exception path execute through V8. The same gate now
+also drives the production `TextEncoder` registration pilot, covering
+`USVString`, `Uint8Array`, optional-default handling and pending JS exception
+identity. These are bounded pilots, not a claim that the existing Web API
+inventory has migrated to generated registration.
 
 MCP stdio and HTTP session dispatch both pass requests through the strict
 `koko-mcp` JSON-RPC parser. Invalid UTF-8, duplicate top-level keys, malformed

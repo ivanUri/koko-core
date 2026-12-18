@@ -41,11 +41,22 @@ pub fn fromBindingValue(self: *const Adapter, value: idl.binding.Value) js.Value
 /// than accepting every object-shaped receiver.
 pub fn requireBrand(self: *const Adapter, comptime T: type, value: idl.binding.Value) idl.binding.Error!void {
     const receiver = self.fromBindingValue(value);
-    if (!receiver.isBranded(T)) return error.TypeError;
+    if (receiver.isBranded(T)) return;
+    if (@hasDecl(js.bridge.Struct(T).JsApi.Meta, "empty_with_no_proto") and
+        receiver.isInstanceOf(js.bridge.Struct(T).JsApi.Meta.name)) return;
+    return error.TypeError;
 }
 
 fn fromUserdata(userdata: *anyopaque) *Adapter {
     return @ptrCast(@alignCast(userdata));
+}
+
+fn conversionFailure(err: anyerror) idl.binding.Error {
+    return switch (err) {
+        error.TypeError => error.TypeError,
+        error.JsException => error.JsException,
+        else => error.Exception,
+    };
 }
 
 fn typeOf(userdata: *anyopaque, value: idl.binding.Value) idl.binding.Error!idl.binding.ValueKind {
@@ -65,11 +76,16 @@ fn convert(userdata: *anyopaque, value: idl.binding.Value, kind: idl.binding.Con
     const self = fromUserdata(userdata);
     const js_value = self.fromBindingValue(value);
     return switch (kind) {
-        .boolean => .{ .kind = .boolean, .value = .{ .boolean = js_value.toBool() } },
-        .long => .{ .kind = .long, .value = .{ .long = js_value.toI32() catch return error.Exception } },
-        .dom_string => .{ .kind = .dom_string, .value = .{ .string = js_value.toStringSliceWithAlloc(self.local.call_arena) catch return error.Exception } },
+        .boolean => .{ .kind = .boolean, .value = .{ .boolean = js_value.toBool() }, .source = value },
+        .long => .{ .kind = .long, .value = .{ .long = js_value.toI32() catch |err| return conversionFailure(err) }, .source = value },
+        .dom_string => .{ .kind = .dom_string, .value = .{ .string = js_value.toStringSliceWithAlloc(self.local.call_arena) catch |err| return conversionFailure(err) }, .source = value },
+        .usv_string => .{ .kind = .usv_string, .value = .{ .string = js.WebIDLString.usvString(js_value) catch |err| return conversionFailure(err) }, .source = value },
         .object => if (js_value.isObject())
-            .{ .kind = .object, .value = .{ .object = value } }
+            .{ .kind = .object, .value = .{ .object = value }, .source = value }
+        else
+            error.TypeError,
+        .typed_array_u8 => if (js_value.isUint8Array())
+            .{ .kind = .typed_array_u8, .value = .{ .object = value }, .source = value }
         else
             error.TypeError,
         .void => error.InvalidBinding,
