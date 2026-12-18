@@ -174,6 +174,7 @@ pub fn build(b: *Build) !void {
     // independent artifact. Runtime registration remains deliberately
     // separate so this step cannot perturb the canonical ApiRegistry order.
     const webidl_check_step = b.step("webidl-check", "Compile Core WebIDL fixtures with the pinned koko-idl compiler");
+    const webidl_bindings_check_step = b.step("webidl-bindings-check", "Generate and compile Core executable WebIDL bindings");
     if (!engine_only) {
         const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
         const compiler = koko_idl.artifact("koko-idl");
@@ -183,19 +184,23 @@ pub fn build(b: *Build) !void {
         webidl_check_step.dependOn(&check_fixture.step);
 
         const generate_bindings = b.addRunArtifact(compiler);
-        generate_bindings.addArg("generate");
+        generate_bindings.addArg("generate-bindings");
+        generate_bindings.addArg("--runtime-import");
+        generate_bindings.addArg("koko_idl");
         generate_bindings.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
-        const generated_bindings = generate_bindings.addOutputFileArg("koko-idl-smoke.generated.zig");
+        const generated_bindings = generate_bindings.addOutputFileArg("koko-idl-smoke.bindings.zig");
         const generated_module = b.createModule(.{
             .root_source_file = generated_bindings,
             .target = target,
             .optimize = optimize,
+            .imports = &.{.{ .name = "koko_idl", .module = koko_idl.module("koko_idl") }},
         });
+        koko_module.addImport("koko_idl_generated", generated_module);
         const generated_check = b.addLibrary(.{
-            .name = "koko-idl-generated-check",
+            .name = "koko-idl-generated-binding-check",
             .root_module = generated_module,
         });
-        webidl_check_step.dependOn(&generated_check.step);
+        webidl_bindings_check_step.dependOn(&generated_check.step);
     }
 
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
@@ -233,6 +238,7 @@ pub fn build(b: *Build) !void {
     // Check compilation
     const check = b.step("check", "Check if koko compiles");
     check.dependOn(webidl_check_step);
+    check.dependOn(webidl_bindings_check_step);
 
     const check_lib = b.addLibrary(.{
         .name = "koko_check",

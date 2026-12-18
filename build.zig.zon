@@ -49,8 +49,8 @@
             .hash = "N-V-__8AAEcJWAB9yCJ77nhUrvgBRXgNiSncojVvnrocR6BC",
         },
         .koko_idl = .{
-            .url = "git+https://github.com/ivanUri/koko-idl#751305e96c69d9459f665bde84911c3be4598916",
-            .hash = "koko_idl-0.1.0-En5AssvVGAAm4-OQUwvdCtjMxY6BtE38VOwtDKKuIDYR",
+            .url = "git+https://github.com/ivanUri/koko-idl#1a238faf5827dce34d6dbd7dffa839b1c3ff459f",
+            .hash = "koko_idl-0.1.0-En5AspfYGACxE2STKC5ipd7KqubUTjt_e2nJVpsLFV4o",
         },
         .koko_markdown = .{
             .url = "https://github.com/ivanUri/koko-markdown/archive/0f7d2eb55815992ff482cd9743bf7cffa8011f8e.tar.gz",

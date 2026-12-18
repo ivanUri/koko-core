@@ -37,13 +37,15 @@ the representative WebIDL fixture:
 
 ```sh
 zig build webidl-check -Doptimize=Debug
+zig build webidl-bindings-check -Doptimize=Debug
 ```
 
-This gate proves that the pinned `koko-idl` executable parses and semantically
-validates a Core-owned IDL input, generates the native declaration surface, and
-compiles that generated Zig artifact. It is intentionally not counted as
-generated binding registration or browser/V8 conformance; those require the
-later migration and native runtime gates.
+The first gate proves that the pinned `koko-idl` executable parses and
+semantically validates a Core-owned IDL input. The second separately generates
+the executable binding ABI, including boolean attributes, and compiles the
+generated module into the Core build graph. These gates are intentionally not
+counted as JavaScript registration or browser/V8 conformance; those require the
+later adapter and native runtime gates.
 
 MCP stdio and HTTP session dispatch both pass requests through the strict
 `koko-mcp` JSON-RPC parser. Invalid UTF-8, duplicate top-level keys, malformed

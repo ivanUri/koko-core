@@ -59,6 +59,8 @@ jobs:
         run: node scripts/build-with-v8.mjs verify
       - name: WebIDL compiler integration
         run: zig build webidl-check -Doptimize=Debug
+      - name: Generated WebIDL binding integration
+        run: zig build webidl-bindings-check -Doptimize=Debug
       - name: Compile check
         run: node scripts/build-with-v8.mjs check
       - name: Build executable
