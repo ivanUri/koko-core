@@ -171,7 +171,8 @@ WebRef IDL (immutable pin)
 
 ### 4.10 Generated TextEncoder production-surface pilot (2026-12-18)
 
-- Core pins `koko-idl` commit `f7e4e757`; the generated fixture now includes
+- Core commit `e800ed83` pins `koko-idl` commit `f7e4e757`; the generated
+  fixture now includes
   the real Encoding Standard `TextEncoder` surface: constructor, readonly
   `encoding`, `encode(optional USVString)` and `encodeInto(USVString,
   Uint8Array)` with an opaque object-valued result dictionary.
@@ -184,7 +185,7 @@ WebRef IDL (immutable pin)
   UTF-8 bytes, UTF-16 read counts, descriptor arity, and invalid-receiver
   TypeError. The existing string-conversion regression also passes, including
   `encode(undefined)`, Symbol TypeError and user `toString()` exception
-  identity.
+  identity. The full Core suite passes at `953/953` with `124` tests skipped.
 - This is a bounded production-surface pilot. Dictionary member generation,
   broad BufferSource coverage, ownership/lifetime policy and upstream WPT
   idlharness evidence remain open before rolling the pattern across API
