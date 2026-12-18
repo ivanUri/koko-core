@@ -465,6 +465,7 @@ fn checkIntersection(self: *IntersectionObserver, target: *Element, frame: *Fram
             ._target = target,
             ._time = frame.window._performance.now(),
             ._is_intersecting = data.is_intersecting,
+            ._is_visible = data.is_intersecting,
             ._root_bounds = try frame._factory.create(data.root_bounds),
             ._intersection_rect = try frame._factory.create(data.intersection_rect),
             ._bounding_client_rect = try frame._factory.create(data.bounding_client_rect),
@@ -549,6 +550,7 @@ pub const IntersectionObserverEntry = struct {
     _root_bounds: *DOMRect,
     _intersection_ratio: f64,
     _is_intersecting: bool,
+    _is_visible: bool,
 
     pub fn deinit(self: *IntersectionObserverEntry, page: *Page) void {
         page.releaseArena(self._arena);
@@ -590,6 +592,10 @@ pub const IntersectionObserverEntry = struct {
         return self._is_intersecting;
     }
 
+    pub fn getIsVisible(self: *const IntersectionObserverEntry) bool {
+        return self._is_visible;
+    }
+
     pub const JsApi = struct {
         pub const bridge = js.Bridge(IntersectionObserverEntry);
 
@@ -606,6 +612,7 @@ pub const IntersectionObserverEntry = struct {
         pub const rootBounds = bridge.accessor(IntersectionObserverEntry.getRootBounds, null, .{});
         pub const intersectionRatio = bridge.accessor(IntersectionObserverEntry.getIntersectionRatio, null, .{});
         pub const isIntersecting = bridge.accessor(IntersectionObserverEntry.getIsIntersecting, null, .{});
+        pub const isVisible = bridge.accessor(IntersectionObserverEntry.getIsVisible, null, .{});
     };
 };
 

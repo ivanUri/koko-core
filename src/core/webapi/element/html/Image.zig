@@ -677,6 +677,7 @@ pub fn getY(self: *Image, frame: *Frame) !i32 {
 }
 
 pub const JsApi = struct {
+    pub const controls = bridge.accessor(AttributeReflection.Boolean(Image, "controls").get, AttributeReflection.Boolean(Image, "controls").set, .{});
     pub const longDesc = bridge.accessor(AttributeReflection.Url(Image, "longdesc").get, AttributeReflection.Url(Image, "longdesc").set, .{});
     pub const lowsrc = bridge.accessor(AttributeReflection.Url(Image, "lowsrc").get, AttributeReflection.Url(Image, "lowsrc").set, .{});
     pub const x = bridge.accessor(Image.getX, null, .{});

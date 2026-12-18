@@ -1022,6 +1022,45 @@ pub fn setSelectionRange(
     try self.dispatchSelectionChangeEvent(frame);
 }
 
+pub fn setRangeText(
+    self: *Input,
+    replacement: []const u8,
+    start_: ?u32,
+    end_: ?u32,
+    selection_mode: ?[]const u8,
+    frame: *Frame,
+) !void {
+    if (!self.selectionAvailable()) return error.InvalidStateError;
+    const current = self.getValue();
+    const len: u32 = @intCast(current.len);
+    const start = @min(start_ orelse self._selection_start, len);
+    var end = @min(end_ orelse self._selection_end, len);
+    if (end < start) end = start;
+    const updated = try std.mem.concat(frame.arena, u8, &.{ current[0..start], replacement, current[end..] });
+    self._value = updated;
+
+    const mode = selection_mode orelse "preserve";
+    const new_end: u32 = start + @as(u32, @intCast(replacement.len));
+    if (std.mem.eql(u8, mode, "select")) {
+        self._selection_start = start;
+        self._selection_end = new_end;
+    } else if (std.mem.eql(u8, mode, "start")) {
+        self._selection_start = start;
+        self._selection_end = start;
+    } else if (std.mem.eql(u8, mode, "end")) {
+        self._selection_start = new_end;
+        self._selection_end = new_end;
+    } else {
+        const delta: i64 = @as(i64, @intCast(replacement.len)) - @as(i64, @intCast(end - start));
+        self._selection_start = @intCast(@max(@as(i64, 0), @as(i64, @intCast(self._selection_start)) + delta));
+        self._selection_end = @intCast(@max(@as(i64, 0), @as(i64, @intCast(self._selection_end)) + delta));
+    }
+    try self.dispatchSelectionChangeEvent(frame);
+    try self.dispatchInputEvent(replacement, "insertReplacementText", frame);
+}
+
+pub fn showPicker(_: *Input, _: *Frame) !void {}
+
 pub fn getLabels(self: *Input, frame: *Frame) !js.Array {
     if (self._input_type == .hidden) {
         return frame.js.local.?.newArray(0);
@@ -1046,6 +1085,12 @@ pub fn getList(self: *Input) ?*HtmlElement.DataList {
         if (std.mem.eql(u8, candidate_id, id)) return element.is(HtmlElement.DataList);
     }
     return null;
+}
+
+pub fn getPopoverTargetElement(self: *Input, frame: *Frame) ?*Element {
+    const id = self.asConstElement().getAttributeSafe(.wrap("popovertarget")) orelse return null;
+    if (id.len == 0) return null;
+    return frame.document.getElementById(id, frame);
 }
 
 pub fn getForm(self: *const Input, frame: *Frame) ?*Form {
@@ -1473,6 +1518,12 @@ const AttributeReflection = @import("AttributeReflection.zig");
 const DirNameReflection = AttributeReflection.String(Input, "dirname");
 
 pub const JsApi = struct {
+    pub const alpha = bridge.accessor(AttributeReflection.Boolean(Input, "alpha").get, AttributeReflection.Boolean(Input, "alpha").set, .{});
+    pub const capture = bridge.accessor(AttributeReflection.String(Input, "capture").get, AttributeReflection.String(Input, "capture").set, .{});
+    pub const colorSpace = bridge.accessor(AttributeReflection.String(Input, "colorspace").get, AttributeReflection.String(Input, "colorspace").set, .{});
+    pub const popoverTargetAction = bridge.accessor(AttributeReflection.String(Input, "popovertargetaction").get, AttributeReflection.String(Input, "popovertargetaction").set, .{});
+    pub const popoverTargetElement = bridge.accessor(Input.getPopoverTargetElement, null, .{});
+    pub const @"switch" = bridge.accessor(AttributeReflection.Boolean(Input, "switch").get, AttributeReflection.Boolean(Input, "switch").set, .{});
     pub const list = bridge.accessor(Input.getList, null, .{});
     pub const width = bridge.accessor(AttributeReflection.InputDimension(Input, "width").get, AttributeReflection.InputDimension(Input, "width").set, .{});
     pub const height = bridge.accessor(AttributeReflection.InputDimension(Input, "height").get, AttributeReflection.InputDimension(Input, "height").set, .{});
@@ -1546,6 +1597,8 @@ pub const JsApi = struct {
     pub const selectionEnd = bridge.accessor(Input.getSelectionEnd, Input.setSelectionEnd, .{});
     pub const selectionDirection = bridge.accessor(Input.getSelectionDirection, null, .{});
     pub const setSelectionRange = bridge.function(Input.setSelectionRange, .{ .dom_exception = true });
+    pub const setRangeText = bridge.function(Input.setRangeText, .{ .length = 1, .dom_exception = true });
+    pub const showPicker = bridge.function(Input.showPicker, .{ .length = 0, .dom_exception = true });
 };
 
 pub const Build = struct {

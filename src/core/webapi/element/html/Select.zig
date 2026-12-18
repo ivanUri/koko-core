@@ -380,6 +380,8 @@ pub fn suffersValueMissing(self: *const Select) bool {
 
 const AttributeReflection = @import("AttributeReflection.zig");
 
+pub fn showPicker(_: *Select, _: *Frame) !void {}
+
 pub const JsApi = struct {
     pub const autocomplete = bridge.accessor(AttributeReflection.String(Select, "autocomplete").get, AttributeReflection.String(Select, "autocomplete").set, .{});
     pub const bridge = js.Bridge(Select);
@@ -413,6 +415,7 @@ pub const JsApi = struct {
     pub const checkValidity = bridge.function(Select.checkValidity, .{});
     pub const reportValidity = bridge.function(Select.reportValidity, .{});
     pub const setCustomValidity = bridge.function(Select.setCustomValidity, .{});
+    pub const showPicker = bridge.function(Select.showPicker, .{ .length = 0, .dom_exception = true });
 };
 
 pub const Build = struct {

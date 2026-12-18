@@ -111,6 +111,18 @@ pub fn getForm(self: *Button, frame: *Frame) ?*Form {
     return null;
 }
 
+pub fn getCommandForElement(self: *Button, frame: *Frame) ?*Element {
+    const id = self.asConstElement().getAttributeSafe(comptime .wrap("commandfor")) orelse return null;
+    if (id.len == 0) return null;
+    return frame.document.getElementById(id, frame);
+}
+
+pub fn getPopoverTargetElement(self: *Button, frame: *Frame) ?*Element {
+    const id = self.asConstElement().getAttributeSafe(.wrap("popovertarget")) orelse return null;
+    if (id.len == 0) return null;
+    return frame.document.getElementById(id, frame);
+}
+
 pub fn getLabels(self: *Button, frame: *Frame) !js.Array {
     return @import("Label.zig").getControlLabels(self.asElement(), frame);
 }
@@ -167,6 +179,10 @@ pub fn hasCustomValidity(self: *const Button) bool {
 const AttributeReflection = @import("AttributeReflection.zig");
 
 pub const JsApi = struct {
+    pub const command = bridge.accessor(AttributeReflection.String(Button, "command").get, AttributeReflection.String(Button, "command").set, .{});
+    pub const commandForElement = bridge.accessor(Button.getCommandForElement, null, .{});
+    pub const popoverTargetAction = bridge.accessor(AttributeReflection.String(Button, "popovertargetaction").get, AttributeReflection.String(Button, "popovertargetaction").set, .{});
+    pub const popoverTargetElement = bridge.accessor(Button.getPopoverTargetElement, null, .{});
     pub const formTarget = bridge.accessor(AttributeReflection.String(Button, "formtarget").get, AttributeReflection.String(Button, "formtarget").set, .{});
     pub const formNoValidate = bridge.accessor(AttributeReflection.Boolean(Button, "formnovalidate").get, AttributeReflection.Boolean(Button, "formnovalidate").set, .{});
     pub const formEnctype = bridge.accessor(AttributeReflection.FormEnctype(Button).get, AttributeReflection.FormEnctype(Button).set, .{});

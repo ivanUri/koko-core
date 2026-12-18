@@ -201,6 +201,10 @@ const HeightReflection = AttributeReflection.String(IFrame, "height");
 const LoadingReflection = AttributeReflection.Enumerated(IFrame, "loading", &.{ "lazy", "eager" }, "eager");
 
 pub const JsApi = struct {
+    pub const connectionAllowlist = bridge.accessor(AttributeReflection.String(IFrame, "connectionallowlist").get, AttributeReflection.String(IFrame, "connectionallowlist").set, .{});
+    pub const credentialless = bridge.accessor(AttributeReflection.Boolean(IFrame, "credentialless").get, AttributeReflection.Boolean(IFrame, "credentialless").set, .{});
+    pub const csp = bridge.accessor(AttributeReflection.String(IFrame, "csp").get, AttributeReflection.String(IFrame, "csp").set, .{});
+    pub const privateToken = bridge.accessor(AttributeReflection.String(IFrame, "privatetoken").get, AttributeReflection.String(IFrame, "privatetoken").set, .{});
     pub const allow = bridge.accessor(AttributeReflection.String(IFrame, "allow").get, AttributeReflection.String(IFrame, "allow").set, .{});
     pub const allowFullscreen = bridge.accessor(AttributeReflection.Boolean(IFrame, "allowfullscreen").get, AttributeReflection.Boolean(IFrame, "allowfullscreen").set, .{});
     pub const longDesc = bridge.accessor(AttributeReflection.Url(IFrame, "longdesc").get, AttributeReflection.Url(IFrame, "longdesc").set, .{});
