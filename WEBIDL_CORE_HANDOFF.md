@@ -191,6 +191,22 @@ WebRef IDL (immutable pin)
   idlharness evidence remain open before rolling the pattern across API
   groups.
 
+### 4.11 P2 inventory reduction and local runtime evidence (2026-12-18)
+
+- Core commit `087c0aec` refreshes the committed `spa-core` source inventory;
+  stale reports that predated existing bindings are gone. The report now has
+  `74 MISSING`, `0 PARTIAL` API surfaces and `17 IMPLEMENTED_VERIFIED` entries.
+- `compatibility/reports/spa-core/runtime-evidence.json` records a Koko-only
+  V8 run with `18/18` behavior cases passing, including all eight composite
+  surfaces previously marked partial. This is explicit host-integration
+  evidence, not Chromium differential conformance.
+- Core commit `572a04bf` fixes the `engine-build` dependency boundary so the
+  embedder smoke target receives `koko_idl`, generated bindings and the
+  WebSocket module. `npm run engine:build` now compiles successfully.
+- Chromium was unavailable on the authoring host; WPT/idlharness and
+  Chromium-vs-Koko differential verification remain open. The corresponding
+  IDL P2 evidence is recorded at `koko-idl` commits `8d941d7` and `3b79db9`.
+
 ## 5. Việc cần làm trước batch tiếp theo — P0 verification
 
 Chạy local trên môi trường Zig/V8 đúng phiên bản của checkout. Đọc AGENTS.md, .zigversion, build.zig và package.json trước khi chọn command.
@@ -234,6 +250,7 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 - [x] P2: Core build integration gate và engine-neutral V8 adapter pilot (code/build verified).
 - [x] P2: Generated binding registration and live JavaScript invocation pilot through `ApiRegistry`/V8; constructor context and generated brand dispatch are covered for the smoke interface.
 - [x] P2: bounded production-surface pilot for `TextEncoder`; generated constructor, `USVString`/`Uint8Array` conversion, default handling and JS exception identity are covered through V8.
+- [x] P2: refresh stale Core source inventory and record local Koko runtime evidence for the composite WebIDL surfaces.
 - [ ] P2: Roll generated registration from the smoke interface into production Web API surfaces with ownership, conversion and WPT evidence.
 - [x] P2: pinned Window WPT CDP adapter and smoke manifest (code only).
 - [ ] P2: execute upstream WPT idlharness và behavioral suites chạy local, pin nguồn; phân biệt presence, descriptor conformance và behavior.
