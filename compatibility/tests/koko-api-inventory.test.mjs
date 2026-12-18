@@ -42,6 +42,25 @@ test("scans structured JsApi declarations and preserves binding metadata", async
   assert.deepEqual(members.items.source.start, { line: 17, column: 9 });
 });
 
+test("scans generated js.bridge binding declarations", () => {
+  const source = `
+const Generated = @This();
+pub const JsApi = struct {
+  pub const Meta = struct { pub const name = "Generated"; };
+  pub const constructor = js.bridge.Constructor{ .arity = 0, .func = constructorCallback };
+  pub const value = js.bridge.Accessor{ .getter = getValue };
+  pub const encode = js.bridge.Function{ .arity = 1, .func = encodeCallback };
+};
+`;
+  const api = scanZigSource(source, "generated.zig").interfaces[0];
+  assert.equal(api.constructors[0].binding.factory, "bridge.constructor");
+  assert.deepEqual(api.constructors[0].binding.arity, { value: 0, source: "binding-option" });
+  const members = Object.fromEntries(api.members.map((member) => [member.name, member]));
+  assert.equal(members.value.binding.factory, "bridge.accessor");
+  assert.equal(members.value.binding.getter, "getValue");
+  assert.deepEqual(members.encode.binding.arity, { value: 1, source: "binding-option" });
+});
+
 test("output ordering is deterministic", () => {
   const source = `
 const Zed = @This();

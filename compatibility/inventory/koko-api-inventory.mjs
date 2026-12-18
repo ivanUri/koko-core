@@ -403,25 +403,33 @@ function parseJsApiMembers(tokens, start, close, source, comments, lineStarts, f
 }
 
 function parseBindingMember(name, tokens, declarationStart, statementEndIndex, source, comments, lineStarts, functionDefs) {
-  const call = findBindingCall(tokens, declarationStart + 1, statementEndIndex);
+  const call = findBindingCall(tokens, declarationStart + 1, statementEndIndex) ??
+    findNativeBinding(tokens, declarationStart + 1, statementEndIndex);
   if (!call) return null;
-  const args = splitArguments(tokens, call.open + 1, call.close);
-  const options = args.length ? parseOptionsArgument(tokens, args[args.length - 1], source) : {};
+  const args = call.native ? [] : splitArguments(tokens, call.open + 1, call.close);
+  const options = call.native
+    ? parseOptionFields(tokens, call.open + 1, call.close, source)
+    : (args.length ? parseOptionsArgument(tokens, args[args.length - 1], source) : {});
+  const target = call.native ? options.func ?? options.getter ?? null : (args.length ? sliceTokens(source, tokens, args[0]) : null);
   const binding = {
     factory: `bridge.${call.method}`,
-    target: args.length ? sliceTokens(source, tokens, args[0]) : null,
+    target,
     options: sortedObject(options),
   };
   if (call.method === "accessor") {
-    binding.getter = args[0] ? sliceTokens(source, tokens, args[0]) : null;
-    binding.setter = args[1] ? sliceTokens(source, tokens, args[1]) : null;
+    binding.getter = call.native ? options.getter ?? null : (args[0] ? sliceTokens(source, tokens, args[0]) : null);
+    binding.setter = call.native ? options.setter ?? null : (args[1] ? sliceTokens(source, tokens, args[1]) : null);
     binding.static = options.static === true;
     binding.deletable = options.deletable !== false;
   } else if (call.method === "constructor") {
-    binding.arity = inferArity(binding.target, functionDefs, options, true);
+    binding.arity = call.native && typeof options.arity === "number"
+      ? { value: options.arity, source: "binding-option" }
+      : inferArity(binding.target, functionDefs, options, true);
   } else if (call.method === "function") {
     binding.static = options.static === true;
-    binding.arity = inferArity(binding.target, functionDefs, options, binding.static);
+    binding.arity = call.native && typeof options.arity === "number"
+      ? { value: options.arity, source: "binding-option" }
+      : inferArity(binding.target, functionDefs, options, binding.static);
   } else if (call.method === "property" || call.method === "attribute") {
     binding.value = args[0] ? parseLiteral(tokens, args[0], source) : null;
   } else if (call.method === "indexed" || call.method === "indexedWithSetterDeleter" || call.method === "namedIndexed") {
@@ -451,6 +459,23 @@ function findBindingCall(tokens, start, end) {
     if (!BINDING_CALLS.has(method) || tokens[index + 3]?.value !== "(") continue;
     const close = matchingToken(tokens, index + 3, "(", ")");
     if (close !== -1 && close <= end) return { method, open: index + 3, close };
+  }
+  return null;
+}
+
+function findNativeBinding(tokens, start, end) {
+  const names = new Map([
+    ["Constructor", "constructor"],
+    ["Function", "function"],
+    ["Accessor", "accessor"],
+  ]);
+  for (let index = start; index < end - 4; index += 1) {
+    if (tokens[index].value !== "js" || tokens[index + 1]?.value !== "." ||
+        tokens[index + 2]?.value !== "bridge" || tokens[index + 3]?.value !== ".") continue;
+    const method = names.get(tokens[index + 4]?.value);
+    if (!method || tokens[index + 5]?.value !== "{") continue;
+    const close = matchingToken(tokens, index + 5, "{", "}");
+    if (close !== -1 && close <= end) return { method, open: index + 5, close, native: true };
   }
   return null;
 }
