@@ -16,11 +16,11 @@
 
 - Nhánh làm việc hiện tại: `main`.
 - Draft PR: https://github.com/ivanUri/koko-core/pull/15
-- Core main tại checkpoint này: `1a61c12f6177f995164ea89715ef15034223d6f0`.
+- Core main tại checkpoint này: `7cfaf6e0d9e6437745364c03dec1a9b959cfcade`.
 - Commit advanced native core: `4cfde548251660e474cea69868cb0e7bd904f80a`; WPT + threshold integration: `9dda2510d7bc3d89b550182265677a4294cecf07`. Đọc HEAD mới nhất để lấy follow-up fixes.
 - WebRef pin: `fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731`, tree `8c6e2999f447b521d76e501744df82741761393f`.
 - Dependency tooling: webidl2@24.5.0, checksum đã đối chiếu với WebRef/GoogleChrome lockfiles. webidl-conversions v8.0.0 (BSD-2-Clause) dùng làm oracle tạo expected values; không phải dependency native.
-- Chưa merge main. Chưa chạy npm ci, full Node suite, native Zig/V8 build hoặc WPT runtime suite trong phiên tác giả. Không dùng GitHub Actions thay thế cho xác minh local khi không cần.
+- Các batch trong checkpoint này đã được push lên `main`. Chưa chạy npm ci, full Node suite hoặc WPT runtime suite trong phiên tác giả; native Zig/V8 build và các regression gate được chạy local. Không dùng GitHub Actions thay thế cho xác minh local khi không cần.
 - Không cập nhật coverage baseline, không tuyên bố API verified. Đọc lại git HEAD/PR và kết quả test thực tế trước mọi sửa đổi mới.
 
 ## 3. Kiến trúc hiện có
