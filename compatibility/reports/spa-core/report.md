@@ -1,6 +1,6 @@
 # Koko Web Platform Compatibility Report
 
-Generated: 2026-12-18T09:38:01.060Z
+Generated: 2026-12-18T09:50:29.821Z
 Reference: webref
 Actual inventory: koko
 Product profile: spa-core
@@ -11,7 +11,7 @@ Source presence is not verified runtime behavior.
 | Dimension | Count |
 | --- | ---: |
 | Expected API entries | 1204 |
-| Present entries | 1150 |
+| Present entries | 1173 |
 | Comparable entries | 1204 |
 | Verified behavior | 17 |
 | Tested entries | 17 |
@@ -19,9 +19,9 @@ Source presence is not verified runtime behavior.
 
 ## API status
 
-- IMPLEMENTED_UNVERIFIED: 1132
+- IMPLEMENTED_UNVERIFIED: 1155
 - IMPLEMENTED_VERIFIED: 17
-- MISSING: 54
+- MISSING: 31
 - PARTIAL: 1
 
 ## Category status
@@ -32,13 +32,12 @@ Source presence is not verified runtime behavior.
 | DOM | 381 | 8 | 3 | 0 |
 | EVENTS | 61 | 1 | 0 | 0 |
 | FETCH | 55 | 1 | 0 | 0 |
-| OTHER | 666 | 6 | 51 | 0 |
+| OTHER | 666 | 6 | 28 | 0 |
 | STREAMS | 35 | 1 | 0 | 0 |
 
 ## Prioritized tasks
 
 - **P0** Improve Headers compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 9 API entries)
-- **P0** Improve HTMLElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 25 API entries)
 - **P0** Improve ShadowRoot compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 10 API entries)
 - **P0** Improve URLSearchParams compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 12 API entries)
 - **P1** Improve ReadableStream compatibility (IMPLEMENTED_UNVERIFIED,PARTIAL, 10 API entries)
@@ -54,6 +53,7 @@ Source presence is not verified runtime behavior.
 - **P2** Improve History compatibility (IMPLEMENTED_UNVERIFIED, 9 API entries)
 - **P2** Improve HTMLAnchorElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 29 API entries)
 - **P2** Improve HTMLButtonElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 23 API entries)
+- **P2** Improve HTMLElement compatibility (IMPLEMENTED_UNVERIFIED, 25 API entries)
 - **P2** Improve HTMLFormElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 22 API entries)
 - **P2** Improve HTMLIFrameElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 26 API entries)
 - **P2** Improve HTMLImageElement compatibility (IMPLEMENTED_UNVERIFIED,MISSING, 30 API entries)

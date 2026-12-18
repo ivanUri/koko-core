@@ -74,154 +74,6 @@
       "Add a regression fixture without third-party network"
     ],
     "apiIds": [
-      "HTMLElement/attribute/accessKey/b3dc7470b6d8dbedee6b71dd",
-      "HTMLElement/attribute/contentEditable/72f7f1dd81cfd6d7554d76cd",
-      "HTMLElement/attribute/dataset/d5b0aa3fc9c305330c9bb78b",
-      "HTMLElement/attribute/dir/ed3b43e47253f86ddc6f0844",
-      "HTMLElement/attribute/draggable/d62a3377a3c8ad711c90b97b",
-      "HTMLElement/attribute/hidden/72461cc729ad21bb17eb2936",
-      "HTMLElement/attribute/inert/4bf0dc8b47118cdb1c34e14f",
-      "HTMLElement/attribute/innerText/27f5f7671c9ab7ca8e0961ec",
-      "HTMLElement/attribute/isContentEditable/d1e83f4448208ef437ca6cbf",
-      "HTMLElement/attribute/lang/baebb28cce60738c51738f27",
-      "HTMLElement/attribute/offsetHeight/0f6677c1a771b407326a13aa",
-      "HTMLElement/attribute/offsetLeft/c831aa65e2694ce8dcf9024b",
-      "HTMLElement/attribute/offsetParent/7ae56eac75c7dbc4f79b0633",
-      "HTMLElement/attribute/offsetTop/0ffb44f63c5570e48b2ca7fa",
-      "HTMLElement/attribute/offsetWidth/dc8ff98a694f78826d1aea21",
-      "HTMLElement/attribute/outerText/78f2dbd3c4152c7f4722108d",
-      "HTMLElement/attribute/spellcheck/c524066832e4753602439da1",
-      "HTMLElement/attribute/style/609e76a8f73d53de4f472fe1",
-      "HTMLElement/attribute/tabIndex/0fdec59a6129441123f5f7b0",
-      "HTMLElement/attribute/title/ef68f0916563152b148e9020",
-      "HTMLElement/attribute/translate/53f7e13ea3a0437e34540279",
-      "HTMLElement/operation/blur/26d5dc843018393505f0cb26",
-      "HTMLElement/operation/click/01c924090a2d30a434b08ec8",
-      "HTMLElement/operation/focus/f7ee761c490e47d13a554c79",
-      "webref/interface/HTMLElement"
-    ],
-    "category": "OTHER",
-    "dependencies": [],
-    "id": "compat/HTMLElement",
-    "interface": "HTMLElement",
-    "priority": "P0",
-    "priorityBasis": "spa-policy-v1",
-    "sources": [
-      {
-        "file": "html.idl",
-        "line": 123
-      },
-      {
-        "file": "html.idl",
-        "line": 1758
-      },
-      {
-        "file": "html.idl",
-        "line": 167
-      },
-      {
-        "file": "html.idl",
-        "line": 117
-      },
-      {
-        "file": "html.idl",
-        "line": 125
-      },
-      {
-        "file": "html.idl",
-        "line": 120
-      },
-      {
-        "file": "html.idl",
-        "line": 121
-      },
-      {
-        "file": "html.idl",
-        "line": 134
-      },
-      {
-        "file": "html.idl",
-        "line": 1760
-      },
-      {
-        "file": "html.idl",
-        "line": 115
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 153
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 151
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 149
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 150
-      },
-      {
-        "file": "cssom-view.idl",
-        "line": 152
-      },
-      {
-        "file": "html.idl",
-        "line": 135
-      },
-      {
-        "file": "html.idl",
-        "line": 126
-      },
-      {
-        "file": "cssom.idl",
-        "line": 167
-      },
-      {
-        "file": "html.idl",
-        "line": 171
-      },
-      {
-        "file": "html.idl",
-        "line": 114
-      },
-      {
-        "file": "html.idl",
-        "line": 116
-      },
-      {
-        "file": "html.idl",
-        "line": 173
-      },
-      {
-        "file": "html.idl",
-        "line": 122
-      },
-      {
-        "file": "html.idl",
-        "line": 172
-      },
-      {
-        "file": "html.idl",
-        "line": 110
-      }
-    ],
-    "status": "IMPLEMENTED_UNVERIFIED,MISSING",
-    "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 24,
-      "MISSING": 1
-    },
-    "title": "Improve HTMLElement compatibility"
-  },
-  {
-    "acceptanceCriteria": [
-      "Run the relevant WebIDL and deterministic behavior tests",
-      "Preserve the WebIDL exception and receiver semantics",
-      "Add a regression fixture without third-party network"
-    ],
-    "apiIds": [
       "ShadowRoot/attribute/activeElement/871e5f9cedc4c74a3d5ae6da",
       "ShadowRoot/attribute/adoptedStyleSheets/618032210662fb8ddafa4cf2",
       "ShadowRoot/attribute/delegatesFocus/455e33a0d09dbfaeab28f905",
@@ -1973,10 +1825,157 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 18,
-      "MISSING": 5
+      "IMPLEMENTED_UNVERIFIED": 22,
+      "MISSING": 1
     },
     "title": "Improve HTMLButtonElement compatibility"
+  },
+  {
+    "acceptanceCriteria": [
+      "Run the relevant WebIDL and deterministic behavior tests",
+      "Preserve the WebIDL exception and receiver semantics",
+      "Add a regression fixture without third-party network"
+    ],
+    "apiIds": [
+      "HTMLElement/attribute/accessKey/b3dc7470b6d8dbedee6b71dd",
+      "HTMLElement/attribute/contentEditable/72f7f1dd81cfd6d7554d76cd",
+      "HTMLElement/attribute/dataset/d5b0aa3fc9c305330c9bb78b",
+      "HTMLElement/attribute/dir/ed3b43e47253f86ddc6f0844",
+      "HTMLElement/attribute/draggable/d62a3377a3c8ad711c90b97b",
+      "HTMLElement/attribute/hidden/72461cc729ad21bb17eb2936",
+      "HTMLElement/attribute/inert/4bf0dc8b47118cdb1c34e14f",
+      "HTMLElement/attribute/innerText/27f5f7671c9ab7ca8e0961ec",
+      "HTMLElement/attribute/isContentEditable/d1e83f4448208ef437ca6cbf",
+      "HTMLElement/attribute/lang/baebb28cce60738c51738f27",
+      "HTMLElement/attribute/offsetHeight/0f6677c1a771b407326a13aa",
+      "HTMLElement/attribute/offsetLeft/c831aa65e2694ce8dcf9024b",
+      "HTMLElement/attribute/offsetParent/7ae56eac75c7dbc4f79b0633",
+      "HTMLElement/attribute/offsetTop/0ffb44f63c5570e48b2ca7fa",
+      "HTMLElement/attribute/offsetWidth/dc8ff98a694f78826d1aea21",
+      "HTMLElement/attribute/outerText/78f2dbd3c4152c7f4722108d",
+      "HTMLElement/attribute/spellcheck/c524066832e4753602439da1",
+      "HTMLElement/attribute/style/609e76a8f73d53de4f472fe1",
+      "HTMLElement/attribute/tabIndex/0fdec59a6129441123f5f7b0",
+      "HTMLElement/attribute/title/ef68f0916563152b148e9020",
+      "HTMLElement/attribute/translate/53f7e13ea3a0437e34540279",
+      "HTMLElement/operation/blur/26d5dc843018393505f0cb26",
+      "HTMLElement/operation/click/01c924090a2d30a434b08ec8",
+      "HTMLElement/operation/focus/f7ee761c490e47d13a554c79",
+      "webref/interface/HTMLElement"
+    ],
+    "category": "OTHER",
+    "dependencies": [],
+    "id": "compat/HTMLElement",
+    "interface": "HTMLElement",
+    "priority": "P2",
+    "priorityBasis": "spa-policy-v1",
+    "sources": [
+      {
+        "file": "html.idl",
+        "line": 123
+      },
+      {
+        "file": "html.idl",
+        "line": 1758
+      },
+      {
+        "file": "html.idl",
+        "line": 167
+      },
+      {
+        "file": "html.idl",
+        "line": 117
+      },
+      {
+        "file": "html.idl",
+        "line": 125
+      },
+      {
+        "file": "html.idl",
+        "line": 120
+      },
+      {
+        "file": "html.idl",
+        "line": 121
+      },
+      {
+        "file": "html.idl",
+        "line": 134
+      },
+      {
+        "file": "html.idl",
+        "line": 1760
+      },
+      {
+        "file": "html.idl",
+        "line": 115
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 153
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 151
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 149
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 150
+      },
+      {
+        "file": "cssom-view.idl",
+        "line": 152
+      },
+      {
+        "file": "html.idl",
+        "line": 135
+      },
+      {
+        "file": "html.idl",
+        "line": 126
+      },
+      {
+        "file": "cssom.idl",
+        "line": 167
+      },
+      {
+        "file": "html.idl",
+        "line": 171
+      },
+      {
+        "file": "html.idl",
+        "line": 114
+      },
+      {
+        "file": "html.idl",
+        "line": 116
+      },
+      {
+        "file": "html.idl",
+        "line": 173
+      },
+      {
+        "file": "html.idl",
+        "line": 122
+      },
+      {
+        "file": "html.idl",
+        "line": 172
+      },
+      {
+        "file": "html.idl",
+        "line": 110
+      }
+    ],
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "statusCounts": {
+      "IMPLEMENTED_UNVERIFIED": 25
+    },
+    "title": "Improve HTMLElement compatibility"
   },
   {
     "acceptanceCriteria": [
@@ -2259,8 +2258,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 20,
-      "MISSING": 6
+      "IMPLEMENTED_UNVERIFIED": 24,
+      "MISSING": 2
     },
     "title": "Improve HTMLIFrameElement compatibility"
   },
@@ -2432,8 +2431,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 28,
-      "MISSING": 2
+      "IMPLEMENTED_UNVERIFIED": 29,
+      "MISSING": 1
     },
     "title": "Improve HTMLImageElement compatibility"
   },
@@ -2790,8 +2789,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 55,
-      "MISSING": 12
+      "IMPLEMENTED_UNVERIFIED": 64,
+      "MISSING": 3
     },
     "title": "Improve HTMLInputElement compatibility"
   },
@@ -3282,8 +3281,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 26,
-      "MISSING": 3
+      "IMPLEMENTED_UNVERIFIED": 27,
+      "MISSING": 2
     },
     "title": "Improve HTMLSelectElement compatibility"
   },
@@ -3523,8 +3522,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 30,
-      "MISSING": 3
+      "IMPLEMENTED_UNVERIFIED": 32,
+      "MISSING": 1
     },
     "title": "Improve HTMLTextAreaElement compatibility"
   },
@@ -3663,8 +3662,8 @@
     ],
     "status": "IMPLEMENTED_UNVERIFIED,MISSING",
     "statusCounts": {
-      "IMPLEMENTED_UNVERIFIED": 8,
-      "MISSING": 2
+      "IMPLEMENTED_UNVERIFIED": 9,
+      "MISSING": 1
     },
     "title": "Improve IntersectionObserverEntry compatibility"
   },
