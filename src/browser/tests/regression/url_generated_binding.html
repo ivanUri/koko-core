@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(() => {
+  let stage = "start";
+  try {
+    stage = "construct";
+    const url = new URL("https://user:pass@example.com:8443/a?x=1#f");
+    if (url.href !== "https://user:pass@example.com:8443/a?x=1#f") throw Error("href");
+    if (url.protocol !== "https:" || url.username !== "user" || url.password !== "pass") throw Error("authority");
+    if (url.host !== "example.com:8443" || url.hostname !== "example.com" || url.port !== "8443") throw Error("host");
+    if (url.pathname !== "/a" || url.search !== "?x=1" || url.hash !== "#f") throw Error("components");
+    if (url.origin !== "https://example.com:8443") throw Error("origin");
+    if (String(url) !== url.href || url.toJSON() !== url.href) throw Error("stringifier");
+
+    stage = "setters";
+    url.pathname = "/next path";
+    url.search = "?q=2";
+    url.hash = "#done";
+    if (!url.pathname.startsWith("/next%20path") || url.search !== "?q=2" || url.hash !== "#done") throw Error("setters");
+    if (url.searchParams == null) throw Error("searchParams");
+
+    stage = "static";
+    if (!URL.canParse("/child", "https://example.com/base")) throw Error("canParse");
+    if (URL.parse("not a url") !== null) throw Error("parse invalid");
+    if (URL.parse("/child", "https://example.com/base").href !== "https://example.com/child") throw Error("parse valid");
+
+    let rejected = false;
+    try { Object.getOwnPropertyDescriptor(URL.prototype, "href").get.call({}); }
+    catch (error) { rejected = error instanceof TypeError; }
+    if (!rejected) throw Error("brand");
+    document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = stage + ": " + String(error && (error.stack || error.message) || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

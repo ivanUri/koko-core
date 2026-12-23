@@ -59,6 +59,30 @@ dictionary TextDecoderDecodeOptions {
   boolean stream = false;
 };
 
+interface URLSearchParams {};
+
+interface URL {
+  constructor(USVString url, optional USVString base = "");
+  static boolean canParse(USVString url, optional USVString base = "");
+  static URL? parse(USVString url, optional USVString base = "");
+  static DOMString createObjectURL(object blob);
+  static undefined revokeObjectURL(DOMString url);
+  stringifier;
+  USVString toJSON();
+  attribute USVString href;
+  attribute USVString protocol;
+  attribute USVString username;
+  attribute USVString password;
+  attribute USVString host;
+  attribute USVString hostname;
+  attribute USVString port;
+  attribute USVString pathname;
+  attribute USVString search;
+  attribute USVString hash;
+  readonly attribute USVString origin;
+  readonly attribute URLSearchParams searchParams;
+};
+
 TextEncoderStream includes TextEncoderCommon;
 TextEncoderStream includes GenericTransformStream;
 TextDecoderStream includes GenericTransformStream;

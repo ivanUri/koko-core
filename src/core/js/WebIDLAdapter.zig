@@ -34,6 +34,7 @@ pub fn host(self: *Adapter) binding.Host {
         .toJs = toJs,
         .isInstanceOf = isInstanceOf,
         .isUint8Array = isUint8Array,
+        .undefinedValue = undefinedValue,
         .reportError = reportError,
     };
 }
@@ -73,6 +74,11 @@ fn isInstanceOf(userdata: *anyopaque, value: binding.Value, descriptor: *const b
 
 fn isUint8Array(userdata: *anyopaque, value: binding.Value) binding.Error!bool {
     return fromUserdata(userdata).fromBindingValue(value).isUint8Array();
+}
+
+fn undefinedValue(userdata: *anyopaque) binding.Error!binding.Value {
+    const self = fromUserdata(userdata);
+    return self.toBindingValue(.{ .local = self.local, .handle = self.local.isolate.initUndefined() });
 }
 
 fn typeOf(userdata: *anyopaque, value: binding.Value) binding.Error!binding.ValueKind {
@@ -218,6 +224,7 @@ fn toJs(userdata: *anyopaque, value: *const binding.NativeValue) binding.Error!b
     const local = self.local;
     const js_value = switch (value.value) {
         .void => js.Value{ .local = local, .handle = local.isolate.initUndefined() },
+        .undefined => js.Value{ .local = local, .handle = local.isolate.initUndefined() },
         .null => js.Value{ .local = local, .handle = local.isolate.initNull() },
         .object => |item| self.fromBindingValue(item),
         .interface => |item| self.fromBindingValue(item.value),
