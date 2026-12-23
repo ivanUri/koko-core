@@ -47,6 +47,18 @@ interface TextDecoderStream {
   readonly attribute boolean ignoreBOM;
 };
 
+interface TextDecoder {
+  constructor(optional DOMString label = "utf-8", optional TextDecoderOptions options = {});
+  readonly attribute DOMString encoding;
+  readonly attribute boolean fatal;
+  readonly attribute boolean ignoreBOM;
+  USVString decode(optional Uint8Array input, optional TextDecoderDecodeOptions options = {});
+};
+
+dictionary TextDecoderDecodeOptions {
+  boolean stream = false;
+};
+
 TextEncoderStream includes TextEncoderCommon;
 TextEncoderStream includes GenericTransformStream;
 TextDecoderStream includes GenericTransformStream;

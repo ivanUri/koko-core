@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  let stage = "start";
+  try {
+    stage = "construct";
+    const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+    if (decoder.encoding !== "utf-8" || decoder.fatal !== true || decoder.ignoreBOM !== true) throw Error("attributes");
+
+    stage = "decode";
+    const result = decoder.decode(new Uint8Array([65, 240, 159, 152, 128]));
+    if (result !== "A😀") throw Error("decoded value");
+
+    stage = "stream";
+    const streaming = new TextDecoder("utf-8");
+    const first = streaming.decode(new Uint8Array([240, 159]), { stream: true });
+    const second = streaming.decode(new Uint8Array([152, 128]));
+    if (first !== "" || second !== "😀") throw Error("streamed decode");
+
+    stage = "brand";
+    let rejected = false;
+    try { Object.getOwnPropertyDescriptor(TextDecoder.prototype, "fatal").get.call({}); }
+    catch (error) { rejected = error instanceof TypeError; }
+    if (!rejected) throw Error("brand check");
+
+    document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = stage + ": " + String(error && (error.stack || error.message) || error);
+    document.body.id = "fail";
+  }
+})();
+</script>
