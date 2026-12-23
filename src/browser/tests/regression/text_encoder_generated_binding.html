@@ -11,6 +11,16 @@ try {
   if (encoder.encoding !== "utf-8") throw Error("encoding");
   if (Array.from(encoder.encode("A😀")).join(",") !== "65,240,159,152,128") throw Error("encode");
 
+  if (encoder.encode().length !== 0 || encoder.encode(undefined).length !== 0) throw Error("default");
+  if (Array.from(encoder.encode("\uD800")).join(",") !== "239,191,189") throw Error("USVString");
+  if (Array.from(encoder.encode(null)).join(",") !== "110,117,108,108") throw Error("explicit null");
+  let touched = 0;
+  try { TextEncoder.prototype.encode.call(Object.create(TextEncoder.prototype), { toString() { touched++; return "x"; } }); throw Error("accepted forged receiver"); }
+  catch (error) { if (!(error instanceof TypeError) || touched) throw error; }
+  const backing = new Uint8Array(6);
+  const offsetResult = encoder.encodeInto("A😀", backing.subarray(1, 5));
+  if (offsetResult.read !== 1 || offsetResult.written !== 1 || backing[1] !== 65 || backing[0] || backing[2]) throw Error("view offset or partial scalar");
+
   const target = new Uint8Array(5);
   const result = encoder.encodeInto("A😀", target);
   if (result.read !== 3 || result.written !== 5 || Array.from(target).join(",") !== "65,240,159,152,128") throw Error("encodeInto");

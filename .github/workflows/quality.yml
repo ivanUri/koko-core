@@ -32,6 +32,8 @@ jobs:
             git diff --no-ext-diff -- src build.zig build.zig.zon
             exit 1
           fi
+      - name: Check pinned generated ABI without V8
+        run: bash scripts/check-webidl-abi.sh
 
   check-and-test:
     name: Check and test (macOS arm64)

@@ -3,7 +3,7 @@
 //! https://webidl.spec.whatwg.org/#es-string-types
 const js = @import("js.zig");
 
-fn strictString(value: js.Value) !js.String {
+pub fn strictString(value: js.Value) !js.String {
     if (value.isString()) |str| return str;
     // Value.toString() is a legacy convenience helper that treats Symbol
     // specially. WebIDL instead requires ECMAScript ToString, which throws.
