@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "updated": "2026-12-23",
+  "core_head": "ad676abd",
+  "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
+  "idl_pin": {
+    "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
+    "package_hash": "koko_idl-0.1.0-En5Asn_2GgDwNB6yVlyYCJHdsia3q8XBM_6BttQ3k7hC"
+  },
+  "inventory": {
+    "report_path": "compatibility/reports/spa-core/report.json",
+    "generated_at": "2026-12-18T09:50:29.821Z",
+    "total": 1204,
+    "status_counts": {
+      "IMPLEMENTED_VERIFIED": 17,
+      "IMPLEMENTED_UNVERIFIED": 1155,
+      "PARTIAL": 1,
+      "MISSING": 31
+    },
+    "tested_coverage": 17,
+    "coverage_note": "Counts are copied from the current report; presence is not behavior verification. The full per-entry report remains the source of truth."
+  },
+  "host_owned": [
+    "src/core/bindings/ApiRegistry.zig",
+    "src/core/js/Caller.zig",
+    "src/core/js/Local.zig",
+    "src/core/js/WebIDLAdapter.zig",
+    "src/core/webapi/",
+    "V8 object handles, persistent handles, realms, scheduler, microtask queue and lifecycle"
+  ],
+  "verified": [
+    {
+      "surface": "KokoIdlSmoke",
+      "files": ["src/core/webapi/KokoIdlSmoke.zig"],
+      "evidence": "generated constructor/method/attribute/brand path through real V8; full native suite"
+    },
+    {
+      "surface": "TextEncoder",
+      "files": ["src/core/webapi/encoding/TextEncoder.zig"],
+      "evidence": "generated constructor, USVString conversion, Uint8Array result and exception identity through real V8"
+    },
+    {
+      "surface": "HTML reflection pilot",
+      "files": ["src/core/webapi/element/html/Area.zig"],
+      "evidence": "generated reflection metadata drift gate; runtime rollout remains partial"
+    },
+    {
+      "surface": "EventInit and CustomEventInit",
+      "files": ["src/core/js/WebIDLDictionary.zig"],
+      "evidence": "dictionary pilot and native regression evidence; not full dictionary migration"
+    },
+    {
+      "surface": "MutationObserverInit and IntersectionObserverInit",
+      "files": ["src/core/js/WebIDLDictionary.zig"],
+      "evidence": "supported dictionary/sequence pilot; consumer coverage remains bounded"
+    },
+    {
+      "surface": "Blob integer and media float pilots",
+      "files": ["src/core/webapi/Blob.zig"],
+      "evidence": "native regression fixtures; not evidence for every numeric consumer"
+    }
+  ],
+  "migrating": [
+    "src/core/js/WebIDLAdapter.zig",
+    "src/core/js/WebIDLDictionary.zig",
+    "src/core/js/Local.zig generic conversion callers",
+    "src/core/js/Caller.zig binding dispatch callers",
+    "production Web API surfaces not yet generated"
+  ],
+  "legacy": [
+    "compatibility/webidl/parser.mjs",
+    "compatibility/bindings/ legacy metadata and conversion paths",
+    "Local generic WebIDL conversion helpers with remaining callers",
+    "old generated metadata paths"
+  ],
+  "removed": [],
+  "blocked": [
+    "BufferSource detached/resizable detection until pinned V8 capability exists",
+    "full WPT/idlharness runtime verification",
+    "mass production registration and legacy deletion until caller/ownership evidence exists",
+    "post-merge CI confirmation for ad676abd"
+  ]
+}
