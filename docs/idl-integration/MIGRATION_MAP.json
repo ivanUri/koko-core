@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "core_head": "b93e40ca",
+  "core_head": "b5a34dfa",
   "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
@@ -40,6 +40,11 @@
       "evidence": "generated constructor, USVString conversion, Uint8Array result and exception identity through real V8"
     },
     {
+      "surface": "TextEncoderStream",
+      "files": ["src/core/webapi/encoding/TextEncoderStream.zig", "src/core/js/WebIDLAdapter.zig"],
+      "evidence": "generated constructor and readonly attributes through real V8; interface results, brand rejection, UTF-8 transform and stream completion pass"
+    },
+    {
       "surface": "HTML reflection pilot",
       "files": ["src/core/webapi/element/html/Area.zig"],
       "evidence": "generated reflection metadata drift gate; runtime rollout remains partial"
@@ -73,7 +78,9 @@
     "Local generic WebIDL conversion helpers with remaining callers",
     "old generated metadata paths"
   ],
-  "removed": [],
+  "removed": [
+    "src/core/webapi/encoding/TextEncoderStream.zig: legacy bridge constructor/property/accessor declarations"
+  ],
   "blocked": [
     "BufferSource detached/resizable detection until pinned V8 capability exists",
     "full WPT/idlharness runtime verification",

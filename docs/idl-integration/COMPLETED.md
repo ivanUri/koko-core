@@ -25,3 +25,14 @@
 - No legacy parser, converter, or generator was deleted in this checkpoint. Deletion is intentionally deferred until caller, ownership, and regression evidence exists.
 
 Evidence: `evidence/compiler/p0-gates.md`, `evidence/bindings/live-v8.md`, `evidence/runtime/spa-inventory.md`.
+
+## CORE-IDL-805 — TextEncoderStream generated binding slice
+
+- Commits: `2a153b0b` (clean pinned-source ABI gate), `b5a34dfa` (generated `TextEncoderStream` binding).
+- Clean-source ABI gate: `ZIG=/opt/homebrew/bin/zig /bin/bash scripts/check-webidl-abi.sh` fetched the pinned package into an isolated cache; generated ABI test passed `1/1` in Debug and ReleaseSafe.
+- Generated contract: `compatibility/fixtures/webidl/koko-idl-smoke.idl` includes the `TextEncoderStream` attributes and stream interface references; `webidl-check` and `webidl-bindings-check` pass.
+- Real V8 regression: `text_encoder_stream_generated_binding.html` passed constructor, `encoding`, interface results, forged-receiver brand rejection, UTF-8 transform output, and stream completion.
+- Legacy removed: `TextEncoderStream.JsApi` no longer uses legacy bridge constructor/property/accessor helpers. `WebIDLAdapter` maps IDL interface results back to V8 without duplicating WebIDL semantics.
+- Verification: full native suite `954/954` passed with `123` skipped; `npm run architecture:audit` reports `0 unresolved ownership` and the existing `3 boundary violations`.
+
+This is a verified member-level slice only; the broader `CORE-IDL-805..807` group remains in `CHECKLIST.md` until its other interfaces and lifecycle evidence are complete.
