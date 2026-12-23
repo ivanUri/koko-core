@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "core_head": "e2e26bab",
+  "core_head": "2471360f",
   "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
@@ -47,7 +47,12 @@
     {
       "surface": "TextDecoderStream",
       "files": ["src/core/webapi/encoding/TextDecoderStream.zig"],
-      "evidence": "generated zero-argument constructor and readonly attributes through real V8; interface results, brand rejection, UTF-8 decoding and stream completion pass"
+      "evidence": "generated constructor/options dictionary and readonly attributes through real V8; interface results, brand rejection, UTF-8 decoding and stream completion pass"
+    },
+    {
+      "surface": "TextDecoder",
+      "files": ["src/core/webapi/encoding/TextDecoder.zig", "src/browser/tests/regression/text_decoder_generated_binding.html"],
+      "evidence": "generated constructor/options dictionaries, Uint8Array decode, streaming decode, string conversion, and brand rejection pass through real V8"
     },
     {
       "surface": "HTML reflection pilot",
@@ -84,7 +89,8 @@
     "old generated metadata paths"
   ],
   "removed": [
-    "src/core/webapi/encoding/TextEncoderStream.zig: legacy bridge constructor/property/accessor declarations"
+    "src/core/webapi/encoding/TextEncoderStream.zig: legacy bridge constructor/property/accessor declarations",
+    "src/core/webapi/encoding/TextDecoder.zig: legacy bridge constructor/function/accessor declarations"
   ],
   "blocked": [
     "BufferSource detached/resizable detection until pinned V8 capability exists",

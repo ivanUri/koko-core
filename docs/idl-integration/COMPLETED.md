@@ -46,3 +46,13 @@ This is a verified member-level slice only; the broader `CORE-IDL-805..807` grou
 - Verification: clean-source ABI gate passed `1/1` in Debug and ReleaseSafe; full native suite passed `955/955` with `122` skipped; architecture audit reports `0 unresolved ownership`.
 
 This slice intentionally covers the current zero-argument runtime surface. The broader decoder constructor/options and full `CORE-IDL-805..807` group remain open in `CHECKLIST.md`.
+
+## CORE-IDL-805 — TextDecoder generated binding slice
+
+- Commit: `2471360f` (`feat(webidl): migrate TextDecoder to generated bindings`).
+- Generated contract: `TextDecoder` constructor, option dictionaries, DOMString/USVString, Uint8Array input, and dictionary defaults are generated from the fixture IDL.
+- Real V8 regression: `text_decoder_generated_binding.html` passed constructor attributes, UTF-8 decode, streaming decode, and forged-receiver brand rejection.
+- Legacy removed: `TextDecoder.JsApi` no longer uses legacy bridge constructor/function/accessor conversion helpers; pointer ownership remains through the existing Core finalizer contract.
+- Verification: `webidl-check`, `webidl-bindings-check`, clean-source ABI gate `1/1`, and full native suite `956/956` passed with `121` skipped.
+
+This is a verified member-level slice; the broader `CORE-IDL-805..807` group remains open in `CHECKLIST.md`.
