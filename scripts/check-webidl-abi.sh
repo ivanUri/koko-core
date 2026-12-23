@@ -7,13 +7,23 @@ zig_bin="${ZIG:-zig}"
 pin="$(sed -n 's/.*\.url = "\(git+https:\/\/github.com\/ivanUri\/koko-idl#[0-9a-f]*\)".*/\1/p' build.zig.zon)"
 hash="$(sed -n 's/.*\.hash = "\(koko_idl-[^"]*\)".*/\1/p' build.zig.zon)"
 [[ -n "$pin" && -n "$hash" ]]
-pkg="zig-pkg/$hash"
-if [[ ! -f "$pkg/src/root.zig" ]]; then
-  actual="$("$zig_bin" fetch "$pin")"
-  [[ "$actual" == "$hash" ]] || { echo "Pinned IDL hash mismatch: $actual" >&2; exit 1; }
-fi
 tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+fetch_root="$(mktemp -d)"
+trap 'rm -rf "$tmp" "$fetch_root"' EXIT
+
+# Always fetch into an isolated cache. The checked-in build package directory
+# may be absent on CI, or may contain a package from a different checkout. The
+# source returned by `zig fetch` is the only source used by this gate.
+actual="$(ZIG_GLOBAL_CACHE_DIR="$fetch_root/cache" "$zig_bin" fetch "$pin")"
+[[ "$actual" == "$hash" ]] || { echo "Pinned IDL hash mismatch: $actual" >&2; exit 1; }
+source_root="$(find "$fetch_root/cache/tmp" -type f -path '*/src/root.zig' -print -quit)"
+[[ -n "$source_root" ]] || { echo "zig fetch did not produce koko-idl/src/root.zig" >&2; exit 1; }
+pkg="$(dirname "$(dirname "$source_root")")"
+[[ -f "$pkg/src/main.zig" && -f "$pkg/src/root.zig" ]] || {
+  echo "Fetched koko-idl package is incomplete: $pkg" >&2
+  exit 1
+}
+
 "$zig_bin" build-exe --dep koko_idl -Mroot="$pkg/src/main.zig" -Mkoko_idl="$pkg/src/root.zig" -femit-bin="$tmp/koko-idl"
 "$tmp/koko-idl" check compatibility/fixtures/webidl/koko-idl-smoke.idl
 "$tmp/koko-idl" generate-bindings --runtime-import koko_idl_binding compatibility/fixtures/webidl/koko-idl-smoke.idl "$tmp/generated.zig"
