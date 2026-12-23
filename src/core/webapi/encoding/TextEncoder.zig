@@ -40,7 +40,9 @@ pub fn encode(_: *const TextEncoder, v_: ?js.Value) !js.TypedArray(u8) {
     return .{ .values = try js.WebIDLString.usvString(v) };
 }
 
-fn encodeIntoWithLocal(source: []const u8, destination: js.TypedArray(u8), local: *const js.Local) !js.Value {
+const EncodeIntoResult = struct { read: usize, written: usize };
+
+fn encodeIntoBytes(source: []const u8, destination: js.TypedArray(u8)) EncodeIntoResult {
     var read: usize = 0;
     var written: usize = 0;
     var i: usize = 0;
@@ -58,9 +60,14 @@ fn encodeIntoWithLocal(source: []const u8, destination: js.TypedArray(u8), local
         i += cp_len;
     }
 
+    return .{ .read = read, .written = written };
+}
+
+fn encodeIntoWithLocal(source: []const u8, destination: js.TypedArray(u8), local: *const js.Local) !js.Value {
+    const counts = encodeIntoBytes(source, destination);
     const result = local.newObject();
-    _ = try result.set("read", read, .{});
-    _ = try result.set("written", written, .{});
+    _ = try result.set("read", counts.read, .{});
+    _ = try result.set("written", counts.written, .{});
     return result.toValue();
 }
 
@@ -107,45 +114,40 @@ const ConstructorState = struct {
 fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     const state: *ConstructorState = @ptrCast(@alignCast(userdata));
     if (arguments.len != 0) return error.TypeError;
-    const this_value = js.Value{ .local = state.adapter.local, .handle = @ptrCast(state.this_handle) };
-    return .{ .kind = .object, .value = .{ .object = state.adapter.toBindingValue(this_value) } };
+    const object = state.adapter.local.mapZigInstanceToJs(state.this_handle, TextEncoder.init()) catch |err| return WebIDLAdapter.conversionFailure(err);
+    return .{ .kind = .object, .value = .{ .object = state.adapter.toBindingValue(object.toValue()) } };
 }
 
 fn nativeGetEncoding(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
     const state: *CallbackState = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(TextEncoder, receiver);
-    return .{ .kind = .dom_string, .value = .{ .string = "utf-8" } };
+    return .{ .kind = .dom_string, .value = .{ .dom_string = &.{ 'u', 't', 'f', '-', '8' } } };
 }
 
 fn nativeEncode(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     const state: *CallbackState = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(TextEncoder, receiver);
-    const input = if (arguments.len == 0 or
-        (arguments[0].source != null and state.adapter.fromBindingValue(arguments[0].source.?).isUndefined()))
-        ""
-    else switch (arguments[0].value) {
-        .string => |value| value,
-        else => return error.TypeError,
-    };
-    const js_value = state.adapter.local.zigValueToJs(js.TypedArray(u8){ .values = input }, .{}) catch return error.Exception;
-    return .{ .kind = .typed_array_u8, .value = .{ .object = state.adapter.toBindingValue(js_value) } };
+    if (arguments.len != 1 or arguments[0].kind != .usv_string) return error.TypeError;
+    const units = arguments[0].value.usv_string;
+    const input = idl.strings.utf16ToUtf8(state.adapter.local.call_arena, units, .utf8) catch |err| return WebIDLAdapter.conversionFailure(err);
+    defer state.adapter.local.call_arena.free(input);
+    const js_value = state.adapter.local.zigValueToJs(js.TypedArray(u8){ .values = input }, .{}) catch |err| return WebIDLAdapter.conversionFailure(err);
+    return state.adapter.uint8Array(js_value);
 }
 
 fn nativeEncodeInto(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     const state: *CallbackState = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(TextEncoder, receiver);
-    if (arguments.len != 2 or arguments[0].kind != .usv_string or arguments[1].kind != .typed_array_u8) return error.TypeError;
-    const source = switch (arguments[0].value) {
-        .string => |value| value,
-        else => return error.TypeError,
-    };
-    const destination_value = switch (arguments[1].value) {
-        .object => |value| state.adapter.fromBindingValue(value),
-        else => return error.TypeError,
-    };
-    const destination = destination_value.toZig(js.TypedArray(u8)) catch return error.TypeError;
-    const result = encodeIntoWithLocal(source, destination, state.adapter.local) catch return error.Exception;
-    return .{ .kind = .object, .value = .{ .object = state.adapter.toBindingValue(result) } };
+    if (arguments.len != 2 or arguments[0].kind != .usv_string or arguments[1].kind != .uint8_array) return error.TypeError;
+    const source = idl.strings.utf16ToUtf8(state.adapter.local.call_arena, arguments[0].value.usv_string, .utf8) catch |err| return WebIDLAdapter.conversionFailure(err);
+    defer state.adapter.local.call_arena.free(source);
+    const destination = js.TypedArray(u8){ .values = arguments[1].value.typed_array.bytes };
+    const counts = encodeIntoBytes(source, destination);
+    const allocator = state.adapter.local.call_arena;
+    const fields = try allocator.alloc(idl.binding.DictionaryField, 2);
+    fields[0] = .{ .name = "read", .value = .{ .kind = .unsigned_long_long, .value = .{ .unsigned_long_long = @intCast(counts.read) } } };
+    fields[1] = .{ .name = "written", .value = .{ .kind = .unsigned_long_long, .value = .{ .unsigned_long_long = @intCast(counts.written) } } };
+    return .{ .kind = .dictionary, .value = .{ .dictionary = .{ .fields = fields, .allocator = allocator } } };
 }
 
 fn constructorCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
@@ -157,7 +159,7 @@ fn constructorCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) 
         bindingFailure(&caller.local, info, error.TypeError);
         return;
     }
-    var adapter = WebIDLAdapter{ .local = &caller.local };
+    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
     var state = ConstructorState{ .adapter = &adapter, .this_handle = info.getThis() };
     const host = adapter.host();
     const binding = generated.make_init(&host, @ptrCast(&state), caller.local.call_arena, nativeConstruct);
@@ -177,7 +179,7 @@ fn encodingGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void 
     if (!caller.initFromHandle(handle)) return;
     defer caller.deinit();
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
+    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
     var state = CallbackState{ .adapter = &adapter };
     const host = adapter.host();
     const binding = generated.make_encoding(&host, @ptrCast(&state), caller.local.call_arena, nativeGetEncoding, null);
@@ -193,7 +195,7 @@ fn encodeCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void 
     if (!caller.initFromHandle(handle)) return;
     defer caller.deinit();
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
+    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
     var state = CallbackState{ .adapter = &adapter };
     const host = adapter.host();
     const binding = generated.make_encode(&host, @ptrCast(&state), caller.local.call_arena, nativeEncode);
@@ -213,7 +215,7 @@ fn encodeIntoCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) v
     if (!caller.initFromHandle(handle)) return;
     defer caller.deinit();
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
+    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
     var state = CallbackState{ .adapter = &adapter };
     const host = adapter.host();
     const binding = generated.make_encodeInto(&host, @ptrCast(&state), caller.local.call_arena, nativeEncodeInto);
@@ -235,7 +237,6 @@ pub const JsApi = struct {
         pub const name = "TextEncoder";
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
-        pub const empty_with_no_proto = true;
     };
 
     pub const constructor = js.bridge.Constructor{ .arity = 0, .func = constructorCallback };

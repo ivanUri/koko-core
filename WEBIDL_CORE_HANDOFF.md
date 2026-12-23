@@ -273,3 +273,39 @@ npm run webidl:audit -- compatibility/upstream/webref/ed/idl /tmp/koko-webidl-au
 ## Dependency reuse track
 
 See [docs/DEPENDENCY_REUSE_AUDIT.md](docs/DEPENDENCY_REUSE_AUDIT.md), section 13: first native rust-url migration in same draft PR. URL constructor/statics/href now use existing Rust archive via explicit bridge. Native build/WPT pending; do not remove legacy navigation/encoding helpers before parity. No new dependency added.
+
+## 2026-12-23 — Standalone Koko-IDL ABI upgrade candidate
+
+- Core baseline: `1056533862f8a6d138df84d1807335b20436be35`.
+- Compiler/ABI pin: `7c2aa4ba8c40e6121e610827568621819fb5f3a8`.
+  Package hash computed from a clean checkout and its Git archive with Zig 0.17.1.
+- Keep ApiRegistry ordering and existing native DOM/HTML/JS ownership. The
+  existing `KokoIdlSmoke` and `TextEncoder` consumers use the new descriptors:
+  UTF-16 DOMString/USVString, numeric policy, explicit default, typed-array view,
+  structured result dictionary, and receiver branding before conversion.
+  TextEncoder now maps its real host instance to reject forged prototype-only
+  receivers; the legacy native encoding entry points remain available.
+- `webidl-bindings-check` now runs a generated ABI test rather than compiling a
+  lazy unused library. The host compiler uses the build host for cross-target
+  generation. `scripts/check-webidl-abi.sh` runs the same fixture against the
+  pinned package in Debug and ReleaseSafe without V8 or other native deps.
+- Local Linux x86_64, Zig 0.17.1: IDL build PASS; fixture check PASS (3 symbols,
+  2 interfaces, 1 dictionary); deterministic generation PASS and pinned
+  `scripts/check-webidl-abi.sh` PASS in Debug and ReleaseSafe;
+  architecture check reported 0 new boundary violations (3 existing);
+  generated reflection drift check PASS (31 approved declarations).
+- Full Core `zig build webidl-check webidl-bindings-check` blocked by dependency
+  HTTP connection closure (brotli/zlib/nghttp2/curl/libidn2/usrsctp/etc.).
+  The repository pins a macOS arm64 V8 archive, not a Linux archive. Live V8
+  regression tests are added but not yet executed on this candidate; no browser
+  conformance or performance claim is made.
+- Remaining boundary: the pinned V8 wrapper does not expose detached/resizable
+  ArrayBuffer queries. The current Uint8Array pilot checks identity, range and
+  shared backing store; do not advertise complete BufferSource support.
+  Additional numeric kinds, descriptor-aware input dictionaries, overload
+  selection, callbacks, persistent handles/realm lifecycle and Promise jobs
+  remain opt-in future migrations, not implemented by this change.
+- Merge gate: native Core build and the real `V8 migration`/WebIDL regression
+  suites on a supported V8 profile, then scoped performance checks (especially
+  UTF-16 conversion allocations and real TextEncoder branding). Keep the
+  independent native implementations for other Web APIs until parity is proven.

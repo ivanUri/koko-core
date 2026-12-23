@@ -179,7 +179,8 @@ pub fn build(b: *Build) !void {
     const webidl_check_step = b.step("webidl-check", "Compile Core WebIDL fixtures with the pinned koko-idl compiler");
     const webidl_bindings_check_step = b.step("webidl-bindings-check", "Generate and compile Core executable WebIDL bindings");
     const koko_idl = b.dependency("koko_idl", .{ .target = target, .optimize = optimize });
-    const compiler = koko_idl.artifact("koko-idl");
+    const host_idl = b.dependency("koko_idl", .{ .target = b.graph.host, .optimize = optimize });
+    const compiler = host_idl.artifact("koko-idl");
     const generate_bindings = b.addRunArtifact(compiler);
     generate_bindings.addArg("generate-bindings");
     generate_bindings.addArg("--runtime-import");
@@ -206,11 +207,33 @@ pub fn build(b: *Build) !void {
         check_fixture.addFileArg(b.path("compatibility/fixtures/webidl/koko-idl-smoke.idl"));
         webidl_check_step.dependOn(&check_fixture.step);
 
-        const generated_check = b.addLibrary(.{
-            .name = "koko-idl-generated-binding-check",
-            .root_module = generated_module,
+        // Zig lazily analyzes declarations. Execute a host-side ABI test
+        // rather than merely compiling an unused generated library.
+        const host_binding = b.createModule(.{
+            .root_source_file = b.path("src/core/js/koko_idl_binding.zig"),
+            .target = b.graph.host,
+            .optimize = optimize,
+            .imports = &.{.{ .name = "koko_idl", .module = host_idl.module("koko_idl") }},
         });
-        webidl_bindings_check_step.dependOn(&generated_check.step);
+        const host_generated = b.createModule(.{
+            .root_source_file = generated_bindings,
+            .target = b.graph.host,
+            .optimize = optimize,
+            .imports = &.{.{ .name = "koko_idl_binding", .module = host_binding }},
+        });
+        const generated_check = b.addTest(.{
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("compatibility/fixtures/webidl/generated_abi_test.zig"),
+                .target = b.graph.host,
+                .optimize = optimize,
+                .imports = &.{
+                    .{ .name = "generated", .module = host_generated },
+                    .{ .name = "koko_idl", .module = host_idl.module("koko_idl") },
+                },
+            }),
+        });
+        generated_check.root_module.fuzz = false;
+        webidl_bindings_check_step.dependOn(&b.addRunArtifact(generated_check).step);
     }
 
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);

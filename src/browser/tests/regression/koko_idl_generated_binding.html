@@ -12,7 +12,14 @@ try {
   let rejected = false;
   try { KokoIdlSmoke.prototype.add.call({}); } catch (error) { rejected = error instanceof TypeError; }
 
+  let coerced = 0;
+  try { KokoIdlSmoke.prototype.add.call({}, { valueOf() { coerced++; return 1; } }, 1); } catch {}
+  const surrogate = new KokoIdlSmoke("\uD800");
   const checks = [
+    coerced === 0,
+    surrogate.name.charCodeAt(0) === 0xD800,
+    smoke.add(2147483647, 1) === -2147483648,
+    smoke.add(20, 22, 99) === 42,
     smoke.name === "generated",
     smoke.enabled === false,
     smoke.add(20, 22) === 42,

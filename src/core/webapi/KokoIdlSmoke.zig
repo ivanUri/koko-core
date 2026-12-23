@@ -16,7 +16,7 @@ const KokoIdlSmoke = @This();
 
 const v8 = js.v8;
 
-name: []const u8,
+name: []const u16,
 enabled: bool = false,
 
 const ConstructorState = struct {
@@ -51,10 +51,10 @@ fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeVa
     if (arguments.len != 1 or arguments[0].kind != .dom_string) return error.TypeError;
 
     const name = switch (arguments[0].value) {
-        .string => |value| value,
+        .dom_string => |value| value,
         else => return error.TypeError,
     };
-    const stored_name = state.adapter.local.ctx.arena.dupe(u8, name) catch return error.OutOfMemory;
+    const stored_name = state.adapter.local.ctx.arena.dupe(u16, name) catch return error.OutOfMemory;
     const instance = state.adapter.local.ctx.arena.create(KokoIdlSmoke) catch return error.OutOfMemory;
     instance.* = .{ .name = stored_name };
 
@@ -71,14 +71,14 @@ fn nativeAdd(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []con
     if (arguments.len != 2 or arguments[0].kind != .long or arguments[1].kind != .long) return error.TypeError;
     return .{
         .kind = .long,
-        .value = .{ .long = arguments[0].value.long + arguments[1].value.long },
+        .value = .{ .long = arguments[0].value.long +% arguments[1].value.long },
     };
 }
 
 fn nativeGetName(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
     const state: *InstanceState = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(KokoIdlSmoke, receiver);
-    return .{ .kind = .dom_string, .value = .{ .string = state.instance.name } };
+    return .{ .kind = .dom_string, .value = .{ .dom_string = state.instance.name } };
 }
 
 fn nativeGetEnabled(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
@@ -105,7 +105,7 @@ fn constructorCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) voi
         return;
     }
 
-    var adapter = WebIDLAdapter{ .local = &caller.local };
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
     const host = adapter.host();
     var state = ConstructorState{ .adapter = &adapter, .this_handle = info.getThis() };
     const binding = generated.KokoIdlSmoke.make_init(&host, @ptrCast(&state), caller.local.call_arena, nativeConstruct);
@@ -126,9 +126,9 @@ fn addCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     defer caller.deinit();
 
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
-    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch |err| {
-        bindingFailure(&caller.local, info, err);
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
         return;
     };
     const host = adapter.host();
@@ -152,9 +152,9 @@ fn nameGetter(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     defer caller.deinit();
 
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
-    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch |err| {
-        bindingFailure(&caller.local, info, err);
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
         return;
     };
     const host = adapter.host();
@@ -173,9 +173,9 @@ fn enabledGetter(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     defer caller.deinit();
 
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
-    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch |err| {
-        bindingFailure(&caller.local, info, err);
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
         return;
     };
     const host = adapter.host();
@@ -194,9 +194,9 @@ fn enabledSetter(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     defer caller.deinit();
 
     const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter{ .local = &caller.local };
-    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch |err| {
-        bindingFailure(&caller.local, info, err);
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
         return;
     };
     const host = adapter.host();

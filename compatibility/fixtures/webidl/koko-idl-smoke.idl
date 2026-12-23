@@ -5,9 +5,8 @@ interface KokoIdlSmoke {
   long add(long left, long right);
 };
 
-// Production migration pilot. This mirrors the pinned Encoding Standard
-// surface while keeping the dictionary result opaque to the first executable
-// ABI slice; Core still creates and returns the real JS result object.
+// Production migration pilot. The result dictionary crosses the structured
+// executable ABI and is materialized by the Core host.
 dictionary TextEncoderEncodeIntoResult {
   unsigned long long read;
   unsigned long long written;
