@@ -18,3 +18,22 @@ interface TextEncoder {
   Uint8Array encode(optional USVString input = "");
   TextEncoderEncodeIntoResult encodeInto(USVString source, Uint8Array destination);
 };
+
+interface mixin TextEncoderCommon {
+  readonly attribute DOMString encoding;
+};
+
+interface ReadableStream {};
+interface WritableStream {};
+
+interface mixin GenericTransformStream {
+  readonly attribute ReadableStream readable;
+  readonly attribute WritableStream writable;
+};
+
+interface TextEncoderStream {
+  constructor();
+};
+
+TextEncoderStream includes TextEncoderCommon;
+TextEncoderStream includes GenericTransformStream;

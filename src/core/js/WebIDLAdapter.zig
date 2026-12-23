@@ -181,6 +181,7 @@ fn toJs(userdata: *anyopaque, value: *const binding.NativeValue) binding.Error!b
         .void => js.Value{ .local = local, .handle = local.isolate.initUndefined() },
         .null => js.Value{ .local = local, .handle = local.isolate.initNull() },
         .object => |item| self.fromBindingValue(item),
+        .interface => |item| self.fromBindingValue(item.value),
         .typed_array => |item| self.fromBindingValue(item.value),
         .boolean => |item| local.zigValueToJs(item, .{}) catch |err| return conversionFailure(err),
         .long => |item| local.zigValueToJs(item, .{}) catch |err| return conversionFailure(err),

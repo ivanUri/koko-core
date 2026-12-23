@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  let stage = "start";
+  try {
+    stage = "construct";
+    const stream = new TextEncoderStream();
+    stage = "encoding";
+    if (stream.encoding !== "utf-8") throw Error("encoding");
+    stage = "readable";
+    if (!(stream.readable instanceof ReadableStream)) throw Error("readable");
+    stage = "writable";
+    if (!(stream.writable instanceof WritableStream)) throw Error("writable");
+
+    stage = "brand";
+    let rejected = false;
+    try { Object.getOwnPropertyDescriptor(TextEncoderStream.prototype, "encoding").get.call({}); }
+    catch (error) { rejected = error instanceof TypeError; }
+    if (!rejected) throw Error("brand check");
+
+    stage = "reader";
+    const reader = stream.readable.getReader();
+    stage = "writer";
+    const writer = stream.writable.getWriter();
+    stage = "write";
+    await writer.write("A😀");
+    await writer.close();
+    const first = await reader.read();
+    if (first.done || Array.from(first.value).join(",") !== "65,240,159,152,128") throw Error("encoded chunk");
+    const second = await reader.read();
+    if (!second.done) throw Error("stream completion");
+    document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = stage + ": " + String(error && (error.stack || error.message) || error);
+    document.body.id = "fail";
+  }
+})();
+</script>
