@@ -4,7 +4,7 @@ Updated: 2026-12-23
 
 ## Repository state
 
-- Core: `main` at `ad676abd` (`merge: integrate koko-idl ABI bindings`), tracking `origin/main`.
+- Core: `main` at `b93e40ca` (`docs(webidl): add resumable integration ledger`), tracking `origin/main`; implementation baseline is `ad676abd`.
 - IDL: `main` at `7c2aa4ba8c40e6121e610827568621819fb5f3a8`, tracking `origin/main`.
 - Core pin and IDL HEAD match exactly.
 - Existing untracked artifact: `koko-core/vendor/v8-wrapper/zig-pkg/`; preserved and excluded from commits.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "core_head": "ad676abd",
+  "core_head": "b93e40ca",
   "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",

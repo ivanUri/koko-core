@@ -312,7 +312,7 @@ See [docs/DEPENDENCY_REUSE_AUDIT.md](docs/DEPENDENCY_REUSE_AUDIT.md), section 13
 
 ## 2026-12-23 — Resumable integration ledger checkpoint
 
-- Core `main` is `ad676abd`; Koko-IDL `main` is `7c2aa4ba8c40e6121e610827568621819fb5f3a8`, exactly matching the Core dependency pin.
+- Core `main` is `b93e40ca` (implementation baseline `ad676abd`); Koko-IDL `main` is `7c2aa4ba8c40e6121e610827568621819fb5f3a8`, exactly matching the Core dependency pin.
 - PR #16 is merged. Local ABI gates, generated ABI Debug/ReleaseSafe checks, format, compatibility/binding checks, architecture audit and the full macOS Core/V8 suite pass; the latter reports `953/953` with `124` skipped.
 - The real generated-binding pilot covers `KokoIdlSmoke` and `TextEncoder`. It is not evidence that every production Web API has migrated.
 - The current SPA inventory has `1204` entries: `17` verified, `1155` unverified, `31` missing and `1` partial. The migration ledger and evidence are in `docs/idl-integration/`.
