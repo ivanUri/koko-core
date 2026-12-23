@@ -36,3 +36,13 @@ Evidence: `evidence/compiler/p0-gates.md`, `evidence/bindings/live-v8.md`, `evid
 - Verification: full native suite `954/954` passed with `123` skipped; `npm run architecture:audit` reports `0 unresolved ownership` and the existing `3 boundary violations`.
 
 This is a verified member-level slice only; the broader `CORE-IDL-805..807` group remains in `CHECKLIST.md` until its other interfaces and lifecycle evidence are complete.
+
+## CORE-IDL-805 — TextDecoderStream generated binding slice
+
+- Commit: `e2e26bab` (`feat(webidl): migrate TextDecoderStream to generated bindings`).
+- Generated contract: `compatibility/fixtures/webidl/koko-idl-smoke.idl` now describes the decoder stream constructor, boolean attributes, and stream interface attributes.
+- Real V8 regression: `text_decoder_stream_generated_binding.html` passed generated construction, `encoding`/`fatal`/`ignoreBOM`, interface results, forged-receiver brand rejection, UTF-8 decoding, and stream completion.
+- Legacy removed: `TextDecoderStream.JsApi` no longer uses the legacy bridge constructor/property/accessor helpers.
+- Verification: clean-source ABI gate passed `1/1` in Debug and ReleaseSafe; full native suite passed `955/955` with `122` skipped; architecture audit reports `0 unresolved ownership`.
+
+This slice intentionally covers the current zero-argument runtime surface. The broader decoder constructor/options and full `CORE-IDL-805..807` group remain open in `CHECKLIST.md`.
