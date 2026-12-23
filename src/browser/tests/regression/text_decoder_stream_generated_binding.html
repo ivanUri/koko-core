@@ -16,6 +16,13 @@ window.testing = {
     if (!(stream.readable instanceof ReadableStream)) throw Error("readable");
     if (!(stream.writable instanceof WritableStream)) throw Error("writable");
 
+    const configured = new TextDecoderStream("utf-8", { fatal: true, ignoreBOM: true });
+    if (configured.fatal !== true || configured.ignoreBOM !== true) throw Error("options");
+    let invalidLabel = false;
+    try { new TextDecoderStream("not-an-encoding"); }
+    catch (error) { invalidLabel = error instanceof RangeError; }
+    if (!invalidLabel) throw Error("label validation");
+
     stage = "brand";
     let rejected = false;
     try { Object.getOwnPropertyDescriptor(TextDecoderStream.prototype, "fatal").get.call({}); }

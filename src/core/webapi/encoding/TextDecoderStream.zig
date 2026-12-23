@@ -135,8 +135,32 @@ fn bindingFailure(local: *const js.Local, info: Caller.FunctionCallbackInfo, err
 
 fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     const state: *ConstructorState = @ptrCast(@alignCast(userdata));
-    if (arguments.len != 0) return error.TypeError;
-    const instance = TextDecoderStream.init(null, null, &state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err);
+    if (arguments.len != 2) return error.TypeError;
+    const label_units = switch (arguments[0].value) {
+        .dom_string => |units| units,
+        else => return error.TypeError,
+    };
+    var label: ?[]const u8 = null;
+    if (label_units.len != 0) {
+        if (std.mem.eql(u16, label_units, &.{ 'u', 't', 'f', '-', '8' })) {
+            label = "utf-8";
+        } else if (std.mem.eql(u16, label_units, &.{ 'u', 'n', 'i', 'c', 'o', 'd', 'e', '-', '1', '-', '1', '-', 'u', 't', 'f', '-', '8' })) {
+            label = "unicode-1-1-utf-8";
+        } else return error.RangeError;
+    }
+    var opts = InitOpts{};
+    switch (arguments[1].value) {
+        .dictionary => |dictionary| for (dictionary.fields) |field| {
+            if (!field.present) continue;
+            const boolean = switch (field.value.value) {
+                .boolean => |value| value,
+                else => return error.TypeError,
+            };
+            if (std.mem.eql(u8, field.name, "fatal")) opts.fatal = boolean else if (std.mem.eql(u8, field.name, "ignoreBOM")) opts.ignoreBOM = boolean;
+        },
+        else => return error.TypeError,
+    }
+    const instance = TextDecoderStream.init(label, opts, &state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err);
     const object = state.adapter.local.mapZigInstanceToJs(state.this_handle, instance) catch |err| return WebIDLAdapter.conversionFailure(err);
     return .{ .kind = .object, .value = .{ .object = state.adapter.toBindingValue(object.toValue()) } };
 }

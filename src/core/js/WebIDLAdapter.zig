@@ -143,6 +143,39 @@ fn convertDescriptor(userdata: *anyopaque, value: binding.Value, parameter: *con
     if (parameter.nullable and js_value.isNullOrUndefined()) {
         return .{ .kind = parameter.kind, .value = .null };
     }
+    if (parameter.kind == .dictionary) {
+        if (!js_value.isObject()) return error.TypeError;
+        const fields = self.local.call_arena.alloc(binding.DictionaryField, parameter.type_descriptor.fields.len) catch |err| return conversionFailure(err);
+        for (fields, parameter.type_descriptor.fields) |*out, descriptor| {
+            out.* = .{ .name = descriptor.name, .value = .{ .kind = descriptor.type_descriptor.kind, .value = .null }, .present = false };
+            const object = js_value.toObject();
+            if (object.has(descriptor.name)) {
+                const property = object.get(descriptor.name) catch |err| return conversionFailure(err);
+                const field_parameter = binding.Parameter{
+                    .name = descriptor.name,
+                    .kind = descriptor.type_descriptor.kind,
+                    .nullable = descriptor.type_descriptor.nullable,
+                    .default_value = descriptor.default_value,
+                    .numeric_policy = descriptor.type_descriptor.numeric_policy,
+                    .string_policy = descriptor.type_descriptor.string_policy,
+                    .buffer_policy = descriptor.type_descriptor.buffer_policy,
+                    .type_descriptor = descriptor.type_descriptor,
+                };
+                out.value = convertDescriptor(userdata, self.toBindingValue(property), &field_parameter) catch |err| return err;
+                out.present = true;
+            } else if (descriptor.default_value) |literal| {
+                const field_parameter = binding.Parameter{
+                    .name = descriptor.name,
+                    .kind = descriptor.type_descriptor.kind,
+                    .default_value = literal,
+                    .type_descriptor = descriptor.type_descriptor,
+                };
+                out.value = convertDefaultDescriptor(userdata, literal, &field_parameter) catch |err| return err;
+                out.present = true;
+            }
+        }
+        return .{ .kind = .dictionary, .value = .{ .dictionary = .{ .fields = fields, .allocator = null } } };
+    }
     return switch (parameter.kind) {
         .boolean => .{ .kind = .boolean, .value = .{ .boolean = js_value.toBool() } },
         .long => blk: {
@@ -171,6 +204,12 @@ fn convertDefaultDescriptor(_: *anyopaque, literal: []const u8, parameter: *cons
     // The migrated fixture has exactly one default: optional USVString = "".
     if (parameter.kind == .usv_string and std.mem.eql(u8, literal, "\"\""))
         return .{ .kind = .usv_string, .value = .{ .usv_string = &.{} } };
+    if (parameter.kind == .dom_string and std.mem.eql(u8, literal, "\"utf-8\""))
+        return .{ .kind = .dom_string, .value = .{ .dom_string = &.{ 'u', 't', 'f', '-', '8' } } };
+    if (parameter.kind == .boolean and std.mem.eql(u8, literal, "false"))
+        return .{ .kind = .boolean, .value = .{ .boolean = false } };
+    if (parameter.kind == .dictionary and std.mem.eql(u8, literal, "{}"))
+        return .{ .kind = .dictionary, .value = .{ .dictionary = .{ .fields = &.{}, .allocator = null } } };
     return error.Unsupported;
 }
 
