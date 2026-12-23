@@ -4,7 +4,7 @@ Updated: 2026-12-23
 
 ## Repository state
 
-- Core: implementation commits `2a153b0b` and `b5a34dfa` are on `main`; tracking `origin/main` will be updated after push.
+- Core: `main` at `1cdd4af4` (`docs(webidl): checkpoint TextEncoderStream migration`), tracking `origin/main`; implementation commits `2a153b0b` and `b5a34dfa` are included.
 - IDL: `main` at `7c2aa4ba8c40e6121e610827568621819fb5f3a8`, tracking `origin/main`.
 - Core pin and IDL HEAD match exactly.
 - Existing untracked artifact: `koko-core/vendor/v8-wrapper/zig-pkg/`; preserved and excluded from commits.
