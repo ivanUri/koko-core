@@ -56,3 +56,14 @@ This slice intentionally covers the current zero-argument runtime surface. The b
 - Verification: `webidl-check`, `webidl-bindings-check`, clean-source ABI gate `1/1`, and full native suite `956/956` passed with `121` skipped.
 
 This is a verified member-level slice; the broader `CORE-IDL-805..807` group remains open in `CHECKLIST.md`.
+
+## CORE-IDL-805 — URL generated binding slice
+
+- Commit: `625ad7bd` (`feat(webidl): migrate URL to generated bindings`).
+- Generated contract: `URL`, `URLSearchParams`, URL component attributes, static `canParse`/`parse`, object URL methods, stringifier, and `toJSON` are declared in the fixture IDL.
+- Real V8 regression: `url_generated_binding.html` passed construction, component accessors/setters, `searchParams`, stringification, JSON conversion, static parsing, forged-receiver brand rejection, and object URL paths.
+- Semantics covered: explicit optional-base presence is preserved, generated static receiver dispatch uses the host `undefined` value, and generated `undefined` results map back to V8 correctly.
+- Legacy removed: `URL.JsApi` no longer declares legacy bridge constructor/function/accessor paths; V8 adapter and resource ownership remain host-owned.
+- Verification: `webidl-check`, `webidl-bindings-check`, clean-source ABI gate `1/1` in Debug and ReleaseSafe, URL/Worker/Rust URL focused tests, and full native suite `957/957` passed with `120` skipped; architecture audit reports `0 unresolved ownership`.
+
+This is a verified member-level slice; the broader production WebIDL migration and legacy deletion remain open in `CHECKLIST.md`.
