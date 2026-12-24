@@ -1019,6 +1019,8 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
 fn jsValueToTypedArray(comptime T: type, js_val: js.Value) !?[]T {
     var force_u8 = false;
     var array_buffer: ?*const v8.ArrayBuffer = null;
+    var array_buffer_base: ?*const v8.ArrayBufferBase = null;
+    var is_direct_buffer = false;
     var byte_len: usize = undefined;
     var byte_offset: usize = undefined;
 
@@ -1026,27 +1028,45 @@ fn jsValueToTypedArray(comptime T: type, js_val: js.Value) !?[]T {
         const buffer_handle: *const v8.ArrayBufferView = @ptrCast(js_val.handle);
         byte_len = v8.v8__ArrayBufferView__ByteLength(buffer_handle);
         byte_offset = v8.v8__ArrayBufferView__ByteOffset(buffer_handle);
-        array_buffer = v8.v8__ArrayBufferView__Buffer(buffer_handle).?;
+        array_buffer_base = v8.v8__ArrayBufferView__GetBuffer(buffer_handle).?;
     } else if (js_val.isArrayBufferView()) {
         force_u8 = true;
         const buffer_handle: *const v8.ArrayBufferView = @ptrCast(js_val.handle);
         byte_len = v8.v8__ArrayBufferView__ByteLength(buffer_handle);
         byte_offset = v8.v8__ArrayBufferView__ByteOffset(buffer_handle);
-        array_buffer = v8.v8__ArrayBufferView__Buffer(buffer_handle).?;
+        array_buffer_base = v8.v8__ArrayBufferView__GetBuffer(buffer_handle).?;
     } else if (js_val.isArrayBuffer()) {
         force_u8 = true;
+        is_direct_buffer = true;
         array_buffer = @ptrCast(js_val.handle);
         byte_len = v8.v8__ArrayBuffer__ByteLength(array_buffer);
         byte_offset = 0;
+        array_buffer_base = @ptrCast(array_buffer);
+    } else if (js_val.isSharedArrayBuffer()) {
+        force_u8 = true;
+        is_direct_buffer = true;
+        array_buffer_base = @ptrCast(js_val.handle);
+        byte_len = v8.v8__ArrayBufferBase__ByteLength(array_buffer_base.?);
+        byte_offset = 0;
     }
 
-    const backing_store_ptr = v8.v8__ArrayBuffer__GetBackingStore(array_buffer orelse return null);
+    const base_handle = array_buffer_base orelse return null;
+    if (v8.v8__ArrayBufferBase__WasDetached(base_handle)) return error.InvalidArgument;
+    if (is_direct_buffer) byte_len = v8.v8__ArrayBufferBase__ByteLength(base_handle);
+    var backing_store_ptr = v8.v8__ArrayBufferBase__GetBackingStore(base_handle);
+    defer v8.std__shared_ptr__v8__BackingStore__reset(&backing_store_ptr);
     if (byte_len == 0) {
         return &[_]T{};
     }
 
     const backing_store_handle = v8.std__shared_ptr__v8__BackingStore__get(&backing_store_ptr) orelse return null;
     const data = v8.v8__BackingStore__Data(backing_store_handle) orelse return null;
+    // This helper is also used for writable output parameters such as
+    // TextEncoder.encodeInto. Keep the view borrowed from its rooted JS
+    // handle; copying here would make native writes invisible to JavaScript.
+    // The temporary shared_ptr only keeps the V8 backing store alive while the
+    // pointer is obtained. The caller consumes it synchronously in this JS
+    // entry, before the rooted handle can be released.
     const base = @as([*]u8, @ptrCast(data)) + byte_offset;
 
     // 2. Validate alignment

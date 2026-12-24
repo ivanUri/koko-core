@@ -210,6 +210,37 @@ pub fn isFloat64Array(self: Value) bool {
     return v8.v8__Value__IsFloat64Array(self.handle);
 }
 
+pub fn isFloat16Array(self: Value) bool {
+    return v8.v8__Value__IsFloat16Array(self.handle);
+}
+
+pub fn isSharedArrayBuffer(self: Value) bool {
+    return v8.v8__Value__IsSharedArrayBuffer(self.handle);
+}
+
+/// Match a generated interface descriptor against the host brand table.
+/// TaggedOpaque stores the inclusive prototype chain, so a derived interface
+/// also matches each inherited interface without consulting a realm global.
+pub fn isBrandedName(self: Value, name: []const u8) bool {
+    @setEvalBranchQuota(10_000);
+    const bridge = @import("bridge.zig");
+    inline for (bridge.JsApis) |JsApi| {
+        if (@hasDecl(JsApi.Meta, "name") and std.mem.eql(u8, JsApi.Meta.name, name)) {
+            if (!self.isObject()) return false;
+            const obj_handle = self.toObject().handle;
+            if (v8.v8__Object__InternalFieldCount(obj_handle) == 0) return false;
+            const tao_ptr = v8.v8__Object__GetAlignedPointerFromInternalField(obj_handle, 0) orelse return false;
+            const tao: *@import("TaggedOpaque.zig") = @ptrCast(@alignCast(tao_ptr));
+            const expected = bridge.JsApiLookup.getId(JsApi);
+            for (tao.prototype_chain[0..tao.prototype_len]) |entry| {
+                if (entry.index == expected) return true;
+            }
+            return false;
+        }
+    }
+    return false;
+}
+
 // A few places in the code take various types, but want a string. This is a
 // type-aware version of toString(). If you do:
 //    (new ArrayBuffer(100)).toString()
@@ -232,20 +263,32 @@ pub fn toStringSmart(self: Value) ![]const u8 {
     var byte_offset: usize = 0;
     var byte_len: usize = undefined;
     var array_buffer: ?*const v8.ArrayBuffer = null;
+    var array_buffer_base: ?*const v8.ArrayBufferBase = null;
+    var is_direct_buffer = false;
 
     if (self.isTypedArray() or self.isArrayBufferView()) {
         const buffer_handle: *const v8.ArrayBufferView = @ptrCast(self.handle);
         byte_len = v8.v8__ArrayBufferView__ByteLength(buffer_handle);
         byte_offset = v8.v8__ArrayBufferView__ByteOffset(buffer_handle);
-        array_buffer = v8.v8__ArrayBufferView__Buffer(buffer_handle);
+        array_buffer_base = v8.v8__ArrayBufferView__GetBuffer(buffer_handle);
     } else if (self.isArrayBuffer()) {
+        is_direct_buffer = true;
         array_buffer = @ptrCast(self.handle);
         byte_len = v8.v8__ArrayBuffer__ByteLength(array_buffer);
+        array_buffer_base = @ptrCast(array_buffer);
+    } else if (self.isSharedArrayBuffer()) {
+        is_direct_buffer = true;
+        array_buffer_base = @ptrCast(self.handle);
+        byte_len = v8.v8__ArrayBufferBase__ByteLength(array_buffer_base.?);
     } else {
         return self.toStringSlice();
     }
 
-    const backing_store_ptr = v8.v8__ArrayBuffer__GetBackingStore(array_buffer orelse return "");
+    const array_base = array_buffer_base orelse @as(*const v8.ArrayBufferBase, @ptrCast(array_buffer orelse return ""));
+    if (v8.v8__ArrayBufferBase__WasDetached(array_base)) return error.TypeError;
+    if (is_direct_buffer) byte_len = v8.v8__ArrayBufferBase__ByteLength(array_base);
+    var backing_store_ptr = v8.v8__ArrayBufferBase__GetBackingStore(array_base);
+    defer v8.std__shared_ptr__v8__BackingStore__reset(&backing_store_ptr);
     if (byte_len == 0) {
         return &[_]u8{};
     }
@@ -253,8 +296,9 @@ pub fn toStringSmart(self: Value) ![]const u8 {
     const backing_store_handle = v8.std__shared_ptr__v8__BackingStore__get(&backing_store_ptr) orelse return "";
     const data = v8.v8__BackingStore__Data(backing_store_handle) orelse return "";
     const base = @as([*]const u8, @ptrCast(data)) + byte_offset;
-
-    return base[0..byte_len];
+    const bytes = try self.local.call_arena.alloc(u8, byte_len);
+    @memcpy(bytes, base[0..byte_len]);
+    return bytes;
 }
 
 pub fn isPromise(self: Value) bool {

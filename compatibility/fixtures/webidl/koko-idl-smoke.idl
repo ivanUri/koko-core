@@ -3,6 +3,8 @@ interface KokoIdlSmoke {
   readonly attribute DOMString name;
   attribute boolean enabled;
   long add(long left, long right);
+  long typedArrayByteLength([AllowShared] Uint8Array input);
+  long bufferSourceByteLength([AllowResizable] BufferSource input);
 };
 
 // Production migration pilot. The result dictionary crosses the structured

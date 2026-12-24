@@ -6,7 +6,7 @@ Chỉ các mục chưa hoàn thành hoặc chưa có đủ bằng chứng đư�
 
 | ID | Module/file | Cũ → đích | Dependency | Test bắt buộc | Nghiệm thu | Trạng thái |
 |---|---|---|---|---|---|---|
-| CORE-IDL-009 | `src/core/js/WebIDLAdapter.zig`, generated bindings, `KokoIdlSmoke`, `TextEncoder` | call-scoped adapter/arena → ownership contract của generated binding + host | caller và persistent-handle audit | full native suite, failure/reentrancy/realm tests | mỗi handle có một terminal release trên success/error/teardown | TODO |
+| CORE-IDL-009 | `src/core/js/WebIDLAdapter.zig`, generated bindings, `KokoIdlSmoke`, `TextEncoder` | call-scoped adapter/arena → ownership contract của generated binding + host | caller và persistent-handle audit | full native suite, failure/reentrancy/realm tests | mỗi handle có một terminal release trên success/error/teardown | IN_PROGRESS |
 | CORE-IDL-010 | GitHub Actions/PR #16 | CI result hiện còn stale Format failure → xác nhận workflow trên merge commit | CI rerun hoặc workflow run mới | CI build, ABI, format, native suite | CI xanh trên `ad676abd` hoặc blocker có link/run ID | BLOCKED |
 
 ## P1/P2 — primitive, numeric và string
@@ -20,9 +20,9 @@ Chỉ các mục chưa hoàn thành hoặc chưa có đủ bằng chứng đư�
 
 | ID | Module/file | Cũ → đích | Dependency | Test bắt buộc | Nghiệm thu | Trạng thái |
 |---|---|---|---|---|---|---|
-| CORE-IDL-301..307 | V8 wrapper, `WebIDLAdapter`, Blob/TextEncoder consumers | typed-array checks ad hoc → BufferSource descriptors của IDL | host capability audit | ArrayBuffer/SharedArrayBuffer/DataView/TypedArray matrix | descriptor mapping và range/offset đúng | TODO |
-| CORE-IDL-308..310 | pinned V8 wrapper + host capability layer | giả định buffer state → detached/resizable/AllowShared/AllowResizable capability thật | capability APIs của pinned V8 | detached/resizable matrix | không giả định state khi host không đọc được | BLOCKED |
-| CORE-IDL-311..316 | Blob/TextEncoder and buffer consumers | copy/release phân tán → ownership contract thống nhất | 301..310 | offset/length/alignment, lifetime, zero-length, cleanup | mỗi consumer có regression và không duplicate conversion | TODO |
+| CORE-IDL-301..307 | V8 wrapper, `WebIDLAdapter`, Blob/TextEncoder consumers | typed-array checks ad hoc → BufferSource descriptors của IDL | host capability audit | ArrayBuffer/SharedArrayBuffer/DataView/TypedArray matrix | descriptor mapping và range/offset đúng | IN_PROGRESS |
+| CORE-IDL-308..310 | pinned V8 wrapper + host capability layer | giả định buffer state → detached/resizable/AllowShared/AllowResizable capability thật | capability APIs của pinned V8 | detached/resizable matrix | không giả định state khi host không đọc được | IN_PROGRESS |
+| CORE-IDL-311..316 | Blob/TextEncoder and buffer consumers | copy/release phân tán → ownership contract thống nhất | 301..310 | offset/length/alignment, lifetime, zero-length, cleanup | mỗi consumer có regression và không duplicate conversion | IN_PROGRESS |
 
 ## P4 — composite types
 

@@ -586,10 +586,34 @@ SharedPtr v8__ArrayBuffer__GetBackingStore(const v8::ArrayBuffer& self) {
     return make_pod<SharedPtr>(ptr_to_local(&self)->GetBackingStore());
 }
 
+size_t v8__ArrayBufferBase__ByteLength(const v8::ArrayBufferBase& self) {
+    return self.ByteLength();
+}
+
+SharedPtr v8__ArrayBufferBase__GetBackingStore(const v8::ArrayBufferBase& self) {
+    return make_pod<SharedPtr>(ptr_to_local(&self)->GetBackingStore());
+}
+
+bool v8__ArrayBufferBase__IsShared(const v8::ArrayBufferBase& self) {
+    return self.IsShared();
+}
+
+bool v8__ArrayBufferBase__WasDetached(const v8::ArrayBufferBase& self) {
+    return self.WasDetached();
+}
+
+bool v8__ArrayBufferBase__IsResizableByUserJavaScript(const v8::ArrayBufferBase& self) {
+    return self.IsResizableByUserJavaScript();
+}
+
 // ArrayBufferView
 
 const v8::ArrayBuffer* v8__ArrayBufferView__Buffer(const v8::ArrayBufferView& self) {
     return local_to_ptr(ptr_to_local(&self)->Buffer());
+}
+
+const v8::ArrayBufferBase* v8__ArrayBufferView__GetBuffer(const v8::ArrayBufferView& self) {
+    return local_to_ptr(ptr_to_local(&self)->GetBuffer());
 }
 
 size_t v8__ArrayBufferView__ByteLength(const v8::ArrayBufferView& self) {
@@ -1233,7 +1257,11 @@ bool v8__Value__IsFloat32Array(const v8::Value& self) { return self.IsFloat32Arr
 
 bool v8__Value__IsFloat64Array(const v8::Value& self) { return self.IsFloat64Array(); }
 
+bool v8__Value__IsFloat16Array(const v8::Value& self) { return self.IsFloat16Array(); }
+
 bool v8__Value__IsArrayBuffer(const v8::Value& self) { return self.IsArrayBuffer(); }
+
+bool v8__Value__IsSharedArrayBuffer(const v8::Value& self) { return self.IsSharedArrayBuffer(); }
 
 bool v8__Value__IsArrayBufferView(const v8::Value& self) { return self.IsArrayBufferView(); }
 

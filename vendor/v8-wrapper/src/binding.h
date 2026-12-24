@@ -42,6 +42,7 @@ typedef Value Float16Array;
 typedef Value Float32Array;
 typedef Value Float64Array;
 typedef Value ArrayBuffer;
+typedef Value ArrayBufferBase;
 typedef Value SharedArrayBuffer;
 typedef Value ArrayBufferView;
 typedef Value External;
@@ -391,9 +392,15 @@ const ArrayBuffer* v8__ArrayBuffer__New(Isolate* isolate, size_t byte_len);
 const ArrayBuffer* v8__ArrayBuffer__New2(Isolate* isolate, const SharedPtr* backing_store);
 size_t v8__ArrayBuffer__ByteLength(const ArrayBuffer* self);
 SharedPtr v8__ArrayBuffer__GetBackingStore(const ArrayBuffer* self);
+size_t v8__ArrayBufferBase__ByteLength(const ArrayBufferBase* self);
+SharedPtr v8__ArrayBufferBase__GetBackingStore(const ArrayBufferBase* self);
+bool v8__ArrayBufferBase__IsShared(const ArrayBufferBase* self);
+bool v8__ArrayBufferBase__WasDetached(const ArrayBufferBase* self);
+bool v8__ArrayBufferBase__IsResizableByUserJavaScript(const ArrayBufferBase* self);
 
 // ArrayBufferView
 const ArrayBuffer* v8__ArrayBufferView__Buffer(const ArrayBufferView* self);
+const ArrayBufferBase* v8__ArrayBufferView__GetBuffer(const ArrayBufferView* self);
 size_t v8__ArrayBufferView__ByteLength(const ArrayBufferView* self);
 size_t v8__ArrayBufferView__ByteOffset(const ArrayBufferView* self);
 
@@ -594,7 +601,9 @@ bool v8__Value__IsBigInt64Array(const Value* self);
 bool v8__Value__IsBigUint64Array(const Value* self);
 bool v8__Value__IsFloat32Array(const Value* self);
 bool v8__Value__IsFloat64Array(const Value* self);
+bool v8__Value__IsFloat16Array(const Value* self);
 bool v8__Value__IsArrayBuffer(const Value* self);
+bool v8__Value__IsSharedArrayBuffer(const Value* self);
 bool v8__Value__IsArrayBufferView(const Value* self);
 bool v8__Value__IsUint8Array(const Value* self);
 bool v8__Value__IsExternal(const Value* self);

@@ -30,6 +30,21 @@ try {
 
   smoke.enabled = true;
   checks.push(smoke.enabled === true);
+  const bytes = new Uint8Array([1, 2, 3, 4]);
+  checks.push(smoke.typedArrayByteLength(bytes.subarray(1, 3)) === 2);
+  checks.push(smoke.bufferSourceByteLength(bytes.subarray(1, 3)) === 2);
+  checks.push(smoke.bufferSourceByteLength(new DataView(bytes.buffer, 1, 2)) === 2);
+  checks.push(smoke.bufferSourceByteLength(new ArrayBuffer(5)) === 5);
+  if (typeof SharedArrayBuffer === "function") {
+    const shared = new SharedArrayBuffer(6);
+    checks.push(smoke.typedArrayByteLength(new Uint8Array(shared)) === 6);
+  }
+  if (typeof ArrayBuffer === "function" && (() => {
+    try { return new ArrayBuffer(4, { maxByteLength: 8 }).resizable === true; }
+    catch { return false; }
+  })()) {
+    checks.push(smoke.bufferSourceByteLength(new ArrayBuffer(4, { maxByteLength: 8 })) === 4);
+  }
   document.body.textContent = JSON.stringify(checks);
   if (checks.every(Boolean)) document.body.id = "pass";
 } catch (error) {

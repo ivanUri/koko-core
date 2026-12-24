@@ -405,7 +405,7 @@ pub const Isolate = struct {
     };
 
     pub fn memoryPressureNotification(self: Self, level: MemoryPressureLevel) void {
-        c.v8__Isolate__MemoryPressureNotification(self.handle, @intFromEnum(level));
+        c.v8__Isolate__MemoryPressureNotification(self.handle, @backingInt(level));
     }
 
     pub fn getHeapStatistics(self: Self) c.HeapStatistics {
@@ -966,7 +966,7 @@ pub fn Persistent(comptime T: type) type {
         /// When cb_type is kInternalFields, the object fields are expected to be set with setAlignedPointerInInternalField.
         /// The pointer value must be a multiple of 2 due to how v8 encodes the pointers.
         pub fn setWeakFinalizer(self: *Self, finalizer_ctx: *anyopaque, cb: c.WeakCallback, cb_type: WeakCallbackType) void {
-            c.v8__Persistent__SetWeakFinalizer(@as(*c.Persistent, @ptrCast(&self.handle)), finalizer_ctx, cb, @intFromEnum(cb_type));
+            c.v8__Persistent__SetWeakFinalizer(@as(*c.Persistent, @ptrCast(&self.handle)), finalizer_ctx, cb, @backingInt(cb_type));
         }
 
         /// Should only be called if you know the underlying type is a v8.Function.
@@ -1900,8 +1900,8 @@ pub const ScriptCompiler = struct {
         const mb_res = c.v8__ScriptCompiler__CompileModule(
             iso.handle,
             &src.inner,
-            @intFromEnum(options),
-            @intFromEnum(reason),
+            @backingInt(options),
+            @backingInt(reason),
         );
         if (mb_res) |res| {
             return Module{
@@ -1916,8 +1916,8 @@ pub const ScriptCompiler = struct {
         const mb_res = c.v8__ScriptCompiler__Compile(
             ctx.handle,
             &src.inner,
-            @intFromEnum(options),
-            @intFromEnum(reason),
+            @backingInt(options),
+            @backingInt(reason),
         );
         if (mb_res) |res| {
             return Script{
@@ -1943,8 +1943,8 @@ pub const ScriptCompiler = struct {
             c_args,
             context_extensions.len,
             c_exts,
-            @intFromEnum(options),
-            @intFromEnum(reason),
+            @backingInt(options),
+            @backingInt(reason),
         );
         if (mb_res) |res| {
             return Function{
@@ -1993,7 +1993,7 @@ pub const Module = struct {
     handle: *const c.Module,
 
     pub fn getStatus(self: Self) Status {
-        return @as(Status, @enumFromInt(c.v8__Module__GetStatus(self.handle)));
+        return @as(Status, @fromBackingInt(@intCast(c.v8__Module__GetStatus(self.handle))));
     }
 
     pub fn getException(self: Self) Value {
@@ -2418,7 +2418,7 @@ pub const Promise = struct {
     }
 
     pub fn getState(self: Self) State {
-        return @as(State, @enumFromInt(c.v8__Promise__State(self.handle)));
+        return @as(State, @fromBackingInt(@intCast(c.v8__Promise__State(self.handle))));
     }
 
     /// [V8]
@@ -2548,6 +2548,24 @@ pub const ArrayBuffer = struct {
     }
 };
 
+pub const ArrayBufferBase = c.ArrayBufferBase;
+
+pub fn arrayBufferBaseByteLength(handle: *const ArrayBufferBase) usize {
+    return c.v8__ArrayBufferBase__ByteLength(handle);
+}
+
+pub fn arrayBufferBaseIsShared(handle: *const ArrayBufferBase) bool {
+    return c.v8__ArrayBufferBase__IsShared(handle);
+}
+
+pub fn arrayBufferBaseWasDetached(handle: *const ArrayBufferBase) bool {
+    return c.v8__ArrayBufferBase__WasDetached(handle);
+}
+
+pub fn arrayBufferBaseIsResizableByUserJavaScript(handle: *const ArrayBufferBase) bool {
+    return c.v8__ArrayBufferBase__IsResizableByUserJavaScript(handle);
+}
+
 pub const ArrayBufferView = struct {
     const Self = @This();
 
@@ -2557,6 +2575,10 @@ pub const ArrayBufferView = struct {
         return .{
             .handle = c.v8__ArrayBufferView__Buffer(self.handle).?,
         };
+    }
+
+    pub fn getBufferBase(self: Self) *const ArrayBufferBase {
+        return c.v8__ArrayBufferView__GetBuffer(self.handle).?;
     }
 
     pub fn castFrom(val: anytype) Self {

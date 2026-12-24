@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-24",
-  "core_head": "57dd270d",
+  "core_head": "77df74fedbac646964c401fbb33654c0cecbf50c",
   "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
@@ -32,7 +32,7 @@
     {
       "surface": "KokoIdlSmoke",
       "files": ["src/core/webapi/KokoIdlSmoke.zig"],
-      "evidence": "generated constructor/method/attribute/brand path through real V8; full native suite"
+      "evidence": "generated constructor/method/attribute/brand path through real V8; Uint8Array/DataView/ArrayBuffer/SharedArrayBuffer/resizable BufferSource matrix; full native suite"
     },
     {
       "surface": "TextEncoder",
@@ -105,7 +105,6 @@
     "src/core/webapi/Blob.zig: legacy bridge size/type accessor declarations"
   ],
   "blocked": [
-    "BufferSource detached/resizable detection until pinned V8 capability exists",
     "full WPT/idlharness runtime verification",
     "mass production registration and legacy deletion until caller/ownership evidence exists",
     "post-merge CI confirmation for ad676abd"

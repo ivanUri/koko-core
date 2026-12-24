@@ -143,6 +143,7 @@ fn nativeEncodeInto(userdata: *anyopaque, receiver: idl.binding.Value, arguments
     defer state.adapter.local.call_arena.free(source);
     const destination = js.TypedArray(u8){ .values = arguments[1].value.typed_array.bytes };
     const counts = encodeIntoBytes(source, destination);
+    try WebIDLAdapter.writeTypedArrayBytes(state.adapter, &arguments[1].value.typed_array);
     const allocator = state.adapter.local.call_arena;
     const fields = try allocator.alloc(idl.binding.DictionaryField, 2);
     fields[0] = .{ .name = "read", .value = .{ .kind = .unsigned_long_long, .value = .{ .unsigned_long_long = @intCast(counts.read) } } };

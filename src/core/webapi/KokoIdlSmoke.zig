@@ -94,6 +94,28 @@ fn nativeSetEnabled(userdata: *anyopaque, receiver: idl.binding.Value, value: *c
     state.instance.enabled = value.value.boolean;
 }
 
+fn nativeTypedArrayByteLength(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
+    const state: *InstanceState = @ptrCast(@alignCast(userdata));
+    try state.adapter.requireBrand(KokoIdlSmoke, receiver);
+    if (arguments.len != 1) return error.TypeError;
+    const length = switch (arguments[0].value) {
+        .typed_array => |item| item.byte_length,
+        else => return error.TypeError,
+    };
+    return .{ .kind = .long, .value = .{ .long = @intCast(length) } };
+}
+
+fn nativeBufferSourceByteLength(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
+    const state: *InstanceState = @ptrCast(@alignCast(userdata));
+    try state.adapter.requireBrand(KokoIdlSmoke, receiver);
+    if (arguments.len != 1) return error.TypeError;
+    const length = switch (arguments[0].value) {
+        .buffer_source => |item| item.byte_length,
+        else => return error.TypeError,
+    };
+    return .{ .kind = .long, .value = .{ .long = @intCast(length) } };
+}
+
 fn constructorCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     var caller: Caller = undefined;
     if (!caller.initFromHandle(handle)) return;
@@ -140,6 +162,56 @@ fn addCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     };
     const receiver = receiverValue(&caller.local, info);
     const result = binding.invokeMethod(receiver, arguments) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    info.getReturnValue().set(adapter.fromBindingValue(result));
+}
+
+fn typedArrayByteLengthCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
+    var caller: Caller = undefined;
+    if (!caller.initFromHandle(handle)) return;
+    defer caller.deinit();
+
+    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
+        return;
+    };
+    const host = adapter.host();
+    var state = InstanceState{ .adapter = &adapter, .instance = instance };
+    const binding = generated.KokoIdlSmoke.make_typedArrayByteLength(&host, @ptrCast(&state), caller.local.call_arena, nativeTypedArrayByteLength);
+    const arguments = bindingArguments(&caller.local, info) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    info.getReturnValue().set(adapter.fromBindingValue(result));
+}
+
+fn bufferSourceByteLengthCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
+    var caller: Caller = undefined;
+    if (!caller.initFromHandle(handle)) return;
+    defer caller.deinit();
+
+    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
+        return;
+    };
+    const host = adapter.host();
+    var state = InstanceState{ .adapter = &adapter, .instance = instance };
+    const binding = generated.KokoIdlSmoke.make_bufferSourceByteLength(&host, @ptrCast(&state), caller.local.call_arena, nativeBufferSourceByteLength);
+    const arguments = bindingArguments(&caller.local, info) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
         bindingFailure(&caller.local, info, err);
         return;
     };
@@ -221,10 +293,12 @@ pub const JsApi = struct {
     pub const name = js.bridge.Accessor{ .getter = nameGetter };
     pub const enabled = js.bridge.Accessor{ .getter = enabledGetter, .setter = enabledSetter };
     pub const add = js.bridge.Function{ .static = false, .arity = 2, .func = addCallback };
+    pub const typedArrayByteLength = js.bridge.Function{ .static = false, .arity = 1, .func = typedArrayByteLengthCallback };
+    pub const bufferSourceByteLength = js.bridge.Function{ .static = false, .arity = 1, .func = bufferSourceByteLengthCallback };
 };
 
 const testing = @import("../../testing/testing.zig");
 
-test "V8 migration: generated koko-idl binding executes through Core" {
-    try testing.htmlRunner("koko_idl_generated_binding.html", .{});
+test "koko_idl_generated_binding: generated koko-idl binding executes through Core" {
+    try testing.htmlRunner("regression/koko_idl_generated_binding.html", .{});
 }
