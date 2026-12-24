@@ -70,7 +70,6 @@ function parseArgs(argv) {
     httpMaxConcurrent: null,
     httpMaxHostOpen: null,
     resourcePolicy: "full",
-    lightpandaEnableExternalStylesheets: false,
     cdpMaxConnections: 64,
     cdpMaxPendingConnections: 128,
     cdpThreadStackMb: 4,
@@ -87,7 +86,6 @@ function parseArgs(argv) {
     kokoLabel: null,
     expectedV8PointerCompression: null,
     chromeBin: null,
-    lightpandaBin: null,
     optimize: "unknown",
     allowNonRelease: false,
     allowFailures: false,
@@ -117,7 +115,6 @@ function parseArgs(argv) {
     else if (argument === "--http-max-concurrent") options.httpMaxConcurrent = positiveInteger(next(), argument, 1);
     else if (argument === "--http-max-host-open") options.httpMaxHostOpen = positiveInteger(next(), argument, 1);
     else if (argument === "--resource-policy") options.resourcePolicy = next();
-    else if (argument === "--lightpanda-enable-external-stylesheets") options.lightpandaEnableExternalStylesheets = true;
     else if (argument === "--cdp-max-connections") options.cdpMaxConnections = positiveInteger(next(), argument, 1);
     else if (argument === "--cdp-max-pending-connections") options.cdpMaxPendingConnections = positiveInteger(next(), argument, 1);
     else if (argument === "--cdp-thread-stack-mb") options.cdpThreadStackMb = positiveInteger(next(), argument, 1);
@@ -143,7 +140,6 @@ function parseArgs(argv) {
       options.expectedV8PointerCompression = value === "on";
     }
     else if (argument === "--chrome-bin") options.chromeBin = next();
-    else if (argument === "--lightpanda-bin") options.lightpandaBin = next();
     else if (argument === "--optimize") options.optimize = next();
     else if (argument === "--allow-non-release") options.allowNonRelease = true;
     else if (argument === "--allow-failures") options.allowFailures = true;
@@ -178,7 +174,7 @@ function printHelp() {
     `  node bench/runner.mjs [options]\n\n` +
     `Options:\n` +
     `  --suite <all|startup,navigation,session-lifecycle,idle-memory,concurrency,network,dom-js,heavy-site,context-recycle,agent,long-run,real-sites,resource-policy>\n` +
-    `  --baseline <koko-cdp,chromium-cdp,lightpanda-cdp,playwright-chromium|all>\n` +
+    `  --baseline <koko-cdp,chromium-cdp,playwright-chromium|all>\n` +
     `  --warmup <n> --iterations <n>\n` +
     `  --memory-warmup <n> --memory-iterations <n> --density <1,10,50,100,250,500,1000>\n` +
     `  --active-sessions <n> (idle-memory: navigate this many sessions)\n` +
@@ -186,7 +182,6 @@ function printHelp() {
     `  --long-run-warmup <n> --long-run-iterations <n>\n` +
     `  --http-max-concurrent <n> --http-max-host-open <n> (Koko)\n` +
     `  --resource-policy <full|no-images|no-css|text-only|defer-images> (Koko)\n` +
-    `  --lightpanda-enable-external-stylesheets (Lightpanda)\n` +
     `  --cdp-max-connections <n> (Koko)\n` +
     `  --cdp-max-pending-connections <n> (Koko)\n` +
     `  --cdp-thread-stack-mb <n> (Koko)\n` +
@@ -194,7 +189,7 @@ function printHelp() {
     `  --worker-max-rss <bytes> (Koko)\n` +
     `  --site-file <json> --real-warmup <n> --real-iterations <n> --real-settle-ms <ms>\n` +
     `  --real-timeout-ms <ms>\n` +
-    `  --koko-bin <path> --chrome-bin <path> --lightpanda-bin <path> --output <directory>\n` +
+    `  --koko-bin <path> --chrome-bin <path> --output <directory>\n` +
     `  --koko-label <name> (record the exact Koko build/profile under test)\n` +
     `  --expected-v8-pointer-compression <on|off> (fail if the binary reports another V8 profile)\n` +
     `  --timeout-ms <ms> --idle-settle-ms <ms>\n` +
@@ -222,11 +217,6 @@ function validateOptions(options) {
   }
   if (options.baselines.includes("chromium-cdp") || options.baselines.includes("playwright-chromium")) {
     options.chromeBin = detectChrome(options.chromeBin);
-  }
-  if (options.baselines.includes("lightpanda-cdp")) {
-    if (!options.lightpandaBin) throw new Error("--lightpanda-bin is required for lightpanda-cdp");
-    options.lightpandaBin = resolve(projectRoot, options.lightpandaBin);
-    if (!existsSync(options.lightpandaBin)) throw new Error(`Lightpanda binary not found: ${options.lightpandaBin}`);
   }
   options.output = resolve(projectRoot, options.output);
   options.realSiteFile = resolve(projectRoot, options.realSiteFile);
@@ -271,12 +261,10 @@ async function main() {
     projectRoot,
     kokoBin: options.kokoBin,
     chromeBin: options.chromeBin,
-    lightpandaBin: options.lightpandaBin,
     timeoutMs: options.timeoutMs,
     httpMaxConcurrent: options.httpMaxConcurrent,
     httpMaxHostOpen: options.httpMaxHostOpen,
     resourcePolicy: options.resourcePolicy,
-    lightpandaEnableExternalStylesheets: options.lightpandaEnableExternalStylesheets,
     cdpMaxConnections: options.cdpMaxConnections,
     cdpMaxPendingConnections: options.cdpMaxPendingConnections,
     cdpThreadStackMb: options.cdpThreadStackMb,
@@ -297,7 +285,6 @@ async function main() {
     kokoBin: options.kokoBin,
     kokoLabel: options.kokoLabel,
     chromeBin: options.chromeBin,
-    lightpandaBin: options.lightpandaBin,
     optimize: options.optimize,
     options: {
       suites: options.suites,
@@ -315,7 +302,6 @@ async function main() {
       httpMaxConcurrent: options.httpMaxConcurrent,
       httpMaxHostOpen: options.httpMaxHostOpen,
       resourcePolicy: options.resourcePolicy,
-      lightpandaEnableExternalStylesheets: options.lightpandaEnableExternalStylesheets,
       cdpMaxConnections: options.cdpMaxConnections,
       cdpMaxPendingConnections: options.cdpMaxPendingConnections,
       cdpThreadStackMb: options.cdpThreadStackMb,

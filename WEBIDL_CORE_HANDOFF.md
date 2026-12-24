@@ -5,7 +5,7 @@
 ## 1. Bối cảnh và mục tiêu
 
 - Repository: https://github.com/ivanUri/koko-core
-- Koko là browser runtime headless AI-native, phát triển từ Lightpanda. Zig giữ quyền sở hữu DOM, realm, lifecycle, scheduler, navigation, resource loading; V8 thực thi JavaScript; thư viện Rust/C/C++ hỗ trợ các thuật toán phù hợp.
+- Koko là browser runtime headless AI-native. Zig giữ quyền sở hữu DOM, realm, lifecycle, scheduler, navigation, resource loading; V8 thực thi JavaScript; thư viện Rust/C/C++ hỗ trợ các thuật toán phù hợp.
 - Mục tiêu sản phẩm: crawl, hiểu nội dung và tương tác với web/SPA ở quy mô lớn; không chạy đua triển khai mọi API của Chromium.
 - Vấn đề: số lượng Web API rất lớn. Một người phát triển không nên tự viết tokenizer/parser, boilerplate bindings và toàn bộ test. Chủ dự án yêu cầu tận dụng thư viện và test cộng đồng đã được chứng minh.
 - Quyết định: mở rộng generator và Bridge/Caller hiện có, không xây engine DOM thứ hai, không fork toàn bộ Blink/Gecko compiler, không đưa Node.js vào binary runtime.

@@ -339,7 +339,7 @@ async function main() {
     return;
   }
   if (!existsSync(options.kokoBin)) throw new Error(`Koko binary not found: ${options.kokoBin}`);
-  const needsChrome = options.baselines.some((id) => ["chromium-cdp", "lightpanda-cdp", "playwright"].includes(id));
+  const needsChrome = options.baselines.some((id) => ["chromium-cdp", "playwright"].includes(id));
   options.chromeBin = needsChrome ? detectChrome(options.chromeBin) : null;
   const urls = await loadUrls(options.urlsFile);
   await mkdir(path.dirname(options.outputDir), { recursive: true });

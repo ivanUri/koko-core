@@ -3,10 +3,9 @@ import { delimiter } from "node:path";
 import { ChromiumCdpAdapter } from "./chromium-cdp.mjs";
 import { KokoCoreAdapter } from "./koko-core.mjs";
 import { KokoCdpAdapter } from "./koko-cdp.mjs";
-import { LightpandaCdpAdapter } from "./lightpanda-cdp.mjs";
 import { PlaywrightAdapter } from "./playwright.mjs";
 
-const adapterTypes = [KokoCoreAdapter, KokoCdpAdapter, ChromiumCdpAdapter, LightpandaCdpAdapter, PlaywrightAdapter];
+const adapterTypes = [KokoCoreAdapter, KokoCdpAdapter, ChromiumCdpAdapter, PlaywrightAdapter];
 
 function executableOnPath(name) {
   for (const directory of (process.env.PATH ?? "").split(delimiter)) {
