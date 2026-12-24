@@ -175,7 +175,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(TextDecoderStream, generated.make_init, nativeConstruct) };
+    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
     pub const encoding = js.bridge.Accessor{ .getter = IdlHost.getter(TextDecoderStream, generated.make_encoding, nativeGetEncoding) };
     pub const readable = js.bridge.Accessor{ .getter = IdlHost.getter(TextDecoderStream, generated.make_readable, nativeGetReadable) };
     pub const writable = js.bridge.Accessor{ .getter = IdlHost.getter(TextDecoderStream, generated.make_writable, nativeGetWritable) };

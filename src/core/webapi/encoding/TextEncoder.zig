@@ -27,20 +27,6 @@ pub fn init() TextEncoder {
     return .{};
 }
 
-pub fn getEncoding(_: *const TextEncoder) []const u8 {
-    return "utf-8";
-}
-
-pub fn encode(_: *const TextEncoder, v_: ?js.Value) !js.TypedArray(u8) {
-    const v = v_ orelse return .{ .values = "" };
-
-    if (v.isUndefined()) {
-        return .{ .values = "" };
-    }
-
-    return .{ .values = try js.WebIDLString.usvString(v) };
-}
-
 const EncodeIntoResult = struct { read: usize, written: usize };
 
 fn encodeIntoBytes(source: []const u8, destination: js.TypedArray(u8)) EncodeIntoResult {
@@ -62,28 +48,6 @@ fn encodeIntoBytes(source: []const u8, destination: js.TypedArray(u8)) EncodeInt
     }
 
     return .{ .read = read, .written = written };
-}
-
-fn encodeIntoWithLocal(source: []const u8, destination: js.TypedArray(u8), local: *const js.Local) !js.Value {
-    const counts = encodeIntoBytes(source, destination);
-    const result = local.newObject();
-    _ = try result.set("read", counts.read, .{});
-    _ = try result.set("written", counts.written, .{});
-    return result.toValue();
-}
-
-/// Encode a string into an existing Uint8Array without allocating a second
-/// buffer. `read` is measured in UTF-16 code units while `written` is the
-/// number of UTF-8 bytes copied, matching the Encoding Standard contract.
-pub fn encodeInto(_: *const TextEncoder, source: []const u8, destination: js.TypedArray(u8), exec: *const js.Execution) !js.Value {
-    const local = exec.context.local orelse return error.JsEntryIllegal;
-    return encodeIntoWithLocal(source, destination, local);
-}
-
-// Convert through Caller before resolving the destination argument. Keep the
-// native encodeInto implementation available to internal Zig callers.
-fn encodeIntoWebIDL(self: *const TextEncoder, source: js.USVString, destination: js.TypedArray(u8), exec: *const js.Execution) !js.Value {
-    return self.encodeInto(source.value, destination, exec);
 }
 
 fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
@@ -134,7 +98,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(TextEncoder, generated.make_init, nativeConstruct) };
+    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
     pub const encode = js.bridge.Function{ .static = false, .arity = 1, .func = IdlHost.method(TextEncoder, generated.make_encode, nativeEncode) };
     pub const encodeInto = js.bridge.Function{ .static = false, .arity = 2, .func = IdlHost.method(TextEncoder, generated.make_encodeInto, nativeEncodeInto) };
     pub const encoding = js.bridge.Accessor{ .getter = IdlHost.getter(TextEncoder, generated.make_encoding, nativeGetEncoding) };

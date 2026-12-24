@@ -6,7 +6,7 @@
 //! Web API implementation.
 
 const idl = @import("koko_idl");
-const generated = @import("../js/webidl_native.zig").generated_smoke;
+const generated = @import("../js/webidl_native.zig").generated;
 const js = @import("../js/js.zig");
 const IdlHost = @import("../js/WebIDLHost.zig");
 
@@ -109,7 +109,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = js.bridge.Constructor{ .arity = 1, .func = IdlHost.constructor(KokoIdlSmoke, generated.KokoIdlSmoke.make_init, nativeConstruct) };
+    pub const constructor = js.bridge.Constructor{ .arity = 1, .func = IdlHost.constructor(generated.KokoIdlSmoke.make_init, nativeConstruct) };
     pub const name = js.bridge.Accessor{ .getter = IdlHost.getter(KokoIdlSmoke, generated.KokoIdlSmoke.make_name, nativeGetName) };
     pub const enabled = js.bridge.Accessor{ .getter = IdlHost.getter(KokoIdlSmoke, generated.KokoIdlSmoke.make_enabled, nativeGetEnabled), .setter = IdlHost.setter(KokoIdlSmoke, generated.KokoIdlSmoke.make_enabled, nativeGetEnabled, nativeSetEnabled) };
     pub const add = js.bridge.Function{ .static = false, .arity = 2, .func = IdlHost.method(KokoIdlSmoke, generated.KokoIdlSmoke.make_add, nativeAdd) };

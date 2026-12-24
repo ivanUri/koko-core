@@ -1064,7 +1064,7 @@ fn jsValueToTypedArray(comptime T: type, js_val: js.Value) !?[]T {
     const backing_store_handle = v8.std__shared_ptr__v8__BackingStore__get(&backing_store_ptr) orelse return null;
     const data = v8.v8__BackingStore__Data(backing_store_handle) orelse return null;
     // This helper is also used for writable output parameters such as
-    // TextEncoder.encodeInto. Keep the view borrowed from its rooted JS
+    // crypto.getRandomValues. Keep the view borrowed from its rooted JS
     // handle; copying here would make native writes invisible to JavaScript.
     // The temporary shared_ptr only keeps the V8 backing store alive while the
     // pointer is obtained. The caller consumes it synchronously in this JS

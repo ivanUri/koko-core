@@ -80,7 +80,7 @@ fn receiverValue(adapter: *const Adapter, info: Caller.FunctionCallbackInfo) bin
     return adapter.toBindingValue(.{ .local = adapter.local, .handle = @ptrCast(info.getThis()) });
 }
 
-pub fn constructor(comptime T: type, comptime make: anytype, comptime native: binding.NativeConstructor) Callback {
+pub fn constructor(comptime make: anytype, comptime native: binding.NativeConstructor) Callback {
     return &struct {
         fn callback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
             var caller: Caller = undefined;
@@ -88,7 +88,7 @@ pub fn constructor(comptime T: type, comptime make: anytype, comptime native: bi
             defer caller.deinit();
             const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
             if (!info.isConstructCall()) return fail(&caller.local, info, error.TypeError);
-            var adapter = Adapter.forInterface(T, &caller.local);
+            var adapter = Adapter{ .local = &caller.local };
             var state = Construct{ .adapter = &adapter, .this_handle = info.getThis() };
             const host = adapter.host();
             const operation = make(&host, @ptrCast(&state), caller.local.call_arena, native);
@@ -106,7 +106,7 @@ pub fn getter(comptime T: type, comptime make: anytype, comptime native: binding
             if (!caller.initFromHandle(handle)) return;
             defer caller.deinit();
             const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-            var adapter = Adapter.forInterface(T, &caller.local);
+            var adapter = Adapter{ .local = &caller.local };
             const instance = TaggedOpaque.fromJS(*T, info.getThis()) catch return fail(&caller.local, info, error.TypeError);
             var state = Instance(T){ .adapter = &adapter, .instance = instance };
             const host = adapter.host();
@@ -124,7 +124,7 @@ pub fn setter(comptime T: type, comptime make: anytype, comptime get: binding.Na
             if (!caller.initFromHandle(handle)) return;
             defer caller.deinit();
             const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-            var adapter = Adapter.forInterface(T, &caller.local);
+            var adapter = Adapter{ .local = &caller.local };
             const instance = TaggedOpaque.fromJS(*T, info.getThis()) catch return fail(&caller.local, info, error.TypeError);
             var state = Instance(T){ .adapter = &adapter, .instance = instance };
             const host = adapter.host();
@@ -142,7 +142,7 @@ pub fn method(comptime T: type, comptime make: anytype, comptime native: binding
             if (!caller.initFromHandle(handle)) return;
             defer caller.deinit();
             const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-            var adapter = Adapter.forInterface(T, &caller.local);
+            var adapter = Adapter{ .local = &caller.local };
             const instance = TaggedOpaque.fromJS(*T, info.getThis()) catch return fail(&caller.local, info, error.TypeError);
             var state = Instance(T){ .adapter = &adapter, .instance = instance };
             const host = adapter.host();
@@ -154,14 +154,14 @@ pub fn method(comptime T: type, comptime make: anytype, comptime native: binding
     }.callback;
 }
 
-pub fn staticMethod(comptime T: type, comptime make: anytype, comptime native: binding.NativeMethod) Callback {
+pub fn staticMethod(comptime make: anytype, comptime native: binding.NativeMethod) Callback {
     return &struct {
         fn callback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
             var caller: Caller = undefined;
             if (!caller.initFromHandle(handle)) return;
             defer caller.deinit();
             const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-            var adapter = Adapter.forInterface(T, &caller.local);
+            var adapter = Adapter{ .local = &caller.local };
             const host = adapter.host();
             const operation = make(&host, @ptrCast(&adapter), caller.local.call_arena, native);
             const values = arguments(&adapter, info) catch |err| return fail(&caller.local, info, err);

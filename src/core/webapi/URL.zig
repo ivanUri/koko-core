@@ -47,18 +47,6 @@ fn initParsed(url: []const u8, base: ?[]const u8, exec: *const Execution) !*URL 
     return exec._factory.create(URL{ ._raw = raw, ._arena = exec.arena });
 }
 
-// Optional non-nullable USVString: undefined/omitted means absent;
-// explicit null must be converted to the string "null".
-fn optionalBase(value: ?js.Value) !?[]const u8 {
-    const v = value orelse return null;
-    if (v.isUndefined()) return null;
-    return try js.WebIDLString.usvString(v);
-}
-
-fn initWebIDL(url: js.USVString, base: ?js.Value, exec: *const Execution) !*URL {
-    return initParsed(url.value, try optionalBase(base), exec);
-}
-
 pub fn getUsername(self: *const URL) []const u8 {
     return U.getUsername(self._raw);
 }
@@ -158,10 +146,6 @@ pub fn setHref(self: *URL, value: []const u8, exec: *const Execution) !void {
     }
 }
 
-fn setHrefWebIDL(self: *URL, value: js.USVString, exec: *const Execution) !void {
-    return self.setHref(value.value, exec);
-}
-
 pub fn setProtocol(self: *URL, value: []const u8) !void {
     const allocator = self._arena orelse return error.NoAllocator;
     self._raw = try U.setProtocol(self._raw, value, allocator);
@@ -202,42 +186,6 @@ pub fn setSearch(self: *URL, value: []const u8, exec: *const Execution) !void {
 pub fn setHash(self: *URL, value: []const u8) !void {
     const allocator = self._arena orelse return error.NoAllocator;
     self._raw = try U.setHash(self._raw, value, allocator);
-}
-
-fn setProtocolWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setProtocol(value.value);
-}
-
-fn setHostWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setHost(value.value);
-}
-
-fn setHostnameWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setHostname(value.value);
-}
-
-fn setPortWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setPort(value.value);
-}
-
-fn setPathnameWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setPathname(value.value);
-}
-
-fn setSearchWebIDL(self: *URL, value: js.USVString, exec: *const Execution) !void {
-    return self.setSearch(value.value, exec);
-}
-
-fn setHashWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setHash(value.value);
-}
-
-fn setUsernameWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setUsername(value.value);
-}
-
-fn setPasswordWebIDL(self: *URL, value: js.USVString) !void {
-    return self.setPassword(value.value);
 }
 
 pub fn toString(self: *const URL, exec: *const Execution) ![:0]const u8 {
@@ -295,19 +243,11 @@ pub fn canParse(url: ?[]const u8, base: ?[]const u8) !bool {
     return Backend.canParse(url orelse "undefined", base);
 }
 
-fn canParseWebIDL(url: js.USVString, base: ?js.Value) !bool {
-    return Backend.canParse(url.value, try optionalBase(base));
-}
-
 pub fn parse(url: ?[]const u8, base: ?[]const u8, exec: *const Execution) !?*URL {
     return initParsed(url orelse "undefined", base, exec) catch |err| switch (err) {
         error.TypeError => null,
         else => return err,
     };
-}
-
-fn parseWebIDL(url: js.USVString, base: ?js.Value, exec: *const Execution) !?*URL {
-    return parse(url.value, try optionalBase(base), exec);
 }
 
 pub fn createObjectURL(blob: *Blob, exec: *const Execution) ![]const u8 {
@@ -562,11 +502,11 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
-    pub const constructor = js.bridge.Constructor{ .arity = 2, .func = IdlHost.constructor(URL, generated.make_init, nativeConstruct) };
-    pub const canParse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(URL, generated.make_canParse, nativeCanParse) };
-    pub const parse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(URL, generated.make_parse, nativeParse) };
-    pub const createObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(URL, generated.make_createObjectURL, nativeCreateObjectURL) };
-    pub const revokeObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(URL, generated.make_revokeObjectURL, nativeRevokeObjectURL) };
+    pub const constructor = js.bridge.Constructor{ .arity = 2, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
+    pub const canParse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(generated.make_canParse, nativeCanParse) };
+    pub const parse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(generated.make_parse, nativeParse) };
+    pub const createObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(generated.make_createObjectURL, nativeCreateObjectURL) };
+    pub const revokeObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(generated.make_revokeObjectURL, nativeRevokeObjectURL) };
     pub const toString = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(URL, generated.make_stringifier, nativeToString) };
     pub const toJSON = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(URL, generated.make_toJSON, nativeToJSON) };
     pub const href = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_href, nativeGetHref), .setter = IdlHost.setter(URL, generated.make_href, nativeGetHref, nativeSetHref) };

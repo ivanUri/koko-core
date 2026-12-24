@@ -21,11 +21,8 @@ pub fn Argument(comptime T: type, comptime restricted: bool) type {
     };
 }
 
-pub const Float = Argument(f32, true);
 pub const Double = Argument(f64, true);
-pub const UnrestrictedFloat = Argument(f32, false);
-pub const UnrestrictedDouble = Argument(f64, false);
 
 pub fn isArgument(comptime T: type) bool {
-    return T == Float or T == Double or T == UnrestrictedFloat or T == UnrestrictedDouble;
+    return T == Double;
 }

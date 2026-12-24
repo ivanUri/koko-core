@@ -314,10 +314,6 @@ pub fn typeOf(self: Value) js.String {
     return js.String{ .local = self.local, .handle = str_handle };
 }
 
-pub fn toF32(self: Value) !f32 {
-    return @floatCast(try self.toF64());
-}
-
 pub fn toF64(self: Value) !f64 {
     var maybe: v8.MaybeF64 = undefined;
     v8.v8__Value__NumberValue(self.handle, self.local.handle, &maybe);

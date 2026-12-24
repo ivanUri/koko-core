@@ -7,7 +7,6 @@ pub const codegen = @import("koko_idl").codegen;
 pub const binding_codegen = @import("koko_idl").binding_codegen;
 pub const adapter = @import("WebIDLAdapter.zig");
 pub const generated = @import("koko_idl_generated");
-pub const generated_smoke = generated;
 
 test "native WebIDL facade compiles a minimal interface" {
     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);

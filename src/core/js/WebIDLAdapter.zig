@@ -9,24 +9,10 @@ const binding = idl.binding;
 const Adapter = @This();
 
 local: *const js.Local,
-receiver_name: []const u8 = "",
-brand: ?*const fn (*const Adapter, binding.Value) bool = null,
 /// Initialized by `host()`; the adapter must not move afterwards.
 leaf: Leaf.Adapter = undefined,
 
-/// Generated receiver checks never use global constructors or JS instanceof.
-pub fn forInterface(comptime T: type, local: *const js.Local) Adapter {
-    return .{
-        .local = local,
-        .receiver_name = js.bridge.Struct(T).JsApi.Meta.name,
-        .brand = &struct {
-            fn check(self: *const Adapter, value: binding.Value) bool {
-                return self.fromBindingValue(value).isBranded(T);
-            }
-        }.check,
-    };
-}
-
+/// Receiver checks go through `requireBrand`, never JS `instanceof`.
 pub fn host(self: *Adapter) binding.Host {
     self.leaf = self.runtimeAdapter();
     return self.leaf.host();
