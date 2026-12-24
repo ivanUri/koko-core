@@ -1,4 +1,4 @@
-//! Compatibility layer for low-level POSIX calls removed from std.posix in Zig 0.16.
+//! Compatibility layer for low-level POSIX calls removed from std.posix in Zig 0.17.1.
 //! Keep raw descriptor networking here while higher-level code migrates to std.Io.
 const std = @import("std");
 const c = std.c;

@@ -1667,7 +1667,7 @@ pub const Script = struct {
             while (!state.completed.isSet()) {
                 const now = datetime.milliTimestamp(.monotonic);
                 if (now >= state.deadline_ms) break;
-                // Zig 0.16 supports timed Event waits, not Condition waits.
+                // Zig 0.17.1 supports timed Event waits, not Condition waits.
                 // Event is sticky: completion before wait cannot be lost.
                 state.completed.waitTimeout(io, .{ .duration = .{
                     .raw = .fromMilliseconds(@intCast(@min(state.deadline_ms - now, std.math.maxInt(i64)))),

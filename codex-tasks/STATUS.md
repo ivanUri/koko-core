@@ -6,7 +6,7 @@
 - Current commit at audit start: `43261be3e6dcc5874083b9bc6d0c043679394bc9`
 - Branch: `main`, synchronized with `origin/main`
 - Host: macOS 15.3, arm64
-- Toolchain: Zig `0.16.0` (`/opt/homebrew/bin/zig`), Cargo `1.100.0`, Rust `1.100.0`, Node `v22.19.0`
+- Toolchain: Zig `0.17.1` (`/opt/homebrew/bin/zig`), Cargo `1.100.0`, Rust `1.100.0`, Node `v22.19.0`
 - Existing untracked user artifacts preserved: `runs/`, `src/core/layout/target/`
 - Current ReleaseFast binary SHA-256: `8f71517d89ceab89ae7cb1df84ef138262fb7e4a35580d8d350407635d827d66` (`zig-out/bin/koko`, 76,975,144 bytes)
 

@@ -32,7 +32,7 @@ AI-driven workflows often need to navigate pages, execute JavaScript, extract co
 
 ### Build from source
 
-This experimental migration branch targets **Zig 0.17.1** (not yet build-validated), V8, libcurl, and a Rust toolchain for required dependencies. See the build configuration for platform-specific prerequisites.
+The project targets **Zig 0.17.1**, V8, libcurl, and a Rust toolchain for required dependencies. See the build configuration for platform-specific prerequisites.
 
 ```bash
 git clone https://github.com/ivanUri/koko-core.git
@@ -184,8 +184,8 @@ matching snapshot must be supplied by the release pipeline.
 
 The default build still uses the selected Core optimization mode for native
 dependencies and the existing Cargo build path. The new options are opt-in.
-This branch targets Zig 0.17.1. The migration is incomplete until the native
-build and regression gates pass; see [the migration checklist](ZIG_017_MIGRATION.md).
+The project targets Zig 0.17.1. See [the migration notes](ZIG_017_MIGRATION.md)
+for the toolchain and validation contract.
 
 ```bash
 # Warm dependency artifacts without compiling the Koko CLI.

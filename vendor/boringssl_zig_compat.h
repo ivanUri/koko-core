@@ -3,7 +3,7 @@
 
 #include <openssl/base.h>
 
-// Zig 0.16 translate-c does not accept the _Pragma expressions emitted by
+// Zig 0.17.1 translate-c does not accept the _Pragma expressions emitted by
 // BoringSSL's typed stack macros. They only suppress C compiler warnings and
 // are not needed for generated Zig bindings.
 #undef OPENSSL_GNUC_CLANG_PRAGMA

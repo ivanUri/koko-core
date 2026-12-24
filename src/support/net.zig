@@ -2,7 +2,7 @@ const std = @import("std");
 const posix = std.posix;
 
 /// Sockaddr-compatible address retained for subsystems that use direct POSIX
-/// sockets. Zig 0.16 moved its high-level networking API to std.Io.net, while
+/// sockets. Zig 0.17.1 moved its high-level networking API to std.Io.net, while
 /// WebRTC and curl interop still need the native sockaddr representation.
 pub const Address = extern union {
     any: posix.sockaddr,

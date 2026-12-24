@@ -6641,7 +6641,7 @@ pub fn deliverMutations(self: *Frame) void {
     // automatically; no manual free needed. Never use a fixed stack buffer here:
     // a page with >256 observers would silently starve the excess ones.
     // Count observers before allocating the snapshot slice.
-    // std.DoublyLinkedList has no .len field in Zig 0.16.
+    // std.DoublyLinkedList has no .len field in Zig 0.17.1.
     var count: usize = 0;
     {
         var c_it: ?*std.DoublyLinkedList.Node = self._mutation_observers.first;
