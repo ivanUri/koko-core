@@ -4,7 +4,7 @@ Updated: 2026-12-24
 
 ## Repository state
 
-- Core: implementation commit `420ed1fe2e575e86ba9e19ee5c62b360a63c8626` is pushed to `main`; the source-pinned V8 ABI is now consumed by Core.
+- Core: implementation commit `1d59d67f809e260fa80f1e8a3032077493741516` is pushed to `main`; the source-pinned V8 ABI is now consumed by Core.
 - Koko-V8: `main` at `ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421`, tracking `origin/main`; arbitrary-precision BigInt C/Zig bindings are exposed.
 - IDL: `main` at `ebbe624b6539abfda0933bfce3702a4aa34f406d`, tracking `origin/main`.
 - Core pin and IDL HEAD match exactly.

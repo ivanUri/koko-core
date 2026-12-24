@@ -18,6 +18,7 @@ window.testing = {
     [[0,null],""], [[0,undefined],"abcdef"], [[undefined,2],"ab"],
     [["2.5",4],"cd"]
   ]) eq(await blob.slice(...args).text(),expected,JSON.stringify(args));
+  eq(blob.slice(1,4,"Text/PLAIN").type,"text/plain","slice content type");
   const sentinel = new Error("coercion sentinel");
   let count=0;
   try {
