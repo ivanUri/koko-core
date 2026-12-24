@@ -75,6 +75,26 @@ fn nativeAdd(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []con
     };
 }
 
+fn nativeEchoBigInt(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
+    const state: *InstanceState = @ptrCast(@alignCast(userdata));
+    try state.adapter.requireBrand(KokoIdlSmoke, receiver);
+    if (arguments.len != 1) return error.TypeError;
+    const input = switch (arguments[0].value) {
+        .bigint => |value| value,
+        else => return error.TypeError,
+    };
+    const allocator = state.adapter.local.ctx.env.allocator;
+    const limbs = allocator.dupe(u64, input.limbs) catch return error.OutOfMemory;
+    return .{
+        .kind = .bigint,
+        .value = .{ .bigint = .{
+            .negative = input.negative,
+            .limbs = limbs,
+            .allocator = allocator,
+        } },
+    };
+}
+
 fn nativeGetName(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
     const state: *InstanceState = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(KokoIdlSmoke, receiver);
@@ -162,6 +182,31 @@ fn addCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     };
     const receiver = receiverValue(&caller.local, info);
     const result = binding.invokeMethod(receiver, arguments) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    info.getReturnValue().set(adapter.fromBindingValue(result));
+}
+
+fn echoBigIntCallback(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
+    var caller: Caller = undefined;
+    if (!caller.initFromHandle(handle)) return;
+    defer caller.deinit();
+
+    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
+    var adapter = WebIDLAdapter.forInterface(KokoIdlSmoke, &caller.local);
+    const instance = TaggedOpaque.fromJS(*KokoIdlSmoke, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
+        return;
+    };
+    const host = adapter.host();
+    var state = InstanceState{ .adapter = &adapter, .instance = instance };
+    const binding = generated.KokoIdlSmoke.make_echoBigInt(&host, @ptrCast(&state), caller.local.call_arena, nativeEchoBigInt);
+    const arguments = bindingArguments(&caller.local, info) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
         bindingFailure(&caller.local, info, err);
         return;
     };
@@ -293,6 +338,7 @@ pub const JsApi = struct {
     pub const name = js.bridge.Accessor{ .getter = nameGetter };
     pub const enabled = js.bridge.Accessor{ .getter = enabledGetter, .setter = enabledSetter };
     pub const add = js.bridge.Function{ .static = false, .arity = 2, .func = addCallback };
+    pub const echoBigInt = js.bridge.Function{ .static = false, .arity = 1, .func = echoBigIntCallback };
     pub const typedArrayByteLength = js.bridge.Function{ .static = false, .arity = 1, .func = typedArrayByteLengthCallback };
     pub const bufferSourceByteLength = js.bridge.Function{ .static = false, .arity = 1, .func = bufferSourceByteLengthCallback };
 };

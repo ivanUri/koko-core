@@ -20,6 +20,9 @@ try {
     surrogate.name.charCodeAt(0) === 0xD800,
     smoke.add(2147483647, 1) === -2147483648,
     smoke.add(20, 22, 99) === 42,
+    smoke.echoBigInt(123456789012345678901234567890n) === 123456789012345678901234567890n,
+    smoke.echoBigInt(-123456789012345678901234567890n) === -123456789012345678901234567890n,
+    smoke.echoBigInt(0n) === 0n,
     smoke.name === "generated",
     smoke.enabled === false,
     smoke.add(20, 22) === 42,
@@ -27,6 +30,10 @@ try {
     descriptor?.set instanceof Function,
     rejected,
   ];
+
+  let bigintRejected = false;
+  try { smoke.echoBigInt(1); } catch (error) { bigintRejected = error instanceof TypeError; }
+  checks.push(bigintRejected);
 
   smoke.enabled = true;
   checks.push(smoke.enabled === true);

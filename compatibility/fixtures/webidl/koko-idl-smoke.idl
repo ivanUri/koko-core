@@ -3,6 +3,7 @@ interface KokoIdlSmoke {
   readonly attribute DOMString name;
   attribute boolean enabled;
   long add(long left, long right);
+  bigint echoBigInt(bigint value);
   long typedArrayByteLength([AllowShared] Uint8Array input);
   long bufferSourceByteLength([AllowResizable] BufferSource input);
 };

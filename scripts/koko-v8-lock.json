@@ -1,11 +1,11 @@
 {
   "repository": "ivanUri/koko-v8",
-  "sourceCommit": "51dd3c979a9c41c6588ce79e43d6a22aa269b0ff",
+  "sourceCommit": "ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421",
   "source": {
     "version": "15.8.62.87",
     "revision": "83c15b5eaa4150e2ea9151923c0cb917be0e5d2a",
     "zigVersion": "0.17.1",
-    "wrapperSha256": "b17d110ce1c8dc5a6c55132f0e582bfdddd497fcb815bac9916ffa9372513d20"
+    "wrapperSha256": "f2d6c81285bcfe989a0c00efd052b1fff32b5c119d2caf45c2517dd76a5b61ab"
   },
   "tag": "v0.1.0",
   "producerCommit": "b1dd66f857c91b70cbf1858fc301c8ac4e1ac69a",

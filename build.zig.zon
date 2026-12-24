@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .v8 = .{
-            .url = "git+https://github.com/ivanUri/koko-v8.git#51dd3c979a9c41c6588ce79e43d6a22aa269b0ff",
-            .hash = "v8-0.0.0-xddH61qeBADYuVHxV7HdT6QG5MTXrAYOpksy60tl892G",
+            .url = "git+https://github.com/ivanUri/koko-v8.git#ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421",
+            .hash = "v8-0.0.0-xddH6-GkBABj1IBvJwmZZWpAkRbHku5UZiq7V9V9DNiG",
         },
         .brotli = .{
             // v1.2.0

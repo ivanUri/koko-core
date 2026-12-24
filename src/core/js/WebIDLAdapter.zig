@@ -310,6 +310,41 @@ fn numericValue(value: js.Value, kind: binding.ConversionKind, policy: binding.N
     };
 }
 
+fn bigintValue(self: *const Adapter, value: js.Value) binding.Error!binding.NativeValue {
+    if (!value.isBigInt()) return error.TypeError;
+    const bigint: *const js.v8.BigInt = @ptrCast(value.handle);
+    const word_count_raw = js.v8.v8__BigInt__WordCount(bigint);
+    if (word_count_raw < 0) return error.Exception;
+    const word_count: usize = @intCast(word_count_raw);
+    const allocator = self.local.ctx.env.allocator;
+    const limbs = allocator.alloc(u64, word_count) catch |err| return conversionFailure(err);
+    errdefer allocator.free(limbs);
+
+    var sign_bit: c_int = 0;
+    var capacity: c_int = word_count_raw;
+    js.v8.v8__BigInt__ToWordsArray(bigint, &sign_bit, &capacity, limbs.ptr);
+    if (capacity != word_count_raw) return error.Exception;
+    return .{
+        .kind = .bigint,
+        .value = .{ .bigint = .{
+            .negative = sign_bit != 0 and word_count != 0,
+            .limbs = limbs,
+            .allocator = allocator,
+        } },
+    };
+}
+
+fn bigintToJs(self: *const Adapter, value: binding.BigInt) binding.Error!js.Value {
+    if (value.limbs.len > std.math.maxInt(c_int)) return error.RangeError;
+    const handle = js.v8.v8__BigInt__NewFromWords(
+        self.local.handle,
+        @intFromBool(value.negative and value.limbs.len != 0),
+        @intCast(value.limbs.len),
+        value.limbs.ptr,
+    ) orelse return error.TypeError;
+    return .{ .local = self.local, .handle = @ptrCast(handle) };
+}
+
 fn defaultLiteralValue(self: *const Adapter, literal: []const u8) binding.Error!js.Value {
     if (std.mem.eql(u8, literal, "undefined")) return .{ .local = self.local, .handle = self.local.isolate.initUndefined() };
     if (std.mem.eql(u8, literal, "Infinity")) return .{ .local = self.local, .handle = self.local.isolate.initNumber(std.math.inf(f64)).handle };
@@ -402,6 +437,7 @@ fn convertDescriptor(userdata: *anyopaque, value: binding.Value, parameter: *con
             break :blk .{ .kind = .usv_string, .value = .{ .usv_string = units } };
         },
         .byte_string => .{ .kind = .byte_string, .value = .{ .byte_string = js.WebIDLString.byteString(js_value) catch |err| return conversionFailure(err) } },
+        .bigint => bigintValue(self, js_value),
         .object => if (js_value.isObject()) .{ .kind = .object, .value = .{ .object = value } } else error.TypeError,
         .interface => if (isInstanceOf(userdata, value, &parameter.type_descriptor) catch |err| return err)
             .{ .kind = .interface, .value = .{ .interface = .{ .value = value } } }
@@ -447,6 +483,7 @@ fn toJs(userdata: *anyopaque, value: *const binding.NativeValue) binding.Error!b
         .long_long => |item| local.zigValueToJs(@as(f64, @floatFromInt(item)), .{}) catch |err| return conversionFailure(err),
         .unsigned_long_long => |item| local.zigValueToJs(@as(f64, @floatFromInt(item)), .{}) catch |err| return conversionFailure(err),
         .float, .unrestricted_float, .double, .unrestricted_double => |item| local.zigValueToJs(item, .{}) catch |err| return conversionFailure(err),
+        .bigint => |item| try bigintToJs(self, item),
         .dom_string, .usv_string => |units| local.zigValueToJs(units, .{}) catch |err| return conversionFailure(err),
         .byte_string => |bytes| local.newOneByteString(bytes).toValue(),
         .dictionary => |dictionary| blk: {
