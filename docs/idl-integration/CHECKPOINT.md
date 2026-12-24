@@ -17,6 +17,7 @@ P0 integration gates and a resumable migration ledger are recorded. The executab
 ## Last evidence
 
 - Core ABI/build: clean-source ABI passes in Debug and ReleaseSafe; `webidl-check`, `webidl-bindings-check`, `bindings:check`, and `architecture:check` pass; full suite is `961/961`, `119 skipped`.
+- Standalone adapter gate: `node scripts/build-with-v8.mjs --mode=release test-idl` passes against the published real-V8 artifact; the warm run is `0.39s` and links only the V8 ABI, `koko-idl`, and the leaf `WebIDLRuntimeAdapter`, without Core/DOM/Page/network boot.
 - Prebuilt V8: release artifact `v0.1.1` from Koko-V8 `ddc9bd2` passes `node scripts/build-with-v8.mjs --mode=release verify`; manifest, wrapper digest, producer commit and checksum are pinned.
 - Current batch: `Blob.slice` now uses generated `[Clamp]`/optional conversion and preserves the open-ended `end` contract; `File.name`, `File.lastModified`, and `File.webkitRelativePath` use generated bindings with File brand checking; `KokoIdlSmoke.echoBigInt(bigint)` covers arbitrary-precision positive, negative, zero, and Number-rejection paths through generated bindings and real V8; Blob clamp, Worker/blob URL, URL, and Rust URL regressions remain green; architecture audit has `0 unresolved ownership`.
 - IDL: workflow status is `semantic READY`, `conversion DONE`, `IR/codegen/runtime/stability WAITING` with explicit scope notes; workflow test passes and reports `697 PASS / 27 UNTESTED`.
@@ -28,6 +29,7 @@ P0 integration gates and a resumable migration ledger are recorded. The executab
 - The source-build and release-prebuilt paths consume the canonical Koko V8 dependency. The optional debug prebuilt variant is not published yet; release verification is complete.
 - CI confirmation after the merged PR is not available; PR #16 had a stale Format failure while local format passes.
 - Full WPT/idlharness runtime evidence is not recorded.
+- The standalone leaf currently covers primitive/string/typed-array/BufferSource host conversion; dictionary, sequence/record, union/overload, callback, Promise, and interface-brand semantics remain in the migration queue. The existing Core `WebIDLAdapter` facade remains the production owner for those paths until parity tests justify each cutover.
 
 ## Next action
 

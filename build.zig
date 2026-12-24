@@ -236,6 +236,27 @@ pub fn build(b: *Build) !void {
         webidl_bindings_check_step.dependOn(&b.addRunArtifact(generated_check).step);
     }
 
+    // Keep the production WebIDL runtime capability executable in a small
+    // V8-only test
+    // artifact. This intentionally does not depend on koko_module, DOM, Page,
+    // layout, networking, or the application facade: adapter conversion bugs
+    // must be reproducible without booting the browser.
+    const test_idl_step = b.step("test-idl", "Run the standalone production WebIDL runtime adapter tests");
+    const idl_test_module = b.createModule(.{
+        .root_source_file = b.path("src/webidl_idl_test.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+        .link_libcpp = true,
+        .imports = &.{.{ .name = "koko_idl", .module = koko_idl.module("koko_idl") }},
+    });
+    try linkV8(b, idl_test_module, deps_optimize, deps_step, enable_asan, enable_tsan, v8_enable_pointer_compression, prebuilt_v8_path);
+    const idl_tests = b.addTest(.{
+        .root_module = idl_test_module,
+        .use_llvm = true,
+    });
+    test_idl_step.dependOn(&b.addRunArtifact(idl_tests).step);
+
     linkSqlite(b, koko_module, deps_optimize, deps_step, enable_csan, enable_tsan);
     linkStbImageWrite(b, koko_module);
     try addCImportModules(b, koko_module, target, optimize);

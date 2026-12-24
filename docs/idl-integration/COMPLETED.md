@@ -86,6 +86,15 @@ This closes only the File metadata members. File construction, BlobPart/sequence
 
 This closes only the `slice` member. Blob constructor parts, BufferSource/sequence conversion, stream/promise methods, and FileReader remain open in `CHECKLIST.md`.
 
+## CORE-IDL-009 — standalone V8 WebIDL adapter gate
+
+- Build target: `zig build test-idl`, exposed through `node scripts/build-with-v8.mjs --mode=release test-idl`.
+- The target creates a minimal real-V8 platform/isolate/context and exercises `WebIDLRuntimeAdapter` with `koko-idl`'s binding ABI for JavaScript type classification, numeric conversion, DOMString UTF-16 conversion, numeric round-trip, and Uint8Array snapshot conversion.
+- The artifact does not import the Core facade, DOM, Page, layout, networking, or generated browser registry. Call-scoped allocations are owned by an arena and the V8 array-buffer allocator is released by the test runtime.
+- Verification: `test-idl` passed with the pinned V8 `v0.1.1` release artifact; warm execution was `0.39s`.
+
+This is a focused host-capability gate, not completion of composite WebIDL migration. Dictionary/sequence/union/interface/callback/Promise parity and production cutover remain open in `CHECKLIST.md`.
+
 ## CORE-IDL-805 — Blob generated metadata binding slice
 
 - Commit: `57dd270d` (`feat(webidl): migrate Blob metadata bindings`).

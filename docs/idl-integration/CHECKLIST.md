@@ -6,7 +6,7 @@ Chỉ các mục chưa hoàn thành hoặc chưa có đủ bằng chứng đư�
 
 | ID | Module/file | Cũ → đích | Dependency | Test bắt buộc | Nghiệm thu | Trạng thái |
 |---|---|---|---|---|---|---|
-| CORE-IDL-009 | `src/core/js/WebIDLAdapter.zig`, generated bindings, `KokoIdlSmoke`, `TextEncoder` | call-scoped adapter/arena → ownership contract của generated binding + host | caller và persistent-handle audit | full native suite, failure/reentrancy/realm tests | mỗi handle có một terminal release trên success/error/teardown | IN_PROGRESS |
+| CORE-IDL-009 | `src/core/js/WebIDLAdapter.zig`, `WebIDLRuntimeAdapter.zig`, generated bindings, `KokoIdlSmoke`, `TextEncoder` | call-scoped adapter/arena → ownership contract của generated binding + host | caller và persistent-handle audit | `test-idl`, full native suite, failure/reentrancy/realm tests | standalone V8 host gate exists; each production handle still needs terminal release proof on success/error/teardown | IN_PROGRESS |
 | CORE-IDL-010 | GitHub Actions/PR #16 | CI result hiện còn stale Format failure → xác nhận workflow trên merge commit | CI rerun hoặc workflow run mới | CI build, ABI, format, native suite | CI xanh trên `ad676abd` hoặc blocker có link/run ID | BLOCKED |
 
 ## P1/P2 — primitive, numeric và string
