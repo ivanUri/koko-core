@@ -6,7 +6,7 @@ Updated: 2026-12-24
 
 - Core: implementation commit `729f1a70f7b8e517ca3ce8a96ff38d104fae451e` is pushed to `main`; the source-pinned V8 ABI is now consumed by Core.
 - Koko-V8: `main` at `ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421`, tracking `origin/main`; arbitrary-precision BigInt C/Zig bindings are exposed.
-- IDL: `main` at `7c2aa4ba8c40e6121e610827568621819fb5f3a8`, tracking `origin/main`.
+- IDL: `main` at `ebbe624b6539abfda0933bfce3702a4aa34f406d`, tracking `origin/main`.
 - Core pin and IDL HEAD match exactly.
 - Existing local build cache under the former wrapper path is preserved and excluded from commits; no tracked V8 wrapper source remains in Core.
 

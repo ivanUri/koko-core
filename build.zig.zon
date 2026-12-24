@@ -50,7 +50,7 @@
             .hash = "N-V-__8AAEcJWAB9yCJ77nhUrvgBRXgNiSncojVvnrocR6BC",
         },
         .koko_idl = .{
-            .url = "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
+            .url = "git+https://github.com/ivanUri/koko-idl#ebbe624b6539abfda0933bfce3702a4aa34f406d",
             .hash = "koko_idl-0.1.0-En5Asn_2GgDwNB6yVlyYCJHdsia3q8XBM_6BttQ3k7hC",
         },
         .koko_markdown = .{
