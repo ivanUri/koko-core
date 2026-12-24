@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-24",
-  "core_head": "77df74fedbac646964c401fbb33654c0cecbf50c",
+  "core_head": "729f1a70f7b8e517ca3ce8a96ff38d104fae451e",
   "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
@@ -65,6 +65,11 @@
       "evidence": "generated size/type accessors, unsigned long long reverse conversion, DOMString mapping, and forged-receiver brand rejection pass through real V8; Blob clamp and Worker/blob URL regressions remain green"
     },
     {
+      "surface": "KokoIdlSmoke BigInt",
+      "files": ["src/core/js/WebIDLAdapter.zig", "src/core/webapi/KokoIdlSmoke.zig", "src/browser/tests/regression/koko_idl_generated_binding.html"],
+      "evidence": "arbitrary-precision positive/negative/zero BigInt round-trip and Number rejection pass through generated binding and real V8; limbs are owned by the environment allocator"
+    },
+    {
       "surface": "HTML reflection pilot",
       "files": ["src/core/webapi/element/html/Area.zig"],
       "evidence": "generated reflection metadata drift gate; runtime rollout remains partial"
@@ -107,6 +112,7 @@
   "blocked": [
     "full WPT/idlharness runtime verification",
     "mass production registration and legacy deletion until caller/ownership evidence exists",
-    "post-merge CI confirmation for ad676abd"
+    "post-merge CI confirmation for ad676abd",
+    "matching published Koko-V8 prebuilt artifact for source commit ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421"
   ]
 }

@@ -77,3 +77,14 @@ This is a verified member-level slice; the broader production WebIDL migration a
 - Verification: `webidl-check`, `webidl-bindings-check`, clean-source ABI gate `1/1` in Debug and ReleaseSafe, full native suite `958/958` with `120` skipped, and architecture audit with `0 unresolved ownership`.
 
 This is a verified member-level slice; Blob constructor/method migration and the broader `CORE-IDL-805..807` group remain open in `CHECKLIST.md`.
+
+## CORE-IDL — arbitrary-precision BigInt host capability
+
+- Core commit: `729f1a70` (`feat(webidl): add arbitrary precision BigInt host binding`), pushed to `main`.
+- Koko-V8 commit: `ddc9bd2` (`Expose arbitrary precision BigInt through V8 ABI`), pushed to `main`.
+- Host contract: Core converts V8 BigInt words into owned `koko-idl` limbs using the environment allocator and reconstructs BigInt with V8 `NewFromWords`; native values have one release owner on the generated binding path.
+- Generated contract: `compatibility/fixtures/webidl/koko-idl-smoke.idl` declares `bigint echoBigInt(bigint value)`.
+- Real V8 regression: `koko_idl_generated_binding.html` covers a large positive value, a negative value, zero canonicalization, and Number rejection.
+- Verification: focused generated-binding test passed; clean-source ABI gate passed in Debug and ReleaseSafe; full native suite passed `961/961` with `119` skipped; `webidl-check`, `webidl-bindings-check`, `bindings:check`, `architecture:check`, and `git diff --check` passed.
+
+This is a bounded host-capability and smoke-surface slice. It does not close the broader numeric conversion, composite, or production API migration items in `CHECKLIST.md`.
