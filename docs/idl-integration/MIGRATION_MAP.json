@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-24",
-  "core_head": "625ad7bd",
+  "core_head": "57dd270d",
   "idl_head": "7c2aa4ba8c40e6121e610827568621819fb5f3a8",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#7c2aa4ba8c40e6121e610827568621819fb5f3a8",
@@ -60,6 +60,11 @@
       "evidence": "generated constructor, static parse/canParse, stringifier/toJSON, component accessors/setters, searchParams, object URL methods, explicit optional-base presence, worker/blob URL regressions, and forged-receiver brand rejection pass through real V8"
     },
     {
+      "surface": "Blob metadata",
+      "files": ["src/core/webapi/Blob.zig", "src/browser/tests/regression/blob_file_generated_binding.html"],
+      "evidence": "generated size/type accessors, unsigned long long reverse conversion, DOMString mapping, and forged-receiver brand rejection pass through real V8; Blob clamp and Worker/blob URL regressions remain green"
+    },
+    {
       "surface": "HTML reflection pilot",
       "files": ["src/core/webapi/element/html/Area.zig"],
       "evidence": "generated reflection metadata drift gate; runtime rollout remains partial"
@@ -96,7 +101,8 @@
   "removed": [
     "src/core/webapi/encoding/TextEncoderStream.zig: legacy bridge constructor/property/accessor declarations",
     "src/core/webapi/encoding/TextDecoder.zig: legacy bridge constructor/function/accessor declarations",
-    "src/core/webapi/URL.zig: legacy bridge constructor/function/accessor declarations"
+    "src/core/webapi/URL.zig: legacy bridge constructor/function/accessor declarations",
+    "src/core/webapi/Blob.zig: legacy bridge size/type accessor declarations"
   ],
   "blocked": [
     "BufferSource detached/resizable detection until pinned V8 capability exists",

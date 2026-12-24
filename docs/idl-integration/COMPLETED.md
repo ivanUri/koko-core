@@ -67,3 +67,13 @@ This is a verified member-level slice; the broader `CORE-IDL-805..807` group rem
 - Verification: `webidl-check`, `webidl-bindings-check`, clean-source ABI gate `1/1` in Debug and ReleaseSafe, URL/Worker/Rust URL focused tests, and full native suite `957/957` passed with `120` skipped; architecture audit reports `0 unresolved ownership`.
 
 This is a verified member-level slice; the broader production WebIDL migration and legacy deletion remain open in `CHECKLIST.md`.
+
+## CORE-IDL-805 — Blob generated metadata binding slice
+
+- Commit: `57dd270d` (`feat(webidl): migrate Blob metadata bindings`).
+- Generated contract: `Blob.size` (`unsigned long long`) and `Blob.type` (`DOMString`) are declared in the fixture IDL.
+- Real V8 regression: `blob_file_generated_binding.html` passed generated size/type accessors and forged-receiver brand rejection; existing Blob integer coercion and Worker/blob URL regressions remain green.
+- Legacy removed: `Blob.JsApi` no longer uses legacy bridge accessors for `size` and `type`; the constructor, byte-part conversion, stream/promise methods, and resource ownership remain host-owned because BlobPart/BufferSource sequence conversion is still blocked.
+- Verification: `webidl-check`, `webidl-bindings-check`, clean-source ABI gate `1/1` in Debug and ReleaseSafe, full native suite `958/958` with `120` skipped, and architecture audit with `0 unresolved ownership`.
+
+This is a verified member-level slice; Blob constructor/method migration and the broader `CORE-IDL-805..807` group remain open in `CHECKLIST.md`.
