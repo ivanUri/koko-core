@@ -91,6 +91,7 @@ interface URL {
 interface Blob {
   readonly attribute unsigned long long size;
   readonly attribute DOMString type;
+  Blob slice([Clamp] optional long long start = 0, [Clamp] optional long long end, optional DOMString contentType = "");
 };
 
 interface File : Blob {

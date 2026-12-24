@@ -77,6 +77,15 @@ This is a verified member-level slice; the broader production WebIDL migration a
 
 This closes only the File metadata members. File construction, BlobPart/sequence conversion, and FileReader remain open in `CHECKLIST.md`.
 
+## CORE-IDL-805 — Blob.slice generated binding slice
+
+- Generated contract: `Blob.slice` now comes from the Koko-IDL fixture with `[Clamp]` integer parameters, optional/default arguments, and a DOMString content type.
+- Production migration: the generated dispatch performs Blob brand checking and IDL conversion; Core retains byte-range calculation, MIME validation, arena ownership, and result object creation.
+- Semantics covered: omitted `end` and explicit `undefined` both preserve the Blob algorithm's open-ended range, while `start`/`end` coercion and original user exceptions remain covered by the existing clamp regression.
+- Verification: `webidl-check`, `webidl-bindings-check`, and the prebuilt-V8 native suite passed `961/961` with `119` skipped; the regression also rejects a forged receiver.
+
+This closes only the `slice` member. Blob constructor parts, BufferSource/sequence conversion, stream/promise methods, and FileReader remain open in `CHECKLIST.md`.
+
 ## CORE-IDL-805 — Blob generated metadata binding slice
 
 - Commit: `57dd270d` (`feat(webidl): migrate Blob metadata bindings`).

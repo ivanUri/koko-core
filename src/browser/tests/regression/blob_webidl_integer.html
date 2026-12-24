@@ -29,6 +29,8 @@ window.testing = {
     try { blob.slice(value); throw new Error("expected TypeError"); }
     catch(e) { eq(e instanceof TypeError,true,"non-number input"); }
   }
+  try { Blob.prototype.slice.call({}); throw new Error("expected forged receiver TypeError"); }
+  catch(e) { eq(e instanceof TypeError,true,"forged receiver"); }
   document.body.id="pass";
 })().catch(error => { document.body.textContent=String(error.stack||error); });
 </script>

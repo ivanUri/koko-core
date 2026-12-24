@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-24",
-  "core_head": "4592961cede61a6c4b92418f2fbc7acc2f45cfe2",
+  "core_head": "420ed1fe2e575e86ba9e19ee5c62b360a63c8626",
   "idl_head": "ebbe624b6539abfda0933bfce3702a4aa34f406d",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#ebbe624b6539abfda0933bfce3702a4aa34f406d",
@@ -63,6 +63,11 @@
       "surface": "Blob metadata",
       "files": ["src/core/webapi/Blob.zig", "src/browser/tests/regression/blob_file_generated_binding.html"],
       "evidence": "generated size/type accessors, unsigned long long reverse conversion, DOMString mapping, and forged-receiver brand rejection pass through real V8; Blob clamp and Worker/blob URL regressions remain green"
+    },
+    {
+      "surface": "Blob.slice",
+      "files": ["src/core/webapi/Blob.zig", "src/browser/tests/regression/blob_webidl_integer.html", "compatibility/fixtures/webidl/koko-idl-smoke.idl"],
+      "evidence": "generated [Clamp] long long and optional/default parameters dispatch to the Core slice algorithm; omitted and explicit undefined end values remain open-ended, coercion exception identity and forged-receiver rejection pass through real V8"
     },
     {
       "surface": "File metadata",

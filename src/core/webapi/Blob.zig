@@ -357,6 +357,14 @@ const InstanceState = struct {
     instance: *Blob,
 };
 
+fn bindingArguments(local: *const js.Local, info: Caller.FunctionCallbackInfo) ![]idl.binding.Value {
+    const arguments = try local.call_arena.alloc(idl.binding.Value, info.length());
+    for (arguments, 0..) |*argument, index| {
+        argument.* = WebIDLAdapter.toBindingValue(&.{ .local = local }, info.getArg(@intCast(index), local));
+    }
+    return arguments;
+}
+
 fn bindingFailure(local: *const js.Local, info: Caller.FunctionCallbackInfo, err: anyerror) void {
     Caller.handleWebIDLBindingError(local, err, info);
 }
@@ -416,6 +424,29 @@ fn nativeGetType(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.
     return stringResult(state.adapter.local, state.instance.getType(), .dom_string);
 }
 
+fn nativeSlice(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
+    const state = try requireInstance(userdata, receiver);
+    if (arguments.len != 3) return error.TypeError;
+
+    const start = switch (arguments[0].value) {
+        .long_long => |value| value,
+        else => return error.TypeError,
+    };
+    const end = if (arguments[1].presence == .omitted or (arguments[1].source != null and state.adapter.fromBindingValue(arguments[1].source.?).isUndefined()))
+        null
+    else switch (arguments[1].value) {
+        .long_long => |value| @as(?i64, value),
+        else => return error.TypeError,
+    };
+    const content_type = switch (arguments[2].value) {
+        .dom_string => |value| idl.strings.utf16ToUtf8(state.adapter.local.call_arena, value, .utf8) catch |err| return WebIDLAdapter.conversionFailure(err),
+        else => return error.TypeError,
+    };
+    const instance = state.instance.slice(start, end, content_type, state.adapter.local.ctx.page) catch |err| return WebIDLAdapter.conversionFailure(err);
+    const object = state.adapter.local.mapZigInstanceToJs(null, instance) catch |err| return WebIDLAdapter.conversionFailure(err);
+    return .{ .kind = .interface, .value = .{ .interface = .{ .value = state.adapter.toBindingValue(object.toValue()) } } };
+}
+
 fn getterCallback(comptime makeBinding: anytype, comptime nativeGetter: idl.binding.NativeGetter, handle: ?*const js.v8.FunctionCallbackInfo) void {
     var caller: Caller = undefined;
     if (!caller.initFromHandle(handle)) return;
@@ -444,6 +475,30 @@ fn typeGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
     getterCallback(generated.make_type, nativeGetType, handle);
 }
 
+fn sliceCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
+    var caller: Caller = undefined;
+    if (!caller.initFromHandle(handle)) return;
+    defer caller.deinit();
+    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
+    var adapter = WebIDLAdapter.forInterface(Blob, &caller.local);
+    const instance = TaggedOpaque.fromJS(*Blob, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
+        return;
+    };
+    var state = InstanceState{ .adapter = &adapter, .instance = instance };
+    const host = adapter.host();
+    const binding = generated.make_slice(&host, @ptrCast(&state), caller.local.call_arena, nativeSlice);
+    const arguments = bindingArguments(&caller.local, info) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    info.getReturnValue().set(adapter.fromBindingValue(result));
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Blob);
 
@@ -457,7 +512,7 @@ pub const JsApi = struct {
     pub const text = bridge.function(Blob.text, .{});
     pub const textStream = bridge.function(Blob.textStream, .{});
     pub const bytes = bridge.function(Blob.bytes, .{});
-    pub const slice = bridge.function(Blob.slice, .{ .webidl_integer_modes = &.{ .clamp, .clamp } });
+    pub const slice = js.bridge.Function{ .static = false, .arity = 3, .func = sliceCallback };
     pub const size = js.bridge.Accessor{ .getter = sizeGetter };
     pub const @"type" = js.bridge.Accessor{ .getter = typeGetter };
     pub const stream = bridge.function(Blob.stream, .{});
