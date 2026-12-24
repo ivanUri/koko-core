@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "core_head": "1d59d67f809e260fa80f1e8a3032077493741516",
-  "idl_head": "ebbe624b6539abfda0933bfce3702a4aa34f406d",
+  "idl_head": "f9351529793c04eb5a5f686887bf4a22082b337c",
   "idl_pin": {
-    "url": "git+https://github.com/ivanUri/koko-idl#ebbe624b6539abfda0933bfce3702a4aa34f406d",
-    "package_hash": "koko_idl-0.1.0-En5Asn_2GgDwNB6yVlyYCJHdsia3q8XBM_6BttQ3k7hC"
+    "url": "git+https://github.com/ivanUri/koko-idl#f9351529793c04eb5a5f686887bf4a22082b337c",
+    "package_hash": "koko_idl-0.1.0-En5AskAZHACuP5GB29jvlRrEKjWUW2wNBmPdOictIj3h"
   },
   "inventory": {
     "report_path": "compatibility/reports/spa-core/report.json",

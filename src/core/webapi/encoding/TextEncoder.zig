@@ -17,6 +17,7 @@ const idl = @import("koko_idl");
 const js = @import("../../js/js.zig");
 const Caller = js.Caller;
 const WebIDLAdapter = @import("../../js/WebIDLAdapter.zig");
+const IdlHost = @import("../../js/WebIDLHost.zig");
 const generated = @import("../../js/webidl_native.zig").generated.TextEncoder;
 
 const TextEncoder = @This();
@@ -85,47 +86,20 @@ fn encodeIntoWebIDL(self: *const TextEncoder, source: js.USVString, destination:
     return self.encodeInto(source.value, destination, exec);
 }
 
-fn bindingArguments(local: *const js.Local, info: Caller.FunctionCallbackInfo) ![]idl.binding.Value {
-    const arguments = try local.call_arena.alloc(idl.binding.Value, info.length());
-    for (arguments, 0..) |*argument, index| {
-        argument.* = WebIDLAdapter.toBindingValue(&.{ .local = local }, info.getArg(@intCast(index), local));
-    }
-    return arguments;
-}
-
-fn receiverValue(local: *const js.Local, info: Caller.FunctionCallbackInfo) idl.binding.Value {
-    const receiver = js.Value{ .local = local, .handle = @ptrCast(info.getThis()) };
-    return WebIDLAdapter.toBindingValue(&.{ .local = local }, receiver);
-}
-
-fn bindingFailure(local: *const js.Local, info: Caller.FunctionCallbackInfo, err: anyerror) void {
-    Caller.handleWebIDLBindingError(local, err, info);
-}
-
-const CallbackState = struct {
-    adapter: *WebIDLAdapter,
-};
-
-const ConstructorState = struct {
-    adapter: *WebIDLAdapter,
-    this_handle: *const js.v8.Object,
-};
-
 fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
-    const state: *ConstructorState = @ptrCast(@alignCast(userdata));
+    const state: *IdlHost.Construct = @ptrCast(@alignCast(userdata));
     if (arguments.len != 0) return error.TypeError;
-    const object = state.adapter.local.mapZigInstanceToJs(state.this_handle, TextEncoder.init()) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return .{ .kind = .object, .value = .{ .object = state.adapter.toBindingValue(object.toValue()) } };
+    return IdlHost.constructed(state, TextEncoder.init());
 }
 
 fn nativeGetEncoding(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
-    const state: *CallbackState = @ptrCast(@alignCast(userdata));
+    const state: *IdlHost.Instance(TextEncoder) = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(TextEncoder, receiver);
     return .{ .kind = .dom_string, .value = .{ .dom_string = &.{ 'u', 't', 'f', '-', '8' } } };
 }
 
 fn nativeEncode(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
-    const state: *CallbackState = @ptrCast(@alignCast(userdata));
+    const state: *IdlHost.Instance(TextEncoder) = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(TextEncoder, receiver);
     if (arguments.len != 1 or arguments[0].kind != .usv_string) return error.TypeError;
     const units = arguments[0].value.usv_string;
@@ -136,7 +110,7 @@ fn nativeEncode(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []
 }
 
 fn nativeEncodeInto(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
-    const state: *CallbackState = @ptrCast(@alignCast(userdata));
+    const state: *IdlHost.Instance(TextEncoder) = @ptrCast(@alignCast(userdata));
     try state.adapter.requireBrand(TextEncoder, receiver);
     if (arguments.len != 2 or arguments[0].kind != .usv_string or arguments[1].kind != .uint8_array) return error.TypeError;
     const source = idl.strings.utf16ToUtf8(state.adapter.local.call_arena, arguments[0].value.usv_string, .utf8) catch |err| return WebIDLAdapter.conversionFailure(err);
@@ -151,86 +125,6 @@ fn nativeEncodeInto(userdata: *anyopaque, receiver: idl.binding.Value, arguments
     return .{ .kind = .dictionary, .value = .{ .dictionary = .{ .fields = fields, .allocator = allocator } } };
 }
 
-fn constructorCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    if (!info.isConstructCall()) {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    }
-    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
-    var state = ConstructorState{ .adapter = &adapter, .this_handle = info.getThis() };
-    const host = adapter.host();
-    const binding = generated.make_init(&host, @ptrCast(&state), caller.local.call_arena, nativeConstruct);
-    const arguments = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeConstructor(arguments) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn encodingGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
-    var state = CallbackState{ .adapter = &adapter };
-    const host = adapter.host();
-    const binding = generated.make_encoding(&host, @ptrCast(&state), caller.local.call_arena, nativeGetEncoding, null);
-    const result = binding.getAttribute(receiverValue(&caller.local, info)) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn encodeCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
-    var state = CallbackState{ .adapter = &adapter };
-    const host = adapter.host();
-    const binding = generated.make_encode(&host, @ptrCast(&state), caller.local.call_arena, nativeEncode);
-    const arguments = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn encodeIntoCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(TextEncoder, &caller.local);
-    var state = CallbackState{ .adapter = &adapter };
-    const host = adapter.host();
-    const binding = generated.make_encodeInto(&host, @ptrCast(&state), caller.local.call_arena, nativeEncodeInto);
-    const arguments = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
 pub const JsApi = struct {
     pub const bridge = js.Bridge(TextEncoder);
 
@@ -240,10 +134,10 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = constructorCallback };
-    pub const encode = js.bridge.Function{ .static = false, .arity = 1, .func = encodeCallback };
-    pub const encodeInto = js.bridge.Function{ .static = false, .arity = 2, .func = encodeIntoCallback };
-    pub const encoding = js.bridge.Accessor{ .getter = encodingGetter };
+    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(TextEncoder, generated.make_init, nativeConstruct) };
+    pub const encode = js.bridge.Function{ .static = false, .arity = 1, .func = IdlHost.method(TextEncoder, generated.make_encode, nativeEncode) };
+    pub const encodeInto = js.bridge.Function{ .static = false, .arity = 2, .func = IdlHost.method(TextEncoder, generated.make_encodeInto, nativeEncodeInto) };
+    pub const encoding = js.bridge.Accessor{ .getter = IdlHost.getter(TextEncoder, generated.make_encoding, nativeGetEncoding) };
 };
 
 const testing = @import("../../../testing/testing.zig");

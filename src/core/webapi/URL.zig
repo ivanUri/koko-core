@@ -14,9 +14,9 @@
 const std = @import("std");
 const idl = @import("koko_idl");
 const js = @import("../js/js.zig");
-const Caller = js.Caller;
 const TaggedOpaque = @import("../js/TaggedOpaque.zig");
 const WebIDLAdapter = @import("../js/WebIDLAdapter.zig");
+const IdlHost = @import("../js/WebIDLHost.zig");
 const generated = @import("../js/webidl_native.zig").generated.URL;
 
 const U = @import("../browser/URL.zig");
@@ -352,67 +352,11 @@ pub fn revokeObjectURL(url: []const u8, exec: *const Execution) void {
     }
 }
 
-const ConstructorState = struct { adapter: *WebIDLAdapter, this_handle: *const js.v8.Object };
-const InstanceState = struct { adapter: *WebIDLAdapter, instance: *URL };
-
-fn bindingArguments(local: *const js.Local, info: Caller.FunctionCallbackInfo) ![]idl.binding.Value {
-    const arguments = try local.call_arena.alloc(idl.binding.Value, info.length());
-    for (arguments, 0..) |*argument, index| argument.* = WebIDLAdapter.toBindingValue(&.{ .local = local }, info.getArg(@intCast(index), local));
-    return arguments;
-}
-
-fn receiverValue(local: *const js.Local, info: Caller.FunctionCallbackInfo) idl.binding.Value {
-    return WebIDLAdapter.toBindingValue(&.{ .local = local }, .{ .local = local, .handle = @ptrCast(info.getThis()) });
-}
-
-fn bindingFailure(local: *const js.Local, info: Caller.FunctionCallbackInfo, err: anyerror) void {
-    Caller.handleWebIDLBindingError(local, err, info);
-}
-
-fn utf16ToUtf8(local: *const js.Local, units: []const u16) idl.binding.Error![]const u8 {
-    return idl.strings.utf16ToUtf8(local.call_arena, units, .utf8) catch |err| WebIDLAdapter.conversionFailure(err);
-}
-
-fn utf8ToUtf16(local: *const js.Local, bytes: []const u8) idl.binding.Error![]u16 {
-    var count: usize = 0;
-    var index: usize = 0;
-    while (index < bytes.len) {
-        const length = std.unicode.utf8ByteSequenceLength(bytes[index]) catch return error.TypeError;
-        if (index + length > bytes.len) return error.TypeError;
-        const codepoint = std.unicode.utf8Decode(bytes[index .. index + length]) catch return error.TypeError;
-        count += if (codepoint > 0xffff) 2 else 1;
-        index += length;
-    }
-    const units = local.call_arena.alloc(u16, count) catch return error.OutOfMemory;
-    var out: usize = 0;
-    index = 0;
-    while (index < bytes.len) {
-        const length = std.unicode.utf8ByteSequenceLength(bytes[index]) catch return error.TypeError;
-        const codepoint = std.unicode.utf8Decode(bytes[index .. index + length]) catch return error.TypeError;
-        if (codepoint <= 0xffff) {
-            units[out] = @intCast(codepoint);
-            out += 1;
-        } else {
-            const scalar = codepoint - 0x10000;
-            units[out] = @intCast(0xd800 + (scalar >> 10));
-            units[out + 1] = @intCast(0xdc00 + (scalar & 0x3ff));
-            out += 2;
-        }
-        index += length;
-    }
-    return units;
-}
-
-fn stringResult(local: *const js.Local, value: []const u8, kind: idl.binding.ConversionKind) idl.binding.Error!idl.binding.NativeValue {
-    const units = try utf8ToUtf16(local, value);
-    return .{ .kind = kind, .value = if (kind == .dom_string) .{ .dom_string = units } else .{ .usv_string = units } };
-}
-
 fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
-    const state: *ConstructorState = @ptrCast(@alignCast(userdata));
+    const state: *IdlHost.Construct = @ptrCast(@alignCast(userdata));
     if (arguments.len != 2) return error.TypeError;
     const url = switch (arguments[0].value) {
-        .usv_string => |value| try utf16ToUtf8(state.adapter.local, value),
+        .usv_string => |value| try IdlHost.utf16ToUtf8(state.adapter.local, value),
         else => return error.TypeError,
     };
     const base_units = switch (arguments[1].value) {
@@ -421,23 +365,16 @@ fn nativeConstruct(userdata: *anyopaque, arguments: []const idl.binding.NativeVa
     };
     const base = switch (arguments[1].presence) {
         .defaulted, .omitted => null,
-        .explicit => try utf16ToUtf8(state.adapter.local, base_units),
+        .explicit => try IdlHost.utf16ToUtf8(state.adapter.local, base_units),
     };
     const instance = URL.initParsed(url, base, &state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err);
-    const object = state.adapter.local.mapZigInstanceToJs(state.this_handle, instance) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return .{ .kind = .object, .value = .{ .object = state.adapter.toBindingValue(object.toValue()) } };
-}
-
-fn requireInstance(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!*InstanceState {
-    const state: *InstanceState = @ptrCast(@alignCast(userdata));
-    try state.adapter.requireBrand(URL, receiver);
-    return state;
+    return IdlHost.constructed(state, instance);
 }
 
 fn nativeStringGetter(userdata: *anyopaque, receiver: idl.binding.Value, comptime getter: anytype, kind: idl.binding.ConversionKind) idl.binding.Error!idl.binding.NativeValue {
-    const state = try requireInstance(userdata, receiver);
+    const state = try IdlHost.require(URL, userdata, receiver);
     const value = getter(state.instance, &state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return stringResult(state.adapter.local, value, kind);
+    return IdlHost.string(state.adapter.local, value, kind);
 }
 
 fn nativeGetHref(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
@@ -507,10 +444,10 @@ fn nativeGetOrigin(userdata: *anyopaque, receiver: idl.binding.Value) idl.bindin
 }
 
 fn nativeSet(userdata: *anyopaque, receiver: idl.binding.Value, value: *const idl.binding.NativeValue, comptime setter: anytype, comptime needs_exec: bool) idl.binding.Error!void {
-    const state = try requireInstance(userdata, receiver);
+    const state = try IdlHost.require(URL, userdata, receiver);
     if (value.kind != .usv_string) return error.TypeError;
     const units = value.value.usv_string;
-    const bytes = try utf16ToUtf8(state.adapter.local, units);
+    const bytes = try IdlHost.utf16ToUtf8(state.adapter.local, units);
     if (needs_exec) setter(state.instance, bytes, &state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err) else setter(state.instance, bytes) catch |err| return WebIDLAdapter.conversionFailure(err);
 }
 fn nativeSetHref(userdata: *anyopaque, r: idl.binding.Value, v: *const idl.binding.NativeValue) idl.binding.Error!void {
@@ -546,26 +483,25 @@ fn nativeSetHash(userdata: *anyopaque, r: idl.binding.Value, v: *const idl.bindi
 
 fn nativeToString(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     _ = arguments;
-    const state = try requireInstance(userdata, receiver);
-    return stringResult(state.adapter.local, state.instance.toString(&state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err), .dom_string);
+    const state = try IdlHost.require(URL, userdata, receiver);
+    return IdlHost.string(state.adapter.local, state.instance.toString(&state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err), .dom_string);
 }
 fn nativeToJSON(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     _ = arguments;
-    const state = try requireInstance(userdata, receiver);
-    return stringResult(state.adapter.local, state.instance.toString(&state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err), .usv_string);
+    const state = try IdlHost.require(URL, userdata, receiver);
+    return IdlHost.string(state.adapter.local, state.instance.toString(&state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err), .usv_string);
 }
 fn nativeGetSearchParams(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
-    const state = try requireInstance(userdata, receiver);
+    const state = try IdlHost.require(URL, userdata, receiver);
     const params = state.instance.getSearchParams(&state.adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err);
-    const object = state.adapter.local.mapZigInstanceToJs(null, params) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return .{ .kind = .interface, .value = .{ .interface = .{ .value = state.adapter.toBindingValue(object.toValue()) } } };
+    return IdlHost.interface(state.adapter, params);
 }
 
 fn nativeCanParse(userdata: *anyopaque, _: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     const adapter: *WebIDLAdapter = @ptrCast(@alignCast(userdata));
     if (arguments.len != 2) return error.TypeError;
     const url = switch (arguments[0].value) {
-        .usv_string => |value| try utf16ToUtf8(adapter.local, value),
+        .usv_string => |value| try IdlHost.utf16ToUtf8(adapter.local, value),
         else => return error.TypeError,
     };
     const base_units = switch (arguments[1].value) {
@@ -574,7 +510,7 @@ fn nativeCanParse(userdata: *anyopaque, _: idl.binding.Value, arguments: []const
     };
     const base = switch (arguments[1].presence) {
         .defaulted, .omitted => null,
-        .explicit => try utf16ToUtf8(adapter.local, base_units),
+        .explicit => try IdlHost.utf16ToUtf8(adapter.local, base_units),
     };
     const result = Backend.canParse(url, base) catch |err| return WebIDLAdapter.conversionFailure(err);
     return .{ .kind = .boolean, .value = .{ .boolean = result } };
@@ -584,7 +520,7 @@ fn nativeParse(userdata: *anyopaque, _: idl.binding.Value, arguments: []const id
     const adapter: *WebIDLAdapter = @ptrCast(@alignCast(userdata));
     if (arguments.len != 2) return error.TypeError;
     const url = switch (arguments[0].value) {
-        .usv_string => |value| try utf16ToUtf8(adapter.local, value),
+        .usv_string => |value| try IdlHost.utf16ToUtf8(adapter.local, value),
         else => return error.TypeError,
     };
     const base_units = switch (arguments[1].value) {
@@ -593,14 +529,13 @@ fn nativeParse(userdata: *anyopaque, _: idl.binding.Value, arguments: []const id
     };
     const base = switch (arguments[1].presence) {
         .defaulted, .omitted => null,
-        .explicit => try utf16ToUtf8(adapter.local, base_units),
+        .explicit => try IdlHost.utf16ToUtf8(adapter.local, base_units),
     };
     const instance = URL.initParsed(url, base, &adapter.local.ctx.execution) catch |err| switch (err) {
         error.TypeError => return .{ .kind = .interface, .value = .null },
         else => return WebIDLAdapter.conversionFailure(err),
     };
-    const object = adapter.local.mapZigInstanceToJs(null, instance) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return .{ .kind = .interface, .value = .{ .interface = .{ .value = adapter.toBindingValue(object.toValue()) } } };
+    return IdlHost.interface(adapter, instance);
 }
 
 fn nativeCreateObjectURL(userdata: *anyopaque, _: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
@@ -609,205 +544,15 @@ fn nativeCreateObjectURL(userdata: *anyopaque, _: idl.binding.Value, arguments: 
     const blob_value = adapter.fromBindingValue(arguments[0].value.object);
     const blob = TaggedOpaque.fromJS(*Blob, blob_value.handle) catch return error.TypeError;
     const value = URL.createObjectURL(blob, &adapter.local.ctx.execution) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return stringResult(adapter.local, value, .dom_string);
+    return IdlHost.string(adapter.local, value, .dom_string);
 }
 
 fn nativeRevokeObjectURL(userdata: *anyopaque, _: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
     const adapter: *WebIDLAdapter = @ptrCast(@alignCast(userdata));
     if (arguments.len != 1 or arguments[0].kind != .dom_string) return error.TypeError;
-    const value = try utf16ToUtf8(adapter.local, arguments[0].value.dom_string);
+    const value = try IdlHost.utf16ToUtf8(adapter.local, arguments[0].value.dom_string);
     URL.revokeObjectURL(value, &adapter.local.ctx.execution);
     return .{ .kind = .undefined, .value = .{ .undefined = adapter.toBindingValue(.{ .local = adapter.local, .handle = adapter.local.isolate.initUndefined() }) } };
-}
-
-fn constructorCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    if (!info.isConstructCall()) {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    }
-    var adapter = WebIDLAdapter.forInterface(URL, &caller.local);
-    var state = ConstructorState{ .adapter = &adapter, .this_handle = info.getThis() };
-    const host = adapter.host();
-    const binding = generated.make_init(&host, @ptrCast(&state), caller.local.call_arena, nativeConstruct);
-    const args = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeConstructor(args) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn instanceGetter(comptime makeBinding: anytype, comptime getter: idl.binding.NativeGetter, handle: ?*const js.v8.FunctionCallbackInfo) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(URL, &caller.local);
-    const instance = TaggedOpaque.fromJS(*URL, info.getThis()) catch {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    };
-    var state = InstanceState{ .adapter = &adapter, .instance = instance };
-    const host = adapter.host();
-    const binding = makeBinding(&host, @ptrCast(&state), caller.local.call_arena, getter, null);
-    const result = binding.getAttribute(receiverValue(&caller.local, info)) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn instanceSetter(comptime makeBinding: anytype, comptime getter: idl.binding.NativeGetter, comptime setter: idl.binding.NativeSetter, handle: ?*const js.v8.FunctionCallbackInfo) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(URL, &caller.local);
-    const instance = TaggedOpaque.fromJS(*URL, info.getThis()) catch {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    };
-    var state = InstanceState{ .adapter = &adapter, .instance = instance };
-    const host = adapter.host();
-    const binding = makeBinding(&host, @ptrCast(&state), caller.local.call_arena, getter, setter);
-    binding.setAttribute(receiverValue(&caller.local, info), adapter.toBindingValue(info.getArg(0, &caller.local))) catch |err| bindingFailure(&caller.local, info, err);
-}
-
-fn methodCallback(comptime makeBinding: anytype, comptime native: idl.binding.NativeMethod, handle: ?*const js.v8.FunctionCallbackInfo) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(URL, &caller.local);
-    const instance = TaggedOpaque.fromJS(*URL, info.getThis()) catch {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    };
-    var state = InstanceState{ .adapter = &adapter, .instance = instance };
-    const host = adapter.host();
-    const binding = makeBinding(&host, @ptrCast(&state), caller.local.call_arena, native);
-    const args = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeMethod(receiverValue(&caller.local, info), args) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn staticCallback(comptime makeBinding: anytype, comptime native: idl.binding.NativeMethod, handle: ?*const js.v8.FunctionCallbackInfo) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(URL, &caller.local);
-    var state = adapter;
-    const host = adapter.host();
-    const binding = makeBinding(&host, @ptrCast(&state), caller.local.call_arena, native);
-    const args = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeStaticMethod(args) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn hrefGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_href, nativeGetHref, handle);
-}
-fn protocolGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_protocol, nativeGetProtocol, handle);
-}
-fn usernameGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_username, nativeGetUsername, handle);
-}
-fn passwordGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_password, nativeGetPassword, handle);
-}
-fn hostGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_host, nativeGetHost, handle);
-}
-fn hostnameGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_hostname, nativeGetHostname, handle);
-}
-fn portGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_port, nativeGetPort, handle);
-}
-fn pathnameGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_pathname, nativeGetPathname, handle);
-}
-fn searchGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_search, nativeGetSearch, handle);
-}
-fn hashGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_hash, nativeGetHash, handle);
-}
-fn originGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_origin, nativeGetOrigin, handle);
-}
-fn searchParamsGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceGetter(generated.make_searchParams, nativeGetSearchParams, handle);
-}
-fn hrefSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_href, nativeGetHref, nativeSetHref, handle);
-}
-fn protocolSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_protocol, nativeGetProtocol, nativeSetProtocol, handle);
-}
-fn usernameSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_username, nativeGetUsername, nativeSetUsername, handle);
-}
-fn passwordSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_password, nativeGetPassword, nativeSetPassword, handle);
-}
-fn hostSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_host, nativeGetHost, nativeSetHost, handle);
-}
-fn hostnameSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_hostname, nativeGetHostname, nativeSetHostname, handle);
-}
-fn portSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_port, nativeGetPort, nativeSetPort, handle);
-}
-fn pathnameSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_pathname, nativeGetPathname, nativeSetPathname, handle);
-}
-fn searchSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_search, nativeGetSearch, nativeSetSearch, handle);
-}
-fn hashSetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    instanceSetter(generated.make_hash, nativeGetHash, nativeSetHash, handle);
-}
-
-fn toStringCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    methodCallback(generated.make_stringifier, nativeToString, handle);
-}
-fn toJSONCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    methodCallback(generated.make_toJSON, nativeToJSON, handle);
-}
-fn canParseCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    staticCallback(generated.make_canParse, nativeCanParse, handle);
-}
-fn parseCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    staticCallback(generated.make_parse, nativeParse, handle);
-}
-fn createObjectURLCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    staticCallback(generated.make_createObjectURL, nativeCreateObjectURL, handle);
-}
-fn revokeObjectURLCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    staticCallback(generated.make_revokeObjectURL, nativeRevokeObjectURL, handle);
 }
 
 pub const JsApi = struct {
@@ -817,25 +562,25 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
-    pub const constructor = js.bridge.Constructor{ .arity = 2, .func = constructorCallback };
-    pub const canParse = js.bridge.Function{ .static = true, .arity = 2, .func = canParseCallback };
-    pub const parse = js.bridge.Function{ .static = true, .arity = 2, .func = parseCallback };
-    pub const createObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = createObjectURLCallback };
-    pub const revokeObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = revokeObjectURLCallback };
-    pub const toString = js.bridge.Function{ .static = false, .arity = 0, .func = toStringCallback };
-    pub const toJSON = js.bridge.Function{ .static = false, .arity = 0, .func = toJSONCallback };
-    pub const href = js.bridge.Accessor{ .getter = hrefGetter, .setter = hrefSetter };
-    pub const protocol = js.bridge.Accessor{ .getter = protocolGetter, .setter = protocolSetter };
-    pub const username = js.bridge.Accessor{ .getter = usernameGetter, .setter = usernameSetter };
-    pub const password = js.bridge.Accessor{ .getter = passwordGetter, .setter = passwordSetter };
-    pub const host = js.bridge.Accessor{ .getter = hostGetter, .setter = hostSetter };
-    pub const hostname = js.bridge.Accessor{ .getter = hostnameGetter, .setter = hostnameSetter };
-    pub const port = js.bridge.Accessor{ .getter = portGetter, .setter = portSetter };
-    pub const pathname = js.bridge.Accessor{ .getter = pathnameGetter, .setter = pathnameSetter };
-    pub const search = js.bridge.Accessor{ .getter = searchGetter, .setter = searchSetter };
-    pub const hash = js.bridge.Accessor{ .getter = hashGetter, .setter = hashSetter };
-    pub const origin = js.bridge.Accessor{ .getter = originGetter };
-    pub const searchParams = js.bridge.Accessor{ .getter = searchParamsGetter };
+    pub const constructor = js.bridge.Constructor{ .arity = 2, .func = IdlHost.constructor(URL, generated.make_init, nativeConstruct) };
+    pub const canParse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(URL, generated.make_canParse, nativeCanParse) };
+    pub const parse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(URL, generated.make_parse, nativeParse) };
+    pub const createObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(URL, generated.make_createObjectURL, nativeCreateObjectURL) };
+    pub const revokeObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(URL, generated.make_revokeObjectURL, nativeRevokeObjectURL) };
+    pub const toString = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(URL, generated.make_stringifier, nativeToString) };
+    pub const toJSON = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(URL, generated.make_toJSON, nativeToJSON) };
+    pub const href = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_href, nativeGetHref), .setter = IdlHost.setter(URL, generated.make_href, nativeGetHref, nativeSetHref) };
+    pub const protocol = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_protocol, nativeGetProtocol), .setter = IdlHost.setter(URL, generated.make_protocol, nativeGetProtocol, nativeSetProtocol) };
+    pub const username = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_username, nativeGetUsername), .setter = IdlHost.setter(URL, generated.make_username, nativeGetUsername, nativeSetUsername) };
+    pub const password = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_password, nativeGetPassword), .setter = IdlHost.setter(URL, generated.make_password, nativeGetPassword, nativeSetPassword) };
+    pub const host = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_host, nativeGetHost), .setter = IdlHost.setter(URL, generated.make_host, nativeGetHost, nativeSetHost) };
+    pub const hostname = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_hostname, nativeGetHostname), .setter = IdlHost.setter(URL, generated.make_hostname, nativeGetHostname, nativeSetHostname) };
+    pub const port = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_port, nativeGetPort), .setter = IdlHost.setter(URL, generated.make_port, nativeGetPort, nativeSetPort) };
+    pub const pathname = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_pathname, nativeGetPathname), .setter = IdlHost.setter(URL, generated.make_pathname, nativeGetPathname, nativeSetPathname) };
+    pub const search = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_search, nativeGetSearch), .setter = IdlHost.setter(URL, generated.make_search, nativeGetSearch, nativeSetSearch) };
+    pub const hash = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_hash, nativeGetHash), .setter = IdlHost.setter(URL, generated.make_hash, nativeGetHash, nativeSetHash) };
+    pub const origin = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_origin, nativeGetOrigin) };
+    pub const searchParams = js.bridge.Accessor{ .getter = IdlHost.getter(URL, generated.make_searchParams, nativeGetSearchParams) };
 };
 
 const testing = @import("../../testing/testing.zig");

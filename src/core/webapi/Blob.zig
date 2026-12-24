@@ -16,9 +16,8 @@ const idl = @import("koko_idl");
 const RC = @import("../../support/rc.zig").RC;
 
 const js = @import("../js/js.zig");
-const Caller = js.Caller;
-const TaggedOpaque = @import("../js/TaggedOpaque.zig");
 const WebIDLAdapter = @import("../js/WebIDLAdapter.zig");
+const IdlHost = @import("../js/WebIDLHost.zig");
 const generated = @import("../js/webidl_native.zig").generated.Blob;
 const Page = @import("../browser/Page.zig");
 
@@ -352,80 +351,18 @@ pub fn adoptBytes(self: *Blob, data: []const u8, mime: []const u8) void {
     self._mime = mime;
 }
 
-const InstanceState = struct {
-    adapter: *WebIDLAdapter,
-    instance: *Blob,
-};
-
-fn bindingArguments(local: *const js.Local, info: Caller.FunctionCallbackInfo) ![]idl.binding.Value {
-    const arguments = try local.call_arena.alloc(idl.binding.Value, info.length());
-    for (arguments, 0..) |*argument, index| {
-        argument.* = WebIDLAdapter.toBindingValue(&.{ .local = local }, info.getArg(@intCast(index), local));
-    }
-    return arguments;
-}
-
-fn bindingFailure(local: *const js.Local, info: Caller.FunctionCallbackInfo, err: anyerror) void {
-    Caller.handleWebIDLBindingError(local, err, info);
-}
-
-fn receiverValue(local: *const js.Local, info: Caller.FunctionCallbackInfo) idl.binding.Value {
-    return WebIDLAdapter.toBindingValue(&.{ .local = local }, .{ .local = local, .handle = @ptrCast(info.getThis()) });
-}
-
-fn utf8ToUtf16(local: *const js.Local, utf8_bytes: []const u8) idl.binding.Error![]u16 {
-    var count: usize = 0;
-    var index: usize = 0;
-    while (index < utf8_bytes.len) {
-        const length = std.unicode.utf8ByteSequenceLength(utf8_bytes[index]) catch return error.TypeError;
-        if (index + length > utf8_bytes.len) return error.TypeError;
-        const codepoint = std.unicode.utf8Decode(utf8_bytes[index .. index + length]) catch return error.TypeError;
-        count += if (codepoint > 0xffff) 2 else 1;
-        index += length;
-    }
-    const units = local.call_arena.alloc(u16, count) catch return error.OutOfMemory;
-    var out: usize = 0;
-    index = 0;
-    while (index < utf8_bytes.len) {
-        const length = std.unicode.utf8ByteSequenceLength(utf8_bytes[index]) catch return error.TypeError;
-        const codepoint = std.unicode.utf8Decode(utf8_bytes[index .. index + length]) catch return error.TypeError;
-        if (codepoint <= 0xffff) {
-            units[out] = @intCast(codepoint);
-            out += 1;
-        } else {
-            const scalar = codepoint - 0x10000;
-            units[out] = @intCast(0xd800 + (scalar >> 10));
-            units[out + 1] = @intCast(0xdc00 + (scalar & 0x3ff));
-            out += 2;
-        }
-        index += length;
-    }
-    return units;
-}
-
-fn stringResult(local: *const js.Local, value: []const u8, kind: idl.binding.ConversionKind) idl.binding.Error!idl.binding.NativeValue {
-    const units = try utf8ToUtf16(local, value);
-    return .{ .kind = kind, .value = if (kind == .dom_string) .{ .dom_string = units } else .{ .usv_string = units } };
-}
-
-fn requireInstance(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!*InstanceState {
-    const state: *InstanceState = @ptrCast(@alignCast(userdata));
-    try state.adapter.requireBrand(Blob, receiver);
-    return state;
-}
-
 fn nativeGetSize(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
-    const state = try requireInstance(userdata, receiver);
+    const state = try IdlHost.require(Blob, userdata, receiver);
     return .{ .kind = .unsigned_long_long, .value = .{ .unsigned_long_long = @intCast(state.instance.getSize()) } };
 }
 
 fn nativeGetType(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
-    const state = try requireInstance(userdata, receiver);
-    return stringResult(state.adapter.local, state.instance.getType(), .dom_string);
+    const state = try IdlHost.require(Blob, userdata, receiver);
+    return IdlHost.string(state.adapter.local, state.instance.getType(), .dom_string);
 }
 
 fn nativeSlice(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []const idl.binding.NativeValue) idl.binding.Error!idl.binding.NativeValue {
-    const state = try requireInstance(userdata, receiver);
+    const state = try IdlHost.require(Blob, userdata, receiver);
     if (arguments.len != 3) return error.TypeError;
 
     const start = switch (arguments[0].value) {
@@ -443,60 +380,7 @@ fn nativeSlice(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []c
         else => return error.TypeError,
     };
     const instance = state.instance.slice(start, end, content_type, state.adapter.local.ctx.page) catch |err| return WebIDLAdapter.conversionFailure(err);
-    const object = state.adapter.local.mapZigInstanceToJs(null, instance) catch |err| return WebIDLAdapter.conversionFailure(err);
-    return .{ .kind = .interface, .value = .{ .interface = .{ .value = state.adapter.toBindingValue(object.toValue()) } } };
-}
-
-fn getterCallback(comptime makeBinding: anytype, comptime nativeGetter: idl.binding.NativeGetter, handle: ?*const js.v8.FunctionCallbackInfo) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(Blob, &caller.local);
-    const instance = TaggedOpaque.fromJS(*Blob, info.getThis()) catch {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    };
-    var state = InstanceState{ .adapter = &adapter, .instance = instance };
-    const host = adapter.host();
-    const binding = makeBinding(&host, @ptrCast(&state), caller.local.call_arena, nativeGetter, null);
-    const result = binding.getAttribute(receiverValue(&caller.local, info)) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
-}
-
-fn sizeGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    getterCallback(generated.make_size, nativeGetSize, handle);
-}
-
-fn typeGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    getterCallback(generated.make_type, nativeGetType, handle);
-}
-
-fn sliceCallback(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
-    var caller: Caller = undefined;
-    if (!caller.initFromHandle(handle)) return;
-    defer caller.deinit();
-    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
-    var adapter = WebIDLAdapter.forInterface(Blob, &caller.local);
-    const instance = TaggedOpaque.fromJS(*Blob, info.getThis()) catch {
-        bindingFailure(&caller.local, info, error.TypeError);
-        return;
-    };
-    var state = InstanceState{ .adapter = &adapter, .instance = instance };
-    const host = adapter.host();
-    const binding = generated.make_slice(&host, @ptrCast(&state), caller.local.call_arena, nativeSlice);
-    const arguments = bindingArguments(&caller.local, info) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    const result = binding.invokeMethod(receiverValue(&caller.local, info), arguments) catch |err| {
-        bindingFailure(&caller.local, info, err);
-        return;
-    };
-    info.getReturnValue().set(adapter.fromBindingValue(result));
+    return IdlHost.interface(state.adapter, instance);
 }
 
 pub const JsApi = struct {
@@ -512,9 +396,9 @@ pub const JsApi = struct {
     pub const text = bridge.function(Blob.text, .{});
     pub const textStream = bridge.function(Blob.textStream, .{});
     pub const bytes = bridge.function(Blob.bytes, .{});
-    pub const slice = js.bridge.Function{ .static = false, .arity = 3, .func = sliceCallback };
-    pub const size = js.bridge.Accessor{ .getter = sizeGetter };
-    pub const @"type" = js.bridge.Accessor{ .getter = typeGetter };
+    pub const slice = js.bridge.Function{ .static = false, .arity = 3, .func = IdlHost.method(Blob, generated.make_slice, nativeSlice) };
+    pub const size = js.bridge.Accessor{ .getter = IdlHost.getter(Blob, generated.make_size, nativeGetSize) };
+    pub const @"type" = js.bridge.Accessor{ .getter = IdlHost.getter(Blob, generated.make_type, nativeGetType) };
     pub const stream = bridge.function(Blob.stream, .{});
     pub const arrayBuffer = bridge.function(Blob.arrayBuffer, .{});
 };

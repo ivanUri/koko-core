@@ -780,9 +780,11 @@ pub fn jsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !T {
             }
             return try self.jsValueToZig(o.child, js_val);
         },
+        // Zig parameter types carry no IDL restriction, so plain floats keep
+        // the unrestricted conversion. `WebIDLFloat` wrappers opt in.
         .float => |f| switch (f.bits) {
-            0...32 => return js_val.toF32(),
-            33...64 => return js_val.toF64(),
+            32 => return js.WebIDLFloat.fromNumber(f32, try js_val.toF64(), false),
+            64 => return js.WebIDLFloat.fromNumber(f64, try js_val.toF64(), false),
             else => {},
         },
         .int => return jsIntToZig(T, js_val),
@@ -1386,61 +1388,16 @@ fn probeJsValueToZig(self: *const Local, comptime T: type, js_val: js.Value) !Pr
     return .{ .invalid = {} };
 }
 
+// Plain Zig integer parameters follow the IDL default conversion (ToNumber,
+// then modulo the integer width). BigInt stays accepted where it was before.
 fn jsIntToZig(comptime T: type, js_value: js.Value) !T {
     const n = @typeInfo(T).int;
-    switch (n.signedness) {
-        .signed => switch (n.bits) {
-            8 => return jsSignedIntToZig(i8, -128, 127, try js_value.toI32()),
-            16 => return jsSignedIntToZig(i16, -32_768, 32_767, try js_value.toI32()),
-            32 => return jsSignedIntToZig(i32, -2_147_483_648, 2_147_483_647, try js_value.toI32()),
-            64 => {
-                if (js_value.isBigInt()) {
-                    const v = js_value.toBigInt();
-                    return v.getInt64();
-                }
-                return jsSignedIntToZig(i64, -2_147_483_648, 2_147_483_647, try js_value.toI32());
-            },
-            else => {},
-        },
-        .unsigned => switch (n.bits) {
-            8 => return jsUnsignedIntToZig(u8, 255, try js_value.toU32()),
-            16 => return jsUnsignedIntToZig(u16, 65_535, try js_value.toU32()),
-            32 => {
-                if (js_value.isBigInt()) {
-                    const v = js_value.toBigInt();
-                    const large = v.getUint64();
-                    if (large <= 4_294_967_295) {
-                        return @intCast(large);
-                    }
-                    return error.InvalidArgument;
-                }
-                return jsUnsignedIntToZig(u32, 4_294_967_295, try js_value.toU32());
-            },
-            64 => {
-                if (js_value.isBigInt()) {
-                    const v = js_value.toBigInt();
-                    return v.getUint64();
-                }
-                return jsUnsignedIntToZig(u64, 4_294_967_295, try js_value.toU32());
-            },
-            else => {},
-        },
+    if ((n.bits == 64 or T == u32) and js_value.isBigInt()) {
+        const bigint = js_value.toBigInt();
+        if (n.signedness == .signed) return @intCast(bigint.getInt64());
+        return std.math.cast(T, bigint.getUint64()) orelse error.InvalidArgument;
     }
-    @compileError("Only i8, i16, i32, i64, u8, u16, u32 and u64 are supported");
-}
-
-fn jsSignedIntToZig(comptime T: type, comptime min: comptime_int, max: comptime_int, maybe: i32) !T {
-    if (maybe >= min and maybe <= max) {
-        return @intCast(maybe);
-    }
-    return error.InvalidArgument;
-}
-
-fn jsUnsignedIntToZig(comptime T: type, max: comptime_int, maybe: u32) !T {
-    if (maybe <= max) {
-        return @intCast(maybe);
-    }
-    return error.InvalidArgument;
+    return js.WebIDLInteger.fromNumber(T, try js_value.toF64(), .modulo);
 }
 
 // Every WebApi type has a class_id as T.JsApi.Meta.class_id. We use this to create

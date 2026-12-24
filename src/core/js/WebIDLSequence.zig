@@ -3,21 +3,16 @@
 //! before the native API stores it. Never convert an iterable twice.
 const std = @import("std");
 const js = @import("js.zig");
-const v8 = js.v8;
+const Runtime = @import("WebIDLRuntimeAdapter.zig");
 
 pub fn iteratorMethod(input: js.Value) !?js.Value {
-    if (!input.isObject()) return null;
-    const symbol = v8.v8__Symbol__GetIterator(input.local.isolate.handle) orelse return error.JsException;
-    const handle = v8.v8__Object__Get(input.toObject().handle, input.local.handle, @ptrCast(symbol)) orelse return error.JsException;
-    const method: js.Value = .{ .local = input.local, .handle = handle };
-    if (method.isNullOrUndefined()) return null;
-    if (!method.isFunction()) return error.TypeError;
-    return method;
+    const handle = try Runtime.iteratorMethod(input.local.isolate.handle, input.local.handle, input.handle) orelse return null;
+    return .{ .local = input.local, .handle = handle };
 }
 
 fn callNoArgs(method: js.Value, receiver: js.Value) !js.Value {
     if (!method.isFunction()) return error.TypeError;
-    const handle = v8.v8__Function__Call(@ptrCast(method.handle), method.local.handle, receiver.handle, 0, null) orelse return error.JsException;
+    const handle = try Runtime.callNoArgs(method.local.handle, method.handle, receiver.handle);
     return .{ .local = method.local, .handle = handle };
 }
 

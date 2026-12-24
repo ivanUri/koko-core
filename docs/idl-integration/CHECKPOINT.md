@@ -2,6 +2,24 @@
 
 Updated: 2026-12-24
 
+## Adapter consolidation (2026-12-25, code written, NOT run)
+
+- `WebIDLRuntimeAdapter.zig` is now the only V8 conversion implementation; `WebIDLAdapter.zig` is a brand/realm facade over it. The older statement below that the facade owns composite paths is superseded.
+- `src/webidl_idl_test.zig` gained dictionary, `[LegacyNullToEmptyString]`, BigInt, interface-brand and callback cases.
+- Checked on Windows: type check only (`-fno-emit-bin`, translated `binding.h`) for the standalone test and the generated-binding Web API callbacks; `architecture:check` reports 0 new violations.
+- Not run: `test-idl`, Core native suite.
+- Preserved as before: a dictionary member that is absent and has a default is converted without its `nullable`/string/numeric policies (for example `DOMString? x = null` yields "null").
+
+## Shared glue, numeric and composite pass (2026-12-25, code written, NOT run against V8)
+
+- Integer/float algorithms come from koko-idl `conversion`; old and new matched on about 3 million values before removal, and the reference vectors moved to `koko-idl/src/reference_vectors.zig`.
+- The eight generated-binding interfaces share `src/core/js/WebIDLHost.zig`.
+- The V8 adapter converts sequence, record, union and enumeration; koko-idl gained enumeration `values` and accepts writable stringifier attributes.
+- `build.zig.zon` pins koko-idl `f935152` (branch `idl-integration`).
+- Hand-written `bridge` bindings now take integer and float conversion from koko-idl, and `WebIDLSequence` shares the adapter iterator primitives. Behavior change: `i8`/`u8`/`i16`/`u16` parameters wrap instead of rejecting out-of-range values, and `i64`/`u64` keep the full width instead of truncating to 32 bits.
+- Not done: replacing the legacy composite wrappers (they serve hand-written `bridge` bindings), migrating the other Web APIs to generated bindings, removing the Node WebIDL tooling.
+- Blockers for the last two: koko-idl does not yet compile the WebRef IDL set (parse/semantic errors), and each migrated interface currently needs more native glue than its `bridge` declaration.
+
 ## Repository state
 
 - Core: implementation commit `1d59d67f809e260fa80f1e8a3032077493741516` is pushed to `main`; the source-pinned V8 ABI is now consumed by Core.
