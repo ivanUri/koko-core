@@ -27,6 +27,7 @@
     "coverage:full": "node compatibility/coverage.mjs full",
     "coverage:runtime": "node compatibility/coverage.mjs runtime",
     "coverage:gate": "node compatibility/coverage.mjs gate",
+    "coverage:signatures": "node compatibility/signatures.mjs",
     "architecture:audit": "node scripts/architecture.mjs",
     "architecture:check": "node scripts/architecture.mjs --base HEAD",
     "bindings:check": "node compatibility/bindings/generate.mjs --check",
