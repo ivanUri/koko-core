@@ -83,6 +83,13 @@ interface URL {
   readonly attribute URLSearchParams searchParams;
 };
 
+// Blob/File member slice. Constructors remain host-owned until BlobPart,
+// BufferSource and sequence conversion have a verified V8 capability contract.
+interface Blob {
+  readonly attribute unsigned long long size;
+  readonly attribute DOMString type;
+};
+
 TextEncoderStream includes TextEncoderCommon;
 TextEncoderStream includes GenericTransformStream;
 TextDecoderStream includes GenericTransformStream;

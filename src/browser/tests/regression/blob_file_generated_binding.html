@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  let blob;
+  try { blob = new Blob(["abc"], { type: "Text/PLAIN" }); }
+  catch (error) { throw new Error("Blob constructor: " + error); }
+  if (blob.size !== 3) throw new Error("generated Blob.size mismatch");
+  if (blob.type !== "text/plain") throw new Error("generated Blob.type mismatch");
+
+  const blobSize = Object.getOwnPropertyDescriptor(Blob.prototype, "size").get;
+  try {
+    blobSize.call({});
+    throw new Error("Blob.size accepted a forged receiver");
+  } catch (error) {
+    if (!(error instanceof TypeError)) throw error;
+  }
+  document.body.id = "pass";
+})().catch(error => { document.body.textContent = String(error.stack || error); });
+</script>
