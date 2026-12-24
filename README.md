@@ -255,7 +255,7 @@ node scripts/build-with-v8.mjs dev
 node scripts/build-with-v8.mjs test
 ```
 
-The command downloads only the pinned release profile, verifies the checksum, exact wrapper fingerprint, version, revision, producer commit and ABI fields, then links the archive through the existing strict prebuilt path. The pinned experimental v0.1.0 release currently supports macOS ARM64 release only; the command rejects unpublished profiles. `verify` downloads and checks the binary without compiling Core. Ordinary `zig build` still uses the local source wrapper. The lock must be updated together with any ABI-changing wrapper changes. No external snapshot or sanitizer profile is distributed yet.
+The command downloads only the pinned release profile, verifies the checksum, canonical Koko V8 source identity, version, revision, producer commit and ABI fields, then links the archive through the existing strict prebuilt path. The pinned experimental v0.1.0 release currently supports macOS ARM64 release only; the command rejects unpublished profiles. `verify` downloads and checks the binary without compiling Core. Ordinary `zig build` uses the same pinned `koko-v8` source dependency. The lock must be updated together with any ABI-changing Koko V8 release. No external snapshot or sanitizer profile is distributed yet.
 
 ### Verified prebuilt V8
 

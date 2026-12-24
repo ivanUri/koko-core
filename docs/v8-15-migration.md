@@ -1,6 +1,9 @@
 # Zig 0.17.1 / V8 15.8 migration gates
 
-The existing v0.1.0 macOS arm64 release remains pinned. Core-only changes do not change the wrapper fingerprint. Do not merge into main on compilation alone.
+The source dependency is pinned to Koko V8 commit `51dd3c979a9c41c6588ce79e43d6a22aa269b0ff`.
+The published v0.1.0 macOS arm64 artifact remains an older release and must not
+be used with the new source identity until a matching Koko V8 release is
+published and the Core lock is updated.
 
 - WebAPI registration: enumerate declarations, not instance fields; run the registration/receiver smoke test and collection regression tests.
 - Runtime ABI: call the existing native sizeof checks before constructing CreateParams/HandleScope and loading snapshots. This is not full offset/alignment validation; that needs a new wrapper release.
@@ -20,7 +23,10 @@ node scripts/build-with-v8.mjs test
 
 ## Reproducible migration gates
 
-The v0.1.0 indexed-handler adapter is intentionally retained until [v0.1.1 candidate](https://github.com/ivanUri/koko-v8/tree/upgrade/v0.1.1-abi) has passed native tests and a new signed-off artifact is pinned. Its ABI changes require updating the vendored wrapper, manifest identity, lock digest and Snapshot adapter together. Do not overwrite v0.1.0.
+The v0.1.0 indexed-handler adapter is intentionally retained until a new
+signed-off Koko V8 artifact is pinned. ABI changes require updating the
+canonical Koko V8 commit, manifest identity, release lock digest and Snapshot
+adapter together. Do not relabel or overwrite v0.1.0.
 
 ```sh
 npm ci --ignore-scripts

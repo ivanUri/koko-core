@@ -36,7 +36,7 @@ Koko never registered a V8 `MessageListener`, so exceptions from `queueMicrotask
 | `src/core/js/Execution.zig` | Allow `.initializing` + `realmParseComplete()` for microtask drain |
 | `src/core/browser/Frame.zig` | `realmParseComplete()` helper |
 | `src/core/js/TryCatch.zig` | `exceptionValue()` for live Error object |
-| `vendor/v8-wrapper/src/binding.{h,cpp}` | `v8__Isolate__GetEnteredOrMicrotaskContext` |
+| `koko-v8/src/binding.{h,cpp}` | `v8__Isolate__GetEnteredOrMicrotaskContext` |
 | `src/core/js/Context.zig` | `getEntryFrame()` from entered/microtask context |
 | `src/core/browser/Frame.zig` | `openPopup` URL base uses entry frame, not `this` frame |
 | `src/core/webapi/Window.zig` | `postMessage` `MessageEvent.source` via `getIncumbent()` + `resolvePostMessageSourceFrame` fallbacks |

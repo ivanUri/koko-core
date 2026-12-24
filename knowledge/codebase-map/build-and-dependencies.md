@@ -8,8 +8,8 @@ headless browser engine viết bằng Zig (~178K LOC), hướng tới automation
 
 Nguồn: `build.zig`, `build.zig.zon`, `Makefile`, `Dockerfile`,
 `docs/homebrew.md`, `docs/tls-impersonate.md`, `docs/curl-impersonate-fork.md`,
-`vendor/`, `packaging/`, `vendor/v8-wrapper/build.zig` (dependency con dùng
-để build V8).
+`vendor/`, `packaging/`, và dependency `koko-v8/build.zig` (dependency Git
+được pin trong `build.zig.zon` để build V8).
 
 ---
 
@@ -74,7 +74,7 @@ chứ không phải cờ độc lập của repo chính, xem mục 4a).
 | (option chuẩn Zig) `-Dtarget` | target | host | Chuẩn `b.standardTargetOptions`. |
 | (option chuẩn Zig) `-Doptimize` | enum | `Debug` | Chuẩn `b.standardOptimizeOption`. Debug / ReleaseSafe / ReleaseFast / ReleaseSmall. |
 
-Các option riêng của dependency `v8` (đặt qua `vendor/v8-wrapper/build.zig`,
+Các option riêng của dependency `v8` (đặt qua `koko-v8/build.zig`,
 không phải cờ của repo chính nhưng đáng biết vì thường bị nhầm là cờ của
 `build.zig` gốc):
 
@@ -141,17 +141,16 @@ target cũng có một `*_check` library tương ứng gắn vào step `check` t
 ### 4a. V8 (JS engine) — `linkV8()`
 
 `linkV8` không tự build V8; nó gọi `b.dependency("v8", .{...})` trỏ tới
-`vendor/v8-wrapper` (một build.zig con, xem `build.zig.zon`:
-`.v8 = .{ .path = "vendor/v8-wrapper" }`). Wrapper này mới thực sự chứa toàn
-bộ logic bootstrap/build V8.
+`koko-v8` (dependency Git được pin bằng commit/hash trong `build.zig.zon`).
+Đây là source of truth duy nhất chứa logic bootstrap/build V8 và C/Zig bridge.
 
-Cơ chế cache hai tầng trong `vendor/v8-wrapper/build.zig`:
+Cơ chế cache hai tầng trong `koko-v8/build.zig`:
 
 - `cache_root` mặc định `.lp-cache`, nhưng `build.zig` gốc luôn override
   bằng `b.pathFromRoot(".koko-cache")` → mọi artifact V8 nằm dưới
   `.koko-cache/v8-15.8.62.87/` và `.koko-cache/depot_tools-15.8.62.87/`
   (version hiện tại `V8_VERSION = "15.8.62.87"` — hardcode trong
-  `vendor/v8-wrapper/build.zig`).
+  `koko-v8/build.zig`).
 - **`bootstrapDepotTools`**: kiểm tra marker file
   `.koko-cache/depot_tools-<ver>/.bootstrap-complete`. Nếu tồn tại → in
   `"Using cached depot_tools bootstrap from ..."` và bỏ qua toàn bộ bước
@@ -161,7 +160,7 @@ Cơ chế cache hai tầng trong `vendor/v8-wrapper/build.zig`:
 - **`bootstrapV8`**: tương tự có marker `.bootstrap-complete` trong
   `v8-<ver>/`, nhưng còn so sánh mtime các "staged files" (shim
   `binding.cpp`, `inspector.h`, `BUILD.gn`, `.gn` — copy từ
-  `vendor/v8-wrapper/src` và `build-tools/`) với thư mục V8 đã bootstrap. Nếu
+  `koko-v8/src` và `build-tools/`) với thư mục V8 đã bootstrap. Nếu
   bất kỳ file nào mới hơn → in `"Source file ... changed, updating
   bootstrap"` và re-sync. Nếu không có gì đổi → in `"Using cached V8
   bootstrap from ..."`.
@@ -345,7 +344,7 @@ shaping engine đa nền tảng).
 | curl-impersonate artifact path | `vendor/curl-impersonate/libcurl-impersonate.{a,dylib}` | `vendor/curl-impersonate/linux/libcurl-impersonate.{so,a}` — cây độc lập, tải riêng qua `scripts/fetch-linux-curl-impersonate.sh` (theo `docs/curl-impersonate-fork.md`) |
 | curl-impersonate system libs | `iconv`, `icucore`, framework `CoreFoundation`/`CoreServices`/`SystemConfiguration` | `pthread`, `dl`, `m` |
 | curl (non-impersonate) proxy support | Link `CoreFoundation` + `SystemConfiguration` framework (system proxy resolution API) | Không cần linking đặc biệt |
-| V8 GN args (trong v8-wrapper) | Không có nhánh đặc biệt | `linux + aarch64`: thêm `clang_base_path="/usr/lib/llvm-21"`, `clang_use_chrome_plugins=false`, `treat_warnings_as_errors=false` (build.zig của `vendor/v8-wrapper`) |
+| V8 GN args (trong koko-v8) | Không có nhánh đặc biệt | `linux + aarch64`: thêm `clang_base_path="/usr/lib/llvm-21"`, `clang_use_chrome_plugins=false`, `treat_warnings_as_errors=false` (build.zig của `koko-v8`) |
 | iOS (chỉ trong v8-wrapper GN args, chưa chắc dùng ở repo chính) | `v8_enable_pointer_compression=false`, `v8_enable_webassembly=false` khi target `.ios` | — |
 
 ---
@@ -578,7 +577,7 @@ Theo mục "Requirements" của `README.md`, khớp với những gì `build.zig
 | Requirement | Vì sao cần | Ghi chú thêm từ build.zig |
 |---|---|---|
 | **Zig 0.15.2** | Toolchain build chính; `build.zig.zon` khai báo `.minimum_zig_version = "0.15.2"`, và `build.zig` tự `@compileError` nếu version Zig hiện tại thấp hơn (so sánh `builtin.zig_version` với `min_zig_version` ngay ở top-level, trước khi `build()` chạy). | Có bug compiler đã biết ở version này (mục 8) — không phải lỗi Koko. |
-| **V8** | JS engine chạy trang web (thực thi script, DOM binding qua `vendor/v8-wrapper`) | Build from source (chậm, cache lớn) hoặc `-Dprebuilt_v8_path` (nhanh, dùng static lib build sẵn — cách Dockerfile dùng). |
+| **V8** | JS engine chạy trang web (thực thi script, DOM binding qua dependency `koko-v8`) | Build from source (chậm, cache lớn) hoặc `-Dprebuilt_v8_path` (nhanh, dùng static lib build sẵn). |
 | **libcurl** | HTTP(S)/HTTP2/WebSocket client tầng network | Mặc định ưu tiên `curl-impersonate` (fingerprint-aware) nếu có artifact vendor; nếu không, tự build libcurl chuẩn từ source kèm zlib/brotli/nghttp2/BoringSSL/libidn2. |
 | **Rust toolchain** | Bắt buộc để `cargo build` crate `litefetch-html5ever` (HTML5 parser) trong quá trình `zig build` | Không có Rust toolchain → bước `linkHtml5Ever`/`cargo build` sẽ fail ngay từ đầu build. |
 | **Node.js** | Cho TypeScript SDK (`koko-sdk`, repo riêng) và CLI helper npm script (`npm run bench:compare:publish` trong Makefile `bench` target) | Không phải dependency trực tiếp của `zig build`/`build.zig` — chỉ cần khi dùng SDK hoặc chạy benchmark qua npm. |
@@ -598,8 +597,8 @@ trong Makefile).
   toàn bộ mô tả trên.
 - `build.zig.zon` — khai báo version, fingerprint, dependency list (v8,
   brotli, zlib, nghttp2, boringssl-zig, curl, sqlite3, libidn2, usrsctp).
-- `vendor/v8-wrapper/build.zig` — build script con thực sự bootstrap/build
-  V8 (depot_tools, GN, ninja/siso).
+- `build.zig.zon` — pin Git commit/hash duy nhất của `koko-v8`, build script
+  bootstrap/build V8 và C/Zig bridge.
 - `Makefile` — wrapper tiện lợi quanh `zig build` cho dev workflow.
 - `Dockerfile` — build container runtime image dùng prebuilt V8.
 - `docs/homebrew.md`, `packaging/homebrew/koko.rb` — phân phối qua

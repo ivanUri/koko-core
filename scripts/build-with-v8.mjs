@@ -7,7 +7,6 @@ import { pipeline } from 'node:stream/promises';
 import { spawnSync } from 'node:child_process';
 import { identity, platform, assetName, sha256, verify } from './koko-v8-artifact.mjs';
 const root=resolve(import.meta.dirname,'..');
-const wrapper=join(root,'vendor/v8-wrapper');
 const lock=JSON.parse(readFileSync(join(root,'scripts/koko-v8-lock.json'),'utf8'));
 const args=process.argv.slice(2);
 const modeArg=args[0]?.startsWith('--mode=')?args.shift().slice(7):'release';
@@ -18,7 +17,7 @@ if(!['verify','dev','check','test','run','benchmark','install','deps','engine-bu
 const split=args.indexOf('--');
 const buildArgs=split===-1?args:args.slice(0,split);
 if(buildArgs.some(x=>/^(-D(?:target|cpu|dynamic-linker|optimize|deps-optimize|dev|prebuilt_v8_path|snapshot_path|strict-prebuilt-v8|v8_enable_pointer_compression|v8_missing_shims|asan|tsan|csan)(?:=|$)|-f(?:no-)?incremental)/.test(x))) throw Error('prebuilt profile flags are managed by this command; use source build for custom targets, snapshots, sanitizers or incremental mode');
-const p=platform(), id=identity(wrapper), asset=assetName(p,mode);
+const p=platform(), id=identity(lock), asset=assetName(p,mode);
 if(lock.repository!=='ivanUri/koko-v8'||!/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(lock.tag)||!(/^[a-f0-9]{40}$/).test(lock.producerCommit)) throw Error('invalid koko-v8 release lock');
 const pinnedDigest=lock.assets?.[asset];
 if(!pinnedDigest||!(/^[a-f0-9]{64}$/).test(pinnedDigest)) throw Error('No published pinned V8 artifact for '+asset+'; use a source build or publish and pin this profile.');
@@ -30,7 +29,7 @@ const archive=join(cache,'libc_v8.a');
 async function check(a) {
   const m=JSON.parse(readFileSync(a+'.abi.json','utf8'));
   if(m.producerCommit!==lock.producerCommit) throw Error('unexpected producer commit');
-  await verify(wrapper,a,m,p,mode);
+  await verify(lock,a,m,p,mode);
 }
 if(existsSync(cache)) {
   await check(archive);

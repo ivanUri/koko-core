@@ -1,4 +1,4 @@
-// Temporary Linux prebuilt shims for C bindings present in vendor/v8-wrapper
+// Temporary Linux prebuilt shims for C bindings present in the pinned Koko V8 dependency.
 // Enough for linking; behavior is approximate for smoke tests only.
 
 #include <stdint.h>

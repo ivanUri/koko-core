@@ -18,7 +18,8 @@ case "$action" in
         xcrun --sdk macosx --show-sdk-version
         xcrun clang --version
         zig version
-        git -C "$root" rev-parse HEAD:vendor/v8-wrapper
+        git -C "$root" rev-parse HEAD:build.zig.zon
+        git -C "$root" rev-parse HEAD:scripts/koko-v8-lock.json
         git -C "$root" rev-parse HEAD:scripts/v8-prebuilt-profile.mjs
         git -C "$root" rev-parse HEAD:scripts/ci-v8-cache.sh
       } | shasum -a 256 | awk '{print $1}'
@@ -26,19 +27,16 @@ case "$action" in
     printf 'koko-v8-macos-arm64-debug-pc1-asan0-tsan0-v1-%s\n' "$fingerprint"
     ;;
   build)
-    # Keep the large checkout and intermediate objects out of the saved cache.
-    source_root="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/koko-v8.XXXXXX")"
+    # Build the pinned Koko V8 dependency through Core's normal dependency
+    # graph; there is no second wrapper checkout to keep in sync.
     (
-      cd "$root/vendor/v8-wrapper"
-      zig build build-v8 -Doptimize=debug -Dsymbol_level=1 \
-        -Dis_asan=false -Dis_tsan=false -Dv8_enable_sandbox=false \
-        -Dv8_enable_pointer_compression=true -Dinspector_subtype=false \
-        -Dcache_root="$source_root"
+      cd "$root"
+      zig build deps -Doptimize=debug -Ddeps-optimize=debug -Dpersistent-cargo=false
     )
     archives=()
     while IFS= read -r candidate; do
       archives+=("$candidate")
-    done < <(find "$source_root" -type f -path '*/out/macos/debug_*/obj/zig/libc_v8.a')
+    done < <(find "$root/.koko-cache" -type f -path '*/out/macos/debug_aarch64_pc1_sb0_asan0_tsan0_sym1/obj/zig/libc_v8.a')
     if [[ "${#archives[@]}" -ne 1 ]]; then
       echo "Expected exactly one V8 Debug archive, got ${#archives[@]}" >&2
       exit 1
@@ -53,10 +51,8 @@ case "$action" in
     done
     mkdir -p "$(dirname "$archive")"
     cp "$built_profile/args.gn" "$profile/args.gn"
-    mv "$built" "$archive"
+    cp "$built" "$archive"
     node "$root/scripts/v8-prebuilt-profile.mjs" record "$archive" - macos aarch64 Debug true false false
-    # The source tree was created by this invocation only.
-    rm -rf -- "$source_root"
     ;;
   verify)
     test -s "$archive"

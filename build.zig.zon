@@ -5,7 +5,8 @@
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .v8 = .{
-            .path = "vendor/v8-wrapper",
+            .url = "git+https://github.com/ivanUri/koko-v8.git#51dd3c979a9c41c6588ce79e43d6a22aa269b0ff",
+            .hash = "v8-0.0.0-xddH61qeBADYuVHxV7HdT6QG5MTXrAYOpksy60tl892G",
         },
         .brotli = .{
             // v1.2.0

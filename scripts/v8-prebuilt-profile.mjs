@@ -14,12 +14,11 @@ async function main() {
   if (!['record','verify'].includes(action) || !archive || !snapshot || !os || !arch || !['Debug','ReleaseSafe','ReleaseFast','ReleaseSmall'].includes(optimize) || ![pc,asan,tsan].every(x => x === 'true' || x === 'false')) {
     fail('usage: node scripts/v8-prebuilt-profile.mjs record|verify ARCHIVE SNAPSHOT_OR_- OS ARCH OPTIMIZE POINTER_COMPRESSION ASAN TSAN');
   }
-  const wrapper = readFileSync(new URL('../vendor/v8-wrapper/build.zig',import.meta.url),'utf8');
-  const version = wrapper.match(/const V8_VERSION:[^=]+=[ \t]*"([^"]+)"/)?.[1];
-  const revision = wrapper.match(/const V8_REVISION:[^=]+=[ \t]*"([0-9a-f]{40})"/)?.[1];
-  if (!version || !revision) fail('V8 version or immutable revision not found');
+  const lock = JSON.parse(readFileSync(new URL('./koko-v8-lock.json',import.meta.url)));
+  const source = lock.source;
+  if (!source?.version || !source?.revision || !source?.zigVersion || !lock.sourceCommit) fail('missing pinned Koko V8 source identity');
   const metadata = {
-    schema: 2, version, revision, os, arch,
+    schema: 2, version: source.version, revision: source.revision, os, arch,
     debug: optimize === 'Debug', pointerCompression: pc === 'true',
     asan: asan === 'true', tsan: tsan === 'true', sandbox: tsan === 'true',
     archiveSha256: await sha256(archive),

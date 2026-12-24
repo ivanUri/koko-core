@@ -4,10 +4,10 @@ Updated: 2026-12-24
 
 ## Repository state
 
-- Core: implementation commit `57dd270d` is pushed to `main`; previous generated-binding commits remain on `main`.
+- Core: implementation commit `26866418` is pushed to `main`; the current V8 dependency consolidation is in progress.
 - IDL: `main` at `7c2aa4ba8c40e6121e610827568621819fb5f3a8`, tracking `origin/main`.
 - Core pin and IDL HEAD match exactly.
-- Existing untracked artifact: `koko-core/vendor/v8-wrapper/zig-pkg/`; preserved and excluded from commits.
+- Existing local build cache under the former wrapper path is preserved and excluded from commits; no tracked V8 wrapper source remains in Core.
 
 ## Current work
 
@@ -23,7 +23,7 @@ P0 integration gates and a resumable migration ledger are recorded. The executab
 ## Remaining failures/blockers
 
 - Generated-binding ownership/realm teardown evidence is still bounded to call-scoped pilot tests.
-- Pinned V8 wrapper does not expose detached/resizable ArrayBuffer queries.
+- The source-build path now consumes the canonical Koko V8 dependency; a matching published prebuilt artifact is still required before enabling the new ABI through `build-with-v8`.
 - CI confirmation after the merged PR is not available; PR #16 had a stale Format failure while local format passes.
 - Full WPT/idlharness runtime evidence is not recorded.
 

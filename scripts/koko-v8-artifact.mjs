@@ -1,20 +1,17 @@
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { createReadStream } from 'node:fs';
 
-export const wrapperFiles = ['build.zig','build.zig.zon','build-tools/.gn','build-tools/BUILD.gn','src/binding.cpp','src/binding.h','src/inspector.h','src/inspector_subtypes.zig','src/v8.zig','scripts/native-v8.sh'];
-export function identity(root) {
-  const source = readFileSync(join(root,'build.zig'),'utf8');
-  const version = source.match(/const V8_VERSION:[^=]+=[ \t]*"([^"]+)"/)?.[1];
-  const revision = source.match(/const V8_REVISION:[^=]+=[ \t]*"([0-9a-f]{40})"/)?.[1];
-  const zig = readFileSync(join(root,'build.zig.zon'),'utf8').match(/\.minimum_zig_version\s*=\s*"([^"]+)"/)?.[1];
-  if (!version || !revision || !zig) throw Error('missing pinned wrapper identity');
-  const hash = createHash('sha256');
-  for (const file of wrapperFiles) {
-    const bytes = readFileSync(join(root,file));
-    hash.update(file + '\0' + bytes.length + '\0'); hash.update(bytes);
+export function identity(lock) {
+  const source = lock?.source;
+  if (!source?.version || !source?.revision || !source?.zigVersion || !source?.wrapperSha256) {
+    throw Error('missing pinned Koko V8 source identity');
   }
-  return {version,revision,zigVersion:zig,wrapperSha256:hash.digest('hex')};
+  return {
+    version: source.version,
+    revision: source.revision,
+    zigVersion: source.zigVersion,
+    wrapperSha256: source.wrapperSha256,
+  };
 }
 export async function sha256(file) {
   const hash = createHash('sha256');
@@ -31,7 +28,7 @@ export function assetName(p,mode) {
   if (!['debug','release'].includes(mode)) throw Error('invalid mode');
   return 'koko-v8-'+p.os+'-'+p.arch+'-'+mode+'.tar.xz';
 }
-export async function verify(root, archive, manifest, p, mode) {
-  const expected = {schema:2,...identity(root),...p,debug:mode==='debug',pointerCompression:true,asan:false,tsan:false,sandbox:false,intl:true,icu4x:false,temporal:false,rust:false,snapshotSha256:null,archiveSha256:await sha256(archive)};
+export async function verify(lock, archive, manifest, p, mode) {
+  const expected = {schema:2,...identity(lock),...p,debug:mode==='debug',pointerCompression:true,asan:false,tsan:false,sandbox:false,intl:true,icu4x:false,temporal:false,rust:false,snapshotSha256:null,archiveSha256:await sha256(archive)};
   for (const [key,value] of Object.entries(expected)) if(manifest[key]!==value) throw Error('V8 artifact mismatch: '+key);
 }

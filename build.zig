@@ -159,7 +159,7 @@ pub fn build(b: *Build) !void {
             });
         } else if (target.result.os.tag == .linux) {
 
-            // vendor/v8-wrapper binding.cpp. Shims only; macOS / full V8 builds unchanged.
+            // Koko V8 binding.cpp. Shims only; macOS / full V8 builds unchanged.
             if (v8_missing_shims and fileExists(b, "vendor/v8_missing_shims.c")) {
                 mod.addCSourceFile(.{
                     .file = b.path("vendor/v8_missing_shims.c"),
