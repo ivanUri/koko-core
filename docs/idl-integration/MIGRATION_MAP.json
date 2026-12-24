@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-24",
-  "core_head": "74b9d507086d550278d61ea196174159ee45198e",
+  "core_head": "4592961cede61a6c4b92418f2fbc7acc2f45cfe2",
   "idl_head": "ebbe624b6539abfda0933bfce3702a4aa34f406d",
   "idl_pin": {
     "url": "git+https://github.com/ivanUri/koko-idl#ebbe624b6539abfda0933bfce3702a4aa34f406d",
@@ -63,6 +63,11 @@
       "surface": "Blob metadata",
       "files": ["src/core/webapi/Blob.zig", "src/browser/tests/regression/blob_file_generated_binding.html"],
       "evidence": "generated size/type accessors, unsigned long long reverse conversion, DOMString mapping, and forged-receiver brand rejection pass through real V8; Blob clamp and Worker/blob URL regressions remain green"
+    },
+    {
+      "surface": "File metadata",
+      "files": ["src/core/webapi/File.zig", "src/browser/tests/regression/blob_file_generated_binding.html", "compatibility/fixtures/webidl/koko-idl-smoke.idl"],
+      "evidence": "generated File.name, File.lastModified, and File.webkitRelativePath accessors use File : Blob metadata and forged-receiver brand rejection through real V8; constructor and BlobPart conversion remain host-owned"
     },
     {
       "surface": "KokoIdlSmoke BigInt",

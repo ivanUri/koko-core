@@ -16,6 +16,11 @@ const datetime = @import("../../support/datetime.zig");
 
 const js = @import("../js/js.zig");
 const Page = @import("../browser/Page.zig");
+const Caller = js.Caller;
+const TaggedOpaque = @import("../js/TaggedOpaque.zig");
+const WebIDLAdapter = @import("../js/WebIDLAdapter.zig");
+const generated = @import("../js/webidl_native.zig").generated.File;
+const idl = @import("koko_idl");
 
 const Blob = @import("Blob.zig");
 
@@ -95,6 +100,107 @@ pub fn asBlob(self: *const File) *Blob {
     return self._proto;
 }
 
+const InstanceState = struct {
+    adapter: *WebIDLAdapter,
+    instance: *File,
+};
+
+fn bindingFailure(local: *const js.Local, info: Caller.FunctionCallbackInfo, err: anyerror) void {
+    Caller.handleWebIDLBindingError(local, err, info);
+}
+
+fn receiverValue(local: *const js.Local, info: Caller.FunctionCallbackInfo) idl.binding.Value {
+    return WebIDLAdapter.toBindingValue(&.{ .local = local }, .{ .local = local, .handle = @ptrCast(info.getThis()) });
+}
+
+fn requireInstance(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!*InstanceState {
+    const state: *InstanceState = @ptrCast(@alignCast(userdata));
+    try state.adapter.requireBrand(File, receiver);
+    return state;
+}
+
+fn utf8ToUtf16(local: *const js.Local, utf8_bytes: []const u8) idl.binding.Error![]u16 {
+    var count: usize = 0;
+    var index: usize = 0;
+    while (index < utf8_bytes.len) {
+        const length = std.unicode.utf8ByteSequenceLength(utf8_bytes[index]) catch return error.TypeError;
+        if (index + length > utf8_bytes.len) return error.TypeError;
+        const codepoint = std.unicode.utf8Decode(utf8_bytes[index .. index + length]) catch return error.TypeError;
+        count += if (codepoint > 0xffff) 2 else 1;
+        index += length;
+    }
+    const units = local.call_arena.alloc(u16, count) catch return error.OutOfMemory;
+    var out: usize = 0;
+    index = 0;
+    while (index < utf8_bytes.len) {
+        const length = std.unicode.utf8ByteSequenceLength(utf8_bytes[index]) catch return error.TypeError;
+        const codepoint = std.unicode.utf8Decode(utf8_bytes[index .. index + length]) catch return error.TypeError;
+        if (codepoint <= 0xffff) {
+            units[out] = @intCast(codepoint);
+            out += 1;
+        } else {
+            const scalar = codepoint - 0x10000;
+            units[out] = @intCast(0xd800 + (scalar >> 10));
+            units[out + 1] = @intCast(0xdc00 + (scalar & 0x3ff));
+            out += 2;
+        }
+        index += length;
+    }
+    return units;
+}
+
+fn stringResult(local: *const js.Local, value: []const u8, kind: idl.binding.ConversionKind) idl.binding.Error!idl.binding.NativeValue {
+    const units = try utf8ToUtf16(local, value);
+    return .{ .kind = kind, .value = if (kind == .dom_string) .{ .dom_string = units } else .{ .usv_string = units } };
+}
+
+fn nativeGetName(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
+    const state = try requireInstance(userdata, receiver);
+    return stringResult(state.adapter.local, state.instance.getName(), .dom_string);
+}
+
+fn nativeGetLastModified(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
+    const state = try requireInstance(userdata, receiver);
+    return .{ .kind = .long_long, .value = .{ .long_long = state.instance._last_modified } };
+}
+
+fn nativeGetWebkitRelativePath(userdata: *anyopaque, receiver: idl.binding.Value) idl.binding.Error!idl.binding.NativeValue {
+    const state = try requireInstance(userdata, receiver);
+    return stringResult(state.adapter.local, state.instance.getWebkitRelativePath(), .usv_string);
+}
+
+fn getterCallback(comptime makeBinding: anytype, comptime nativeGetter: idl.binding.NativeGetter, handle: ?*const js.v8.FunctionCallbackInfo) void {
+    var caller: Caller = undefined;
+    if (!caller.initFromHandle(handle)) return;
+    defer caller.deinit();
+    const info = Caller.FunctionCallbackInfo{ .handle = handle.? };
+    var adapter = WebIDLAdapter.forInterface(File, &caller.local);
+    const instance = TaggedOpaque.fromJS(*File, info.getThis()) catch {
+        bindingFailure(&caller.local, info, error.TypeError);
+        return;
+    };
+    var state = InstanceState{ .adapter = &adapter, .instance = instance };
+    const host = adapter.host();
+    const binding = makeBinding(&host, @ptrCast(&state), caller.local.call_arena, nativeGetter, null);
+    const result = binding.getAttribute(receiverValue(&caller.local, info)) catch |err| {
+        bindingFailure(&caller.local, info, err);
+        return;
+    };
+    info.getReturnValue().set(adapter.fromBindingValue(result));
+}
+
+fn nameGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
+    getterCallback(generated.make_name, nativeGetName, handle);
+}
+
+fn lastModifiedGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
+    getterCallback(generated.make_lastModified, nativeGetLastModified, handle);
+}
+
+fn webkitRelativePathGetter(handle: ?*const js.v8.FunctionCallbackInfo) callconv(.c) void {
+    getterCallback(generated.make_webkitRelativePath, nativeGetWebkitRelativePath, handle);
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(File);
 
@@ -105,9 +211,9 @@ pub const JsApi = struct {
     };
 
     pub const constructor = bridge.constructor(File.init, .{});
-    pub const name = bridge.accessor(File.getName, null, .{});
-    pub const lastModified = bridge.accessor(File.getLastModified, null, .{});
-    pub const webkitRelativePath = bridge.accessor(File.getWebkitRelativePath, null, .{});
+    pub const name = js.bridge.Accessor{ .getter = nameGetter };
+    pub const lastModified = js.bridge.Accessor{ .getter = lastModifiedGetter };
+    pub const webkitRelativePath = js.bridge.Accessor{ .getter = webkitRelativePathGetter };
 };
 
 const testing = @import("../../testing/testing.zig");

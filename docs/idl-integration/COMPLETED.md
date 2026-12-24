@@ -68,6 +68,15 @@ This is a verified member-level slice; the broader `CORE-IDL-805..807` group rem
 
 This is a verified member-level slice; the broader production WebIDL migration and legacy deletion remain open in `CHECKLIST.md`.
 
+## CORE-IDL-805 — File generated metadata binding slice
+
+- Generated contract: `File.name` (`DOMString`), `File.lastModified` (`long long`), and `File.webkitRelativePath` (`USVString`) are declared in the Koko-IDL fixture with `File : Blob` inheritance.
+- Production migration: `File.JsApi` now dispatches these three accessors through Koko-IDL generated bindings; native getters retain Core-owned `File` state and the generated path performs receiver brand checking before dispatch.
+- Real V8 regression: `blob_file_generated_binding.html` covers all three values and rejects a forged `File.name` receiver.
+- Verification: `webidl-check`, `webidl-bindings-check`, `bindings:check`, `bindings:verify`, `architecture:check`, `git diff --check`, and the prebuilt-V8 native suite passed `961/961` with `119` skipped.
+
+This closes only the File metadata members. File construction, BlobPart/sequence conversion, and FileReader remain open in `CHECKLIST.md`.
+
 ## CORE-IDL-805 — Blob generated metadata binding slice
 
 - Commit: `57dd270d` (`feat(webidl): migrate Blob metadata bindings`).

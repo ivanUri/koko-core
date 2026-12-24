@@ -93,6 +93,12 @@ interface Blob {
   readonly attribute DOMString type;
 };
 
+interface File : Blob {
+  readonly attribute DOMString name;
+  readonly attribute long long lastModified;
+  readonly attribute USVString webkitRelativePath;
+};
+
 TextEncoderStream includes TextEncoderCommon;
 TextEncoderStream includes GenericTransformStream;
 TextDecoderStream includes GenericTransformStream;

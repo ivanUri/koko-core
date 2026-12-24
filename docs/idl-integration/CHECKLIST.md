@@ -64,7 +64,7 @@ Mỗi nhóm phải được phân rã tiếp theo interface/member thực tế t
 | CORE-IDL-802 | HTML Elements | generated binding + host-owned element behavior | HTML reflection/V8/WPT scope | per-interface/member map | TODO |
 | CORE-IDL-803 | Events/EventTarget | dictionary/callback + host dispatch | event/exception/lifecycle | per-member map and cleanup | TODO |
 | CORE-IDL-804 | Mutation/other Observers | dictionary/sequence/callback | existing observer fixtures + WPT | per-member map and realm teardown | TODO |
-| CORE-IDL-805..807 | URL, Encoding, Blob/File/FileReader | IDL descriptors + host implementations | existing native/V8 fixtures | no loss of active API and verified cleanup | TODO |
+| CORE-IDL-805..807 | URL, Encoding, Blob/File/FileReader | IDL descriptors + host implementations | existing native/V8 fixtures | no loss of active API and verified cleanup | IN_PROGRESS |
 | CORE-IDL-808..811 | Fetch/Request/Response/Headers, XHR, Streams, WebSocket | dictionaries, ByteString, Promise/sequence | focused native/V8/WPT | per-interface/member map | TODO |
 | CORE-IDL-812..815 | Storage, CSSOM, History/Location/Navigation, Window/Worker/global scopes | generated metadata + host-owned browser semantics | focused native/V8/WPT | per-interface/member map and legacy cleanup | TODO |
 
