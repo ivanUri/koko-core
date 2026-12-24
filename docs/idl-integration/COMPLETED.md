@@ -88,3 +88,12 @@ This is a verified member-level slice; Blob constructor/method migration and the
 - Verification: focused generated-binding test passed; clean-source ABI gate passed in Debug and ReleaseSafe; full native suite passed `961/961` with `119` skipped; `webidl-check`, `webidl-bindings-check`, `bindings:check`, `architecture:check`, and `git diff --check` passed.
 
 This is a bounded host-capability and smoke-surface slice. It does not close the broader numeric conversion, composite, or production API migration items in `CHECKLIST.md`.
+
+## Koko-V8 prebuilt release for the new ABI
+
+- Release: [`v0.1.1`](https://github.com/ivanUri/koko-v8/releases/tag/v0.1.1), published from Koko-V8 commit `ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421`.
+- Asset: `koko-v8-macos-aarch64-release.tar.xz`; SHA-256 `55a082baa789eaa20ebba26a245b959d9f98c20d550cb76d8301856953cbb55e`.
+- ABI identity: V8 `15.8.62.87`, Zig `0.17.1`, wrapper SHA `f2d6c81285bcfe989a0c00efd052b1fff32b5c119d2caf45c2517dd76a5b61ab`, pointer compression enabled, sandbox/sanitizers disabled.
+- Core verification: `node scripts/build-with-v8.mjs --mode=release verify` passed after downloading the published release and validating the archive manifest/checksum.
+
+The debug prebuilt profile is intentionally not claimed in this checkpoint; the release profile is the supported published artifact currently pinned by Core.

@@ -112,7 +112,6 @@
   "blocked": [
     "full WPT/idlharness runtime verification",
     "mass production registration and legacy deletion until caller/ownership evidence exists",
-    "post-merge CI confirmation for ad676abd",
-    "matching published Koko-V8 prebuilt artifact for source commit ddc9bd252b762ee3a4db9a9c7b851f6ecd6b5421"
+    "post-merge CI confirmation for ad676abd"
   ]
 }

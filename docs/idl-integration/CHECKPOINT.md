@@ -17,6 +17,7 @@ P0 integration gates and a resumable migration ledger are recorded. The executab
 ## Last evidence
 
 - Core ABI/build: clean-source ABI passes in Debug and ReleaseSafe; `webidl-check`, `webidl-bindings-check`, `bindings:check`, and `architecture:check` pass; full suite is `961/961`, `119 skipped`.
+- Prebuilt V8: release artifact `v0.1.1` from Koko-V8 `ddc9bd2` passes `node scripts/build-with-v8.mjs --mode=release verify`; manifest, wrapper digest, producer commit and checksum are pinned.
 - Current batch: `KokoIdlSmoke.echoBigInt(bigint)` covers arbitrary-precision positive, negative, zero, and Number-rejection paths through generated bindings and real V8; Blob clamp, Worker/blob URL, URL, and Rust URL regressions remain green; architecture audit has `0 unresolved ownership`.
 - IDL: workflow status is `semantic READY`, `conversion DONE`, `IR/codegen/runtime/stability WAITING` with explicit scope notes; workflow test passes and reports `697 PASS / 27 UNTESTED`.
 - Compatibility inventory: `1204` total, `17` verified, `1155` unverified, `31` missing, `1` partial.
@@ -24,11 +25,10 @@ P0 integration gates and a resumable migration ledger are recorded. The executab
 ## Remaining failures/blockers
 
 - Generated-binding ownership/realm teardown evidence is still bounded to call-scoped pilot tests.
-- The source-build path now consumes the canonical Koko V8 dependency; a matching published prebuilt artifact is still required before enabling the new ABI through `build-with-v8`.
-- `build-with-v8 --mode=debug verify` fails closed because no matching published debug artifact is pinned; the source ABI is verified, but no prebuilt artifact is claimed.
+- The source-build and release-prebuilt paths consume the canonical Koko V8 dependency. The optional debug prebuilt variant is not published yet; release verification is complete.
 - CI confirmation after the merged PR is not available; PR #16 had a stale Format failure while local format passes.
 - Full WPT/idlharness runtime evidence is not recorded.
 
 ## Next action
 
-Continue the same long-running migration stream with the next BufferSource/Blob consumer or numeric conversion slice; publish and pin a matching Koko-V8 prebuilt only after a trusted artifact build and ABI verification. Do not split the work into documentation-only checkpoints.
+Continue the same long-running migration stream with the next BufferSource/Blob consumer or numeric conversion slice. Do not split the work into documentation-only checkpoints.
