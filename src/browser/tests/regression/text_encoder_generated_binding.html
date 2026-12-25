@@ -28,7 +28,7 @@ try {
   const encodingDescriptor = Object.getOwnPropertyDescriptor(TextEncoder.prototype, "encoding");
   if (!encodingDescriptor?.get || encodingDescriptor.set !== undefined) throw Error("encoding descriptor");
   const encodeDescriptor = Object.getOwnPropertyDescriptor(TextEncoder.prototype, "encode");
-  if (typeof encodeDescriptor?.value !== "function" || encodeDescriptor.value.length !== 1) throw Error("encode descriptor");
+  if (typeof encodeDescriptor?.value !== "function" || encodeDescriptor.value.length !== 0) throw Error("encode descriptor");
 
   let rejected = false;
   try { TextEncoder.prototype.encode.call({}); } catch (error) { rejected = error instanceof TypeError; }
