@@ -12,13 +12,15 @@ function help() {
 
 Commands:
   update-upstream [--only webref,wpt] [--locked]
-  baseline --input <idl-root> --output <directory> [--context Window] [--profile full|spa-core|spa-extended]
+  baseline --input <idl-root-or-webref-checkout> --output <directory> [--format webidl|webref-curated] [--context Window] [--profile full|spa-core|spa-extended]
   inventory webidl --input <idl-root> --source <name> --output <json>
+  inventory webref --input <webref-checkout-or-ed> --output <json> [--context Window]
   inventory koko --root <repo-root> --output <json>
   compare --expected <json> --actual <json> --output <json>
   report --expected <json> --actual <json> --output <json> [--markdown <md>]
   surface-compare --expected <json> --actual <json> --output <json>
   tasks --report <json> --output <json>
+  skeleton --expected <json> --output <directory> [--actual <json>] [--report <json>]
   binding-cases --interface <name> --operation <name> --output <json>
   binding-metadata --inventory <json> --output <json> [--zig <zig>]
   differential --suite <module> --output <json>
@@ -42,13 +44,16 @@ if (command === "update-upstream") {
   child.once("exit", (code) => { process.exitCode = code ?? 1; });
 } else if (command === "baseline") {
   const {buildBaseline}=await import("./baseline.mjs");
-  const result=await buildBaseline({root:resolve(options.root??process.cwd()),input:required(options,"input"),output:required(options,"output"),context:options.context??"Window",source:options.source??"webref",profile:options.profile??"full"});
+  const result=await buildBaseline({root:resolve(options.root??process.cwd()),input:required(options,"input"),output:required(options,"output"),context:options.context??"Window",source:options.source??"webref",profile:options.profile??"full",format:options.format??"webidl"});
   process.stdout.write(JSON.stringify(result,null,2)+"\n");
 } else if (command === "inventory") {
   const kind = positionals[0];
   const output = required(options, "output");
   if (kind === "webidl") {
     await writeJson(output, await buildWebIDLInventory({ root: required(options, "input"), source: options.source ?? "unknown", category: options.category ?? null, context: options.context ?? "Window" }));
+  } else if (kind === "webref") {
+    const { buildWebRefInventory } = await import("./webref/inventory.mjs");
+    await writeJson(output, await buildWebRefInventory({ root: required(options, "input"), source: options.source ?? "webref", context: options.context ?? "Window" }));
   } else if (kind === "koko") {
     const { buildKokoInventory } = await import("./inventory/koko-api-inventory.mjs");
     await writeJson(output, await buildKokoInventory({ root: resolve(options.root ?? process.cwd()) }));
@@ -73,6 +78,15 @@ if (command === "update-upstream") {
 } else if (command === "tasks") {
   const report = await readJson(required(options, "report"));
   await writeJson(required(options, "output"), generateTasks(report));
+} else if (command === "skeleton") {
+  const { generateSkeleton } = await import("./skeleton/generate.mjs");
+  const result = await generateSkeleton({
+    expected: await readJson(required(options, "expected")),
+    actual: options.actual ? await readJson(options.actual) : null,
+    report: options.report ? await readJson(options.report) : null,
+    output: required(options, "output"),
+  });
+  process.stdout.write(`${JSON.stringify(result.manifest, null, 2)}\n`);
 } else if (command === "binding-metadata") {
   const { generateBindingMetadata, renderZigMetadata } = await import("./webidl/binding-metadata.mjs");
   const metadata = generateBindingMetadata(await readJson(required(options, "inventory")));

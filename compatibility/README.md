@@ -11,6 +11,11 @@ The framework uses four evidence layers:
    the existing CDP adapters.
 4. Deterministic behavior/WPT results with explicit outcome classifications.
 
+For the curated WebRef crawl, the JSON adapter reads `ed/index.json`, every
+`ed/idlparsed/*.json` file, and `ed/events.json`. It preserves specification
+provenance and normalizes the parsed WebIDL into the same resolver/report
+model as the legacy IDL path; it does not generate production bindings.
+
 ## Quick start
 
 ```sh
@@ -20,6 +25,9 @@ npm run compatibility:test
 node compatibility/cli.mjs inventory webidl \
   --input compatibility/fixtures/webidl \
   --source fixture --output /tmp/koko-webidl.json
+
+node compatibility/cli.mjs inventory webref \
+  --input compatibility/upstream/webref --output /tmp/koko-webref.json
 
 node compatibility/cli.mjs inventory koko \
   --root . --output /tmp/koko-api.json
@@ -34,6 +42,11 @@ node compatibility/cli.mjs report \
 node compatibility/cli.mjs binding-cases \
   --interface Event --operation initEvent \
   --output /tmp/event-binding-cases.json
+
+# Full pinned curated inventory, report, tasks and non-runtime skeleton.
+node compatibility/cli.mjs baseline \
+  --input compatibility/upstream/webref --format webref-curated \
+  --output compatibility/reports/webref-curated-window
 ```
 
 The fixture is only a parser regression input; it is not a compatibility
@@ -96,13 +109,15 @@ Initialize only WebRef first (WPT is large):
 node compatibility/cli.mjs update-upstream --only webref
 # Save the resulting upstream/manifest.json to reproduce this revision.
 node compatibility/cli.mjs update-upstream --only webref --locked
-node compatibility/cli.mjs baseline --input compatibility/upstream/webref/ed/idl \
-  --output compatibility/reports/webref-window
+node compatibility/cli.mjs baseline --input compatibility/upstream/webref \
+  --format webref-curated --output compatibility/reports/webref-window
 ```
 
 Use the actual IDL directory in the checkout if its layout differs.
 The baseline emits source inventories, semantic diagnostics, report, prioritized
-tasks and binding metadata. It is not a verified runtime coverage report.
+tasks, binding metadata and `skeleton/` metadata grouped by specification. The
+skeleton is generated outside `src/` and is not a verified runtime coverage
+report or a native implementation.
 Context defaults to Window; use --context DedicatedWorker or SharedWorker
 for a separate inventory. Declared exposure is not proof of runtime registration.
 SecureContext is retained as metadata, not evaluated against an origin.

@@ -1,6 +1,7 @@
 import {execFileSync} from "node:child_process";
 import {resolve,join} from "node:path";
 import {buildWebIDLInventory} from "./webidl/inventory.mjs";
+import {buildWebRefInventory} from "./webref/inventory.mjs";
 import {buildKokoInventory} from "./inventory/koko-api-inventory.mjs";
 import {buildReport,validateReport} from "./report/classify.mjs";
 import {generateTasks} from "./tasks/generate.mjs";
@@ -9,13 +10,16 @@ import {generateBindingMetadata,renderZigMetadata} from "./webidl/binding-metada
 import {writeJson,writeText,readJson} from "./lib/io.mjs";
 import {selectProfile} from "./profile/spa.mjs";
 import {verifyUpstreamLock} from "./upstream/lock.mjs";
+import {generateSkeleton} from "./skeleton/generate.mjs";
 
 function git(root,args) {
   return execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:8*1024*1024}).trim();
 }
-export async function buildBaseline({root,input,output,context="Window",source="webref",profile="full"}) {
+export async function buildBaseline({root,input,output,context="Window",source="webref",profile="full",format="webidl"}) {
   const inputPath=resolve(root,input),out=resolve(root,output);
-  const full=await buildWebIDLInventory({root:inputPath,source,context});
+  const full=format === "webref-curated"
+    ? await buildWebRefInventory({root:inputPath,source,context})
+    : await buildWebIDLInventory({root:inputPath,source,context});
   const expected=selectProfile(full,profile);
   let upstreamRevision=null,upstreamDirty=null,lockMatches=null,upstreamTreeHash=null;
   try {
@@ -38,5 +42,6 @@ export async function buildBaseline({root,input,output,context="Window",source="
   for(const [name,value] of Object.entries({"webidl.json":expected,"koko-api.json":actual,"report.json":report,"tasks.json":report.tasks,"bindings.json":bindings})) await writeJson(join(out,name),value);
   await writeText(join(out,"report.md"),renderMarkdown(report));
   await writeText(join(out,"bindings.zig"),renderZigMetadata(bindings));
-  return {output:out,metadata,metrics:report.metrics,semanticDiagnostics:expected.diagnostics.length,tasks:report.tasks.length};
+  const skeleton=await generateSkeleton({expected,actual,report,output:join(out,"skeleton")});
+  return {output:out,metadata,metrics:report.metrics,semanticDiagnostics:expected.diagnostics.length,tasks:report.tasks.length,skeleton:skeleton.output};
 }

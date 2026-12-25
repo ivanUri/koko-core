@@ -1,0 +1,13 @@
+{
+  "type": "crawl",
+  "date": "2026-01-01T00:00:00.000Z",
+  "crawler": "fixture",
+  "options": { "useCrawl": "curated", "output": "curated" },
+  "results": [
+    {
+      "shortname": "fixture",
+      "title": "WebRef fixture",
+      "url": "https://example.test/fixture/"
+    }
+  ]
+}

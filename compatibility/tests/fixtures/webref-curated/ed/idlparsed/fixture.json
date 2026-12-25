@@ -1,0 +1,65 @@
+{
+  "spec": { "title": "WebRef fixture", "url": "https://example.test/fixture/" },
+  "idlparsed": {
+    "idlNames": {
+      "Base": {
+        "type": "interface",
+        "name": "Base",
+        "inheritance": null,
+        "members": [
+          {
+            "type": "attribute",
+            "name": "enabled",
+            "idlType": { "type": "attribute-type", "generic": "", "nullable": false, "union": false, "idlType": "boolean" },
+            "extAttrs": [], "special": "", "readonly": true,
+            "href": "https://example.test/fixture/#dom-base-enabled"
+          }
+        ],
+        "extAttrs": [{ "type": "extended-attribute", "name": "Exposed", "rhs": { "type": "identifier-list", "value": [{ "value": "Window" }, { "value": "Worker" }] }, "arguments": [] }],
+        "partial": false,
+        "href": "https://example.test/fixture/#base"
+      },
+      "Child": {
+        "type": "interface",
+        "name": "Child",
+        "inheritance": "Base",
+        "members": [
+          { "type": "constructor", "arguments": [], "extAttrs": [], "href": "https://example.test/fixture/#dom-child-child" },
+          { "type": "constructor", "arguments": [{ "type": "argument", "name": "value", "extAttrs": [], "idlType": { "type": "argument-type", "generic": "", "nullable": false, "union": false, "idlType": "DOMString" }, "default": null, "optional": false, "variadic": false }], "extAttrs": [], "href": "https://example.test/fixture/#dom-child-child" },
+          { "type": "iterable", "idlType": [{ "type": null, "generic": "", "nullable": false, "union": false, "idlType": "DOMString" }], "arguments": [], "extAttrs": [], "readonly": false, "async": false },
+          { "type": "operation", "name": "open", "idlType": { "type": "return-type", "generic": "Promise", "nullable": false, "union": false, "idlType": [{ "type": "return-type", "generic": "", "nullable": false, "union": false, "idlType": "boolean" }] }, "arguments": [], "extAttrs": [], "special": "", "href": "https://example.test/fixture/#dom-child-open" }
+        ],
+        "extAttrs": [],
+        "partial": false,
+        "href": "https://example.test/fixture/#child"
+      },
+      "Options": {
+        "type": "dictionary",
+        "name": "Options",
+        "inheritance": null,
+        "members": [{ "type": "field", "name": "name", "extAttrs": [], "idlType": { "type": "dictionary-type", "generic": "", "nullable": false, "union": false, "idlType": "DOMString" }, "default": { "type": "string", "value": "default" }, "required": true, "href": "https://example.test/fixture/#dom-options-name" }],
+        "extAttrs": [],
+        "partial": false,
+        "href": "https://example.test/fixture/#options"
+      },
+      "Mode": { "type": "enum", "name": "Mode", "values": ["one", "two"], "extAttrs": [], "href": "https://example.test/fixture/#mode" },
+      "Name": { "type": "typedef", "name": "Name", "idlType": { "type": "typedef-type", "generic": "", "nullable": false, "union": false, "idlType": "DOMString" }, "extAttrs": [], "href": "https://example.test/fixture/#name" },
+      "Callback": { "type": "callback", "name": "Callback", "idlType": { "type": "return-type", "generic": "", "nullable": false, "union": false, "idlType": "undefined" }, "arguments": [], "extAttrs": [], "href": "https://example.test/fixture/#callback" },
+      "Tools": { "type": "namespace", "name": "Tools", "inheritance": null, "members": [{ "type": "operation", "name": "create", "idlType": { "type": "return-type", "generic": "", "nullable": false, "union": false, "idlType": "Child" }, "arguments": [], "extAttrs": [], "special": "static" }], "extAttrs": [], "partial": false, "href": "https://example.test/fixture/#tools" },
+      "Listener": { "type": "callback interface", "name": "Listener", "inheritance": "Base", "members": [], "extAttrs": [], "partial": false, "href": "https://example.test/fixture/#listener" },
+      "Mixin": { "type": "interface mixin", "name": "Mixin", "inheritance": null, "members": [{ "type": "attribute", "name": "label", "idlType": { "type": "attribute-type", "generic": "", "nullable": false, "union": false, "idlType": "DOMString" }, "extAttrs": [], "special": "", "readonly": false }], "extAttrs": [], "partial": false, "href": "https://example.test/fixture/#mixin" }
+    },
+    "idlExtendedNames": {
+      "Child": [
+        { "type": "interface", "name": "Child", "inheritance": null, "members": [{ "type": "attribute", "name": "extra", "idlType": { "type": "attribute-type", "generic": "", "nullable": false, "union": false, "idlType": "long" }, "extAttrs": [], "special": "", "readonly": false }], "extAttrs": [], "partial": true, "href": "https://example.test/fixture/#dom-child-extra" },
+        { "type": "includes", "target": "Child", "includes": "Mixin", "extAttrs": [], "href": "https://example.test/fixture/#child-includes-mixin" }
+      ]
+    },
+    "exposed": { "Window": ["Base", "Child", "Options", "Mode", "Name", "Callback", "Tools", "Listener"] },
+    "jsNames": {},
+    "globals": {},
+    "dependencies": {},
+    "externalDependencies": {},
+    "hasObsoleteIdl": false
+  }
+}

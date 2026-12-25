@@ -4,7 +4,7 @@ function hasTypeAnnotations(value) {
   return !!value && (!!value.extendedAttributes?.length || !!value.children?.some(hasTypeAnnotations));
 }
 export function generateBindingMetadata(inventory) {
-  if (inventory?.kind !== "webidl-inventory" || !Array.isArray(inventory.members)) throw new TypeError("Expected WebIDL inventory");
+  if (!['webidl-inventory', 'webref-curated-inventory'].includes(inventory?.kind) || !Array.isArray(inventory.members)) throw new TypeError("Expected WebIDL inventory");
   const groups = new Map();
   for (const member of inventory.members) {
     if (!["operation", "constructor", "attribute"].includes(member.kind)) continue;

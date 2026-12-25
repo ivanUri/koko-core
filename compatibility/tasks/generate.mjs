@@ -14,9 +14,9 @@ export function generateTasks(report) {
   for (const api of report.apis ?? []) {
     if (!["MISSING", "PARTIAL", "STUB", "INCORRECT", "IMPLEMENTED_UNVERIFIED", "UNKNOWN"].includes(api.status)) continue;
     const key = api.interface ?? api.name.split(".")[0];
-    const task = groups.get(key) ?? { key, category: api.category ?? "OTHER", interface: api.interface ?? api.name.split(".")[0], apiIds: [], statuses: new Set(), statusCounts: {}, sources: [], priority: "P3" };
+    const task = groups.get(key) ?? { key, category: api.category ?? "OTHER", interface: api.interface ?? api.name.split(".")[0], apiIds: [], statuses: new Set(), statusCounts: {}, sources: [], specifications: new Set(), priority: "P3" };
     if (api.evidence?.placementCandidate) (task.verifyPlacementIds ??= []).push(api.id);
-    task.apiIds.push(api.id); task.statuses.add(api.status); task.statusCounts[api.status]=(task.statusCounts[api.status]??0)+1; if (api.source) task.sources.push(api.source);
+    task.apiIds.push(api.id); task.statuses.add(api.status); task.statusCounts[api.status]=(task.statusCounts[api.status]??0)+1; if (api.source) { task.sources.push(api.source); if (api.source.spec) task.specifications.add(api.source.spec); }
     if (["P0", "P1", "P2", "P3"].indexOf(priorityFor(api)) < ["P0", "P1", "P2", "P3"].indexOf(task.priority)) task.priority = priorityFor(api);
     groups.set(key, task);
   }
@@ -28,6 +28,9 @@ export function generateTasks(report) {
     status: [...task.statuses].sort().join(","),
     category: task.category,
     interface: task.interface,
+    specifications: [...task.specifications].sort(),
+    implementationOwner: null,
+    checkpoint: "source-inventory",
     apiIds: task.apiIds.sort(),
     dependencies: [],
     ...(task.verifyPlacementIds ? { verifyPlacementIds: task.verifyPlacementIds.sort() } : {}),

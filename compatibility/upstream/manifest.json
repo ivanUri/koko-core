@@ -25,9 +25,9 @@
     },
     "webref": {
       "checkout": "compatibility/upstream/webref",
-      "commit": "fbf4756ee9a95eedf4ef55a3286b6f8b1c7d8731",
-      "contentHash": "git-tree-sha1:8c6e2999f447b521d76e501744df82741761393f",
-      "ref": "main",
+      "commit": "f2955dd8c02868a2138f167f8949fb1bad75178a",
+      "contentHash": "git-tree-sha1:7e435cd7530e7c23a464a82ebaa966cf5c6345bf",
+      "ref": "curated",
       "url": "https://github.com/w3c/webref.git"
     },
     "wpt": {

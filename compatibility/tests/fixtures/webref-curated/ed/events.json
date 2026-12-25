@@ -1,0 +1,8 @@
+[
+  {
+    "href": "https://example.test/fixture/#event-ready",
+    "type": "ready",
+    "targets": [{ "target": "Child" }],
+    "interface": "Event"
+  }
+]
