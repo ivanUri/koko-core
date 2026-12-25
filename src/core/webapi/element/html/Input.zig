@@ -18,6 +18,7 @@ const Frame = @import("../../../browser/Frame.zig");
 
 const Node = @import("../../../dom/Node.zig");
 const Element = @import("../../../dom/Element.zig");
+const AttrAssociatedElement = @import("../../../dom/AttrAssociatedElement.zig");
 const HtmlElement = @import("../Html.zig");
 const Form = @import("Form.zig");
 const Selection = @import("../../Selection.zig");
@@ -93,6 +94,12 @@ pub fn getFiles(self: *Input, frame: *Frame) !*@import("../../FileList.zig") {
     const files = try frame._factory.create(FileList{});
     self._files = files;
     return files;
+}
+
+/// HTML: only file inputs accept a new list, and null is ignored.
+pub fn setFiles(self: *Input, files: ?*@import("../../FileList.zig")) void {
+    if (self._input_type != .file) return;
+    self._files = files orelse return;
 }
 
 pub fn getOnSelectionChange(self: *Input) ?js.Function.Global {
@@ -1093,10 +1100,12 @@ pub fn getList(self: *Input) ?*HtmlElement.DataList {
     return null;
 }
 
-pub fn getPopoverTargetElement(self: *Input, frame: *Frame) ?*Element {
-    const id = self.asConstElement().getAttributeSafe(.wrap("popovertarget")) orelse return null;
-    if (id.len == 0) return null;
-    return frame.document.getElementById(id, frame);
+pub fn getPopoverTargetElement(self: *Input, frame: *Frame) !?*Element {
+    return AttrAssociatedElement.getSingle(self.asElement(), .popover_target, frame);
+}
+
+pub fn setPopoverTargetElement(self: *Input, element: ?*Element, frame: *Frame) !void {
+    return AttrAssociatedElement.setElement(self.asElement(), .popover_target, element, frame);
 }
 
 pub fn getForm(self: *const Input, frame: *Frame) ?*Form {
@@ -1528,7 +1537,7 @@ pub const JsApi = struct {
     pub const capture = bridge.accessor(AttributeReflection.String(Input, "capture").get, AttributeReflection.String(Input, "capture").set, .{});
     pub const colorSpace = bridge.accessor(AttributeReflection.String(Input, "colorspace").get, AttributeReflection.String(Input, "colorspace").set, .{});
     pub const popoverTargetAction = bridge.accessor(AttributeReflection.String(Input, "popovertargetaction").get, AttributeReflection.String(Input, "popovertargetaction").set, .{});
-    pub const popoverTargetElement = bridge.accessor(Input.getPopoverTargetElement, null, .{});
+    pub const popoverTargetElement = bridge.accessor(Input.getPopoverTargetElement, Input.setPopoverTargetElement, .{});
     pub const @"switch" = bridge.accessor(AttributeReflection.Boolean(Input, "switch").get, AttributeReflection.Boolean(Input, "switch").set, .{});
     pub const list = bridge.accessor(Input.getList, null, .{});
     pub const width = bridge.accessor(AttributeReflection.InputDimension(Input, "width").get, AttributeReflection.InputDimension(Input, "width").set, .{});
@@ -1581,7 +1590,7 @@ pub const JsApi = struct {
     pub const size = bridge.accessor(Input.getSize, Input.setSize, .{});
     pub const src = bridge.accessor(Input.getSrc, Input.setSrc, .{});
     pub const form = bridge.accessor(Input.getForm, null, .{});
-    pub const files = bridge.accessor(Input.getFiles, null, .{ .dom_exception = true });
+    pub const files = bridge.accessor(Input.getFiles, Input.setFiles, .{ .dom_exception = true });
     pub const labels = bridge.accessor(Input.getLabels, null, .{});
     pub const indeterminate = bridge.accessor(Input.getIndeterminate, Input.setIndeterminate, .{});
     pub const placeholder = bridge.accessor(Input.getPlaceholder, Input.setPlaceholder, .{});

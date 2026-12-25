@@ -1008,6 +1008,22 @@ pub const IDBIndex = struct {
         return self._data.name;
     }
 
+    pub fn setName(self: *IDBIndex, name: []const u8, frame: *Frame) !void {
+        const transaction = self._transaction;
+        if (!std.mem.eql(u8, transaction._mode, "versionchange")) return error.InvalidStateError;
+        if (!transaction._active) return error.TransactionInactiveError;
+        // A deleted store or index can no longer be renamed.
+        if (transaction._database._data.stores.get(self._store.name) != self._store) return error.InvalidStateError;
+        if (self._store.indexes.get(self._data.name) != self._data) return error.InvalidStateError;
+        if (std.mem.eql(u8, name, self._data.name)) return;
+        if (self._store.indexes.contains(name)) return error.ConstraintError;
+        const arena = frame._page.frame_arena;
+        const owned_name = try arena.dupe(u8, name);
+        try self._store.indexes.put(arena, owned_name, self._data);
+        _ = self._store.indexes.remove(self._data.name);
+        self._data.name = owned_name;
+    }
+
     pub fn getKeyPath(self: *const IDBIndex) []const u8 {
         return self._data.key_path;
     }
@@ -1165,7 +1181,7 @@ pub const IDBIndex = struct {
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
         };
-        pub const name = bridge.accessor(IDBIndex.getName, null, .{});
+        pub const name = bridge.accessor(IDBIndex.getName, IDBIndex.setName, .{ .dom_exception = true });
         pub const keyPath = bridge.accessor(IDBIndex.getKeyPath, null, .{});
         pub const unique = bridge.accessor(IDBIndex.getUnique, null, .{});
         pub const multiEntry = bridge.accessor(IDBIndex.getMultiEntry, null, .{});
@@ -1185,6 +1201,21 @@ pub const IDBObjectStore = struct {
 
     pub fn getName(self: *const IDBObjectStore) []const u8 {
         return self._data.name;
+    }
+
+    pub fn setName(self: *IDBObjectStore, name: []const u8, frame: *Frame) !void {
+        const transaction = self._transaction orelse return error.InvalidStateError;
+        if (!std.mem.eql(u8, transaction._mode, "versionchange")) return error.InvalidStateError;
+        if (!transaction._active) return error.TransactionInactiveError;
+        const stores = &transaction._database._data.stores;
+        if (stores.get(self._data.name) != self._data) return error.InvalidStateError;
+        if (std.mem.eql(u8, name, self._data.name)) return;
+        if (stores.contains(name)) return error.ConstraintError;
+        const arena = frame._page.frame_arena;
+        const owned_name = try arena.dupe(u8, name);
+        try stores.put(arena, owned_name, self._data);
+        _ = stores.remove(self._data.name);
+        self._data.name = owned_name;
     }
 
     /// The transaction that owns this object store.
@@ -1482,7 +1513,7 @@ pub const IDBObjectStore = struct {
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
         };
-        pub const name = bridge.accessor(IDBObjectStore.getName, null, .{});
+        pub const name = bridge.accessor(IDBObjectStore.getName, IDBObjectStore.setName, .{ .dom_exception = true });
         pub const transaction = bridge.accessor(IDBObjectStore.getTransaction, null, .{});
         pub const indexNames = bridge.accessor(IDBObjectStore.indexNames, null, .{});
         pub const put = bridge.function(IDBObjectStore.put, .{});

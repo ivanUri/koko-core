@@ -17,6 +17,7 @@ const std = @import("std");
 const js = @import("../js/js.zig");
 const Frame = @import("../browser/Frame.zig");
 const URL = @import("../browser/URL.zig");
+const public_suffix_list = @import("../../data/public_suffix_list.zig").lookup;
 
 const Node = @import("Node.zig");
 const Element = @import("Element.zig");
@@ -70,6 +71,9 @@ _throw_on_dynamic_markup_insertion_counter: u32 = 0,
 _visibility_hidden: bool = false,
 
 _on_selectionchange: ?js.Function.Global = null,
+/// Set through `document.domain`. Like Chrome's origin-keyed documents, the
+/// value is reported back but does not relax same-origin checks.
+_domain: ?[]const u8 = null,
 _on_visibilitychange: ?js.Function.Global = null,
 
 pub fn getHidden(self: *const Document) bool {
@@ -194,8 +198,25 @@ pub fn getContentType(self: *const Document) []const u8 {
     };
 }
 
-pub fn getDomain(_: *const Document, frame: *const Frame) []const u8 {
-    return URL.getHostname(frame.url);
+pub fn getDomain(self: *const Document, frame: *const Frame) []const u8 {
+    return self._domain orelse URL.getHostname(frame.url);
+}
+
+/// HTML: the value must be the current domain or a registrable suffix of it.
+pub fn setDomain(self: *Document, value: []const u8, frame: *Frame) !void {
+    if (self._frame == null) return error.SecurityError;
+    const domain = try std.ascii.allocLowerString(frame.arena, value);
+    const current = self.getDomain(frame);
+    if (!std.mem.eql(u8, domain, current)) {
+        const is_suffix = domain.len > 0 and current.len > domain.len and
+            std.mem.endsWith(u8, current, domain) and current[current.len - domain.len - 1] == '.';
+        // IP addresses have no registrable suffixes.
+        const is_ip = current.len > 0 and (current[0] == '[' or std.ascii.isDigit(current[current.len - 1]));
+        if (!is_suffix or is_ip or std.mem.indexOfScalar(u8, domain, '.') == null or public_suffix_list(domain)) {
+            return error.SecurityError;
+        }
+    }
+    self._domain = domain;
 }
 
 const CreateElementOptions = struct {
@@ -1539,7 +1560,7 @@ pub const JsApi = struct {
     pub const styleSheets = bridge.accessor(Document.getStyleSheets, null, .{});
     pub const fonts = bridge.accessor(Document.getFonts, null, .{});
     pub const contentType = bridge.accessor(Document.getContentType, null, .{});
-    pub const domain = bridge.accessor(Document.getDomain, null, .{});
+    pub const domain = bridge.accessor(Document.getDomain, Document.setDomain, .{ .dom_exception = true });
     pub const customElementRegistry = bridge.accessor(Document.getCustomElementRegistry, null, .{ .null_as_undefined = false });
     // Spec: Document.currentScript (HTML). Keep on Document.prototype so the
     // creepjs_compat_shim never installs a null-returning placeholder.

@@ -18,6 +18,7 @@ const Frame = @import("../../../browser/Frame.zig");
 
 const Node = @import("../../../dom/Node.zig");
 const Element = @import("../../../dom/Element.zig");
+const AttrAssociatedElement = @import("../../../dom/AttrAssociatedElement.zig");
 const HtmlElement = @import("../Html.zig");
 const Form = @import("Form.zig");
 const Event = @import("../../Event.zig");
@@ -111,16 +112,20 @@ pub fn getForm(self: *Button, frame: *Frame) ?*Form {
     return null;
 }
 
-pub fn getCommandForElement(self: *Button, frame: *Frame) ?*Element {
-    const id = self.asConstElement().getAttributeSafe(comptime .wrap("commandfor")) orelse return null;
-    if (id.len == 0) return null;
-    return frame.document.getElementById(id, frame);
+pub fn getCommandForElement(self: *Button, frame: *Frame) !?*Element {
+    return AttrAssociatedElement.getSingle(self.asElement(), .command_for, frame);
 }
 
-pub fn getPopoverTargetElement(self: *Button, frame: *Frame) ?*Element {
-    const id = self.asConstElement().getAttributeSafe(.wrap("popovertarget")) orelse return null;
-    if (id.len == 0) return null;
-    return frame.document.getElementById(id, frame);
+pub fn setCommandForElement(self: *Button, element: ?*Element, frame: *Frame) !void {
+    return AttrAssociatedElement.setElement(self.asElement(), .command_for, element, frame);
+}
+
+pub fn getPopoverTargetElement(self: *Button, frame: *Frame) !?*Element {
+    return AttrAssociatedElement.getSingle(self.asElement(), .popover_target, frame);
+}
+
+pub fn setPopoverTargetElement(self: *Button, element: ?*Element, frame: *Frame) !void {
+    return AttrAssociatedElement.setElement(self.asElement(), .popover_target, element, frame);
 }
 
 pub fn getLabels(self: *Button, frame: *Frame) !js.Array {
@@ -180,9 +185,9 @@ const AttributeReflection = @import("AttributeReflection.zig");
 
 pub const JsApi = struct {
     pub const command = bridge.accessor(AttributeReflection.String(Button, "command").get, AttributeReflection.String(Button, "command").set, .{});
-    pub const commandForElement = bridge.accessor(Button.getCommandForElement, null, .{});
+    pub const commandForElement = bridge.accessor(Button.getCommandForElement, Button.setCommandForElement, .{});
     pub const popoverTargetAction = bridge.accessor(AttributeReflection.String(Button, "popovertargetaction").get, AttributeReflection.String(Button, "popovertargetaction").set, .{});
-    pub const popoverTargetElement = bridge.accessor(Button.getPopoverTargetElement, null, .{});
+    pub const popoverTargetElement = bridge.accessor(Button.getPopoverTargetElement, Button.setPopoverTargetElement, .{});
     pub const formTarget = bridge.accessor(AttributeReflection.String(Button, "formtarget").get, AttributeReflection.String(Button, "formtarget").set, .{});
     pub const formNoValidate = bridge.accessor(AttributeReflection.Boolean(Button, "formnovalidate").get, AttributeReflection.Boolean(Button, "formnovalidate").set, .{});
     pub const formEnctype = bridge.accessor(AttributeReflection.FormEnctype(Button).get, AttributeReflection.FormEnctype(Button).set, .{});

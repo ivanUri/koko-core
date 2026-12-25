@@ -78,10 +78,13 @@ Cách đọc kết quả:
 
 ### Sau đợt sửa đầu tiên
 
-Kiểm được 2485 thành viên, còn lệch 8:
+Kiểm được 2485 thành viên, không còn lệch; 214 thành viên công cụ không đọc được vẫn chưa được kiểm.
 
-- `RTCPeerConnection.setLocalDescription` vẫn bắt buộc tham số; bỏ tham số cần cài đặt mô tả ngầm định.
-- Chưa có setter: `Document.domain`, `popoverTargetElement` (button, input), `commandForElement`, `HTMLInputElement.files`, `IDBIndex.name`, `IDBObjectStore.name`. Mỗi mục cần hành vi riêng, không chỉ là gán giá trị.
+Giới hạn của phần cài đặt:
+
+- `document.domain` được ghi nhận và đọc lại nhưng không nới lỏng kiểm tra same-origin, giống tài liệu origin-keyed của Chrome.
+- `input.files` nhận `FileList`, nhưng `FileList` hiện vẫn luôn rỗng.
+- Đổi tên object store hoặc index không được hoàn tác khi transaction nâng cấp bị hủy (tạo mới cũng vậy).
 
 Trong số các chỗ đã sửa, nhiều chỗ chỉ sửa `length`: `addEventListener`, constructor `File` và một số hàm khác vẫn nhận ít tham số hơn chuẩn mà không ném `TypeError`. Trạng thái canvas được lưu và đọc lại đúng nhưng chưa ảnh hưởng đến nét vẽ.
 

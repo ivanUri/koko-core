@@ -11,11 +11,15 @@ const TaggedOpaque = @import("../js/TaggedOpaque.zig");
 pub const Attr = enum(u8) {
     aria_active_descendant,
     aria_describedby,
+    popover_target,
+    command_for,
 
     pub fn contentName(self: Attr) []const u8 {
         return switch (self) {
             .aria_active_descendant => "aria-activedescendant",
             .aria_describedby => "aria-describedby",
+            .popover_target => "popovertarget",
+            .command_for => "commandfor",
         };
     }
 };
@@ -151,6 +155,17 @@ pub fn set(self: *Element, attr: Attr, value: js.Value, frame: *Frame) !void {
     const elements = try elementsFromJsValue(value, frame);
     try self.setAttributeSafe(String.wrap(content_attr), .wrap(""), frame);
     try store(self, attr, elements, frame);
+}
+
+/// Setter for a nullable `Element` reflection.
+pub fn setElement(self: *Element, attr: Attr, element: ?*Element, frame: *Frame) !void {
+    const content_attr = attr.contentName();
+    const value = element orelse {
+        clear(self, attr, frame);
+        return self.removeAttribute(String.wrap(content_attr), frame);
+    };
+    try self.setAttributeSafe(String.wrap(content_attr), .wrap(""), frame);
+    try store(self, attr, &.{value}, frame);
 }
 
 pub fn onAttributeRemoved(self: *const Element, name: []const u8, frame: *Frame) void {

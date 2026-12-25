@@ -295,7 +295,24 @@ pub const RTCPeerConnectionJs = struct {
         return local.resolvePromise(desc);
     }
 
-    pub fn setLocalDescription(self: *RTCPeerConnectionJs, desc: *RTCSessionDescription, frame: *Frame) !js.Promise {
+    fn implicitDescription(self: *RTCPeerConnectionJs, frame: *Frame) !*RTCSessionDescription {
+        const answer = switch (self._native.signaling_state) {
+            .have_remote_offer, .have_local_pranswer => true,
+            else => false,
+        };
+        self._sdp_buf.clearRetainingCapacity();
+        const sdp = if (answer)
+            try self._native.createAnswer(&self._sdp_buf)
+        else
+            try self._native.createOffer(&self._sdp_buf);
+        return frame._factory.create(RTCSessionDescription{
+            ._type = if (answer) "answer" else "offer",
+            ._sdp = try frame.arena.dupe(u8, sdp),
+        });
+    }
+
+    pub fn setLocalDescription(self: *RTCPeerConnectionJs, desc_: ?*RTCSessionDescription, frame: *Frame) !js.Promise {
+        const desc = desc_ orelse try self.implicitDescription(frame);
         self._local_description = desc;
         try self._native.setLocalDescription(desc._sdp);
         return frame.js.local.?.resolvePromise(js.Undefined{});
