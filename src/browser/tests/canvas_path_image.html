@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.dataset.result === "pass",
+  printTimeoutState: () => console.log(document.body.dataset.failures),
+};
+
+const failures = [];
+const check = (name, ok) => { if (!ok) failures.push(name); };
+const thrown = (call) => { try { call(); } catch (error) { return error.name; } return ""; };
+const make = (size) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  return [canvas, canvas.getContext("2d")];
+};
+const pixel = (context, x, y) => Array.from(context.getImageData(x, y, 1, 1).data).join();
+const RED = "255,0,0,255", CLEAR = "0,0,0,0";
+
+// Fill rules and relative SVG commands.
+{
+  const [, context] = make(12);
+  context.fillStyle = "#ff0000";
+  const ring = "M0 0 H10 V10 H0 Z M2 2 H8 V8 H2 Z";
+  context.fill(new Path2D(ring), "evenodd");
+  check("evenodd hole", pixel(context, 5, 5) === CLEAR && pixel(context, 1, 1) === RED);
+  context.fill(new Path2D(ring));
+  check("nonzero fills", pixel(context, 5, 5) === RED);
+  const [, relative] = make(12);
+  relative.fillStyle = "#ff0000";
+  relative.fill(new Path2D("m1 1 h4 v4 h-4 z"));
+  check("relative commands", pixel(relative, 2, 2) === RED && pixel(relative, 7, 7) === CLEAR);
+  const copy = new Path2D(new Path2D("M0 0 H3 V3 H0 Z"));
+  const [, again] = make(12);
+  again.fillStyle = "#ff0000";
+  again.fill(copy);
+  check("path copy", pixel(again, 1, 1) === RED);
+}
+
+// drawImage: another canvas, itself, empty rectangles and non-pixel sources.
+{
+  const [source, context] = make(10);
+  context.fillStyle = "#ff0000";
+  context.fill(new Path2D("M0 0 H5 V5 H0 Z"));
+  context.drawImage(source, 0, 0, 5, 5, 5, 5, 5, 5);
+  check("self draw", pixel(context, 7, 7) === RED && pixel(context, 2, 2) === RED && pixel(context, 7, 2) === CLEAR);
+  const [, target] = make(10);
+  target.drawImage(source, 20, 20);
+  check("outside is clipped", pixel(target, 0, 0) === CLEAR);
+  check("empty rectangle", thrown(() => target.drawImage(source, 0, 0, 0, 0, 0, 0, 5, 5)) === "");
+  check("not a source", thrown(() => target.drawImage(5, 0, 0)) === "TypeError");
+  check("image draws nothing", thrown(() => target.drawImage(document.createElement("img"), 0, 0)) === "" &&
+    pixel(target, 1, 1) === CLEAR);
+}
+
+// putImageData: dirty rectangle, negative size and out-of-range destinations.
+{
+  const [, context] = make(8);
+  const image = new ImageData(4, 4);
+  image.data.fill(255);
+  context.putImageData(image, 0, 0, 1, 1, 2, 2);
+  check("dirty rect", pixel(context, 1, 1) === "255,255,255,255" && pixel(context, 0, 0) === CLEAR &&
+    pixel(context, 3, 3) === CLEAR);
+  const [, negative] = make(8);
+  negative.putImageData(image, 0, 0, 3, 0, -2, 1);
+  check("negative width", pixel(negative, 1, 0) !== CLEAR && pixel(negative, 2, 0) !== CLEAR && pixel(negative, 3, 0) === CLEAR);
+  check("out of range", thrown(() => context.putImageData(image, 100, -100)) === "" &&
+    thrown(() => context.putImageData(image, NaN, Infinity)) === "");
+}
+
+document.body.dataset.failures = failures.join("\n");
+document.body.dataset.result = failures.length ? "fail" : "pass";
+</script>

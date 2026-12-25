@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.dataset.result === "pass",
+  printTimeoutState: () => console.log(document.body.dataset.failures),
+};
+
+const failures = [];
+const check = (name, ok) => { if (!ok) failures.push(name); };
+const thrown = (call) => { try { call(); } catch (error) { return error.name; } return ""; };
+
+customElements.define("x-field", class extends HTMLElement {
+  static formAssociated = true;
+  constructor() { super(); this.internals = this.attachInternals(); }
+});
+customElements.define("x-plain", class extends HTMLElement {
+  constructor() { super(); this.internals = this.attachInternals(); }
+});
+customElements.define("x-off", class extends HTMLElement {
+  static formAssociated = true;
+  static disabledFeatures = ["internals"];
+});
+
+const form = document.createElement("form");
+const field = document.createElement("x-field");
+field.setAttribute("name", "f");
+form.append(field);
+document.body.append(form);
+
+// A form is only valid while every associated custom control is valid.
+check("valid initially", form.checkValidity() === true);
+field.internals.setValidity({ customError: true }, "bad");
+check("form invalid", form.checkValidity() === false && form.reportValidity() === false);
+check("message", field.internals.validationMessage === "bad");
+let invalid = 0;
+field.addEventListener("invalid", () => invalid++);
+check("report", field.internals.reportValidity() === false && invalid === 1);
+field.internals.setValidity({});
+check("cleared", form.checkValidity() === true && field.internals.validationMessage === "");
+check("flags need message", thrown(() => field.internals.setValidity({ valueMissing: true })) === "TypeError");
+
+// attachInternals() is refused when disabled and for non-form-associated use.
+check("disabledFeatures", thrown(() => document.createElement("x-off").attachInternals()) === "NotSupportedError");
+check("div has no internals", thrown(() => document.createElement("div").attachInternals()) === "NotSupportedError");
+const plain = document.createElement("x-plain");
+check("plain not form associated", thrown(() => plain.internals.form) === "NotSupportedError" &&
+  thrown(() => plain.internals.setFormValue("x")) === "NotSupportedError");
+
+// shadowRoot is visible through internals even when the root is closed.
+const host = document.createElement("x-plain");
+const shadow = host.attachShadow({ mode: "closed" });
+check("shadowRoot", host.shadowRoot === null && host.internals.shadowRoot === shadow);
+
+// The form attribute resolves in the control's own tree.
+const shadowHost = document.createElement("div");
+document.body.append(shadowHost);
+const root = shadowHost.attachShadow({ mode: "open" });
+root.innerHTML = '<form id="inner"></form><x-field form="inner"></x-field><x-field form="missing"></x-field>';
+const [innerForm, inShadow, dangling] = [root.querySelector("form"), ...root.querySelectorAll("x-field")];
+check("form in shadow", inShadow.internals.form === innerForm);
+check("missing form id", dangling.internals.form === null);
+const outer = document.createElement("x-field");
+outer.setAttribute("form", "inner");
+document.body.append(outer);
+check("form id does not cross trees", outer.internals.form === null);
+
+// Labels.
+const label = document.createElement("label");
+label.htmlFor = "labelled";
+const labelled = document.createElement("x-field");
+labelled.id = "labelled";
+document.body.append(label, labelled);
+check("labels", labelled.internals.labels.length === 1);
+
+document.body.dataset.failures = failures.join("\n");
+document.body.dataset.result = failures.length ? "fail" : "pass";
+</script>

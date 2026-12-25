@@ -1645,6 +1645,12 @@ test "WebApi: fingerprint surface invariants" {
 test "WebApi: event handler attributes" {
     try testing.htmlRunner("event_handler_attributes.html", .{});
 }
+test "WebApi: element internals" {
+    try testing.htmlRunner("element_internals.html", .{});
+}
+test "WebApi: canvas path and image" {
+    try testing.htmlRunner("canvas_path_image.html", .{});
+}
 test "WebApi: WebIDL signatures" {
     try testing.htmlRunner("webidl_signatures.html", .{});
 }

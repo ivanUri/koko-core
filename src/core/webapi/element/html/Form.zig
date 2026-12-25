@@ -24,6 +24,7 @@ pub const Input = @import("Input.zig");
 pub const Button = @import("Button.zig");
 pub const Select = @import("Select.zig");
 pub const TextArea = @import("TextArea.zig");
+const Custom = @import("Custom.zig");
 
 const Form = @This();
 _proto: *HtmlElement,
@@ -213,6 +214,10 @@ fn checkElementValidity(element: *Element, frame: *Frame) !bool {
     if (element.is(Select)) |select| return select.checkValidity(frame);
     if (element.is(TextArea)) |textarea| return textarea.checkValidity(frame);
     if (element.is(Button)) |button| return button.checkValidity(frame);
+    // Form-associated custom elements validate through their ElementInternals.
+    if (element.is(Custom)) |custom| {
+        if (custom._internals) |internals| return internals.checkValidity(frame);
+    }
     return true;
 }
 

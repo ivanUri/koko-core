@@ -1,6 +1,9 @@
 //! ElementInternals for autonomous custom elements: the shadow root, form
 //! association, submission value and custom validity. Custom states, the ARIA
 //! mixin and the form-associated lifecycle callbacks are not implemented.
+//! Approximations: reportValidity() is checkValidity() (headless, no UI to draw),
+//! and the `state` argument of setFormValue() is not retained because there is
+//! no form-restore lifecycle.
 
 const std = @import("std");
 const js = @import("../js/js.zig");
@@ -9,6 +12,7 @@ const Element = @import("../dom/Element.zig");
 const Node = @import("../dom/Node.zig");
 const Event = @import("Event.zig");
 const ShadowRoot = @import("ShadowRoot.zig");
+const Document = @import("../dom/Document.zig");
 const Form = @import("element/html/Form.zig");
 const Custom = @import("element/html/Custom.zig");
 const ValidityState = @import("element/html/ValidityState.zig");
@@ -77,8 +81,16 @@ pub fn setFormValue(self: *ElementInternals, value: ?js.Value, state: ?js.Value,
 pub fn getForm(self: *const ElementInternals, frame: *Frame) !?*Form {
     try self.formAssociated();
     if (self._element.getAttributeSafe(comptime .wrap("form"))) |id| {
-        const target = frame.document.getElementById(id, frame) orelse return null;
-        return target.is(Form);
+        // The form attribute names an element in the same tree, which is a
+        // shadow root's tree for controls inside shadow DOM.
+        const root = self._element.asNode().getRootNode(null);
+        const target = if (root.is(ShadowRoot)) |shadow|
+            shadow.getElementById(id, frame)
+        else if (root.is(Document)) |document|
+            document.getElementById(id, frame)
+        else
+            null;
+        return (target orelse return null).is(Form);
     }
     var node: ?*Node = self._element.asNode()._parent;
     while (node) |n| : (node = n._parent) {

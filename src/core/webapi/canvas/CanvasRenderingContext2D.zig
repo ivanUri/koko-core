@@ -126,6 +126,9 @@ fn imageBytes(image: *ImageData, frame: *Frame) ?[*]u8 {
     const store_ptr = js.v8.v8__ArrayBuffer__GetBackingStore(array_buffer);
     const store = js.v8.std__shared_ptr__v8__BackingStore__get(&store_ptr) orelse return null;
     const data = js.v8.v8__BackingStore__Data(store) orelse return null;
+    // A detached or resized buffer must never be read past its end.
+    const needed = @as(usize, image._width) * image._height * 4;
+    if (js.v8.v8__ArrayBufferView__ByteLength(view) < needed) return null;
     return @ptrCast(data);
 }
 
@@ -186,8 +189,9 @@ pub fn drawImage(self: *CanvasRenderingContext2D, source: js.Value, a: f64, b: f
     if (from[2] == 0 or from[3] == 0 or to[2] == 0 or to[3] == 0) return;
 
     const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
-    // Drawing a canvas onto itself must read the pixels from before the draw.
-    const copy = try frame.call_arena.dupe(u8, pixels.pixels);
+    // Drawing a canvas onto itself must read the pixels from before the draw;
+    // any other source is not modified, so it is read in place.
+    const copy = if (pixels == buffer) try frame.call_arena.dupe(u8, pixels.pixels) else pixels.pixels;
     const alpha = self._state.global_alpha;
 
     const max_x: f64 = @floatFromInt(buffer.width);

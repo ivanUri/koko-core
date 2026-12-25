@@ -99,6 +99,12 @@ check("input.files", () => {
   input.files = null;
   return input.files === files;
 });
+check("input.files rejects other objects", () => {
+  const input = document.createElement("input");
+  input.type = "file";
+  try { input.files = {}; } catch (error) { return error.name === "TypeError"; }
+  return false;
+});
 returns("setLocalDescription()", () => new RTCPeerConnection().setLocalDescription());
 
 document.body.textContent = failures.join("\n");

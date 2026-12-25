@@ -20,7 +20,8 @@ pub const JsApi = struct {
         pub const name = "FileList";
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
-        pub const empty_with_no_proto = true;
+        // Not empty_with_no_proto: lists are stored (input.files) and compared by
+        // identity, so JS->Zig conversion must resolve the real instance.
     };
 
     pub const length = bridge.accessor(FileList.getLength, null, .{});
