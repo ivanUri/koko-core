@@ -55,6 +55,9 @@ _is_template_content: bool = false,
 // stale Rust style handles cannot alias a new document node.
 _stylo_frame_id: u32 = 0,
 _stylo_node_id: u32 = 0,
+// Frame._stylo_lookup_epoch at the time this node was last published in the
+// frame's id -> node lookup. A mismatch means the lookup was reset since.
+_stylo_lookup_epoch: u32 = 0,
 // Core query handles use a separate, lazy identity, independent of style.
 _selector_frame_id: u32 = 0,
 _selector_loader_id: u32 = 0,

@@ -623,6 +623,9 @@ _style_node_sequence: u32 = 1,
 // Monotonic identities for Core selector handles; never a DOM pointer key.
 _selector_node_sequence: u64 = 0,
 _stylo_node_lookup: std.AutoHashMapUnmanaged(u32, *Node) = .empty,
+// Generation of `_stylo_node_lookup`. Starts at 1 so a zeroed Node is never
+// considered published. Bumped by resetStyleNodeLookup() only.
+_stylo_lookup_epoch: u32 = 1,
 _registered_properties: std.ArrayListUnmanaged(RegisteredProperty) = .empty,
 _script_manager: ScriptManager,
 
@@ -993,7 +996,7 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     _ = self._style_engine.resetDocument();
     self._stylo_prepared_stylesheet_generation = 0;
     self._stylo_adopted_stylesheet_signature = 0;
-    self._stylo_node_lookup.clearRetainingCapacity();
+    self.resetStyleNodeLookup();
     self._registered_properties.clearRetainingCapacity();
     self._style_engine_document = document;
     self._style_engine_active = true;
@@ -1024,7 +1027,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
         self._layout_dirty = true;
         self._stylo_prepared_stylesheet_generation = 0;
         self._stylo_adopted_stylesheet_signature = 0;
-        self._stylo_node_lookup.clearRetainingCapacity();
+        self.resetStyleNodeLookup();
         return;
     };
     const generation = self._style_engine_generation;
@@ -1051,7 +1054,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     self._style_engine_document = null;
     self._style_engine_active = false;
     self._style_engine_generation +%= 1;
-    self._stylo_node_lookup.clearRetainingCapacity();
+    self.resetStyleNodeLookup();
 }
 
 /// Notify Stylo after the authoritative Zig DOM has changed.
@@ -2151,9 +2154,27 @@ pub fn styleNodeId(self: *Frame, node: *Node) StyleEngine.NodeId {
         if (self._style_node_sequence == 0) self._style_node_sequence = 1;
         node._stylo_frame_id = self._frame_id;
         node._stylo_node_id = id;
+        // A new identity is not in the lookup, whatever epoch the node carried.
+        node._stylo_lookup_epoch = 0;
     }
-    self._stylo_node_lookup.put(self.arena, node._stylo_node_id, node) catch {};
+    // Invariant: a node whose epoch equals the frame's is published in
+    // `_stylo_node_lookup`. Only resetStyleNodeLookup() removes entries, and it
+    // advances the epoch, so the hash insert is needed once per node per epoch
+    // instead of on every style callback.
+    if (node._stylo_lookup_epoch != self._stylo_lookup_epoch) {
+        if (self._stylo_node_lookup.put(self.arena, node._stylo_node_id, node)) {
+            node._stylo_lookup_epoch = self._stylo_lookup_epoch;
+        } else |_| {}
+    }
     return (@as(StyleEngine.NodeId, self._frame_id) << 32) | node._stylo_node_id;
+}
+
+/// The only place that empties the id -> node lookup. Identities stay on the
+/// nodes, so the epoch is what tells styleNodeId to publish them again.
+fn resetStyleNodeLookup(self: *Frame) void {
+    self._stylo_node_lookup.clearRetainingCapacity();
+    self._stylo_lookup_epoch +%= 1;
+    if (self._stylo_lookup_epoch == 0) self._stylo_lookup_epoch = 1;
 }
 
 pub fn realmEpoch(self: *const Frame) RealmLifecycleKernel.Epoch {
@@ -9866,6 +9887,30 @@ test "Frame: srcdoc fallback base URL is snapshotted from its creator" {
 
 test "Frame: initial about blank fallback base URL is snapshotted from its creator" {
     try testing.htmlRunner("regression/iframe_about_blank_base_snapshot.html", .{});
+}
+
+test "Frame: style node identity is republished after the lookup is reset" {
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+
+    const node = frame.document.asNode();
+    const first = frame.styleNodeId(node);
+    try testing.expectEqual(first, frame.styleNodeId(node));
+    const local: u32 = @truncate(first);
+    try testing.expect(frame._stylo_node_lookup.get(local).? == node);
+
+    // Resetting empties the lookup but must not change node identities, and
+    // the next request must make the identity resolvable again.
+    frame.resetStyleNodeLookup();
+    try testing.expect(frame._stylo_node_lookup.get(local) == null);
+    try testing.expectEqual(first, frame.styleNodeId(node));
+    try testing.expect(frame._stylo_node_lookup.get(local).? == node);
+
+    // A node adopted from another frame gets a fresh identity and is published.
+    node._stylo_frame_id = frame._frame_id +% 1;
+    const second = frame.styleNodeId(node);
+    try testing.expect(second != first);
+    try testing.expect(frame._stylo_node_lookup.get(@as(u32, @truncate(second))).? == node);
 }
 
 test "Frame: static module wait exits when V8 execution is terminated" {
