@@ -355,6 +355,11 @@ fn collectForm(arena: Allocator, form_: ?*Form, submitter_: ?*Element, frame: *F
         }
 
         const name = element.getAttributeSafe(comptime .wrap("name")) orelse continue;
+        if (element.is(Element.Html.Custom)) |custom| {
+            const internals = custom._internals orelse continue;
+            if (internals._value) |submitted| try appendString(&list, arena, name, submitted);
+            continue;
+        }
         const value = blk: {
             if (element.is(Form.Input)) |input| {
                 const input_type = input._input_type;

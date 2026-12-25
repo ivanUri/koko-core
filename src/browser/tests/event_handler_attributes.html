@@ -43,6 +43,45 @@ check("crossOrigin null", video.crossOrigin === null);
 input.ariaLabelledByElements = [child];
 check("aria elements", input.ariaLabelledByElements[0] === child);
 
+// Path2D fill, putImageData and drawImage between canvases.
+const canvas = document.createElement("canvas");
+canvas.width = canvas.height = 10;
+const context = canvas.getContext("2d");
+context.fillStyle = "#ff0000";
+context.fill(new Path2D("M0 0 H5 V5 H0 Z"));
+const pixel = (c, x, y) => Array.from(c.getImageData(x, y, 1, 1).data).join();
+check("path fill", pixel(context, 2, 2) === "255,0,0,255" && pixel(context, 7, 7) === "0,0,0,0");
+const other = document.createElement("canvas");
+other.width = other.height = 10;
+const target = other.getContext("2d");
+target.drawImage(canvas, 0, 0, 10, 10, 0, 0, 5, 5);
+check("drawImage", pixel(target, 1, 1) === "255,0,0,255" && pixel(target, 7, 7) === "0,0,0,0");
+target.putImageData(context.getImageData(0, 0, 1, 1), 8, 8);
+check("putImageData", pixel(target, 8, 8) === "255,0,0,255");
+
+// Form-associated custom elements.
+customElements.define("x-field", class extends HTMLElement {
+  static formAssociated = true;
+  constructor() {
+    super();
+    this.internals = this.attachInternals();
+    this.internals.setFormValue("custom value");
+  }
+});
+const form = document.createElement("form");
+const field = document.createElement("x-field");
+field.setAttribute("name", "f");
+form.append(field);
+document.body.append(form);
+check("internals form", field.internals.form === form && new FormData(form).get("f") === "custom value");
+field.internals.setValidity({ valueMissing: true }, "required");
+check("internals validity", field.internals.validity.valueMissing === true &&
+  field.internals.validity.valid === false && field.internals.checkValidity() === false);
+let again = "";
+try { field.attachInternals(); } catch (error) { again = error.name; }
+check("attach twice", again === "NotSupportedError");
+form.remove();
+
 document.body.dataset.failures = failures.join("\n");
 document.body.dataset.result = failures.length ? "fail" : "pass";
 </script>

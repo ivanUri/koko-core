@@ -125,6 +125,7 @@
         "src/core/webapi/CSS.zig",
         "src/core/webapi/Console.zig",
         "src/core/webapi/CustomElementRegistry.zig",
+        "src/core/webapi/ElementInternals.zig",
         "src/core/webapi/DataTransfer.zig",
         "src/core/webapi/Event.zig",
         "src/core/webapi/EventCounts.zig",

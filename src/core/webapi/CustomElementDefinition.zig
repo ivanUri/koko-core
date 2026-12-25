@@ -31,6 +31,10 @@ observed_attributes: std.StringHashMapUnmanaged(void) = .{},
 // For autonomous custom elements, this is null
 extends: ?Element.Tag = null,
 
+/// From the constructor's static `formAssociated` and `disabledFeatures`.
+form_associated: bool = false,
+internals_disabled: bool = false,
+
 pub fn isAttributeObserved(self: *const CustomElementDefinition, name: String) bool {
     return self.observed_attributes.contains(name.str());
 }

@@ -32,6 +32,7 @@ _proto: *HtmlElement,
 _tag_name: String,
 _definition: ?*CustomElementDefinition,
 _upgrade_failed: bool = false,
+_internals: ?*@import("../../ElementInternals.zig") = null,
 _connected_callback_invoked: bool = false,
 _disconnected_callback_invoked: bool = false,
 

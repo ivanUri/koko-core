@@ -94,6 +94,20 @@ pub fn define(self: *CustomElementRegistry, name: []const u8, constructor: js.Fu
         }
     }
 
+    if (constructor.getPropertyValue("formAssociated") catch null) |value| {
+        definition.form_associated = extends_tag == null and value.toBool();
+    }
+    if (constructor.getPropertyValue("disabledFeatures") catch null) |features| {
+        if (features.isArray()) {
+            var list = features.toArray();
+            for (0..list.len()) |i| {
+                const item = list.get(@intCast(i)) catch continue;
+                const feature = item.toStringSliceWithAlloc(frame.arena) catch continue;
+                if (std.mem.eql(u8, feature, "internals")) definition.internals_disabled = true;
+            }
+        }
+    }
+
     gop.key_ptr.* = owned_name;
     gop.value_ptr.* = definition;
 

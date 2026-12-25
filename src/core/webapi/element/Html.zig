@@ -18,6 +18,7 @@ const js = @import("../../js/js.zig");
 const reflect = @import("../../browser/reflect.zig");
 
 const global_event_handlers = @import("../global_event_handlers.zig");
+const ElementInternals = @import("../ElementInternals.zig");
 const GlobalEventHandler = global_event_handlers.Handler;
 
 const Frame = @import("../../browser/Frame.zig");
@@ -401,6 +402,10 @@ pub fn getNonce(self: *HtmlElement) []const u8 {
 
 pub fn setNonce(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("nonce"), .wrap(value), frame);
+}
+
+pub fn attachInternals(self: *HtmlElement, frame: *Frame) !*ElementInternals {
+    return ElementInternals.attach(self.asElement(), frame);
 }
 
 pub fn getAutofocus(self: *HtmlElement) bool {
@@ -1538,6 +1543,7 @@ pub const JsApi = struct {
     pub const autocapitalize = bridge.accessor(HtmlElement.getAutocapitalize, HtmlElement.setAutocapitalize, .{});
     pub const autocorrect = bridge.accessor(HtmlElement.getAutocorrect, HtmlElement.setAutocorrect, .{});
     pub const nonce = bridge.accessor(HtmlElement.getNonce, HtmlElement.setNonce, .{});
+    pub const attachInternals = bridge.function(HtmlElement.attachInternals, .{ .dom_exception = true });
     pub const autofocus = bridge.accessor(HtmlElement.getAutofocus, HtmlElement.setAutofocus, .{});
     pub const isContentEditable = bridge.accessor(HtmlElement.getIsContentEditable, null, .{});
     pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });

@@ -21,6 +21,8 @@ const Input = @import("Input.zig");
 const Select = @import("Select.zig");
 const TextArea = @import("TextArea.zig");
 const Button = @import("Button.zig");
+const Custom = @import("Custom.zig");
+const ElementInternals = @import("../../ElementInternals.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
 const ValidityState = @This();
@@ -30,7 +32,14 @@ const ValidityState = @This();
 // because the flag definitions are per-type in the HTML spec.
 _owner: *Element,
 
+fn internalsFlags(self: *const ValidityState) ?ElementInternals.Flags {
+    const custom = self._owner.is(Custom) orelse return null;
+    const internals = custom._internals orelse return null;
+    return internals._flags;
+}
+
 pub fn getValueMissing(self: *const ValidityState, frame: *Frame) bool {
+    if (self.internalsFlags()) |flags| return flags.valueMissing;
     if (self._owner.is(Input)) |input| return input.suffersValueMissing(frame);
     if (self._owner.is(Select)) |select| return select.suffersValueMissing();
     if (self._owner.is(TextArea)) |textarea| return textarea.suffersValueMissing();
@@ -38,46 +47,52 @@ pub fn getValueMissing(self: *const ValidityState, frame: *Frame) bool {
 }
 
 pub fn getTypeMismatch(self: *const ValidityState) bool {
+    if (self.internalsFlags()) |flags| return flags.typeMismatch;
     if (self._owner.is(Input)) |input| return input.suffersTypeMismatch();
     return false;
 }
 
 pub fn getPatternMismatch(self: *const ValidityState, frame: *Frame) bool {
+    if (self.internalsFlags()) |flags| return flags.patternMismatch;
     if (self._owner.is(Input)) |input| return input.suffersPatternMismatch(frame);
     return false;
 }
 
 pub fn getTooLong(self: *const ValidityState) bool {
+    if (self.internalsFlags()) |flags| return flags.tooLong;
     if (self._owner.is(Input)) |input| return input.suffersTooLong();
     if (self._owner.is(TextArea)) |textarea| return textarea.suffersTooLong();
     return false;
 }
 
 pub fn getTooShort(self: *const ValidityState) bool {
+    if (self.internalsFlags()) |flags| return flags.tooShort;
     if (self._owner.is(Input)) |input| return input.suffersTooShort();
     if (self._owner.is(TextArea)) |textarea| return textarea.suffersTooShort();
     return false;
 }
 
 pub fn getRangeUnderflow(self: *const ValidityState) bool {
+    if (self.internalsFlags()) |flags| return flags.rangeUnderflow;
     if (self._owner.is(Input)) |input| return input.suffersRangeUnderflow();
     return false;
 }
 
 pub fn getRangeOverflow(self: *const ValidityState) bool {
+    if (self.internalsFlags()) |flags| return flags.rangeOverflow;
     if (self._owner.is(Input)) |input| return input.suffersRangeOverflow();
     return false;
 }
 
 pub fn getStepMismatch(self: *const ValidityState) bool {
-    _ = self;
+    if (self.internalsFlags()) |flags| return flags.stepMismatch;
     // Step matching is not implemented yet (PR #2280 begins step rounding for
     // <input type=range>). Returning false keeps well-formed values valid.
     return false;
 }
 
 pub fn getBadInput(self: *const ValidityState) bool {
-    _ = self;
+    if (self.internalsFlags()) |flags| return flags.badInput;
     // badInput flips when the UA cannot convert a user-typed string (e.g. the
     // user typed "abc" into <input type=number>). Headless Koko receives
     // values via attributes or JS assignment, never raw keystrokes — there is
@@ -86,6 +101,7 @@ pub fn getBadInput(self: *const ValidityState) bool {
 }
 
 pub fn getCustomError(self: *const ValidityState) bool {
+    if (self.internalsFlags()) |flags| return flags.customError;
     if (self._owner.is(Input)) |input| return input.hasCustomValidity();
     if (self._owner.is(Select)) |select| return select.hasCustomValidity();
     if (self._owner.is(TextArea)) |textarea| return textarea.hasCustomValidity();

@@ -303,6 +303,8 @@ pub const PageJsApis = flattenTypes(&.{
     // Generated WebIDL runtime smoke surface. Kept last so existing class IDs
     // and snapshot ordering remain stable while the executable path is piloted.
     @import("../webapi/KokoIdlSmoke.zig"),
+    @import("../webapi/canvas/Path2D.zig"),
+    @import("../webapi/ElementInternals.zig"),
 });
 
 // APIs available on Worker context globals (constructors like URL, Headers, etc.)

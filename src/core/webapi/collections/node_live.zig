@@ -333,6 +333,8 @@ pub fn NodeLive(comptime mode: Mode) type {
             const html = el._type.html;
             return switch (html._type) {
                 .input, .button, .select, .textarea => true,
+                // Form-associated custom elements are listed form controls.
+                .custom => |custom| if (custom._definition) |definition| definition.form_associated else false,
                 else => false,
             };
         }

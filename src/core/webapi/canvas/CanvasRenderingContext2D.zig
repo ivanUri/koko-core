@@ -20,6 +20,8 @@ const DrawingState = @import("DrawingState.zig");
 const Frame = @import("../../browser/Frame.zig");
 
 const Canvas = @import("../element/html/Canvas.zig");
+const Element = @import("../../dom/Element.zig");
+const Path2D = @import("Path2D.zig");
 const CanvasGradient = @import("CanvasGradient.zig");
 const ImageData = @import("../ImageData.zig");
 const TextMetrics = @import("TextMetrics.zig");
@@ -116,7 +118,98 @@ pub fn createImageData(
     }
 }
 
-pub fn putImageData(_: *const CanvasRenderingContext2D, _: *ImageData, _: f64, _: f64, _: ?f64, _: ?f64, _: ?f64, _: ?f64) void {}
+/// The bytes behind an ImageData, or null once its buffer is unavailable.
+fn imageBytes(image: *ImageData, frame: *Frame) ?[*]u8 {
+    const local = frame.js.local orelse return null;
+    const view: *const js.v8.ArrayBufferView = @ptrCast(image._data.local(local).handle);
+    const array_buffer = js.v8.v8__ArrayBufferView__Buffer(view) orelse return null;
+    const store_ptr = js.v8.v8__ArrayBuffer__GetBackingStore(array_buffer);
+    const store = js.v8.std__shared_ptr__v8__BackingStore__get(&store_ptr) orelse return null;
+    const data = js.v8.v8__BackingStore__Data(store) orelse return null;
+    return @ptrCast(data);
+}
+
+fn pixelOffset(value: f64) i64 {
+    if (!std.math.isFinite(value)) return 0;
+    return @intFromFloat(std.math.clamp(@trunc(value), -1e9, 1e9));
+}
+
+/// Copies pixels as they are: putImageData ignores compositing state.
+pub fn putImageData(self: *CanvasRenderingContext2D, image: *ImageData, dx: f64, dy: f64, dirty_x: ?f64, dirty_y: ?f64, dirty_width: ?f64, dirty_height: ?f64, frame: *Frame) !void {
+    const bytes = imageBytes(image, frame) orelse return;
+    const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
+    const width: i64 = image._width;
+    const height: i64 = image._height;
+    const left = pixelOffset(dirty_x orelse 0);
+    const top = pixelOffset(dirty_y orelse 0);
+    const right = left + pixelOffset(dirty_width orelse @floatFromInt(width));
+    const bottom = top + pixelOffset(dirty_height orelse @floatFromInt(height));
+    var y = @max(0, @min(top, bottom));
+    while (y < @min(height, @max(top, bottom))) : (y += 1) {
+        var x = @max(0, @min(left, right));
+        while (x < @min(width, @max(left, right))) : (x += 1) {
+            const target_x = pixelOffset(dx) + x;
+            const target_y = pixelOffset(dy) + y;
+            if (target_x < 0 or target_y < 0 or target_x >= buffer.width or target_y >= buffer.height) continue;
+            const offset: usize = @intCast((y * width + x) * 4);
+            buffer.setPixel(@intCast(target_x), @intCast(target_y), .{
+                .r = bytes[offset],
+                .g = bytes[offset + 1],
+                .b = bytes[offset + 2],
+                .a = bytes[offset + 3],
+            });
+        }
+    }
+}
+
+/// drawImage(). Only canvas sources have pixels: image and video decoding is not
+/// implemented, so those sources draw nothing.
+pub fn drawImage(self: *CanvasRenderingContext2D, source: js.Value, a: f64, b: f64, c: ?f64, d: ?f64, e: ?f64, f: ?f64, g: ?f64, h: ?f64, frame: *Frame) !void {
+    const element = source.toZig(*Element) catch {
+        if (!source.isObject()) return error.TypeError;
+        return;
+    };
+    const canvas = element.is(Canvas) orelse return;
+    const pixels = canvas._pixel_buffer orelse return;
+
+    const full_width: f64 = @floatFromInt(pixels.width);
+    const full_height: f64 = @floatFromInt(pixels.height);
+    var from = [4]f64{ 0, 0, full_width, full_height };
+    var to = [4]f64{ a, b, full_width, full_height };
+    if (e) |x| {
+        from = .{ a, b, c orelse return, d orelse return };
+        to = .{ x, f orelse return, g orelse return, h orelse return };
+    } else if (c) |width| {
+        to = .{ a, b, width, d orelse return };
+    }
+    for (from ++ to) |value| if (!std.math.isFinite(value)) return;
+    if (from[2] == 0 or from[3] == 0 or to[2] == 0 or to[3] == 0) return;
+
+    const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
+    // Drawing a canvas onto itself must read the pixels from before the draw.
+    const copy = try frame.call_arena.dupe(u8, pixels.pixels);
+    const alpha = self._state.global_alpha;
+
+    const max_x: f64 = @floatFromInt(buffer.width);
+    const max_y: f64 = @floatFromInt(buffer.height);
+    var y = @floor(std.math.clamp(@min(to[1], to[1] + to[3]), 0, max_y));
+    while (y < std.math.clamp(@max(to[1], to[1] + to[3]), 0, max_y)) : (y += 1) {
+        var x = @floor(std.math.clamp(@min(to[0], to[0] + to[2]), 0, max_x));
+        while (x < std.math.clamp(@max(to[0], to[0] + to[2]), 0, max_x)) : (x += 1) {
+            // Nearest-neighbour sampling at the destination pixel centre.
+            const sx = from[0] + (x + 0.5 - to[0]) / to[2] * from[2];
+            const sy = from[1] + (y + 0.5 - to[1]) / to[3] * from[3];
+            if (sx < 0 or sy < 0 or sx >= full_width or sy >= full_height) continue;
+            const offset = (@as(usize, @intFromFloat(sy)) * pixels.width + @as(usize, @intFromFloat(sx))) * 4;
+            buffer.fillRect(x, y, 1, 1, .{
+                .r = copy[offset],
+                .g = copy[offset + 1],
+                .b = copy[offset + 2],
+                .a = @intFromFloat(@round(@as(f64, @floatFromInt(copy[offset + 3])) * alpha)),
+            });
+        }
+    }
+}
 
 pub fn getImageData(
     self: *const CanvasRenderingContext2D,
@@ -311,7 +404,15 @@ fn applyBlinkLowEntropyPattern(buffer: anytype, fill_style: color.RGBA) void {
     }
 }
 
-pub fn fill(self: *CanvasRenderingContext2D, frame: *Frame) !void {
+/// fill(path, rule) rasterizes a Path2D; fill(rule) fills the current path.
+pub fn fill(self: *CanvasRenderingContext2D, path_or_rule: ?js.Value, rule: ?[]const u8, frame: *Frame) !void {
+    if (path_or_rule) |value| if (value.isObject()) {
+        const path = try value.toZig(*Path2D);
+        const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
+        var rgba = self._fill_style;
+        rgba.a = @intFromFloat(@round(@as(f64, @floatFromInt(rgba.a)) * self._state.global_alpha));
+        return path.fillInto(buffer, rgba, std.mem.eql(u8, rule orelse "nonzero", "evenodd"), frame.call_arena);
+    };
     const canvas = self._canvas;
     const arc_state = self._arc orelse return;
     const buffer = try canvas.getOrCreatePixelBuffer(frame);
@@ -559,7 +660,8 @@ pub const JsApi = struct {
     pub const fillStyle = bridge.accessor(CanvasRenderingContext2D.getFillStyle, CanvasRenderingContext2D.setFillStyle, .{});
     pub const createImageData = bridge.function(CanvasRenderingContext2D.createImageData, .{ .dom_exception = true });
 
-    pub const putImageData = bridge.function(CanvasRenderingContext2D.putImageData, .{ .noop = true });
+    pub const putImageData = bridge.function(CanvasRenderingContext2D.putImageData, .{});
+    pub const drawImage = bridge.function(CanvasRenderingContext2D.drawImage, .{ .length = 3 });
     pub const getImageData = bridge.function(CanvasRenderingContext2D.getImageData, .{ .dom_exception = true });
     pub const save = bridge.function(CanvasRenderingContext2D.save, .{ .noop = true });
     pub const restore = bridge.function(CanvasRenderingContext2D.restore, .{ .noop = true });
