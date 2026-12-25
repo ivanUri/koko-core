@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending<div id="parent" onclick="window.seen.push('parent attribute')"><span id="child">x</span></div></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.dataset.result === "pass",
+  printTimeoutState: () => console.log(document.body.dataset.failures),
+};
+
+window.seen = [];
+const failures = [];
+const check = (name, ok) => { if (!ok) failures.push(name); };
+const child = document.getElementById("child");
+
+// Handlers of ancestors, the document and the window run while bubbling.
+document.onclick = () => seen.push("document");
+window.onclick = () => seen.push("window");
+child.click();
+check("bubbling order: " + seen, seen.join() === "parent attribute,document,window");
+
+window.onclick = "not a function";
+check("non-function clears", window.onclick === null);
+
+let resized = false;
+window.onresize = () => (resized = true);
+window.dispatchEvent(new Event("resize"));
+check("window.onresize", resized);
+check("no touch handlers", !("ontouchstart" in window));
+
+const input = document.createElement("input");
+input.inputMode = "NUMERIC";
+check("inputMode", input.inputMode === "numeric" && input.getAttribute("inputmode") === "NUMERIC");
+input.autocapitalize = "on";
+check("autocapitalize", input.autocapitalize === "sentences");
+check("autocorrect", input.autocorrect === true);
+
+const video = document.createElement("video");
+video.crossOrigin = "";
+check("crossOrigin", video.crossOrigin === "anonymous");
+video.crossOrigin = null;
+check("crossOrigin null", video.crossOrigin === null);
+
+input.ariaLabelledByElements = [child];
+check("aria elements", input.ariaLabelledByElements[0] === child);
+
+document.body.dataset.failures = failures.join("\n");
+document.body.dataset.result = failures.length ? "fail" : "pass";
+</script>

@@ -13,6 +13,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
+const String = @import("../../../../support/string.zig").String;
 const Frame = @import("../../../browser/Frame.zig");
 
 const Node = @import("../../../dom/Node.zig");
@@ -52,6 +53,7 @@ _paused: bool = true,
 _current_time: f64 = 0,
 _volume: f64 = 1.0,
 _muted: bool = false,
+_preserves_pitch: bool = true,
 _playback_rate: f64 = 1.0,
 _ready_state: ReadyState = .HAVE_NOTHING,
 _network_state: NetworkState = .NETWORK_EMPTY,
@@ -330,6 +332,32 @@ pub const JsApi = struct {
 
     pub const src = bridge.accessor(Media.getSrc, Media.setSrc, .{});
     pub const currentSrc = bridge.accessor(Media.getSrc, null, .{});
+    pub const crossOrigin = bridge.accessor(getCrossOrigin, setCrossOrigin, .{});
+    fn getCrossOrigin(self: *Media) ?[]const u8 {
+        const value = self.asElement().getAttributeSafe(comptime .wrap("crossorigin")) orelse return null;
+        return if (std.ascii.eqlIgnoreCase(value, "use-credentials")) "use-credentials" else "anonymous";
+    }
+    fn setCrossOrigin(self: *Media, value: ?[]const u8, frame: *Frame) !void {
+        const name: String = comptime .wrap("crossorigin");
+        if (value) |v| return self.asElement().setAttributeSafe(name, .wrap(v), frame);
+        try self.asElement().removeAttribute(name, frame);
+    }
+    pub const defaultMuted = bridge.accessor(getDefaultMuted, setDefaultMuted, .{});
+    fn getDefaultMuted(self: *Media) bool {
+        return self.asElement().getAttributeSafe(comptime .wrap("muted")) != null;
+    }
+    fn setDefaultMuted(self: *Media, value: bool, frame: *Frame) !void {
+        const name: String = comptime .wrap("muted");
+        if (value) return self.asElement().setAttributeSafe(name, .wrap(""), frame);
+        try self.asElement().removeAttribute(name, frame);
+    }
+    pub const preservesPitch = bridge.accessor(getPreservesPitch, setPreservesPitch, .{});
+    fn getPreservesPitch(self: *const Media) bool {
+        return self._preserves_pitch;
+    }
+    fn setPreservesPitch(self: *Media, value: bool) void {
+        self._preserves_pitch = value;
+    }
     pub const autoplay = bridge.accessor(Media.getAutoplay, Media.setAutoplay, .{});
     pub const controls = bridge.accessor(Media.getControls, Media.setControls, .{});
     pub const loop = bridge.accessor(Media.getLoop, Media.setLoop, .{});

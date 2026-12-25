@@ -331,28 +331,16 @@ fn dispatchNode(self: *EventManager, target: *Node, event: *Event, comptime opts
         for (path[1..]) |current_target| {
             if (event._stop_propagation) break;
 
-            // ShadowRoot.onslotchange is a bubbling event handler: the slot
-            // is the target, and its shadow root is an ancestor on the path.
-            // Keep the change scoped to this new handler rather than changing
-            // ordering for all existing HTML inline handlers.
-            if (event._type_string.eql(comptime .wrap("slotchange"))) {
-                const root = switch (current_target._type) {
-                    .node => |n| n.is(ShadowRoot),
-                    else => null,
-                };
-                if (root) |shadow| {
-                    if (shadow.getOnSlotChange()) |handler| {
-                        was_handled = true;
-                        event._current_target = current_target;
-                        const original_target = event._target;
-                        if (event._needs_retargeting) {
-                            event._target = getAdjustedTarget(original_target, current_target);
-                        }
-                        EventManagerBase.invokeListener(local, local.ctx, local.toLocal(handler), current_target, event, "shadow slotchange handler");
-                        event._target = original_target;
-                        if (event._stop_immediate_propagation) break;
-                    }
+            if (self.getInlineHandler(current_target, event)) |handler| {
+                was_handled = true;
+                event._current_target = current_target;
+                const original_target = event._target;
+                if (event._needs_retargeting) {
+                    event._target = getAdjustedTarget(original_target, current_target);
                 }
+                EventManagerBase.invokeListener(local, local.ctx, local.toLocal(handler), current_target, event, "inline handler");
+                event._target = original_target;
+                if (event._stop_immediate_propagation) break;
             }
 
             if (self.base.getListeners(current_target, event._type_string)) |list| {
@@ -492,7 +480,11 @@ fn getInlineHandler(self: *EventManager, target: *EventTarget, event: *Event) ?j
 
     // Look up the inline handler for this target
     const html_element = switch (target._type) {
+        .window => return self.frame._event_target_attr_listeners.get(.{ .target = target, .handler = handler_type }),
         .node => |n| blk: {
+            if (n._type == .document) {
+                return self.frame._event_target_attr_listeners.get(.{ .target = target, .handler = handler_type });
+            }
             if (n.is(@import("../webapi/ShadowRoot.zig"))) |root| {
                 return if (handler_type == .onslotchange) root.getOnSlotChange() else null;
             }

@@ -1380,6 +1380,98 @@ pub const JsApi = struct {
     pub const onrejectionhandled = bridge.accessor(Window.getOnRejectionHandled, Window.setOnRejectionHandled, .{});
     pub const onunhandledrejection = bridge.accessor(Window.getOnUnhandledRejection, Window.setOnUnhandledRejection, .{});
     pub const event = bridge.accessor(Window.getEvent, Replaceable("event").set, .{ .null_as_undefined = true });
+    fn EventHandler(comptime handler: global_event_handlers.Handler) type {
+        return global_event_handlers.Attribute(Window, handler);
+    }
+    pub const onabort = bridge.accessor(EventHandler(.onabort).get, EventHandler(.onabort).set, .{});
+    pub const onanimationcancel = bridge.accessor(EventHandler(.onanimationcancel).get, EventHandler(.onanimationcancel).set, .{});
+    pub const onanimationend = bridge.accessor(EventHandler(.onanimationend).get, EventHandler(.onanimationend).set, .{});
+    pub const onanimationiteration = bridge.accessor(EventHandler(.onanimationiteration).get, EventHandler(.onanimationiteration).set, .{});
+    pub const onanimationstart = bridge.accessor(EventHandler(.onanimationstart).get, EventHandler(.onanimationstart).set, .{});
+    pub const onauxclick = bridge.accessor(EventHandler(.onauxclick).get, EventHandler(.onauxclick).set, .{});
+    pub const onbeforeinput = bridge.accessor(EventHandler(.onbeforeinput).get, EventHandler(.onbeforeinput).set, .{});
+    pub const onbeforematch = bridge.accessor(EventHandler(.onbeforematch).get, EventHandler(.onbeforematch).set, .{});
+    pub const onbeforetoggle = bridge.accessor(EventHandler(.onbeforetoggle).get, EventHandler(.onbeforetoggle).set, .{});
+    pub const onblur = bridge.accessor(EventHandler(.onblur).get, EventHandler(.onblur).set, .{});
+    pub const oncancel = bridge.accessor(EventHandler(.oncancel).get, EventHandler(.oncancel).set, .{});
+    pub const oncanplay = bridge.accessor(EventHandler(.oncanplay).get, EventHandler(.oncanplay).set, .{});
+    pub const oncanplaythrough = bridge.accessor(EventHandler(.oncanplaythrough).get, EventHandler(.oncanplaythrough).set, .{});
+    pub const onchange = bridge.accessor(EventHandler(.onchange).get, EventHandler(.onchange).set, .{});
+    pub const onclick = bridge.accessor(EventHandler(.onclick).get, EventHandler(.onclick).set, .{});
+    pub const onclose = bridge.accessor(EventHandler(.onclose).get, EventHandler(.onclose).set, .{});
+    pub const oncommand = bridge.accessor(EventHandler(.oncommand).get, EventHandler(.oncommand).set, .{});
+    pub const oncontextlost = bridge.accessor(EventHandler(.oncontextlost).get, EventHandler(.oncontextlost).set, .{});
+    pub const oncontextmenu = bridge.accessor(EventHandler(.oncontextmenu).get, EventHandler(.oncontextmenu).set, .{});
+    pub const oncontextrestored = bridge.accessor(EventHandler(.oncontextrestored).get, EventHandler(.oncontextrestored).set, .{});
+    pub const oncopy = bridge.accessor(EventHandler(.oncopy).get, EventHandler(.oncopy).set, .{});
+    pub const oncuechange = bridge.accessor(EventHandler(.oncuechange).get, EventHandler(.oncuechange).set, .{});
+    pub const oncut = bridge.accessor(EventHandler(.oncut).get, EventHandler(.oncut).set, .{});
+    pub const ondblclick = bridge.accessor(EventHandler(.ondblclick).get, EventHandler(.ondblclick).set, .{});
+    pub const ondrag = bridge.accessor(EventHandler(.ondrag).get, EventHandler(.ondrag).set, .{});
+    pub const ondragend = bridge.accessor(EventHandler(.ondragend).get, EventHandler(.ondragend).set, .{});
+    pub const ondragenter = bridge.accessor(EventHandler(.ondragenter).get, EventHandler(.ondragenter).set, .{});
+    pub const ondragleave = bridge.accessor(EventHandler(.ondragleave).get, EventHandler(.ondragleave).set, .{});
+    pub const ondragover = bridge.accessor(EventHandler(.ondragover).get, EventHandler(.ondragover).set, .{});
+    pub const ondragstart = bridge.accessor(EventHandler(.ondragstart).get, EventHandler(.ondragstart).set, .{});
+    pub const ondrop = bridge.accessor(EventHandler(.ondrop).get, EventHandler(.ondrop).set, .{});
+    pub const ondurationchange = bridge.accessor(EventHandler(.ondurationchange).get, EventHandler(.ondurationchange).set, .{});
+    pub const onemptied = bridge.accessor(EventHandler(.onemptied).get, EventHandler(.onemptied).set, .{});
+    pub const onended = bridge.accessor(EventHandler(.onended).get, EventHandler(.onended).set, .{});
+    pub const onfocus = bridge.accessor(EventHandler(.onfocus).get, EventHandler(.onfocus).set, .{});
+    pub const onformdata = bridge.accessor(EventHandler(.onformdata).get, EventHandler(.onformdata).set, .{});
+    pub const ongotpointercapture = bridge.accessor(EventHandler(.ongotpointercapture).get, EventHandler(.ongotpointercapture).set, .{});
+    pub const oninput = bridge.accessor(EventHandler(.oninput).get, EventHandler(.oninput).set, .{});
+    pub const oninvalid = bridge.accessor(EventHandler(.oninvalid).get, EventHandler(.oninvalid).set, .{});
+    pub const onkeydown = bridge.accessor(EventHandler(.onkeydown).get, EventHandler(.onkeydown).set, .{});
+    pub const onkeypress = bridge.accessor(EventHandler(.onkeypress).get, EventHandler(.onkeypress).set, .{});
+    pub const onkeyup = bridge.accessor(EventHandler(.onkeyup).get, EventHandler(.onkeyup).set, .{});
+    pub const onloadeddata = bridge.accessor(EventHandler(.onloadeddata).get, EventHandler(.onloadeddata).set, .{});
+    pub const onloadedmetadata = bridge.accessor(EventHandler(.onloadedmetadata).get, EventHandler(.onloadedmetadata).set, .{});
+    pub const onloadstart = bridge.accessor(EventHandler(.onloadstart).get, EventHandler(.onloadstart).set, .{});
+    pub const onlostpointercapture = bridge.accessor(EventHandler(.onlostpointercapture).get, EventHandler(.onlostpointercapture).set, .{});
+    pub const onmousedown = bridge.accessor(EventHandler(.onmousedown).get, EventHandler(.onmousedown).set, .{});
+    pub const onmousemove = bridge.accessor(EventHandler(.onmousemove).get, EventHandler(.onmousemove).set, .{});
+    pub const onmouseout = bridge.accessor(EventHandler(.onmouseout).get, EventHandler(.onmouseout).set, .{});
+    pub const onmouseover = bridge.accessor(EventHandler(.onmouseover).get, EventHandler(.onmouseover).set, .{});
+    pub const onmouseup = bridge.accessor(EventHandler(.onmouseup).get, EventHandler(.onmouseup).set, .{});
+    pub const onpaste = bridge.accessor(EventHandler(.onpaste).get, EventHandler(.onpaste).set, .{});
+    pub const onpause = bridge.accessor(EventHandler(.onpause).get, EventHandler(.onpause).set, .{});
+    pub const onplay = bridge.accessor(EventHandler(.onplay).get, EventHandler(.onplay).set, .{});
+    pub const onplaying = bridge.accessor(EventHandler(.onplaying).get, EventHandler(.onplaying).set, .{});
+    pub const onpointercancel = bridge.accessor(EventHandler(.onpointercancel).get, EventHandler(.onpointercancel).set, .{});
+    pub const onpointerdown = bridge.accessor(EventHandler(.onpointerdown).get, EventHandler(.onpointerdown).set, .{});
+    pub const onpointerenter = bridge.accessor(EventHandler(.onpointerenter).get, EventHandler(.onpointerenter).set, .{});
+    pub const onpointerleave = bridge.accessor(EventHandler(.onpointerleave).get, EventHandler(.onpointerleave).set, .{});
+    pub const onpointermove = bridge.accessor(EventHandler(.onpointermove).get, EventHandler(.onpointermove).set, .{});
+    pub const onpointerout = bridge.accessor(EventHandler(.onpointerout).get, EventHandler(.onpointerout).set, .{});
+    pub const onpointerover = bridge.accessor(EventHandler(.onpointerover).get, EventHandler(.onpointerover).set, .{});
+    pub const onpointerrawupdate = bridge.accessor(EventHandler(.onpointerrawupdate).get, EventHandler(.onpointerrawupdate).set, .{});
+    pub const onpointerup = bridge.accessor(EventHandler(.onpointerup).get, EventHandler(.onpointerup).set, .{});
+    pub const onprogress = bridge.accessor(EventHandler(.onprogress).get, EventHandler(.onprogress).set, .{});
+    pub const onratechange = bridge.accessor(EventHandler(.onratechange).get, EventHandler(.onratechange).set, .{});
+    pub const onreset = bridge.accessor(EventHandler(.onreset).get, EventHandler(.onreset).set, .{});
+    pub const onresize = bridge.accessor(EventHandler(.onresize).get, EventHandler(.onresize).set, .{});
+    pub const onscroll = bridge.accessor(EventHandler(.onscroll).get, EventHandler(.onscroll).set, .{});
+    pub const onscrollend = bridge.accessor(EventHandler(.onscrollend).get, EventHandler(.onscrollend).set, .{});
+    pub const onsecuritypolicyviolation = bridge.accessor(EventHandler(.onsecuritypolicyviolation).get, EventHandler(.onsecuritypolicyviolation).set, .{});
+    pub const onseeked = bridge.accessor(EventHandler(.onseeked).get, EventHandler(.onseeked).set, .{});
+    pub const onseeking = bridge.accessor(EventHandler(.onseeking).get, EventHandler(.onseeking).set, .{});
+    pub const onselect = bridge.accessor(EventHandler(.onselect).get, EventHandler(.onselect).set, .{});
+    pub const onselectionchange = bridge.accessor(EventHandler(.onselectionchange).get, EventHandler(.onselectionchange).set, .{});
+    pub const onselectstart = bridge.accessor(EventHandler(.onselectstart).get, EventHandler(.onselectstart).set, .{});
+    pub const onslotchange = bridge.accessor(EventHandler(.onslotchange).get, EventHandler(.onslotchange).set, .{});
+    pub const onstalled = bridge.accessor(EventHandler(.onstalled).get, EventHandler(.onstalled).set, .{});
+    pub const onsubmit = bridge.accessor(EventHandler(.onsubmit).get, EventHandler(.onsubmit).set, .{});
+    pub const onsuspend = bridge.accessor(EventHandler(.onsuspend).get, EventHandler(.onsuspend).set, .{});
+    pub const ontimeupdate = bridge.accessor(EventHandler(.ontimeupdate).get, EventHandler(.ontimeupdate).set, .{});
+    pub const ontoggle = bridge.accessor(EventHandler(.ontoggle).get, EventHandler(.ontoggle).set, .{});
+    pub const ontransitioncancel = bridge.accessor(EventHandler(.ontransitioncancel).get, EventHandler(.ontransitioncancel).set, .{});
+    pub const ontransitionend = bridge.accessor(EventHandler(.ontransitionend).get, EventHandler(.ontransitionend).set, .{});
+    pub const ontransitionrun = bridge.accessor(EventHandler(.ontransitionrun).get, EventHandler(.ontransitionrun).set, .{});
+    pub const ontransitionstart = bridge.accessor(EventHandler(.ontransitionstart).get, EventHandler(.ontransitionstart).set, .{});
+    pub const onvolumechange = bridge.accessor(EventHandler(.onvolumechange).get, EventHandler(.onvolumechange).set, .{});
+    pub const onwaiting = bridge.accessor(EventHandler(.onwaiting).get, EventHandler(.onwaiting).set, .{});
+    pub const onwheel = bridge.accessor(EventHandler(.onwheel).get, EventHandler(.onwheel).set, .{});
     pub const fetch = bridge.function(Window.fetch, .{});
     pub const __kokoProbeEmit = bridge.function(Window.__kokoProbeEmit, .{});
     pub const queueMicrotask = bridge.function(Window.queueMicrotask, .{});
@@ -1549,6 +1641,9 @@ test "WebApi: Window.onerror" {
 
 test "WebApi: fingerprint surface invariants" {
     try testing.htmlRunner("fingerprint_surface.html", .{});
+}
+test "WebApi: event handler attributes" {
+    try testing.htmlRunner("event_handler_attributes.html", .{});
 }
 test "WebApi: WebIDL signatures" {
     try testing.htmlRunner("webidl_signatures.html", .{});

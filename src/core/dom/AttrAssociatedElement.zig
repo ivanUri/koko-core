@@ -11,6 +11,12 @@ const TaggedOpaque = @import("../js/TaggedOpaque.zig");
 pub const Attr = enum(u8) {
     aria_active_descendant,
     aria_describedby,
+    aria_controls,
+    aria_details,
+    aria_error_message,
+    aria_flow_to,
+    aria_labelled_by,
+    aria_owns,
     popover_target,
     command_for,
 
@@ -18,6 +24,12 @@ pub const Attr = enum(u8) {
         return switch (self) {
             .aria_active_descendant => "aria-activedescendant",
             .aria_describedby => "aria-describedby",
+            .aria_controls => "aria-controls",
+            .aria_details => "aria-details",
+            .aria_error_message => "aria-errormessage",
+            .aria_flow_to => "aria-flowto",
+            .aria_labelled_by => "aria-labelledby",
+            .aria_owns => "aria-owns",
             .popover_target => "popovertarget",
             .command_for => "commandfor",
         };

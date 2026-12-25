@@ -16,6 +16,7 @@ const std = @import("std");
 const assert = @import("../../support/assert.zig").assert;
 
 const js = @import("../js/js.zig");
+const Frame = @import("../browser/Frame.zig");
 
 const EventTarget = @import("EventTarget.zig");
 
@@ -163,6 +164,31 @@ pub const Handler = enum(u7) {
     onvolumechange,
     onwaiting,
     onwheel,
+};
+
+/// Event handler IDL attribute of `T`, stored with the element handlers so that
+/// dispatch finds it along the propagation path.
+pub fn Attribute(comptime T: type, comptime handler: Handler) type {
+    return struct {
+        pub fn get(self: *T, frame: *Frame) ?js.Function.Global {
+            return frame._event_target_attr_listeners.get(.{ .target = self.asEventTarget(), .handler = handler });
+        }
+
+        /// Assigning anything that is not a function clears the handler.
+        pub fn set(self: *T, value: ?Setter, frame: *Frame) !void {
+            const key: Key = .{ .target = self.asEventTarget(), .handler = handler };
+            if (value) |v| switch (v) {
+                .func => |func| return frame._event_target_attr_listeners.put(frame.arena, key, func),
+                .anything => {},
+            };
+            _ = frame._event_target_attr_listeners.remove(key);
+        }
+    };
+}
+
+pub const Setter = union(enum) {
+    func: js.Function.Global,
+    anything: js.Value,
 };
 
 const typeToHandler = std.StaticStringMap(Handler).initComptime(blk: {

@@ -1016,6 +1016,54 @@ pub fn removeAttributeNS(
     return self.removeAttribute(local_name, frame);
 }
 
+pub fn getAriaControlsElements(self: *const Element, frame: *Frame) !?js.Array {
+    return AttrAssociatedElement.getArray(self, .aria_controls, frame);
+}
+
+pub fn setAriaControlsElements(self: *Element, value: js.Value, frame: *Frame) !void {
+    return AttrAssociatedElement.set(self, .aria_controls, value, frame);
+}
+
+pub fn getAriaDetailsElements(self: *const Element, frame: *Frame) !?js.Array {
+    return AttrAssociatedElement.getArray(self, .aria_details, frame);
+}
+
+pub fn setAriaDetailsElements(self: *Element, value: js.Value, frame: *Frame) !void {
+    return AttrAssociatedElement.set(self, .aria_details, value, frame);
+}
+
+pub fn getAriaErrorMessageElements(self: *const Element, frame: *Frame) !?js.Array {
+    return AttrAssociatedElement.getArray(self, .aria_error_message, frame);
+}
+
+pub fn setAriaErrorMessageElements(self: *Element, value: js.Value, frame: *Frame) !void {
+    return AttrAssociatedElement.set(self, .aria_error_message, value, frame);
+}
+
+pub fn getAriaFlowToElements(self: *const Element, frame: *Frame) !?js.Array {
+    return AttrAssociatedElement.getArray(self, .aria_flow_to, frame);
+}
+
+pub fn setAriaFlowToElements(self: *Element, value: js.Value, frame: *Frame) !void {
+    return AttrAssociatedElement.set(self, .aria_flow_to, value, frame);
+}
+
+pub fn getAriaLabelledByElements(self: *const Element, frame: *Frame) !?js.Array {
+    return AttrAssociatedElement.getArray(self, .aria_labelled_by, frame);
+}
+
+pub fn setAriaLabelledByElements(self: *Element, value: js.Value, frame: *Frame) !void {
+    return AttrAssociatedElement.set(self, .aria_labelled_by, value, frame);
+}
+
+pub fn getAriaOwnsElements(self: *const Element, frame: *Frame) !?js.Array {
+    return AttrAssociatedElement.getArray(self, .aria_owns, frame);
+}
+
+pub fn setAriaOwnsElements(self: *Element, value: js.Value, frame: *Frame) !void {
+    return AttrAssociatedElement.set(self, .aria_owns, value, frame);
+}
+
 pub fn getAriaActiveDescendantElement(self: *const Element, frame: *Frame) !?*Element {
     return AttrAssociatedElement.getSingle(self, .aria_active_descendant, frame);
 }
@@ -3605,6 +3653,12 @@ pub const JsApi = struct {
     pub const ariaValueText = bridge.accessor(Element.AriaValueTextReflection.get, Element.AriaValueTextReflection.set, .{});
     pub const ariaActiveDescendantElement = bridge.accessor(Element.getAriaActiveDescendantElement, Element.setAriaActiveDescendantElement, .{});
     pub const ariaDescribedByElements = bridge.accessor(Element.getAriaDescribedByElements, Element.setAriaDescribedByElements, .{});
+    pub const ariaControlsElements = bridge.accessor(Element.getAriaControlsElements, Element.setAriaControlsElements, .{});
+    pub const ariaDetailsElements = bridge.accessor(Element.getAriaDetailsElements, Element.setAriaDetailsElements, .{});
+    pub const ariaErrorMessageElements = bridge.accessor(Element.getAriaErrorMessageElements, Element.setAriaErrorMessageElements, .{});
+    pub const ariaFlowToElements = bridge.accessor(Element.getAriaFlowToElements, Element.setAriaFlowToElements, .{});
+    pub const ariaLabelledByElements = bridge.accessor(Element.getAriaLabelledByElements, Element.setAriaLabelledByElements, .{});
+    pub const ariaOwnsElements = bridge.accessor(Element.getAriaOwnsElements, Element.setAriaOwnsElements, .{});
     pub const dir = bridge.accessor(Element.getDir, Element.setDir, .{});
     pub const className = bridge.accessor(Element.getClassName, Element.setClassName, .{});
     pub const classList = bridge.accessor(Element.getClassList, Element.setClassList, .{});

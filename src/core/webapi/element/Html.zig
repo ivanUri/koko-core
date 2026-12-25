@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const String = @import("../../../support/string.zig").String;
 const js = @import("../../js/js.zig");
 const reflect = @import("../../browser/reflect.zig");
 
@@ -346,6 +347,60 @@ pub fn setHidden(self: *HtmlElement, hidden: bool, frame: *Frame) !void {
     } else {
         try self.asElement().removeAttribute(comptime .wrap("hidden"), frame);
     }
+}
+
+/// The canonical keyword of an enumerated attribute, or "" when the attribute is
+/// absent or holds something else.
+fn enumeratedKeyword(self: *HtmlElement, name: String, comptime keywords: []const []const u8) []const u8 {
+    const value = self.asElement().getAttributeSafe(name) orelse return "";
+    inline for (keywords) |candidate| {
+        if (std.ascii.eqlIgnoreCase(value, candidate)) return candidate;
+    }
+    return "";
+}
+
+pub fn getInputMode(self: *HtmlElement) []const u8 {
+    return self.enumeratedKeyword(comptime .wrap("inputmode"), &.{ "none", "text", "tel", "url", "email", "numeric", "decimal", "search" });
+}
+
+pub fn setInputMode(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(comptime .wrap("inputmode"), .wrap(value), frame);
+}
+
+pub fn getEnterKeyHint(self: *HtmlElement) []const u8 {
+    return self.enumeratedKeyword(comptime .wrap("enterkeyhint"), &.{ "enter", "done", "go", "next", "previous", "search", "send" });
+}
+
+pub fn setEnterKeyHint(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(comptime .wrap("enterkeyhint"), .wrap(value), frame);
+}
+
+pub fn getAutocapitalize(self: *HtmlElement) []const u8 {
+    const value = self.enumeratedKeyword(.wrap("autocapitalize"), &.{ "off", "none", "on", "sentences", "words", "characters" });
+    if (std.mem.eql(u8, value, "off")) return "none";
+    if (std.mem.eql(u8, value, "on")) return "sentences";
+    return value;
+}
+
+pub fn setAutocapitalize(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(.wrap("autocapitalize"), .wrap(value), frame);
+}
+
+pub fn getAutocorrect(self: *HtmlElement) bool {
+    const value = self.asElement().getAttributeSafe(comptime .wrap("autocorrect")) orelse return true;
+    return !std.ascii.eqlIgnoreCase(value, "off");
+}
+
+pub fn setAutocorrect(self: *HtmlElement, value: bool, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(comptime .wrap("autocorrect"), .wrap(if (value) "on" else "off"), frame);
+}
+
+pub fn getNonce(self: *HtmlElement) []const u8 {
+    return self.asElement().getAttributeSafe(comptime .wrap("nonce")) orelse "";
+}
+
+pub fn setNonce(self: *HtmlElement, value: []const u8, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(comptime .wrap("nonce"), .wrap(value), frame);
 }
 
 pub fn getAutofocus(self: *HtmlElement) bool {
@@ -1478,6 +1533,11 @@ pub const JsApi = struct {
 
     pub const dir = bridge.accessor(HtmlElement.getDir, HtmlElement.setDir, .{});
     pub const hidden = bridge.accessor(HtmlElement.getHidden, HtmlElement.setHidden, .{});
+    pub const inputMode = bridge.accessor(HtmlElement.getInputMode, HtmlElement.setInputMode, .{});
+    pub const enterKeyHint = bridge.accessor(HtmlElement.getEnterKeyHint, HtmlElement.setEnterKeyHint, .{});
+    pub const autocapitalize = bridge.accessor(HtmlElement.getAutocapitalize, HtmlElement.setAutocapitalize, .{});
+    pub const autocorrect = bridge.accessor(HtmlElement.getAutocorrect, HtmlElement.setAutocorrect, .{});
+    pub const nonce = bridge.accessor(HtmlElement.getNonce, HtmlElement.setNonce, .{});
     pub const autofocus = bridge.accessor(HtmlElement.getAutofocus, HtmlElement.setAutofocus, .{});
     pub const isContentEditable = bridge.accessor(HtmlElement.getIsContentEditable, null, .{});
     pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });

@@ -56,7 +56,7 @@ fn buildBatchScript(allocator: std.mem.Allocator, keys: []const []const u8) ![]c
     const keys_json = try keysToJson(allocator, keys);
     return std.fmt.allocPrint(
         allocator,
-        \\(function(){{const keys={s};const own=new Set(Object.getOwnPropertyNames(globalThis));for(const k of keys){{if(own.has(k))continue;if(k.startsWith("on")&&k.length>2){{Object.defineProperty(globalThis,k,{{value:null,enumerable:true,configurable:true,writable:true}});own.add(k);continue;}}if(k in globalThis){{const cur=globalThis[k];Object.defineProperty(globalThis,k,{{value:cur,enumerable:true,configurable:true,writable:true}});own.add(k);continue;}}Object.defineProperty(globalThis,k,{{value:undefined,enumerable:true,configurable:true,writable:true}});own.add(k);}}}})();
+        \\(function(){{const keys={s};const own=new Set(Object.getOwnPropertyNames(globalThis));for(const k of keys){{if(own.has(k))continue;if(k.startsWith("on")&&k.length>2){{let p=globalThis,d;while(p&&!(d=Object.getOwnPropertyDescriptor(p,k)))p=Object.getPrototypeOf(p);Object.defineProperty(globalThis,k,d&&d.get?{{get:d.get,set:d.set,enumerable:true,configurable:true}}:{{value:null,enumerable:true,configurable:true,writable:true}});own.add(k);continue;}}if(k in globalThis){{const cur=globalThis[k];Object.defineProperty(globalThis,k,{{value:cur,enumerable:true,configurable:true,writable:true}});own.add(k);continue;}}Object.defineProperty(globalThis,k,{{value:undefined,enumerable:true,configurable:true,writable:true}});own.add(k);}}}})();
     ,
         .{keys_json},
     );
