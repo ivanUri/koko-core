@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+const failures = [];
+const check = (name, test) => {
+  try {
+    if (test() !== true) failures.push(name);
+  } catch (error) {
+    failures.push(name + ": " + error);
+  }
+};
+const returns = (name, call) => check(name, () => (call(), true));
+
+// Optional arguments may be omitted.
+returns("clearTimeout()", () => clearTimeout());
+returns("clearInterval()", () => clearInterval());
+returns("scrollTo()", () => scrollTo());
+returns("scrollBy()", () => scrollBy());
+returns("selection.modify()", () => getSelection().modify());
+check("new DOMRect()", () => new DOMRect().width === 0 && new DOMRectReadOnly().height === 0);
+returns("readable controller", () => new ReadableStream({ start: (c) => { c.enqueue(); c.error(); } }));
+
+// Function length follows WebIDL.
+check("length", () =>
+  URL.length === 1 && URL.canParse.length === 1 && addEventListener.length === 2 &&
+  File.length === 2 && TextEncoder.prototype.encode.length === 0);
+
+// [Replaceable] and [PutForwards] attributes accept assignment.
+check("replaceable", () => {
+  innerWidth = "replaced";
+  return innerWidth === "replaced";
+});
+check("style forwards", () => {
+  const element = document.createElement("div");
+  element.style = "color: red";
+  return element.style.color === "red";
+});
+check("relList forwards", () => {
+  const link = document.createElement("a");
+  link.relList = "noopener";
+  return link.rel === "noopener";
+});
+check("select length", () => {
+  const select = document.createElement("select");
+  select.length = 3;
+  const grown = select.options.length;
+  select.length = 1;
+  return grown === 3 && select.options.length === 1;
+});
+
+// Canvas state lives in prototype accessors and ignores invalid values.
+check("canvas state", () => {
+  const context = document.createElement("canvas").getContext("2d");
+  context.lineWidth = 4;
+  context.lineWidth = -1;
+  context.lineCap = "round";
+  context.lineCap = "invalid";
+  return context.lineWidth === 4 && context.lineCap === "round" &&
+    context.shadowColor === "rgba(0, 0, 0, 0)" &&
+    !Object.hasOwn(context, "lineWidth") &&
+    "set" in Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, "lineWidth");
+});
+
+document.body.textContent = failures.join("\n");
+document.body.id = failures.length ? "fail" : "pass";
+</script>

@@ -177,7 +177,10 @@ pub const JsApi = struct {
     };
 
     pub const constructor = bridge.constructor(FontFace.init, .{});
-    pub const family = bridge.accessor(FontFace.getFamily, null, .{});
+    pub const family = bridge.accessor(FontFace.getFamily, setFamily, .{});
+    fn setFamily(self: *FontFace, value: []const u8, frame: *Frame) !void {
+        self._family = try frame.dupeString(value);
+    }
     pub const status = bridge.accessor(FontFace.getStatus, null, .{});
     pub const style = bridge.attribute("normal", .{});
     pub const weight = bridge.attribute("normal", .{});

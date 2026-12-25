@@ -76,6 +76,17 @@ Cách đọc kết quả:
 - Không đọc được: hằng khai báo bằng biểu thức, và hàm trùng tên trong cùng file.
 - `DOM-Style.idl` bị loại vì là đặc tả cũ, ghi đè khai báo hiện hành.
 
+### Sau đợt sửa đầu tiên
+
+Kiểm được 2485 thành viên, còn lệch 8:
+
+- `RTCPeerConnection.setLocalDescription` vẫn bắt buộc tham số; bỏ tham số cần cài đặt mô tả ngầm định.
+- Chưa có setter: `Document.domain`, `popoverTargetElement` (button, input), `commandForElement`, `HTMLInputElement.files`, `IDBIndex.name`, `IDBObjectStore.name`. Mỗi mục cần hành vi riêng, không chỉ là gán giá trị.
+
+Trong số các chỗ đã sửa, nhiều chỗ chỉ sửa `length`: `addEventListener`, constructor `File` và một số hàm khác vẫn nhận ít tham số hơn chuẩn mà không ném `TypeError`. Trạng thái canvas được lưu và đọc lại đúng nhưng chưa ảnh hưởng đến nét vẽ.
+
+Đã type-check trên Windows. **Chưa build và chưa chạy với V8**; test hồi quy là `src/browser/tests/webidl_signatures.html`.
+
 ## Còn mở
 
 - `TextEncoder`, `TextDecoder` (và hai bản stream), `URL`, một phần `Blob`/`File` vẫn đi qua binding koko-idl, nên chịu chi phí ở mục 1. Chuyển chúng về `bridge` cần test trên macOS.

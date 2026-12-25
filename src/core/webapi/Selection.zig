@@ -330,14 +330,14 @@ const ModifyGranularity = enum {
 
 pub fn modify(
     self: *Selection,
-    alter_str: []const u8,
-    direction_str: []const u8,
-    granularity_str: []const u8,
+    alter_str: ?[]const u8,
+    direction_str: ?[]const u8,
+    granularity_str: ?[]const u8,
     frame: *Frame,
 ) !void {
-    const alter = ModifyAlter.fromString(alter_str) orelse return;
-    const direction = ModifyDirection.fromString(direction_str) orelse return;
-    const granularity = ModifyGranularity.fromString(granularity_str) orelse return;
+    const alter = ModifyAlter.fromString(alter_str orelse return) orelse return;
+    const direction = ModifyDirection.fromString(direction_str orelse return) orelse return;
+    const granularity = ModifyGranularity.fromString(granularity_str orelse return) orelse return;
 
     const range = self._range orelse return;
 

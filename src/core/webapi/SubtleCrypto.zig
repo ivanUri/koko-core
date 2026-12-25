@@ -500,7 +500,7 @@ pub const JsApi = struct {
     pub const decrypt = bridge.function(SubtleCrypto.decrypt, .{ .dom_exception = true });
     pub const sign = bridge.function(SubtleCrypto.sign, .{ .dom_exception = true });
     pub const verify = bridge.function(SubtleCrypto.verify, .{ .dom_exception = true });
-    pub const deriveBits = bridge.function(SubtleCrypto.deriveBits, .{ .dom_exception = true, .length = 3 });
+    pub const deriveBits = bridge.function(SubtleCrypto.deriveBits, .{ .dom_exception = true, .length = 2 });
     pub const deriveKey = bridge.function(SubtleCrypto.deriveKey, .{ .dom_exception = true });
     pub const wrapKey = bridge.function(SubtleCrypto.wrapKey, .{ .dom_exception = true });
     pub const unwrapKey = bridge.function(SubtleCrypto.unwrapKey, .{ .dom_exception = true });

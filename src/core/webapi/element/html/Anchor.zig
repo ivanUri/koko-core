@@ -13,6 +13,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
+const String = @import("../../../../support/string.zig").String;
 const Frame = @import("../../../browser/Frame.zig");
 
 const URL = @import("../../../browser/URL.zig");
@@ -264,7 +265,11 @@ pub const JsApi = struct {
     pub const rel = bridge.accessor(Anchor.getRel, Anchor.setRel, .{});
     pub const @"type" = bridge.accessor(Anchor.getType, Anchor.setType, .{});
     pub const text = bridge.accessor(Anchor.getText, Anchor.setText, .{});
-    pub const relList = bridge.accessor(_getRelList, null, .{ .null_as_undefined = true });
+    pub const relList = bridge.accessor(_getRelList, _setRelList, .{ .null_as_undefined = true });
+    fn _setRelList(self: *Anchor, value: String, frame: *Frame) !void {
+        const list = try _getRelList(self, frame) orelse return;
+        try list.setValue(value, frame);
+    }
     pub const toString = bridge.function(Anchor.getHref, .{});
 
     fn _getRelList(self: *Anchor, frame: *Frame) !?*@import("../../collections.zig").DOMTokenList {

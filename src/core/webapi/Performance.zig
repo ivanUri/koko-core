@@ -1105,8 +1105,8 @@ pub const PerformanceNavigation = struct {
             pub const empty_with_no_proto = true;
         };
 
-        pub const @"type" = bridge.property(0.0, .{ .template = false, .readonly = true });
-        pub const redirectCount = bridge.property(0.0, .{ .template = false, .readonly = true });
+        pub const @"type" = bridge.attribute(0, .{});
+        pub const redirectCount = bridge.attribute(0, .{});
     };
 };
 
@@ -1127,6 +1127,6 @@ pub const PerformanceEventTiming = struct {
             pub const empty_with_no_proto = true;
         };
 
-        pub const interactionId = bridge.property(0.0, .{ .template = false, .readonly = true });
+        pub const interactionId = bridge.attribute(0, .{});
     };
 };

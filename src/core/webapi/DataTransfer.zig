@@ -196,5 +196,5 @@ pub const JsApi = struct {
     pub const getData = bridge.function(DataTransfer.getData, .{});
     pub const setData = bridge.function(DataTransfer.setData, .{});
     pub const clearData = bridge.function(DataTransfer.clearData, .{});
-    pub const setDragImage = bridge.function(DataTransfer.setDragImage, .{});
+    pub const setDragImage = bridge.function(DataTransfer.setDragImage, .{ .length = 3 });
 };

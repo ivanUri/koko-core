@@ -242,7 +242,7 @@ pub fn getOscpu(_: *const Navigator) ?[]const u8 {
     return null;
 }
 
-pub fn share(_: *const Navigator, _: js.Value, frame: *Frame) !js.Promise {
+pub fn share(_: *const Navigator, _: ?js.Value, frame: *Frame) !js.Promise {
     const local = frame.js.local orelse return error.NotHandled;
     return local.rejectPromise(.{ .dom_exception = .{ .err = error.SecurityError } });
 }

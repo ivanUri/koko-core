@@ -300,8 +300,8 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = js.bridge.Constructor{ .arity = 2, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
-    pub const decode = js.bridge.Function{ .static = false, .arity = 2, .func = IdlHost.method(TextDecoder, generated.make_decode, nativeDecode) };
+    pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
+    pub const decode = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(TextDecoder, generated.make_decode, nativeDecode) };
     pub const encoding = js.bridge.Accessor{ .getter = IdlHost.getter(TextDecoder, generated.make_encoding, nativeGetEncoding) };
     pub const fatal = js.bridge.Accessor{ .getter = IdlHost.getter(TextDecoder, generated.make_fatal, nativeGetFatal) };
     pub const ignoreBOM = js.bridge.Accessor{ .getter = IdlHost.getter(TextDecoder, generated.make_ignoreBOM, nativeGetIgnoreBOM) };

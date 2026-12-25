@@ -92,7 +92,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(PromiseRejectionEvent.init, .{});
+    pub const constructor = bridge.constructor(PromiseRejectionEvent.init, .{ .length = 2 });
     pub const reason = bridge.accessor(PromiseRejectionEvent.getReason, null, .{});
     pub const promise = bridge.accessor(PromiseRejectionEvent.getPromise, null, .{});
 };

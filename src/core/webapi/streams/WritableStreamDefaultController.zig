@@ -42,5 +42,9 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const @"error" = bridge.function(WritableStreamDefaultController.doError, .{});
+    pub const @"error" = bridge.function(errorArgument, .{});
+    fn errorArgument(self: *WritableStreamDefaultController, value: ?js.Value, exec: *js.Execution) !void {
+        const local = exec.context.local.?;
+        return self.doError(value orelse js.Value{ .local = local, .handle = local.isolate.initUndefined() });
+    }
 };

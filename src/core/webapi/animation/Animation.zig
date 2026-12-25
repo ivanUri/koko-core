@@ -233,7 +233,7 @@ pub const JsApi = struct {
     pub const finish = bridge.function(Animation.finish, .{});
     pub const reverse = bridge.function(Animation.reverse, .{});
     pub const playState = bridge.accessor(Animation.playState, null, .{});
-    pub const pending = bridge.property(false, .{ .template = false });
+    pub const pending = bridge.attribute(false, .{});
     pub const finished = bridge.accessor(Animation.getFinished, null, .{});
     pub const ready = bridge.accessor(Animation.getReady, null, .{});
     pub const effect = bridge.accessor(Animation.getEffect, Animation.setEffect, .{});

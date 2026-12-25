@@ -958,6 +958,12 @@ pub fn innerDeleteForward(self: *Input, frame: *Frame) !void {
     try self.dispatchInputEvent(null, "deleteContentForward", frame);
 }
 
+pub fn setSelectionDirection(self: *Input, value: []const u8, frame: *Frame) !void {
+    if (!self.selectionAvailable()) return error.InvalidStateError;
+    self._selection_direction = std.meta.stringToEnum(Selection.SelectionDirection, value) orelse .none;
+    try self.dispatchSelectionChangeEvent(frame);
+}
+
 pub fn getSelectionDirection(self: *const Input) []const u8 {
     return @tagName(self._selection_direction);
 }
@@ -1595,7 +1601,7 @@ pub const JsApi = struct {
 
     pub const selectionStart = bridge.accessor(Input.getSelectionStart, Input.setSelectionStart, .{});
     pub const selectionEnd = bridge.accessor(Input.getSelectionEnd, Input.setSelectionEnd, .{});
-    pub const selectionDirection = bridge.accessor(Input.getSelectionDirection, null, .{});
+    pub const selectionDirection = bridge.accessor(Input.getSelectionDirection, Input.setSelectionDirection, .{ .dom_exception = true });
     pub const setSelectionRange = bridge.function(Input.setSelectionRange, .{ .dom_exception = true });
     pub const setRangeText = bridge.function(Input.setRangeText, .{ .length = 1, .dom_exception = true });
     pub const showPicker = bridge.function(Input.showPicker, .{ .length = 0, .dom_exception = true });

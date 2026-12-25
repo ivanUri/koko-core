@@ -1327,8 +1327,8 @@ pub fn setTimeout(self: *WorkerGlobalScope, handler: Timers.LegacyHandler, delay
     });
 }
 
-pub fn clearTimeout(self: *WorkerGlobalScope, id: u32) void {
-    self._timers.clear(id);
+pub fn clearTimeout(self: *WorkerGlobalScope, id: ?u32) void {
+    self._timers.clear(id orelse return);
 }
 
 pub fn setInterval(self: *WorkerGlobalScope, handler: Timers.LegacyHandler, delay_ms: ?u32, params: []JS.Value.Temp, exec: *JS.Execution) !u32 {
@@ -1340,8 +1340,8 @@ pub fn setInterval(self: *WorkerGlobalScope, handler: Timers.LegacyHandler, dela
     });
 }
 
-pub fn clearInterval(self: *WorkerGlobalScope, id: u32) void {
-    self._timers.clear(id);
+pub fn clearInterval(self: *WorkerGlobalScope, id: ?u32) void {
+    self._timers.clear(id orelse return);
 }
 
 pub const FunctionSetter = union(enum) {

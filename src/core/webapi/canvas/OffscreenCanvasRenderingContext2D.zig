@@ -15,6 +15,7 @@ const std = @import("std");
 
 const js = @import("../../js/js.zig");
 const color = @import("../../browser/color.zig");
+const DrawingState = @import("DrawingState.zig");
 const Frame = @import("../../browser/Frame.zig");
 
 const CanvasGradient = @import("CanvasGradient.zig");
@@ -33,6 +34,7 @@ _fill_style: color.RGBA = color.RGBA.Named.black,
 _font: []const u8 = "10px sans-serif",
 _line_dash: []const f64 = &.{},
 _line_dash_offset: f64 = 0.0,
+_state: DrawingState = .{},
 
 pub fn getFillStyle(self: *const OffscreenCanvasRenderingContext2D, frame: *Frame) ![]const u8 {
     var w = std.Io.Writer.Allocating.init(frame.call_arena);
@@ -103,7 +105,7 @@ pub fn scale(_: *OffscreenCanvasRenderingContext2D, _: f64, _: f64) void {}
 pub fn rotate(_: *OffscreenCanvasRenderingContext2D, _: f64) void {}
 pub fn translate(_: *OffscreenCanvasRenderingContext2D, _: f64, _: f64) void {}
 pub fn transform(_: *OffscreenCanvasRenderingContext2D, _: f64, _: f64, _: f64, _: f64, _: f64, _: f64) void {}
-pub fn setTransform(_: *OffscreenCanvasRenderingContext2D, _: f64, _: f64, _: f64, _: f64, _: f64, _: f64) void {}
+pub fn setTransform(_: *OffscreenCanvasRenderingContext2D, _: ?f64, _: ?f64, _: ?f64, _: ?f64, _: ?f64, _: ?f64) void {}
 pub fn resetTransform(_: *OffscreenCanvasRenderingContext2D) void {}
 pub fn setStrokeStyle(_: *OffscreenCanvasRenderingContext2D, _: []const u8) void {}
 pub fn getLineDash(self: *const OffscreenCanvasRenderingContext2D) []const f64 {
@@ -150,7 +152,7 @@ pub fn roundRect(
     _: f64,
     _: f64,
     _: f64,
-    _: f64,
+    _: ?js.Value,
 ) void {}
 pub fn fill(_: *OffscreenCanvasRenderingContext2D) void {}
 pub fn stroke(_: *OffscreenCanvasRenderingContext2D) void {}
@@ -206,17 +208,19 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
+    const State = DrawingState.Accessors(OffscreenCanvasRenderingContext2D);
+
     pub const font = bridge.accessor(OffscreenCanvasRenderingContext2D.getFont, OffscreenCanvasRenderingContext2D.setFont, .{});
-    pub const globalAlpha = bridge.property(1.0, .{ .template = false, .readonly = false });
-    pub const globalCompositeOperation = bridge.property("source-over", .{ .template = false, .readonly = false });
-    pub const strokeStyle = bridge.property("#000000", .{ .template = false, .readonly = false });
-    pub const lineWidth = bridge.property(1.0, .{ .template = false, .readonly = false });
-    pub const lineCap = bridge.property("butt", .{ .template = false, .readonly = false });
-    pub const lineJoin = bridge.property("miter", .{ .template = false, .readonly = false });
-    pub const miterLimit = bridge.property(10.0, .{ .template = false, .readonly = false });
+    pub const globalAlpha = bridge.accessor(State.getGlobalAlpha, State.setGlobalAlpha, .{});
+    pub const globalCompositeOperation = bridge.accessor(State.getGlobalCompositeOperation, State.setGlobalCompositeOperation, .{});
+    pub const strokeStyle = bridge.accessor(State.getStrokeStyle, State.setStrokeStyle, .{});
+    pub const lineWidth = bridge.accessor(State.getLineWidth, State.setLineWidth, .{});
+    pub const lineCap = bridge.accessor(State.getLineCap, State.setLineCap, .{});
+    pub const lineJoin = bridge.accessor(State.getLineJoin, State.setLineJoin, .{});
+    pub const miterLimit = bridge.accessor(State.getMiterLimit, State.setMiterLimit, .{});
     pub const lineDashOffset = bridge.accessor(OffscreenCanvasRenderingContext2D.getLineDashOffset, OffscreenCanvasRenderingContext2D.setLineDashOffset, .{});
-    pub const textAlign = bridge.property("start", .{ .template = false, .readonly = false });
-    pub const textBaseline = bridge.property("alphabetic", .{ .template = false, .readonly = false });
+    pub const textAlign = bridge.accessor(State.getTextAlign, State.setTextAlign, .{});
+    pub const textBaseline = bridge.accessor(State.getTextBaseline, State.setTextBaseline, .{});
 
     pub const fillStyle = bridge.accessor(OffscreenCanvasRenderingContext2D.getFillStyle, OffscreenCanvasRenderingContext2D.setFillStyle, .{});
     pub const createImageData = bridge.function(OffscreenCanvasRenderingContext2D.createImageData, .{ .dom_exception = true });
@@ -246,8 +250,8 @@ pub const JsApi = struct {
     pub const ellipse = bridge.function(OffscreenCanvasRenderingContext2D.ellipse, .{ .noop = true });
     pub const arcTo = bridge.function(OffscreenCanvasRenderingContext2D.arcTo, .{ .noop = true });
     pub const roundRect = bridge.function(OffscreenCanvasRenderingContext2D.roundRect, .{ .noop = true });
-    pub const shadowBlur = bridge.property(0.0, .{ .template = false, .readonly = false });
-    pub const shadowColor = bridge.property("rgba(0, 0, 0, 0)", .{ .template = false, .readonly = false });
+    pub const shadowBlur = bridge.accessor(State.getShadowBlur, State.setShadowBlur, .{});
+    pub const shadowColor = bridge.accessor(State.getShadowColor, State.setShadowColor, .{});
     pub const rect = bridge.function(OffscreenCanvasRenderingContext2D.rect, .{ .noop = true });
     pub const fill = bridge.function(OffscreenCanvasRenderingContext2D.fill, .{ .noop = true });
     pub const stroke = bridge.function(OffscreenCanvasRenderingContext2D.stroke, .{ .noop = true });

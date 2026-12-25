@@ -396,7 +396,7 @@ pub const JsApi = struct {
     pub const text = bridge.function(Blob.text, .{});
     pub const textStream = bridge.function(Blob.textStream, .{});
     pub const bytes = bridge.function(Blob.bytes, .{});
-    pub const slice = js.bridge.Function{ .static = false, .arity = 3, .func = IdlHost.method(Blob, generated.make_slice, nativeSlice) };
+    pub const slice = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(Blob, generated.make_slice, nativeSlice) };
     pub const size = js.bridge.Accessor{ .getter = IdlHost.getter(Blob, generated.make_size, nativeGetSize) };
     pub const @"type" = js.bridge.Accessor{ .getter = IdlHost.getter(Blob, generated.make_type, nativeGetType) };
     pub const stream = bridge.function(Blob.stream, .{});

@@ -502,9 +502,9 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
-    pub const constructor = js.bridge.Constructor{ .arity = 2, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
-    pub const canParse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(generated.make_canParse, nativeCanParse) };
-    pub const parse = js.bridge.Function{ .static = true, .arity = 2, .func = IdlHost.staticMethod(generated.make_parse, nativeParse) };
+    pub const constructor = js.bridge.Constructor{ .arity = 1, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
+    pub const canParse = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(generated.make_canParse, nativeCanParse) };
+    pub const parse = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(generated.make_parse, nativeParse) };
     pub const createObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(generated.make_createObjectURL, nativeCreateObjectURL) };
     pub const revokeObjectURL = js.bridge.Function{ .static = true, .arity = 1, .func = IdlHost.staticMethod(generated.make_revokeObjectURL, nativeRevokeObjectURL) };
     pub const toString = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(URL, generated.make_stringifier, nativeToString) };

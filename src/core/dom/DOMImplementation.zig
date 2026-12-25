@@ -99,8 +99,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
 
-    pub const createDocumentType = bridge.function(DOMImplementation.createDocumentType, .{ .dom_exception = true });
-    pub const createDocument = bridge.function(DOMImplementation.createDocument, .{});
+    pub const createDocumentType = bridge.function(DOMImplementation.createDocumentType, .{ .dom_exception = true, .length = 3 });
+    pub const createDocument = bridge.function(DOMImplementation.createDocument, .{ .length = 2 });
     pub const createHTMLDocument = bridge.function(DOMImplementation.createHTMLDocument, .{});
     pub const hasFeature = bridge.function(DOMImplementation.hasFeature, .{});
 };

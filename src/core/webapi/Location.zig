@@ -122,6 +122,46 @@ pub fn setHash(self: *const Location, hash: []const u8, frame: *Frame) !void {
     }, .{ .script = owner });
 }
 
+pub fn setProtocol(self: *const Location, value: []const u8, frame: *Frame) !void {
+    const owner = self.ownerFrame(frame);
+    const new_url = try U.setProtocol(owner.url, value, owner.call_arena);
+    if (std.mem.eql(u8, owner.url, new_url)) return;
+    return owner.scheduleNavigation(new_url, .{
+        .reason = .script,
+        .kind = .{ .push = null },
+    }, .{ .script = owner });
+}
+
+pub fn setHost(self: *const Location, value: []const u8, frame: *Frame) !void {
+    const owner = self.ownerFrame(frame);
+    const new_url = try U.setHost(owner.url, value, owner.call_arena);
+    if (std.mem.eql(u8, owner.url, new_url)) return;
+    return owner.scheduleNavigation(new_url, .{
+        .reason = .script,
+        .kind = .{ .push = null },
+    }, .{ .script = owner });
+}
+
+pub fn setHostname(self: *const Location, value: []const u8, frame: *Frame) !void {
+    const owner = self.ownerFrame(frame);
+    const new_url = try U.setHostname(owner.url, value, owner.call_arena);
+    if (std.mem.eql(u8, owner.url, new_url)) return;
+    return owner.scheduleNavigation(new_url, .{
+        .reason = .script,
+        .kind = .{ .push = null },
+    }, .{ .script = owner });
+}
+
+pub fn setPort(self: *const Location, value: []const u8, frame: *Frame) !void {
+    const owner = self.ownerFrame(frame);
+    const new_url = try U.setPort(owner.url, value, owner.call_arena);
+    if (std.mem.eql(u8, owner.url, new_url)) return;
+    return owner.scheduleNavigation(new_url, .{
+        .reason = .script,
+        .kind = .{ .push = null },
+    }, .{ .script = owner });
+}
+
 pub fn assign(self: *const Location, url: [:0]const u8, frame: *Frame) !void {
     const owner = self.ownerFrame(frame);
     return owner.scheduleNavigation(url, .{ .reason = .script, .kind = .{ .push = null } }, .{ .script = owner });
@@ -174,12 +214,12 @@ pub const JsApi = struct {
     pub const search = bridge.accessor(Location.getSearch, Location.setSearch, .{});
     pub const hash = bridge.accessor(Location.getHash, Location.setHash, .{});
     pub const pathname = bridge.accessor(Location.getPathname, Location.setPathname, .{});
-    pub const hostname = bridge.accessor(Location.getHostname, null, .{});
-    pub const host = bridge.accessor(Location.getHost, null, .{});
-    pub const port = bridge.accessor(Location.getPort, null, .{});
+    pub const hostname = bridge.accessor(Location.getHostname, Location.setHostname, .{});
+    pub const host = bridge.accessor(Location.getHost, Location.setHost, .{});
+    pub const port = bridge.accessor(Location.getPort, Location.setPort, .{});
     pub const origin = bridge.accessor(Location.getOrigin, null, .{});
     pub const ancestorOrigins = bridge.accessor(Location.getAncestorOrigins, null, .{});
-    pub const protocol = bridge.accessor(Location.getProtocol, null, .{});
+    pub const protocol = bridge.accessor(Location.getProtocol, Location.setProtocol, .{});
     pub const assign = bridge.function(Location.assign, .{});
     pub const replace = bridge.function(Location.replace, .{});
     pub const reload = bridge.function(Location.reload, .{});

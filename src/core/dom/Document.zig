@@ -1557,7 +1557,7 @@ pub const JsApi = struct {
     pub const createEvent = bridge.function(Document.createEvent, .{ .dom_exception = true });
     pub const createTreeWalker = bridge.function(Document.createTreeWalker, .{});
     pub const createNodeIterator = bridge.function(Document.createNodeIterator, .{});
-    pub const evaluate = bridge.function(Document.evaluate, .{ .dom_exception = true });
+    pub const evaluate = bridge.function(Document.evaluate, .{ .dom_exception = true, .length = 2 });
     pub const createExpression = bridge.function(Document.createExpression, .{ .dom_exception = true });
     pub const createNSResolver = bridge.function(Document.createNSResolver, .{});
     pub const getElementById = bridge.function(_getElementById, .{ .length = 1 });
@@ -1586,8 +1586,8 @@ pub const JsApi = struct {
     pub const moveBefore = bridge.function(Document.moveBefore, .{ .length = 2, .dom_exception = true });
     pub const elementFromPoint = bridge.function(Document.elementFromPoint, .{});
     pub const elementsFromPoint = bridge.function(Document.elementsFromPoint, .{});
-    pub const write = bridge.function(Document.write, .{ .dom_exception = true });
-    pub const writeln = bridge.function(Document.writeln, .{ .dom_exception = true });
+    pub const write = bridge.function(Document.write, .{ .dom_exception = true, .length = 0 });
+    pub const writeln = bridge.function(Document.writeln, .{ .dom_exception = true, .length = 0 });
     pub const open = bridge.function(Document.open, .{ .dom_exception = true });
     pub const close = bridge.function(Document.close, .{ .dom_exception = true });
     pub const doctype = bridge.accessor(Document.getDocType, null, .{});

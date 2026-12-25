@@ -184,11 +184,13 @@ pub const Constructor = struct {
         // js.Function) as its first parameter. Used by HTMLElement to support
         // direct instantiation of custom elements via `new MyElement()`.
         new_target: bool = false,
+        /// Override WebIDL "length" when the Zig signature does not express it.
+        length: ?usize = null,
     };
 
     fn init(comptime T: type, comptime func: anytype, comptime opts: Opts) Constructor {
         return .{
-            .arity = comptime Function.getArity(@TypeOf(func), if (opts.new_target) 1 else 0),
+            .arity = opts.length orelse comptime Function.getArity(@TypeOf(func), if (opts.new_target) 1 else 0),
             .func = struct {
                 fn wrap(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
                     const v8_isolate = v8.v8__FunctionCallbackInfo__GetIsolate(handle).?;

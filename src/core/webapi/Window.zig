@@ -16,6 +16,7 @@ const std = @import("std");
 const builtin = @import("builtin");
 
 const js = @import("../js/js.zig");
+const v8 = js.v8;
 const Frame = @import("../browser/Frame.zig");
 const EventManagerBase = @import("../browser/EventManagerBase.zig");
 const Console = @import("Console.zig");
@@ -565,12 +566,12 @@ pub fn queueMicrotask(_: *Window, cb: js.Function, frame: *Frame) void {
     frame.js.queueMicrotaskFunc(cb);
 }
 
-pub fn clearTimeout(self: *Window, id: u32) void {
-    self._timers.clear(id);
+pub fn clearTimeout(self: *Window, id: ?u32) void {
+    self._timers.clear(id orelse return);
 }
 
-pub fn clearInterval(self: *Window, id: u32) void {
-    self._timers.clear(id);
+pub fn clearInterval(self: *Window, id: ?u32) void {
+    self._timers.clear(id orelse return);
 }
 
 pub fn clearImmediate(self: *Window, id: u32) void {
@@ -1044,7 +1045,8 @@ const ScrollToOpts = union(enum) {
         behavior: []const u8 = "",
     };
 };
-pub fn scrollTo(self: *Window, opts: ScrollToOpts, y: ?i32, frame: *Frame) !void {
+pub fn scrollTo(self: *Window, opts_: ?ScrollToOpts, y: ?i32, frame: *Frame) !void {
+    const opts = opts_ orelse return;
     switch (opts) {
         .x => |x| {
             self._scroll_pos.x = @intCast(@max(x, 0));
@@ -1115,7 +1117,8 @@ pub fn scrollTo(self: *Window, opts: ScrollToOpts, y: ?i32, frame: *Frame) !void
     );
 }
 
-pub fn scrollBy(self: *Window, opts: ScrollToOpts, y: ?i32, frame: *Frame) !void {
+pub fn scrollBy(self: *Window, opts_: ?ScrollToOpts, y: ?i32, frame: *Frame) !void {
+    const opts = opts_ orelse return;
     // The scroll is relative to the current position. So compute to new
     // absolute position.
     var absx: i32 = undefined;
@@ -1324,22 +1327,35 @@ pub const JsApi = struct {
     pub const document = bridge.accessor(Window.getDocument, null, .{ .cache = .{ .internal = 1 }, .deletable = false });
     pub const console = bridge.accessor(Window.getConsole, null, .{ .cache = .{ .internal = 2 } });
 
+    /// WebIDL [Replaceable]: assignment shadows the attribute with an own data
+    /// property. `opener` behaves the same way for script.
+    fn Replaceable(comptime property: []const u8) type {
+        return struct {
+            fn set(_: *Window, value: js.Value, frame: *Frame) void {
+                const local = frame.js.local.?;
+                const global = js.Object{ .local = local, .handle = v8.v8__Context__Global(local.handle).? };
+                // Define rather than Set, which would re-enter this setter.
+                _ = global.defineOwnProperty(property, value, v8.None);
+            }
+        };
+    }
+
     pub const top = bridge.accessor(Window.getTop, null, .{});
-    pub const self = bridge.accessor(Window.getWindow, null, .{});
+    pub const self = bridge.accessor(Window.getWindow, Replaceable("self").set, .{});
     pub const window = bridge.accessor(Window.getWindow, null, .{});
-    pub const parent = bridge.accessor(Window.getParent, null, .{});
+    pub const parent = bridge.accessor(Window.getParent, Replaceable("parent").set, .{});
     pub const navigator = bridge.accessor(Window.getNavigator, null, .{});
-    pub const screen = bridge.accessor(Window.getScreen, null, .{});
-    pub const visualViewport = bridge.accessor(Window.getVisualViewport, null, .{});
-    pub const performance = bridge.accessor(Window.getPerformance, null, .{});
+    pub const screen = bridge.accessor(Window.getScreen, Replaceable("screen").set, .{});
+    pub const visualViewport = bridge.accessor(Window.getVisualViewport, Replaceable("visualViewport").set, .{});
+    pub const performance = bridge.accessor(Window.getPerformance, Replaceable("performance").set, .{});
     pub const localStorage = bridge.accessor(Window.getLocalStorage, null, .{});
     pub const sessionStorage = bridge.accessor(Window.getSessionStorage, null, .{});
-    pub const origin = bridge.accessor(Window.getOrigin, null, .{});
+    pub const origin = bridge.accessor(Window.getOrigin, Replaceable("origin").set, .{});
     pub const location = bridge.accessor(Window.getLocation, Window.setLocation, .{ .deletable = false });
     pub const chrome = bridge.accessor(Window.getChrome, null, .{ .null_as_undefined = true });
-    pub const external = bridge.accessor(Window.getExternal, null, .{});
+    pub const external = bridge.accessor(Window.getExternal, Replaceable("external").set, .{});
     pub const history = bridge.accessor(Window.getHistory, null, .{});
-    pub const navigation = bridge.accessor(Window.getNavigation, null, .{});
+    pub const navigation = bridge.accessor(Window.getNavigation, Replaceable("navigation").set, .{});
     pub const crypto = bridge.accessor(Window.getCrypto, null, .{});
     pub const CSS = bridge.accessor(Window.getCSS, null, .{});
     pub const customElements = bridge.accessor(Window.getCustomElements, null, .{});
@@ -1348,7 +1364,7 @@ pub const JsApi = struct {
     pub const speechSynthesis = bridge.accessor(Window.getSpeechSynthesis, null, .{});
     pub const trustedTypes = bridge.accessor(Window.getTrustedTypes, null, .{});
     pub const cookieStore = bridge.accessor(Window.getCookieStore, null, .{});
-    pub const scheduler = bridge.accessor(Window.getTaskScheduler, null, .{});
+    pub const scheduler = bridge.accessor(Window.getTaskScheduler, Replaceable("scheduler").set, .{});
     pub const onload = bridge.accessor(Window.getOnLoad, Window.setOnLoad, .{});
     pub const onpageshow = bridge.accessor(Window.getOnPageShow, Window.setOnPageShow, .{});
     pub const onpopstate = bridge.accessor(Window.getOnPopState, Window.setOnPopState, .{});
@@ -1363,7 +1379,7 @@ pub const JsApi = struct {
     // consistency with maxTouchPoints === 0.
     pub const onrejectionhandled = bridge.accessor(Window.getOnRejectionHandled, Window.setOnRejectionHandled, .{});
     pub const onunhandledrejection = bridge.accessor(Window.getOnUnhandledRejection, Window.setOnUnhandledRejection, .{});
-    pub const event = bridge.accessor(Window.getEvent, null, .{ .null_as_undefined = true });
+    pub const event = bridge.accessor(Window.getEvent, Replaceable("event").set, .{ .null_as_undefined = true });
     pub const fetch = bridge.function(Window.fetch, .{});
     pub const __kokoProbeEmit = bridge.function(Window.__kokoProbeEmit, .{});
     pub const queueMicrotask = bridge.function(Window.queueMicrotask, .{});
@@ -1388,13 +1404,13 @@ pub const JsApi = struct {
     pub const __kokoStyleEngine = bridge.accessor(Window.getKokoStyleEngine, null, .{});
     pub const getSelection = bridge.function(Window.getSelection, .{});
 
-    pub const frames = bridge.accessor(Window.getWindow, null, .{});
+    pub const frames = bridge.accessor(Window.getWindow, Replaceable("frames").set, .{});
     pub const index = bridge.indexed(Window.getFrame, null, .{ .null_as_undefined = true });
-    pub const length = bridge.accessor(Window.getFramesLength, null, .{});
-    pub const scrollX = bridge.accessor(Window.getScrollX, null, .{});
-    pub const scrollY = bridge.accessor(Window.getScrollY, null, .{});
-    pub const pageXOffset = bridge.accessor(Window.getScrollX, null, .{});
-    pub const pageYOffset = bridge.accessor(Window.getScrollY, null, .{});
+    pub const length = bridge.accessor(Window.getFramesLength, Replaceable("length").set, .{});
+    pub const scrollX = bridge.accessor(Window.getScrollX, Replaceable("scrollX").set, .{});
+    pub const scrollY = bridge.accessor(Window.getScrollY, Replaceable("scrollY").set, .{});
+    pub const pageXOffset = bridge.accessor(Window.getScrollX, Replaceable("pageXOffset").set, .{});
+    pub const pageYOffset = bridge.accessor(Window.getScrollY, Replaceable("pageYOffset").set, .{});
     pub const scrollTo = bridge.function(Window.scrollTo, .{});
     pub const scroll = bridge.function(Window.scrollTo, .{});
     pub const scrollBy = bridge.function(Window.scrollBy, .{});
@@ -1422,13 +1438,13 @@ pub const JsApi = struct {
         return frame.devicePixelRatio();
     }
 
-    pub const innerWidth = bridge.accessor(getInnerWidth, null, .{});
-    pub const innerHeight = bridge.accessor(getInnerHeight, null, .{});
-    pub const outerWidth = bridge.accessor(getOuterWidth, null, .{});
-    pub const outerHeight = bridge.accessor(getOuterHeight, null, .{});
-    pub const devicePixelRatio = bridge.accessor(getDevicePixelRatio, null, .{});
+    pub const innerWidth = bridge.accessor(getInnerWidth, Replaceable("innerWidth").set, .{});
+    pub const innerHeight = bridge.accessor(getInnerHeight, Replaceable("innerHeight").set, .{});
+    pub const outerWidth = bridge.accessor(getOuterWidth, Replaceable("outerWidth").set, .{});
+    pub const outerHeight = bridge.accessor(getOuterHeight, Replaceable("outerHeight").set, .{});
+    pub const devicePixelRatio = bridge.accessor(getDevicePixelRatio, Replaceable("devicePixelRatio").set, .{});
 
-    pub const opener = bridge.accessor(Window.getOpener, null, .{});
+    pub const opener = bridge.accessor(Window.getOpener, Replaceable("opener").set, .{});
     pub const closed = bridge.accessor(Window.getClosed, null, .{});
     pub const name = bridge.accessor(Window.getName, Window.setName, .{});
     pub const open = bridge.function(Window.open, .{});
@@ -1533,4 +1549,7 @@ test "WebApi: Window.onerror" {
 
 test "WebApi: fingerprint surface invariants" {
     try testing.htmlRunner("fingerprint_surface.html", .{});
+}
+test "WebApi: WebIDL signatures" {
+    try testing.htmlRunner("webidl_signatures.html", .{});
 }

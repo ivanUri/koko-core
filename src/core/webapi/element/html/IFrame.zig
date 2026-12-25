@@ -13,6 +13,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
+const String = @import("../../../../support/string.zig").String;
 const Frame = @import("../../../browser/Frame.zig");
 const Window = @import("../../Window.zig");
 const Document = @import("../../../dom/Document.zig");
@@ -232,7 +233,10 @@ pub const JsApi = struct {
     pub const name = bridge.accessor(IFrame.getName, IFrame.setName, .{});
     pub const contentWindow = bridge.accessor(IFrame.getContentWindow, null, .{});
     pub const contentDocument = bridge.accessor(IFrame.getContentDocument, null, .{ .null_as_undefined = false });
-    pub const sandbox = bridge.accessor(IFrame.getSandboxList, null, .{});
+    pub const sandbox = bridge.accessor(IFrame.getSandboxList, setSandbox, .{});
+    fn setSandbox(self: *IFrame, value: String, frame: *Frame) !void {
+        try (try self.getSandboxList(frame)).setValue(value, frame);
+    }
 };
 
 pub const Build = struct {

@@ -566,7 +566,11 @@ function inferArity(target, functionDefs, options, staticMember) {
   const definitions = functionDefs.get(match[1]);
   if (!definitions?.length) return { value: null, source: "unknown" };
   const params = definitions[definitions.length - 1].entries;
-  const start = staticMember ? 0 : 1;
+  // bridge skips a leading receiver placeholder on static functions, and the
+  // new.target parameter of a constructor declared with `new_target`.
+  const first = params[0] ? definitions[definitions.length - 1].tokens.slice(params[0].start, params[0].end + 1).map((token) => token.value).join(" ") : "";
+  const receiver = /^(?:self|_) : \* (?:const )?(?!(?:Frame|Page|Execution|Session)\b)[A-Z]\w*$/.test(first);
+  const start = staticMember ? (receiver || options.new_target === true ? 1 : 0) : 1;
   let count = 0;
   for (const range of params.slice(start)) {
     const sourceTokens = definitions[0].tokens.slice(range.start, range.end + 1);

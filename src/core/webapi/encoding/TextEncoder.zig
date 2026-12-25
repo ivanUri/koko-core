@@ -99,7 +99,7 @@ pub const JsApi = struct {
     };
 
     pub const constructor = js.bridge.Constructor{ .arity = 0, .func = IdlHost.constructor(generated.make_init, nativeConstruct) };
-    pub const encode = js.bridge.Function{ .static = false, .arity = 1, .func = IdlHost.method(TextEncoder, generated.make_encode, nativeEncode) };
+    pub const encode = js.bridge.Function{ .static = false, .arity = 0, .func = IdlHost.method(TextEncoder, generated.make_encode, nativeEncode) };
     pub const encodeInto = js.bridge.Function{ .static = false, .arity = 2, .func = IdlHost.method(TextEncoder, generated.make_encodeInto, nativeEncodeInto) };
     pub const encoding = js.bridge.Accessor{ .getter = IdlHost.getter(TextEncoder, generated.make_encoding, nativeGetEncoding) };
 };

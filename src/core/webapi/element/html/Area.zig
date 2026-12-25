@@ -15,6 +15,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
+const String = @import("../../../../support/string.zig").String;
 const Frame = @import("../../../browser/Frame.zig");
 
 const URL = @import("../../../browser/URL.zig");
@@ -222,7 +223,11 @@ pub const JsApi = struct {
     pub const search = bridge.accessor(Area.getSearch, Area.setSearch, .{});
     pub const hash = bridge.accessor(Area.getHash, Area.setHash, .{});
     pub const rel = bridge.accessor(Area.getRel, Area.setRel, .{});
-    pub const relList = bridge.accessor(_getRelList, null, .{ .null_as_undefined = true });
+    pub const relList = bridge.accessor(_getRelList, _setRelList, .{ .null_as_undefined = true });
+    fn _setRelList(self: *Area, value: String, frame: *Frame) !void {
+        const list = try _getRelList(self, frame) orelse return;
+        try list.setValue(value, frame);
+    }
     pub const toString = bridge.function(Area.getHref, .{});
 
     fn _getRelList(self: *Area, frame: *Frame) !?*@import("../../collections.zig").DOMTokenList {

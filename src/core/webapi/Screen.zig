@@ -104,7 +104,7 @@ pub const Orientation = struct {
             pub var class_id: bridge.ClassId = undefined;
         };
 
-        pub const angle = bridge.property(0, .{ .template = false });
-        pub const @"type" = bridge.property("landscape-primary", .{ .template = false });
+        pub const angle = bridge.attribute(0, .{});
+        pub const @"type" = bridge.attribute("landscape-primary", .{});
     };
 };

@@ -313,8 +313,8 @@ pub const IdentityProvider = struct {
             pub const empty_with_no_proto = true;
         };
         pub const close = bridge.function(IdentityProvider.close, .{ .static = true });
-        pub const getUserInfo = bridge.function(IdentityProvider.getUserInfo, .{ .static = true });
-        pub const resolve = bridge.function(IdentityProvider.resolve, .{ .static = true });
+        pub const getUserInfo = bridge.function(IdentityProvider.getUserInfo, .{ .static = true, .length = 1 });
+        pub const resolve = bridge.function(IdentityProvider.resolve, .{ .static = true, .length = 1 });
     };
 };
 
@@ -334,6 +334,6 @@ pub const NavigatorLogin = struct {
             pub var class_id: bridge.ClassId = undefined;
             pub const empty_with_no_proto = true;
         };
-        pub const setStatus = bridge.function(NavigatorLogin.setStatus, .{});
+        pub const setStatus = bridge.function(NavigatorLogin.setStatus, .{ .length = 1 });
     };
 };

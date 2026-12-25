@@ -69,7 +69,12 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const name = bridge.accessor(CSSCounterStyleRule.getName, null, .{});
+    pub const name = bridge.accessor(CSSCounterStyleRule.getName, setName, .{});
+    fn setName(self: *CSSCounterStyleRule, value: []const u8, frame: *Frame) !void {
+        // CSSOM ignores names that are not a valid counter style name.
+        if (value.len == 0 or std.ascii.eqlIgnoreCase(value, "none")) return;
+        self._name = try frame.dupeString(value);
+    }
     pub const style = bridge.accessor(CSSCounterStyleRule.getStyle, CSSCounterStyleRule.setStyle, .{});
     pub const cssText = bridge.accessor(CSSCounterStyleRule.getCssText, null, .{});
 };

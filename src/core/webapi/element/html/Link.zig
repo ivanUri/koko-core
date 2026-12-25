@@ -616,8 +616,16 @@ pub const JsApi = struct {
     pub const sheet = bridge.accessor(Link.getSheet, null, .{ .null_as_undefined = true });
     pub const disabled = bridge.accessor(Link.getDisabled, Link.setDisabled, .{});
     pub const crossOrigin = bridge.accessor(Link.getCrossOrigin, Link.setCrossOrigin, .{});
-    pub const relList = bridge.accessor(_getRelList, null, .{ .null_as_undefined = true });
-    pub const sizes = bridge.accessor(_getSizesList, null, .{ .null_as_undefined = true });
+    pub const relList = bridge.accessor(_getRelList, _setRelList, .{ .null_as_undefined = true });
+    fn _setRelList(self: *Link, value: String, frame: *Frame) !void {
+        const list = try _getRelList(self, frame) orelse return;
+        try list.setValue(value, frame);
+    }
+    pub const sizes = bridge.accessor(_getSizesList, _setSizes, .{ .null_as_undefined = true });
+    fn _setSizes(self: *Link, value: String, frame: *Frame) !void {
+        const list = try _getSizesList(self, frame) orelse return;
+        try list.setValue(value, frame);
+    }
 
     fn _getRelList(self: *Link, frame: *Frame) !?*@import("../../collections.zig").DOMTokenList {
         const element = self.asElement();

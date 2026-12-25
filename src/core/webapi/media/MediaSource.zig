@@ -114,7 +114,12 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(MediaSource.init, .{});
     pub const readyState = bridge.accessor(MediaSource.getReadyState, null, .{});
-    pub const duration = bridge.accessor(MediaSource.getDuration, null, .{});
+    pub const duration = bridge.accessor(MediaSource.getDuration, setDuration, .{ .dom_exception = true });
+    fn setDuration(self: *MediaSource, value: f64) !void {
+        if (!(value >= 0)) return error.TypeError;
+        if (self._ready_state != 1) return error.InvalidStateError;
+        self._duration = value;
+    }
     pub const sourceBuffers = bridge.accessor(MediaSource.getSourceBuffers, null, .{});
     pub const activeSourceBuffers = bridge.accessor(MediaSource.getActiveSourceBuffers, null, .{});
     pub const addSourceBuffer = bridge.function(MediaSource.addSourceBuffer, .{});

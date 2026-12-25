@@ -325,6 +325,21 @@ const AnalyserNode = struct {
         return self._fft_size / 2;
     }
 
+    pub fn setMinDecibels(self: *AnalyserNode, value: f64) !void {
+        if (!(value < self._max_decibels)) return error.IndexSizeError;
+        self._min_decibels = value;
+    }
+
+    pub fn setMaxDecibels(self: *AnalyserNode, value: f64) !void {
+        if (!(value > self._min_decibels)) return error.IndexSizeError;
+        self._max_decibels = value;
+    }
+
+    pub fn setSmoothingTimeConstant(self: *AnalyserNode, value: f64) !void {
+        if (!(value >= 0 and value <= 1)) return error.IndexSizeError;
+        self._smoothing_time_constant = value;
+    }
+
     pub fn getMinDecibels(self: *const AnalyserNode) f64 {
         return self._min_decibels;
     }
@@ -423,9 +438,9 @@ const AnalyserNode = struct {
         pub const numberOfOutputs = bridge.accessor(AnalyserNode.getNumberOfOutputs, null, .{});
         pub const fftSize = bridge.accessor(AnalyserNode.getFftSize, AnalyserNode.setFftSize, .{});
         pub const frequencyBinCount = bridge.accessor(AnalyserNode.getFrequencyBinCount, null, .{});
-        pub const minDecibels = bridge.accessor(AnalyserNode.getMinDecibels, null, .{});
-        pub const maxDecibels = bridge.accessor(AnalyserNode.getMaxDecibels, null, .{});
-        pub const smoothingTimeConstant = bridge.accessor(AnalyserNode.getSmoothingTimeConstant, null, .{});
+        pub const minDecibels = bridge.accessor(AnalyserNode.getMinDecibels, AnalyserNode.setMinDecibels, .{ .dom_exception = true });
+        pub const maxDecibels = bridge.accessor(AnalyserNode.getMaxDecibels, AnalyserNode.setMaxDecibels, .{ .dom_exception = true });
+        pub const smoothingTimeConstant = bridge.accessor(AnalyserNode.getSmoothingTimeConstant, AnalyserNode.setSmoothingTimeConstant, .{ .dom_exception = true });
         pub const context = bridge.accessor(struct {
             fn get(self: *AnalyserNode) ?*AudioContext {
                 return self._node._state.owner;

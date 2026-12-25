@@ -1,4 +1,5 @@
 const js = @import("../../../js/js.zig");
+const String = @import("../../../../support/string.zig").String;
 const Frame = @import("../../../browser/Frame.zig");
 const Node = @import("../../../dom/Node.zig");
 const Element = @import("../../../dom/Element.zig");
@@ -33,5 +34,8 @@ pub const JsApi = struct {
     };
 
     pub const labels = bridge.accessor(Output.getLabels, null, .{});
-    pub const htmlFor = bridge.accessor(Output.getHtmlForList, null, .{});
+    pub const htmlFor = bridge.accessor(Output.getHtmlForList, setHtmlFor, .{});
+    fn setHtmlFor(self: *Output, value: String, frame: *Frame) !void {
+        try (try self.getHtmlForList(frame)).setValue(value, frame);
+    }
 };

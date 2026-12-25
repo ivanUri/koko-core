@@ -3662,7 +3662,7 @@ pub const JsApi = struct {
     pub const querySelectorAll = bridge.function(Element.querySelectorAll, .{ .dom_exception = true });
     pub const closest = bridge.function(Element.closest, .{ .dom_exception = true });
     pub const getAnimations = bridge.function(Element.getAnimations, .{});
-    pub const animate = bridge.function(Element.animate, .{});
+    pub const animate = bridge.function(Element.animate, .{ .length = 1 });
     pub const checkVisibility = bridge.function(Element.checkVisibility, .{});
     pub const clientWidth = bridge.accessor(Element.getClientWidth, null, .{});
     pub const clientHeight = bridge.accessor(Element.getClientHeight, null, .{});

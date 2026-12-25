@@ -186,7 +186,11 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const style = bridge.accessor(Svg.getStyle, null, .{});
+    pub const style = bridge.accessor(Svg.getStyle, setStyle, .{});
+    fn setStyle(self: *Svg, text: []const u8, frame: *Frame) !void {
+        const style_props = try self.getStyle(frame);
+        try style_props.asCSSStyleDeclaration().setCssText(text, frame);
+    }
     pub const getBBox = bridge.function(Svg.getBBox, .{});
     pub const getComputedTextLength = bridge.function(Svg.getComputedTextLength, .{});
     pub const getSubStringLength = bridge.function(Svg.getSubStringLength, .{});

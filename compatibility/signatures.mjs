@@ -73,7 +73,8 @@ export function compareSignatures(expected, actual, { isAmbiguous = () => false 
           report("static", !!overloads[0].static, !!binding.static);
           continue;
         }
-        const length = Math.min(...overloads.map(requiredArguments));
+        const sameStatic = member.kind === "operation" ? overloads.filter((m) => !!m.static === !!binding.static) : overloads;
+        const length = Math.min(...sameStatic.map(requiredArguments));
         if (binding.arity?.value == null) { skip("length is not readable from the source"); continue; }
         if (binding.arity.source === "zig-signature" && isAmbiguous(member)) { skip("several functions in the file share the name"); continue; }
         checked++;

@@ -330,13 +330,13 @@ pub const MediaDevices = struct {
         return local.resolvePromise(arr);
     }
 
-    pub fn getUserMedia(self: *const MediaDevices, _: js.Value, frame: *Frame) !js.Promise {
+    pub fn getUserMedia(self: *const MediaDevices, _: ?js.Value, frame: *Frame) !js.Promise {
         _ = self;
         const local = frame.js.local orelse return error.NotHandled;
         return local.rejectPromise(.{ .dom_exception = .{ .err = error.SecurityError } });
     }
 
-    pub fn getDisplayMedia(self: *const MediaDevices, _: js.Value, frame: *Frame) !js.Promise {
+    pub fn getDisplayMedia(self: *const MediaDevices, _: ?js.Value, frame: *Frame) !js.Promise {
         _ = self;
         const local = frame.js.local orelse return error.NotHandled;
         return local.rejectPromise(.{ .dom_exception = .{ .err = error.SecurityError } });
@@ -421,7 +421,7 @@ pub const CredentialsContainer = struct {
         };
         pub const get = bridge.function(CredentialsContainer.get, .{});
         pub const create = bridge.function(CredentialsContainer.create, .{});
-        pub const store = bridge.function(CredentialsContainer.store, .{});
+        pub const store = bridge.function(CredentialsContainer.store, .{ .length = 1 });
         pub const preventSilentAccess = bridge.function(CredentialsContainer.preventSilentAccess, .{});
     };
 };
@@ -488,7 +488,7 @@ pub const ContactsManager = struct {
             // Chrome macOS: navigator.contacts exists but ContactsManager is not on window.
             pub const skip_global = true;
         };
-        pub const select = bridge.function(ContactsManager.select, .{ .dom_exception = true });
+        pub const select = bridge.function(ContactsManager.select, .{ .dom_exception = true, .length = 1 });
     };
 };
 
@@ -503,12 +503,6 @@ pub const ServiceWorkerContainer = struct {
     pub fn addEventListener(_: *ServiceWorkerContainer, _: []const u8, _: js.Value) void {}
 
     pub fn removeEventListener(_: *ServiceWorkerContainer, _: []const u8, _: js.Value) void {}
-
-    pub fn getController(self: *const ServiceWorkerContainer, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        return local.resolvePromise(js.Undefined{});
-    }
 
     pub fn getReady(self: *const ServiceWorkerContainer, frame: *Frame) !js.Promise {
         _ = self;
@@ -543,7 +537,7 @@ pub const ServiceWorkerContainer = struct {
             pub var class_id: bridge.ClassId = undefined;
             pub const empty_with_no_proto = true;
         };
-        pub const controller = bridge.function(ServiceWorkerContainer.getController, .{});
+        pub const controller = bridge.attribute(null, .{});
         pub const ready = bridge.accessor(ServiceWorkerContainer.getReady, null, .{});
         pub const getRegistration = bridge.function(ServiceWorkerContainer.getRegistration, .{});
         pub const getRegistrations = bridge.function(ServiceWorkerContainer.getRegistrations, .{});
@@ -591,7 +585,7 @@ pub const ServiceWorker = struct {
 pub const PushManager = struct {
     _pad: bool = false,
 
-    pub fn subscribe(self: *const PushManager, _: js.Value, frame: *Frame) !js.Promise {
+    pub fn subscribe(self: *const PushManager, _: ?js.Value, frame: *Frame) !js.Promise {
         _ = self;
         const local = frame.js.local orelse return error.NotHandled;
         return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });

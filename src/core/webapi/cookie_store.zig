@@ -55,10 +55,10 @@ pub const CookieStore = struct {
     }
 
     /// cookieStore.get(name) or cookieStore.get({ name })
-    pub fn get(self: *const CookieStore, name_or_opts: js.Value, frame: *Frame) !js.Promise {
+    pub fn get(self: *const CookieStore, name_or_opts: ?js.Value, frame: *Frame) !js.Promise {
         _ = self;
         const local = frame.js.local orelse return error.NotHandled;
-        const name = try resolveNameArg(name_or_opts, local) orelse {
+        const name = (if (name_or_opts) |value| try resolveNameArg(value, local) else null) orelse {
             return local.resolvePromise(null);
         };
 

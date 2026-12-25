@@ -241,8 +241,16 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const enqueue = bridge.function(ReadableStreamDefaultController.enqueueValue, .{});
+    pub const enqueue = bridge.function(enqueueArgument, .{});
+    fn enqueueArgument(self: *ReadableStreamDefaultController, value: ?js.Value, exec: *js.Execution) !void {
+        const local = exec.context.local.?;
+        return self.enqueueValue(value orelse js.Value{ .local = local, .handle = local.isolate.initUndefined() });
+    }
     pub const close = bridge.function(ReadableStreamDefaultController.close, .{});
-    pub const @"error" = bridge.function(ReadableStreamDefaultController.doErrorValue, .{});
+    pub const @"error" = bridge.function(errorArgument, .{});
+    fn errorArgument(self: *ReadableStreamDefaultController, value: ?js.Value, exec: *js.Execution) !void {
+        const local = exec.context.local.?;
+        return self.doErrorValue(value orelse js.Value{ .local = local, .handle = local.isolate.initUndefined() });
+    }
     pub const desiredSize = bridge.accessor(ReadableStreamDefaultController.getDesiredSize, null, .{});
 };

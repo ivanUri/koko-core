@@ -114,8 +114,8 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(ImageData.init, .{ .dom_exception = true });
 
-    pub const colorSpace = bridge.property("srgb", .{ .template = false, .readonly = true });
-    pub const pixelFormat = bridge.property("rgba-unorm8", .{ .template = false, .readonly = true });
+    pub const colorSpace = bridge.attribute("srgb", .{});
+    pub const pixelFormat = bridge.attribute("rgba-unorm8", .{});
 
     pub const data = bridge.accessor(ImageData.getData, null, .{});
     pub const width = bridge.accessor(ImageData.getWidth, null, .{});

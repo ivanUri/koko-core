@@ -122,7 +122,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(File.init, .{});
+    pub const constructor = bridge.constructor(File.init, .{ .length = 2 });
     pub const name = js.bridge.Accessor{ .getter = IdlHost.getter(File, generated.make_name, nativeGetName) };
     pub const lastModified = js.bridge.Accessor{ .getter = IdlHost.getter(File, generated.make_lastModified, nativeGetLastModified) };
     pub const webkitRelativePath = js.bridge.Accessor{ .getter = IdlHost.getter(File, generated.make_webkitRelativePath, nativeGetWebkitRelativePath) };

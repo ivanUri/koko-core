@@ -42,10 +42,11 @@ pub fn registerTypes() []const type {
 
 pub fn constructor(
     url: []const u8,
-    name: []const u8,
+    name_: ?[]const u8,
     options: ?SharedWorkerOptions,
     frame: *Frame,
 ) !*SharedWorker {
+    const name = name_ orelse "";
     const exec = &frame.js.execution;
     const session = frame._session;
 

@@ -14,12 +14,12 @@ _y: f64,
 _width: f64,
 _height: f64,
 
-pub fn init(x: f64, y: f64, width: f64, height: f64, frame: *Frame) !*DOMRectReadOnly {
+pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, frame: *Frame) !*DOMRectReadOnly {
     return frame._factory.create(DOMRectReadOnly{
-        ._x = x,
-        ._y = y,
-        ._width = width,
-        ._height = height,
+        ._x = x orelse 0,
+        ._y = y orelse 0,
+        ._width = width orelse 0,
+        ._height = height orelse 0,
     });
 }
 

@@ -1494,7 +1494,11 @@ pub const JsApi = struct {
     pub const accessKey = bridge.accessor(HtmlElement.getAccessKey, HtmlElement.setAccessKey, .{});
     pub const accessKeyLabel = bridge.accessor(HtmlElement.getAccessKeyLabel, null, .{ .null_as_undefined = true });
 
-    pub const style = bridge.accessor(HtmlElement.getStyle, null, .{});
+    pub const style = bridge.accessor(HtmlElement.getStyle, setStyle, .{});
+    fn setStyle(self: *HtmlElement, text: []const u8, frame: *Frame) !void {
+        const style_props = try self.getStyle(frame);
+        try style_props.asCSSStyleDeclaration().setCssText(text, frame);
+    }
     pub const dataset = bridge.accessor(HtmlElement.getDataset, null, .{});
     pub const offsetTop = bridge.accessor(HtmlElement.getOffsetTop, null, .{});
     pub const offsetLeft = bridge.accessor(HtmlElement.getOffsetLeft, null, .{});

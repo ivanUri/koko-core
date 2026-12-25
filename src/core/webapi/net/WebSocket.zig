@@ -742,7 +742,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(WebSocket.init, .{ .dom_exception = true });
+    pub const constructor = bridge.constructor(WebSocket.init, .{ .dom_exception = true, .length = 1 });
 
     pub const CONNECTING = bridge.property(@backingInt(ReadyState.connecting), .{ .template = true });
     pub const OPEN = bridge.property(@backingInt(ReadyState.open), .{ .template = true });
@@ -755,7 +755,7 @@ pub const JsApi = struct {
     pub const binaryType = bridge.accessor(WebSocket.getBinaryType, WebSocket.setBinaryType, .{});
 
     pub const protocol = bridge.accessor(WebSocket.getProtocol, null, .{});
-    pub const extensions = bridge.property("", .{ .template = false });
+    pub const extensions = bridge.attribute("", .{});
 
     pub const onopen = bridge.accessor(WebSocket.getOnOpen, WebSocket.setOnOpen, .{});
     pub const onmessage = bridge.accessor(WebSocket.getOnMessage, WebSocket.setOnMessage, .{});

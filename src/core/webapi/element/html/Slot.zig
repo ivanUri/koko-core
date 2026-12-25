@@ -198,7 +198,7 @@ pub const JsApi = struct {
     pub const name = bridge.accessor(Slot.getName, Slot.setName, .{});
     pub const assignedNodes = bridge.function(Slot.assignedNodes, .{});
     pub const assignedElements = bridge.function(Slot.assignedElements, .{});
-    pub const assign = bridge.function(Slot.assign, .{});
+    pub const assign = bridge.function(Slot.assign, .{ .length = 0 });
 };
 
 const testing = @import("../../../../testing/testing.zig");

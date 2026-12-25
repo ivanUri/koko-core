@@ -23,7 +23,10 @@ pub const CSSUnitValue = struct {
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
         };
-        pub const value = bridge.accessor(CSSUnitValue.value, null, .{});
+        pub const value = bridge.accessor(CSSUnitValue.value, setValue, .{});
+        fn setValue(self: *CSSUnitValue, number: f64) void {
+            self._value = number;
+        }
         pub const unit = bridge.accessor(CSSUnitValue.unit, null, .{});
         pub const toString = bridge.function(CSSUnitValue.toString, .{});
     };

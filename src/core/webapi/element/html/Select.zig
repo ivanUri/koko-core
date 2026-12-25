@@ -242,6 +242,21 @@ pub fn remove(self: *Select, index: ?i32, frame: *Frame) !void {
     } else self.asElement().remove(frame);
 }
 
+/// HTMLSelectElement.length: truncate the options or append empty ones.
+pub fn setLength(self: *Select, length: u32, frame: *Frame) !void {
+    var current = self.getLength();
+    while (current > length) : (current -= 1) {
+        const last = try self.item(current - 1, frame) orelse return;
+        last.remove(frame);
+    }
+    // HTML ignores requests to grow past 100,000 options.
+    if (length > 100_000) return;
+    while (current < length) : (current += 1) {
+        const option = try frame.createElementNS(.html, "option", null);
+        _ = try self.asNode().appendChild(option, frame);
+    }
+}
+
 pub fn resetState(self: *Select, frame: *Frame) void {
     self._selected_index_set = false;
     var iter = self.optionIterator(frame);
@@ -407,7 +422,7 @@ pub const JsApi = struct {
     pub const selectedOptions = bridge.accessor(Select.getSelectedOptions, null, .{});
     pub const form = bridge.accessor(Select.getForm, null, .{});
     pub const size = bridge.accessor(Select.getSize, Select.setSize, .{});
-    pub const length = bridge.accessor(Select.getLength, null, .{});
+    pub const length = bridge.accessor(Select.getLength, Select.setLength, .{});
     pub const labels = bridge.accessor(Select.getLabels, null, .{});
     pub const willValidate = bridge.accessor(Select.getWillValidate, null, .{});
     pub const validity = bridge.accessor(Select.getValidity, null, .{});

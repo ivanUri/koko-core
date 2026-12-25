@@ -327,7 +327,9 @@ pub const JsApi = struct {
     pub const REGION_STYLE_RULE = bridge.property(16, .{ .template = true });
 
     pub const @"type" = bridge.accessor(CSSRule.getType, null, .{});
-    pub const cssText = bridge.accessor(CSSRule.getCssText, null, .{});
+    pub const cssText = bridge.accessor(CSSRule.getCssText, setCssText, .{});
+    /// CSSOM: setting CSSRule.cssText does nothing.
+    fn setCssText(_: *CSSRule, _: js.Value) void {}
     pub const cssRules = bridge.accessor(CSSRule.getCssRules, null, .{ .null_as_undefined = true });
     pub const insertRule = bridge.function(CSSRule.insertRule, .{ .dom_exception = true });
     pub const deleteRule = bridge.function(CSSRule.deleteRule, .{ .dom_exception = true });

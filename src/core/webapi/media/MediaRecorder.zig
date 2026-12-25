@@ -57,7 +57,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(MediaRecorder.init, .{});
+    pub const constructor = bridge.constructor(MediaRecorder.init, .{ .length = 1 });
     pub const isTypeSupported = bridge.function(MediaRecorder.isTypeSupported, .{ .static = true });
     pub const state = bridge.accessor(MediaRecorder.getState, null, .{});
     pub const mimeType = bridge.accessor(MediaRecorder.getMimeType, null, .{});

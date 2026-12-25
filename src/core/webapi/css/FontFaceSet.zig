@@ -154,7 +154,7 @@ pub const JsApi = struct {
     };
 
     pub const size = bridge.property(0, .{ .template = false, .readonly = true });
-    pub const status = bridge.property("loaded", .{ .template = false, .readonly = true });
+    pub const status = bridge.attribute("loaded", .{});
     pub const ready = bridge.accessor(FontFaceSet.getReady, null, .{});
     pub const check = bridge.function(FontFaceSet.check, .{});
     pub const load = bridge.function(FontFaceSet.load, .{});

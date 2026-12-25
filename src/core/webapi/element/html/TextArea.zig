@@ -243,6 +243,11 @@ pub fn innerInsert(self: *TextArea, str: []const u8, frame: *Frame) !void {
     try self.dispatchInputEvent(str, "insertText", frame);
 }
 
+pub fn setSelectionDirection(self: *TextArea, value: []const u8, frame: *Frame) !void {
+    self._selection_direction = std.meta.stringToEnum(Selection.SelectionDirection, value) orelse .none;
+    try self.dispatchSelectionChangeEvent(frame);
+}
+
 pub fn getSelectionDirection(self: *const TextArea) []const u8 {
     return @tagName(self._selection_direction);
 }
@@ -497,7 +502,7 @@ pub const JsApi = struct {
 
     pub const selectionStart = bridge.accessor(TextArea.getSelectionStart, TextArea.setSelectionStart, .{});
     pub const selectionEnd = bridge.accessor(TextArea.getSelectionEnd, TextArea.setSelectionEnd, .{});
-    pub const selectionDirection = bridge.accessor(TextArea.getSelectionDirection, null, .{});
+    pub const selectionDirection = bridge.accessor(TextArea.getSelectionDirection, TextArea.setSelectionDirection, .{});
     pub const setSelectionRange = bridge.function(TextArea.setSelectionRange, .{ .dom_exception = true });
     pub const setRangeText = bridge.function(TextArea.setRangeText, .{ .length = 1, .dom_exception = true });
 };

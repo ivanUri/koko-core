@@ -307,9 +307,10 @@ pub const RTCPeerConnectionJs = struct {
         return frame.js.local.?.resolvePromise(js.Undefined{});
     }
 
-    pub fn addIceCandidate(self: *RTCPeerConnectionJs, candidate: js.Value, frame: *Frame) !js.Promise {
+    pub fn addIceCandidate(self: *RTCPeerConnectionJs, candidate_: ?js.Value, frame: *Frame) !js.Promise {
         const local = frame.js.local orelse return error.NotHandled;
-        if (!candidate.isNull() and !candidate.isUndefined()) {
+        // Omitting the candidate signals end-of-candidates, like null.
+        if (candidate_) |candidate| if (!candidate.isNullOrUndefined()) {
             const obj = candidate.toObject();
             if (obj.get("candidate")) |cand_str| {
                 if (cand_str.isString()) |s| {
@@ -317,7 +318,7 @@ pub const RTCPeerConnectionJs = struct {
                     if (text.len > 0) try self._native.addIceCandidate(text);
                 }
             } else |_| {}
-        }
+        };
         return local.resolvePromise(js.Undefined{});
     }
 

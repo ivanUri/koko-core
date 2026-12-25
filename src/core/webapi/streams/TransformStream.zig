@@ -234,8 +234,15 @@ pub const TransformStreamDefaultController = struct {
             pub var class_id: bridge.ClassId = undefined;
         };
 
-        pub const enqueue = bridge.function(TransformStreamDefaultController.enqueueValue, .{});
-        pub const @"error" = bridge.function(TransformStreamDefaultController.doError, .{});
+        pub const enqueue = bridge.function(enqueueArgument, .{});
+        fn enqueueArgument(self: *TransformStreamDefaultController, value: ?js.Value, exec: *js.Execution) !void {
+            const local = exec.context.local.?;
+            return self.enqueueValue(value orelse js.Value{ .local = local, .handle = local.isolate.initUndefined() });
+        }
+        pub const @"error" = bridge.function(errorArgument, .{});
+        fn errorArgument(self: *TransformStreamDefaultController, reason: ?[]const u8) !void {
+            return self.doError(reason orelse "undefined");
+        }
         pub const terminate = bridge.function(TransformStreamDefaultController.terminate, .{});
     };
 };

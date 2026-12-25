@@ -43,8 +43,8 @@ pub const JsApi = struct {
 
     // Static viewport properties for headless browser
     // No pinch-zoom or mobile viewport, so values are straightforward
-    pub const offsetLeft = bridge.property(0, .{ .template = false });
-    pub const offsetTop = bridge.property(0, .{ .template = false });
+    pub const offsetLeft = bridge.attribute(0, .{});
+    pub const offsetTop = bridge.attribute(0, .{});
     pub const pageLeft = bridge.accessor(VisualViewport.getPageLeft, null, .{});
     pub const pageTop = bridge.accessor(VisualViewport.getPageTop, null, .{});
     pub fn getWidth(_: *const VisualViewport, frame: *Frame) u32 {
@@ -57,5 +57,5 @@ pub const JsApi = struct {
 
     pub const width = bridge.accessor(getWidth, null, .{});
     pub const height = bridge.accessor(getHeight, null, .{});
-    pub const scale = bridge.property(1.0, .{ .template = false });
+    pub const scale = bridge.attribute(1.0, .{});
 };
