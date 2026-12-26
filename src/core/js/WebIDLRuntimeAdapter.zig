@@ -352,42 +352,39 @@ fn isInstanceOf(userdata: *anyopaque, value: binding.Value, descriptor: *const b
 fn dictionaryValue(userdata: *anyopaque, value: binding.Value, parameter: *const binding.Parameter) binding.Error!binding.NativeValue {
     const self = fromUserdata(userdata);
     const raw = rawValue(value);
-    if (v8.v8__Value__IsUndefined(raw) or v8.v8__Value__IsNull(raw)) {
-        return convertDefaultDescriptor(userdata, "{}", parameter);
-    }
-    if (!v8.v8__Value__IsObject(raw)) return error.TypeError;
-    const object: *const v8.Object = @ptrCast(raw);
+    // Without a dictionary object there is nothing to read; a stand-in `{}`
+    // would expose members of Object.prototype.
+    const object: ?*const v8.Object = if (v8.v8__Value__IsUndefined(raw) or v8.v8__Value__IsNull(raw))
+        null
+    else if (v8.v8__Value__IsObject(raw))
+        @ptrCast(raw)
+    else
+        return error.TypeError;
     const context = self.runtime.context;
     const fields = self.runtime.allocator.alloc(binding.DictionaryField, parameter.type_descriptor.fields.len) catch |err| return failure(err);
     for (fields, parameter.type_descriptor.fields) |*out, descriptor| {
         out.* = .{ .name = descriptor.name, .value = .{ .kind = descriptor.type_descriptor.kind, .value = .null }, .present = false };
-        const key = try utf8Handle(self, descriptor.name);
-        var has: v8.MaybeBool = undefined;
-        v8.v8__Object__Has(object, context, @ptrCast(key), &has);
-        if (has.has_value and has.value) {
-            const property = v8.v8__Object__Get(object, context, @ptrCast(key)) orelse return error.JsException;
-            const field_parameter = binding.Parameter{
-                .name = descriptor.name,
-                .kind = descriptor.type_descriptor.kind,
-                .nullable = descriptor.type_descriptor.nullable,
-                .default_value = descriptor.default_value,
-                .numeric_policy = descriptor.type_descriptor.numeric_policy,
-                .string_policy = descriptor.type_descriptor.string_policy,
-                .buffer_policy = descriptor.type_descriptor.buffer_policy,
-                .type_descriptor = descriptor.type_descriptor,
-            };
-            out.value = if (v8.v8__Value__IsUndefined(property) and descriptor.default_value != null)
-                try convertDefaultDescriptor(userdata, descriptor.default_value.?, &field_parameter)
-            else
-                try convertDescriptor(userdata, bindingValue(property), &field_parameter);
+        // One Get per member and no HasProperty; undefined means absent.
+        var property: ?*const v8.Value = null;
+        if (object) |source| {
+            const key = try utf8Handle(self, descriptor.name);
+            const found = v8.v8__Object__Get(source, context, @ptrCast(key)) orelse return error.JsException;
+            if (!v8.v8__Value__IsUndefined(found)) property = found;
+        }
+        const field_parameter = binding.Parameter{
+            .name = descriptor.name,
+            .kind = descriptor.type_descriptor.kind,
+            .nullable = descriptor.type_descriptor.nullable,
+            .default_value = descriptor.default_value,
+            .numeric_policy = descriptor.type_descriptor.numeric_policy,
+            .string_policy = descriptor.type_descriptor.string_policy,
+            .buffer_policy = descriptor.type_descriptor.buffer_policy,
+            .type_descriptor = descriptor.type_descriptor,
+        };
+        if (property) |item| {
+            out.value = try convertDescriptor(userdata, bindingValue(item), &field_parameter);
             out.present = true;
         } else if (descriptor.default_value) |literal| {
-            const field_parameter = binding.Parameter{
-                .name = descriptor.name,
-                .kind = descriptor.type_descriptor.kind,
-                .default_value = literal,
-                .type_descriptor = descriptor.type_descriptor,
-            };
             out.value = try convertDefaultDescriptor(userdata, literal, &field_parameter);
             out.present = true;
         } else if (descriptor.required) {
@@ -693,6 +690,10 @@ fn numberHandle(self: *const Adapter, number: f64) binding.Error!*const v8.Value
 
 fn convertDefaultDescriptor(userdata: *anyopaque, literal: []const u8, parameter: *const binding.Parameter) binding.Error!binding.NativeValue {
     const self = fromUserdata(userdata);
+    if (parameter.kind == .dictionary) {
+        const absent = bindingValue(v8.v8__Undefined(self.runtime.isolate).?);
+        return dictionaryValue(userdata, absent, parameter);
+    }
     return convertDescriptor(userdata, try defaultValue(self, literal), parameter);
 }
 
