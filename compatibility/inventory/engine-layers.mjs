@@ -4,9 +4,9 @@ export function classifyRegistrationSources(files, policy) {
   const groups = policy.groups;
   const families = new Set();
   for (const group of groups) {
-    if (!["core", "modules"].includes(group.layer) || typeof group.family !== "string" || !group.family ||
+    if (!["engine", "core", "modules"].includes(group.layer) || typeof group.family !== "string" || !group.family ||
         families.has(group.family) || !Array.isArray(group.selectors) || !group.selectors.length ||
-        group.selectors.some(s => typeof s !== "string" || !s.startsWith("src/core/") ||
+        group.selectors.some(s => typeof s !== "string" || !/^src\/(core\/|engine[.\/])/.test(s) ||
           s.includes("..") || !(s.endsWith("/") || s.endsWith(".zig")))) throw new Error("Invalid layer group");
     families.add(group.family);
   }

@@ -99,7 +99,6 @@ const FileSystemWritableFileStream = @import("../modules/fs/generated/FileSystem
 const FontFaceFeatures = @import("../modules/css-font-loading/generated/FontFaceFeatures.zig");
 const FontFacePalette = @import("../modules/css-font-loading/generated/FontFacePalette.zig");
 const FontFacePalettes = @import("../modules/css-font-loading/generated/FontFacePalettes.zig");
-const FontFaceSetLoadEvent = @import("../modules/css-font-loading/generated/FontFaceSetLoadEvent.zig");
 const FontFaceVariationAxis = @import("../modules/css-font-loading/generated/FontFaceVariationAxis.zig");
 const FontFaceVariations = @import("../modules/css-font-loading/generated/FontFaceVariations.zig");
 const Global = @import("../modules/wasm-js-api/generated/Global.zig");
@@ -132,15 +131,11 @@ const GPUSupportedFeatures = @import("../modules/webgpu/generated/GPUSupportedFe
 const GPUSupportedLimits = @import("../modules/webgpu/generated/GPUSupportedLimits.zig");
 const GPUTexture = @import("../modules/webgpu/generated/GPUTexture.zig");
 const GPUTextureView = @import("../modules/webgpu/generated/GPUTextureView.zig");
-const GPUUncapturedErrorEvent = @import("../modules/webgpu/generated/GPUUncapturedErrorEvent.zig");
 const GPUValidationError = @import("../modules/webgpu/generated/GPUValidationError.zig");
 const HID = @import("../modules/hid/generated/HID.zig");
-const HIDConnectionEvent = @import("../modules/hid/generated/HIDConnectionEvent.zig");
 const HIDDevice = @import("../modules/hid/generated/HIDDevice.zig");
-const HIDInputReportEvent = @import("../modules/hid/generated/HIDInputReportEvent.zig");
 const IDBCursorWithValue = @import("../modules/indexeddb/generated/IDBCursorWithValue.zig");
 const IDBRecord = @import("../modules/indexeddb/generated/IDBRecord.zig");
-const IDBVersionChangeEvent = @import("../modules/indexeddb/generated/IDBVersionChangeEvent.zig");
 const IdleDetector = @import("../modules/idle-detection/generated/IdleDetector.zig");
 const ImageBitmap = @import("../modules/html/generated/ImageBitmap.zig");
 const ImageBitmapRenderingContext = @import("../modules/html/generated/ImageBitmapRenderingContext.zig");
@@ -161,10 +156,8 @@ const MediaStreamTrackHandle = @import("../modules/mediacapture-transform/genera
 const MediaStreamTrackVideoStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackVideoStats.zig");
 const Memory = @import("../modules/wasm-js-api/generated/Memory.zig");
 const MIDIAccess = @import("../modules/webmidi/generated/MIDIAccess.zig");
-const MIDIConnectionEvent = @import("../modules/webmidi/generated/MIDIConnectionEvent.zig");
 const MIDIInput = @import("../modules/webmidi/generated/MIDIInput.zig");
 const MIDIInputMap = @import("../modules/webmidi/generated/MIDIInputMap.zig");
-const MIDIMessageEvent = @import("../modules/webmidi/generated/MIDIMessageEvent.zig");
 const MIDIOutput = @import("../modules/webmidi/generated/MIDIOutput.zig");
 const MIDIOutputMap = @import("../modules/webmidi/generated/MIDIOutputMap.zig");
 const MIDIPort = @import("../modules/webmidi/generated/MIDIPort.zig");
@@ -214,9 +207,7 @@ const RGBColor = @import("../modules/dom-style/generated/RGBColor.zig");
 const RTCEncodedAudioFrame = @import("../modules/webrtc-encoded-transform/generated/RTCEncodedAudioFrame.zig");
 const RTCEncodedVideoFrame = @import("../modules/webrtc-encoded-transform/generated/RTCEncodedVideoFrame.zig");
 const ScriptingPolicyReportBody = @import("../modules/csp-next/generated/ScriptingPolicyReportBody.zig");
-const SecurityPolicyViolationEvent = @import("../modules/csp/generated/SecurityPolicyViolationEvent.zig");
 const Sensor = @import("../modules/generic-sensor/generated/Sensor.zig");
-const SensorErrorEvent = @import("../modules/generic-sensor/generated/SensorErrorEvent.zig");
 const Serial = @import("../modules/serial/generated/Serial.zig");
 const SerialPort = @import("../modules/serial/generated/SerialPort.zig");
 const SFrameDecryptorStream = @import("../modules/webrtc-encoded-transform/generated/SFrameDecryptorStream.zig");
@@ -235,7 +226,6 @@ const SVGPathSegment = @import("../modules/svg-paths/generated/SVGPathSegment.zi
 const SyncManager = @import("../modules/background-sync/generated/SyncManager.zig");
 const Table = @import("../modules/wasm-js-api/generated/Table.zig");
 const Tag = @import("../modules/wasm-js-api/generated/Tag.zig");
-const TaskPriorityChangeEvent = @import("../modules/scheduling-apis/generated/TaskPriorityChangeEvent.zig");
 const TCPServerSocket = @import("../modules/direct-sockets/generated/TCPServerSocket.zig");
 const TCPSocket = @import("../modules/direct-sockets/generated/TCPSocket.zig");
 const TextDetector = @import("../modules/text-detection-api/generated/TextDetector.zig");
@@ -244,7 +234,6 @@ const URLPattern = @import("../modules/urlpattern/generated/URLPattern.zig");
 const USB = @import("../modules/usb/generated/USB.zig");
 const USBAlternateInterface = @import("../modules/usb/generated/USBAlternateInterface.zig");
 const USBConfiguration = @import("../modules/usb/generated/USBConfiguration.zig");
-const USBConnectionEvent = @import("../modules/usb/generated/USBConnectionEvent.zig");
 const USBDevice = @import("../modules/usb/generated/USBDevice.zig");
 const USBEndpoint = @import("../modules/usb/generated/USBEndpoint.zig");
 const USBInterface = @import("../modules/usb/generated/USBInterface.zig");
@@ -282,7 +271,6 @@ const WEBGL_shader_pixel_local_storage = @import("../modules/webgl_shader_pixel_
 const WEBGL_stencil_texturing = @import("../modules/webgl_stencil_texturing/generated/WEBGL_stencil_texturing.zig");
 const WebGLActiveInfo = @import("../modules/webgl1/generated/WebGLActiveInfo.zig");
 const WebGLBuffer = @import("../modules/webgl1/generated/WebGLBuffer.zig");
-const WebGLContextEvent = @import("../modules/webgl1/generated/WebGLContextEvent.zig");
 const WebGLFramebuffer = @import("../modules/webgl1/generated/WebGLFramebuffer.zig");
 const WebGLObject = @import("../modules/webgl1/generated/WebGLObject.zig");
 const WebGLProgram = @import("../modules/webgl1/generated/WebGLProgram.zig");
@@ -415,7 +403,6 @@ pub fn registerTypes() []const type {
         FontFaceFeatures,
         FontFacePalette,
         FontFacePalettes,
-        FontFaceSetLoadEvent,
         FontFaceVariationAxis,
         FontFaceVariations,
         Global,
@@ -448,15 +435,11 @@ pub fn registerTypes() []const type {
         GPUSupportedLimits,
         GPUTexture,
         GPUTextureView,
-        GPUUncapturedErrorEvent,
         GPUValidationError,
         HID,
-        HIDConnectionEvent,
         HIDDevice,
-        HIDInputReportEvent,
         IDBCursorWithValue,
         IDBRecord,
-        IDBVersionChangeEvent,
         IdleDetector,
         ImageBitmap,
         ImageBitmapRenderingContext,
@@ -477,10 +460,8 @@ pub fn registerTypes() []const type {
         MediaStreamTrackVideoStats,
         Memory,
         MIDIAccess,
-        MIDIConnectionEvent,
         MIDIInput,
         MIDIInputMap,
-        MIDIMessageEvent,
         MIDIOutput,
         MIDIOutputMap,
         MIDIPort,
@@ -530,9 +511,7 @@ pub fn registerTypes() []const type {
         RTCEncodedAudioFrame,
         RTCEncodedVideoFrame,
         ScriptingPolicyReportBody,
-        SecurityPolicyViolationEvent,
         Sensor,
-        SensorErrorEvent,
         Serial,
         SerialPort,
         SFrameDecryptorStream,
@@ -551,7 +530,6 @@ pub fn registerTypes() []const type {
         SyncManager,
         Table,
         Tag,
-        TaskPriorityChangeEvent,
         TCPServerSocket,
         TCPSocket,
         TextDetector,
@@ -560,7 +538,6 @@ pub fn registerTypes() []const type {
         USB,
         USBAlternateInterface,
         USBConfiguration,
-        USBConnectionEvent,
         USBDevice,
         USBEndpoint,
         USBInterface,
@@ -598,7 +575,6 @@ pub fn registerTypes() []const type {
         WEBGL_stencil_texturing,
         WebGLActiveInfo,
         WebGLBuffer,
-        WebGLContextEvent,
         WebGLFramebuffer,
         WebGLObject,
         WebGLProgram,

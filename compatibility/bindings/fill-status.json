@@ -1,4 +1,54 @@
 {
+ "AnimationPlaybackEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/AnimationPlaybackEvent.zig",
+  "status": "unverified"
+ },
+ "AudioProcessingEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/AudioProcessingEvent.zig",
+  "status": "unverified"
+ },
+ "BlobEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/BlobEvent.zig",
+  "status": "unverified"
+ },
+ "CapturedMouseEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/CapturedMouseEvent.zig",
+  "status": "unverified"
+ },
+ "CharacterBoundsUpdateEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/CharacterBoundsUpdateEvent.zig",
+  "status": "unverified"
+ },
+ "ClipboardChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/ClipboardChangeEvent.zig",
+  "status": "unverified"
+ },
+ "ClipboardEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/ClipboardEvent.zig",
+  "status": "unverified"
+ },
+ "CommandEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/CommandEvent.zig",
+  "status": "unverified"
+ },
+ "ContentVisibilityAutoStateChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/ContentVisibilityAutoStateChangeEvent.zig",
+  "status": "unverified"
+ },
+ "DocumentPictureInPictureEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/DocumentPictureInPictureEvent.zig",
+  "status": "unverified"
+ },
  "ElementInternals.ariaAtomic": {
   "kind": "AriaString",
   "file": "src/core/webapi/modules/element/ElementInternals.zig",
@@ -217,6 +267,31 @@
  "ElementInternals.role": {
   "kind": "AriaString",
   "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "FontFaceSetLoadEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/FontFaceSetLoadEvent.zig",
+  "status": "unverified"
+ },
+ "GamepadEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/GamepadEvent.zig",
+  "status": "unverified"
+ },
+ "GPUUncapturedErrorEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/GPUUncapturedErrorEvent.zig",
+  "status": "unverified"
+ },
+ "HIDConnectionEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/HIDConnectionEvent.zig",
+  "status": "unverified"
+ },
+ "HIDInputReportEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/HIDInputReportEvent.zig",
   "status": "unverified"
  },
  "HTMLAreaElement.hreflang": {
@@ -825,6 +900,51 @@
   "file": "src/core/webapi/modules/element/html/Video.zig",
   "status": "unverified"
  },
+ "IDBVersionChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/IDBVersionChangeEvent.zig",
+  "status": "unverified"
+ },
+ "MediaEncryptedEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/MediaEncryptedEvent.zig",
+  "status": "unverified"
+ },
+ "MediaKeyMessageEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/MediaKeyMessageEvent.zig",
+  "status": "unverified"
+ },
+ "MediaQueryListEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/MediaQueryListEvent.zig",
+  "status": "unverified"
+ },
+ "MediaStreamTrackEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/MediaStreamTrackEvent.zig",
+  "status": "unverified"
+ },
+ "MIDIConnectionEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/MIDIConnectionEvent.zig",
+  "status": "unverified"
+ },
+ "MIDIMessageEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/MIDIMessageEvent.zig",
+  "status": "unverified"
+ },
+ "PageRevealEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/PageRevealEvent.zig",
+  "status": "unverified"
+ },
+ "PageSwapEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/PageSwapEvent.zig",
+  "status": "unverified"
+ },
  "PerformanceNavigation.TYPE_BACK_FORWARD": {
   "kind": "constant",
   "value": 2,
@@ -849,10 +969,100 @@
   "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
   "status": "unverified"
  },
+ "PictureInPictureEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/PictureInPictureEvent.zig",
+  "status": "unverified"
+ },
+ "PresentationConnectionAvailableEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/PresentationConnectionAvailableEvent.zig",
+  "status": "unverified"
+ },
+ "PresentationConnectionCloseEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/PresentationConnectionCloseEvent.zig",
+  "status": "unverified"
+ },
+ "RTCDataChannelEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/RTCDataChannelEvent.zig",
+  "status": "unverified"
+ },
+ "RTCDTMFToneChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/RTCDTMFToneChangeEvent.zig",
+  "status": "unverified"
+ },
+ "RTCErrorEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/RTCErrorEvent.zig",
+  "status": "unverified"
+ },
+ "RTCPeerConnectionIceErrorEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/RTCPeerConnectionIceErrorEvent.zig",
+  "status": "unverified"
+ },
+ "RTCTrackEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/RTCTrackEvent.zig",
+  "status": "unverified"
+ },
+ "SecurityPolicyViolationEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/SecurityPolicyViolationEvent.zig",
+  "status": "unverified"
+ },
+ "SensorErrorEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/SensorErrorEvent.zig",
+  "status": "unverified"
+ },
+ "SnapEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/SnapEvent.zig",
+  "status": "unverified"
+ },
+ "SpeechRecognitionErrorEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/SpeechRecognitionErrorEvent.zig",
+  "status": "unverified"
+ },
+ "SpeechRecognitionEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/SpeechRecognitionEvent.zig",
+  "status": "unverified"
+ },
+ "SpeechSynthesisEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/SpeechSynthesisEvent.zig",
+  "status": "unverified"
+ },
  "SVGElement.autofocus": {
   "kind": "Boolean",
   "content": "autofocus",
   "file": "src/core/webapi/modules/element/Svg.zig",
+  "status": "unverified"
+ },
+ "TaskPriorityChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/TaskPriorityChangeEvent.zig",
+  "status": "unverified"
+ },
+ "TextUpdateEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/TextUpdateEvent.zig",
+  "status": "unverified"
+ },
+ "TransitionEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/TransitionEvent.zig",
+  "status": "unverified"
+ },
+ "USBConnectionEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/USBConnectionEvent.zig",
   "status": "unverified"
  },
  "WEBGL_draw_buffers.COLOR_ATTACHMENT1_WEBGL": {
@@ -3963,6 +4173,11 @@
   "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
   "status": "unverified"
  },
+ "WebGLContextEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/WebGLContextEvent.zig",
+  "status": "unverified"
+ },
  "WebGLRenderingContext.ACTIVE_ATTRIBUTES": {
   "kind": "constant",
   "value": 35721,
@@ -5479,6 +5694,36 @@
   "kind": "constant",
   "value": 0,
   "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WindowControlsOverlayGeometryChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/WindowControlsOverlayGeometryChangeEvent.zig",
+  "status": "unverified"
+ },
+ "XRInputSourceEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/XRInputSourceEvent.zig",
+  "status": "unverified"
+ },
+ "XRInputSourcesChangeEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/XRInputSourcesChangeEvent.zig",
+  "status": "unverified"
+ },
+ "XRLayerEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/XRLayerEvent.zig",
+  "status": "unverified"
+ },
+ "XRReferenceSpaceEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/XRReferenceSpaceEvent.zig",
+  "status": "unverified"
+ },
+ "XRSessionEvent": {
+  "kind": "event",
+  "file": "src/core/webapi/modules/event/data/XRSessionEvent.zig",
   "status": "unverified"
  }
 }

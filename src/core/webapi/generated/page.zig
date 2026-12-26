@@ -14,7 +14,6 @@ const ANGLE_instanced_arrays = @import("../modules/angle_instanced_arrays/genera
 const AnimationEffect = @import("../modules/web-animations/generated/AnimationEffect.zig");
 const AnimationEvent = @import("../modules/css-animations/generated/AnimationEvent.zig");
 const AnimationNodeList = @import("../modules/web-animations-2/generated/AnimationNodeList.zig");
-const AnimationPlaybackEvent = @import("../modules/web-animations-2/generated/AnimationPlaybackEvent.zig");
 const AnimationTimeline = @import("../modules/web-animations/generated/AnimationTimeline.zig");
 const AnimationTrigger = @import("../modules/animation-triggers/generated/AnimationTrigger.zig");
 const Attribution = @import("../modules/attribution/generated/Attribution.zig");
@@ -25,7 +24,6 @@ const AudioDecoder = @import("../modules/webcodecs/generated/AudioDecoder.zig");
 const AudioEncoder = @import("../modules/webcodecs/generated/AudioEncoder.zig");
 const AudioParamMap = @import("../modules/webaudio/generated/AudioParamMap.zig");
 const AudioPlaybackStats = @import("../modules/webaudio/generated/AudioPlaybackStats.zig");
-const AudioProcessingEvent = @import("../modules/webaudio/generated/AudioProcessingEvent.zig");
 const AudioScheduledSourceNode = @import("../modules/webaudio/generated/AudioScheduledSourceNode.zig");
 const AudioSession = @import("../modules/audio-session/generated/AudioSession.zig");
 const AudioSinkInfo = @import("../modules/webaudio/generated/AudioSinkInfo.zig");
@@ -43,7 +41,6 @@ const BaseAudioContext = @import("../modules/webaudio/generated/BaseAudioContext
 const Baseline = @import("../modules/font-metrics-api/generated/Baseline.zig");
 const BeforeInstallPromptEvent = @import("../modules/manifest-incubations/generated/BeforeInstallPromptEvent.zig");
 const BeforeUnloadEvent = @import("../modules/html/generated/BeforeUnloadEvent.zig");
-const BlobEvent = @import("../modules/mediastream-recording/generated/BlobEvent.zig");
 const BluetoothAdvertisingEvent = @import("../modules/bluetooth/generated/BluetoothAdvertisingEvent.zig");
 const BluetoothCharacteristicProperties = @import("../modules/bluetooth/generated/BluetoothCharacteristicProperties.zig");
 const BluetoothDataFilter = @import("../modules/bluetooth-scanning/generated/BluetoothDataFilter.zig");
@@ -69,22 +66,16 @@ const CanvasCaptureMediaStreamTrack = @import("../modules/mediacapture-fromeleme
 const CanvasPattern = @import("../modules/html/generated/CanvasPattern.zig");
 const CaptureActionEvent = @import("../modules/mediacapture-handle-actions/generated/CaptureActionEvent.zig");
 const CaptureController = @import("../modules/screen-capture/generated/CaptureController.zig");
-const CapturedMouseEvent = @import("../modules/captured-mouse-events/generated/CapturedMouseEvent.zig");
 const CaretPosition = @import("../modules/cssom-view/generated/CaretPosition.zig");
 const ChannelMergerNode = @import("../modules/webaudio/generated/ChannelMergerNode.zig");
 const ChannelSplitterNode = @import("../modules/webaudio/generated/ChannelSplitterNode.zig");
 const ChapterInformation = @import("../modules/mediasession/generated/ChapterInformation.zig");
-const CharacterBoundsUpdateEvent = @import("../modules/edit-context/generated/CharacterBoundsUpdateEvent.zig");
-const ClipboardChangeEvent = @import("../modules/clipboard-apis/generated/ClipboardChangeEvent.zig");
-const ClipboardEvent = @import("../modules/clipboard-apis/generated/ClipboardEvent.zig");
 const ClipboardItem = @import("../modules/clipboard-apis/generated/ClipboardItem.zig");
 const CloseWatcher = @import("../modules/html/generated/CloseWatcher.zig");
-const CommandEvent = @import("../modules/html/generated/CommandEvent.zig");
 const ConstantSourceNode = @import("../modules/webaudio/generated/ConstantSourceNode.zig");
 const ContactAddress = @import("../modules/contact-picker/generated/ContactAddress.zig");
 const ContainerQueryList = @import("../modules/css-conditional-5/generated/ContainerQueryList.zig");
 const ContentIndex = @import("../modules/content-index/generated/ContentIndex.zig");
-const ContentVisibilityAutoStateChangeEvent = @import("../modules/css-contain/generated/ContentVisibilityAutoStateChangeEvent.zig");
 const ConvolverNode = @import("../modules/webaudio/generated/ConvolverNode.zig");
 const CookieStoreManager = @import("../modules/cookiestore/generated/CookieStoreManager.zig");
 const Counter = @import("../modules/dom-style/generated/Counter.zig");
@@ -180,7 +171,6 @@ const DevicePosture = @import("../modules/device-posture/generated/DevicePosture
 const DigitalGoodsService = @import("../modules/digital-goods/generated/DigitalGoodsService.zig");
 const DocumentCSS = @import("../modules/dom-style/generated/DocumentCSS.zig");
 const DocumentPictureInPicture = @import("../modules/document-picture-in-picture/generated/DocumentPictureInPicture.zig");
-const DocumentPictureInPictureEvent = @import("../modules/document-picture-in-picture/generated/DocumentPictureInPictureEvent.zig");
 const DocumentStyle = @import("../modules/dom-style/generated/DocumentStyle.zig");
 const DocumentTimeline = @import("../modules/web-animations/generated/DocumentTimeline.zig");
 const DOMImplementationCSS = @import("../modules/dom-style/generated/DOMImplementationCSS.zig");
@@ -230,14 +220,12 @@ const FontData = @import("../modules/local-font-access/generated/FontData.zig");
 const FontFaceFeatures = @import("../modules/css-font-loading/generated/FontFaceFeatures.zig");
 const FontFacePalette = @import("../modules/css-font-loading/generated/FontFacePalette.zig");
 const FontFacePalettes = @import("../modules/css-font-loading/generated/FontFacePalettes.zig");
-const FontFaceSetLoadEvent = @import("../modules/css-font-loading/generated/FontFaceSetLoadEvent.zig");
 const FontFaceVariationAxis = @import("../modules/css-font-loading/generated/FontFaceVariationAxis.zig");
 const FontFaceVariations = @import("../modules/css-font-loading/generated/FontFaceVariations.zig");
 const FontMetrics = @import("../modules/font-metrics-api/generated/FontMetrics.zig");
 const FragmentDirective = @import("../modules/scroll-to-text-fragment/generated/FragmentDirective.zig");
 const Gamepad = @import("../modules/gamepad/generated/Gamepad.zig");
 const GamepadButton = @import("../modules/gamepad/generated/GamepadButton.zig");
-const GamepadEvent = @import("../modules/gamepad/generated/GamepadEvent.zig");
 const GamepadHapticActuator = @import("../modules/gamepad/generated/GamepadHapticActuator.zig");
 const Geolocation = @import("../modules/geolocation/generated/Geolocation.zig");
 const GeolocationCoordinates = @import("../modules/geolocation/generated/GeolocationCoordinates.zig");
@@ -273,7 +261,6 @@ const GPUSupportedFeatures = @import("../modules/webgpu/generated/GPUSupportedFe
 const GPUSupportedLimits = @import("../modules/webgpu/generated/GPUSupportedLimits.zig");
 const GPUTexture = @import("../modules/webgpu/generated/GPUTexture.zig");
 const GPUTextureView = @import("../modules/webgpu/generated/GPUTextureView.zig");
-const GPUUncapturedErrorEvent = @import("../modules/webgpu/generated/GPUUncapturedErrorEvent.zig");
 const GPUValidationError = @import("../modules/webgpu/generated/GPUValidationError.zig");
 const GravitySensor = @import("../modules/accelerometer/generated/GravitySensor.zig");
 const GroupEffect = @import("../modules/web-animations-2/generated/GroupEffect.zig");
@@ -282,9 +269,7 @@ const HandwritingDrawing = @import("../modules/handwriting-recognition/generated
 const HandwritingRecognizer = @import("../modules/handwriting-recognition/generated/HandwritingRecognizer.zig");
 const HandwritingStroke = @import("../modules/handwriting-recognition/generated/HandwritingStroke.zig");
 const HID = @import("../modules/hid/generated/HID.zig");
-const HIDConnectionEvent = @import("../modules/hid/generated/HIDConnectionEvent.zig");
 const HIDDevice = @import("../modules/hid/generated/HIDDevice.zig");
-const HIDInputReportEvent = @import("../modules/hid/generated/HIDInputReportEvent.zig");
 const Highlight = @import("../modules/css-highlight-api/generated/Highlight.zig");
 const HighlightRegistry = @import("../modules/css-highlight-api/generated/HighlightRegistry.zig");
 const HTMLCameraElement = @import("../modules/mediacapture-extensions/generated/HTMLCameraElement.zig");
@@ -300,7 +285,6 @@ const HTMLSelectedContentElement = @import("../modules/html/generated/HTMLSelect
 const HTMLUserMediaElement = @import("../modules/mediacapture-extensions/generated/HTMLUserMediaElement.zig");
 const IDBCursorWithValue = @import("../modules/indexeddb/generated/IDBCursorWithValue.zig");
 const IDBRecord = @import("../modules/indexeddb/generated/IDBRecord.zig");
-const IDBVersionChangeEvent = @import("../modules/indexeddb/generated/IDBVersionChangeEvent.zig");
 const IdentityCredentialError = @import("../modules/fedcm/generated/IdentityCredentialError.zig");
 const IdleDetector = @import("../modules/idle-detection/generated/IdleDetector.zig");
 const IIRFilterNode = @import("../modules/webaudio/generated/IIRFilterNode.zig");
@@ -340,14 +324,11 @@ const ManagedSourceBuffer = @import("../modules/media-source/generated/ManagedSo
 const MathMLAnchorElement = @import("../modules/mathml-core/generated/MathMLAnchorElement.zig");
 const MathMLElement = @import("../modules/mathml-core/generated/MathMLElement.zig");
 const MediaElementAudioSourceNode = @import("../modules/webaudio/generated/MediaElementAudioSourceNode.zig");
-const MediaEncryptedEvent = @import("../modules/encrypted-media/generated/MediaEncryptedEvent.zig");
-const MediaKeyMessageEvent = @import("../modules/encrypted-media/generated/MediaKeyMessageEvent.zig");
 const MediaKeys = @import("../modules/encrypted-media/generated/MediaKeys.zig");
 const MediaKeySession = @import("../modules/encrypted-media/generated/MediaKeySession.zig");
 const MediaKeyStatusMap = @import("../modules/encrypted-media/generated/MediaKeyStatusMap.zig");
 const MediaKeySystemAccess = @import("../modules/encrypted-media/generated/MediaKeySystemAccess.zig");
 const MediaMetadata = @import("../modules/mediasession/generated/MediaMetadata.zig");
-const MediaQueryListEvent = @import("../modules/cssom-view/generated/MediaQueryListEvent.zig");
 const MediaSession = @import("../modules/mediasession/generated/MediaSession.zig");
 const MediaSourceHandle = @import("../modules/media-source/generated/MediaSourceHandle.zig");
 const MediaStream = @import("../modules/mediacapture-streams/generated/MediaStream.zig");
@@ -356,15 +337,12 @@ const MediaStreamAudioSourceNode = @import("../modules/webaudio/generated/MediaS
 const MediaStreamTrack = @import("../modules/mediacapture-streams/generated/MediaStreamTrack.zig");
 const MediaStreamTrackAudioSourceNode = @import("../modules/webaudio/generated/MediaStreamTrackAudioSourceNode.zig");
 const MediaStreamTrackAudioStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackAudioStats.zig");
-const MediaStreamTrackEvent = @import("../modules/mediacapture-streams/generated/MediaStreamTrackEvent.zig");
 const MediaStreamTrackHandle = @import("../modules/mediacapture-transform/generated/MediaStreamTrackHandle.zig");
 const MediaStreamTrackVideoStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackVideoStats.zig");
 const Memory = @import("../modules/wasm-js-api/generated/Memory.zig");
 const MIDIAccess = @import("../modules/webmidi/generated/MIDIAccess.zig");
-const MIDIConnectionEvent = @import("../modules/webmidi/generated/MIDIConnectionEvent.zig");
 const MIDIInput = @import("../modules/webmidi/generated/MIDIInput.zig");
 const MIDIInputMap = @import("../modules/webmidi/generated/MIDIInputMap.zig");
-const MIDIMessageEvent = @import("../modules/webmidi/generated/MIDIMessageEvent.zig");
 const MIDIOutput = @import("../modules/webmidi/generated/MIDIOutput.zig");
 const MIDIOutputMap = @import("../modules/webmidi/generated/MIDIOutputMap.zig");
 const MIDIPort = @import("../modules/webmidi/generated/MIDIPort.zig");
@@ -411,8 +389,6 @@ const Origin = @import("../modules/html/generated/Origin.zig");
 const OverconstrainedError = @import("../modules/mediacapture-streams/generated/OverconstrainedError.zig");
 const OverscrollEvent = @import("../modules/css-overscroll/generated/OverscrollEvent.zig");
 const OVR_multiview2 = @import("../modules/ovr_multiview2/generated/OVR_multiview2.zig");
-const PageRevealEvent = @import("../modules/html/generated/PageRevealEvent.zig");
-const PageSwapEvent = @import("../modules/html/generated/PageSwapEvent.zig");
 const PannerNode = @import("../modules/webaudio/generated/PannerNode.zig");
 const Path2D = @import("../modules/html/generated/Path2D.zig");
 const PaymentManager = @import("../modules/web-based-payment-handler/generated/PaymentManager.zig");
@@ -434,7 +410,6 @@ const PeriodicSyncManager = @import("../modules/periodic-background-sync/generat
 const PeriodicWave = @import("../modules/webaudio/generated/PeriodicWave.zig");
 const PermissionsPolicy = @import("../modules/permissions-policy/generated/PermissionsPolicy.zig");
 const PermissionsPolicyViolationReportBody = @import("../modules/permissions-policy/generated/PermissionsPolicyViolationReportBody.zig");
-const PictureInPictureEvent = @import("../modules/picture-in-picture/generated/PictureInPictureEvent.zig");
 const PictureInPictureWindow = @import("../modules/picture-in-picture/generated/PictureInPictureWindow.zig");
 const PointerTimeline = @import("../modules/pointer-animations/generated/PointerTimeline.zig");
 const PortalActivateEvent = @import("../modules/portals/generated/PortalActivateEvent.zig");
@@ -444,8 +419,6 @@ const PreferenceObject = @import("../modules/mediaqueries-5/generated/Preference
 const Presentation = @import("../modules/presentation-api/generated/Presentation.zig");
 const PresentationAvailability = @import("../modules/presentation-api/generated/PresentationAvailability.zig");
 const PresentationConnection = @import("../modules/presentation-api/generated/PresentationConnection.zig");
-const PresentationConnectionAvailableEvent = @import("../modules/presentation-api/generated/PresentationConnectionAvailableEvent.zig");
-const PresentationConnectionCloseEvent = @import("../modules/presentation-api/generated/PresentationConnectionCloseEvent.zig");
 const PresentationConnectionList = @import("../modules/presentation-api/generated/PresentationConnectionList.zig");
 const PresentationReceiver = @import("../modules/presentation-api/generated/PresentationReceiver.zig");
 const PresentationRequest = @import("../modules/presentation-api/generated/PresentationRequest.zig");
@@ -468,19 +441,15 @@ const RestrictionTarget = @import("../modules/element-capture/generated/Restrict
 const Rewriter = @import("../modules/writing-assistance-apis/generated/Rewriter.zig");
 const RGBColor = @import("../modules/dom-style/generated/RGBColor.zig");
 const RTCCertificate = @import("../modules/webrtc/generated/RTCCertificate.zig");
-const RTCDataChannelEvent = @import("../modules/webrtc/generated/RTCDataChannelEvent.zig");
 const RTCDtlsTransport = @import("../modules/webrtc/generated/RTCDtlsTransport.zig");
 const RTCDTMFSender = @import("../modules/webrtc/generated/RTCDTMFSender.zig");
-const RTCDTMFToneChangeEvent = @import("../modules/webrtc/generated/RTCDTMFToneChangeEvent.zig");
 const RTCEncodedAudioFrame = @import("../modules/webrtc-encoded-transform/generated/RTCEncodedAudioFrame.zig");
 const RTCEncodedVideoFrame = @import("../modules/webrtc-encoded-transform/generated/RTCEncodedVideoFrame.zig");
 const RTCError = @import("../modules/webrtc/generated/RTCError.zig");
-const RTCErrorEvent = @import("../modules/webrtc/generated/RTCErrorEvent.zig");
 const RTCIceCandidatePair = @import("../modules/webrtc/generated/RTCIceCandidatePair.zig");
 const RTCIceCandidatePairEvent = @import("../modules/webrtc-extensions/generated/RTCIceCandidatePairEvent.zig");
 const RTCIceTransport = @import("../modules/webrtc/generated/RTCIceTransport.zig");
 const RTCIdentityAssertion = @import("../modules/webrtc-identity/generated/RTCIdentityAssertion.zig");
-const RTCPeerConnectionIceErrorEvent = @import("../modules/webrtc/generated/RTCPeerConnectionIceErrorEvent.zig");
 const RTCRtpReceiver = @import("../modules/webrtc/generated/RTCRtpReceiver.zig");
 const RTCRtpScriptTransform = @import("../modules/webrtc-encoded-transform/generated/RTCRtpScriptTransform.zig");
 const RTCRtpSender = @import("../modules/webrtc/generated/RTCRtpSender.zig");
@@ -489,16 +458,13 @@ const RTCRtpSFrameEncryptor = @import("../modules/webrtc-encoded-transform/gener
 const RTCRtpTransceiver = @import("../modules/webrtc/generated/RTCRtpTransceiver.zig");
 const RTCSctpTransport = @import("../modules/webrtc/generated/RTCSctpTransport.zig");
 const RTCStatsReport = @import("../modules/webrtc/generated/RTCStatsReport.zig");
-const RTCTrackEvent = @import("../modules/webrtc/generated/RTCTrackEvent.zig");
 const Sanitizer = @import("../modules/html/generated/Sanitizer.zig");
 const ScreenDetailed = @import("../modules/window-management/generated/ScreenDetailed.zig");
 const ScreenDetails = @import("../modules/window-management/generated/ScreenDetails.zig");
 const ScriptingPolicyReportBody = @import("../modules/csp-next/generated/ScriptingPolicyReportBody.zig");
 const ScriptProcessorNode = @import("../modules/webaudio/generated/ScriptProcessorNode.zig");
 const ScrollTimeline = @import("../modules/scroll-animations/generated/ScrollTimeline.zig");
-const SecurityPolicyViolationEvent = @import("../modules/csp/generated/SecurityPolicyViolationEvent.zig");
 const Sensor = @import("../modules/generic-sensor/generated/Sensor.zig");
-const SensorErrorEvent = @import("../modules/generic-sensor/generated/SensorErrorEvent.zig");
 const SequenceEffect = @import("../modules/web-animations-2/generated/SequenceEffect.zig");
 const Serial = @import("../modules/serial/generated/Serial.zig");
 const SerialPort = @import("../modules/serial/generated/SerialPort.zig");
@@ -510,19 +476,15 @@ const SmartCardConnection = @import("../modules/web-smart-card/generated/SmartCa
 const SmartCardContext = @import("../modules/web-smart-card/generated/SmartCardContext.zig");
 const SmartCardError = @import("../modules/web-smart-card/generated/SmartCardError.zig");
 const SmartCardResourceManager = @import("../modules/web-smart-card/generated/SmartCardResourceManager.zig");
-const SnapEvent = @import("../modules/css-scroll-snap-2/generated/SnapEvent.zig");
 const SourceBufferList = @import("../modules/media-source/generated/SourceBufferList.zig");
 const SpeechGrammar = @import("../modules/speech-api/generated/SpeechGrammar.zig");
 const SpeechGrammarList = @import("../modules/speech-api/generated/SpeechGrammarList.zig");
 const SpeechRecognition = @import("../modules/speech-api/generated/SpeechRecognition.zig");
 const SpeechRecognitionAlternative = @import("../modules/speech-api/generated/SpeechRecognitionAlternative.zig");
-const SpeechRecognitionErrorEvent = @import("../modules/speech-api/generated/SpeechRecognitionErrorEvent.zig");
-const SpeechRecognitionEvent = @import("../modules/speech-api/generated/SpeechRecognitionEvent.zig");
 const SpeechRecognitionPhrase = @import("../modules/speech-api/generated/SpeechRecognitionPhrase.zig");
 const SpeechRecognitionResult = @import("../modules/speech-api/generated/SpeechRecognitionResult.zig");
 const SpeechRecognitionResultList = @import("../modules/speech-api/generated/SpeechRecognitionResultList.zig");
 const SpeechSynthesisErrorEvent = @import("../modules/speech-api/generated/SpeechSynthesisErrorEvent.zig");
-const SpeechSynthesisEvent = @import("../modules/speech-api/generated/SpeechSynthesisEvent.zig");
 const StereoPannerNode = @import("../modules/webaudio/generated/StereoPannerNode.zig");
 const StorageAccessHandle = @import("../modules/saa-non-cookie-storage/generated/StorageAccessHandle.zig");
 const StorageBucket = @import("../modules/storage-buckets/generated/StorageBucket.zig");
@@ -612,7 +574,6 @@ const SyncManager = @import("../modules/background-sync/generated/SyncManager.zi
 const Table = @import("../modules/wasm-js-api/generated/Table.zig");
 const Tag = @import("../modules/wasm-js-api/generated/Tag.zig");
 const TaskAttributionTiming = @import("../modules/longtasks/generated/TaskAttributionTiming.zig");
-const TaskPriorityChangeEvent = @import("../modules/scheduling-apis/generated/TaskPriorityChangeEvent.zig");
 const TCPServerSocket = @import("../modules/direct-sockets/generated/TCPServerSocket.zig");
 const TCPSocket = @import("../modules/direct-sockets/generated/TCPSocket.zig");
 const TextDetector = @import("../modules/text-detection-api/generated/TextDetector.zig");
@@ -621,14 +582,12 @@ const TextFormatUpdateEvent = @import("../modules/edit-context/generated/TextFor
 const TextTrack = @import("../modules/html/generated/TextTrack.zig");
 const TextTrackCueList = @import("../modules/html/generated/TextTrackCueList.zig");
 const TextTrackList = @import("../modules/html/generated/TextTrackList.zig");
-const TextUpdateEvent = @import("../modules/edit-context/generated/TextUpdateEvent.zig");
 const TimeEvent = @import("../modules/svg-animations/generated/TimeEvent.zig");
 const TimeRanges = @import("../modules/html/generated/TimeRanges.zig");
 const Tool = @import("../modules/webmcp/generated/Tool.zig");
 const ToolActivatedEvent = @import("../modules/webmcp/generated/ToolActivatedEvent.zig");
 const ToolCancelEvent = @import("../modules/webmcp/generated/ToolCancelEvent.zig");
 const TrackEvent = @import("../modules/html/generated/TrackEvent.zig");
-const TransitionEvent = @import("../modules/css-transitions/generated/TransitionEvent.zig");
 const Translator = @import("../modules/translation-api/generated/Translator.zig");
 const TrustedHTMLParserOptions = @import("../modules/trusted-types/generated/TrustedHTMLParserOptions.zig");
 const UDPSocket = @import("../modules/direct-sockets/generated/UDPSocket.zig");
@@ -637,7 +596,6 @@ const URLPattern = @import("../modules/urlpattern/generated/URLPattern.zig");
 const USB = @import("../modules/usb/generated/USB.zig");
 const USBAlternateInterface = @import("../modules/usb/generated/USBAlternateInterface.zig");
 const USBConfiguration = @import("../modules/usb/generated/USBConfiguration.zig");
-const USBConnectionEvent = @import("../modules/usb/generated/USBConnectionEvent.zig");
 const USBDevice = @import("../modules/usb/generated/USBDevice.zig");
 const USBEndpoint = @import("../modules/usb/generated/USBEndpoint.zig");
 const USBInterface = @import("../modules/usb/generated/USBInterface.zig");
@@ -688,7 +646,6 @@ const WEBGL_shader_pixel_local_storage = @import("../modules/webgl_shader_pixel_
 const WEBGL_stencil_texturing = @import("../modules/webgl_stencil_texturing/generated/WEBGL_stencil_texturing.zig");
 const WebGLActiveInfo = @import("../modules/webgl1/generated/WebGLActiveInfo.zig");
 const WebGLBuffer = @import("../modules/webgl1/generated/WebGLBuffer.zig");
-const WebGLContextEvent = @import("../modules/webgl1/generated/WebGLContextEvent.zig");
 const WebGLFramebuffer = @import("../modules/webgl1/generated/WebGLFramebuffer.zig");
 const WebGLObject = @import("../modules/webgl1/generated/WebGLObject.zig");
 const WebGLProgram = @import("../modules/webgl1/generated/WebGLProgram.zig");
@@ -715,7 +672,6 @@ const WebTransportSendStream = @import("../modules/webtransport/generated/WebTra
 const WebTransportWriter = @import("../modules/webtransport/generated/WebTransportWriter.zig");
 const WGSLLanguageFeatures = @import("../modules/webgpu/generated/WGSLLanguageFeatures.zig");
 const WindowControlsOverlay = @import("../modules/window-controls-overlay/generated/WindowControlsOverlay.zig");
-const WindowControlsOverlayGeometryChangeEvent = @import("../modules/window-controls-overlay/generated/WindowControlsOverlayGeometryChangeEvent.zig");
 const Worklet = @import("../modules/html/generated/Worklet.zig");
 const WorkletAnimation = @import("../modules/css-animation-worklet/generated/WorkletAnimation.zig");
 const Writer = @import("../modules/writing-assistance-apis/generated/Writer.zig");
@@ -741,12 +697,9 @@ const XRHitTestResult = @import("../modules/webxr-hit-test/generated/XRHitTestRe
 const XRHitTestSource = @import("../modules/webxr-hit-test/generated/XRHitTestSource.zig");
 const XRInputSource = @import("../modules/webxr/generated/XRInputSource.zig");
 const XRInputSourceArray = @import("../modules/webxr/generated/XRInputSourceArray.zig");
-const XRInputSourceEvent = @import("../modules/webxr/generated/XRInputSourceEvent.zig");
-const XRInputSourcesChangeEvent = @import("../modules/webxr/generated/XRInputSourcesChangeEvent.zig");
 const XRJointPose = @import("../modules/webxr-hand-input/generated/XRJointPose.zig");
 const XRJointSpace = @import("../modules/webxr-hand-input/generated/XRJointSpace.zig");
 const XRLayer = @import("../modules/webxr/generated/XRLayer.zig");
-const XRLayerEvent = @import("../modules/webxrlayers/generated/XRLayerEvent.zig");
 const XRLightEstimate = @import("../modules/webxr-lighting-estimation/generated/XRLightEstimate.zig");
 const XRLightProbe = @import("../modules/webxr-lighting-estimation/generated/XRLightProbe.zig");
 const XRMediaBinding = @import("../modules/webxrlayers/generated/XRMediaBinding.zig");
@@ -760,11 +713,9 @@ const XRProjectionLayer = @import("../modules/webxrlayers/generated/XRProjection
 const XRQuadLayer = @import("../modules/webxrlayers/generated/XRQuadLayer.zig");
 const XRRay = @import("../modules/webxr-hit-test/generated/XRRay.zig");
 const XRReferenceSpace = @import("../modules/webxr/generated/XRReferenceSpace.zig");
-const XRReferenceSpaceEvent = @import("../modules/webxr/generated/XRReferenceSpaceEvent.zig");
 const XRRenderState = @import("../modules/webxr/generated/XRRenderState.zig");
 const XRRigidTransform = @import("../modules/webxr/generated/XRRigidTransform.zig");
 const XRSession = @import("../modules/webxr/generated/XRSession.zig");
-const XRSessionEvent = @import("../modules/webxr/generated/XRSessionEvent.zig");
 const XRSpace = @import("../modules/webxr/generated/XRSpace.zig");
 const XRSubImage = @import("../modules/webxrlayers/generated/XRSubImage.zig");
 const XRSystem = @import("../modules/webxr/generated/XRSystem.zig");
@@ -801,7 +752,6 @@ pub fn registerTypes() []const type {
         AnimationEffect,
         AnimationEvent,
         AnimationNodeList,
-        AnimationPlaybackEvent,
         AnimationTimeline,
         AnimationTrigger,
         Attribution,
@@ -812,7 +762,6 @@ pub fn registerTypes() []const type {
         AudioEncoder,
         AudioParamMap,
         AudioPlaybackStats,
-        AudioProcessingEvent,
         AudioScheduledSourceNode,
         AudioSession,
         AudioSinkInfo,
@@ -830,7 +779,6 @@ pub fn registerTypes() []const type {
         Baseline,
         BeforeInstallPromptEvent,
         BeforeUnloadEvent,
-        BlobEvent,
         BluetoothAdvertisingEvent,
         BluetoothCharacteristicProperties,
         BluetoothDataFilter,
@@ -856,22 +804,16 @@ pub fn registerTypes() []const type {
         CanvasPattern,
         CaptureActionEvent,
         CaptureController,
-        CapturedMouseEvent,
         CaretPosition,
         ChannelMergerNode,
         ChannelSplitterNode,
         ChapterInformation,
-        CharacterBoundsUpdateEvent,
-        ClipboardChangeEvent,
-        ClipboardEvent,
         ClipboardItem,
         CloseWatcher,
-        CommandEvent,
         ConstantSourceNode,
         ContactAddress,
         ContainerQueryList,
         ContentIndex,
-        ContentVisibilityAutoStateChangeEvent,
         ConvolverNode,
         CookieStoreManager,
         Counter,
@@ -967,7 +909,6 @@ pub fn registerTypes() []const type {
         DigitalGoodsService,
         DocumentCSS,
         DocumentPictureInPicture,
-        DocumentPictureInPictureEvent,
         DocumentStyle,
         DocumentTimeline,
         DOMImplementationCSS,
@@ -1017,14 +958,12 @@ pub fn registerTypes() []const type {
         FontFaceFeatures,
         FontFacePalette,
         FontFacePalettes,
-        FontFaceSetLoadEvent,
         FontFaceVariationAxis,
         FontFaceVariations,
         FontMetrics,
         FragmentDirective,
         Gamepad,
         GamepadButton,
-        GamepadEvent,
         GamepadHapticActuator,
         Geolocation,
         GeolocationCoordinates,
@@ -1060,7 +999,6 @@ pub fn registerTypes() []const type {
         GPUSupportedLimits,
         GPUTexture,
         GPUTextureView,
-        GPUUncapturedErrorEvent,
         GPUValidationError,
         GravitySensor,
         GroupEffect,
@@ -1069,9 +1007,7 @@ pub fn registerTypes() []const type {
         HandwritingRecognizer,
         HandwritingStroke,
         HID,
-        HIDConnectionEvent,
         HIDDevice,
-        HIDInputReportEvent,
         Highlight,
         HighlightRegistry,
         HTMLCameraElement,
@@ -1087,7 +1023,6 @@ pub fn registerTypes() []const type {
         HTMLUserMediaElement,
         IDBCursorWithValue,
         IDBRecord,
-        IDBVersionChangeEvent,
         IdentityCredentialError,
         IdleDetector,
         IIRFilterNode,
@@ -1127,14 +1062,11 @@ pub fn registerTypes() []const type {
         MathMLAnchorElement,
         MathMLElement,
         MediaElementAudioSourceNode,
-        MediaEncryptedEvent,
-        MediaKeyMessageEvent,
         MediaKeys,
         MediaKeySession,
         MediaKeyStatusMap,
         MediaKeySystemAccess,
         MediaMetadata,
-        MediaQueryListEvent,
         MediaSession,
         MediaSourceHandle,
         MediaStream,
@@ -1143,15 +1075,12 @@ pub fn registerTypes() []const type {
         MediaStreamTrack,
         MediaStreamTrackAudioSourceNode,
         MediaStreamTrackAudioStats,
-        MediaStreamTrackEvent,
         MediaStreamTrackHandle,
         MediaStreamTrackVideoStats,
         Memory,
         MIDIAccess,
-        MIDIConnectionEvent,
         MIDIInput,
         MIDIInputMap,
-        MIDIMessageEvent,
         MIDIOutput,
         MIDIOutputMap,
         MIDIPort,
@@ -1198,8 +1127,6 @@ pub fn registerTypes() []const type {
         OverconstrainedError,
         OverscrollEvent,
         OVR_multiview2,
-        PageRevealEvent,
-        PageSwapEvent,
         PannerNode,
         Path2D,
         PaymentManager,
@@ -1221,7 +1148,6 @@ pub fn registerTypes() []const type {
         PeriodicWave,
         PermissionsPolicy,
         PermissionsPolicyViolationReportBody,
-        PictureInPictureEvent,
         PictureInPictureWindow,
         PointerTimeline,
         PortalActivateEvent,
@@ -1231,8 +1157,6 @@ pub fn registerTypes() []const type {
         Presentation,
         PresentationAvailability,
         PresentationConnection,
-        PresentationConnectionAvailableEvent,
-        PresentationConnectionCloseEvent,
         PresentationConnectionList,
         PresentationReceiver,
         PresentationRequest,
@@ -1255,19 +1179,15 @@ pub fn registerTypes() []const type {
         Rewriter,
         RGBColor,
         RTCCertificate,
-        RTCDataChannelEvent,
         RTCDtlsTransport,
         RTCDTMFSender,
-        RTCDTMFToneChangeEvent,
         RTCEncodedAudioFrame,
         RTCEncodedVideoFrame,
         RTCError,
-        RTCErrorEvent,
         RTCIceCandidatePair,
         RTCIceCandidatePairEvent,
         RTCIceTransport,
         RTCIdentityAssertion,
-        RTCPeerConnectionIceErrorEvent,
         RTCRtpReceiver,
         RTCRtpScriptTransform,
         RTCRtpSender,
@@ -1276,16 +1196,13 @@ pub fn registerTypes() []const type {
         RTCRtpTransceiver,
         RTCSctpTransport,
         RTCStatsReport,
-        RTCTrackEvent,
         Sanitizer,
         ScreenDetailed,
         ScreenDetails,
         ScriptingPolicyReportBody,
         ScriptProcessorNode,
         ScrollTimeline,
-        SecurityPolicyViolationEvent,
         Sensor,
-        SensorErrorEvent,
         SequenceEffect,
         Serial,
         SerialPort,
@@ -1297,19 +1214,15 @@ pub fn registerTypes() []const type {
         SmartCardContext,
         SmartCardError,
         SmartCardResourceManager,
-        SnapEvent,
         SourceBufferList,
         SpeechGrammar,
         SpeechGrammarList,
         SpeechRecognition,
         SpeechRecognitionAlternative,
-        SpeechRecognitionErrorEvent,
-        SpeechRecognitionEvent,
         SpeechRecognitionPhrase,
         SpeechRecognitionResult,
         SpeechRecognitionResultList,
         SpeechSynthesisErrorEvent,
-        SpeechSynthesisEvent,
         StereoPannerNode,
         StorageAccessHandle,
         StorageBucket,
@@ -1399,7 +1312,6 @@ pub fn registerTypes() []const type {
         Table,
         Tag,
         TaskAttributionTiming,
-        TaskPriorityChangeEvent,
         TCPServerSocket,
         TCPSocket,
         TextDetector,
@@ -1408,14 +1320,12 @@ pub fn registerTypes() []const type {
         TextTrack,
         TextTrackCueList,
         TextTrackList,
-        TextUpdateEvent,
         TimeEvent,
         TimeRanges,
         Tool,
         ToolActivatedEvent,
         ToolCancelEvent,
         TrackEvent,
-        TransitionEvent,
         Translator,
         TrustedHTMLParserOptions,
         UDPSocket,
@@ -1424,7 +1334,6 @@ pub fn registerTypes() []const type {
         USB,
         USBAlternateInterface,
         USBConfiguration,
-        USBConnectionEvent,
         USBDevice,
         USBEndpoint,
         USBInterface,
@@ -1475,7 +1384,6 @@ pub fn registerTypes() []const type {
         WEBGL_stencil_texturing,
         WebGLActiveInfo,
         WebGLBuffer,
-        WebGLContextEvent,
         WebGLFramebuffer,
         WebGLObject,
         WebGLProgram,
@@ -1502,7 +1410,6 @@ pub fn registerTypes() []const type {
         WebTransportWriter,
         WGSLLanguageFeatures,
         WindowControlsOverlay,
-        WindowControlsOverlayGeometryChangeEvent,
         Worklet,
         WorkletAnimation,
         Writer,
@@ -1528,12 +1435,9 @@ pub fn registerTypes() []const type {
         XRHitTestSource,
         XRInputSource,
         XRInputSourceArray,
-        XRInputSourceEvent,
-        XRInputSourcesChangeEvent,
         XRJointPose,
         XRJointSpace,
         XRLayer,
-        XRLayerEvent,
         XRLightEstimate,
         XRLightProbe,
         XRMediaBinding,
@@ -1547,11 +1451,9 @@ pub fn registerTypes() []const type {
         XRQuadLayer,
         XRRay,
         XRReferenceSpace,
-        XRReferenceSpaceEvent,
         XRRenderState,
         XRRigidTransform,
         XRSession,
-        XRSessionEvent,
         XRSpace,
         XRSubImage,
         XRSystem,

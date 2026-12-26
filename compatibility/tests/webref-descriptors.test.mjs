@@ -26,7 +26,7 @@ test("WebRef descriptors preserve every definition kind and member range", () =>
   assert.deepEqual(descriptor.counts.byKind, { callback: 1, dictionary: 1, enum: 1, interface: 1 });
   assert.deepEqual(descriptor.values.map((value) => value.value), ["a", "b"]);
   const callback = descriptor.definitions.find((definition) => definition.name === "Done");
-  assert.deepEqual(callback.arguments, [{ name: "value", type: "DOMString", optional: false, variadic: false, default: null, extendedAttributes: [] }]);
+  assert.deepEqual(callback.arguments, [{ name: "value", type: "DOMString", typeDescriptor: null, optional: false, variadic: false, default: null, extendedAttributes: [] }]);
   assert.deepEqual(callback.extendedAttributes, [{ name: "Exposed", value: "Window" }]);
   for (const definition of descriptor.definitions) {
     assert.equal(descriptor.members.slice(definition.memberStart, definition.memberStart + definition.memberCount).every((member) => member.interfaceId === definition.id), true);

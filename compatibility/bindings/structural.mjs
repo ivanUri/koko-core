@@ -162,7 +162,7 @@ function missingMembers(definition, api) {
 function renderType(type, definitions) {
   if (!type) return ".{ .kind = .none }";
   const descriptor = typeDescriptorSource(type, definitions);
-  const lines = [`.{ .id = ${zigString(descriptor.id)}, .kind = .${descriptor.kind}, .native_kind = .${descriptor.nativeKind}, .idl = ${zigString(descriptor.idl)}, .name = ${zigString(descriptor.name)}, .nullable = ${descriptor.nullable}`];
+  const lines = [`.{ .id = ${zigString(descriptor.id)}, .kind = .${tag(descriptor.kind)}, .native_kind = .${tag(descriptor.nativeKind)}, .idl = ${zigString(descriptor.idl)}, .name = ${zigString(descriptor.name)}, .nullable = ${descriptor.nullable}`];
   if (descriptor.children.length) lines.push(`, .children = &.{ ${descriptor.children.map((child) => renderType(child, definitions)).join(", ")} }`);
   if (descriptor.target) lines.push(`, .target = &${renderType(descriptor.target, definitions)}`);
   return `${lines.join("")} }`;
@@ -173,10 +173,13 @@ function renderArguments(argumentsList, definitions) {
   return `&.{ ${argumentsList.map((argument) => `.{ .name = ${zigString(argument.name)}, .type = ${renderType(typeFor(argument, definitions), definitions)}, .optional = ${Boolean(argument.optional)}, .variadic = ${Boolean(argument.variadic)}, .default_value = ${zigString(argument.default)}, .extended_attributes_json = ${zigString(json(argument.extendedAttributes ?? []))} }`).join(", ")} }`;
 }
 
+// enum and union are Zig keywords, so those tags need quoting.
+const tag = (name) => ["enum", "union"].includes(name) ? `@"${name}"` : name;
+
 export function renderMember(member, definitions, structuralStatus = "integrated") {
   const type = typeFor(member, definitions);
   const returnDescriptor = ["operation", "constructor"].includes(member.kind) ? typeFor({ type: member.returnTypeDescriptor ?? member.returnType }, definitions) : null;
-  return `structural.Member{ .id = ${zigString(member.id)}, .name = ${zigString(member.name ?? member.kind)}, .kind = .${memberKind(member.kind)}, .signature = ${zigString(signatureKey(member))}, .static = ${Boolean(member.static)}, .readonly = ${Boolean(member.readonly)}, .required = ${Boolean(member.required)}, .variadic = ${Boolean(member.variadic)}, .type = ${renderType(type, definitions)}, .return_type = ${renderType(returnDescriptor, definitions)}, .arguments = ${renderArguments(member.arguments, definitions)}, .default_value = ${zigString(member.default)}, .source_file = ${zigString(member.source?.file)}, .source_line = ${Number(member.source?.line ?? 0)}, .structural_status = .${structuralStatus} }`;
+  return `structural.Member{ .id = ${zigString(member.id)}, .name = ${zigString(member.name ?? member.kind)}, .kind = .${tag(memberKind(member.kind))}, .signature = ${zigString(signatureKey(member))}, .static = ${Boolean(member.static)}, .readonly = ${Boolean(member.readonly)}, .required = ${Boolean(member.required)}, .variadic = ${Boolean(member.variadic)}, .type = ${renderType(type, definitions)}, .return_type = ${renderType(returnDescriptor, definitions)}, .arguments = ${renderArguments(member.arguments, definitions)}, .default_value = ${zigString(member.default)}, .source_file = ${zigString(member.source?.file)}, .source_line = ${Number(member.source?.line ?? 0)}, .structural_status = .${structuralStatus} }`;
 }
 
 export function memberSignature(member) {
@@ -197,7 +200,7 @@ function renderDefinition(definition, members, implementation, owner, definition
     "pub const definition = structural.Definition{",
     `    .id = ${zigString(definition.id)},`,
     `    .name = ${zigString(definition.name)},`,
-    `    .kind = .${definition.kind.replaceAll("-", "_")},`,
+    `    .kind = .${tag(definition.kind.replaceAll("-", "_"))},`,
     `    .specification = ${zigString(definition.specification ?? definition.category ?? "OTHER")},`,
     `    .source_file = ${zigString(definition.source?.file)},`,
     `    .source_line = ${Number(definition.source?.line ?? 0)},`,
@@ -216,7 +219,7 @@ function renderDefinition(definition, members, implementation, owner, definition
     "};",
     "",
     "pub const native = structural.NativeSkeleton{",
-    `    .id = definition.id, .name = definition.name, .kind = .${definition.kind.replaceAll("-", "_")},`,
+    `    .id = definition.id, .name = definition.name, .kind = .${tag(definition.kind.replaceAll("-", "_"))},`,
     "    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,",
     "};",
     "",
@@ -229,10 +232,10 @@ function renderStructuralModule() {
     `${GENERATED_MARKER.trimEnd()}`,
     "// Shared typed representation for every pinned WebIDL definition and member.",
     "",
-    "pub const DefinitionKind = enum { interface, callback_interface, namespace, interface_mixin, dictionary, enum, typedef, callback };",
+    "pub const DefinitionKind = enum { interface, callback_interface, namespace, interface_mixin, dictionary, @\"enum\", typedef, callback };",
     "pub const MemberKind = enum { attribute, operation, constant, constructor, maplike, setlike, iterable, async_iterable, dictionary_member, stringifier, getter, setter, deleter, legacycaller };",
-    "pub const TypeKind = enum { none, builtin, interface, callback_interface, dictionary, enum, typedef, callback, generic, union, external };",
-    "pub const NativeKind = enum { void, boolean, i8, u8, i16, u16, i32, u32, i64, u64, f32, f64, bigint, string, symbol, object, any, reference, sequence, record, promise, union, dictionary, callback, enumeration, typedef, typed_array };",
+    "pub const TypeKind = enum { none, builtin, interface, callback_interface, dictionary, @\"enum\", typedef, callback, generic, @\"union\", external };",
+    "pub const NativeKind = enum { void, boolean, i8, u8, i16, u16, i32, u32, i64, u64, f32, f64, bigint, string, symbol, object, any, reference, sequence, record, promise, @\"union\", dictionary, callback, enumeration, typedef, typed_array };",
     "pub const ImplementationStatus = enum { stub, partial, implemented, verified, out_of_scope };",
     "pub const StructuralStatus = enum { missing, declared, typed, integrated };",
     "",
