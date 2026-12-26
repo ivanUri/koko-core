@@ -50,7 +50,9 @@ node compatibility/cli.mjs baseline \
 
 # Generate runtime-visible Zig WebIDL stubs for definitions not yet owned by a
 # handwritten binding. Methods are no-op and attributes return null; generated
-# files are marked STUB and are appended after handwritten APIs.
+# files are marked STUB, grouped by their WebRef source IDL, and appended after
+# handwritten APIs. This covers the runtime interface-like surface, not every
+# WebRef dictionary/enum/typedef definition.
 node compatibility/cli.mjs zig-stubs \
   --inventory /tmp/koko-webref.json \
   --actual /tmp/koko-api.json \

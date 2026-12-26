@@ -1,0 +1,131 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+const js = @import("../../../js/js.zig");
+const Frame = @import("../../../browser/Frame.zig");
+
+const Stub = @This();
+
+_frame: *Frame,
+
+pub fn init(frame: *Frame) !*Stub {
+    return frame._factory.create(Stub{ ._frame = frame });
+}
+
+fn getNull(_: *const Stub) ?bool {
+    return null;
+}
+fn getNullStatic() ?bool {
+    return null;
+}
+fn setNull(_: *Stub, _: js.Value) void {}
+fn setNullStatic(_: js.Value) void {}
+fn noop() void {}
+
+pub const JsApi = struct {
+    pub const bridge = js.Bridge(Stub);
+    pub const Meta = struct {
+        pub const name = "MLGraphBuilder";
+        pub const prototype_chain = bridge.prototypeChain();
+        pub var class_id: bridge.ClassId = undefined;
+        pub const enumerable = false;
+    };
+    pub const constructor = bridge.constructor(Stub.init, .{ .length = 1 });
+    pub const member_1 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "abs" });
+    pub const member_2 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "add" });
+    pub const member_3 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "argMax" });
+    pub const member_4 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "argMin" });
+    pub const member_5 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "averagePool2d" });
+    pub const member_6 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "batchNormalization" });
+    pub const member_7 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "build" });
+    pub const member_8 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "cast" });
+    pub const member_9 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "ceil" });
+    pub const member_10 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "clamp" });
+    pub const member_11 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "concat" });
+    pub const member_12 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "constant" });
+    pub const member_13 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "conv2d" });
+    pub const member_14 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "convTranspose2d" });
+    pub const member_15 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "cos" });
+    pub const member_16 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "cumulativeSum" });
+    pub const member_17 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "dequantizeLinear" });
+    pub const member_18 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "div" });
+    pub const member_19 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "elu" });
+    pub const member_20 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "equal" });
+    pub const member_21 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "erf" });
+    pub const member_22 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "exp" });
+    pub const member_23 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "expand" });
+    pub const member_24 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "floor" });
+    pub const member_25 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "gather" });
+    pub const member_26 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "gatherElements" });
+    pub const member_27 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "gatherND" });
+    pub const member_28 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "gelu" });
+    pub const member_29 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "gemm" });
+    pub const member_30 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "greater" });
+    pub const member_31 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "greaterOrEqual" });
+    pub const member_32 = bridge.function(Stub.noop, .{ .noop = true, .length = 5, .js_name = "gru" });
+    pub const member_33 = bridge.function(Stub.noop, .{ .noop = true, .length = 5, .js_name = "gruCell" });
+    pub const member_34 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "hardSigmoid" });
+    pub const member_35 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "hardSwish" });
+    pub const member_36 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "identity" });
+    pub const member_37 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "input" });
+    pub const member_38 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "instanceNormalization" });
+    pub const member_39 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "isInfinite" });
+    pub const member_40 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "isNaN" });
+    pub const member_41 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "l2Pool2d" });
+    pub const member_42 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "layerNormalization" });
+    pub const member_43 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "leakyRelu" });
+    pub const member_44 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "lesser" });
+    pub const member_45 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "lesserOrEqual" });
+    pub const member_46 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "linear" });
+    pub const member_47 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "log" });
+    pub const member_48 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "logicalAnd" });
+    pub const member_49 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "logicalNot" });
+    pub const member_50 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "logicalOr" });
+    pub const member_51 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "logicalXor" });
+    pub const member_52 = bridge.function(Stub.noop, .{ .noop = true, .length = 5, .js_name = "lstm" });
+    pub const member_53 = bridge.function(Stub.noop, .{ .noop = true, .length = 6, .js_name = "lstmCell" });
+    pub const member_54 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "matmul" });
+    pub const member_55 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "max" });
+    pub const member_56 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "maxPool2d" });
+    pub const member_57 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "min" });
+    pub const member_58 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "mul" });
+    pub const member_59 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "neg" });
+    pub const member_60 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "notEqual" });
+    pub const member_61 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "pad" });
+    pub const member_62 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "pow" });
+    pub const member_63 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "prelu" });
+    pub const member_64 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "quantizeLinear" });
+    pub const member_65 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reciprocal" });
+    pub const member_66 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceL1" });
+    pub const member_67 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceL2" });
+    pub const member_68 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceLogSum" });
+    pub const member_69 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceLogSumExp" });
+    pub const member_70 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceMax" });
+    pub const member_71 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceMean" });
+    pub const member_72 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceMin" });
+    pub const member_73 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceProduct" });
+    pub const member_74 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceSum" });
+    pub const member_75 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reduceSumSquare" });
+    pub const member_76 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "relu" });
+    pub const member_77 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "resample2d" });
+    pub const member_78 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "reshape" });
+    pub const member_79 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "reverse" });
+    pub const member_80 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "roundEven" });
+    pub const member_81 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "scatterElements" });
+    pub const member_82 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "scatterND" });
+    pub const member_83 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "sigmoid" });
+    pub const member_84 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "sign" });
+    pub const member_85 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "sin" });
+    pub const member_86 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "slice" });
+    pub const member_87 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "softmax" });
+    pub const member_88 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "softplus" });
+    pub const member_89 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "softsign" });
+    pub const member_90 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "split" });
+    pub const member_91 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "sqrt" });
+    pub const member_92 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "sub" });
+    pub const member_93 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "tan" });
+    pub const member_94 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "tanh" });
+    pub const member_95 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "tile" });
+    pub const member_96 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "transpose" });
+    pub const member_97 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "triangular" });
+    pub const member_98 = bridge.function(Stub.noop, .{ .noop = true, .length = 3, .js_name = "where" });
+};

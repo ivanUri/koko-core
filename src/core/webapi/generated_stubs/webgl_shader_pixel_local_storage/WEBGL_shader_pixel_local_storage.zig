@@ -1,0 +1,58 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+const js = @import("../../../js/js.zig");
+const Frame = @import("../../../browser/Frame.zig");
+
+const Stub = @This();
+
+_frame: *Frame,
+
+pub fn init(frame: *Frame) !*Stub {
+    return frame._factory.create(Stub{ ._frame = frame });
+}
+
+fn getNull(_: *const Stub) ?bool {
+    return null;
+}
+fn getNullStatic() ?bool {
+    return null;
+}
+fn setNull(_: *Stub, _: js.Value) void {}
+fn setNullStatic(_: js.Value) void {}
+fn noop() void {}
+
+pub const JsApi = struct {
+    pub const bridge = js.Bridge(Stub);
+    pub const Meta = struct {
+        pub const name = "WEBGL_shader_pixel_local_storage";
+        pub const prototype_chain = bridge.prototypeChain();
+        pub var class_id: bridge.ClassId = undefined;
+        pub const enumerable = false;
+    };
+    pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
+    pub const LOAD_OP_CLEAR_WEBGL = bridge.property(null, .{ .template = true });
+    pub const LOAD_OP_LOAD_WEBGL = bridge.property(null, .{ .template = true });
+    pub const LOAD_OP_ZERO_WEBGL = bridge.property(null, .{ .template = true });
+    pub const MAX_COMBINED_DRAW_BUFFERS_AND_PIXEL_LOCAL_STORAGE_PLANES_WEBGL = bridge.property(null, .{ .template = true });
+    pub const MAX_PIXEL_LOCAL_STORAGE_PLANES_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_CLEAR_VALUE_FLOAT_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_CLEAR_VALUE_INT_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_CLEAR_VALUE_UNSIGNED_INT_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_INTERNAL_FORMAT_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_STORAGE_ACTIVE_PLANES_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_TEXTURE_LAYER_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_TEXTURE_LEVEL_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_TEXTURE_NAME_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_USAGE_ALWAYS_NONCOHERENT_BIT_WEBGL = bridge.property(null, .{ .template = true });
+    pub const PIXEL_LOCAL_USAGE_WEBGL = bridge.property(null, .{ .template = true });
+    pub const STORE_OP_STORE_WEBGL = bridge.property(null, .{ .template = true });
+    pub const member_16 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "beginPixelLocalStorageWEBGL" });
+    pub const member_17 = bridge.function(Stub.noop, .{ .noop = true, .length = 1, .js_name = "endPixelLocalStorageWEBGL" });
+    pub const member_18 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "framebufferPixelLocalClearValuefvWEBGL" });
+    pub const member_19 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "framebufferPixelLocalClearValueivWEBGL" });
+    pub const member_20 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "framebufferPixelLocalClearValueuivWEBGL" });
+    pub const member_21 = bridge.function(Stub.noop, .{ .noop = true, .length = 5, .js_name = "framebufferTexturePixelLocalStorageWEBGL" });
+    pub const member_22 = bridge.function(Stub.noop, .{ .noop = true, .length = 2, .js_name = "getFramebufferPixelLocalStorageParameterWEBGL" });
+    pub const member_23 = bridge.function(Stub.noop, .{ .noop = true, .length = 0, .js_name = "isCoherent" });
+    pub const member_24 = bridge.function(Stub.noop, .{ .noop = true, .length = 0, .js_name = "pixelLocalStorageBarrierWEBGL" });
+};

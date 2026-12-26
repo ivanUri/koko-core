@@ -1,9 +1,14 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { mkdir, readFile, readdir, rmdir, unlink, writeFile } from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
 import { readJson } from "../lib/io.mjs";
 
 const GENERATED_MARKER = "// Koko generated Web API stub; status: STUB; do not hand-edit.\n";
 const ZIG_KEYWORDS = new Set("addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern fn for if inline noalias noinline nosuspend opaque or orelse packed pub resume return linksection struct suspend switch test threadlocal try union unreachable usingnamespace var volatile while".split(" "));
+
+// V8 installs this namespace while creating a context. Keep the WebRef
+// declaration in the type registry, but do not put a second property on the
+// global object before V8 installs its native implementation.
+const NATIVE_GLOBAL_NAMES = new Set(["WebAssembly"]);
 
 function zigIdent(value) {
   const text = String(value);
@@ -12,6 +17,25 @@ function zigIdent(value) {
 
 function fileSlug(value) {
   return String(value).replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "unnamed";
+}
+
+function sourceFolder(definition) {
+  const sourceFile = definition.source?.file ?? "other.idl";
+  const sourceName = basename(sourceFile).replace(/\.[^.]+$/, "");
+  return fileSlug(sourceName.toLowerCase());
+}
+
+function mergeDefinitions(definitions) {
+  const byName = new Map();
+  for (const definition of definitions) {
+    const existing = byName.get(definition.name);
+    if (!existing) {
+      byName.set(definition.name, { ...definition, members: [...(definition.members ?? [])] });
+      continue;
+    }
+    existing.members.push(...(definition.members ?? []));
+  }
+  return [...byName.values()];
 }
 
 function minArity(members) {
@@ -38,12 +62,12 @@ function options(staticMember, name) {
   return `.{ ${values.join(", ")} }`;
 }
 
-function renderStub(definition) {
+function renderStub(definition, relativePrefix) {
   const members = groupedMembers(definition);
   const lines = [
     GENERATED_MARKER,
-    "const js = @import(\"../../js/js.zig\");",
-    "const Frame = @import(\"../../browser/Frame.zig\");",
+    `const js = @import(\"${relativePrefix}js/js.zig\");`,
+    `const Frame = @import(\"${relativePrefix}browser/Frame.zig\");`,
     "",
     "const Stub = @This();",
     "",
@@ -66,6 +90,7 @@ function renderStub(definition) {
     "        pub const prototype_chain = bridge.prototypeChain();",
     "        pub var class_id: bridge.ClassId = undefined;",
     "        pub const enumerable = false;",
+    ...(NATIVE_GLOBAL_NAMES.has(definition.name) ? ["        pub const skip_global = true;"] : []),
     "    };",
   ];
   if (["interface", "callback-interface"].includes(definition.kind)) {
@@ -109,24 +134,58 @@ async function writeGenerated(file, source) {
   await writeFile(file, source, "utf8");
 }
 
+async function removeStaleGenerated(directory, keep) {
+  let entries;
+  try {
+    entries = await readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === "ENOENT") return;
+    throw error;
+  }
+  for (const entry of entries) {
+    const file = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await removeStaleGenerated(file, keep);
+      try {
+        if ((await readdir(file)).length === 0) await rmdir(file);
+      } catch (error) {
+        if (error.code !== "ENOENT" && error.code !== "ENOTEMPTY") throw error;
+      }
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith(".zig") || keep.has(file)) continue;
+    const source = await readFile(file, "utf8");
+    if (source.startsWith(GENERATED_MARKER)) await unlink(file);
+  }
+}
+
 export async function generateZigStubs({ inventory, actual = null, output, aggregate }) {
   const expected = typeof inventory === "string" ? await readJson(inventory) : inventory;
   const actualNames = await existingInterfaceNames(actual);
-  const definitions = expected.definitions.filter((definition) =>
+  const definitions = mergeDefinitions(expected.definitions.filter((definition) =>
     ["interface", "callback-interface", "namespace"].includes(definition.kind) &&
-    definition.applicable !== false && !actualNames.has(definition.name));
+    definition.applicable !== false && !actualNames.has(definition.name)
+  ));
   const destination = resolve(output);
   await mkdir(destination, { recursive: true });
   const imports = [];
   for (const definition of definitions.sort((a, b) => a.id.localeCompare(b.id))) {
-    const fileName = `${fileSlug(definition.name)}.zig`;
+    const fileName = `${sourceFolder(definition)}/${fileSlug(definition.name)}.zig`;
     const file = join(destination, fileName);
-    await writeGenerated(file, renderStub(definition));
+    const relativePrefix = "../".repeat(fileName.split("/").length + 1);
+    await writeGenerated(file, renderStub(definition, relativePrefix));
     imports.push({ definition, fileName });
   }
+  await removeStaleGenerated(destination, new Set(imports.map((item) => join(destination, item.fileName))));
   if (aggregate) {
     const aggregatePath = resolve(aggregate);
-    const lines = [GENERATED_MARKER, "// Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.", ""];
+    const lines = [
+      GENERATED_MARKER,
+      "// Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.",
+      `// Scope: ${definitions.length} applicable interface-like definitions; WebRef inventory has ${expected.definitions.length} total definitions.`,
+      "// Files are grouped by their source IDL filename; this is a runtime surface stub, not semantic WebIDL implementation.",
+      "",
+    ];
     for (const item of imports) lines.push(`const ${fileSlug(item.definition.name)} = @import(\"generated_stubs/${item.fileName}\");`);
     lines.push("", "pub fn registerTypes() []const type {", "    return &.{");
     for (const item of imports) lines.push(`        ${fileSlug(item.definition.name)},`);
