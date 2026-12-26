@@ -22,7 +22,7 @@ pub const definition = structural.Definition{
         .{ .id = "MessageChannel/attribute/port2/a3a0f854a8ac03df3b66160b", .name = "port2", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"port2\",\"static\":false,\"special\":[],\"type\":\"MessagePort\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "MessagePort", .name = "MessagePort", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2737, .structural_status = .integrated },
         .{ .id = "MessageChannel/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2734, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/MessageChannel.zig",
+    .owner = "src/core/webapi/modules/event/MessageChannel.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

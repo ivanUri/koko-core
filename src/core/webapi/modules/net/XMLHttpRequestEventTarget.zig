@@ -13,7 +13,7 @@
 
 const js = @import("../../../js/js.zig");
 
-const EventTarget = @import("../base/EventTarget.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const ProgressEvent = @import("../event/ProgressEvent.zig");
 
 const Execution = js.Execution;

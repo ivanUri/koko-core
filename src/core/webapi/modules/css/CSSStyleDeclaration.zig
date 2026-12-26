@@ -19,7 +19,7 @@ const StyleEngine = @import("../../../browser/StyleEngine.zig").StyleEngine;
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Element = @import("../dom/Element.zig");
-const CSS = @import("../base/CSS.zig");
+const CSS = @import("CSS.zig");
 const CSSRule = @import("CSSRule.zig");
 const ComputedStyleProps = @import("computed_style_properties.zig");
 

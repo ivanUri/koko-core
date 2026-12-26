@@ -22,12 +22,12 @@ const js = @import("../js/js.zig");
 const v8 = js.v8;
 const storage = @import("../webapi/modules/storage/storage.zig");
 const Navigation = @import("../webapi/modules/navigation/Navigation.zig");
-const History = @import("../webapi/modules/base/History.zig");
+const History = @import("../webapi/modules/navigation/History.zig");
 
 const Frame = @import("Frame.zig");
 const Page = @import("Page.zig");
 const IFrame = @import("../webapi/modules/element/html/IFrame.zig");
-const URL = @import("../webapi/modules/base/URL.zig");
+const URL = @import("../webapi/modules/url/URL.zig");
 const BrowserURL = @import("URL.zig");
 pub const Runner = @import("Runner.zig");
 const Browser = @import("Browser.zig");
@@ -124,7 +124,7 @@ loader_id_gen: u32 = 0,
 /// Origins that sent `Accept-CH` for UA client hints (high-entropy hints enabled).
 _client_hints_origins: ClientHints.OriginSet = .empty,
 
-_shared_workers: std.StringHashMapUnmanaged(*@import("../webapi/modules/base/shared_worker.zig").SharedWorkerRuntime) = .{},
+_shared_workers: std.StringHashMapUnmanaged(*@import("../webapi/modules/workers/shared_worker.zig").SharedWorkerRuntime) = .{},
 
 pub fn init(self: *Session, browser: *Browser, notification: *Notification) !void {
     const allocator = browser.app.allocator;
@@ -346,7 +346,7 @@ pub fn emitApplicationStorageSnapshot(self: *Session, frame: *Frame) void {
         }
     }
 
-    var indexed_databases: std.ArrayListUnmanaged(@import("../webapi/modules/base/idb.zig").IDBFactory.Snapshot) = .empty;
+    var indexed_databases: std.ArrayListUnmanaged(@import("../webapi/modules/indexeddb/idb.zig").IDBFactory.Snapshot) = .empty;
     defer indexed_databases.deinit(self.arena);
     frame.window.getIndexedDB().appendSnapshot(&indexed_databases, self.arena) catch return;
     for (indexed_databases.items) |database| {
@@ -1214,7 +1214,7 @@ pub fn nextLoaderId(self: *Session) u32 {
     return id;
 }
 
-const SharedWorkerRuntime = @import("../webapi/modules/base/shared_worker.zig").SharedWorkerRuntime;
+const SharedWorkerRuntime = @import("../webapi/modules/workers/shared_worker.zig").SharedWorkerRuntime;
 
 pub fn getOrCreateSharedWorkerRuntime(self: *Session, params: SharedWorkerRuntime.CreateParams) !*SharedWorkerRuntime {
     if (self._shared_workers.get(params.identity_key)) |existing| {

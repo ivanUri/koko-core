@@ -18,11 +18,11 @@ const Frame = @import("../../../browser/Frame.zig");
 const reflect = @import("../../../browser/reflect.zig");
 
 const Node = @import("Node.zig");
-const CSS = @import("../base/CSS.zig");
-const ShadowRoot = @import("../base/ShadowRoot.zig");
+const CSS = @import("../css/CSS.zig");
+const ShadowRoot = @import("ShadowRoot.zig");
 const IFrame = @import("../element/html/IFrame.zig");
-const EventTarget = @import("../base/EventTarget.zig");
-const collections = @import("../base/collections.zig");
+const EventTarget = @import("../event/EventTarget.zig");
+const collections = @import("../collections/collections.zig");
 const Selector = @import("../selector/Selector.zig");
 const Animation = @import("../animation/Animation.zig");
 const DOMStringMap = @import("../element/DOMStringMap.zig");
@@ -982,7 +982,7 @@ pub fn detachShadowRoot(self: *Element, frame: *Frame) void {
 pub fn getCustomElementRegistry(
     self: *const Element,
     frame: *Frame,
-) ?*@import("../base/CustomElementRegistry.zig") {
+) ?*@import("../custom-elements/CustomElementRegistry.zig") {
     const document = self.asConstNode().ownerDocument(frame) orelse return null;
     return document.getCustomElementRegistry();
 }

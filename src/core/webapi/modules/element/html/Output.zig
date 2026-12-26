@@ -20,7 +20,7 @@ pub fn getLabels(self: *Output, frame: *Frame) !js.Array {
     return @import("Label.zig").getControlLabels(self.asElement(), frame);
 }
 
-pub fn getHtmlForList(self: *Output, frame: *Frame) !*@import("../../base/collections.zig").DOMTokenList {
+pub fn getHtmlForList(self: *Output, frame: *Frame) !*@import("../../collections/collections.zig").DOMTokenList {
     return self.asElement().getHtmlForList(frame);
 }
 

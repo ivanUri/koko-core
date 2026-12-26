@@ -16,8 +16,8 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const Event = @import("../base/Event.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const Event = @import("Event.zig");
+const EventTarget = @import("EventTarget.zig");
 
 const UIEvent = @import("UIEvent.zig");
 const PointerEvent = @import("PointerEvent.zig");
@@ -226,7 +226,7 @@ pub fn initMouseEvent(
     typ: []const u8,
     bubbles: ?bool,
     cancelable: ?bool,
-    view: ?*@import("../base/Window.zig"),
+    view: ?*@import("../html/Window.zig"),
     detail: ?i32,
     screen_x: ?i32,
     screen_y: ?i32,

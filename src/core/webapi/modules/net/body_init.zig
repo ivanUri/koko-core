@@ -32,7 +32,7 @@ const String = @import("../../../../support/string.zig").String;
 
 const js = @import("../../../js/js.zig");
 
-const Blob = @import("../base/Blob.zig");
+const Blob = @import("../fileapi/Blob.zig");
 
 const FormData = @import("FormData.zig");
 const URLSearchParams = @import("URLSearchParams.zig");

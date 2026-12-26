@@ -17,7 +17,7 @@ const Frame = @import("../../../../browser/Frame.zig");
 const HttpClient = @import("../../../../browser/HttpClient.zig");
 const LoadGuard = @import("../../../../browser/LoadGuard.zig");
 const URL = @import("../../../../browser/URL.zig");
-const Event = @import("../../base/Event.zig");
+const Event = @import("../../event/Event.zig");
 const CSSStyleSheet = @import("../../css/CSSStyleSheet.zig");
 
 const Node = @import("../../dom/Node.zig");
@@ -627,7 +627,7 @@ pub const JsApi = struct {
         try list.setValue(value, frame);
     }
 
-    fn _getRelList(self: *Link, frame: *Frame) !?*@import("../../base/collections.zig").DOMTokenList {
+    fn _getRelList(self: *Link, frame: *Frame) !?*@import("../../collections/collections.zig").DOMTokenList {
         const element = self.asElement();
         // relList is only valid for HTML <link> elements, not SVG or MathML
         if (element._namespace != .html) {
@@ -636,7 +636,7 @@ pub const JsApi = struct {
         return element.getRelList(frame);
     }
 
-    fn _getSizesList(self: *Link, frame: *Frame) !?*@import("../../base/collections.zig").DOMTokenList {
+    fn _getSizesList(self: *Link, frame: *Frame) !?*@import("../../collections/collections.zig").DOMTokenList {
         const element = self.asElement();
         if (element._namespace != .html) {
             return null;

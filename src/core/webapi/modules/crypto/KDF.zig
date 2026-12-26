@@ -15,7 +15,7 @@
 //! Key derivation using pinned BoringSSL primitives.
 const std = @import("std");
 const js = @import("../../../js/js.zig");
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 const crypto = @import("../../../../support/sys/libcrypto.zig");
 const algorithm = @import("algorithm.zig");
 const Execution = js.Execution;

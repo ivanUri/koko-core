@@ -19,7 +19,7 @@ const DrawingState = @import("DrawingState.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
 const CanvasGradient = @import("CanvasGradient.zig");
-const ImageData = @import("../base/ImageData.zig");
+const ImageData = @import("ImageData.zig");
 const TextMetrics = @import("TextMetrics.zig");
 const LineDash = @import("LineDash.zig");
 const OffscreenCanvas = @import("OffscreenCanvas.zig");

@@ -17,7 +17,7 @@ const std = @import("std");
 const isAllWhitespace = @import("../../support/string.zig").isAllWhitespace;
 const interactive = @import("../browser/interactive.zig");
 
-const CData = @import("../webapi/modules/base/CData.zig");
+const CData = @import("../webapi/modules/dom/CData.zig");
 const Element = @import("../webapi/modules/dom/Element.zig");
 const Node = @import("../webapi/modules/dom/Node.zig");
 const AXNode = @import("../../protocols/cdp/AXNode.zig");

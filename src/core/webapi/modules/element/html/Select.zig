@@ -17,9 +17,9 @@ const Frame = @import("../../../../browser/Frame.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
-const collections = @import("../../base/collections.zig");
+const collections = @import("../../collections/collections.zig");
 const Form = @import("Form.zig");
-const Event = @import("../../base/Event.zig");
+const Event = @import("../../event/Event.zig");
 const ValidityState = @import("ValidityState.zig");
 pub const Option = @import("Option.zig");
 

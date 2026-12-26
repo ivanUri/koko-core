@@ -22,7 +22,7 @@ const js = @import("../../../js/js.zig");
 const Execution = js.Execution;
 const algorithm = @import("algorithm.zig");
 
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 const common = @import("common.zig");
 
 pub fn importJwk(

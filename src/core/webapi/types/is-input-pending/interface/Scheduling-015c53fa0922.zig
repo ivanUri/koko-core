@@ -20,7 +20,7 @@ pub const definition = structural.Definition{
     .members = &.{
         .{ .id = "Scheduling/operation/isInputPending/5ecd4d84884400d297a44e13", .name = "isInputPending", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"isInputPending\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":\"boolean\",\"arguments\":[{\"type\":\"IsInputPendingOptions\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .arguments = &.{ .{ .name = "isInputPendingOptions", .type = .{ .kind = .dictionary, .native_kind = .dictionary, .idl = "IsInputPendingOptions", .name = "IsInputPendingOptions", .nullable = false }, .optional = true, .variadic = false, .default_value = "{ }", .extended_attributes_json = "[]" } }, .default_value = "", .source_file = "is-input-pending.idl", .source_line = 11, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/scheduler_api.zig",
+    .owner = "src/core/webapi/modules/scheduling-apis/scheduler_api.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

@@ -4,7 +4,7 @@ const runtime_io = @import("../../../../support/io.zig");
 const js = @import("../../../js/js.zig");
 const TaggedOpaque = @import("../../../js/TaggedOpaque.zig");
 
-const Blob = @import("../base/Blob.zig");
+const Blob = @import("../fileapi/Blob.zig");
 const FormData = @import("FormData.zig");
 const URLSearchParams = @import("URLSearchParams.zig");
 const ReadableStream = @import("../streams/ReadableStream.zig");

@@ -1,7 +1,7 @@
 const std = @import("std");
 
 const Frame = @import("../../../browser/Frame.zig");
-const Event = @import("../base/Event.zig");
+const Event = @import("Event.zig");
 const AudioBuffer = @import("../audio/audio.zig").AudioBuffer;
 
 const String = @import("../../../../support/string.zig").String;

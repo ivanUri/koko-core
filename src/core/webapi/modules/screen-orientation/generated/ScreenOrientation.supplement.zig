@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Structural member supplement; it is not a second runtime owner and is not registered globally.
-// Owner: src/core/webapi/modules/base/Screen.zig
+// Owner: src/core/webapi/modules/screen/Screen.zig
 const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "ScreenOrientation";

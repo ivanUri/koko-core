@@ -18,17 +18,17 @@ const Frame = @import("../../../browser/Frame.zig");
 const URL = @import("../../../browser/URL.zig");
 const reflect = @import("../../../browser/reflect.zig");
 
-const EventTarget = @import("../base/EventTarget.zig");
-const collections = @import("../base/collections.zig");
+const EventTarget = @import("../event/EventTarget.zig");
+const collections = @import("../collections/collections.zig");
 
-pub const CData = @import("../base/CData.zig");
+pub const CData = @import("CData.zig");
 pub const Element = @import("Element.zig");
 pub const Document = @import("Document.zig");
-pub const HTMLDocument = @import("../base/HTMLDocument.zig");
-pub const Children = @import("../base/children.zig").Children;
+pub const HTMLDocument = @import("../html/HTMLDocument.zig");
+pub const Children = @import("children.zig").Children;
 pub const DocumentFragment = @import("DocumentFragment.zig");
 pub const DocumentType = @import("DocumentType.zig");
-pub const ShadowRoot = @import("../base/ShadowRoot.zig");
+pub const ShadowRoot = @import("ShadowRoot.zig");
 
 const log = @import("../../../../support/log.zig");
 const String = @import("../../../../support/string.zig").String;

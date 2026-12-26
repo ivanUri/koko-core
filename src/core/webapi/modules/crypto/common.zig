@@ -18,7 +18,7 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 
 /// Maps a usage string to its `CryptoKey.Usages` bit, or null if unknown.
 pub fn usageBit(name: []const u8) ?u8 {

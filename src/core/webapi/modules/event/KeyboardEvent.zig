@@ -16,7 +16,7 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const Event = @import("../base/Event.zig");
+const Event = @import("Event.zig");
 const UIEvent = @import("UIEvent.zig");
 
 const String = @import("../../../../support/string.zig").String;
@@ -392,7 +392,7 @@ pub fn initKeyboardEvent(
     typ: []const u8,
     bubbles: ?bool,
     cancelable: ?bool,
-    view: ?*@import("../base/Window.zig"),
+    view: ?*@import("../html/Window.zig"),
     key: ?[]const u8,
     location: ?u32,
     ctrl_key: ?bool,

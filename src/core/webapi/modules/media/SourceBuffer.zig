@@ -1,6 +1,6 @@
 const std = @import("std");
 const js = @import("../../../js/js.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 
 const SourceBuffer = @This();
 

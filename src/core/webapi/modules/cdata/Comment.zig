@@ -14,7 +14,7 @@
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const CData = @import("../base/CData.zig");
+const CData = @import("../dom/CData.zig");
 
 const Comment = @This();
 

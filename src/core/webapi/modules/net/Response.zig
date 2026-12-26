@@ -20,7 +20,7 @@ const Page = @import("../../../browser/Page.zig");
 const HttpClient = @import("../../../browser/HttpClient.zig");
 const URL = @import("../../../browser/URL.zig");
 
-const Blob = @import("../base/Blob.zig");
+const Blob = @import("../fileapi/Blob.zig");
 const ReadableStream = @import("../streams/ReadableStream.zig");
 
 const Headers = @import("Headers.zig");
@@ -69,7 +69,7 @@ const Body = union(enum) {
 };
 
 fn blobBodyBytes(arena: Allocator, js_val: js.Value) !?[]const u8 {
-    const File = @import("../base/File.zig");
+    const File = @import("../fileapi/File.zig");
     const TaggedOpaque = @import("../../../js/TaggedOpaque.zig");
     if (js_val.isBranded(File)) {
         const file = try TaggedOpaque.fromJS(*File, @ptrCast(js_val.toObject().handle));

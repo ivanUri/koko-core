@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Structural member supplement; it is not a second runtime owner and is not registered globally.
-// Owner: src/core/webapi/modules/base/navigator_extras.zig
+// Owner: src/core/webapi/modules/html/navigator_extras.zig
 const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "GPU";

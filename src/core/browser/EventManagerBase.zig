@@ -18,8 +18,8 @@ const builtin = @import("builtin");
 const js = @import("../js/js.zig");
 const Page = @import("Page.zig");
 
-const Event = @import("../webapi/modules/base/Event.zig");
-const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
+const Event = @import("../webapi/modules/event/Event.zig");
+const EventTarget = @import("../webapi/modules/event/EventTarget.zig");
 
 const log = @import("../../support/log.zig");
 const String = @import("../../support/string.zig").String;
@@ -63,7 +63,7 @@ deferred_removals: std.ArrayList(struct { list: *std.DoublyLinkedList, listener:
 deferred_abort_fires: std.ArrayList(DeferredAbortFire),
 
 pub const DeferredAbortFire = struct {
-    signal: *@import("../webapi/modules/base/AbortSignal.zig"),
+    signal: *@import("../webapi/modules/abort/AbortSignal.zig"),
     exec: *const js.Execution,
 };
 
@@ -93,7 +93,7 @@ pub fn endDispatch(self: *EventManagerBase) void {
         }
         self.deferred_removals.clearRetainingCapacity();
 
-        const AbortSignal = @import("../webapi/modules/base/AbortSignal.zig");
+        const AbortSignal = @import("../webapi/modules/abort/AbortSignal.zig");
         AbortSignal.flushDeferredAbortFires(self);
     }
 }
@@ -221,15 +221,15 @@ pub fn invokeListenerString(
 
 pub const SignalOption = union(enum) {
     unset,
-    set: *@import("../webapi/modules/base/AbortSignal.zig"),
+    set: *@import("../webapi/modules/abort/AbortSignal.zig"),
 
     pub fn fromJs(local: *const js.Local, js_val: js.Value) !SignalOption {
         if (js_val.isUndefined()) return .unset;
         if (js_val.isNull()) return error.TypeError;
-        return .{ .set = try local.jsValueToZig(*@import("../webapi/modules/base/AbortSignal.zig"), js_val) };
+        return .{ .set = try local.jsValueToZig(*@import("../webapi/modules/abort/AbortSignal.zig"), js_val) };
     }
 
-    pub fn get(self: SignalOption) ?*@import("../webapi/modules/base/AbortSignal.zig") {
+    pub fn get(self: SignalOption) ?*@import("../webapi/modules/abort/AbortSignal.zig") {
         return switch (self) {
             .unset => null,
             .set => |signal| signal,
@@ -532,7 +532,7 @@ fn globalToFunction(handler: js.Function.Global, local: *const js.Local) ?js.Fun
 }
 
 /// Remove all listeners registered with the given abort signal.
-pub fn removeSignalListeners(self: *EventManagerBase, signal: *@import("../webapi/modules/base/AbortSignal.zig")) void {
+pub fn removeSignalListeners(self: *EventManagerBase, signal: *@import("../webapi/modules/abort/AbortSignal.zig")) void {
     var pending = std.ArrayList(struct { list: *std.DoublyLinkedList, listener: *Listener }).empty;
     defer pending.deinit(self.arena);
 
@@ -600,7 +600,7 @@ pub const Listener = struct {
     capture: bool,
     passive: bool,
     function: Function,
-    signal: ?*@import("../webapi/modules/base/AbortSignal.zig") = null,
+    signal: ?*@import("../webapi/modules/abort/AbortSignal.zig") = null,
     node: std.DoublyLinkedList.Node,
     removed: bool = false,
 };

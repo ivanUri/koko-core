@@ -21,23 +21,23 @@ const public_suffix_list = @import("../../../../data/public_suffix_list.zig").lo
 
 const Node = @import("Node.zig");
 const Element = @import("Element.zig");
-const Location = @import("../base/Location.zig");
+const Location = @import("../url/Location.zig");
 const Parser = @import("../../../parser/Parser.zig");
-const collections = @import("../base/collections.zig");
+const collections = @import("../collections/collections.zig");
 const Selector = @import("../selector/Selector.zig");
-const global_event_handlers = @import("../base/global_event_handlers.zig");
+const global_event_handlers = @import("../event/global_event_handlers.zig");
 const DOMTreeWalker = @import("DOMTreeWalker.zig");
 const DOMNodeIterator = @import("DOMNodeIterator.zig");
 const DOMImplementation = @import("DOMImplementation.zig");
 const ViewTransition = @import("ViewTransition.zig");
 const StyleSheetList = @import("../css/StyleSheetList.zig");
 const FontFaceSet = @import("../css/FontFaceSet.zig");
-const Selection = @import("../base/Selection.zig");
-const XPathResult = @import("../base/XPathResult.zig");
-const XPathExpression = @import("../base/XPathExpression.zig");
+const Selection = @import("../selection-api/Selection.zig");
+const XPathResult = @import("XPathResult.zig");
+const XPathExpression = @import("XPathExpression.zig");
 
-pub const XMLDocument = @import("../base/XMLDocument.zig");
-pub const HTMLDocument = @import("../base/HTMLDocument.zig");
+pub const XMLDocument = @import("XMLDocument.zig");
+pub const HTMLDocument = @import("../html/HTMLDocument.zig");
 
 const log = @import("../../../../support/log.zig");
 const String = @import("../../../../support/string.zig").String;
@@ -169,7 +169,7 @@ pub fn asNode(self: *Document) *Node {
     return self._proto;
 }
 
-pub fn asEventTarget(self: *Document) *@import("../base/EventTarget.zig") {
+pub fn asEventTarget(self: *Document) *@import("../event/EventTarget.zig") {
     return self._proto.asEventTarget();
 }
 
@@ -549,13 +549,13 @@ pub fn createProcessingInstruction(self: *Document, target: []const u8, data: []
     return node;
 }
 
-const Range = @import("../base/Range.zig");
+const Range = @import("Range.zig");
 pub fn createRange(_: *const Document, frame: *Frame) !*Range {
     return Range.init(frame);
 }
 
-pub fn createEvent(_: *const Document, event_type: []const u8, frame: *Frame) !*@import("../base/Event.zig") {
-    const Event = @import("../base/Event.zig");
+pub fn createEvent(_: *const Document, event_type: []const u8, frame: *Frame) !*@import("../event/Event.zig") {
+    const Event = @import("../event/Event.zig");
     if (event_type.len > 100) {
         return error.NotSupported;
     }
@@ -705,7 +705,7 @@ pub fn setCookie(self: *Document, cookie_str: []const u8, _: *Frame) ![]const u8
 pub fn getActiveElement(self: *Document) ?*Element {
     if (self._active_element) |el| {
         var target = el;
-        const ShadowRoot = @import("../base/ShadowRoot.zig");
+        const ShadowRoot = @import("ShadowRoot.zig");
         while (target.asNode().getRootNode(null).is(ShadowRoot)) |root| {
             target = root._host;
         }
@@ -1513,7 +1513,7 @@ pub fn getLocation(self: *const Document) ?*Location {
     return owner.window._location;
 }
 
-pub fn getCustomElementRegistry(self: *const Document) ?*@import("../base/CustomElementRegistry.zig") {
+pub fn getCustomElementRegistry(self: *const Document) ?*@import("../custom-elements/CustomElementRegistry.zig") {
     const owner = self._frame orelse return null;
     return owner.window.getCustomElements();
 }
@@ -1717,7 +1717,7 @@ pub const JsApi = struct {
     /// HTML: documents not associated with a browsing context have defaultView null.
     /// createHTMLDocument / createDocument leave `_frame == null` until adopted.
     pub const defaultView = bridge.accessor(struct {
-        fn defaultView(self: *const Document, frame: *Frame) ?*@import("../base/Window.zig") {
+        fn defaultView(self: *const Document, frame: *Frame) ?*@import("../html/Window.zig") {
             // Only the live document of a browsing context exposes a Window.
             const doc_frame = self._frame orelse return null;
             // Stale documents after navigation: frame.document may no longer be self.

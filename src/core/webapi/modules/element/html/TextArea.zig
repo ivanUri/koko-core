@@ -20,8 +20,8 @@ const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
 const Form = @import("Form.zig");
-const Selection = @import("../../base/Selection.zig");
-const Event = @import("../../base/Event.zig");
+const Selection = @import("../../selection-api/Selection.zig");
+const Event = @import("../../event/Event.zig");
 const InputEvent = @import("../../event/InputEvent.zig");
 const ValidityState = @import("ValidityState.zig");
 

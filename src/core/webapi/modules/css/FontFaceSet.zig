@@ -18,8 +18,8 @@ const js = @import("../../../js/js.zig");
 const Page = @import("../../../browser/Page.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const Event = @import("../base/Event.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const Event = @import("../event/Event.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 
 const FontFace = @import("FontFace.zig");
 const FingerprintProfile = @import("../../../profile/types.zig");

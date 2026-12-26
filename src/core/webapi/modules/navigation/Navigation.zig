@@ -18,8 +18,8 @@ const URL = @import("../../../browser/URL.zig");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const Event = @import("../base/Event.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const Event = @import("../event/Event.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 
 const log = @import("../../../../support/log.zig");
 

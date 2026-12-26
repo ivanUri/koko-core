@@ -17,9 +17,9 @@ const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const SvgElement = @import("../Svg.zig");
 
-pub const Svg = @import("Svg.zig");
+pub const Svg = @import("../Svg.zig");
 pub const G = @import("G.zig");
-pub const A = @import("A.zig");
+pub const A = @import("Anchor.zig").Anchor;
 pub const Use = @import("Use.zig");
 pub const Image = @import("Image.zig");
 pub const Defs = @import("Defs.zig");

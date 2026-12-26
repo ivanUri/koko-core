@@ -25,10 +25,10 @@ const Inspector = @import("Inspector.zig");
 
 const App = @import("../../runtime/App.zig");
 const Frame = @import("../browser/Frame.zig");
-const Window = @import("../webapi/modules/base/Window.zig");
-const DedicatedWorkerGlobalScope = @import("../webapi/modules/base/DedicatedWorkerGlobalScope.zig");
-const SharedWorkerGlobalScope = @import("../webapi/modules/base/SharedWorkerGlobalScope.zig");
-const WorkerGlobalScope = @import("../webapi/modules/base/WorkerGlobalScope.zig");
+const Window = @import("../webapi/modules/html/Window.zig");
+const DedicatedWorkerGlobalScope = @import("../webapi/modules/workers/DedicatedWorkerGlobalScope.zig");
+const SharedWorkerGlobalScope = @import("../webapi/modules/workers/SharedWorkerGlobalScope.zig");
+const WorkerGlobalScope = @import("../webapi/modules/workers/WorkerGlobalScope.zig");
 
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
 const MathsNative = @import("../../runtime/profile/MathsNative.zig");
@@ -1689,7 +1689,7 @@ test "Env: Worker context " {
     const frame = try session.createPage();
     defer session.removePage();
 
-    const worker = try @import("../webapi/modules/base/Worker.zig").init(
+    const worker = try @import("../webapi/modules/workers/Worker.zig").init(
         "http://localhost:9582/src/browser/tests/testing.js",
         null,
         &frame.js.execution,

@@ -19,7 +19,7 @@ const log = @import("../../../../../support/log.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
-const ShadowRoot = @import("../../base/ShadowRoot.zig");
+const ShadowRoot = @import("../../dom/ShadowRoot.zig");
 
 const Style = @This();
 _proto: *HtmlElement,

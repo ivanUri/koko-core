@@ -17,8 +17,8 @@ const String = @import("../../../../support/string.zig").String;
 const js = @import("../../../js/js.zig");
 const reflect = @import("../../../browser/reflect.zig");
 
-const global_event_handlers = @import("../base/global_event_handlers.zig");
-const ElementInternals = @import("../base/ElementInternals.zig");
+const global_event_handlers = @import("../event/global_event_handlers.zig");
+const ElementInternals = @import("ElementInternals.zig");
 const GlobalEventHandler = global_event_handlers.Handler;
 
 const Frame = @import("../../../browser/Frame.zig");
@@ -212,7 +212,7 @@ pub fn asNode(self: *HtmlElement) *Node {
     return self._proto._proto;
 }
 
-pub fn asEventTarget(self: *HtmlElement) *@import("../base/EventTarget.zig") {
+pub fn asEventTarget(self: *HtmlElement) *@import("../event/EventTarget.zig") {
     return self._proto._proto._proto;
 }
 

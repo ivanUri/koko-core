@@ -21,7 +21,7 @@ const Element = @import("../../dom/Element.zig");
 const AttrAssociatedElement = @import("../../dom/AttrAssociatedElement.zig");
 const HtmlElement = @import("../Html.zig");
 const Form = @import("Form.zig");
-const Event = @import("../../base/Event.zig");
+const Event = @import("../../event/Event.zig");
 const ValidityState = @import("ValidityState.zig");
 
 const Button = @This();

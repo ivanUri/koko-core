@@ -19,7 +19,7 @@ const URL = @import("URL.zig");
 const TreeWalker = @import("../webapi/modules/dom/TreeWalker.zig");
 const Element = @import("../webapi/modules/dom/Element.zig");
 const Node = @import("../webapi/modules/dom/Node.zig");
-const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
+const EventTarget = @import("../webapi/modules/event/EventTarget.zig");
 
 const Allocator = std.mem.Allocator;
 

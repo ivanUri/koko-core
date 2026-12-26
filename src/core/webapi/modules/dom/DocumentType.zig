@@ -43,7 +43,7 @@ pub fn asNode(self: *DocumentType) *Node {
     return self._proto;
 }
 
-pub fn asEventTarget(self: *DocumentType) *@import("../base/EventTarget.zig") {
+pub fn asEventTarget(self: *DocumentType) *@import("../event/EventTarget.zig") {
     return self._proto.asEventTarget();
 }
 

@@ -35,30 +35,30 @@ const h5e = @import("../parser/html5ever.zig");
 const URL = @import("URL.zig");
 const ContentSecurityPolicy = @import("ContentSecurityPolicy.zig");
 const ReferrerPolicy = @import("ReferrerPolicy.zig");
-const Blob = @import("../webapi/modules/base/Blob.zig");
+const Blob = @import("../webapi/modules/fileapi/Blob.zig");
 const Node = @import("../webapi/modules/dom/Node.zig");
 const DOMNodeIterator = @import("../webapi/modules/dom/DOMNodeIterator.zig");
-const Event = @import("../webapi/modules/base/Event.zig");
-const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
-const CData = @import("../webapi/modules/base/CData.zig");
+const Event = @import("../webapi/modules/event/Event.zig");
+const EventTarget = @import("../webapi/modules/event/EventTarget.zig");
+const CData = @import("../webapi/modules/dom/CData.zig");
 const Element = @import("../webapi/modules/dom/Element.zig");
 const CSSStyleSheet = @import("../webapi/modules/css/CSSStyleSheet.zig");
 const StyleSheetList = @import("../webapi/modules/css/StyleSheetList.zig");
 const HtmlElement = @import("../webapi/modules/element/Html.zig");
-const Window = @import("../webapi/modules/base/Window.zig");
-const HTMLDocument = @import("../webapi/modules/base/HTMLDocument.zig");
-const Location = @import("../webapi/modules/base/Location.zig");
+const Window = @import("../webapi/modules/html/Window.zig");
+const HTMLDocument = @import("../webapi/modules/html/HTMLDocument.zig");
+const Location = @import("../webapi/modules/url/Location.zig");
 const Document = @import("../webapi/modules/dom/Document.zig");
-const ShadowRoot = @import("../webapi/modules/base/ShadowRoot.zig");
-const Performance = @import("../webapi/modules/base/Performance.zig");
-const Screen = @import("../webapi/modules/base/Screen.zig");
-const VisualViewport = @import("../webapi/modules/base/VisualViewport.zig");
-const PerformanceObserver = @import("../webapi/modules/base/PerformanceObserver.zig");
-const AbstractRange = @import("../webapi/modules/base/AbstractRange.zig");
-const MutationObserver = @import("../webapi/modules/base/MutationObserver.zig");
-const IntersectionObserver = @import("../webapi/modules/base/IntersectionObserver.zig");
-const Worker = @import("../webapi/modules/base/Worker.zig");
-const CustomElementDefinition = @import("../webapi/modules/base/CustomElementDefinition.zig");
+const ShadowRoot = @import("../webapi/modules/dom/ShadowRoot.zig");
+const Performance = @import("../webapi/modules/performance-timeline/Performance.zig");
+const Screen = @import("../webapi/modules/screen/Screen.zig");
+const VisualViewport = @import("../webapi/modules/css-viewport/VisualViewport.zig");
+const PerformanceObserver = @import("../webapi/modules/performance-timeline/PerformanceObserver.zig");
+const AbstractRange = @import("../webapi/modules/dom/AbstractRange.zig");
+const MutationObserver = @import("../webapi/modules/dom/MutationObserver.zig");
+const IntersectionObserver = @import("../webapi/modules/intersection-observer/IntersectionObserver.zig");
+const Worker = @import("../webapi/modules/workers/Worker.zig");
+const CustomElementDefinition = @import("../webapi/modules/custom-elements/CustomElementDefinition.zig");
 const PageTransitionEvent = @import("../webapi/modules/event/PageTransitionEvent.zig");
 const SubmitEvent = @import("../webapi/modules/event/SubmitEvent.zig");
 const NavigationKind = @import("../webapi/modules/navigation/root.zig").NavigationKind;
@@ -80,14 +80,14 @@ const build_config = @import("build_config");
 const FingerprintProfile = @import("../profile/types.zig");
 const HttpProfile = @import("../../runtime/profile/HttpProfile.zig");
 const ProfileStore = @import("../../runtime/profile/ProfileStore.zig");
-const NavigatorState = @import("../webapi/modules/base/NavigatorState.zig");
+const NavigatorState = @import("../webapi/modules/html/NavigatorState.zig");
 
 const timestamp = @import("../../support/datetime.zig").timestamp;
 const milliTimestamp = @import("../../support/datetime.zig").milliTimestamp;
 const nanoTimestamp = @import("../../support/datetime.zig").nanoTimestamp;
 
-const WebApiURL = @import("../webapi/modules/base/URL.zig");
-const GlobalEventHandlersLookup = @import("../webapi/modules/base/global_event_handlers.zig").Lookup;
+const WebApiURL = @import("../webapi/modules/url/URL.zig");
+const GlobalEventHandlersLookup = @import("../webapi/modules/event/global_event_handlers.zig").Lookup;
 
 const log = @import("../../support/log.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
@@ -346,7 +346,7 @@ pub fn parseSelectorCached(self: *Frame, input: []const u8) !SelectorList {
     return selectors;
 }
 
-pub fn historyStore(self: *Frame) *@import("../webapi/modules/base/History.zig") {
+pub fn historyStore(self: *Frame) *@import("../webapi/modules/navigation/History.zig") {
     if (self.parent == null) return &self._session.history;
     return &self.window._child_history;
 }
@@ -682,7 +682,7 @@ _offline_audio_flush_queued: bool = false,
 _trusted_types_mapping: ?JS.Value.Global = null,
 
 /// Active RTCPeerConnection instances owned by this frame.
-_rtc_peer_connections: std.ArrayList(*@import("../webapi/modules/base/rtc_bindings.zig").RTCPeerConnectionJs) = .empty,
+_rtc_peer_connections: std.ArrayList(*@import("../webapi/modules/webrtc/rtc_bindings.zig").RTCPeerConnectionJs) = .empty,
 
 // Lookup for customized built-in elements. Maps element pointer to definition.
 _customized_builtin_definitions: std.AutoHashMapUnmanaged(*Element, *CustomElementDefinition) = .{},
@@ -881,7 +881,7 @@ pub fn init(self: *Frame, frame_id: u32, page: *Page, parent: ?*Frame) !void {
         });
     }
 
-    const cookie_store = try factory.eventTarget(@import("../webapi/modules/base/cookie_store.zig").CookieStore{
+    const cookie_store = try factory.eventTarget(@import("../webapi/modules/cookiestore/cookie_store.zig").CookieStore{
         ._proto = undefined,
     });
 
@@ -3956,7 +3956,7 @@ fn scheduleOpaqueAboutSrcdocError(self: *Frame, request_url: []const u8) !void {
 
 /// Named child browsing context for Window named access (iframe name / window.name).
 /// Only direct children — nested names are not visible on ancestors.
-pub fn findNamedChildWindow(self: *Frame, name: []const u8) ?*@import("../webapi/modules/base/Window.zig") {
+pub fn findNamedChildWindow(self: *Frame, name: []const u8) ?*@import("../webapi/modules/html/Window.zig") {
     if (name.len == 0) return null;
     for (self.child_frames.items) |child| {
         if (child._detach_pending or child._deinit_done) continue;
@@ -4035,7 +4035,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
         target.url = try std.fmt.allocPrintSentinel(target.arena, "{s}", .{resolved_url}, 0);
         // Location has stable identity for the lifetime of a Window. Keep JS
         // references live while updating the URL owned by this context.
-        target.window._location._url = try @import("../webapi/modules/base/URL.zig").init(
+        target.window._location._url = try @import("../webapi/modules/url/URL.zig").init(
             target.url,
             null,
             &target.js.execution,
@@ -7922,11 +7922,11 @@ pub fn dupeString(self: *Frame, value: []const u8) ![]const u8 {
     return self.arena.dupe(u8, value);
 }
 
-pub fn registerRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules/base/rtc_bindings.zig").RTCPeerConnectionJs) !void {
+pub fn registerRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules/webrtc/rtc_bindings.zig").RTCPeerConnectionJs) !void {
     try self._rtc_peer_connections.append(self.arena, pc);
 }
 
-pub fn unregisterRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules/base/rtc_bindings.zig").RTCPeerConnectionJs) void {
+pub fn unregisterRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules/webrtc/rtc_bindings.zig").RTCPeerConnectionJs) void {
     for (self._rtc_peer_connections.items, 0..) |item, i| {
         if (item == pc) {
             _ = self._rtc_peer_connections.swapRemove(i);
@@ -8220,7 +8220,7 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
             }
             break :blk c;
         } else {
-            const Children = @import("../webapi/modules/base/children.zig").Children;
+            const Children = @import("../webapi/modules/dom/children.zig").Children;
             const c = try self._factory.create(Children{ .one = child });
             parent._children = c;
             break :blk c;

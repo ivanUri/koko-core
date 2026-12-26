@@ -14,15 +14,15 @@
 
 const std = @import("std");
 
-const js = @import("./js.zig");
+const js = @import("js.zig");
 const Frame = @import("../browser/Frame.zig");
 const build_config = @import("build_config");
 
 const v8 = js.v8;
 
-const Caller = @import("./Caller.zig");
-const Context = @import("./Context.zig");
-const TaggedOpaque = @import("./TaggedOpaque.zig");
+const Caller = @import("Caller.zig");
+const Context = @import("Context.zig");
+const TaggedOpaque = @import("TaggedOpaque.zig");
 
 const IS_DEBUG = @import("builtin").optimize == .debug;
 
@@ -150,7 +150,7 @@ pub fn Builder(comptime T: type) type {
             return Accessor.init(T, Closure.get, null, opts);
         }
 
-        const PrototypeChainEntry = @import("./TaggedOpaque.zig").PrototypeChainEntry;
+        const PrototypeChainEntry = @import("TaggedOpaque.zig").PrototypeChainEntry;
         pub fn prototypeChain() [prototypeChainLength(T)]PrototypeChainEntry {
             var entries: [prototypeChainLength(T)]PrototypeChainEntry = undefined;
 
@@ -728,7 +728,7 @@ pub fn unknownObjectPropertyCallback(comptime JsApi: type) *const fn (?*const v8
                 if (std.mem.eql(u8, property, "isHydrated")) return .no;
             }
 
-            if (JsApi == @import("../webapi/modules/base/Console.zig").JsApi) {
+            if (JsApi == @import("../webapi/modules/console/Console.zig").JsApi) {
                 if (std.mem.eql(u8, property, "firebug")) return .no;
             }
 

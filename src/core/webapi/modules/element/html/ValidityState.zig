@@ -22,7 +22,7 @@ const Select = @import("Select.zig");
 const TextArea = @import("TextArea.zig");
 const Button = @import("Button.zig");
 const Custom = @import("Custom.zig");
-const ElementInternals = @import("../../base/ElementInternals.zig");
+const ElementInternals = @import("../ElementInternals.zig");
 const Frame = @import("../../../../browser/Frame.zig");
 
 const ValidityState = @This();

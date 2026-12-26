@@ -16,7 +16,7 @@ const js = @import("../../../js/js.zig");
 
 const Page = @import("../../../browser/Page.zig");
 
-const EventTarget = @import("../base/EventTarget.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const XMLHttpRequest = @import("XMLHttpRequest.zig");
 const XMLHttpRequestEventTarget = @import("XMLHttpRequestEventTarget.zig");
 

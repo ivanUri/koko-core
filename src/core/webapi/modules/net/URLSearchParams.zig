@@ -16,7 +16,7 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 
 const FormData = @import("FormData.zig");
-const KeyValueList = @import("../base/KeyValueList.zig");
+const KeyValueList = @import("../dom/KeyValueList.zig");
 const TaggedOpaque = @import("../../../js/TaggedOpaque.zig");
 
 const log = @import("../../../../support/log.zig");

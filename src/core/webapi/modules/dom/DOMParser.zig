@@ -19,8 +19,8 @@ const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Parser = @import("../../../parser/Parser.zig");
 
-const HTMLDocument = @import("../base/HTMLDocument.zig");
-const XMLDocument = @import("../base/XMLDocument.zig");
+const HTMLDocument = @import("../html/HTMLDocument.zig");
+const XMLDocument = @import("XMLDocument.zig");
 const Document = @import("Document.zig");
 
 const DOMParser = @This();

@@ -28,7 +28,7 @@ pub const definition = structural.Definition{
         .{ .id = "Screen/attribute/pixelDepth/b487486a218fdc3e147d6420", .name = "pixelDepth", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"pixelDepth\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "cssom-view.idl", .source_line = 85, .structural_status = .integrated },
         .{ .id = "Screen/attribute/width/983fbe38e91fa21974da60e7", .name = "width", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"width\",\"static\":false,\"special\":[],\"type\":\"long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .i32, .idl = "long", .name = "long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "cssom-view.idl", .source_line = 82, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/Screen.zig",
+    .owner = "src/core/webapi/modules/screen/Screen.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

@@ -26,7 +26,7 @@ const ArenaPool = App.ArenaPool;
 const Session = @import("Session.zig");
 const Page = @import("Page.zig");
 const Notification = @import("../../runtime/Notification.zig");
-const BatteryManager = @import("../webapi/modules/base/BatteryManager.zig");
+const BatteryManager = @import("../webapi/modules/battery-status/BatteryManager.zig");
 
 // Browser is an instance of the browser.
 // You can create multiple browser instances.

@@ -18,9 +18,9 @@ const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Form = @import("../element/html/Form.zig");
 const Element = @import("../dom/Element.zig");
-const Blob = @import("../base/Blob.zig");
-const File = @import("../base/File.zig");
-const KeyValueList = @import("../base/KeyValueList.zig");
+const Blob = @import("../fileapi/Blob.zig");
+const File = @import("../fileapi/File.zig");
+const KeyValueList = @import("../dom/KeyValueList.zig");
 const TaggedOpaque = @import("../../../js/TaggedOpaque.zig");
 
 const log = @import("../../../../support/log.zig");

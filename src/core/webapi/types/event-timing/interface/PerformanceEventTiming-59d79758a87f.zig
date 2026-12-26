@@ -26,7 +26,7 @@ pub const definition = structural.Definition{
         .{ .id = "PerformanceEventTiming/attribute/targetSelector/c7e5ead940dff45a12489699", .name = "targetSelector", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"targetSelector\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "event-timing.idl", .source_line = 12, .structural_status = .integrated },
         .{ .id = "PerformanceEventTiming/operation/toJSON/3da79492b921224a8e62b1d1", .name = "toJSON", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"toJSON\",\"static\":false,\"special\":[],\"type\":\"object\",\"returnType\":\"object\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .object, .idl = "object", .name = "object", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .object, .idl = "object", .name = "object", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "event-timing.idl", .source_line = 14, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/Performance.zig",
+    .owner = "src/core/webapi/modules/performance-timeline/Performance.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

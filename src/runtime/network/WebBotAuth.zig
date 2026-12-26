@@ -17,7 +17,7 @@ const runtime_io = @import("../../support/io.zig");
 const datetime = @import("../../support/datetime.zig");
 const crypto = @import("../../support/sys/libcrypto.zig");
 
-const Http = @import("./http.zig");
+const Http = @import("http.zig");
 
 const WebBotAuth = @This();
 

@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Structural member supplement; it is not a second runtime owner and is not registered globally.
-// Owner: src/core/webapi/modules/base/DataTransferItem.zig
+// Owner: src/core/webapi/modules/event/DataTransferItem.zig
 const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "DataTransferItem";

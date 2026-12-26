@@ -23,7 +23,7 @@ pub const definition = structural.Definition{
         .{ .id = "MimeType/attribute/suffixes/ea2b88743cb8739bec33146d", .name = "suffixes", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"suffixes\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2625, .structural_status = .integrated },
         .{ .id = "MimeType/attribute/type/e3146ce1d1423077bafdcd7b", .name = "type", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2623, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/PluginArray.zig",
+    .owner = "src/core/webapi/modules/html/PluginArray.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

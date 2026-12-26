@@ -21,7 +21,7 @@ const js = @import("../../../js/js.zig");
 const Execution = js.Execution;
 const algorithm = @import("algorithm.zig");
 
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 
 /// Per WebCrypto: "Generate Key" operation for AES-CBC/CTR/GCM/KW.
 /// Validation order matches the spec: usages → length → empty usages.

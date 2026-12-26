@@ -18,8 +18,8 @@ const http = @import("../../../../runtime/network/http.zig");
 
 const URL = @import("../../../browser/URL.zig");
 const Headers = @import("Headers.zig");
-const Blob = @import("../base/Blob.zig");
-const AbortSignal = @import("../base/AbortSignal.zig");
+const Blob = @import("../fileapi/Blob.zig");
+const AbortSignal = @import("../abort/AbortSignal.zig");
 const FormData = @import("FormData.zig");
 const RequestBody = @import("RequestBody.zig");
 const ReadableStream = @import("../streams/ReadableStream.zig");

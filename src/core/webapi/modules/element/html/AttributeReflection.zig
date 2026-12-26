@@ -151,7 +151,7 @@ pub fn CrossOrigin(comptime T: type) type {
 
 pub fn Blocking(comptime T: type) type {
     return struct {
-        pub fn get(self: *T, frame: *Frame) !*@import("../../base/collections.zig").DOMTokenList {
+        pub fn get(self: *T, frame: *Frame) !*@import("../../collections/collections.zig").DOMTokenList {
             return self.asElement().getBlockingList(frame);
         }
 

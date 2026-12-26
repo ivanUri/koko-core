@@ -15,7 +15,7 @@ const std = @import("std");
 const js = @import("../../../../js/js.zig");
 const String = @import("../../../../../support/string.zig").String;
 const Frame = @import("../../../../browser/Frame.zig");
-const Window = @import("../../base/Window.zig");
+const Window = @import("../../html/Window.zig");
 const Document = @import("../../dom/Document.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
@@ -184,7 +184,7 @@ pub fn setName(self: *IFrame, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("name"), .wrap(value), frame);
 }
 
-pub fn getSandboxList(self: *IFrame, frame: *Frame) !*@import("../../base/collections.zig").DOMTokenList {
+pub fn getSandboxList(self: *IFrame, frame: *Frame) !*@import("../../collections/collections.zig").DOMTokenList {
     return self.asElement().getSandboxList(frame);
 }
 

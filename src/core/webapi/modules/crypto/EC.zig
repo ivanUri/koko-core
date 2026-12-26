@@ -21,7 +21,7 @@ const crypto = @import("../../../../support/sys/libcrypto.zig");
 const js = @import("../../../js/js.zig");
 const Execution = js.Execution;
 
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 const algorithm = @import("algorithm.zig");
 
 pub fn validate(params: algorithm.Init.EcKeyGen, key_usages: []const []const u8) !void {

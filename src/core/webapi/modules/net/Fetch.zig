@@ -19,12 +19,12 @@ const js = @import("../../../js/js.zig");
 const Page = @import("../../../browser/Page.zig");
 const URL = @import("../../../browser/URL.zig");
 
-const Blob = @import("../base/Blob.zig");
+const Blob = @import("../fileapi/Blob.zig");
 const Request = @import("Request.zig");
 const Response = @import("Response.zig");
 const FetchRedirectState = @import("FetchRedirectState.zig");
 const Integrity = @import("Integrity.zig");
-const AbortSignal = @import("../base/AbortSignal.zig");
+const AbortSignal = @import("../abort/AbortSignal.zig");
 const ReadableStream = @import("../streams/ReadableStream.zig");
 const DOMException = @import("../dom/DOMException.zig");
 const ReferrerPolicy = @import("../../../browser/ReferrerPolicy.zig");

@@ -2,7 +2,7 @@ const std = @import("std");
 
 const js = @import("../../../js/js.zig");
 
-const KeyValueList = @import("../base/KeyValueList.zig");
+const KeyValueList = @import("../dom/KeyValueList.zig");
 
 const log = @import("../../../../support/log.zig");
 const ForbiddenHeaders = @import("ForbiddenHeaders.zig");

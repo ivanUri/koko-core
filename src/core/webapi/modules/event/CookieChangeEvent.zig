@@ -16,8 +16,8 @@ const String = @import("../../../../support/string.zig").String;
 
 const js = @import("../../../js/js.zig");
 
-const Event = @import("../base/Event.zig");
-const cookie_store = @import("../base/cookie_store.zig");
+const Event = @import("Event.zig");
+const cookie_store = @import("../cookiestore/cookie_store.zig");
 const CookieStore = cookie_store.CookieStore;
 
 const Execution = js.Execution;

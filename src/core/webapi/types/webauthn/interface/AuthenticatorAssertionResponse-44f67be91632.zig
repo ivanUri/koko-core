@@ -22,7 +22,7 @@ pub const definition = structural.Definition{
         .{ .id = "AuthenticatorAssertionResponse/attribute/signature/d3ca4298e364b43c3b805043", .name = "signature", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"signature\",\"static\":false,\"special\":[],\"type\":\"ArrayBuffer\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .reference, .idl = "ArrayBuffer", .name = "ArrayBuffer", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webauthn.idl", .source_line = 172, .structural_status = .integrated },
         .{ .id = "AuthenticatorAssertionResponse/attribute/userHandle/51da5a7e0bce09e923c1a2e4", .name = "userHandle", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"userHandle\",\"static\":false,\"special\":[],\"type\":\"ArrayBuffer?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .reference, .idl = "ArrayBuffer", .name = "ArrayBuffer", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webauthn.idl", .source_line = 173, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/credentials_api.zig",
+    .owner = "src/core/webapi/modules/credential-management/credentials_api.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

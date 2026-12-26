@@ -7,8 +7,8 @@ const std = @import("std");
 const log = @import("../../../../support/log.zig");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
-const EventTarget = @import("../base/EventTarget.zig");
-const Event = @import("../base/Event.zig");
+const EventTarget = @import("../event/EventTarget.zig");
+const Event = @import("../event/Event.zig");
 const OfflineAudioCompletionEvent = @import("../event/OfflineAudioCompletionEvent.zig");
 const AudioIntelligent = @import("../../../../runtime/profile/AudioIntelligent.zig");
 

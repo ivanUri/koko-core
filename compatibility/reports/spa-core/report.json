@@ -13,7 +13,7 @@
             "column": 78,
             "line": 61
           },
-          "file": "src/core/webapi/modules/base/AbortController.zig",
+          "file": "src/core/webapi/modules/abort/AbortController.zig",
           "start": {
             "column": 9,
             "line": 61
@@ -45,7 +45,7 @@
             "column": 75,
             "line": 60
           },
-          "file": "src/core/webapi/modules/base/AbortController.zig",
+          "file": "src/core/webapi/modules/abort/AbortController.zig",
           "start": {
             "column": 9,
             "line": 60
@@ -77,7 +77,7 @@
             "column": 67,
             "line": 62
           },
-          "file": "src/core/webapi/modules/base/AbortController.zig",
+          "file": "src/core/webapi/modules/abort/AbortController.zig",
           "start": {
             "column": 9,
             "line": 62
@@ -109,7 +109,7 @@
             "column": 76,
             "line": 491
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 491
@@ -141,7 +141,7 @@
             "column": 94,
             "line": 493
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 493
@@ -173,7 +173,7 @@
             "column": 76,
             "line": 492
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 492
@@ -205,7 +205,7 @@
             "column": 87,
             "line": 497
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 497
@@ -237,7 +237,7 @@
             "column": 87,
             "line": 499
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 499
@@ -269,7 +269,7 @@
             "column": 81,
             "line": 494
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 494
@@ -301,7 +301,7 @@
             "column": 89,
             "line": 498
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 9,
             "line": 498
@@ -557,7 +557,7 @@
             "column": 63,
             "line": 364
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 364
@@ -589,7 +589,7 @@
             "column": 66,
             "line": 365
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 365
@@ -621,7 +621,7 @@
             "column": 64,
             "line": 359
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 359
@@ -653,7 +653,7 @@
             "column": 68,
             "line": 367
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 367
@@ -685,7 +685,7 @@
             "column": 56,
             "line": 362
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 362
@@ -717,7 +717,7 @@
             "column": 102,
             "line": 363
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 363
@@ -749,7 +749,7 @@
             "column": 58,
             "line": 366
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 366
@@ -781,7 +781,7 @@
             "column": 54,
             "line": 360
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 360
@@ -813,7 +813,7 @@
             "column": 66,
             "line": 361
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 9,
             "line": 361
@@ -845,7 +845,7 @@
             "column": 77,
             "line": 532
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 532
@@ -877,7 +877,7 @@
             "column": 68,
             "line": 533
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 533
@@ -909,7 +909,7 @@
             "column": 89,
             "line": 546
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 546
@@ -941,7 +941,7 @@
             "column": 97,
             "line": 547
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 547
@@ -973,7 +973,7 @@
             "column": 70,
             "line": 543
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 543
@@ -1005,7 +1005,7 @@
             "column": 67,
             "line": 535
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 535
@@ -1037,7 +1037,7 @@
             "column": 72,
             "line": 542
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 542
@@ -1069,7 +1069,7 @@
             "column": 90,
             "line": 536
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 536
@@ -1101,7 +1101,7 @@
             "column": 90,
             "line": 537
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 537
@@ -1133,7 +1133,7 @@
             "column": 59,
             "line": 541
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 541
@@ -1165,7 +1165,7 @@
             "column": 92,
             "line": 538
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 538
@@ -1197,7 +1197,7 @@
             "column": 82,
             "line": 544
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 544
@@ -1229,7 +1229,7 @@
             "column": 96,
             "line": 539
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 9,
             "line": 539
@@ -1293,7 +1293,7 @@
             "column": 69,
             "line": 83
           },
-          "file": "src/core/webapi/modules/base/Crypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/Crypto.zig",
           "start": {
             "column": 9,
             "line": 83
@@ -1325,7 +1325,7 @@
             "column": 101,
             "line": 81
           },
-          "file": "src/core/webapi/modules/base/Crypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/Crypto.zig",
           "start": {
             "column": 9,
             "line": 81
@@ -1357,7 +1357,7 @@
             "column": 68,
             "line": 82
           },
-          "file": "src/core/webapi/modules/base/Crypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/Crypto.zig",
           "start": {
             "column": 9,
             "line": 82
@@ -1389,7 +1389,7 @@
             "column": 98,
             "line": 442
           },
-          "file": "src/core/webapi/modules/base/CustomElementRegistry.zig",
+          "file": "src/core/webapi/modules/custom-elements/CustomElementRegistry.zig",
           "start": {
             "column": 9,
             "line": 442
@@ -1421,7 +1421,7 @@
             "column": 96,
             "line": 443
           },
-          "file": "src/core/webapi/modules/base/CustomElementRegistry.zig",
+          "file": "src/core/webapi/modules/custom-elements/CustomElementRegistry.zig",
           "start": {
             "column": 9,
             "line": 443
@@ -1453,7 +1453,7 @@
             "column": 77,
             "line": 444
           },
-          "file": "src/core/webapi/modules/base/CustomElementRegistry.zig",
+          "file": "src/core/webapi/modules/custom-elements/CustomElementRegistry.zig",
           "start": {
             "column": 9,
             "line": 444
@@ -1485,7 +1485,7 @@
             "column": 108,
             "line": 445
           },
-          "file": "src/core/webapi/modules/base/CustomElementRegistry.zig",
+          "file": "src/core/webapi/modules/custom-elements/CustomElementRegistry.zig",
           "start": {
             "column": 9,
             "line": 445
@@ -8273,7 +8273,7 @@
             "column": 70,
             "line": 509
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 509
@@ -8305,7 +8305,7 @@
             "column": 76,
             "line": 510
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 510
@@ -8337,7 +8337,7 @@
             "column": 97,
             "line": 527
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 527
@@ -8369,7 +8369,7 @@
             "column": 72,
             "line": 511
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 511
@@ -8401,7 +8401,7 @@
             "column": 82,
             "line": 514
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 514
@@ -8433,7 +8433,7 @@
             "column": 88,
             "line": 516
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 516
@@ -8465,7 +8465,7 @@
             "column": 76,
             "line": 515
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 515
@@ -8497,7 +8497,7 @@
             "column": 74,
             "line": 518
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 518
@@ -8529,7 +8529,7 @@
             "column": 94,
             "line": 525
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 525
@@ -8561,7 +8561,7 @@
             "column": 72,
             "line": 513
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 513
@@ -8593,7 +8593,7 @@
             "column": 68,
             "line": 512
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 512
@@ -8625,7 +8625,7 @@
             "column": 74,
             "line": 517
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 517
@@ -8657,7 +8657,7 @@
             "column": 67,
             "line": 508
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 508
@@ -8689,7 +8689,7 @@
             "column": 101,
             "line": 532
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 532
@@ -8721,7 +8721,7 @@
             "column": 111,
             "line": 533
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 533
@@ -8753,7 +8753,7 @@
             "column": 113,
             "line": 531
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 531
@@ -8785,7 +8785,7 @@
             "column": 91,
             "line": 530
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 530
@@ -8817,7 +8817,7 @@
             "column": 71,
             "line": 507
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 507
@@ -8849,7 +8849,7 @@
             "column": 71,
             "line": 522
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 522
@@ -8881,7 +8881,7 @@
             "column": 65,
             "line": 523
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 523
@@ -8913,7 +8913,7 @@
             "column": 75,
             "line": 519
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 519
@@ -8945,7 +8945,7 @@
             "column": 95,
             "line": 521
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 521
@@ -8977,7 +8977,7 @@
             "column": 77,
             "line": 520
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 9,
             "line": 520
@@ -9009,7 +9009,7 @@
             "column": 71,
             "line": 282
           },
-          "file": "src/core/webapi/modules/base/EventTarget.zig",
+          "file": "src/core/webapi/modules/event/EventTarget.zig",
           "start": {
             "column": 9,
             "line": 282
@@ -9041,7 +9041,7 @@
             "column": 85,
             "line": 284
           },
-          "file": "src/core/webapi/modules/base/EventTarget.zig",
+          "file": "src/core/webapi/modules/event/EventTarget.zig",
           "start": {
             "column": 9,
             "line": 284
@@ -9073,7 +9073,7 @@
             "column": 102,
             "line": 283
           },
-          "file": "src/core/webapi/modules/base/EventTarget.zig",
+          "file": "src/core/webapi/modules/event/EventTarget.zig",
           "start": {
             "column": 9,
             "line": 283
@@ -9105,7 +9105,7 @@
             "column": 91,
             "line": 285
           },
-          "file": "src/core/webapi/modules/base/EventTarget.zig",
+          "file": "src/core/webapi/modules/event/EventTarget.zig",
           "start": {
             "column": 9,
             "line": 285
@@ -9137,7 +9137,7 @@
             "column": 79,
             "line": 109
           },
-          "file": "src/core/webapi/modules/base/File.zig",
+          "file": "src/core/webapi/modules/fileapi/File.zig",
           "start": {
             "column": 9,
             "line": 109
@@ -9169,7 +9169,7 @@
             "column": 63,
             "line": 108
           },
-          "file": "src/core/webapi/modules/base/File.zig",
+          "file": "src/core/webapi/modules/fileapi/File.zig",
           "start": {
             "column": 9,
             "line": 108
@@ -9201,7 +9201,7 @@
             "column": 91,
             "line": 110
           },
-          "file": "src/core/webapi/modules/base/File.zig",
+          "file": "src/core/webapi/modules/fileapi/File.zig",
           "start": {
             "column": 9,
             "line": 110
@@ -9233,7 +9233,7 @@
             "column": 64,
             "line": 107
           },
-          "file": "src/core/webapi/modules/base/File.zig",
+          "file": "src/core/webapi/modules/fileapi/File.zig",
           "start": {
             "column": 9,
             "line": 107
@@ -9907,7 +9907,7 @@
             "column": 70,
             "line": 171
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 171
@@ -9939,7 +9939,7 @@
             "column": 116,
             "line": 172
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 172
@@ -9971,7 +9971,7 @@
             "column": 68,
             "line": 173
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 173
@@ -10003,7 +10003,7 @@
             "column": 57,
             "line": 176
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 176
@@ -10035,7 +10035,7 @@
             "column": 63,
             "line": 177
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 177
@@ -10067,7 +10067,7 @@
             "column": 53,
             "line": 178
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 178
@@ -10099,7 +10099,7 @@
             "column": 103,
             "line": 174
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 174
@@ -10131,7 +10131,7 @@
             "column": 109,
             "line": 175
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 9,
             "line": 175
@@ -20747,7 +20747,7 @@
             "column": 79,
             "line": 629
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 629
@@ -20779,7 +20779,7 @@
             "column": 91,
             "line": 630
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 630
@@ -20811,7 +20811,7 @@
             "column": 91,
             "line": 631
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 631
@@ -20843,7 +20843,7 @@
             "column": 88,
             "line": 628
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 628
@@ -20875,7 +20875,7 @@
             "column": 82,
             "line": 635
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 635
@@ -20907,7 +20907,7 @@
             "column": 76,
             "line": 633
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 633
@@ -20939,7 +20939,7 @@
             "column": 84,
             "line": 636
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 636
@@ -20971,7 +20971,7 @@
             "column": 80,
             "line": 634
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 9,
             "line": 634
@@ -21003,7 +21003,7 @@
             "column": 116,
             "line": 610
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 610
@@ -21035,7 +21035,7 @@
             "column": 114,
             "line": 613
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 613
@@ -21067,7 +21067,7 @@
             "column": 112,
             "line": 611
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 611
@@ -21099,7 +21099,7 @@
             "column": 108,
             "line": 614
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 614
@@ -21131,7 +21131,7 @@
             "column": 98,
             "line": 615
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 615
@@ -21163,7 +21163,7 @@
             "column": 100,
             "line": 612
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 612
@@ -21195,7 +21195,7 @@
             "column": 92,
             "line": 608
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 608
@@ -21227,7 +21227,7 @@
             "column": 88,
             "line": 609
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 13,
             "line": 609
@@ -21857,7 +21857,7 @@
             "column": 89,
             "line": 181
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 181
@@ -21889,7 +21889,7 @@
             "column": 79,
             "line": 175
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 175
@@ -21921,7 +21921,7 @@
             "column": 67,
             "line": 178
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 178
@@ -21953,7 +21953,7 @@
             "column": 75,
             "line": 177
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 177
@@ -21985,7 +21985,7 @@
             "column": 71,
             "line": 169
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 169
@@ -22017,7 +22017,7 @@
             "column": 71,
             "line": 180
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 180
@@ -22049,7 +22049,7 @@
             "column": 91,
             "line": 176
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 176
@@ -22081,7 +22081,7 @@
             "column": 67,
             "line": 179
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 179
@@ -22113,7 +22113,7 @@
             "column": 75,
             "line": 182
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 182
@@ -22145,7 +22145,7 @@
             "column": 85,
             "line": 174
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 174
@@ -22177,7 +22177,7 @@
             "column": 62,
             "line": 183
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 183
@@ -22209,7 +22209,7 @@
             "column": 62,
             "line": 185
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 185
@@ -22241,7 +22241,7 @@
             "column": 64,
             "line": 184
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 9,
             "line": 184
@@ -22433,7 +22433,7 @@
             "column": 75,
             "line": 52
           },
-          "file": "src/core/webapi/modules/base/MessageChannel.zig",
+          "file": "src/core/webapi/modules/event/MessageChannel.zig",
           "start": {
             "column": 9,
             "line": 52
@@ -22465,7 +22465,7 @@
             "column": 75,
             "line": 53
           },
-          "file": "src/core/webapi/modules/base/MessageChannel.zig",
+          "file": "src/core/webapi/modules/event/MessageChannel.zig",
           "start": {
             "column": 9,
             "line": 53
@@ -22497,7 +22497,7 @@
             "column": 74,
             "line": 51
           },
-          "file": "src/core/webapi/modules/base/MessageChannel.zig",
+          "file": "src/core/webapi/modules/event/MessageChannel.zig",
           "start": {
             "column": 9,
             "line": 51
@@ -22753,7 +22753,7 @@
             "column": 100,
             "line": 600
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 9,
             "line": 600
@@ -22785,7 +22785,7 @@
             "column": 115,
             "line": 601
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 9,
             "line": 601
@@ -22817,7 +22817,7 @@
             "column": 63,
             "line": 598
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 9,
             "line": 598
@@ -22849,7 +22849,7 @@
             "column": 98,
             "line": 596
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 9,
             "line": 596
@@ -22881,7 +22881,7 @@
             "column": 98,
             "line": 596
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 9,
             "line": 596
@@ -22913,7 +22913,7 @@
             "column": 86,
             "line": 597
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 9,
             "line": 597
@@ -23713,7 +23713,7 @@
             "column": 82,
             "line": 529
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 9,
             "line": 529
@@ -23745,7 +23745,7 @@
             "column": 78,
             "line": 532
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 9,
             "line": 532
@@ -23777,7 +23777,7 @@
             "column": 91,
             "line": 531
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 9,
             "line": 531
@@ -23809,7 +23809,7 @@
             "column": 80,
             "line": 533
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 9,
             "line": 533
@@ -23841,7 +23841,7 @@
             "column": 89,
             "line": 513
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 513
@@ -23873,7 +23873,7 @@
             "column": 95,
             "line": 510
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 510
@@ -23905,7 +23905,7 @@
             "column": 105,
             "line": 511
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 511
@@ -23937,7 +23937,7 @@
             "column": 91,
             "line": 516
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 516
@@ -23969,7 +23969,7 @@
             "column": 85,
             "line": 512
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 512
@@ -24001,7 +24001,7 @@
             "column": 99,
             "line": 515
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 515
@@ -24033,7 +24033,7 @@
             "column": 93,
             "line": 514
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 514
@@ -24065,7 +24065,7 @@
             "column": 81,
             "line": 509
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 509
@@ -24097,7 +24097,7 @@
             "column": 80,
             "line": 508
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 13,
             "line": 508
@@ -24385,7 +24385,7 @@
             "column": 82,
             "line": 434
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 434
@@ -24417,7 +24417,7 @@
             "column": 74,
             "line": 433
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 433
@@ -24449,7 +24449,7 @@
             "column": 80,
             "line": 435
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 435
@@ -24481,7 +24481,7 @@
             "column": 59,
             "line": 440
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 440
@@ -24513,7 +24513,7 @@
             "column": 98,
             "line": 441
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 441
@@ -24545,7 +24545,7 @@
             "column": 76,
             "line": 437
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 437
@@ -24577,7 +24577,7 @@
             "column": 78,
             "line": 438
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 438
@@ -24609,7 +24609,7 @@
             "column": 88,
             "line": 443
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 443
@@ -24641,7 +24641,7 @@
             "column": 72,
             "line": 439
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 439
@@ -24673,7 +24673,7 @@
             "column": 76,
             "line": 436
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 436
@@ -24705,7 +24705,7 @@
             "column": 74,
             "line": 445
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 445
@@ -24737,7 +24737,7 @@
             "column": 78,
             "line": 432
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 432
@@ -24769,7 +24769,7 @@
             "column": 86,
             "line": 460
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 460
@@ -24801,7 +24801,7 @@
             "column": 72,
             "line": 444
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 444
@@ -24833,7 +24833,7 @@
             "column": 78,
             "line": 448
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 9,
             "line": 448
@@ -26722,7 +26722,7 @@
             "column": 82,
             "line": 455
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 455
@@ -26754,7 +26754,7 @@
             "column": 73,
             "line": 450
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 450
@@ -26786,7 +26786,7 @@
             "column": 79,
             "line": 451
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 451
@@ -26818,7 +26818,7 @@
             "column": 73,
             "line": 452
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 452
@@ -26850,7 +26850,7 @@
             "column": 85,
             "line": 454
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 454
@@ -26882,7 +26882,7 @@
             "column": 85,
             "line": 453
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 453
@@ -26914,7 +26914,7 @@
             "column": 61,
             "line": 448
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 448
@@ -26946,7 +26946,7 @@
             "column": 90,
             "line": 449
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 449
@@ -26978,7 +26978,7 @@
             "column": 59,
             "line": 447
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 9,
             "line": 447
@@ -27010,7 +27010,7 @@
             "column": 102,
             "line": 716
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 716
@@ -27042,7 +27042,7 @@
             "column": 70,
             "line": 712
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 712
@@ -27074,7 +27074,7 @@
             "column": 72,
             "line": 713
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 713
@@ -27106,7 +27106,7 @@
             "column": 72,
             "line": 711
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 711
@@ -27138,7 +27138,7 @@
             "column": 74,
             "line": 710
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 710
@@ -27170,7 +27170,7 @@
             "column": 65,
             "line": 715
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 715
@@ -27202,7 +27202,7 @@
             "column": 96,
             "line": 734
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 734
@@ -27234,7 +27234,7 @@
             "column": 90,
             "line": 731
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 731
@@ -27266,7 +27266,7 @@
             "column": 86,
             "line": 725
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 725
@@ -27298,7 +27298,7 @@
             "column": 112,
             "line": 727
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 727
@@ -27330,7 +27330,7 @@
             "column": 94,
             "line": 728
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 728
@@ -27362,7 +27362,7 @@
             "column": 118,
             "line": 737
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 737
@@ -27394,7 +27394,7 @@
             "column": 98,
             "line": 733
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 733
@@ -27426,7 +27426,7 @@
             "column": 59,
             "line": 726
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 726
@@ -27458,7 +27458,7 @@
             "column": 100,
             "line": 735
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 735
@@ -27490,7 +27490,7 @@
             "column": 89,
             "line": 739
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 739
@@ -27522,7 +27522,7 @@
             "column": 75,
             "line": 740
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 740
@@ -27554,7 +27554,7 @@
             "column": 90,
             "line": 732
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 732
@@ -27586,7 +27586,7 @@
             "column": 75,
             "line": 730
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 730
@@ -27618,7 +27618,7 @@
             "column": 98,
             "line": 729
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 729
@@ -27650,7 +27650,7 @@
             "column": 90,
             "line": 723
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 723
@@ -27682,7 +27682,7 @@
             "column": 83,
             "line": 724
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 724
@@ -27714,7 +27714,7 @@
             "column": 82,
             "line": 718
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 718
@@ -27746,7 +27746,7 @@
             "column": 92,
             "line": 722
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 722
@@ -27778,7 +27778,7 @@
             "column": 94,
             "line": 721
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 721
@@ -27810,7 +27810,7 @@
             "column": 86,
             "line": 717
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 717
@@ -27842,7 +27842,7 @@
             "column": 96,
             "line": 720
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 720
@@ -27874,7 +27874,7 @@
             "column": 98,
             "line": 719
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 719
@@ -27906,7 +27906,7 @@
             "column": 102,
             "line": 736
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 736
@@ -27938,7 +27938,7 @@
             "column": 86,
             "line": 738
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 9,
             "line": 738
@@ -29155,7 +29155,7 @@
             "column": 74,
             "line": 227
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 9,
             "line": 227
@@ -29187,7 +29187,7 @@
             "column": 76,
             "line": 230
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 9,
             "line": 230
@@ -29219,7 +29219,7 @@
             "column": 70,
             "line": 228
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 9,
             "line": 228
@@ -29251,7 +29251,7 @@
             "column": 74,
             "line": 229
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 9,
             "line": 229
@@ -29283,7 +29283,7 @@
             "column": 100,
             "line": 215
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 13,
             "line": 215
@@ -29315,7 +29315,7 @@
             "column": 102,
             "line": 214
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 13,
             "line": 214
@@ -29347,7 +29347,7 @@
             "column": 96,
             "line": 213
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 13,
             "line": 213
@@ -29379,7 +29379,7 @@
             "column": 124,
             "line": 216
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 13,
             "line": 216
@@ -29411,7 +29411,7 @@
             "column": 86,
             "line": 212
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 13,
             "line": 212
@@ -30115,7 +30115,7 @@
             "column": 80,
             "line": 766
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 766
@@ -30147,7 +30147,7 @@
             "column": 84,
             "line": 767
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 767
@@ -30179,7 +30179,7 @@
             "column": 78,
             "line": 768
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 768
@@ -30211,7 +30211,7 @@
             "column": 78,
             "line": 769
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 769
@@ -30243,7 +30243,7 @@
             "column": 82,
             "line": 770
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 770
@@ -30275,7 +30275,7 @@
             "column": 82,
             "line": 771
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 771
@@ -30307,7 +30307,7 @@
             "column": 80,
             "line": 772
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 772
@@ -30339,7 +30339,7 @@
             "column": 71,
             "line": 773
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 773
@@ -30371,7 +30371,7 @@
             "column": 67,
             "line": 775
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 775
@@ -30403,7 +30403,7 @@
             "column": 103,
             "line": 776
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 776
@@ -30435,7 +30435,7 @@
             "column": 77,
             "line": 777
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 777
@@ -30467,7 +30467,7 @@
             "column": 104,
             "line": 778
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 778
@@ -30499,7 +30499,7 @@
             "column": 88,
             "line": 779
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 779
@@ -30531,7 +30531,7 @@
             "column": 87,
             "line": 780
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 780
@@ -30563,7 +30563,7 @@
             "column": 71,
             "line": 781
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 781
@@ -30595,7 +30595,7 @@
             "column": 86,
             "line": 782
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 782
@@ -30627,7 +30627,7 @@
             "column": 108,
             "line": 785
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 785
@@ -30659,7 +30659,7 @@
             "column": 94,
             "line": 784
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 784
@@ -30691,7 +30691,7 @@
             "column": 63,
             "line": 786
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 786
@@ -30723,7 +30723,7 @@
             "column": 81,
             "line": 787
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 787
@@ -30755,7 +30755,7 @@
             "column": 96,
             "line": 788
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 788
@@ -30787,7 +30787,7 @@
             "column": 108,
             "line": 789
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 789
@@ -30819,7 +30819,7 @@
             "column": 106,
             "line": 790
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 790
@@ -30851,7 +30851,7 @@
             "column": 106,
             "line": 791
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 791
@@ -30883,7 +30883,7 @@
             "column": 67,
             "line": 792
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 9,
             "line": 792
@@ -30915,7 +30915,7 @@
             "column": 87,
             "line": 269
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 9,
             "line": 269
@@ -30947,7 +30947,7 @@
             "column": 125,
             "line": 281
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 9,
             "line": 281
@@ -31001,7 +31001,7 @@
             "column": 69,
             "line": 267
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 9,
             "line": 267
@@ -31033,7 +31033,7 @@
             "column": 98,
             "line": 268
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 9,
             "line": 268
@@ -31065,7 +31065,7 @@
             "column": 69,
             "line": 265
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 9,
             "line": 265
@@ -31097,7 +31097,7 @@
             "column": 107,
             "line": 266
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 9,
             "line": 266
@@ -31409,7 +31409,7 @@
             "column": 91,
             "line": 500
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 500
@@ -31441,7 +31441,7 @@
             "column": 110,
             "line": 503
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 503
@@ -31473,7 +31473,7 @@
             "column": 95,
             "line": 504
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 504
@@ -31505,7 +31505,7 @@
             "column": 89,
             "line": 507
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 507
@@ -31581,7 +31581,7 @@
             "column": 91,
             "line": 499
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 499
@@ -31613,7 +31613,7 @@
             "column": 95,
             "line": 498
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 498
@@ -31645,7 +31645,7 @@
             "column": 99,
             "line": 496
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 496
@@ -31699,7 +31699,7 @@
             "column": 95,
             "line": 497
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 497
@@ -31731,7 +31731,7 @@
             "column": 85,
             "line": 501
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 501
@@ -31807,7 +31807,7 @@
             "column": 95,
             "line": 506
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 506
@@ -31839,7 +31839,7 @@
             "column": 89,
             "line": 502
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 502
@@ -31871,7 +31871,7 @@
             "column": 91,
             "line": 505
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 9,
             "line": 505
@@ -32959,7 +32959,7 @@
             "column": 75,
             "line": 368
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 368
@@ -32991,7 +32991,7 @@
             "column": 75,
             "line": 373
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 373
@@ -33023,7 +33023,7 @@
             "column": 87,
             "line": 372
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 372
@@ -33055,7 +33055,7 @@
             "column": 76,
             "line": 366
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 366
@@ -33087,7 +33087,7 @@
             "column": 66,
             "line": 375
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 375
@@ -33119,7 +33119,7 @@
             "column": 87,
             "line": 371
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 371
@@ -33151,7 +33151,7 @@
             "column": 87,
             "line": 369
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 369
@@ -33183,7 +33183,7 @@
             "column": 75,
             "line": 374
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 374
@@ -33215,7 +33215,7 @@
             "column": 87,
             "line": 376
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 376
@@ -33247,7 +33247,7 @@
             "column": 81,
             "line": 367
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 367
@@ -33279,7 +33279,7 @@
             "column": 78,
             "line": 377
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 377
@@ -33311,7 +33311,7 @@
             "column": 87,
             "line": 370
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 370
@@ -33343,7 +33343,7 @@
             "column": 69,
             "line": 359
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 359
@@ -33375,7 +33375,7 @@
             "column": 96,
             "line": 360
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 360
@@ -33407,7 +33407,7 @@
             "column": 91,
             "line": 362
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 362
@@ -33439,7 +33439,7 @@
             "column": 90,
             "line": 361
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 361
@@ -33471,7 +33471,7 @@
             "column": 91,
             "line": 363
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 363
@@ -33503,7 +33503,7 @@
             "column": 59,
             "line": 365
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 9,
             "line": 365
@@ -33887,7 +33887,7 @@
             "column": 2,
             "line": 63
           },
-          "file": "src/core/webapi/modules/base/AbortController.zig",
+          "file": "src/core/webapi/modules/abort/AbortController.zig",
           "start": {
             "column": 11,
             "line": 49
@@ -33917,7 +33917,7 @@
             "column": 2,
             "line": 500
           },
-          "file": "src/core/webapi/modules/base/AbortSignal.zig",
+          "file": "src/core/webapi/modules/abort/AbortSignal.zig",
           "start": {
             "column": 11,
             "line": 477
@@ -33977,7 +33977,7 @@
             "column": 2,
             "line": 368
           },
-          "file": "src/core/webapi/modules/base/Blob.zig",
+          "file": "src/core/webapi/modules/fileapi/Blob.zig",
           "start": {
             "column": 11,
             "line": 350
@@ -34007,7 +34007,7 @@
             "column": 2,
             "line": 548
           },
-          "file": "src/core/webapi/modules/base/CData.zig",
+          "file": "src/core/webapi/modules/dom/CData.zig",
           "start": {
             "column": 11,
             "line": 522
@@ -34067,7 +34067,7 @@
             "column": 2,
             "line": 84
           },
-          "file": "src/core/webapi/modules/base/Crypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/Crypto.zig",
           "start": {
             "column": 11,
             "line": 71
@@ -34097,7 +34097,7 @@
             "column": 2,
             "line": 446
           },
-          "file": "src/core/webapi/modules/base/CustomElementRegistry.zig",
+          "file": "src/core/webapi/modules/custom-elements/CustomElementRegistry.zig",
           "start": {
             "column": 11,
             "line": 433
@@ -34457,7 +34457,7 @@
             "column": 2,
             "line": 534
           },
-          "file": "src/core/webapi/modules/base/Event.zig",
+          "file": "src/core/webapi/modules/event/Event.zig",
           "start": {
             "column": 11,
             "line": 496
@@ -34487,7 +34487,7 @@
             "column": 2,
             "line": 286
           },
-          "file": "src/core/webapi/modules/base/EventTarget.zig",
+          "file": "src/core/webapi/modules/event/EventTarget.zig",
           "start": {
             "column": 11,
             "line": 271
@@ -34517,7 +34517,7 @@
             "column": 2,
             "line": 111
           },
-          "file": "src/core/webapi/modules/base/File.zig",
+          "file": "src/core/webapi/modules/fileapi/File.zig",
           "start": {
             "column": 11,
             "line": 98
@@ -34637,7 +34637,7 @@
             "column": 2,
             "line": 179
           },
-          "file": "src/core/webapi/modules/base/History.zig",
+          "file": "src/core/webapi/modules/navigation/History.zig",
           "start": {
             "column": 11,
             "line": 162
@@ -35117,7 +35117,7 @@
             "column": 2,
             "line": 637
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 11,
             "line": 619
@@ -35147,7 +35147,7 @@
             "column": 6,
             "line": 616
           },
-          "file": "src/core/webapi/modules/base/IntersectionObserver.zig",
+          "file": "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
           "start": {
             "column": 15,
             "line": 599
@@ -35207,7 +35207,7 @@
             "column": 2,
             "line": 186
           },
-          "file": "src/core/webapi/modules/base/Location.zig",
+          "file": "src/core/webapi/modules/url/Location.zig",
           "start": {
             "column": 11,
             "line": 159
@@ -35267,7 +35267,7 @@
             "column": 2,
             "line": 54
           },
-          "file": "src/core/webapi/modules/base/MessageChannel.zig",
+          "file": "src/core/webapi/modules/event/MessageChannel.zig",
           "start": {
             "column": 11,
             "line": 42
@@ -35327,7 +35327,7 @@
             "column": 2,
             "line": 602
           },
-          "file": "src/core/webapi/modules/base/MessagePort.zig",
+          "file": "src/core/webapi/modules/event/MessagePort.zig",
           "start": {
             "column": 11,
             "line": 587
@@ -35387,7 +35387,7 @@
             "column": 2,
             "line": 534
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 11,
             "line": 520
@@ -35417,7 +35417,7 @@
             "column": 6,
             "line": 517
           },
-          "file": "src/core/webapi/modules/base/MutationObserver.zig",
+          "file": "src/core/webapi/modules/dom/MutationObserver.zig",
           "start": {
             "column": 15,
             "line": 499
@@ -35477,7 +35477,7 @@
             "column": 2,
             "line": 485
           },
-          "file": "src/core/webapi/modules/base/Navigator.zig",
+          "file": "src/core/webapi/modules/html/Navigator.zig",
           "start": {
             "column": 11,
             "line": 422
@@ -35597,7 +35597,7 @@
             "column": 2,
             "line": 459
           },
-          "file": "src/core/webapi/modules/base/Performance.zig",
+          "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
           "start": {
             "column": 11,
             "line": 438
@@ -35627,7 +35627,7 @@
             "column": 2,
             "line": 741
           },
-          "file": "src/core/webapi/modules/base/Range.zig",
+          "file": "src/core/webapi/modules/dom/Range.zig",
           "start": {
             "column": 11,
             "line": 700
@@ -35747,7 +35747,7 @@
             "column": 2,
             "line": 231
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 11,
             "line": 220
@@ -35777,7 +35777,7 @@
             "column": 6,
             "line": 217
           },
-          "file": "src/core/webapi/modules/base/ResizeObserver.zig",
+          "file": "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
           "start": {
             "column": 15,
             "line": 205
@@ -35837,7 +35837,7 @@
             "column": 2,
             "line": 793
           },
-          "file": "src/core/webapi/modules/base/Selection.zig",
+          "file": "src/core/webapi/modules/selection-api/Selection.zig",
           "start": {
             "column": 11,
             "line": 757
@@ -35867,7 +35867,7 @@
             "column": 2,
             "line": 282
           },
-          "file": "src/core/webapi/modules/base/ShadowRoot.zig",
+          "file": "src/core/webapi/modules/dom/ShadowRoot.zig",
           "start": {
             "column": 11,
             "line": 256
@@ -35927,7 +35927,7 @@
             "column": 2,
             "line": 508
           },
-          "file": "src/core/webapi/modules/base/SubtleCrypto.zig",
+          "file": "src/core/webapi/modules/webcrypto/SubtleCrypto.zig",
           "start": {
             "column": 11,
             "line": 486
@@ -36137,7 +36137,7 @@
             "column": 2,
             "line": 378
           },
-          "file": "src/core/webapi/modules/base/URL.zig",
+          "file": "src/core/webapi/modules/url/URL.zig",
           "start": {
             "column": 11,
             "line": 350
@@ -36197,7 +36197,7 @@
             "column": 2,
             "line": 1484
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 11,
             "line": 1315
@@ -36288,7 +36288,7 @@
             "column": 69,
             "line": 1343
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1343
@@ -36320,7 +36320,7 @@
             "column": 85,
             "line": 1345
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1345
@@ -36352,7 +36352,7 @@
             "column": 82,
             "line": 1429
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1429
@@ -36384,7 +36384,7 @@
             "column": 122,
             "line": 1324
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1324
@@ -36416,7 +36416,7 @@
             "column": 71,
             "line": 1341
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1341
@@ -36448,7 +36448,7 @@
             "column": 72,
             "line": 1426
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1426
@@ -36480,7 +36480,7 @@
             "column": 70,
             "line": 1425
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1425
@@ -36512,7 +36512,7 @@
             "column": 87,
             "line": 1402
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1402
@@ -36544,7 +36544,7 @@
             "column": 81,
             "line": 1335
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1335
@@ -36576,7 +36576,7 @@
             "column": 107,
             "line": 1338
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1338
@@ -36608,7 +36608,7 @@
             "column": 75,
             "line": 1433
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1433
@@ -36640,7 +36640,7 @@
             "column": 75,
             "line": 1331
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1331
@@ -36672,7 +36672,7 @@
             "column": 69,
             "line": 1337
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1337
@@ -36704,7 +36704,7 @@
             "column": 75,
             "line": 1396
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1396
@@ -36736,7 +36736,7 @@
             "column": 75,
             "line": 1397
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1397
@@ -36768,7 +36768,7 @@
             "column": 79,
             "line": 1334
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1334
@@ -36800,7 +36800,7 @@
             "column": 69,
             "line": 1332
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1332
@@ -36832,7 +36832,7 @@
             "column": 71,
             "line": 1394
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1394
@@ -36864,7 +36864,7 @@
             "column": 71,
             "line": 1395
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1395
@@ -36896,7 +36896,7 @@
             "column": 67,
             "line": 1328
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1328
@@ -36928,7 +36928,7 @@
             "column": 85,
             "line": 1336
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1336
@@ -36960,7 +36960,7 @@
             "column": 69,
             "line": 1329
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1329
@@ -36992,7 +36992,7 @@
             "column": 79,
             "line": 1384
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1384
@@ -37024,7 +37024,7 @@
             "column": 79,
             "line": 1383
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1383
@@ -37056,7 +37056,7 @@
             "column": 88,
             "line": 1378
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1378
@@ -37088,7 +37088,7 @@
             "column": 74,
             "line": 1373
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1373
@@ -37120,7 +37120,7 @@
             "column": 72,
             "line": 1371
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1371
@@ -37152,7 +37152,7 @@
             "column": 58,
             "line": 1367
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1367
@@ -37184,7 +37184,7 @@
             "column": 80,
             "line": 1387
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1387
@@ -37216,7 +37216,7 @@
             "column": 68,
             "line": 1381
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1381
@@ -37248,7 +37248,7 @@
             "column": 70,
             "line": 1382
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1382
@@ -37280,7 +37280,7 @@
             "column": 70,
             "line": 1382
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1382
@@ -37312,7 +37312,7 @@
             "column": 76,
             "line": 1369
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1369
@@ -37344,7 +37344,7 @@
             "column": 90,
             "line": 1377
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1377
@@ -37376,7 +37376,7 @@
             "column": 62,
             "line": 1399
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1399
@@ -37408,7 +37408,7 @@
             "column": 62,
             "line": 1399
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1399
@@ -37440,7 +37440,7 @@
             "column": 64,
             "line": 1400
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1400
@@ -37472,7 +37472,7 @@
             "column": 64,
             "line": 1400
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1400
@@ -37504,7 +37504,7 @@
             "column": 64,
             "line": 1398
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1398
@@ -37536,7 +37536,7 @@
             "column": 64,
             "line": 1398
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1398
@@ -37568,7 +37568,7 @@
             "column": 70,
             "line": 1372
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1372
@@ -37600,7 +37600,7 @@
             "column": 68,
             "line": 1370
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1370
@@ -37632,7 +37632,7 @@
             "column": 101,
             "line": 1386
           },
-          "file": "src/core/webapi/modules/base/Window.zig",
+          "file": "src/core/webapi/modules/html/Window.zig",
           "start": {
             "column": 9,
             "line": 1386

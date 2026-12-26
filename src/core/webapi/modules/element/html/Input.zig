@@ -21,8 +21,8 @@ const Element = @import("../../dom/Element.zig");
 const AttrAssociatedElement = @import("../../dom/AttrAssociatedElement.zig");
 const HtmlElement = @import("../Html.zig");
 const Form = @import("Form.zig");
-const Selection = @import("../../base/Selection.zig");
-const Event = @import("../../base/Event.zig");
+const Selection = @import("../../selection-api/Selection.zig");
+const Event = @import("../../event/Event.zig");
 const InputEvent = @import("../../event/InputEvent.zig");
 const ValidityState = @import("ValidityState.zig");
 
@@ -86,18 +86,18 @@ _selection_end: u32 = 0,
 _selection_direction: Selection.SelectionDirection = .none,
 
 _on_selectionchange: ?js.Function.Global = null,
-_files: ?*@import("../../base/FileList.zig") = null,
+_files: ?*@import("../../fileapi/FileList.zig") = null,
 
-pub fn getFiles(self: *Input, frame: *Frame) !*@import("../../base/FileList.zig") {
+pub fn getFiles(self: *Input, frame: *Frame) !*@import("../../fileapi/FileList.zig") {
     if (self._files) |files| return files;
-    const FileList = @import("../../base/FileList.zig");
+    const FileList = @import("../../fileapi/FileList.zig");
     const files = try frame._factory.create(FileList{});
     self._files = files;
     return files;
 }
 
 /// HTML: only file inputs accept a new list, and null is ignored.
-pub fn setFiles(self: *Input, files: ?*@import("../../base/FileList.zig")) void {
+pub fn setFiles(self: *Input, files: ?*@import("../../fileapi/FileList.zig")) void {
     if (self._input_type != .file) return;
     self._files = files orelse return;
 }

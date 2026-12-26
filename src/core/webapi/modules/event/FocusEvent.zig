@@ -17,8 +17,8 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const Event = @import("../base/Event.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const Event = @import("Event.zig");
+const EventTarget = @import("EventTarget.zig");
 const UIEvent = @import("UIEvent.zig");
 
 const String = @import("../../../../support/string.zig").String;

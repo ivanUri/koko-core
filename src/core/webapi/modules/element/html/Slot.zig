@@ -4,7 +4,7 @@ const Frame = @import("../../../../browser/Frame.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
-const ShadowRoot = @import("../../base/ShadowRoot.zig");
+const ShadowRoot = @import("../../dom/ShadowRoot.zig");
 
 const Slot = @This();
 

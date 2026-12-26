@@ -230,7 +230,7 @@ pub const JsApi = struct {
     }
     pub const toString = bridge.function(Area.getHref, .{});
 
-    fn _getRelList(self: *Area, frame: *Frame) !?*@import("../../base/collections.zig").DOMTokenList {
+    fn _getRelList(self: *Area, frame: *Frame) !?*@import("../../collections/collections.zig").DOMTokenList {
         const element = self.asElement();
         if (element._namespace != .html) {
             return null;

@@ -21,15 +21,15 @@ const SlabAllocator = @import("../../support/slab.zig").SlabAllocator;
 
 const Frame = @import("Frame.zig");
 const Node = @import("../webapi/modules/dom/Node.zig");
-const Event = @import("../webapi/modules/base/Event.zig");
+const Event = @import("../webapi/modules/event/Event.zig");
 const UIEvent = @import("../webapi/modules/event/UIEvent.zig");
 const MouseEvent = @import("../webapi/modules/event/MouseEvent.zig");
 const Element = @import("../webapi/modules/dom/Element.zig");
 const Document = @import("../webapi/modules/dom/Document.zig");
-const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
+const EventTarget = @import("../webapi/modules/event/EventTarget.zig");
 const XMLHttpRequestEventTarget = @import("../webapi/modules/net/XMLHttpRequestEventTarget.zig");
-const Blob = @import("../webapi/modules/base/Blob.zig");
-const AbstractRange = @import("../webapi/modules/base/AbstractRange.zig");
+const Blob = @import("../webapi/modules/fileapi/Blob.zig");
+const AbstractRange = @import("../webapi/modules/dom/AbstractRange.zig");
 const DOMRectReadOnly = @import("../webapi/modules/dom/DOMRectReadOnly.zig");
 
 const log = @import("../../support/log.zig");
@@ -380,7 +380,7 @@ pub fn textTrackCue(self: *Factory, child: anytype) !*@TypeOf(child) {
 }
 
 pub fn credentialLeaf(self: *Factory, child: anytype) !*@TypeOf(child) {
-    const Credential = @import("../webapi/modules/base/credentials_api.zig").Credential;
+    const Credential = @import("../webapi/modules/credential-management/credentials_api.zig").Credential;
     const cred = try self.create(Credential{});
     const leaf = try self.create(child);
     leaf._proto = cred;
@@ -394,7 +394,7 @@ pub fn credentialLeaf(self: *Factory, child: anytype) !*@TypeOf(child) {
 }
 
 pub fn authenticatorResponseLeaf(self: *Factory, child: anytype) !*@TypeOf(child) {
-    const AuthenticatorResponse = @import("../webapi/modules/base/credentials_api.zig").AuthenticatorResponse;
+    const AuthenticatorResponse = @import("../webapi/modules/credential-management/credentials_api.zig").AuthenticatorResponse;
     const base = try self.create(AuthenticatorResponse{});
     const leaf = try self.create(child);
     leaf._proto = base;
@@ -403,7 +403,7 @@ pub fn authenticatorResponseLeaf(self: *Factory, child: anytype) !*@TypeOf(child
 
 pub fn taskSignal(self: *Factory, child: anytype) !*@TypeOf(child) {
     const allocator = self._slab.allocator();
-    const AbortSignal = @import("../webapi/modules/base/AbortSignal.zig");
+    const AbortSignal = @import("../webapi/modules/abort/AbortSignal.zig");
     const chain = try PrototypeChain(
         &.{ EventTarget, AbortSignal, @TypeOf(child) },
     ).allocate(allocator);

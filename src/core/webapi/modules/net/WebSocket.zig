@@ -19,15 +19,15 @@ const http = @import("../../../../runtime/network/http.zig");
 const WebSocketClient = @import("../../../../runtime/network/WebSocketClient.zig");
 
 const js = @import("../../../js/js.zig");
-const Blob = @import("../base/Blob.zig");
+const Blob = @import("../fileapi/Blob.zig");
 const URL = @import("../../../browser/URL.zig");
 
 const Page = @import("../../../browser/Page.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const HttpClient = @import("../../../browser/HttpClient.zig");
 
-const Event = @import("../base/Event.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const Event = @import("../event/Event.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const CloseEvent = @import("../event/CloseEvent.zig");
 const MessageEvent = @import("../event/MessageEvent.zig");
 

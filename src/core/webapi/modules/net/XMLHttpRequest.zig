@@ -24,9 +24,9 @@ const Mime = @import("../../../browser/Mime.zig");
 const Page = @import("../../../browser/Page.zig");
 
 const Node = @import("../dom/Node.zig");
-const Event = @import("../base/Event.zig");
+const Event = @import("../event/Event.zig");
 const Headers = @import("Headers.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const XMLHttpRequestEventTarget = @import("XMLHttpRequestEventTarget.zig");
 const XMLHttpRequestUpload = @import("XMLHttpRequestUpload.zig");
 

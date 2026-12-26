@@ -47,14 +47,14 @@ const cases = [
     }
   ],
   [
-    "src/core/webapi/modules/base/MutationObserver.zig",
+    "src/core/webapi/modules/dom/MutationObserver.zig",
     "MutationObserver",
     {
       "observe": 1
     }
   ],
   [
-    "src/core/webapi/modules/base/Selection.zig",
+    "src/core/webapi/modules/selection-api/Selection.zig",
     "Selection",
     {
       "collapse": 1,
@@ -63,7 +63,7 @@ const cases = [
     }
   ],
   [
-    "src/core/webapi/modules/base/History.zig",
+    "src/core/webapi/modules/navigation/History.zig",
     "History",
     {
       "pushState": 2,

@@ -18,7 +18,7 @@ const std = @import("std");
 
 const js = @import("../../../js/js.zig");
 
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 
 /// Passed for `generateKey()`.
 pub const Init = union(enum) {

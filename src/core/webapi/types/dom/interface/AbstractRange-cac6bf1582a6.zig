@@ -22,7 +22,7 @@ pub const definition = structural.Definition{
         .{ .id = "AbstractRange/attribute/endOffset/dd889fba21b4c791906755a0", .name = "endOffset", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"endOffset\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 487, .structural_status = .integrated },
         .{ .id = "AbstractRange/attribute/startOffset/e88e9b76f04705dd52875a17", .name = "startOffset", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"startOffset\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 486, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/AbstractRange.zig",
+    .owner = "src/core/webapi/modules/dom/AbstractRange.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

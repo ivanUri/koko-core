@@ -19,9 +19,9 @@ const Frame = @import("../../../browser/Frame.zig");
 const Page = @import("../../../browser/Page.zig");
 const Execution = js.Execution;
 
-const Event = @import("../base/Event.zig");
-const MessagePort = @import("../base/MessagePort.zig");
-const Window = @import("../base/Window.zig");
+const Event = @import("Event.zig");
+const MessagePort = @import("MessagePort.zig");
+const Window = @import("../html/Window.zig");
 
 const String = @import("../../../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
@@ -53,7 +53,7 @@ pub const Data = union(enum) {
     value: js.Value.Temp,
     string: []const u8,
     arraybuffer: js.ArrayBuffer,
-    blob: *@import("../base/Blob.zig"),
+    blob: *@import("../fileapi/Blob.zig"),
 };
 
 const Options = Event.inheritOptions(MessageEvent, MessageEventOptions);

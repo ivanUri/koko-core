@@ -42,7 +42,7 @@ pub const definition = structural.Definition{
         .{ .id = "Event/operation/stopImmediatePropagation/ed3fcd382a9d47863be6fb9a", .name = "stopImmediatePropagation", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"stopImmediatePropagation\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 24, .structural_status = .integrated },
         .{ .id = "Event/operation/stopPropagation/b035aa9e099ce2b886c6de2f", .name = "stopPropagation", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"stopPropagation\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 22, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/Event.zig",
+    .owner = "src/core/webapi/modules/event/Event.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

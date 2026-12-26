@@ -6,7 +6,7 @@
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Page = @import("../../../browser/Page.zig");
-const Event = @import("../base/Event.zig");
+const Event = @import("Event.zig");
 const String = @import("../../../../support/string.zig").String;
 
 const StorageEvent = @This();

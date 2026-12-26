@@ -23,7 +23,7 @@ pub const definition = structural.Definition{
         .{ .id = "CryptoKey/attribute/type/e3146ce1d1423077bafdcd7b", .name = "type", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"KeyType\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "KeyType", .name = "KeyType", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 35, .structural_status = .integrated },
         .{ .id = "CryptoKey/attribute/usages/1d2f75c76c6d5384aab00e62", .name = "usages", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"usages\",\"static\":false,\"special\":[],\"type\":\"object\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .object, .idl = "object", .name = "object", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 38, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/CryptoKey.zig",
+    .owner = "src/core/webapi/modules/webcrypto/CryptoKey.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

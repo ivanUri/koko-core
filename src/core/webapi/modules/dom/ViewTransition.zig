@@ -2,7 +2,7 @@ const std = @import("std");
 const RC = @import("../../../../support/rc.zig").RC;
 
 const js = @import("../../../js/js.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Page = @import("../../../browser/Page.zig");
 

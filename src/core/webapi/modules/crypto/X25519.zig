@@ -21,7 +21,7 @@ const crypto = @import("../../../../support/sys/libcrypto.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const js = @import("../../../js/js.zig");
 
-const CryptoKey = @import("../base/CryptoKey.zig");
+const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 
 pub fn init(
     extractable: bool,

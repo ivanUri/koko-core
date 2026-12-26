@@ -17,9 +17,9 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
-const Event = @import("../base/Event.zig");
+const Event = @import("Event.zig");
 const UIEvent = @import("UIEvent.zig");
-const DataTransfer = @import("../base/DataTransfer.zig");
+const DataTransfer = @import("DataTransfer.zig");
 
 const String = @import("../../../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
@@ -101,8 +101,8 @@ pub fn getDataTransfer(self: *const InputEvent) ?*DataTransfer {
     return self._data_transfer;
 }
 
-pub fn getTargetRanges(_: *const InputEvent, frame: *Frame) ![]*@import("../base/StaticRange.zig") {
-    return frame.call_arena.alloc(*@import("../base/StaticRange.zig"), 0);
+pub fn getTargetRanges(_: *const InputEvent, frame: *Frame) ![]*@import("../dom/StaticRange.zig") {
+    return frame.call_arena.alloc(*@import("../dom/StaticRange.zig"), 0);
 }
 
 pub fn getIsComposing(self: *const InputEvent) bool {

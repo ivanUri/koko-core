@@ -29,7 +29,7 @@ pub const definition = structural.Definition{
         .{ .id = "VisualViewport/attribute/scale/5338a8aa28b873ec6f5bbeaa", .name = "scale", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"scale\",\"static\":false,\"special\":[],\"type\":\"double\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "cssom-view.idl", .source_line = 222, .structural_status = .integrated },
         .{ .id = "VisualViewport/attribute/width/983fbe38e91fa21974da60e7", .name = "width", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"width\",\"static\":false,\"special\":[],\"type\":\"double\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "cssom-view.idl", .source_line = 219, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/VisualViewport.zig",
+    .owner = "src/core/webapi/modules/css-viewport/VisualViewport.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

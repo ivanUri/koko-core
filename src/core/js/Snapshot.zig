@@ -183,19 +183,19 @@ pub fn create() !Snapshot {
         }
 
         {
-            const Window = @import("../webapi/modules/base/Window.zig");
+            const Window = @import("../webapi/modules/html/Window.zig");
             const index = try createSnapshotContext(&PageJsApis, Window.JsApi, isolate, snapshot_creator.?, &templates);
             std.debug.assert(index == 0);
         }
 
         {
-            const DedicatedWorkerGlobalScope = @import("../webapi/modules/base/DedicatedWorkerGlobalScope.zig");
+            const DedicatedWorkerGlobalScope = @import("../webapi/modules/workers/DedicatedWorkerGlobalScope.zig");
             const index = try createSnapshotContext(&WorkerJsApis, DedicatedWorkerGlobalScope.JsApi, isolate, snapshot_creator.?, &templates);
             std.debug.assert(index == 1);
         }
 
         {
-            const SharedWorkerGlobalScope = @import("../webapi/modules/base/SharedWorkerGlobalScope.zig");
+            const SharedWorkerGlobalScope = @import("../webapi/modules/workers/SharedWorkerGlobalScope.zig");
             const index = try createSnapshotContext(&SharedWorkerJsApis, SharedWorkerGlobalScope.JsApi, isolate, snapshot_creator.?, &templates);
             std.debug.assert(index == 2);
         }
@@ -256,7 +256,7 @@ fn createSnapshotContext(
             .flags = v8.kOnlyInterceptStrings | v8.kNonMasking,
         });
         InterceptorAbi.setIndexed(global_template, .{
-            .getter = @import("../webapi/modules/base/Window.zig").JsApi.index.getter,
+            .getter = @import("../webapi/modules/html/Window.zig").JsApi.index.getter,
             .setter = null,
             .query = null,
             .deleter = null,
@@ -823,7 +823,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
 
 // Guard against accidentally iterating instance fields instead of declarations.
 test "V8 migration: WebAPI declaration registration" {
-    const Window = @import("../webapi/modules/base/Window.zig");
+    const Window = @import("../webapi/modules/html/Window.zig");
     const HTMLCollection = @import("../webapi/modules/collections/HTMLCollection.zig");
     try std.testing.expect(countInternalFields(Window.JsApi) >= 3);
     try std.testing.expect(hasNamedIndexedGetter(HTMLCollection.JsApi));

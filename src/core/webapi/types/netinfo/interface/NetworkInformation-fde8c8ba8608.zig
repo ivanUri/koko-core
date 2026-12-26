@@ -26,7 +26,7 @@ pub const definition = structural.Definition{
         .{ .id = "NetworkInformation/attribute/saveData/9545c219d7d4a83698f227be", .name = "saveData", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"saveData\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "savedata.idl", .source_line = 7, .structural_status = .integrated },
         .{ .id = "NetworkInformation/attribute/type/e3146ce1d1423077bafdcd7b", .name = "type", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"ConnectionType\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "ConnectionType", .name = "ConnectionType", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "netinfo.idl", .source_line = 34, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/NetworkInformation.zig",
+    .owner = "src/core/webapi/modules/netinfo/NetworkInformation.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,

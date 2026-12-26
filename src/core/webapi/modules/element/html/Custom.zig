@@ -21,7 +21,7 @@ const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const Document = @import("../../dom/Document.zig");
 const HtmlElement = @import("../Html.zig");
-const CustomElementDefinition = @import("../../base/CustomElementDefinition.zig");
+const CustomElementDefinition = @import("../../custom-elements/CustomElementDefinition.zig");
 
 const log = @import("../../../../../support/log.zig");
 const String = @import("../../../../../support/string.zig").String;
@@ -32,7 +32,7 @@ _proto: *HtmlElement,
 _tag_name: String,
 _definition: ?*CustomElementDefinition,
 _upgrade_failed: bool = false,
-_internals: ?*@import("../../base/ElementInternals.zig") = null,
+_internals: ?*@import("../ElementInternals.zig") = null,
 _connected_callback_invoked: bool = false,
 _disconnected_callback_invoked: bool = false,
 
@@ -100,7 +100,7 @@ pub fn invokeConnectedCallbackOnElement(comptime from_parser: bool, element: *El
         if (custom._definition == null) {
             const name = custom._tag_name.str();
             if (frame.window._custom_elements._definitions.get(name)) |definition| {
-                const CustomElementRegistry = @import("../../base/CustomElementRegistry.zig");
+                const CustomElementRegistry = @import("../../custom-elements/CustomElementRegistry.zig");
                 CustomElementRegistry.upgradeCustomElement(custom, definition, frame) catch |err| switch (err) {
                     error.CustomElementUpgradeDeferred => {
                         custom._definition = null;

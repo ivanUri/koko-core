@@ -15,7 +15,7 @@
 const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const MediaQueryEval = @import("MediaQueryEval.zig");
 
 const MediaQueryList = @This();

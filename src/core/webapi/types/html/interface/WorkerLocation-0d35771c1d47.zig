@@ -28,7 +28,7 @@ pub const definition = structural.Definition{
         .{ .id = "WorkerLocation/attribute/protocol/03a33012296c4403f5ffd756", .name = "protocol", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"protocol\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2858, .structural_status = .integrated },
         .{ .id = "WorkerLocation/attribute/search/92679cb73c0a2c3cbfa65aa8", .name = "search", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"search\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2863, .structural_status = .integrated }
     },
-    .owner = "src/core/webapi/modules/base/WorkerLocation.zig",
+    .owner = "src/core/webapi/modules/workers/WorkerLocation.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,

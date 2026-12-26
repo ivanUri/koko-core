@@ -92,7 +92,7 @@ pub const JsApi = struct {
     pub const getCharNumAtPosition = bridge.function(Generic.getCharNumAtPosition, .{});
     pub const relList = bridge.accessor(_getRelList, null, .{ .null_as_undefined = true });
 
-    fn _getRelList(self: *Generic, frame: *Frame) !?*@import("../../base/collections.zig").DOMTokenList {
+    fn _getRelList(self: *Generic, frame: *Frame) !?*@import("../../collections/collections.zig").DOMTokenList {
         const element = self.asElement();
         if (element._namespace != .svg) {
             return null;

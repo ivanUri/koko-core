@@ -24,9 +24,9 @@
       "family": "network",
       "selectors": [
         "src/core/webapi/modules/net/",
-        "src/core/webapi/modules/base/KeyValueList.zig",
-        "src/core/webapi/modules/base/URL.zig",
-        "src/core/webapi/modules/base/NetworkInformation.zig"
+        "src/core/webapi/modules/dom/KeyValueList.zig",
+        "src/core/webapi/modules/url/URL.zig",
+        "src/core/webapi/modules/netinfo/NetworkInformation.zig"
       ]
     },
     {
@@ -42,35 +42,35 @@
       "family": "storage",
       "selectors": [
         "src/core/webapi/modules/storage/",
-        "src/core/webapi/modules/base/idb.zig",
-        "src/core/webapi/modules/base/cache_storage.zig",
-        "src/core/webapi/modules/base/cookie_store.zig",
-        "src/core/webapi/modules/base/StorageManager.zig"
+        "src/core/webapi/modules/indexeddb/idb.zig",
+        "src/core/webapi/modules/cache-storage/cache_storage.zig",
+        "src/core/webapi/modules/cookiestore/cookie_store.zig",
+        "src/core/webapi/modules/storage/StorageManager.zig"
       ]
     },
     {
       "layer": "modules",
       "family": "crypto",
       "selectors": [
-        "src/core/webapi/modules/base/Crypto.zig",
-        "src/core/webapi/modules/base/CryptoKey.zig",
-        "src/core/webapi/modules/base/SubtleCrypto.zig"
+        "src/core/webapi/modules/webcrypto/Crypto.zig",
+        "src/core/webapi/modules/webcrypto/CryptoKey.zig",
+        "src/core/webapi/modules/webcrypto/SubtleCrypto.zig"
       ]
     },
     {
       "layer": "modules",
       "family": "workers-messaging",
       "selectors": [
-        "src/core/webapi/modules/base/Worker.zig",
-        "src/core/webapi/modules/base/DedicatedWorkerGlobalScope.zig",
-        "src/core/webapi/modules/base/SharedWorkerGlobalScope.zig",
-        "src/core/webapi/modules/base/WorkerGlobalScope.zig",
-        "src/core/webapi/modules/base/WorkerLocation.zig",
-        "src/core/webapi/modules/base/WorkerNavigator.zig",
-        "src/core/webapi/modules/base/shared_worker.zig",
-        "src/core/webapi/modules/base/broadcast_channel.zig",
-        "src/core/webapi/modules/base/MessageChannel.zig",
-        "src/core/webapi/modules/base/MessagePort.zig"
+        "src/core/webapi/modules/workers/Worker.zig",
+        "src/core/webapi/modules/workers/DedicatedWorkerGlobalScope.zig",
+        "src/core/webapi/modules/workers/SharedWorkerGlobalScope.zig",
+        "src/core/webapi/modules/workers/WorkerGlobalScope.zig",
+        "src/core/webapi/modules/workers/WorkerLocation.zig",
+        "src/core/webapi/modules/workers/WorkerNavigator.zig",
+        "src/core/webapi/modules/workers/shared_worker.zig",
+        "src/core/webapi/modules/broadcast-channel/broadcast_channel.zig",
+        "src/core/webapi/modules/event/MessageChannel.zig",
+        "src/core/webapi/modules/event/MessagePort.zig"
       ]
     },
     {
@@ -78,7 +78,7 @@
       "family": "graphics",
       "selectors": [
         "src/core/webapi/modules/canvas/",
-        "src/core/webapi/modules/base/ImageData.zig"
+        "src/core/webapi/modules/canvas/ImageData.zig"
       ]
     },
     {
@@ -88,30 +88,30 @@
         "src/core/webapi/modules/audio/",
         "src/core/webapi/modules/media/",
         "src/core/webapi/modules/speech/",
-        "src/core/webapi/modules/base/MediaCapabilities.zig",
-        "src/core/webapi/modules/base/rtc_bindings.zig"
+        "src/core/webapi/modules/media-capabilities/MediaCapabilities.zig",
+        "src/core/webapi/modules/webrtc/rtc_bindings.zig"
       ]
     },
     {
       "layer": "modules",
       "family": "host-capabilities",
       "selectors": [
-        "src/core/webapi/modules/base/BatteryManager.zig",
-        "src/core/webapi/modules/base/Permissions.zig",
-        "src/core/webapi/modules/base/credentials_api.zig",
-        "src/core/webapi/modules/base/dom_notification.zig",
-        "src/core/webapi/modules/base/navigator_extras.zig",
-        "src/core/webapi/modules/base/ModelContext.zig",
-        "src/core/webapi/modules/base/Chrome.zig",
-        "src/core/webapi/modules/base/PluginArray.zig",
-        "src/core/webapi/modules/base/window_stubs.zig"
+        "src/core/webapi/modules/battery-status/BatteryManager.zig",
+        "src/core/webapi/modules/permissions/Permissions.zig",
+        "src/core/webapi/modules/credential-management/credentials_api.zig",
+        "src/core/webapi/modules/notifications/dom_notification.zig",
+        "src/core/webapi/modules/html/navigator_extras.zig",
+        "src/core/webapi/modules/host/ModelContext.zig",
+        "src/core/webapi/modules/host/Chrome.zig",
+        "src/core/webapi/modules/html/PluginArray.zig",
+        "src/core/webapi/modules/html/window_stubs.zig"
       ]
     },
     {
       "layer": "modules",
       "family": "webidl-generated",
       "selectors": [
-        "src/core/webapi/modules/base/KokoIdlSmoke.zig",
+        "src/core/webapi/modules/webidl/KokoIdlSmoke.zig",
         "src/core/webapi/modules/*/generated/",
         "src/core/webapi/generated/",
         "src/core/webapi/generated_types.zig",
@@ -122,10 +122,10 @@
       "layer": "modules",
       "family": "file",
       "selectors": [
-        "src/core/webapi/modules/base/Blob.zig",
-        "src/core/webapi/modules/base/File.zig",
-        "src/core/webapi/modules/base/FileList.zig",
-        "src/core/webapi/modules/base/FileReader.zig"
+        "src/core/webapi/modules/fileapi/Blob.zig",
+        "src/core/webapi/modules/fileapi/File.zig",
+        "src/core/webapi/modules/fileapi/FileList.zig",
+        "src/core/webapi/modules/fileapi/FileReader.zig"
       ]
     },
     {
@@ -139,45 +139,45 @@
         "src/core/webapi/modules/event/",
         "src/core/webapi/modules/animation/",
         "src/core/webapi/modules/navigation/",
-        "src/core/webapi/modules/base/AbortController.zig",
-        "src/core/webapi/modules/base/AbortSignal.zig",
-        "src/core/webapi/modules/base/AbstractRange.zig",
-        "src/core/webapi/modules/base/CData.zig",
-        "src/core/webapi/modules/base/CSS.zig",
-        "src/core/webapi/modules/base/Console.zig",
-        "src/core/webapi/modules/base/CustomElementRegistry.zig",
-        "src/core/webapi/modules/base/DataTransfer.zig",
-        "src/core/webapi/modules/base/ElementInternals.zig",
-        "src/core/webapi/modules/base/Event.zig",
-        "src/core/webapi/modules/base/EventCounts.zig",
-        "src/core/webapi/modules/base/EventTarget.zig",
-        "src/core/webapi/modules/base/HTMLDocument.zig",
-        "src/core/webapi/modules/base/History.zig",
-        "src/core/webapi/modules/base/IdleDeadline.zig",
-        "src/core/webapi/modules/base/IntersectionObserver.zig",
-        "src/core/webapi/modules/base/Location.zig",
-        "src/core/webapi/modules/base/MutationObserver.zig",
-        "src/core/webapi/modules/base/Navigator.zig",
-        "src/core/webapi/modules/base/NavigatorUAData.zig",
-        "src/core/webapi/modules/base/Performance.zig",
-        "src/core/webapi/modules/base/PerformanceObserver.zig",
-        "src/core/webapi/modules/base/Range.zig",
-        "src/core/webapi/modules/base/ResizeObserver.zig",
-        "src/core/webapi/modules/base/Screen.zig",
-        "src/core/webapi/modules/base/Selection.zig",
-        "src/core/webapi/modules/base/ShadowRoot.zig",
-        "src/core/webapi/modules/base/StaticRange.zig",
-        "src/core/webapi/modules/base/VisualViewport.zig",
-        "src/core/webapi/modules/base/Window.zig",
-        "src/core/webapi/modules/base/XMLDocument.zig",
-        "src/core/webapi/modules/base/XMLSerializer.zig",
-        "src/core/webapi/modules/base/XPathEvaluator.zig",
-        "src/core/webapi/modules/base/XPathExpression.zig",
-        "src/core/webapi/modules/base/XPathResult.zig",
-        "src/core/webapi/modules/base/collections.zig",
-        "src/core/webapi/modules/base/scheduler_api.zig",
-        "src/core/webapi/modules/base/task_scheduling.zig",
-        "src/core/webapi/modules/base/trusted_types.zig"
+        "src/core/webapi/modules/abort/AbortController.zig",
+        "src/core/webapi/modules/abort/AbortSignal.zig",
+        "src/core/webapi/modules/dom/AbstractRange.zig",
+        "src/core/webapi/modules/dom/CData.zig",
+        "src/core/webapi/modules/css/CSS.zig",
+        "src/core/webapi/modules/console/Console.zig",
+        "src/core/webapi/modules/custom-elements/CustomElementRegistry.zig",
+        "src/core/webapi/modules/event/DataTransfer.zig",
+        "src/core/webapi/modules/element/ElementInternals.zig",
+        "src/core/webapi/modules/event/Event.zig",
+        "src/core/webapi/modules/event/EventCounts.zig",
+        "src/core/webapi/modules/event/EventTarget.zig",
+        "src/core/webapi/modules/html/HTMLDocument.zig",
+        "src/core/webapi/modules/navigation/History.zig",
+        "src/core/webapi/modules/scheduling-apis/IdleDeadline.zig",
+        "src/core/webapi/modules/intersection-observer/IntersectionObserver.zig",
+        "src/core/webapi/modules/url/Location.zig",
+        "src/core/webapi/modules/dom/MutationObserver.zig",
+        "src/core/webapi/modules/html/Navigator.zig",
+        "src/core/webapi/modules/html/NavigatorUAData.zig",
+        "src/core/webapi/modules/performance-timeline/Performance.zig",
+        "src/core/webapi/modules/performance-timeline/PerformanceObserver.zig",
+        "src/core/webapi/modules/dom/Range.zig",
+        "src/core/webapi/modules/resize-observer/ResizeObserver.zig",
+        "src/core/webapi/modules/screen/Screen.zig",
+        "src/core/webapi/modules/selection-api/Selection.zig",
+        "src/core/webapi/modules/dom/ShadowRoot.zig",
+        "src/core/webapi/modules/dom/StaticRange.zig",
+        "src/core/webapi/modules/css-viewport/VisualViewport.zig",
+        "src/core/webapi/modules/html/Window.zig",
+        "src/core/webapi/modules/dom/XMLDocument.zig",
+        "src/core/webapi/modules/dom/XMLSerializer.zig",
+        "src/core/webapi/modules/dom/XPathEvaluator.zig",
+        "src/core/webapi/modules/dom/XPathExpression.zig",
+        "src/core/webapi/modules/dom/XPathResult.zig",
+        "src/core/webapi/modules/collections/collections.zig",
+        "src/core/webapi/modules/scheduling-apis/scheduler_api.zig",
+        "src/core/webapi/modules/scheduling-apis/task_scheduling.zig",
+        "src/core/webapi/modules/trusted-types/trusted_types.zig"
       ]
     }
   ]

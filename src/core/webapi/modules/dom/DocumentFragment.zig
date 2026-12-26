@@ -17,8 +17,8 @@ const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Node = @import("Node.zig");
 const Element = @import("Element.zig");
-const ShadowRoot = @import("../base/ShadowRoot.zig");
-const collections = @import("../base/collections.zig");
+const ShadowRoot = @import("ShadowRoot.zig");
+const collections = @import("../collections/collections.zig");
 const Selector = @import("../selector/Selector.zig");
 
 const DocumentFragment = @This();
@@ -58,7 +58,7 @@ pub fn asNode(self: *DocumentFragment) *Node {
     return self._proto;
 }
 
-pub fn asEventTarget(self: *DocumentFragment) *@import("../base/EventTarget.zig") {
+pub fn asEventTarget(self: *DocumentFragment) *@import("../event/EventTarget.zig") {
     return self._proto.asEventTarget();
 }
 

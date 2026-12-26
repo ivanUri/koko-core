@@ -18,7 +18,7 @@ const Frame = @import("../../../../browser/Frame.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
-const collections = @import("../../base/collections.zig");
+const collections = @import("../../collections/collections.zig");
 
 pub const Input = @import("Input.zig");
 pub const Button = @import("Button.zig");
@@ -126,7 +126,7 @@ pub fn reset(self: *Form, frame: *Frame) !void {
     self._resetting = true;
     defer self._resetting = false;
 
-    const Event = @import("../../base/Event.zig");
+    const Event = @import("../../event/Event.zig");
     const event = try Event.initTrusted(comptime .wrap("reset"), .{ .bubbles = true, .cancelable = true }, frame._page);
     event.acquireRef();
     defer _ = event.releaseRef(frame._page);

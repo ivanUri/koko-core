@@ -24,8 +24,8 @@ const Mime = @import("../../../browser/Mime.zig");
 const Page = @import("../../../browser/Page.zig");
 const HttpClient = @import("../../../browser/HttpClient.zig");
 
-const Event = @import("../base/Event.zig");
-const EventTarget = @import("../base/EventTarget.zig");
+const Event = @import("../event/Event.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const MessageEvent = @import("../event/MessageEvent.zig");
 
 const Execution = js.Execution;

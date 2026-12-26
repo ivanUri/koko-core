@@ -19,10 +19,10 @@ const Frame = @import("../../../../browser/Frame.zig");
 
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
-const TreeWalker = @import("../../../base/TreeWalker.zig");
-const DOMRect = @import("../../../base/DOMRect.zig");
-const DOMPoint = @import("../../../base/DOMPoint.zig");
-const DOMMatrix = @import("../../../base/DOMMatrix.zig");
+const TreeWalker = @import("../../dom/TreeWalker.zig");
+const DOMRect = @import("../../dom/DOMRect.zig");
+const DOMPoint = @import("../../dom/DOMPoint.zig");
+const DOMMatrix = @import("../../dom/DOMMatrix.zig");
 const SvgNumber = @import("../../svg/Number.zig");
 
 const Graphics = @import("Graphics.zig");

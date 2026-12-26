@@ -18,7 +18,7 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{},
-    .owner = "src/core/webapi/modules/base/XMLDocument.zig",
+    .owner = "src/core/webapi/modules/dom/XMLDocument.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .implemented,

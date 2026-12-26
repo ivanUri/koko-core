@@ -59,9 +59,9 @@ pub const ServiceWorkerJsApis = flattenTypes(&.{GeneratedServiceWorker});
 pub const WorkletJsApis = flattenTypes(&.{GeneratedWorklet});
 
 pub const JsApis = PageJsApis ++ [_]type{
-    @import("../webapi/modules/base/DedicatedWorkerGlobalScope.zig").JsApi,
-    @import("../webapi/modules/base/SharedWorkerGlobalScope.zig").JsApi,
-    @import("../webapi/modules/base/WorkerGlobalScope.zig").JsApi,
-    @import("../webapi/modules/base/WorkerLocation.zig").JsApi,
-    @import("../webapi/modules/base/WorkerNavigator.zig").JsApi,
+    @import("../webapi/modules/workers/DedicatedWorkerGlobalScope.zig").JsApi,
+    @import("../webapi/modules/workers/SharedWorkerGlobalScope.zig").JsApi,
+    @import("../webapi/modules/workers/WorkerGlobalScope.zig").JsApi,
+    @import("../webapi/modules/workers/WorkerLocation.zig").JsApi,
+    @import("../webapi/modules/workers/WorkerNavigator.zig").JsApi,
 };

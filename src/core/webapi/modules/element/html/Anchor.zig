@@ -272,7 +272,7 @@ pub const JsApi = struct {
     }
     pub const toString = bridge.function(Anchor.getHref, .{});
 
-    fn _getRelList(self: *Anchor, frame: *Frame) !?*@import("../../base/collections.zig").DOMTokenList {
+    fn _getRelList(self: *Anchor, frame: *Frame) !?*@import("../../collections/collections.zig").DOMTokenList {
         const element = self.asElement();
         // relList is only valid for HTML and SVG <a> elements
         const namespace = element._namespace;
