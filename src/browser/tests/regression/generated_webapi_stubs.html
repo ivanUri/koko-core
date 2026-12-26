@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>generated Web API stubs</title>
+<body id="pending"></body>
+<script>
+  window.testing = {
+    assertOk: () => document.body.id === "pass",
+    printTimeoutState: () => console.log(document.body.textContent),
+  };
+
+  try {
+    const instance = new AudioData();
+    const result = {
+      global: typeof AudioData,
+      instance: Object.prototype.toString.call(instance),
+      durationIsNull: instance.duration === null,
+      durationPresent: "duration" in instance,
+      allocationSize: typeof instance.allocationSize,
+      constructorLength: AudioData.length,
+    };
+    if (result.global !== "function" || result.allocationSize !== "function" ||
+        result.constructorLength !== 1 || !result.durationIsNull ||
+        !result.durationPresent) {
+      throw new Error(JSON.stringify(result));
+    }
+    document.body.id = "pass";
+    document.body.textContent = JSON.stringify(result);
+  } catch (error) {
+    document.body.id = "fail";
+    document.body.textContent = String(error && (error.stack || error));
+  }
+</script>

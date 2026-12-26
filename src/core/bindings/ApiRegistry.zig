@@ -305,6 +305,12 @@ pub const PageJsApis = flattenTypes(&.{
     @import("../webapi/KokoIdlSmoke.zig"),
     @import("../webapi/canvas/Path2D.zig"),
     @import("../webapi/ElementInternals.zig"),
+    @import("../webapi/element/html/Media.zig").TimeRanges,
+    @import("../webapi/navigator_extras.zig").PushSubscription,
+    // Generated WebRef STUB APIs are appended after handwritten bindings so
+    // existing class IDs remain stable. Stub members are intentionally marked
+    // STUB in compatibility inventory and do not represent implementations.
+    @import("../webapi/generated_stubs.zig"),
 });
 
 // APIs available on Worker context globals (constructors like URL, Headers, etc.)

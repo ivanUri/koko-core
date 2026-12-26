@@ -320,11 +320,23 @@ fn createSnapshotContext(
     }
 
     {
-        // DOMException prototype setup
-        const code_str = "DOMException.prototype.__proto__ = Error.prototype";
-        const code = v8.v8__String__NewFromUtf8(isolate, code_str.ptr, v8.kNormal, @intCast(code_str.len));
-        const script = v8.v8__Script__Compile(context, code, null) orelse return error.ScriptCompileFailed;
-        _ = v8.v8__Script__Run(script, context) orelse return error.ScriptRunFailed;
+        // DOMException is an Error subclass. Configure that relationship through
+        // the V8 object API so snapshot creation does not depend on compiling a
+        // JavaScript statement in an increasingly large global context.
+        const prototype_key = v8.v8__String__NewFromUtf8(isolate, "prototype", v8.kNormal, 9);
+        const dom_exception_key = v8.v8__String__NewFromUtf8(isolate, "DOMException", v8.kNormal, 12);
+        const error_key = v8.v8__String__NewFromUtf8(isolate, "Error", v8.kNormal, 5);
+        const dom_exception = v8.v8__Object__Get(global_obj, context, dom_exception_key) orelse
+            return error.DomExceptionPrototypeSetupFailed;
+        const error_constructor = v8.v8__Object__Get(global_obj, context, error_key) orelse
+            return error.DomExceptionPrototypeSetupFailed;
+        const dom_exception_prototype = v8.v8__Object__Get(@ptrCast(dom_exception), context, prototype_key) orelse
+            return error.DomExceptionPrototypeSetupFailed;
+        const error_prototype = v8.v8__Object__Get(@ptrCast(error_constructor), context, prototype_key) orelse
+            return error.DomExceptionPrototypeSetupFailed;
+        var maybe_result: v8.MaybeBool = undefined;
+        v8.v8__Object__SetPrototype(@ptrCast(dom_exception_prototype), context, error_prototype, &maybe_result);
+        if (!maybe_result.has_value or !maybe_result.value) return error.DomExceptionPrototypeSetupFailed;
     }
 
     return v8.v8__SnapshotCreator__AddContext(snapshot_creator, context);
@@ -634,14 +646,15 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
             bridge.Accessor => {
                 if (value.wpt_only) continue;
 
-                const js_name = v8.v8__String__NewFromUtf8(isolate, name.ptr, v8.kNormal, @intCast(name.len));
+                const js_name_str: []const u8 = if (value.js_name) |n| n else name;
+                const js_name = v8.v8__String__NewFromUtf8(isolate, js_name_str.ptr, v8.kNormal, @intCast(js_name_str.len));
                 const getter_signature = if (value.static) null else signature;
                 const getter_callback = v8.v8__FunctionTemplate__New__Config(isolate, &.{
                     .callback = value.getter,
                     .signature = getter_signature,
                 }).?;
                 // WebIDL: getter function's .name should be "get X"
-                const getter_name_str = "get " ++ name;
+                const getter_name_str = "get " ++ js_name_str;
                 const getter_name_v8 = v8.v8__String__NewFromUtf8(isolate, getter_name_str.ptr, v8.kNormal, @intCast(getter_name_str.len));
                 v8.v8__FunctionTemplate__SetClassName(getter_callback, getter_name_v8);
 
@@ -651,7 +664,7 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
                         .length = 1,
                         .signature = getter_signature,
                     }).?;
-                    const setter_name_str = "set " ++ name;
+                    const setter_name_str = "set " ++ js_name_str;
                     const setter_name_v8 = v8.v8__String__NewFromUtf8(isolate, setter_name_str.ptr, v8.kNormal, @intCast(setter_name_str.len));
                     v8.v8__FunctionTemplate__SetClassName(cb, setter_name_v8);
                     break :blk cb;
@@ -680,8 +693,10 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
             bridge.Function => {
                 if (value.wpt_only) continue;
 
-                // For non-static functions, use the signature to validate the receiver
-                const func_signature = if (value.static) null else signature;
+                // Static and receiver-independent functions do not have a
+                // WebIDL brand signature. The latter remain instance members,
+                // but must accept calls whose JavaScript `this` is arbitrary.
+                const func_signature = if (value.static or value.ignore_receiver) null else signature;
                 const function_template = v8.v8__FunctionTemplate__New__Config(isolate, &.{
                     .callback = value.func,
                     .length = value.arity,

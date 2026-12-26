@@ -32,6 +32,11 @@ function actualMember(actual, member) {
     return typeof isStatic!=="boolean"||isStatic===!!member.static;
   })??null;
 }
+
+function isGeneratedStub(value) {
+  return value?.source?.file?.includes("/generated_stubs/") === true;
+}
+
 function memberPresent(actual,member) {
   const api=actualInterface(actual,member.interface);
   if(!api||api.present===false) return false;
@@ -116,9 +121,9 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       source: definition.source,
       status: definition.kind === "interface-mixin" || outOfScope
         ? (unsupportedSet.has(interfaceId) ? "UNSUPPORTED_BY_DESIGN" : "NOT_APPLICABLE")
-        : resultStatus({ present: Boolean(actualDef), verified: false, meaningful: Boolean(actualDef), unsupported: unsupportedSet.has(interfaceId) }),
+        : resultStatus({ present: Boolean(actualDef), verified: false, meaningful: Boolean(actualDef) && !isGeneratedStub(actualDef), unsupported: unsupportedSet.has(interfaceId) }),
       presence: outOfScope||definition.kind==="interface-mixin"?null:Boolean(actualDef), binding: "UNKNOWN", behavior: "UNKNOWN", coverage: "UNKNOWN",
-      evidence: { expected: definition.id, actual: actualDef?.source ?? null },
+      evidence: { expected: definition.id, actual: actualDef?.source ?? null, ...(isGeneratedStub(actualDef) ? { stub: true } : {}) },
     };
     apis.push(interfaceResult);
     for (const member of membersFor(expected, definition)) {
@@ -126,11 +131,12 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
       const memberOutOfScope=outOfScope||member.applicable===false||definition.kind==="interface-mixin";
       const memberActual = memberPresent(actual, member);
       const implementation = actualMember(actual, member);
+      const generatedStub = isGeneratedStub(actualDef) || isGeneratedStub(implementation);
       const candidate = !memberActual && !memberOutOfScope ? placementCandidate(actual, member) : null;
       // An iterator/interceptor is evidence of a binding, not evidence that
       // generated methods, conversion or special operation semantics conform.
       const partial = !!implementation && ["iterable", "async-iterable", "special-operation"].includes(member.kind);
-      const meaningful = actualDef?.stubMembers
+      const meaningful = generatedStub ? false : actualDef?.stubMembers
         ? !actualDef.stubMembers.includes(member.name)
         : implementation ? !implementation.signals?.noop && !implementation.signals?.unsupported : memberActual;
       apis.push({
@@ -157,6 +163,7 @@ export function classifyInventory({ expected, actual, behavior = [], unsupported
         coverage: memberOutOfScope?"UNKNOWN":behaviorResult&&["PASS","FAIL","TIMEOUT","CRASH"].includes(behaviorResult.status)?"TESTED":"UNTESTED",
         evidence: { expected: member.id, actual: memberActual ? definition.name : null,
           bindingSource: implementation?.source ?? null,
+          ...(generatedStub ? { stub: true } : {}),
           ...(candidate ? { placementCandidate: candidate, reviewAction: "VERIFY_RUNTIME_PLACEMENT" } : {}),
           ...(partial ? { reason: "Composite binding detected; generated surface and behavior require runtime verification" } : {}) },
       });

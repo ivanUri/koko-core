@@ -21,6 +21,7 @@ Commands:
   surface-compare --expected <json> --actual <json> --output <json>
   tasks --report <json> --output <json>
   skeleton --expected <json> --output <directory> [--actual <json>] [--report <json>]
+  zig-stubs --inventory <json> --actual <json> --output <directory> --aggregate <zig>
   binding-cases --interface <name> --operation <name> --output <json>
   binding-metadata --inventory <json> --output <json> [--zig <zig>]
   differential --suite <module> --output <json>
@@ -87,6 +88,15 @@ if (command === "update-upstream") {
     output: required(options, "output"),
   });
   process.stdout.write(`${JSON.stringify(result.manifest, null, 2)}\n`);
+} else if (command === "zig-stubs") {
+  const { generateZigStubs } = await import("./bindings/stubs.mjs");
+  const result = await generateZigStubs({
+    inventory: required(options, "inventory"),
+    actual: required(options, "actual"),
+    output: required(options, "output"),
+    aggregate: required(options, "aggregate"),
+  });
+  process.stdout.write(`${JSON.stringify({ generated: result.generated, output: result.output, aggregate: result.aggregate }, null, 2)}\n`);
 } else if (command === "binding-metadata") {
   const { generateBindingMetadata, renderZigMetadata } = await import("./webidl/binding-metadata.mjs");
   const metadata = generateBindingMetadata(await readJson(required(options, "inventory")));

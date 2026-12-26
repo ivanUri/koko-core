@@ -76,6 +76,7 @@ const MAX_SCHEDULER_PUMP_DEPTH = 4;
 const MAX_MACROTASK_RUN_DEPTH = 1;
 
 fn initClassIds() void {
+    @setEvalBranchQuota(100_000);
     inline for (JsApis, 0..) |JsApi, i| {
         JsApi.Meta.class_id = i;
     }
@@ -212,6 +213,7 @@ test "bounded V8 stack budget stays inside the worker stack" {
 }
 
 pub fn init(app: *App, opts: InitOpts) !Env {
+    @setEvalBranchQuota(100_000);
     try @import("v8").verifyAbi();
     if (comptime IS_DEBUG) {
         comptime {

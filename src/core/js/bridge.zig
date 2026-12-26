@@ -212,6 +212,7 @@ pub const Constructor = struct {
 
 pub const Function = struct {
     static: bool,
+    ignore_receiver: bool = false,
     arity: usize,
     noop: bool = false,
     wpt_only: bool = false,
@@ -223,6 +224,7 @@ pub const Function = struct {
         return .{
             .cache = opts.cache,
             .static = opts.static,
+            .ignore_receiver = opts.ignore_receiver,
             .wpt_only = opts.wpt_only,
             .js_name = if (opts.js_name) |n| n else null,
             .arity = opts.length orelse getArity(@TypeOf(func), if (opts.static) 0 else 1),
@@ -275,6 +277,7 @@ pub const Accessor = struct {
     static: bool = false,
     deletable: bool = true,
     wpt_only: bool = false,
+    js_name: ?[:0]const u8 = null,
     cache: ?Caller.Function.Opts.Caching = null,
     getter: ?*const fn (?*const v8.FunctionCallbackInfo) callconv(.c) void = null,
     setter: ?*const fn (?*const v8.FunctionCallbackInfo) callconv(.c) void = null,
@@ -285,6 +288,7 @@ pub const Accessor = struct {
             .static = opts.static,
             .wpt_only = opts.wpt_only,
             .deletable = opts.deletable,
+            .js_name = opts.js_name,
         };
 
         if (@typeInfo(@TypeOf(getter)) != .null) {
@@ -819,6 +823,7 @@ pub const JsApiLookup = struct {
     ///    const index_id = types.getId(@TypeOf(res));
     ///
     pub const Enum = blk: {
+        @setEvalBranchQuota(100_000);
         var field_names: [JsApis.len][]const u8 = undefined;
         var field_values: [JsApis.len]BackingInt = undefined;
         for (JsApis, 0..) |JsApi, i| {
@@ -831,16 +836,19 @@ pub const JsApiLookup = struct {
 
     /// Returns a boolean indicating if a type exist in the lookup.
     pub inline fn has(t: type) bool {
+        @setEvalBranchQuota(100_000);
         return @hasField(Enum, @typeName(t));
     }
 
     /// Returns the `Enum` for the given type.
     pub inline fn getIndex(t: type) Enum {
+        @setEvalBranchQuota(100_000);
         return @field(Enum, @typeName(t));
     }
 
     /// Returns the ID for the given type.
     pub inline fn getId(t: type) BackingInt {
+        @setEvalBranchQuota(100_000);
         return @backingInt(getIndex(t));
     }
 };

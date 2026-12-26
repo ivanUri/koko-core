@@ -47,6 +47,15 @@ node compatibility/cli.mjs binding-cases \
 node compatibility/cli.mjs baseline \
   --input compatibility/upstream/webref --format webref-curated \
   --output compatibility/reports/webref-curated-window
+
+# Generate runtime-visible Zig WebIDL stubs for definitions not yet owned by a
+# handwritten binding. Methods are no-op and attributes return null; generated
+# files are marked STUB and are appended after handwritten APIs.
+node compatibility/cli.mjs zig-stubs \
+  --inventory /tmp/koko-webref.json \
+  --actual /tmp/koko-api.json \
+  --output src/core/webapi/generated_stubs \
+  --aggregate src/core/webapi/generated_stubs.zig
 ```
 
 The fixture is only a parser regression input; it is not a compatibility

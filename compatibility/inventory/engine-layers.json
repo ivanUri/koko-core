@@ -94,7 +94,8 @@
       "layer": "modules",
       "family": "webidl-generated",
       "selectors": [
-        "src/core/webapi/KokoIdlSmoke.zig"
+        "src/core/webapi/KokoIdlSmoke.zig",
+        "src/core/webapi/generated_stubs.zig"
       ]
     },
     {
