@@ -15,6 +15,8 @@
         "src/core/webapi/modules/assets/",
         "src/core/webapi/generated_manifest.json",
         "src/core/webapi/generated_types.zig",
+        "src/core/webapi/status.zig",
+        "src/core/webapi/status_report.json",
         "src/core/webapi/catalog.zig"
       ]
     },
@@ -31,6 +33,7 @@
       "role": "complete WebRef declaration metadata",
       "catalog": "src/core/webapi/generated_types.zig",
       "manifest": "src/core/webapi/generated_manifest.json",
+      "statusReport": "src/core/webapi/status_report.json",
       "ownership": "generated",
       "sourceRoots": []
     },

@@ -69,11 +69,19 @@ installing them as Window globals:
 ```sh
 node compatibility/cli.mjs webref-descriptors \
   --inventory /tmp/koko-webref.json \
+  --actual /tmp/koko-api.json \
   --manifest src/core/webapi/generated_manifest.json \
   --zig src/core/webapi/generated_types.zig
+
+node compatibility/cli.mjs status \
+  --manifest src/core/webapi/generated_manifest.json \
+  --actual /tmp/koko-api.json \
+  --output src/core/webapi/status_report.json
 ```
 
-The descriptor contains every WebRef definition and member. `generated_stubs`
+The descriptor contains every WebRef definition and member, including a
+member-level implementation status, owner, dependency list and missing-work
+list. `generated_stubs`
 contains only applicable runtime interface-like definitions; the descriptor is
 the source for future WebIDL conversion and semantic binding tiers.
 

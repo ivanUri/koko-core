@@ -22,7 +22,8 @@ Commands:
   tasks --report <json> --output <json>
   skeleton --expected <json> --output <directory> [--actual <json>] [--report <json>]
   zig-stubs --inventory <json> --actual <json> --output <directory> --aggregate <zig>
-  webref-descriptors --inventory <json> --manifest <json> --zig <zig>
+  webref-descriptors --inventory <json> --manifest <json> --zig <zig> [--actual <koko-inventory.json>|--root <repository>]
+  status --manifest <json> --output <json> [--actual <koko-inventory.json>|--root <repository>]
   binding-cases --interface <name> --operation <name> --output <json>
   binding-metadata --inventory <json> --output <json> [--zig <zig>]
   differential --suite <module> --output <json>
@@ -101,10 +102,24 @@ if (command === "update-upstream") {
   process.stdout.write(`${JSON.stringify({ generated: result.generated, output: result.output, aggregate: result.aggregate }, null, 2)}\n`);
 } else if (command === "webref-descriptors") {
   const { buildWebRefDescriptor, renderZigDescriptor } = await import("./bindings/descriptors.mjs");
-  const descriptor = buildWebRefDescriptor(await readJson(required(options, "inventory")));
+  const actual = options.actual
+    ? await readJson(options.actual)
+    : options.root
+      ? await (await import("./inventory/koko-api-inventory.mjs")).buildKokoInventory({ root: resolve(options.root) })
+      : null;
+  const descriptor = buildWebRefDescriptor(await readJson(required(options, "inventory")), {
+    actual,
+  });
   await writeJson(required(options, "manifest"), descriptor);
   await writeText(required(options, "zig"), renderZigDescriptor(descriptor));
   process.stdout.write(`${JSON.stringify({ definitions: descriptor.counts.definitions, members: descriptor.counts.members, runtimeDefinitions: descriptor.counts.runtimeDefinitions }, null, 2)}\n`);
+} else if (command === "status") {
+  const { buildStatusReport } = await import("./status/report.mjs");
+  const manifest = await readJson(required(options, "manifest"));
+  const actual = options.actual
+    ? await readJson(options.actual)
+    : await (await import("./inventory/koko-api-inventory.mjs")).buildKokoInventory({ root: resolve(options.root ?? process.cwd()) });
+  await writeJson(required(options, "output"), buildStatusReport(manifest, actual));
 } else if (command === "binding-metadata") {
   const { generateBindingMetadata, renderZigMetadata } = await import("./webidl/binding-metadata.mjs");
   const metadata = generateBindingMetadata(await readJson(required(options, "inventory")));

@@ -11,6 +11,8 @@ src/core/webapi/                 domain implementations
     webref/                      WebRef source-grouped runtime stubs
     webref.zig                   generated runtime aggregate
   catalog.zig                    ordered catalog of handwritten JsApi types
+  status.zig                     shared implementation-state vocabulary
+  status_report.json             generated P0 structural/functional summary
   generated_manifest.json        complete WebRef declaration inventory
   generated_types.zig            generated declaration metadata
 
@@ -29,6 +31,10 @@ appended to the Page catalog and is never allowed to replace a handwritten
 binding. `generated_manifest.json` and `generated_types.zig` describe all
 WebRef definitions, including declarations that are not runtime constructors;
 they are metadata inputs for future semantic bindings, not global APIs.
+Each definition and member also carries `stub`, `partial`, `implemented`,
+`verified`, or `out_of_scope` status, its owner, dependencies, and missing
+implementation IDs. Structural completeness is intentionally reported
+separately from functional verification.
 
 The ownership contract is machine-readable in
 `compatibility/inventory/webapi-architecture.json`. New handwritten APIs must

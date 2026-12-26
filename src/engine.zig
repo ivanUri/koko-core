@@ -1,6 +1,7 @@
 //! Zig embedder module. Host owns process I/O, App, Browser and Session.
 //! Do not add protocol or CLI exports here. Native dependencies are supplied
 //! by build.zig using the same pinned build profile as the regular runtime.
+pub const contracts = @import("engine/contracts.zig");
 pub const Runtime = @import("public/Runtime.zig").Runtime;
 pub const Page = @import("public/Frame.zig").Frame;
 pub const App = @import("runtime/App.zig");

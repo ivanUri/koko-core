@@ -641,6 +641,25 @@ include this target. Direct source-build equivalents:
 `zig build engine-build -Dengine-only=true` and
 `zig build engine-smoke -Dengine-only=true`.
 
+### P0 Web Engine skeleton and WebRef ownership
+
+The P0 structural surface is now represented by the pinned WebRef descriptor
+in `src/core/webapi/generated_manifest.json`. `catalog.zig` remains the only
+ordered handwritten runtime catalog; `modules/webref.zig` is the generated
+fallback projection in the same physical module tree. The descriptor retains
+all definitions and members, including dictionaries, enums, typedefs,
+callbacks, mixins, partial declarations, overload signatures, exposure
+contexts, source locations and dependencies. `status.zig` defines the shared
+implementation vocabulary, while `status_report.json` keeps structural
+completeness separate from functional verification.
+
+The extraction seam is `src/engine/contracts.zig`. It defines opaque contracts
+for runtime contexts, document/DOM lifecycle, object identity and ownership,
+JavaScript adapter operations, binding registration, task/microtask and Promise
+delivery, network, storage, workers, and rendering/layout. These contracts do
+not import V8 or protocol/application code; existing runtime adapters remain
+the implementations until the P1 extraction is proven.
+
 This is an independent embedder build configuration, not a stable C ABI
 or dependency-free static archive. Internal browser/runtime services and
 native dependencies remain required. Protocol-related types and test-only
