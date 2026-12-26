@@ -18,7 +18,7 @@ const builtin = @import("builtin");
 const App = @import("../../runtime/App.zig");
 const FingerprintProfile = @import("../profile/types.zig");
 const ProfileStore = @import("../../runtime/profile/ProfileStore.zig");
-const NavigatorState = @import("../webapi/NavigatorState.zig");
+const NavigatorState = @import("../webapi/modules/base/NavigatorState.zig");
 
 const js = @import("../js/js.zig");
 const v8 = js.v8;
@@ -26,7 +26,7 @@ const v8 = js.v8;
 const Frame = @import("Frame.zig");
 const Session = @import("Session.zig");
 const Factory = @import("Factory.zig");
-const BroadcastChannel = @import("../webapi/broadcast_channel.zig").BroadcastChannel;
+const BroadcastChannel = @import("../webapi/modules/base/broadcast_channel.zig").BroadcastChannel;
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;

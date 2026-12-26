@@ -16,9 +16,9 @@ const std = @import("std");
 
 const Frame = @import("Frame.zig");
 const URL = @import("URL.zig");
-const TreeWalker = @import("../dom/TreeWalker.zig");
-const Element = @import("../dom/Element.zig");
-const Node = @import("../dom/Node.zig");
+const TreeWalker = @import("../webapi/modules/dom/TreeWalker.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 const isAllWhitespace = @import("../../support/string.zig").isAllWhitespace;
 
 pub const Opts = struct {};

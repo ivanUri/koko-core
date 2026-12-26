@@ -26,9 +26,9 @@ const URL = @import("URL.zig");
 const ImportMap = @import("ImportMap.zig");
 const Session = @import("Session.zig");
 const Frame = @import("Frame.zig");
-const WorkerGlobalScope = @import("../webapi/WorkerGlobalScope.zig");
+const WorkerGlobalScope = @import("../webapi/modules/base/WorkerGlobalScope.zig");
 
-const Element = @import("../dom/Element.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
 
 const log = @import("../../support/log.zig");
 const datetime = @import("../../support/datetime.zig");
@@ -1910,7 +1910,7 @@ pub const Script = struct {
                 .load => String.wrap("load"),
                 .@"error" => String.wrap("error"),
             };
-            const Event = @import("../webapi/Event.zig");
+            const Event = @import("../webapi/modules/base/Event.zig");
             const event = try Event.initTrusted(event_typ, .{}, self.frame._page);
             self.frame._event_manager.dispatchOpts(
                 self.element.asNode().asEventTarget(),

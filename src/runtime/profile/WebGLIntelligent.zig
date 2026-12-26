@@ -1,5 +1,5 @@
 const Frame = @import("../../core/browser/Frame.zig");
-const WebGLRenderingContext = @import("../../core/webapi/canvas/WebGLRenderingContext.zig");
+const WebGLRenderingContext = @import("../../core/webapi/modules/canvas/WebGLRenderingContext.zig");
 const WebGLParameters = @import("WebGLParameters.zig");
 const js = @import("../../core/js/js.zig");
 const ProfileMetrics = @import("ProfileMetrics.zig");

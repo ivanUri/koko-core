@@ -6,7 +6,7 @@
     {
       "interface": "HTMLAnchorElement",
       "zigType": "Anchor",
-      "file": "src/core/webapi/element/html/Anchor.zig",
+      "file": "src/core/webapi/modules/element/html/Anchor.zig",
       "members": [
         "charset",
         "coords",
@@ -17,7 +17,7 @@
     {
       "interface": "HTMLLinkElement",
       "zigType": "Link",
-      "file": "src/core/webapi/element/html/Link.zig",
+      "file": "src/core/webapi/modules/element/html/Link.zig",
       "members": [
         "charset",
         "rev",
@@ -38,7 +38,7 @@
           "attribute": "nohref"
         }
       ],
-      "file": "src/core/webapi/element/html/Area.zig"
+      "file": "src/core/webapi/modules/element/html/Area.zig"
     },
     {
       "interface": "HTMLTableCellElement",
@@ -71,7 +71,7 @@
           "attribute": "valign"
         }
       ],
-      "file": "src/core/webapi/element/html/TableCell.zig"
+      "file": "src/core/webapi/modules/element/html/TableCell.zig"
     },
     {
       "interface": "HTMLTableElement",
@@ -84,7 +84,7 @@
         "summary",
         "width"
       ],
-      "file": "src/core/webapi/element/html/Table.zig"
+      "file": "src/core/webapi/modules/element/html/Table.zig"
     },
     {
       "interface": "HTMLScriptElement",
@@ -98,7 +98,7 @@
           "attribute": "for"
         }
       ],
-      "file": "src/core/webapi/element/html/Script.zig"
+      "file": "src/core/webapi/modules/element/html/Script.zig"
     }
   ]
 }

@@ -3,7 +3,7 @@ const std = @import("std");
 const log = @import("../../support/log.zig");
 const js = @import("../../core/js/js.zig");
 
-const DOMNode = @import("../../core/dom/Node.zig");
+const DOMNode = @import("../../core/webapi/modules/dom/Node.zig");
 const protocol = @import("protocol.zig");
 const Server = @import("Server.zig");
 const CDPNode = @import("../cdp/Node.zig");
@@ -1297,7 +1297,7 @@ test "MCP - Actions: click, fill, scroll, hover, press, selectOption, setChecked
         try testing.expect(std.mem.indexOf(u8, out.written(), "Filled element") != null);
         // Filled text may be sensitive: do not echo it in the tool response.
         try testing.expect(std.mem.indexOf(u8, out.written(), "hello") == null);
-        const control = inp.as(@import("../../core/webapi/element/html/Input.zig"));
+        const control = inp.as(@import("../../core/webapi/modules/element/html/Input.zig"));
         try std.testing.expectEqualStrings("hello", control.getValue());
         out.clearRetainingCapacity();
     }
@@ -1313,7 +1313,7 @@ test "MCP - Actions: click, fill, scroll, hover, press, selectOption, setChecked
         try testing.expect(std.mem.indexOf(u8, out.written(), "Filled element") != null);
         // Filled text may be sensitive: do not echo it in the tool response.
         try testing.expect(std.mem.indexOf(u8, out.written(), "opt2") == null);
-        const control = sel.as(@import("../../core/webapi/element/html/Select.zig"));
+        const control = sel.as(@import("../../core/webapi/modules/element/html/Select.zig"));
         try std.testing.expectEqualStrings("opt2", control.getValue(frame));
         out.clearRetainingCapacity();
     }

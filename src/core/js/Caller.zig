@@ -606,7 +606,7 @@ pub fn throwViaJsRethrowHelper(local: *const Local, ex: js.Value) void {
     );
 }
 
-fn throwViaJsDomExceptionHelper(local: *const Local, ex: @import("../dom/DOMException.zig")) bool {
+fn throwViaJsDomExceptionHelper(local: *const Local, ex: @import("../webapi/modules/dom/DOMException.zig")) bool {
     const global_handle = v8.v8__Context__Global(local.handle).?;
     const helper = if (local.ctx.dom_exception_throw_helper) |*stored| stored.local(local) else return false;
 
@@ -629,7 +629,7 @@ fn handleError(comptime T: type, comptime F: type, local: *const Local, err: any
 
     if (comptime IS_DEBUG and @TypeOf(info) == FunctionCallbackInfo) {
         if (log.enabled(.js, .debug)) {
-            const DOMException = @import("../dom/DOMException.zig");
+            const DOMException = @import("../webapi/modules/dom/DOMException.zig");
             if (DOMException.fromError(err) == null) {
                 // This isn't a DOMException, let's log it
                 logFunctionCallError(local, @typeName(T), @typeName(F), err, info);
@@ -649,7 +649,7 @@ fn handleError(comptime T: type, comptime F: type, local: *const Local, err: any
         error.IllegalConstructor => isolate.createError("Illegal Constructor"),
         else => blk: {
             if (comptime opts.dom_exception) {
-                const DOMException = @import("../dom/DOMException.zig");
+                const DOMException = @import("../webapi/modules/dom/DOMException.zig");
                 if (DOMException.fromError(err)) |ex| {
                     const value = local.zigValueToJs(ex, .{}) catch break :blk isolate.createError("internal error");
                     break :blk value.handle;
@@ -662,7 +662,7 @@ fn handleError(comptime T: type, comptime F: type, local: *const Local, err: any
     if (@TypeOf(info) == FunctionCallbackInfo and info.isConstructCall()) {
         // Native ThrowException does not reach in-script try/catch on 2nd+ Script::Run.
         if (comptime opts.dom_exception) {
-            const DOMException = @import("../dom/DOMException.zig");
+            const DOMException = @import("../webapi/modules/dom/DOMException.zig");
             if (DOMException.fromError(err)) |ex| {
                 if (throwViaJsDomExceptionHelper(local, ex)) return;
             }
@@ -671,7 +671,7 @@ fn handleError(comptime T: type, comptime F: type, local: *const Local, err: any
     }
 
     if (@TypeOf(info) == FunctionCallbackInfo and comptime opts.dom_exception) {
-        const DOMException = @import("../dom/DOMException.zig");
+        const DOMException = @import("../webapi/modules/dom/DOMException.zig");
         if (DOMException.fromError(err)) |ex| {
             switch (local.ctx.global) {
                 .worker => {
@@ -1230,7 +1230,7 @@ fn getArgs(comptime F: type, comptime offset: usize, local: *const Local, info: 
                     // V8's pending exception instead of replacing it with TypeError.
                     const conversion_error: anyerror = err;
                     if (conversion_error == error.JsException or conversion_error == error.OutOfMemory or conversion_error == error.TypeError) return err;
-                    const DOMException = @import("../dom/DOMException.zig");
+                    const DOMException = @import("../webapi/modules/dom/DOMException.zig");
                     if (DOMException.fromError(err) != null) {
                         // I don't love this. But we have [a few] cases when trying to
                         // map a JS Value that we have a specific DOMException to throw.

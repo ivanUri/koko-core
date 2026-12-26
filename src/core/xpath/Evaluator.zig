@@ -24,7 +24,7 @@
 //! reverse-axis positional predicates evaluate against proximity.
 
 const std = @import("std");
-const Node = @import("../dom/Node.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 
 const ast = @import("ast.zig");
 const Parser = @import("Parser.zig");

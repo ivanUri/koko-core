@@ -359,7 +359,7 @@ pub const Connection = struct {
     pub const Transport = union(enum) {
         none, // used for cases that manage their own connection, e.g. telemetry
         http: *@import("../../core/browser/HttpClient.zig").Transfer,
-        websocket: *@import("../../core/webapi/net/WebSocket.zig"),
+        websocket: *@import("../../core/webapi/modules/net/WebSocket.zig"),
     };
 
     pub fn init(

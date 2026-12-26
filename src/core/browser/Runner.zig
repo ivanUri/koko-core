@@ -22,8 +22,8 @@ const Session = @import("Session.zig");
 const HttpClient = @import("HttpClient.zig");
 const HostIdle = @import("HostIdle.zig");
 
-const Node = @import("../dom/Node.zig");
-const Selector = @import("../webapi/selector/Selector.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
+const Selector = @import("../webapi/modules/selector/Selector.zig");
 
 const log = @import("../../support/log.zig");
 const IS_DEBUG = builtin.optimize == .debug;

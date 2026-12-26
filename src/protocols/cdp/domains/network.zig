@@ -196,7 +196,7 @@ fn setExtraHTTPHeaders(cmd: *CDP.Command) !void {
     return cmd.sendResult(null, .{});
 }
 
-const Cookie = @import("../../../core/webapi/storage/storage.zig").Cookie;
+const Cookie = @import("../../../core/webapi/modules/storage/storage.zig").Cookie;
 
 // Only matches the cookie on provided parameters
 fn cookieMatches(cookie: *const Cookie, name: []const u8, domain: ?[]const u8, path: ?[]const u8) bool {

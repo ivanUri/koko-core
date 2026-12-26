@@ -12,8 +12,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
-const Element = @import("../dom/Element.zig");
-const IFrame = @import("../webapi/element/html/IFrame.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
+const IFrame = @import("../webapi/modules/element/html/IFrame.zig");
 
 pub const Flags = struct {
     is_sandboxed: bool = false,

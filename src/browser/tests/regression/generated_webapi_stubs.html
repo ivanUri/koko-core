@@ -10,16 +10,29 @@
 
   try {
     const instance = new AudioData();
+    const backgroundFetch = new BackgroundFetchManager();
+    const fetchPromise = backgroundFetch.fetch("fixture", {});
+    let illegalInvocation = false;
+    try {
+      BackgroundFetchManager.prototype.fetch.call({});
+    } catch (_) {
+      illegalInvocation = true;
+    }
     const result = {
       global: typeof AudioData,
       instance: Object.prototype.toString.call(instance),
-      durationIsNull: instance.duration === null,
+      durationIsNumber: typeof instance.duration === "number",
+      durationIsZero: instance.duration === 0,
       durationPresent: "duration" in instance,
       allocationSize: typeof instance.allocationSize,
       constructorLength: AudioData.length,
+      promiseThen: typeof fetchPromise.then,
+      illegalInvocation,
     };
     if (result.global !== "function" || result.allocationSize !== "function" ||
-        result.constructorLength !== 1 || !result.durationIsNull ||
+        result.constructorLength !== 1 || !result.durationIsNumber ||
+        !result.durationIsZero || result.promiseThen !== "function" ||
+        !result.illegalInvocation ||
         !result.durationPresent) {
       throw new Error(JSON.stringify(result));
     }

@@ -7,7 +7,7 @@ const Frame = @import("../../core/browser/Frame.zig");
 const js = @import("../../core/js/js.zig");
 const v8 = js.v8;
 const Caller = js.Caller;
-const TrustedScript = @import("../../core/webapi/trusted_types.zig").TrustedScript;
+const TrustedScript = @import("../../core/webapi/modules/base/trusted_types.zig").TrustedScript;
 const TaggedOpaque = @import("../../core/js/TaggedOpaque.zig");
 
 const OpnState = struct {

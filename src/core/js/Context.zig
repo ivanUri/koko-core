@@ -25,7 +25,7 @@ const URL = @import("../browser/URL.zig");
 const Page = @import("../browser/Page.zig");
 const Session = @import("../browser/Session.zig");
 const ScriptManagerBase = @import("../browser/ScriptManagerBase.zig");
-const WorkerGlobalScope = @import("../webapi/WorkerGlobalScope.zig");
+const WorkerGlobalScope = @import("../webapi/modules/base/WorkerGlobalScope.zig");
 
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
 

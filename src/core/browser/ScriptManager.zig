@@ -22,7 +22,7 @@ const Frame = @import("Frame.zig");
 const ScriptManagerBase = @import("ScriptManagerBase.zig");
 const LoadGuard = @import("LoadGuard.zig");
 
-const Element = @import("../dom/Element.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;

@@ -23,7 +23,7 @@ const CDP = @import("../CDP.zig");
 const js = @import("../../../core/js/js.zig");
 const URL = @import("../../../core/browser/URL.zig");
 const Frame = @import("../../../core/browser/Frame.zig");
-const HTMLDocument = @import("../../../core/webapi/HTMLDocument.zig");
+const HTMLDocument = @import("../../../core/webapi/modules/base/HTMLDocument.zig");
 const timestampF = @import("../../../support/datetime.zig").timestamp;
 const Notification = @import("../../../runtime/Notification.zig");
 

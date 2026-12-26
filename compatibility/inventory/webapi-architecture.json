@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "koko-webapi-architecture",
+  "canonicalRoot": "src/core/webapi",
+  "layers": [
+    {
+      "id": "handwritten-runtime",
+      "role": "semantic runtime implementations",
+      "catalog": "src/core/webapi/catalog.zig",
+      "ownership": "handwritten",
+      "sourceRoots": ["src/core/webapi/modules/"],
+      "excludedSources": [
+        "src/core/webapi/modules/webref/",
+        "src/core/webapi/modules/webref.zig",
+        "src/core/webapi/modules/assets/",
+        "src/core/webapi/generated_manifest.json",
+        "src/core/webapi/generated_types.zig",
+        "src/core/webapi/catalog.zig"
+      ]
+    },
+    {
+      "id": "generated-runtime",
+      "role": "WebRef-shaped runtime stubs",
+      "status": "stub",
+      "catalog": "src/core/webapi/modules/webref.zig",
+      "ownership": "generated",
+      "sourceRoots": ["src/core/webapi/modules/webref/"]
+    },
+    {
+      "id": "generated-metadata",
+      "role": "complete WebRef declaration metadata",
+      "catalog": "src/core/webapi/generated_types.zig",
+      "manifest": "src/core/webapi/generated_manifest.json",
+      "ownership": "generated",
+      "sourceRoots": []
+    },
+    {
+      "id": "registration",
+      "role": "context-specific class registration and flattening",
+      "catalog": "src/core/bindings/ApiRegistry.zig",
+      "ownership": "registry-only",
+      "sourceRoots": []
+    }
+  ],
+  "contexts": [
+    {
+      "name": "Page",
+      "handwrittenTypes": "Handwritten.PageTypes",
+      "generatedTypes": "GeneratedStubs.registerTypes()",
+      "registryExport": "PageJsApis"
+    },
+    {
+      "name": "DedicatedWorker",
+      "handwrittenTypes": "Handwritten.WorkerTypes",
+      "generatedTypes": "none",
+      "registryExport": "WorkerJsApis"
+    },
+    {
+      "name": "SharedWorker",
+      "handwrittenTypes": "Handwritten.SharedWorkerTypes",
+      "generatedTypes": "none",
+      "registryExport": "SharedWorkerJsApis"
+    }
+  ],
+  "invariants": [
+    "catalog.zig owns registration order for handwritten modules",
+    "modules/webref.zig is the only runtime aggregate generated from WebRef",
+    "generated metadata never installs dictionaries, enums, callbacks, or mixins as globals",
+    "ApiRegistry.zig may flatten and compose catalogs but must not implement Web APIs",
+    "generated files must never overwrite handwritten source files"
+  ]
+}

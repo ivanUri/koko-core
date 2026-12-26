@@ -19,7 +19,7 @@ const builtin = @import("builtin");
 const js = @import("../js/js.zig");
 const URL = @import("URL.zig");
 const Notification = @import("../../runtime/Notification.zig");
-const CookieJar = @import("../webapi/storage/Cookie.zig").Jar;
+const CookieJar = @import("../webapi/modules/storage/Cookie.zig").Jar;
 
 const http = @import("../../runtime/network/http.zig");
 const libcurl = @import("../../support/sys/libcurl.zig");
@@ -49,7 +49,7 @@ pub const ReplayPolicyLayer = @import("../../runtime/network/layer/ReplayPolicyL
 const GoogleChromeTransport = @import("GoogleChromeTransport.zig");
 const Session = @import("Session.zig");
 
-const WebSocket = @import("../webapi/net/WebSocket.zig");
+const WebSocket = @import("../webapi/modules/net/WebSocket.zig");
 
 test "Alt-Svc h3 max-age parsing" {
     try std.testing.expectEqual(@as(?u64, 3600), altSvcMaxAge("h3=\":443\"; ma=3600"));

@@ -7,7 +7,7 @@ const cookies = @import("cookies.zig");
 const session_persist = @import("session_persist.zig");
 const Checkpoint = @import("execution/Checkpoint.zig");
 const log = @import("../support/log.zig");
-const Cookie = @import("../core/webapi/storage/Cookie.zig");
+const Cookie = @import("../core/webapi/modules/storage/Cookie.zig");
 const StoredCookie = @import("storage/Command.zig").StoredCookie;
 
 fn cookieFileUsable(path: []const u8) bool {

@@ -15,8 +15,8 @@ const std = @import("std");
 const h5e = @import("html5ever.zig");
 
 const Frame = @import("../browser/Frame.zig");
-const Node = @import("../dom/Node.zig");
-const Element = @import("../dom/Element.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
 
 pub const AttributeIterator = h5e.AttributeIterator;
 
@@ -340,7 +340,7 @@ fn _appendDoctypeToDocument(self: *Parser, name: []const u8, public_id: []const 
     const frame = self.frame;
 
     // Create the DocumentType node
-    const DocumentType = @import("../dom/DocumentType.zig");
+    const DocumentType = @import("../webapi/modules/dom/DocumentType.zig");
     const doctype = try frame._factory.node(DocumentType{
         ._proto = undefined,
         ._name = try frame.dupeString(name),

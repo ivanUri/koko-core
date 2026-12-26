@@ -255,7 +255,7 @@ pub fn toStringSmart(self: Value) ![]const u8 {
         return try js_str.toSlice();
     }
 
-    const Blob = @import("../webapi/Blob.zig");
+    const Blob = @import("../webapi/modules/base/Blob.zig");
     if (self.local.jsValueToZig(*Blob, self) catch null) |blob_obj| {
         return blob_obj._slice;
     }
@@ -401,7 +401,7 @@ fn frameFromLocal(local: *const js.Local) *@import("../browser/Frame.zig") {
 }
 
 fn cloneImageDataHost(self: Value, target: *const js.Local) !Value {
-    const ImageData = @import("../webapi/ImageData.zig");
+    const ImageData = @import("../webapi/modules/base/ImageData.zig");
     const TaggedOpaque = @import("TaggedOpaque.zig");
 
     const image_data = try TaggedOpaque.fromJS(*ImageData, @ptrCast(self.toObject().handle));
@@ -445,9 +445,9 @@ fn cloneImageDataHost(self: Value, target: *const js.Local) !Value {
     return js_obj.toValue();
 }
 
-fn resolveBlobPtr(self: Value) !*@import("../webapi/Blob.zig") {
-    const Blob = @import("../webapi/Blob.zig");
-    const File = @import("../webapi/File.zig");
+fn resolveBlobPtr(self: Value) !*@import("../webapi/modules/base/Blob.zig") {
+    const Blob = @import("../webapi/modules/base/Blob.zig");
+    const File = @import("../webapi/modules/base/File.zig");
     const TaggedOpaque = @import("TaggedOpaque.zig");
 
     if (self.isBranded(File)) {
@@ -464,7 +464,7 @@ fn resolveBlobPtr(self: Value) !*@import("../webapi/Blob.zig") {
 }
 
 fn cloneBlobHost(self: Value, target: *const js.Local) !Value {
-    const Blob = @import("../webapi/Blob.zig");
+    const Blob = @import("../webapi/modules/base/Blob.zig");
 
     const blob = try resolveBlobPtr(self);
     const frame = frameFromLocal(target);
@@ -474,7 +474,7 @@ fn cloneBlobHost(self: Value, target: *const js.Local) !Value {
 }
 
 fn cloneFileHost(self: Value, target: *const js.Local) !Value {
-    const File = @import("../webapi/File.zig");
+    const File = @import("../webapi/modules/base/File.zig");
     const TaggedOpaque = @import("TaggedOpaque.zig");
 
     const file = try TaggedOpaque.fromJS(*File, @ptrCast(self.toObject().handle));
@@ -495,7 +495,7 @@ fn cloneFileHost(self: Value, target: *const js.Local) !Value {
 }
 
 fn cloneFileListHost(self: Value, target: *const js.Local) !Value {
-    const FileList = @import("../webapi/FileList.zig");
+    const FileList = @import("../webapi/modules/base/FileList.zig");
     const TaggedOpaque = @import("TaggedOpaque.zig");
 
     _ = try TaggedOpaque.fromJS(*FileList, @ptrCast(self.toObject().handle));
@@ -506,10 +506,10 @@ fn cloneFileListHost(self: Value, target: *const js.Local) !Value {
 }
 
 fn valueIsManualCloneHost(self: Value) bool {
-    const Blob = @import("../webapi/Blob.zig");
-    const File = @import("../webapi/File.zig");
-    const FileList = @import("../webapi/FileList.zig");
-    const ImageData = @import("../webapi/ImageData.zig");
+    const Blob = @import("../webapi/modules/base/Blob.zig");
+    const File = @import("../webapi/modules/base/File.zig");
+    const FileList = @import("../webapi/modules/base/FileList.zig");
+    const ImageData = @import("../webapi/modules/base/ImageData.zig");
 
     return self.isBranded(Blob) or
         self.isBranded(File) or
@@ -570,10 +570,10 @@ fn clonePlainObjectHost(self: Value, target: *const js.Local) !Value {
 }
 
 fn cloneSpecialValue(self: Value, target: *const js.Local) !?Value {
-    const Blob = @import("../webapi/Blob.zig");
-    const File = @import("../webapi/File.zig");
-    const FileList = @import("../webapi/FileList.zig");
-    const ImageData = @import("../webapi/ImageData.zig");
+    const Blob = @import("../webapi/modules/base/Blob.zig");
+    const File = @import("../webapi/modules/base/File.zig");
+    const FileList = @import("../webapi/modules/base/FileList.zig");
+    const ImageData = @import("../webapi/modules/base/ImageData.zig");
 
     if (self.isBranded(ImageData)) {
         return try cloneImageDataHost(self, target);
@@ -616,9 +616,9 @@ fn cloneSpecialValue(self: Value, target: *const js.Local) !?Value {
 // Clone a value to a different context (within the same isolate).
 // Used for cross-context messaging (e.g., Worker <-> Page).
 pub fn structuredCloneTo(self: Value, target: *const js.Local, transfer_list: ?[]const js.Value) anyerror!Value {
-    const URL = @import("../webapi/URL.zig");
-    const URLSearchParams = @import("../webapi/net/URLSearchParams.zig");
-    const FormData = @import("../webapi/net/FormData.zig");
+    const URL = @import("../webapi/modules/base/URL.zig");
+    const URLSearchParams = @import("../webapi/modules/net/URLSearchParams.zig");
+    const FormData = @import("../webapi/modules/net/FormData.zig");
     if (try cloneSpecialValue(self, target)) |cloned| {
         return cloned;
     }

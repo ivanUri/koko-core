@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validatePolicy, verifyInventory, renderBlock, updateSource } from "../bindings/generate.mjs";
 
-const group = { interface: "HTMLExampleElement", zigType: "Example", file: "src/core/webapi/element/html/Example.zig", members: ["charset"] };
+const group = { interface: "HTMLExampleElement", zigType: "Example", file: "src/core/webapi/modules/element/html/Example.zig", members: ["charset"] };
 const policy = { schemaVersion: 1, context: "Window", webrefCommit: "a".repeat(40), groups: [group] };
 const member = { name: "charset", kind: "attribute", type: "DOMString", applicable: true, static: false, readonly: false, extendedAttributes: [{name:"Reflect"}, {name:"CEReactions"}] };
 const inventory = m => ({kind:"webidl-inventory",context:"Window",definitions:[{kind:"interface",name:group.interface,applicable:true,members:[m]}]});

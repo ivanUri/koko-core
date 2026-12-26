@@ -15,8 +15,8 @@
 const std = @import("std");
 
 const Frame = @import("../../core/browser/Frame.zig");
-const DOMNode = @import("../../core/dom/Node.zig");
-const Label = @import("../../core/webapi/element/html/Label.zig");
+const DOMNode = @import("../../core/webapi/modules/dom/Node.zig");
+const Label = @import("../../core/webapi/modules/element/html/Label.zig");
 
 const Node = @import("Node.zig");
 

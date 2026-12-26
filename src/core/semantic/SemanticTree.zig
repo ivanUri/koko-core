@@ -17,9 +17,9 @@ const std = @import("std");
 const isAllWhitespace = @import("../../support/string.zig").isAllWhitespace;
 const interactive = @import("../browser/interactive.zig");
 
-const CData = @import("../webapi/CData.zig");
-const Element = @import("../dom/Element.zig");
-const Node = @import("../dom/Node.zig");
+const CData = @import("../webapi/modules/base/CData.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 const AXNode = @import("../../protocols/cdp/AXNode.zig");
 const CDPNode = @import("../../protocols/cdp/Node.zig");
 
@@ -668,7 +668,7 @@ pub fn getNodeDetails(
         placeholder = el.getAttributeSafe(comptime .wrap("placeholder"));
 
         if (el.getAttributeSafe(comptime .wrap("href"))) |h| {
-            const URL = @import("../../core/browser/URL.zig");
+            const URL = @import("../browser/URL.zig");
             href = URL.resolve(arena, frame.base(), h, .{ .encoding = frame.charset }) catch h;
         }
 

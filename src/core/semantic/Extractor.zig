@@ -1,8 +1,8 @@
 const std = @import("std");
 
 const Frame = @import("../browser/Frame.zig");
-const DOMNode = @import("../dom/Node.zig");
-const Selector = @import("../webapi/selector/Selector.zig");
+const DOMNode = @import("../webapi/modules/dom/Node.zig");
+const Selector = @import("../webapi/modules/selector/Selector.zig");
 const String = @import("../../support/string.zig").String;
 const dump = @import("../browser/dump.zig");
 

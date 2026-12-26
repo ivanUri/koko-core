@@ -7,7 +7,12 @@ test("WebIDL inventory preserves definitions, overload shape, exposure, and incl
   const inventory = await buildWebIDLInventory({ root: "compatibility/fixtures/webidl", source: "fixture", context: "Window" });
   assert.equal(inventory.definitions.find((definition) => definition.name === "EventPhase").kind, "enum");
   assert.equal(inventory.definitions.find((definition) => definition.name === "EventType").kind, "typedef");
-  assert.deepEqual(inventory.includes, [{ mixin: "GlobalEventHandlers", target: "EventTarget", source: { file: "core.idl", line: 19 } }]);
+  assert.deepEqual(inventory.includes, [
+    { mixin: "GlobalEventHandlers", target: "EventTarget", source: { file: "core.idl", line: 19 } },
+    { mixin: "GenericTransformStream", target: "TextDecoderStream", source: { file: "koko-idl-smoke.idl", line: 105 } },
+    { mixin: "GenericTransformStream", target: "TextEncoderStream", source: { file: "koko-idl-smoke.idl", line: 104 } },
+    { mixin: "TextEncoderCommon", target: "TextEncoderStream", source: { file: "koko-idl-smoke.idl", line: 103 } },
+  ]);
   assert.equal(inventory.members.find((member) => member.interface === "Event" && member.name === "bubbles").readonly, true);
   assert.equal(inventory.members.find((member) => member.interface === "EventTarget" && member.name === "onclick").includedFrom, "GlobalEventHandlers");
 });

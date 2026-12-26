@@ -75,7 +75,7 @@ fn dispatchKeyEvent(cmd: *CDP.Command) !void {
     const bc = cmd.browser_context orelse return;
     const frame = bc.session.currentFrame() orelse return;
 
-    const KeyboardEvent = @import("../../../core/webapi/event/KeyboardEvent.zig");
+    const KeyboardEvent = @import("../../../core/webapi/modules/event/KeyboardEvent.zig");
     const keyboard_event = try KeyboardEvent.initTrusted(switch (params.type) {
         .keyDown => comptime .wrap("keydown"),
         .keyUp => comptime .wrap("keyup"),

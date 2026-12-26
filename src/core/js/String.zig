@@ -55,7 +55,7 @@ pub fn toWtf8Slice(self: String, allocator: Allocator) ![]u8 {
     const local = self.local;
     const handle = self.handle;
     const isolate = local.isolate.handle;
-    const CData = @import("../webapi/CData.zig");
+    const CData = @import("../webapi/modules/base/CData.zig");
 
     const cu_len = v8.v8__String__Length(handle);
     if (cu_len == 0) return try allocator.dupe(u8, "");

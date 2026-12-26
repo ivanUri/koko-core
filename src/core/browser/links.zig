@@ -14,10 +14,10 @@
 
 const std = @import("std");
 
-const Element = @import("../dom/Element.zig");
-const Node = @import("../dom/Node.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 const Frame = @import("Frame.zig");
-const Selector = @import("../webapi/selector/Selector.zig");
+const Selector = @import("../webapi/modules/selector/Selector.zig");
 
 const Allocator = std.mem.Allocator;
 

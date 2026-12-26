@@ -48,10 +48,10 @@ const Allocator = std.mem.Allocator;
 const log = @import("../../support/log.zig");
 const RtcEventQueue = @import("RtcEventQueue.zig");
 const RtcCommandQueue = @import("RtcCommandQueue.zig");
-const IceAgent = @import("../../core/webapi/net/rtc/IceAgent.zig");
-const DtlsTransport = @import("../../core/webapi/net/rtc/DtlsTransport.zig");
-const SctpTransport = @import("../../core/webapi/net/rtc/SctpTransport.zig");
-const SdpParser = @import("../../core/webapi/net/rtc/SdpParser.zig");
+const IceAgent = @import("../../core/webapi/modules/net/rtc/IceAgent.zig");
+const DtlsTransport = @import("../../core/webapi/modules/net/rtc/DtlsTransport.zig");
+const SctpTransport = @import("../../core/webapi/modules/net/rtc/SctpTransport.zig");
+const SdpParser = @import("../../core/webapi/modules/net/rtc/SdpParser.zig");
 
 const WebRtcThread = @This();
 

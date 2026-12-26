@@ -8,7 +8,7 @@ import { scanZigSource } from "../inventory/koko-api-inventory.mjs";
 // remain the responsibility of coverage:runtime.
 const cases = [
   [
-    "src/core/dom/Node.zig",
+    "src/core/webapi/modules/dom/Node.zig",
     "Node",
     {
       "isSameNode": 1,
@@ -20,7 +20,7 @@ const cases = [
     }
   ],
   [
-    "src/core/dom/Document.zig",
+    "src/core/webapi/modules/dom/Document.zig",
     "Document",
     {
       "createElementNS": 2,
@@ -29,7 +29,7 @@ const cases = [
     }
   ],
   [
-    "src/core/dom/Element.zig",
+    "src/core/webapi/modules/dom/Element.zig",
     "Element",
     {
       "getAttributeNS": 2,
@@ -38,7 +38,7 @@ const cases = [
     }
   ],
   [
-    "src/core/webapi/storage/storage.zig",
+    "src/core/webapi/modules/storage/storage.zig",
     "Storage",
     {
       "getItem": 1,
@@ -47,14 +47,14 @@ const cases = [
     }
   ],
   [
-    "src/core/webapi/MutationObserver.zig",
+    "src/core/webapi/modules/base/MutationObserver.zig",
     "MutationObserver",
     {
       "observe": 1
     }
   ],
   [
-    "src/core/webapi/Selection.zig",
+    "src/core/webapi/modules/base/Selection.zig",
     "Selection",
     {
       "collapse": 1,
@@ -63,7 +63,7 @@ const cases = [
     }
   ],
   [
-    "src/core/webapi/History.zig",
+    "src/core/webapi/modules/base/History.zig",
     "History",
     {
       "pushState": 2,
@@ -71,7 +71,7 @@ const cases = [
     }
   ],
   [
-    "src/core/webapi/streams/WritableStreamDefaultWriter.zig",
+    "src/core/webapi/modules/streams/WritableStreamDefaultWriter.zig",
     "WritableStreamDefaultWriter",
     {
       "write": 0

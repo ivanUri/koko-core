@@ -35,37 +35,37 @@ const h5e = @import("../parser/html5ever.zig");
 const URL = @import("URL.zig");
 const ContentSecurityPolicy = @import("ContentSecurityPolicy.zig");
 const ReferrerPolicy = @import("ReferrerPolicy.zig");
-const Blob = @import("../webapi/Blob.zig");
-const Node = @import("../dom/Node.zig");
-const DOMNodeIterator = @import("../dom/DOMNodeIterator.zig");
-const Event = @import("../webapi/Event.zig");
-const EventTarget = @import("../webapi/EventTarget.zig");
-const CData = @import("../webapi/CData.zig");
-const Element = @import("../dom/Element.zig");
-const CSSStyleSheet = @import("../webapi/css/CSSStyleSheet.zig");
-const StyleSheetList = @import("../webapi/css/StyleSheetList.zig");
-const HtmlElement = @import("../webapi/element/Html.zig");
-const Window = @import("../webapi/Window.zig");
-const HTMLDocument = @import("../webapi/HTMLDocument.zig");
-const Location = @import("../webapi/Location.zig");
-const Document = @import("../dom/Document.zig");
-const ShadowRoot = @import("../webapi/ShadowRoot.zig");
-const Performance = @import("../webapi/Performance.zig");
-const Screen = @import("../webapi/Screen.zig");
-const VisualViewport = @import("../webapi/VisualViewport.zig");
-const PerformanceObserver = @import("../webapi/PerformanceObserver.zig");
-const AbstractRange = @import("../webapi/AbstractRange.zig");
-const MutationObserver = @import("../webapi/MutationObserver.zig");
-const IntersectionObserver = @import("../webapi/IntersectionObserver.zig");
-const Worker = @import("../webapi/Worker.zig");
-const CustomElementDefinition = @import("../webapi/CustomElementDefinition.zig");
-const PageTransitionEvent = @import("../webapi/event/PageTransitionEvent.zig");
-const SubmitEvent = @import("../webapi/event/SubmitEvent.zig");
-const NavigationKind = @import("../webapi/navigation/root.zig").NavigationKind;
-const KeyboardEvent = @import("../webapi/event/KeyboardEvent.zig");
-const MouseEvent = @import("../webapi/event/MouseEvent.zig");
-const SelectorMod = @import("../webapi/selector/Selector.zig");
-const SelectorParser = @import("../webapi/selector/Parser.zig");
+const Blob = @import("../webapi/modules/base/Blob.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
+const DOMNodeIterator = @import("../webapi/modules/dom/DOMNodeIterator.zig");
+const Event = @import("../webapi/modules/base/Event.zig");
+const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
+const CData = @import("../webapi/modules/base/CData.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
+const CSSStyleSheet = @import("../webapi/modules/css/CSSStyleSheet.zig");
+const StyleSheetList = @import("../webapi/modules/css/StyleSheetList.zig");
+const HtmlElement = @import("../webapi/modules/element/Html.zig");
+const Window = @import("../webapi/modules/base/Window.zig");
+const HTMLDocument = @import("../webapi/modules/base/HTMLDocument.zig");
+const Location = @import("../webapi/modules/base/Location.zig");
+const Document = @import("../webapi/modules/dom/Document.zig");
+const ShadowRoot = @import("../webapi/modules/base/ShadowRoot.zig");
+const Performance = @import("../webapi/modules/base/Performance.zig");
+const Screen = @import("../webapi/modules/base/Screen.zig");
+const VisualViewport = @import("../webapi/modules/base/VisualViewport.zig");
+const PerformanceObserver = @import("../webapi/modules/base/PerformanceObserver.zig");
+const AbstractRange = @import("../webapi/modules/base/AbstractRange.zig");
+const MutationObserver = @import("../webapi/modules/base/MutationObserver.zig");
+const IntersectionObserver = @import("../webapi/modules/base/IntersectionObserver.zig");
+const Worker = @import("../webapi/modules/base/Worker.zig");
+const CustomElementDefinition = @import("../webapi/modules/base/CustomElementDefinition.zig");
+const PageTransitionEvent = @import("../webapi/modules/event/PageTransitionEvent.zig");
+const SubmitEvent = @import("../webapi/modules/event/SubmitEvent.zig");
+const NavigationKind = @import("../webapi/modules/navigation/root.zig").NavigationKind;
+const KeyboardEvent = @import("../webapi/modules/event/KeyboardEvent.zig");
+const MouseEvent = @import("../webapi/modules/event/MouseEvent.zig");
+const SelectorMod = @import("../webapi/modules/selector/Selector.zig");
+const SelectorParser = @import("../webapi/modules/selector/Parser.zig");
 pub const SelectorList = []const SelectorMod.Selector;
 
 const LayoutViewport = struct {
@@ -80,14 +80,14 @@ const build_config = @import("build_config");
 const FingerprintProfile = @import("../profile/types.zig");
 const HttpProfile = @import("../../runtime/profile/HttpProfile.zig");
 const ProfileStore = @import("../../runtime/profile/ProfileStore.zig");
-const NavigatorState = @import("../webapi/NavigatorState.zig");
+const NavigatorState = @import("../webapi/modules/base/NavigatorState.zig");
 
 const timestamp = @import("../../support/datetime.zig").timestamp;
 const milliTimestamp = @import("../../support/datetime.zig").milliTimestamp;
 const nanoTimestamp = @import("../../support/datetime.zig").nanoTimestamp;
 
-const WebApiURL = @import("../webapi/URL.zig");
-const GlobalEventHandlersLookup = @import("../webapi/global_event_handlers.zig").Lookup;
+const WebApiURL = @import("../webapi/modules/base/URL.zig");
+const GlobalEventHandlersLookup = @import("../webapi/modules/base/global_event_handlers.zig").Lookup;
 
 const log = @import("../../support/log.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
@@ -346,7 +346,7 @@ pub fn parseSelectorCached(self: *Frame, input: []const u8) !SelectorList {
     return selectors;
 }
 
-pub fn historyStore(self: *Frame) *@import("../webapi/History.zig") {
+pub fn historyStore(self: *Frame) *@import("../webapi/modules/base/History.zig") {
     if (self.parent == null) return &self._session.history;
     return &self.window._child_history;
 }
@@ -371,7 +371,7 @@ pub fn shouldLoadExternalStylesheets(self: *const Frame) bool {
     return self.resourcePolicy().allowsExternalStylesheets();
 }
 
-pub fn navigationStore(self: *Frame) *@import("../webapi/navigation/Navigation.zig") {
+pub fn navigationStore(self: *Frame) *@import("../webapi/modules/navigation/Navigation.zig") {
     if (self.parent == null) return &self._session.navigation;
     return &self.window._child_navigation;
 }
@@ -495,7 +495,7 @@ _element_assigned_slots: Element.AssignedSlotLookup = .empty,
 _manual_slot_assignments: std.AutoHashMapUnmanaged(*Element.Html.Slot, []const *Node) = .{},
 _element_scroll_positions: Element.ScrollPositionLookup = .empty,
 _element_namespace_uris: Element.NamespaceUriLookup = .empty,
-_attr_associated_elements: @import("../dom/AttrAssociatedElement.zig").Lookup = .empty,
+_attr_associated_elements: @import("../webapi/modules/dom/AttrAssociatedElement.zig").Lookup = .empty,
 /// Bounded cache of parsed CSS selector ASTs keyed on selector text.
 /// Avoids re-parsing the same selector string on every querySelector/matches call.
 /// Capacity is capped at selector_cache_limit; older entries are evicted FIFO.
@@ -673,7 +673,7 @@ _speech_voices_ready: bool = false,
 _speech_voices_load_scheduled: bool = false,
 _speech_remote_load_scheduled: bool = false,
 _speech_remote_ready: bool = false,
-_speech_voices: []?*@import("../webapi/speech/SpeechSynthesis.zig").SpeechSynthesisVoice = &.{},
+_speech_voices: []?*@import("../webapi/modules/speech/SpeechSynthesis.zig").SpeechSynthesisVoice = &.{},
 
 _offline_audio_pending: [8]?*anyopaque = @splat(null),
 _offline_audio_pending_len: u8 = 0,
@@ -682,7 +682,7 @@ _offline_audio_flush_queued: bool = false,
 _trusted_types_mapping: ?JS.Value.Global = null,
 
 /// Active RTCPeerConnection instances owned by this frame.
-_rtc_peer_connections: std.ArrayList(*@import("../webapi/rtc_bindings.zig").RTCPeerConnectionJs) = .empty,
+_rtc_peer_connections: std.ArrayList(*@import("../webapi/modules/base/rtc_bindings.zig").RTCPeerConnectionJs) = .empty,
 
 // Lookup for customized built-in elements. Maps element pointer to definition.
 _customized_builtin_definitions: std.AutoHashMapUnmanaged(*Element, *CustomElementDefinition) = .{},
@@ -881,7 +881,7 @@ pub fn init(self: *Frame, frame_id: u32, page: *Page, parent: ?*Frame) !void {
         });
     }
 
-    const cookie_store = try factory.eventTarget(@import("../webapi/cookie_store.zig").CookieStore{
+    const cookie_store = try factory.eventTarget(@import("../webapi/modules/base/cookie_store.zig").CookieStore{
         ._proto = undefined,
     });
 
@@ -2002,7 +2002,7 @@ fn styloPrepareForLayout(
     // Parser-time <style> callbacks intentionally defer CSSStyleSheet
     // allocation. Materialize those deferred sheets before taking the Stylo
     // snapshot so the first computed-style read sees the authoritative CSS.
-    var style_walker = @import("../dom/TreeWalker.zig").Full.Elements.init(frame.document.asNode(), .{});
+    var style_walker = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(frame.document.asNode(), .{});
     while (style_walker.next()) |element| {
         if (element.is(Element.Html.Style)) |style| {
             _ = style.getSheet(frame) catch return Abi.status_internal_error;
@@ -2024,7 +2024,7 @@ fn styloPrepareForLayout(
     var shadow_roots = frame._element_shadow_roots.iterator();
     while (shadow_roots.next()) |entry| {
         const shadow_root = entry.value_ptr.*;
-        var shadow_style_walker = @import("../dom/TreeWalker.zig").Full.Elements.init(shadow_root.asNode(), .{});
+        var shadow_style_walker = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(shadow_root.asNode(), .{});
         while (shadow_style_walker.next()) |element| {
             if (element.is(Element.Html.Style)) |style| {
                 _ = style.getSheet(frame) catch return Abi.status_internal_error;
@@ -2912,7 +2912,7 @@ pub fn refreshDocumentBase(self: *Frame) !void {
 fn subtreeContainsHtmlBase(root: *Node) bool {
     if (root.is(Element.Html.Base) != null) return true;
 
-    var walker = @import("../dom/TreeWalker.zig").Full.Elements.init(root, .{});
+    var walker = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(root, .{});
     while (walker.next()) |element| {
         if (element.is(Element.Html.Base) != null) return true;
     }
@@ -3956,7 +3956,7 @@ fn scheduleOpaqueAboutSrcdocError(self: *Frame, request_url: []const u8) !void {
 
 /// Named child browsing context for Window named access (iframe name / window.name).
 /// Only direct children — nested names are not visible on ancestors.
-pub fn findNamedChildWindow(self: *Frame, name: []const u8) ?*@import("../webapi/Window.zig") {
+pub fn findNamedChildWindow(self: *Frame, name: []const u8) ?*@import("../webapi/modules/base/Window.zig") {
     if (name.len == 0) return null;
     for (self.child_frames.items) |child| {
         if (child._detach_pending or child._deinit_done) continue;
@@ -4035,7 +4035,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
         target.url = try std.fmt.allocPrintSentinel(target.arena, "{s}", .{resolved_url}, 0);
         // Location has stable identity for the lifetime of a Window. Keep JS
         // references live while updating the URL owned by this context.
-        target.window._location._url = try @import("../webapi/URL.zig").init(
+        target.window._location._url = try @import("../webapi/modules/base/URL.zig").init(
             target.url,
             null,
             &target.js.execution,
@@ -4046,7 +4046,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
         // stylesheet snapshot. Invalidate computed styles through Stylo so
         // both the old and new target are reevaluated on the next flush.
         target.invalidateStyleEngine(.document, null);
-        const hash_event = (try @import("../webapi/event/HashChangeEvent.zig").initTrusted(
+        const hash_event = (try @import("../webapi/modules/event/HashChangeEvent.zig").initTrusted(
             .wrap("hashchange"),
             .{ .oldURL = old_url, .newURL = target.url },
             target,
@@ -4374,7 +4374,7 @@ const DeferLazyImageActivationCallback = struct {
 fn activateDeferredParserResources(self: *Frame) void {
     if (!navDeliverable(self)) return;
     const root = self.document.asNode();
-    var tw = @import("../dom/TreeWalker.zig").Full.Elements.init(root, .{});
+    var tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(root, .{});
     while (tw.next()) |el| {
         if (!navDeliverable(self)) return;
         // Parser-inserted scripts normally run at their insertion point. Some
@@ -6359,7 +6359,7 @@ pub fn getElementByIdFromNode(self: *Frame, node: *Node, id: []const u8) ?*Eleme
             current = parent;
         }
     }
-    var tw = @import("../dom/TreeWalker.zig").Full.Elements.init(node, .{});
+    var tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(node, .{});
     while (tw.next()) |el| {
         const element_id = el.getAttributeSafe(comptime .wrap("id")) orelse continue;
         if (std.mem.eql(u8, element_id, id)) {
@@ -7922,11 +7922,11 @@ pub fn dupeString(self: *Frame, value: []const u8) ![]const u8 {
     return self.arena.dupe(u8, value);
 }
 
-pub fn registerRtcPeerConnection(self: *Frame, pc: *@import("../webapi/rtc_bindings.zig").RTCPeerConnectionJs) !void {
+pub fn registerRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules/base/rtc_bindings.zig").RTCPeerConnectionJs) !void {
     try self._rtc_peer_connections.append(self.arena, pc);
 }
 
-pub fn unregisterRtcPeerConnection(self: *Frame, pc: *@import("../webapi/rtc_bindings.zig").RTCPeerConnectionJs) void {
+pub fn unregisterRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules/base/rtc_bindings.zig").RTCPeerConnectionJs) void {
     for (self._rtc_peer_connections.items, 0..) |item, i| {
         if (item == pc) {
             _ = self._rtc_peer_connections.swapRemove(i);
@@ -8041,7 +8041,7 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
             if (self._element_shadow_roots.get(parent_el)) |shadow_root| {
                 // Signal slot changes for any affected slots
                 const slot_name = el.getAttributeSafe(comptime .wrap("slot")) orelse "";
-                var tw = @import("../dom/TreeWalker.zig").Full.Elements.init(shadow_root.asNode(), .{});
+                var tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(shadow_root.asNode(), .{});
                 while (tw.next()) |slot_el| {
                     if (slot_el.is(Element.Html.Slot)) |slot| {
                         if (std.mem.eql(u8, slot.getName(), slot_name)) {
@@ -8078,7 +8078,7 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
         // owned by the iframe, so do not leave child Frames alive merely
         // because the DOM connectivity bit is stale.  The caller already
         // ruled out a remove-then-reinsert operation above.
-        var detached_tw = @import("../dom/TreeWalker.zig").Full.Elements.init(child, .{});
+        var detached_tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(child, .{});
         while (detached_tw.next()) |el| {
             if (el.is(IFrame)) |iframe| {
                 self.detachChildFrameForIframe(iframe);
@@ -8090,7 +8090,7 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
     // The child was connected and now it no longer is. We need to "disconnect"
     // it and all of its descendants. For now "disconnect" just means updating
     // the ID map and invoking disconnectedCallback for custom elements
-    var tw = @import("../dom/TreeWalker.zig").Full.Elements.init(child, .{});
+    var tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(child, .{});
     while (tw.next()) |el| {
         if (el.getAttributeSafe(comptime .wrap("id"))) |id| {
             if (id_maps) |maps| self.removeElementIdWithMaps(maps, id);
@@ -8220,7 +8220,7 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
             }
             break :blk c;
         } else {
-            const Children = @import("../webapi/children.zig").Children;
+            const Children = @import("../webapi/modules/base/children.zig").Children;
             const c = try self._factory.create(Children{ .one = child });
             parent._children = c;
             break :blk c;
@@ -8380,7 +8380,7 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
     // detach nodes in this subtree before or during the walk (nytimes.com
     // SPA inserts via setTimeout during script doneCallback). Never unwrap
     // _parent with `?` — skip detached nodes for id registration.
-    var tw = @import("../dom/TreeWalker.zig").Full.Elements.init(child, .{});
+    var tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(child, .{});
     while (tw.next()) |el| {
         if (el.getAttributeSafe(comptime .wrap("id"))) |id| {
             const n = el.asNode();
@@ -8900,7 +8900,7 @@ pub fn parseHtmlAsChildren(self: *Frame, node: *Node, html: []const u8) !void {
 /// html5ever may run nodeComplete on void elements like `<iframe>` before their
 /// attributes are fully bound. Reconcile once the document parse is finished.
 fn reconcileParserIframeSrc(self: *Frame) void {
-    var tw = @import("../dom/TreeWalker.zig").Full.Elements.init(self.document.asNode(), .{});
+    var tw = @import("../webapi/modules/dom/TreeWalker.zig").Full.Elements.init(self.document.asNode(), .{});
     while (tw.next()) |el| {
         const iframe = el.is(IFrame) orelse continue;
         IFrame.Build.complete(el.asNode(), self) catch continue;
@@ -8941,7 +8941,7 @@ fn drainQueuedNavigationsAfterParse(self: *Frame) void {
 /// `_executed`, scripts go through `ScriptManager`, etc.), so calling this
 /// from multiple insertion paths is safe.
 pub fn notifyDescendantsConnected(self: *Frame, subtree_root: *Node) !void {
-    var tw = @import("../dom/TreeWalker.zig").FullExcludeSelf.Elements.init(subtree_root, .{});
+    var tw = @import("../webapi/modules/dom/TreeWalker.zig").FullExcludeSelf.Elements.init(subtree_root, .{});
     while (tw.next()) |el| {
         try self.nodeIsReady(false, el.asNode());
     }
@@ -9651,7 +9651,7 @@ pub fn submitForm(self: *Frame, submitter_: ?*Element, form_: ?*Element.Html.For
         }
     }
 
-    const FormData = @import("../webapi/net/FormData.zig");
+    const FormData = @import("../webapi/modules/net/FormData.zig");
 
     // The submitter can be an input box (if enter was entered on the box)
     // I don't think this is technically correct, but FormData handles it ok

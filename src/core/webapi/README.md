@@ -1,0 +1,37 @@
+# Web API architecture
+
+Koko keeps Web API ownership in three explicit layers:
+
+```text
+src/core/webapi/                 domain implementations
+  modules/                       one physical API module tree
+    base/                        former top-level Web API modules
+    dom/                         DOM implementation modules
+    <domain>/                    CSS, events, network, streams, etc.
+    webref/                      WebRef source-grouped runtime stubs
+    webref.zig                   generated runtime aggregate
+  catalog.zig                    ordered catalog of handwritten JsApi types
+  generated_manifest.json        complete WebRef declaration inventory
+  generated_types.zig            generated declaration metadata
+
+src/core/bindings/ApiRegistry.zig
+                                context registration and class-ID flattening
+```
+
+`catalog.zig` is the canonical catalog for semantic implementations. It
+does not contain implementation logic; it only owns the existing registration
+order for Page, DedicatedWorker and SharedWorker. This keeps class IDs and
+snapshot indices stable while allowing the implementation files to remain
+organized by Web API domain.
+
+`modules/webref/` is the generated projection inside the same module tree. The aggregate is
+appended to the Page catalog and is never allowed to replace a handwritten
+binding. `generated_manifest.json` and `generated_types.zig` describe all
+WebRef definitions, including declarations that are not runtime constructors;
+they are metadata inputs for future semantic bindings, not global APIs.
+
+The ownership contract is machine-readable in
+`compatibility/inventory/webapi-architecture.json`. New handwritten APIs must
+be added to a domain module and to `catalog.zig`; new WebRef surfaces must be
+regenerated into `modules/webref/`. `ApiRegistry.zig` should only compose
+these catalogs and preserve their order.

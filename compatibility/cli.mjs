@@ -22,6 +22,7 @@ Commands:
   tasks --report <json> --output <json>
   skeleton --expected <json> --output <directory> [--actual <json>] [--report <json>]
   zig-stubs --inventory <json> --actual <json> --output <directory> --aggregate <zig>
+  webref-descriptors --inventory <json> --manifest <json> --zig <zig>
   binding-cases --interface <name> --operation <name> --output <json>
   binding-metadata --inventory <json> --output <json> [--zig <zig>]
   differential --suite <module> --output <json>
@@ -30,7 +31,8 @@ Commands:
   wpt-batch --command <runner> --manifest <json> --output <json> [--arg <arg> ...]
 
 All generated files are deterministic except report generatedAt metadata.
-No command modifies Koko production runtime code.
+Commands only modify explicitly requested generated outputs, never handwritten
+Koko production runtime code.
 `;
 }
 
@@ -97,6 +99,12 @@ if (command === "update-upstream") {
     aggregate: required(options, "aggregate"),
   });
   process.stdout.write(`${JSON.stringify({ generated: result.generated, output: result.output, aggregate: result.aggregate }, null, 2)}\n`);
+} else if (command === "webref-descriptors") {
+  const { buildWebRefDescriptor, renderZigDescriptor } = await import("./bindings/descriptors.mjs");
+  const descriptor = buildWebRefDescriptor(await readJson(required(options, "inventory")));
+  await writeJson(required(options, "manifest"), descriptor);
+  await writeText(required(options, "zig"), renderZigDescriptor(descriptor));
+  process.stdout.write(`${JSON.stringify({ definitions: descriptor.counts.definitions, members: descriptor.counts.members, runtimeDefinitions: descriptor.counts.runtimeDefinitions }, null, 2)}\n`);
 } else if (command === "binding-metadata") {
   const { generateBindingMetadata, renderZigMetadata } = await import("./webidl/binding-metadata.mjs");
   const metadata = generateBindingMetadata(await readJson(required(options, "inventory")));

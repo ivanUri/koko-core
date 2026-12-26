@@ -20,8 +20,8 @@ const Node = @import("../Node.zig");
 
 const dump = @import("../../../core/browser/dump.zig");
 const js = @import("../../../core/js/js.zig");
-const DOMNode = @import("../../../core/dom/Node.zig");
-const Selector = @import("../../../core/webapi/selector/Selector.zig");
+const DOMNode = @import("../../../core/webapi/modules/dom/Node.zig");
+const Selector = @import("../../../core/webapi/modules/selector/Selector.zig");
 const String = @import("../../../support/string.zig").String;
 
 const log = @import("../../../support/log.zig");
@@ -783,7 +783,7 @@ fn getContentQuads(cmd: *CDP.Command) !void {
         return cmd.sendResult(.{ .quads = &.{quad} }, .{});
     }
 
-    const Text = @import("../../../core/webapi/cdata/Text.zig");
+    const Text = @import("../../../core/webapi/modules/cdata/Text.zig");
     if (node.dom.is(Text)) |text| {
         if (text.getWholeText().len == 0) {
             const empty_quad: Quad = @splat(0);

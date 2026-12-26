@@ -511,7 +511,7 @@ pub fn zigValueToJs(self: *const Local, value: anytype, comptime opts: CallOpts)
     }
 
     if (@TypeOf(value) == js.DomString) {
-        const CData = @import("../webapi/CData.zig");
+        const CData = @import("../webapi/modules/base/CData.zig");
         const utf16 = try CData.wtf8ToUtf16(self.call_arena, value.bytes);
         const handle = isolate.initUtf16StringHandle(utf16);
         return .{ .local = self, .handle = @ptrCast(handle) };

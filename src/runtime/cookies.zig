@@ -17,7 +17,7 @@ const runtime_io = @import("../support/io.zig");
 const datetime = @import("../support/datetime.zig");
 
 const Session = @import("../core/browser/Session.zig");
-const Cookie = @import("../core/webapi/storage/Cookie.zig");
+const Cookie = @import("../core/webapi/modules/storage/Cookie.zig");
 
 const log = @import("../support/log.zig");
 

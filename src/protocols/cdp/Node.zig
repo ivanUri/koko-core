@@ -14,7 +14,7 @@
 const std = @import("std");
 
 const Frame = @import("../../core/browser/Frame.zig");
-const DOMNode = @import("../../core/dom/Node.zig");
+const DOMNode = @import("../../core/webapi/modules/dom/Node.zig");
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;

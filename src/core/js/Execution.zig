@@ -32,9 +32,9 @@ const FingerprintProfile = @import("../profile/types.zig");
 const ProfileStore = @import("../../runtime/profile/ProfileStore.zig");
 const EventManagerBase = @import("../browser/EventManagerBase.zig");
 
-const Blob = @import("../webapi/Blob.zig");
-const Event = @import("../webapi/Event.zig");
-const EventTarget = @import("../webapi/EventTarget.zig");
+const Blob = @import("../webapi/modules/base/Blob.zig");
+const Event = @import("../webapi/modules/base/Event.zig");
+const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
 
 const String = @import("../../support/string.zig").String;
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");

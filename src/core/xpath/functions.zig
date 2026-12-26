@@ -31,7 +31,7 @@
 //! Allocations land in the caller's per-evaluation arena.
 
 const std = @import("std");
-const Node = @import("../dom/Node.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 
 const result = @import("result.zig");
 

@@ -1,0 +1,526 @@
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as
+// published by the Free Software Foundation, either version 3 of the
+// License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+const std = @import("std");
+const js = @import("../../../../js/js.zig");
+const Frame = @import("../../../../browser/Frame.zig");
+
+const Node = @import("../../dom/Node.zig");
+const Element = @import("../../dom/Element.zig");
+const HtmlElement = @import("../Html.zig");
+const Form = @import("Form.zig");
+const Selection = @import("../../base/Selection.zig");
+const Event = @import("../../base/Event.zig");
+const InputEvent = @import("../../event/InputEvent.zig");
+const ValidityState = @import("ValidityState.zig");
+
+const TextArea = @This();
+
+_proto: *HtmlElement,
+_value: ?[]const u8 = null,
+
+_selection_start: u32 = 0,
+_selection_end: u32 = 0,
+_selection_direction: Selection.SelectionDirection = .none,
+
+_on_selectionchange: ?js.Function.Global = null,
+_custom_validity: ?[]const u8 = null,
+_validity: ?*ValidityState = null,
+
+pub fn getOnSelectionChange(self: *TextArea) ?js.Function.Global {
+    return self._on_selectionchange;
+}
+
+pub fn setOnSelectionChange(self: *TextArea, listener: ?js.Function) !void {
+    if (listener) |listen| {
+        self._on_selectionchange = try listen.persistWithThis(self);
+    } else {
+        self._on_selectionchange = null;
+    }
+}
+
+fn dispatchSelectionChangeEvent(self: *TextArea, frame: *Frame) !void {
+    const event = try Event.initTrusted(.wrap("selectionchange"), .{ .bubbles = true }, frame._page);
+    try frame._event_manager.dispatch(self.asElement().asEventTarget(), event);
+}
+
+fn dispatchInputEvent(self: *TextArea, data: ?[]const u8, input_type: []const u8, frame: *Frame) !void {
+    const event = try InputEvent.initTrusted(comptime .wrap("input"), .{ .data = data, .inputType = input_type }, frame);
+    try frame._event_manager.dispatch(self.asElement().asEventTarget(), event.asEvent());
+}
+
+fn dispatchBeforeInputEvent(self: *TextArea, data: ?[]const u8, input_type: []const u8, frame: *Frame) !bool {
+    const input_event = try InputEvent.initTrusted(comptime .wrap("beforeinput"), .{ .data = data, .inputType = input_type }, frame);
+    const event = input_event.asEvent();
+    event.acquireRef();
+    defer _ = event.releaseRef(frame._page);
+    try frame._event_manager.dispatch(self.asElement().asEventTarget(), event);
+    return !event.getDefaultPrevented();
+}
+
+pub fn asElement(self: *TextArea) *Element {
+    return self._proto._proto;
+}
+pub fn asConstElement(self: *const TextArea) *const Element {
+    return self._proto._proto;
+}
+pub fn asNode(self: *TextArea) *Node {
+    return self.asElement().asNode();
+}
+pub fn asConstNode(self: *const TextArea) *const Node {
+    return self.asConstElement().asConstNode();
+}
+
+pub fn getValue(self: *const TextArea) []const u8 {
+    return self._value orelse self.getDefaultValue();
+}
+
+pub fn setValue(self: *TextArea, value: []const u8, frame: *Frame) !void {
+    const owned = try frame.arena.dupe(u8, value);
+    self._value = owned;
+}
+
+pub fn resetState(self: *TextArea, frame: *Frame) void {
+    self._value = null;
+    self._selection_start = 0;
+    self._selection_end = 0;
+    self._selection_direction = .none;
+    frame.domChanged();
+}
+
+pub fn getDefaultValue(self: *const TextArea) []const u8 {
+    const node = self.asConstNode();
+    if (node.firstChild()) |child| {
+        if (child.is(Node.CData.Text)) |txt| {
+            return txt.getWholeText();
+        }
+    }
+    return "";
+}
+
+pub fn setDefaultValue(self: *TextArea, value: []const u8, frame: *Frame) !void {
+    const node = self.asNode();
+    if (node.firstChild()) |child| {
+        if (child.is(Node.CData.Text)) |txt| {
+            txt._proto._data = try frame.dupeSSO(value);
+            return;
+        }
+    }
+
+    // No text child exists, create one
+    const text_node = try frame.createTextNode(value);
+    _ = try node.appendChild(text_node, frame);
+}
+
+pub fn getDisabled(self: *const TextArea) bool {
+    return self.asConstElement().getAttributeSafe(comptime .wrap("disabled")) != null;
+}
+
+pub fn setDisabled(self: *TextArea, disabled: bool, frame: *Frame) !void {
+    if (disabled) {
+        try self.asElement().setAttributeSafe(comptime .wrap("disabled"), .wrap(""), frame);
+    } else {
+        try self.asElement().removeAttribute(comptime .wrap("disabled"), frame);
+    }
+}
+
+pub fn getName(self: *const TextArea) []const u8 {
+    return self.asConstElement().getAttributeSafe(comptime .wrap("name")) orelse "";
+}
+
+pub fn setName(self: *TextArea, name: []const u8, frame: *Frame) !void {
+    try self.asElement().setAttributeSafe(comptime .wrap("name"), .wrap(name), frame);
+}
+
+pub fn getRequired(self: *const TextArea) bool {
+    return self.asConstElement().getAttributeSafe(comptime .wrap("required")) != null;
+}
+
+pub fn setRequired(self: *TextArea, required: bool, frame: *Frame) !void {
+    if (required) {
+        try self.asElement().setAttributeSafe(comptime .wrap("required"), .wrap(""), frame);
+    } else {
+        try self.asElement().removeAttribute(comptime .wrap("required"), frame);
+    }
+}
+
+pub fn getMaxLength(self: *const TextArea) i32 {
+    const attr = self.asConstElement().getAttributeSafe(comptime .wrap("maxlength")) orelse return -1;
+    return std.fmt.parseInt(i32, attr, 10) catch -1;
+}
+
+pub fn setMaxLength(self: *TextArea, max_length: i32, frame: *Frame) !void {
+    if (max_length < 0) {
+        return error.IndexSizeError;
+    }
+    var buf: [32]u8 = undefined;
+    const value = std.fmt.bufPrint(&buf, "{d}", .{max_length}) catch unreachable;
+    try self.asElement().setAttributeSafe(comptime .wrap("maxlength"), .wrap(value), frame);
+}
+
+pub fn getMinLength(self: *const TextArea) i32 {
+    const attr = self.asConstElement().getAttributeSafe(comptime .wrap("minlength")) orelse return -1;
+    return std.fmt.parseInt(i32, attr, 10) catch -1;
+}
+
+pub fn setMinLength(self: *TextArea, min_length: i32, frame: *Frame) !void {
+    if (min_length < 0) {
+        return error.IndexSizeError;
+    }
+    var buf: [32]u8 = undefined;
+    const value = std.fmt.bufPrint(&buf, "{d}", .{min_length}) catch unreachable;
+    try self.asElement().setAttributeSafe(comptime .wrap("minlength"), .wrap(value), frame);
+}
+
+pub fn select(self: *TextArea, frame: *Frame) !void {
+    const len = if (self._value) |v| @as(u32, @intCast(v.len)) else 0;
+    try self.setSelectionRange(0, len, null, frame);
+    const event = try Event.initTrusted(comptime .wrap("select"), .{ .bubbles = true }, frame._page);
+    try frame._event_manager.dispatch(self.asElement().asEventTarget(), event);
+}
+
+const HowSelected = union(enum) { partial: struct { u32, u32 }, full, none };
+
+fn howSelected(self: *const TextArea) HowSelected {
+    const value = self._value orelse return .none;
+
+    if (self._selection_start == self._selection_end) return .none;
+    if (self._selection_start == 0 and self._selection_end == value.len) return .full;
+    return .{ .partial = .{ self._selection_start, self._selection_end } };
+}
+
+pub fn innerInsert(self: *TextArea, str: []const u8, frame: *Frame) !void {
+    if (!try self.dispatchBeforeInputEvent(str, "insertText", frame)) return;
+    const arena = frame.arena;
+
+    switch (self.howSelected()) {
+        .full => {
+            // if the text area is fully selected, replace the content.
+            const new_value = try arena.dupe(u8, str);
+            try self.setValue(new_value, frame);
+            self._selection_start = @intCast(new_value.len);
+            self._selection_end = @intCast(new_value.len);
+            self._selection_direction = .none;
+            try self.dispatchSelectionChangeEvent(frame);
+        },
+        .partial => |range| {
+            // if the text area is partially selected, replace the selected content.
+            const current_value = self.getValue();
+            const before = current_value[0..range[0]];
+            const remaining = current_value[range[1]..];
+
+            const new_value = try std.mem.concat(
+                arena,
+                u8,
+                &.{ before, str, remaining },
+            );
+            try self.setValue(new_value, frame);
+
+            const new_pos = range[0] + str.len;
+            self._selection_start = @intCast(new_pos);
+            self._selection_end = @intCast(new_pos);
+            self._selection_direction = .none;
+            try self.dispatchSelectionChangeEvent(frame);
+        },
+        .none => {
+            // if the text area is not selected, just insert at cursor.
+            const current_value = self.getValue();
+            const new_value = try std.mem.concat(arena, u8, &.{ current_value, str });
+            try self.setValue(new_value, frame);
+        },
+    }
+    try self.dispatchInputEvent(str, "insertText", frame);
+}
+
+pub fn setSelectionDirection(self: *TextArea, value: []const u8, frame: *Frame) !void {
+    self._selection_direction = std.meta.stringToEnum(Selection.SelectionDirection, value) orelse .none;
+    try self.dispatchSelectionChangeEvent(frame);
+}
+
+pub fn getSelectionDirection(self: *const TextArea) []const u8 {
+    return @tagName(self._selection_direction);
+}
+
+pub fn getSelectionStart(self: *const TextArea) u32 {
+    return self._selection_start;
+}
+
+pub fn setSelectionStart(self: *TextArea, value: u32, frame: *Frame) !void {
+    self._selection_start = value;
+    try self.dispatchSelectionChangeEvent(frame);
+}
+
+pub fn getSelectionEnd(self: *const TextArea) u32 {
+    return self._selection_end;
+}
+
+pub fn setSelectionEnd(self: *TextArea, value: u32, frame: *Frame) !void {
+    self._selection_end = value;
+    try self.dispatchSelectionChangeEvent(frame);
+}
+
+pub fn setSelectionRange(
+    self: *TextArea,
+    selection_start: u32,
+    selection_end: u32,
+    selection_dir: ?[]const u8,
+    frame: *Frame,
+) !void {
+    const direction = blk: {
+        if (selection_dir) |sd| {
+            break :blk std.meta.stringToEnum(Selection.SelectionDirection, sd) orelse .none;
+        } else break :blk .none;
+    };
+
+    const value = self._value orelse {
+        self._selection_start = 0;
+        self._selection_end = 0;
+        self._selection_direction = .none;
+        return;
+    };
+
+    const len_u32: u32 = @intCast(value.len);
+    var start: u32 = if (selection_start > len_u32) len_u32 else selection_start;
+    const end: u32 = if (selection_end > len_u32) len_u32 else selection_end;
+
+    // If end is less than start, both are equal to end.
+    if (end < start) {
+        start = end;
+    }
+
+    self._selection_direction = direction;
+    self._selection_start = start;
+    self._selection_end = end;
+
+    try self.dispatchSelectionChangeEvent(frame);
+}
+
+pub fn setRangeText(
+    self: *TextArea,
+    replacement: []const u8,
+    start_: ?u32,
+    end_: ?u32,
+    selection_mode: ?[]const u8,
+    frame: *Frame,
+) !void {
+    const current = self.getValue();
+    const len: u32 = @intCast(current.len);
+    const start = @min(start_ orelse self._selection_start, len);
+    var end = @min(end_ orelse self._selection_end, len);
+    if (end < start) end = start;
+    const updated = try std.mem.concat(frame.arena, u8, &.{ current[0..start], replacement, current[end..] });
+    try self.setValue(updated, frame);
+
+    const mode = selection_mode orelse "preserve";
+    const new_end: u32 = start + @as(u32, @intCast(replacement.len));
+    if (std.mem.eql(u8, mode, "select")) {
+        self._selection_start = start;
+        self._selection_end = new_end;
+    } else if (std.mem.eql(u8, mode, "start")) {
+        self._selection_start = start;
+        self._selection_end = start;
+    } else if (std.mem.eql(u8, mode, "end")) {
+        self._selection_start = new_end;
+        self._selection_end = new_end;
+    } else {
+        const delta: i64 = @as(i64, @intCast(replacement.len)) - @as(i64, @intCast(end - start));
+        self._selection_start = @intCast(@max(@as(i64, 0), @as(i64, @intCast(self._selection_start)) + delta));
+        self._selection_end = @intCast(@max(@as(i64, 0), @as(i64, @intCast(self._selection_end)) + delta));
+    }
+    try self.dispatchSelectionChangeEvent(frame);
+    try self.dispatchInputEvent(replacement, "insertReplacementText", frame);
+}
+
+pub fn getForm(self: *TextArea, frame: *Frame) ?*Form {
+    const element = self.asElement();
+
+    // If form attribute exists, ONLY use that (even if it references nothing)
+    if (element.getAttributeSafe(comptime .wrap("form"))) |form_id| {
+        if (frame.document.getElementById(form_id, frame)) |form_element| {
+            return form_element.is(Form);
+        }
+        // form attribute present but invalid - no form owner
+        return null;
+    }
+
+    // No form attribute - traverse ancestors looking for a <form>
+    var node = element.asNode()._parent;
+    while (node) |n| {
+        if (n.is(Element.Html.Form)) |form| {
+            return form;
+        }
+        node = n._parent;
+    }
+
+    return null;
+}
+
+pub fn getLabels(self: *TextArea, frame: *Frame) !js.Array {
+    return @import("Label.zig").getControlLabels(self.asElement(), frame);
+}
+
+// Constraint validation
+// https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-constraint-validation-api
+
+pub fn getWillValidate(self: *const TextArea) bool {
+    return !self.getDisabled();
+}
+
+pub fn getValidity(self: *TextArea, frame: *Frame) !*ValidityState {
+    if (self._validity) |v| return v;
+    const v = try frame._factory.create(ValidityState{ ._owner = self.asElement() });
+    self._validity = v;
+    return v;
+}
+
+pub fn getValidationMessage(self: *const TextArea) []const u8 {
+    if (!self.getWillValidate()) return "";
+    if (self._custom_validity) |msg| return msg;
+    if (self.suffersValueMissing()) return "Please fill out this field.";
+    if (self.suffersTooLong()) return "Please shorten this text.";
+    if (self.suffersTooShort()) return "Please lengthen this text.";
+    return "";
+}
+
+pub fn checkValidity(self: *TextArea, frame: *Frame) !bool {
+    if (!self.getWillValidate()) return true;
+    const v = ValidityState{ ._owner = self.asElement() };
+    if (v.getValid(frame)) return true;
+
+    const event = try Event.initTrusted(comptime .wrap("invalid"), .{ .cancelable = true }, frame._page);
+    try frame._event_manager.dispatch(self.asElement().asEventTarget(), event);
+    return false;
+}
+
+pub fn reportValidity(self: *TextArea, frame: *Frame) !bool {
+    return self.checkValidity(frame);
+}
+
+pub fn setCustomValidity(self: *TextArea, message: []const u8, frame: *Frame) !void {
+    if (message.len == 0) {
+        self._custom_validity = null;
+    } else {
+        self._custom_validity = try frame.dupeString(message);
+    }
+}
+
+pub fn hasCustomValidity(self: *const TextArea) bool {
+    return self._custom_validity != null;
+}
+
+pub fn suffersValueMissing(self: *const TextArea) bool {
+    if (!self.getWillValidate()) return false;
+    if (!self.getRequired()) return false;
+    return self.getValue().len == 0;
+}
+
+pub fn suffersTooLong(self: *const TextArea) bool {
+    const value = self._value orelse return false;
+    const max = self.getMaxLength();
+    if (max < 0) return false;
+    const count = std.unicode.utf8CountCodepoints(value) catch value.len;
+    return count > @as(usize, @intCast(max));
+}
+
+pub fn suffersTooShort(self: *const TextArea) bool {
+    const value = self._value orelse return false;
+    if (value.len == 0) return false;
+    const min = self.getMinLength();
+    if (min < 0) return false;
+    const count = std.unicode.utf8CountCodepoints(value) catch value.len;
+    return count < @as(usize, @intCast(min));
+}
+
+const AttributeReflection = @import("AttributeReflection.zig");
+const PlaceholderReflection = AttributeReflection.String(TextArea, "placeholder");
+const DirNameReflection = AttributeReflection.String(TextArea, "dirname");
+const ReadOnlyReflection = AttributeReflection.Boolean(TextArea, "readonly");
+const ColsReflection = AttributeReflection.PositiveInteger(TextArea, "cols", 20);
+const RowsReflection = AttributeReflection.PositiveInteger(TextArea, "rows", 2);
+const WrapReflection = AttributeReflection.Enumerated(TextArea, "wrap", &.{ "soft", "hard" }, "soft");
+
+pub fn getType(_: *const TextArea) []const u8 {
+    return "textarea";
+}
+
+pub fn getTextLength(self: *const TextArea) u32 {
+    var count: u32 = 0;
+    for (self.getValue()) |byte| {
+        if (byte & 0xc0 == 0x80) continue;
+        count += if (byte >= 0xf0) @as(u32, 2) else 1;
+    }
+    return count;
+}
+
+pub const JsApi = struct {
+    pub const autocomplete = bridge.accessor(AttributeReflection.String(TextArea, "autocomplete").get, AttributeReflection.String(TextArea, "autocomplete").set, .{});
+    pub const bridge = js.Bridge(TextArea);
+
+    pub const Meta = struct {
+        pub const name = "HTMLTextAreaElement";
+        pub const prototype_chain = bridge.prototypeChain();
+        pub var class_id: bridge.ClassId = undefined;
+    };
+
+    pub const @"type" = bridge.accessor(TextArea.getType, null, .{});
+    pub const textLength = bridge.accessor(TextArea.getTextLength, null, .{});
+    pub const placeholder = bridge.accessor(PlaceholderReflection.get, PlaceholderReflection.set, .{});
+    pub const dirName = bridge.accessor(DirNameReflection.get, DirNameReflection.set, .{});
+    pub const readOnly = bridge.accessor(ReadOnlyReflection.get, ReadOnlyReflection.set, .{});
+    pub const cols = bridge.accessor(ColsReflection.get, ColsReflection.set, .{ .dom_exception = true });
+    pub const rows = bridge.accessor(RowsReflection.get, RowsReflection.set, .{ .dom_exception = true });
+    pub const wrap = bridge.accessor(WrapReflection.get, WrapReflection.set, .{});
+
+    pub const labels = bridge.accessor(TextArea.getLabels, null, .{});
+    pub const willValidate = bridge.accessor(TextArea.getWillValidate, null, .{});
+    pub const validity = bridge.accessor(TextArea.getValidity, null, .{});
+    pub const validationMessage = bridge.accessor(TextArea.getValidationMessage, null, .{});
+    pub const checkValidity = bridge.function(TextArea.checkValidity, .{});
+    pub const reportValidity = bridge.function(TextArea.reportValidity, .{});
+    pub const setCustomValidity = bridge.function(TextArea.setCustomValidity, .{});
+    pub const onselectionchange = bridge.accessor(TextArea.getOnSelectionChange, TextArea.setOnSelectionChange, .{});
+    pub const value = bridge.accessor(TextArea.getValue, TextArea.setValue, .{});
+    pub const defaultValue = bridge.accessor(TextArea.getDefaultValue, TextArea.setDefaultValue, .{});
+    pub const disabled = bridge.accessor(TextArea.getDisabled, TextArea.setDisabled, .{});
+    pub const name = bridge.accessor(TextArea.getName, TextArea.setName, .{});
+    pub const required = bridge.accessor(TextArea.getRequired, TextArea.setRequired, .{});
+    pub const maxLength = bridge.accessor(TextArea.getMaxLength, TextArea.setMaxLength, .{ .dom_exception = true });
+    pub const minLength = bridge.accessor(TextArea.getMinLength, TextArea.setMinLength, .{ .dom_exception = true });
+    pub const form = bridge.accessor(TextArea.getForm, null, .{});
+    pub const select = bridge.function(TextArea.select, .{});
+
+    pub const selectionStart = bridge.accessor(TextArea.getSelectionStart, TextArea.setSelectionStart, .{});
+    pub const selectionEnd = bridge.accessor(TextArea.getSelectionEnd, TextArea.setSelectionEnd, .{});
+    pub const selectionDirection = bridge.accessor(TextArea.getSelectionDirection, TextArea.setSelectionDirection, .{});
+    pub const setSelectionRange = bridge.function(TextArea.setSelectionRange, .{ .dom_exception = true });
+    pub const setRangeText = bridge.function(TextArea.setRangeText, .{ .length = 1, .dom_exception = true });
+};
+
+pub const Build = struct {
+    pub fn cloned(source_element: *Element, cloned_element: *Element, _: *Frame) !void {
+        const source = source_element.as(TextArea);
+        const clone = cloned_element.as(TextArea);
+        clone._value = source._value;
+    }
+};
+
+const testing = @import("../../../../../testing/testing.zig");
+test "WebApi: HTML.TextArea" {
+    try testing.htmlRunner("element/html/textarea.html", .{});
+    try testing.htmlRunner("element/html/textarea-validity.html", .{});
+}
+
+test "WebApi: HTML content attribute reflection" {
+    try testing.htmlRunner("regression/html_attribute_reflection.html", .{});
+}

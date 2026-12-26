@@ -16,7 +16,7 @@ const datetime = @import("../../../support/datetime.zig");
 
 const CDP = @import("../CDP.zig");
 const URL = @import("../../../core/browser/URL.zig");
-const Cookie = @import("../../../core/webapi/storage/storage.zig").Cookie;
+const Cookie = @import("../../../core/webapi/modules/storage/storage.zig").Cookie;
 
 const log = @import("../../../support/log.zig");
 const CookieJar = Cookie.Jar;

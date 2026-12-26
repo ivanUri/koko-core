@@ -19,10 +19,10 @@ const js = @import("../js/js.zig");
 const Frame = @import("Frame.zig");
 const EventManagerBase = @import("EventManagerBase.zig");
 
-const Node = @import("../dom/Node.zig");
-const Event = @import("../webapi/Event.zig");
-const EventTarget = @import("../webapi/EventTarget.zig");
-const Element = @import("../dom/Element.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
+const Event = @import("../webapi/modules/base/Event.zig");
+const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;
@@ -176,12 +176,12 @@ pub fn hasDirectListeners(self: *EventManager, target: *EventTarget, typ: []cons
     return self.base.hasDirectListeners(target, typ, handler);
 }
 
-pub fn removeSignalListeners(self: *EventManager, signal: *@import("../webapi/AbortSignal.zig")) void {
+pub fn removeSignalListeners(self: *EventManager, signal: *@import("../webapi/modules/base/AbortSignal.zig")) void {
     self.base.removeSignalListeners(signal);
 }
 
 fn dispatchNode(self: *EventManager, target: *Node, event: *Event, comptime opts: DispatchOpts) !void {
-    const ShadowRoot = @import("../webapi/ShadowRoot.zig");
+    const ShadowRoot = @import("../webapi/modules/base/ShadowRoot.zig");
 
     {
         const et = target.asEventTarget();
@@ -450,7 +450,7 @@ pub fn inlineHandlerForEvent(self: *EventManager, target: *EventTarget, event: *
 }
 
 fn getDirectPropertyHandler(self: *EventManager, target: *EventTarget, event: *Event) ?js.Function.Global {
-    const global_event_handlers = @import("../webapi/global_event_handlers.zig");
+    const global_event_handlers = @import("../webapi/modules/base/global_event_handlers.zig");
 
     switch (target._type) {
         .window => |window| {
@@ -475,7 +475,7 @@ fn getDirectPropertyHandler(self: *EventManager, target: *EventTarget, event: *E
 }
 
 fn getInlineHandler(self: *EventManager, target: *EventTarget, event: *Event) ?js.Function.Global {
-    const global_event_handlers = @import("../webapi/global_event_handlers.zig");
+    const global_event_handlers = @import("../webapi/modules/base/global_event_handlers.zig");
     const handler_type = global_event_handlers.fromEventType(event._type_string.str()) orelse return null;
 
     // Look up the inline handler for this target
@@ -485,7 +485,7 @@ fn getInlineHandler(self: *EventManager, target: *EventTarget, event: *Event) ?j
             if (n._type == .document) {
                 return self.frame._event_target_attr_listeners.get(.{ .target = target, .handler = handler_type });
             }
-            if (n.is(@import("../webapi/ShadowRoot.zig"))) |root| {
+            if (n.is(@import("../webapi/modules/base/ShadowRoot.zig"))) |root| {
                 return if (handler_type == .onslotchange) root.getOnSlotChange() else null;
             }
             break :blk n.is(Element.Html) orelse return null;
@@ -503,7 +503,7 @@ fn getInlineHandler(self: *EventManager, target: *EventTarget, event: *Event) ?j
 // Returns the lowest shadow-including ancestor of original_target that is
 // also an ancestor-or-self of current_target
 fn getAdjustedTarget(original_target: ?*EventTarget, current_target: *EventTarget) ?*EventTarget {
-    const ShadowRoot = @import("../webapi/ShadowRoot.zig");
+    const ShadowRoot = @import("../webapi/modules/base/ShadowRoot.zig");
 
     const orig_node = switch ((original_target orelse return null)._type) {
         .node => |n| n,
@@ -641,7 +641,7 @@ const ActivationState = struct {
         // This handles both document-attached and orphaned elements
         const root = elem.asNode().getRootNode(null);
 
-        const TreeWalker = @import("../dom/TreeWalker.zig");
+        const TreeWalker = @import("../webapi/modules/dom/TreeWalker.zig");
         var walker = TreeWalker.Full.init(root, .{});
 
         while (walker.next()) |node| {

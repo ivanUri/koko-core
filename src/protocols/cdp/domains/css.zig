@@ -15,9 +15,9 @@
 const std = @import("std");
 const CDP = @import("../CDP.zig");
 const Node = @import("../Node.zig");
-const DOMNode = @import("../../../core/dom/Node.zig");
+const DOMNode = @import("../../../core/webapi/modules/dom/Node.zig");
 const Frame = @import("../../../core/browser/Frame.zig");
-const ComputedStyleProps = @import("../../../core/webapi/css/computed_style_properties.zig");
+const ComputedStyleProps = @import("../../../core/webapi/modules/css/computed_style_properties.zig");
 
 const ComputedStyle = struct {
     name: []const u8,

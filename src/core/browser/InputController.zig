@@ -16,16 +16,16 @@ const std = @import("std");
 const Timer = @import("../../support/timer.zig");
 const builtin = @import("builtin");
 
-const Element = @import("../dom/Element.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
 const Frame = @import("Frame.zig");
-const Node = @import("../dom/Node.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 const interactive = @import("interactive.zig");
 const log = @import("../../support/log.zig");
-const MouseEvent = @import("../webapi/event/MouseEvent.zig");
-const PointerEvent = @import("../webapi/event/PointerEvent.zig");
+const MouseEvent = @import("../webapi/modules/event/MouseEvent.zig");
+const PointerEvent = @import("../webapi/modules/event/PointerEvent.zig");
 const String = @import("../../support/string.zig").String;
 const HumanInput = @import("HumanInput.zig");
-const WheelEvent = @import("../webapi/event/WheelEvent.zig");
+const WheelEvent = @import("../webapi/modules/event/WheelEvent.zig");
 
 const IS_DEBUG = builtin.optimize == .debug;
 
@@ -768,7 +768,7 @@ fn dispatchPointerEvent(
 }
 
 const testing = @import("../../testing/testing.zig");
-const Document = @import("../dom/Document.zig");
+const Document = @import("../webapi/modules/dom/Document.zig");
 
 test "InputController: checkbox activation focuses target" {
     const frame = try testing.test_session.createPage();
@@ -833,7 +833,7 @@ fn localIframeCreate(frame: *Frame, source: []const u8, id: []const u8, target_i
     var timer = try Timer.start();
     while (true) {
         if (frame.document.getElementById(id, frame)) |host| {
-            if (host.asNode().is(@import("../webapi/element/html/IFrame.zig"))) |iframe| {
+            if (host.asNode().is(@import("../webapi/modules/element/html/IFrame.zig"))) |iframe| {
                 if (iframe._window) |window| {
                     const child = window._frame;
                     const target_ready = if (target_id) |target|

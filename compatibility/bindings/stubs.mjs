@@ -1,5 +1,5 @@
 import { mkdir, readFile, readdir, rmdir, unlink, writeFile } from "node:fs/promises";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { readJson } from "../lib/io.mjs";
 
 const GENERATED_MARKER = "// Koko generated Web API stub; status: STUB; do not hand-edit.\n";
@@ -62,6 +62,43 @@ function options(staticMember, name) {
   return `.{ ${values.join(", ")} }`;
 }
 
+function webidlType(member) {
+  return String(member.returnType ?? member.type ?? "").replace(/\s+/g, "");
+}
+
+function returnShape(member) {
+  const type = webidlType(member);
+  if (/^Promise(?:<|$)/.test(type)) return "promise";
+  if (type === "undefined" || type === "void" || type === "") return "void";
+  if (type === "boolean") return "boolean";
+  if (/^(?:DOMString|USVString|ByteString)$/.test(type)) return "string";
+  if (/^(?:unrestricted)?(?:double|float|long|short|byte|bigint|unsigned)/.test(type)) return "number";
+  return "value";
+}
+
+function operationHandler(member, staticMember) {
+  const suffix = staticMember ? "Static" : "";
+  switch (returnShape(member)) {
+    case "promise": return `Stub.resolvePromise${suffix}`;
+    case "boolean": return `Stub.returnFalse${suffix}`;
+    case "number": return `Stub.returnZero${suffix}`;
+    case "string": return `Stub.returnEmptyString${suffix}`;
+    case "value": return `Stub.returnUndefined${suffix}`;
+    default: return `Stub.noop${suffix}`;
+  }
+}
+
+function accessorHandler(member, staticMember) {
+  const suffix = staticMember ? "Static" : "";
+  switch (returnShape(member)) {
+    case "boolean": return `Stub.getFalse${suffix}`;
+    case "number": return `Stub.getZero${suffix}`;
+    case "string": return `Stub.getEmptyString${suffix}`;
+    case "promise": return `Stub.getPromise${suffix}`;
+    default: return `Stub.getNull${suffix}`;
+  }
+}
+
 function renderStub(definition, relativePrefix) {
   const members = groupedMembers(definition);
   const lines = [
@@ -79,9 +116,28 @@ function renderStub(definition, relativePrefix) {
     "",
     "fn getNull(_: *const Stub) ?bool { return null; }",
     "fn getNullStatic() ?bool { return null; }",
+    "fn getFalse(_: *const Stub) bool { return false; }",
+    "fn getFalseStatic() bool { return false; }",
+    "fn getZero(_: *const Stub) f64 { return 0; }",
+    "fn getZeroStatic() f64 { return 0; }",
+    "fn getEmptyString(_: *const Stub) []const u8 { return \"\"; }",
+    "fn getEmptyStringStatic() []const u8 { return \"\"; }",
+    "fn getPromise(_: *const Stub, frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
+    "fn getPromiseStatic(frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
     "fn setNull(_: *Stub, _: js.Value) void {}",
     "fn setNullStatic(_: js.Value) void {}",
-    "fn noop() void {}",
+    "fn noop(_: *const Stub) void {}",
+    "fn noopStatic() void {}",
+    "fn returnFalse(_: *const Stub) bool { return false; }",
+    "fn returnFalseStatic() bool { return false; }",
+    "fn returnZero(_: *const Stub) f64 { return 0; }",
+    "fn returnZeroStatic() f64 { return 0; }",
+    "fn returnEmptyString(_: *const Stub) []const u8 { return \"\"; }",
+    "fn returnEmptyStringStatic() []const u8 { return \"\"; }",
+    "fn resolvePromise(_: *const Stub, frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
+    "fn resolvePromiseStatic(frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
+    "fn returnUndefined(_: *const Stub, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }",
+    "fn returnUndefinedStatic(frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }",
     "",
     "pub const JsApi = struct {",
     "    pub const bridge = js.Bridge(Stub);",
@@ -102,9 +158,9 @@ function renderStub(definition, relativePrefix) {
     const name = member.name ?? member.kind;
     if (member.kind === "constructor") continue;
     if (member.kind === "operation") {
-      lines.push(`    pub const ${field} = bridge.function(Stub.noop, .{ .noop = true, .length = ${minArity(member.overloads)},${member.static ? " .static = true," : ""} .js_name = ${JSON.stringify(name)} });`);
+      lines.push(`    pub const ${field} = bridge.function(${operationHandler(member, Boolean(member.static))}, .{ .length = ${minArity(member.overloads)},${member.static ? " .static = true," : ""} .js_name = ${JSON.stringify(name)} });`);
     } else if (member.kind === "attribute") {
-      const getter = member.static ? "Stub.getNullStatic" : "Stub.getNull";
+      const getter = accessorHandler(member, Boolean(member.static));
       const setter = member.readonly ? "null" : member.static ? "Stub.setNullStatic" : "Stub.setNull";
       lines.push(`    pub const ${field} = bridge.accessor(${getter}, ${setter}, ${options(Boolean(member.static), name)});`);
     } else if (member.kind === "constant") {
@@ -119,7 +175,10 @@ async function existingInterfaceNames(actualPath) {
   if (!actualPath) return new Set();
   const actual = await readJson(actualPath);
   return new Set((actual.interfaces ?? [])
-    .filter((item) => !item.source?.file?.includes("generated_stubs"))
+    .filter((item) => {
+      const file = item.source?.file ?? "";
+      return !file.includes("generated_stubs") && !file.includes("/modules/webref/");
+    })
     .map((item) => item.name));
 }
 
@@ -186,7 +245,10 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
       "// Files are grouped by their source IDL filename; this is a runtime surface stub, not semantic WebIDL implementation.",
       "",
     ];
-    for (const item of imports) lines.push(`const ${fileSlug(item.definition.name)} = @import(\"generated_stubs/${item.fileName}\");`);
+    for (const item of imports) {
+      let importPath = relative(dirname(aggregatePath), join(destination, item.fileName)).split(sep).join("/");
+      lines.push(`const ${fileSlug(item.definition.name)} = @import(\"${importPath}\");`);
+    }
     lines.push("", "pub fn registerTypes() []const type {", "    return &.{");
     for (const item of imports) lines.push(`        ${fileSlug(item.definition.name)},`);
     lines.push("    };", "}", "");

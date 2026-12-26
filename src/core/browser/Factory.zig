@@ -20,17 +20,17 @@ const reflect = @import("reflect.zig");
 const SlabAllocator = @import("../../support/slab.zig").SlabAllocator;
 
 const Frame = @import("Frame.zig");
-const Node = @import("../dom/Node.zig");
-const Event = @import("../webapi/Event.zig");
-const UIEvent = @import("../webapi/event/UIEvent.zig");
-const MouseEvent = @import("../webapi/event/MouseEvent.zig");
-const Element = @import("../dom/Element.zig");
-const Document = @import("../dom/Document.zig");
-const EventTarget = @import("../webapi/EventTarget.zig");
-const XMLHttpRequestEventTarget = @import("../webapi/net/XMLHttpRequestEventTarget.zig");
-const Blob = @import("../webapi/Blob.zig");
-const AbstractRange = @import("../webapi/AbstractRange.zig");
-const DOMRectReadOnly = @import("../dom/DOMRectReadOnly.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
+const Event = @import("../webapi/modules/base/Event.zig");
+const UIEvent = @import("../webapi/modules/event/UIEvent.zig");
+const MouseEvent = @import("../webapi/modules/event/MouseEvent.zig");
+const Element = @import("../webapi/modules/dom/Element.zig");
+const Document = @import("../webapi/modules/dom/Document.zig");
+const EventTarget = @import("../webapi/modules/base/EventTarget.zig");
+const XMLHttpRequestEventTarget = @import("../webapi/modules/net/XMLHttpRequestEventTarget.zig");
+const Blob = @import("../webapi/modules/base/Blob.zig");
+const AbstractRange = @import("../webapi/modules/base/AbstractRange.zig");
+const DOMRectReadOnly = @import("../webapi/modules/dom/DOMRectReadOnly.zig");
 
 const log = @import("../../support/log.zig");
 const String = @import("../../support/string.zig").String;
@@ -372,7 +372,7 @@ pub fn xhrEventTarget(_: *const Factory, allocator: Allocator, child: anytype) !
 
 pub fn textTrackCue(self: *Factory, child: anytype) !*@TypeOf(child) {
     const allocator = self._slab.allocator();
-    const TextTrackCue = @import("../webapi/media/TextTrackCue.zig");
+    const TextTrackCue = @import("../webapi/modules/media/TextTrackCue.zig");
 
     return try AutoPrototypeChain(
         &.{ EventTarget, TextTrackCue, @TypeOf(child) },
@@ -380,7 +380,7 @@ pub fn textTrackCue(self: *Factory, child: anytype) !*@TypeOf(child) {
 }
 
 pub fn credentialLeaf(self: *Factory, child: anytype) !*@TypeOf(child) {
-    const Credential = @import("../webapi/credentials_api.zig").Credential;
+    const Credential = @import("../webapi/modules/base/credentials_api.zig").Credential;
     const cred = try self.create(Credential{});
     const leaf = try self.create(child);
     leaf._proto = cred;
@@ -394,7 +394,7 @@ pub fn credentialLeaf(self: *Factory, child: anytype) !*@TypeOf(child) {
 }
 
 pub fn authenticatorResponseLeaf(self: *Factory, child: anytype) !*@TypeOf(child) {
-    const AuthenticatorResponse = @import("../webapi/credentials_api.zig").AuthenticatorResponse;
+    const AuthenticatorResponse = @import("../webapi/modules/base/credentials_api.zig").AuthenticatorResponse;
     const base = try self.create(AuthenticatorResponse{});
     const leaf = try self.create(child);
     leaf._proto = base;
@@ -403,7 +403,7 @@ pub fn authenticatorResponseLeaf(self: *Factory, child: anytype) !*@TypeOf(child
 
 pub fn taskSignal(self: *Factory, child: anytype) !*@TypeOf(child) {
     const allocator = self._slab.allocator();
-    const AbortSignal = @import("../webapi/AbortSignal.zig");
+    const AbortSignal = @import("../webapi/modules/base/AbortSignal.zig");
     const chain = try PrototypeChain(
         &.{ EventTarget, AbortSignal, @TypeOf(child) },
     ).allocate(allocator);
@@ -489,8 +489,8 @@ pub fn create(self: *Factory, value: anytype) !*@TypeOf(value) {
     return ptr;
 }
 
-pub fn svgRect(self: *Factory, x: f64, y: f64, width: f64, height: f64) !*@import("../dom/SVGRect.zig") {
-    const SVGRect = @import("../dom/SVGRect.zig");
+pub fn svgRect(self: *Factory, x: f64, y: f64, width: f64, height: f64) !*@import("../webapi/modules/dom/SVGRect.zig") {
+    const SVGRect = @import("../webapi/modules/dom/SVGRect.zig");
     const allocator = self._slab.allocator();
     const chain = try PrototypeChain(
         &.{ DOMRectReadOnly, SVGRect },

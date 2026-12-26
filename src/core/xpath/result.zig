@@ -21,7 +21,7 @@
 
 const std = @import("std");
 
-const Node = @import("../dom/Node.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
 
 const Allocator = std.mem.Allocator;
 

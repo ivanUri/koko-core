@@ -1,7 +1,7 @@
 //! Shared native geometry values for DOM inspection. A source tag is
 //! provenance, not a guarantee of CSS conformance or input actionability.
 const std = @import("std");
-const DOMRect = @import("../dom/DOMRect.zig");
+const DOMRect = @import("../webapi/modules/dom/DOMRect.zig");
 const Layout = @import("LayoutEngine.zig");
 
 pub const Source = enum {

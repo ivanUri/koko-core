@@ -3,7 +3,7 @@ const builtin = @import("builtin");
 
 const Frame = @import("../../core/browser/Frame.zig");
 const color = @import("../../core/browser/color.zig");
-const PixelBuffer = @import("../../core/webapi/canvas/PixelBuffer.zig").PixelBuffer;
+const PixelBuffer = @import("../../core/webapi/modules/canvas/PixelBuffer.zig").PixelBuffer;
 
 extern fn koko_canvas_fill_text(
     pixels: [*]u8,

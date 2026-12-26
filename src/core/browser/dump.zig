@@ -13,11 +13,11 @@
 
 const std = @import("std");
 const Frame = @import("Frame.zig");
-const Node = @import("../dom/Node.zig");
-const Slot = @import("../webapi/element/html/Slot.zig");
-const IFrame = @import("../webapi/element/html/IFrame.zig");
-const Style = @import("../webapi/element/html/Style.zig");
-const CSSStyleRule = @import("../webapi/css/CSSStyleRule.zig");
+const Node = @import("../webapi/modules/dom/Node.zig");
+const Slot = @import("../webapi/modules/element/html/Slot.zig");
+const IFrame = @import("../webapi/modules/element/html/IFrame.zig");
+const Style = @import("../webapi/modules/element/html/Style.zig");
+const CSSStyleRule = @import("../webapi/modules/css/CSSStyleRule.zig");
 
 const IS_DEBUG = @import("builtin").optimize == .debug;
 
@@ -293,7 +293,7 @@ test "dump: srcdoc attribute escapes markup and nested entities" {
     try std.testing.expectEqualStrings("&lt;p title=&quot;a &amp;amp; b&quot;&gt;x&#13;&lt;/p&gt;", buffer.written());
 }
 
-fn writeCssRuleSnapshot(rule: *@import("../webapi/css/CSSRule.zig"), writer: *std.Io.Writer) error{WriteFailed}!bool {
+fn writeCssRuleSnapshot(rule: *@import("../webapi/modules/css/CSSRule.zig"), writer: *std.Io.Writer) error{WriteFailed}!bool {
     if (rule.is(CSSStyleRule)) |style_rule| {
         const props = style_rule._style orelse return false;
         writer.writeAll(style_rule._selector_text) catch return error.WriteFailed;

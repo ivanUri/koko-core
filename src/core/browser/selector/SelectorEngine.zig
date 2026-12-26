@@ -3,10 +3,10 @@
 //! querySelector/querySelectorAll retain their existing document scope.
 const std = @import("std");
 const Frame = @import("../Frame.zig");
-const Node = @import("../../dom/Node.zig");
-const IFrame = @import("../../webapi/element/html/IFrame.zig");
-const Selector = @import("../../webapi/selector/Selector.zig");
-const TreeWalker = @import("../../dom/TreeWalker.zig").FullExcludeSelf;
+const Node = @import("../../webapi/modules/dom/Node.zig");
+const IFrame = @import("../../webapi/modules/element/html/IFrame.zig");
+const Selector = @import("../../webapi/modules/selector/Selector.zig");
+const TreeWalker = @import("../../webapi/modules/dom/TreeWalker.zig").FullExcludeSelf;
 
 pub const QueryScope = enum {
     current_document,

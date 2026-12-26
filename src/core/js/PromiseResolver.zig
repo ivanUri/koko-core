@@ -15,7 +15,7 @@ const js = @import("js.zig");
 const Env = @import("Env.zig");
 const builtin = @import("builtin");
 
-const DOMException = @import("../dom/DOMException.zig");
+const DOMException = @import("../webapi/modules/dom/DOMException.zig");
 
 const v8 = js.v8;
 const log = @import("../../support/log.zig");

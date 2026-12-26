@@ -34,7 +34,7 @@ export function validatePolicy(policy) {
   const files = new Set(), interfaces = new Set();
   for (const group of policy.groups) {
     if (!ident.test(group.interface ?? "") || !ident.test(group.zigType ?? "") ||
-        group.file !== "src/core/webapi/element/html/" + group.zigType + ".zig" ||
+        group.file !== "src/core/webapi/modules/element/html/" + group.zigType + ".zig" ||
         !Array.isArray(group.members) || !group.members.length ||
         group.members.some(member => !validMember(member,policy.schemaVersion)) ||
         new Set(group.members.map(member=>descriptor(member).name)).size !== group.members.length ||

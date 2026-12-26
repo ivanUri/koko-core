@@ -17,7 +17,7 @@ const std = @import("std");
 const CDP = @import("../CDP.zig");
 
 const Node = @import("../Node.zig");
-const DOMNode = @import("../../../core/dom/Node.zig");
+const DOMNode = @import("../../../core/webapi/modules/dom/Node.zig");
 
 const markdown = @import("../../../core/browser/markdown.zig");
 const SemanticTree = @import("../../../core/semantic/SemanticTree.zig");
@@ -263,7 +263,7 @@ fn clickNode(cmd: anytype) !void {
     const node_id = params.nodeId orelse params.backendNodeId orelse return error.InvalidParam;
     const node = bc.node_registry.lookup_by_id.get(node_id) orelse return error.InvalidNodeId;
 
-    const el = node.dom.is(@import("../../../core/dom/Element.zig")) orelse return error.InvalidParam;
+    const el = node.dom.is(@import("../../../core/webapi/modules/dom/Element.zig")) orelse return error.InvalidParam;
     const owner = el.asNode().ownerFrame(frame);
     _ = @import("../../../core/browser/actions.zig").actionableElement(node.dom, .click, owner) catch |err| {
         return actionError(err);
@@ -293,7 +293,7 @@ fn clickSelector(cmd: anytype) !void {
         bc.session,
     ) catch |err| return actionError(err);
     const current = bc.session.pendingOrCurrentFrame() orelse return error.FrameNotLoaded;
-    const el = node.is(@import("../../../core/dom/Element.zig")) orelse return error.InvalidParam;
+    const el = node.is(@import("../../../core/webapi/modules/dom/Element.zig")) orelse return error.InvalidParam;
     const owner = el.asNode().ownerFrame(current);
 
     try cmd.sendResult(.{}, .{});
