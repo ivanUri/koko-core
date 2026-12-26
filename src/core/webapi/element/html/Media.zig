@@ -26,6 +26,40 @@ const MediaError = @import("../../media/MediaError.zig");
 
 const Media = @This();
 
+/// A time range list is returned by HTMLMediaElement.buffered, played and
+/// seekable. Koko currently has no decoder-backed ranges, so these lists are
+/// empty, but they still need to be real Web API objects rather than undefined.
+pub const TimeRanges = struct {
+    _length: u32 = 0,
+
+    pub fn getLength(self: *const TimeRanges) u32 {
+        return self._length;
+    }
+
+    pub fn start(self: *const TimeRanges, index: u32) !f64 {
+        if (index >= self._length) return error.IndexSizeError;
+        return 0;
+    }
+
+    pub fn end(self: *const TimeRanges, index: u32) !f64 {
+        if (index >= self._length) return error.IndexSizeError;
+        return 0;
+    }
+
+    pub const JsApi = struct {
+        pub const bridge = js.Bridge(TimeRanges);
+        pub const Meta = struct {
+            pub const name = "TimeRanges";
+            pub const prototype_chain = bridge.prototypeChain();
+            pub var class_id: bridge.ClassId = undefined;
+        };
+
+        pub const length = bridge.accessor(TimeRanges.getLength, null, .{});
+        pub const start = bridge.function(TimeRanges.start, .{ .dom_exception = true });
+        pub const end = bridge.function(TimeRanges.end, .{ .dom_exception = true });
+    };
+};
+
 pub const ReadyState = enum(u16) {
     HAVE_NOTHING = 0,
     HAVE_METADATA = 1,
@@ -189,6 +223,22 @@ pub fn getCurrentTime(self: *const Media) f64 {
 
 pub fn getDuration(_: *const Media) f64 {
     return std.math.nan(f64);
+}
+
+fn emptyTimeRanges(frame: *Frame) !*TimeRanges {
+    return frame._factory.create(TimeRanges{});
+}
+
+pub fn getBuffered(_: *const Media, frame: *Frame) !*TimeRanges {
+    return emptyTimeRanges(frame);
+}
+
+pub fn getPlayed(_: *const Media, frame: *Frame) !*TimeRanges {
+    return emptyTimeRanges(frame);
+}
+
+pub fn getSeekable(_: *const Media, frame: *Frame) !*TimeRanges {
+    return emptyTimeRanges(frame);
 }
 
 pub fn getReadyState(self: *const Media) u16 {
@@ -367,6 +417,9 @@ pub const JsApi = struct {
     pub const playbackRate = bridge.accessor(Media.getPlaybackRate, Media.setPlaybackRateWebIDL, .{});
     pub const currentTime = bridge.accessor(Media.getCurrentTime, Media.setCurrentTimeWebIDL, .{});
     pub const duration = bridge.accessor(Media.getDuration, null, .{});
+    pub const buffered = bridge.accessor(Media.getBuffered, null, .{});
+    pub const played = bridge.accessor(Media.getPlayed, null, .{});
+    pub const seekable = bridge.accessor(Media.getSeekable, null, .{});
     pub const paused = bridge.accessor(Media.getPaused, null, .{});
     pub const ended = bridge.accessor(Media.getEnded, null, .{});
     pub const seeking = bridge.accessor(Media.getSeeking, null, .{});
@@ -387,4 +440,8 @@ test "WebApi: Media" {
 
 test "WebApi: media WebIDL floating-point conversion" {
     try testing.htmlRunner("regression/webidl_float_conversion.html", .{});
+}
+
+test "WebApi: Media time range surfaces" {
+    try testing.htmlRunner("regression/media_time_ranges.html", .{});
 }

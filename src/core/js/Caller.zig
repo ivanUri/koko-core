@@ -894,6 +894,10 @@ pub const Function = struct {
         webidl_integer_modes: []const ?WebIDLInteger.Mode = &.{},
         noop: bool = false,
         static: bool = false,
+        /// The callback does not consume a WebIDL interface receiver. This is
+        /// for namespace-like instance methods such as Console.log that are
+        /// valid when called with an arbitrary JavaScript `this` value.
+        ignore_receiver: bool = false,
         wpt_only: bool = false,
         deletable: bool = true,
         dom_exception: bool = false,
@@ -985,7 +989,10 @@ pub const Function = struct {
     fn _call(comptime T: type, local: *const Local, info: FunctionCallbackInfo, func: anytype, comptime opts: Opts) !js.Value {
         const F = @TypeOf(func);
         var args: ParameterTypes(F) = undefined;
-        if (comptime opts.static) {
+        if (comptime opts.ignore_receiver) {
+            args = try getArgs(F, 1, local, info, opts.webidl_integer_modes);
+            @field(args, "0") = undefined;
+        } else if (comptime opts.static) {
             if (comptime staticMethodSkipsReceiver(F, T)) {
                 args = try getArgs(F, 1, local, info, opts.webidl_integer_modes);
                 @field(args, "0") = undefined;

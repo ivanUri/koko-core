@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+
+<body id="pending"></body>
+<script>
+  window.testing = {
+    assertOk: () => document.body.id === "pass",
+    printTimeoutState: () => console.log(document.body.textContent),
+  };
+  try {
+    const canvas = new OffscreenCanvas(7, 5);
+    const context = canvas.getContext("2d");
+    if (!context || context.canvas !== canvas) throw new Error("context.canvas identity");
+    if (context.canvas.width !== 7 || context.canvas.height !== 5) throw new Error("context.canvas dimensions");
+    if (canvas.getContext("2d") !== context) throw new Error("context identity");
+    document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error && (error.stack || error));
+    document.body.id = "fail";
+  }
+</script>

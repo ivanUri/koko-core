@@ -22,11 +22,15 @@ const CanvasGradient = @import("CanvasGradient.zig");
 const ImageData = @import("../ImageData.zig");
 const TextMetrics = @import("TextMetrics.zig");
 const LineDash = @import("LineDash.zig");
+const OffscreenCanvas = @import("OffscreenCanvas.zig");
 
 /// This class doesn't implement a `constructor`.
 /// It can be obtained with a call to `OffscreenCanvas#getContext`.
 /// https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D
 const OffscreenCanvasRenderingContext2D = @This();
+/// Reference to the OffscreenCanvas that created this context.
+/// https://html.spec.whatwg.org/multipage/canvas.html#dom-offscreencanvasrenderingcontext2d-canvas
+_canvas: *OffscreenCanvas,
 /// Fill color.
 /// TODO: Add support for `CanvasGradient` and `CanvasPattern`.
 _fill_style: color.RGBA = color.RGBA.Named.black,
@@ -52,6 +56,10 @@ pub fn setFillStyle(
 
 pub fn getFont(self: *const OffscreenCanvasRenderingContext2D) []const u8 {
     return self._font;
+}
+
+pub fn getCanvas(self: *const OffscreenCanvasRenderingContext2D) *OffscreenCanvas {
+    return self._canvas;
 }
 
 pub fn setFont(self: *OffscreenCanvasRenderingContext2D, value: []const u8, frame: *Frame) !void {
@@ -210,6 +218,7 @@ pub const JsApi = struct {
 
     const State = DrawingState.Accessors(OffscreenCanvasRenderingContext2D);
 
+    pub const canvas = bridge.accessor(OffscreenCanvasRenderingContext2D.getCanvas, null, .{});
     pub const font = bridge.accessor(OffscreenCanvasRenderingContext2D.getFont, OffscreenCanvasRenderingContext2D.setFont, .{});
     pub const globalAlpha = bridge.accessor(State.getGlobalAlpha, State.setGlobalAlpha, .{});
     pub const globalCompositeOperation = bridge.accessor(State.getGlobalCompositeOperation, State.setGlobalCompositeOperation, .{});

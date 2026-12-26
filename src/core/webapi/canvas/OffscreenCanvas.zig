@@ -76,7 +76,9 @@ pub fn getContext(self: *OffscreenCanvas, context_type: []const u8, options: ?js
 
     const drawing_context: DrawingContext = blk: {
         if (std.mem.eql(u8, context_type, "2d")) {
-            const ctx = try exec._factory.create(OffscreenCanvasRenderingContext2D{});
+            const ctx = try exec._factory.create(OffscreenCanvasRenderingContext2D{
+                ._canvas = self,
+            });
             break :blk .{ .@"2d" = ctx };
         }
         // There is no compositor/GPU in the headless runtime.  Do not expose
@@ -128,4 +130,8 @@ pub const JsApi = struct {
 const testing = @import("../../../testing/testing.zig");
 test "WebApi: OffscreenCanvas" {
     try testing.htmlRunner("canvas/offscreen_canvas.html", .{});
+}
+
+test "WebApi: OffscreenCanvas context keeps its canvas" {
+    try testing.htmlRunner("regression/offscreen_canvas_context_canvas.html", .{});
 }

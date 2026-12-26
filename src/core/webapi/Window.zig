@@ -1654,3 +1654,6 @@ test "WebApi: canvas path and image" {
 test "WebApi: WebIDL signatures" {
     try testing.htmlRunner("webidl_signatures.html", .{});
 }
+test "WebApi: generated WebIDL stubs" {
+    try testing.htmlRunner("regression/generated_webapi_stubs.html", .{});
+}

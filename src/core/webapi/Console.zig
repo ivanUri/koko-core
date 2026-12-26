@@ -290,27 +290,35 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const trace = bridge.function(Console.trace, .{});
-    pub const debug = bridge.function(Console.debug, .{});
-    pub const info = bridge.function(Console.info, .{});
-    pub const log = bridge.function(Console.log, .{});
-    pub const warn = bridge.function(Console.warn, .{});
-    pub const clear = bridge.function(Console.clear, .{ .noop = true });
-    pub const assert = bridge.function(Console.assert, .{});
-    pub const @"error" = bridge.function(Console.@"error", .{});
-    pub const exception = bridge.function(Console.@"error", .{});
-    pub const table = bridge.function(Console.table, .{});
+    // These operations do not read Console instance state. Console methods
+    // are intentionally generic here: code commonly extracts a method and
+    // calls it with a wrapper/proxy receiver. Only the stateful timer/counter
+    // methods below require the branded Console receiver.
+    pub const trace = bridge.function(Console.trace, .{ .ignore_receiver = true });
+    pub const debug = bridge.function(Console.debug, .{ .ignore_receiver = true });
+    pub const info = bridge.function(Console.info, .{ .ignore_receiver = true });
+    pub const log = bridge.function(Console.log, .{ .ignore_receiver = true });
+    pub const warn = bridge.function(Console.warn, .{ .ignore_receiver = true });
+    pub const clear = bridge.function(Console.clear, .{ .noop = true, .ignore_receiver = true });
+    pub const assert = bridge.function(Console.assert, .{ .ignore_receiver = true });
+    pub const @"error" = bridge.function(Console.@"error", .{ .ignore_receiver = true });
+    pub const exception = bridge.function(Console.@"error", .{ .ignore_receiver = true });
+    pub const table = bridge.function(Console.table, .{ .ignore_receiver = true });
     pub const count = bridge.function(Console.count, .{});
     pub const countReset = bridge.function(Console.countReset, .{});
     pub const time = bridge.function(Console.time, .{});
     pub const timeLog = bridge.function(Console.timeLog, .{});
     pub const timeEnd = bridge.function(Console.timeEnd, .{});
-    pub const group = bridge.function(Console.group, .{});
-    pub const groupCollapsed = bridge.function(Console.groupCollapsed, .{});
-    pub const groupEnd = bridge.function(Console.groupEnd, .{});
+    pub const group = bridge.function(Console.group, .{ .ignore_receiver = true });
+    pub const groupCollapsed = bridge.function(Console.groupCollapsed, .{ .ignore_receiver = true });
+    pub const groupEnd = bridge.function(Console.groupEnd, .{ .ignore_receiver = true });
 };
 
 const testing = @import("../../testing/testing.zig");
 test "WebApi: Console" {
     try testing.htmlRunner("console", .{});
+}
+
+test "WebApi: Console methods preserve their receiver through wrappers" {
+    try testing.htmlRunner("regression/console_wrapper_receiver.html", .{});
 }

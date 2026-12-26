@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  if (typeof PushSubscription !== "function") throw new Error("PushSubscription global");
+  if (typeof PushSubscription.prototype.unsubscribe !== "function") throw new Error("unsubscribe surface");
+  if (typeof PushManager !== "function") throw new Error("PushManager global");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error && (error.stack || error));
+  document.body.id = "fail";
+}
+</script>

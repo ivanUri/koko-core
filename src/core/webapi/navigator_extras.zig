@@ -34,6 +34,11 @@ pub fn registerTypes() []const type {
     };
 }
 
+const testing = @import("../../testing/testing.zig");
+test "WebApi: PushSubscription surface" {
+    try testing.htmlRunner("regression/push_subscription_surface.html", .{});
+}
+
 fn emptyInterface(comptime interface_name: []const u8) type {
     return struct {
         const Outer = @This();
@@ -607,6 +612,41 @@ pub const PushManager = struct {
         };
         pub const subscribe = bridge.function(PushManager.subscribe, .{ .dom_exception = true });
         pub const getSubscription = bridge.function(PushManager.getSubscription, .{});
+    };
+};
+
+/// PushSubscription is exposed even when the runtime has no push service.
+/// The object surface lets feature detection and code that handles an absent
+/// subscription follow the standard path; PushManager.subscribe still rejects
+/// with NotSupported because Koko has no push-service lifecycle to back it.
+pub const PushSubscription = struct {
+    _endpoint: []const u8 = "",
+    _expiration_time: ?f64 = null,
+
+    pub fn getEndpoint(self: *const PushSubscription) []const u8 {
+        return self._endpoint;
+    }
+
+    pub fn getExpirationTime(self: *const PushSubscription) ?f64 {
+        return self._expiration_time;
+    }
+
+    pub fn unsubscribe(_: *const PushSubscription, frame: *Frame) !js.Promise {
+        const local = frame.js.local orelse return error.NotHandled;
+        return local.resolvePromise(false);
+    }
+
+    pub const JsApi = struct {
+        pub const bridge = js.Bridge(PushSubscription);
+        pub const Meta = struct {
+            pub const name = "PushSubscription";
+            pub const prototype_chain = bridge.prototypeChain();
+            pub var class_id: bridge.ClassId = undefined;
+        };
+
+        pub const endpoint = bridge.accessor(PushSubscription.getEndpoint, null, .{});
+        pub const expirationTime = bridge.accessor(PushSubscription.getExpirationTime, null, .{});
+        pub const unsubscribe = bridge.function(PushSubscription.unsubscribe, .{});
     };
 };
 

@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<video id="video"></video>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const video = document.getElementById("video");
+  for (const name of ["buffered", "played", "seekable"]) {
+    const ranges = video[name];
+    if (!ranges || ranges.length !== 0) throw new Error(name + " empty TimeRanges");
+    let threw = false;
+    try { ranges.start(0); } catch (error) { threw = error && error.name === "IndexSizeError"; }
+    if (!threw) throw new Error(name + " start bounds");
+  }
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error && (error.stack || error));
+  document.body.id = "fail";
+}
+</script>
