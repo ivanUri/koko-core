@@ -1,0 +1,16 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/element/html/Meta.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "HTMLMetaElement";
+pub const definition_id = "webref/interface/HTMLMetaElement";
+pub const missing_members = &.{
+    structural.Member{ .id = "HTMLMetaElement/attribute/content/29803ba183b825402992ac1b", .name = "content", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"content\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 242, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLMetaElement/attribute/httpEquiv/26a535e8391ca974a60eb41a", .name = "httpEquiv", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"httpEquiv\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 241, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLMetaElement/attribute/media/5072922c0c7ecaa80cba59df", .name = "media", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"media\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 243, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLMetaElement/attribute/name/369655be3a28402ad5f03890", .name = "name", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"name\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 240, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLMetaElement/attribute/scheme/178fb9c3e4aed42143f69069", .name = "scheme", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"scheme\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 3097, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLMetaElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 238, .structural_status = .integrated },
+};

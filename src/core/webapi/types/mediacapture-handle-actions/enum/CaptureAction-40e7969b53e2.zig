@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: mediacapture-handle-actions.idl:11
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/enum/CaptureAction",
+    .name = "CaptureAction",
+    .kind = .enum,
+    .specification = "OTHER",
+    .source_file = "mediacapture-handle-actions.idl",
+    .source_line = 11,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{ "next", "previous", "first", "last" },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

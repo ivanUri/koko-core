@@ -1,0 +1,14 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/collections/HTMLAllCollection.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "HTMLAllCollection";
+pub const definition_id = "webref/interface/HTMLAllCollection";
+pub const missing_members = &.{
+    structural.Member{ .id = "HTMLAllCollection/attribute/length/f8671a7b109523ac9da76547", .name = "length", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"length\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "unsigned long" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 9, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLAllCollection/operation/Element/798204007153a65af562c2af", .name = "Element", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"Element\",\"static\":false,\"special\":[\"getter\"],\"type\":\"\",\"returnType\":\"\",\"arguments\":[{\"type\":\"unsigned long\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 10, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLAllCollection/operation/item/37a7c57a64d907c39dd6db1a", .name = "item", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"item\",\"static\":false,\"special\":[],\"type\":\"(HTMLCollection or Element)?\",\"returnType\":\"(HTMLCollection or Element)?\",\"arguments\":[{\"type\":\"DOMString\",\"optional\":true,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "(HTMLCollection or Element)?" }, .return_type = .{ .kind = .unknown, .idl = "(HTMLCollection or Element)?" }, .source_file = "html.idl", .source_line = 12, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLAllCollection/operation/namedItem/91b65dbbbdbac4e5f766ebff", .name = "namedItem", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"namedItem\",\"static\":false,\"special\":[\"getter\"],\"type\":\"(HTMLCollection or Element)?\",\"returnType\":\"(HTMLCollection or Element)?\",\"arguments\":[{\"type\":\"DOMString\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "(HTMLCollection or Element)?" }, .return_type = .{ .kind = .unknown, .idl = "(HTMLCollection or Element)?" }, .source_file = "html.idl", .source_line = 11, .structural_status = .integrated },
+};

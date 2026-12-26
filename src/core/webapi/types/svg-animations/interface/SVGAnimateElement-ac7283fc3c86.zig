@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: svg-animations.idl:37
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/SVGAnimateElement",
+    .name = "SVGAnimateElement",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "svg-animations.idl",
+    .source_line = 37,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = false,
+    .inheritance = "SVGAnimationElement",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

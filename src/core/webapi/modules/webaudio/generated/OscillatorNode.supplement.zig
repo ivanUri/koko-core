@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/audio/audio.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "OscillatorNode";
+pub const definition_id = "webref/interface/OscillatorNode";
+pub const missing_members = &.{
+    structural.Member{ .id = "OscillatorNode/attribute/detune/0b5ddcfaeac72276cc8f0e14", .name = "detune", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"detune\",\"static\":false,\"special\":[],\"type\":\"AudioParam\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "AudioParam" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "webaudio.idl", .source_line = 500, .structural_status = .integrated },
+    structural.Member{ .id = "OscillatorNode/attribute/frequency/e26ca827b08b44cb62398b77", .name = "frequency", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"frequency\",\"static\":false,\"special\":[],\"type\":\"AudioParam\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "AudioParam" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "webaudio.idl", .source_line = 499, .structural_status = .integrated },
+    structural.Member{ .id = "OscillatorNode/attribute/type/e3146ce1d1423077bafdcd7b", .name = "type", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"OscillatorType\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "OscillatorType" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "webaudio.idl", .source_line = 498, .structural_status = .integrated },
+    structural.Member{ .id = "OscillatorNode/constructor/constructor/82afb8bf3808d451d50f9157", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"BaseAudioContext\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]},{\"type\":\"OscillatorOptions\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "webaudio.idl", .source_line = 497, .structural_status = .integrated },
+    structural.Member{ .id = "OscillatorNode/operation/setPeriodicWave/703bd0fb5b8152f795c88ad4", .name = "setPeriodicWave", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"setPeriodicWave\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"PeriodicWave\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "webaudio.idl", .source_line = 501, .structural_status = .integrated },
+};

@@ -41,6 +41,51 @@ function contextMatches(definition, context) {
   return contexts.includes(context);
 }
 
+// Reconciliation identity is deliberately stronger than a display name. A
+// handwritten member can satisfy a WebIDL declaration only when its complete
+// declaration identity is available; otherwise a non-runtime supplement is
+// emitted for review instead of silently dropping the declaration.
+function memberSignature(member) {
+  return JSON.stringify({
+    kind: member.kind ?? null,
+    name: member.name ?? null,
+    static: Boolean(member.static),
+    special: (member.modifiers ?? []).filter((modifier) => ["getter", "setter", "deleter", "legacycaller", "stringifier"].includes(modifier)).sort(),
+    type: member.type ?? member.returnType ?? null,
+    returnType: member.returnType ?? null,
+    arguments: (member.arguments ?? []).map((argument) => ({
+      type: argument.type ?? null,
+      optional: Boolean(argument.optional),
+      variadic: Boolean(argument.variadic),
+      default: argument.default ?? null,
+      extendedAttributes: argument.extendedAttributes ?? [],
+    })),
+  });
+}
+
+function actualMemberMatches(expected, actual) {
+  const signature = actual?.webidlSignature ?? actual?.signature;
+  return signature && (signature === memberSignature(expected) || JSON.stringify(signature) === memberSignature(expected));
+}
+
+function renderSupplement(definition, owner, missing, relativePrefix) {
+  const lines = [
+    GENERATED_MARKER,
+    "// Structural member supplement; it is not a second runtime owner and is not registered globally.",
+    `// Owner: ${owner}`,
+    `const structural = @import(\"${relativePrefix}types/Structural.zig\");`,
+    "",
+    `pub const interface_name = ${JSON.stringify(definition.name)};`,
+    `pub const definition_id = ${JSON.stringify(definition.id)};`,
+    "pub const missing_members = &.{",
+  ];
+  for (const member of missing) {
+    lines.push(`    structural.Member{ .id = ${JSON.stringify(member.id)}, .name = ${JSON.stringify(member.name ?? member.kind)}, .kind = .unknown, .signature = ${JSON.stringify(memberSignature(member))}, .type = .{ .kind = .unknown, .idl = ${JSON.stringify(member.type ?? member.returnType ?? "")} }, .return_type = .{ .kind = .unknown, .idl = ${JSON.stringify(member.returnType ?? "")} }, .source_file = ${JSON.stringify(member.source?.file ?? "")}, .source_line = ${Number(member.source?.line ?? 0)}, .structural_status = .integrated },`);
+  }
+  lines.push("};", "");
+  return lines.join("\n");
+}
+
 function mergeDefinitions(definitions) {
   const byName = new Map();
   for (const definition of definitions) {
@@ -62,7 +107,7 @@ function minArity(members) {
 function groupedMembers(definition) {
   const groups = new Map();
   for (const member of definition.members ?? []) {
-    if (!["operation", "attribute", "constant", "constructor"].includes(member.kind)) continue;
+    if (!["operation", "attribute", "constant", "constructor", "iterable", "async-iterable", "maplike", "setlike", "callable", "stringifier"].includes(member.kind)) continue;
     const key = JSON.stringify([member.kind, member.name ?? member.kind, Boolean(member.static)]);
     const group = groups.get(key) ?? { ...member, overloads: [] };
     group.overloads.push(member);
@@ -183,6 +228,12 @@ function renderStub(definition, relativePrefix) {
       lines.push(`    pub const ${field} = bridge.accessor(${getter}, ${setter}, ${options(Boolean(member.static), name)});`);
     } else if (member.kind === "constant") {
       lines.push(`    pub const ${zigIdent(name)} = bridge.property(null, .{ .template = true });`);
+    } else if (["iterable", "async-iterable", "maplike", "setlike"].includes(member.kind)) {
+      lines.push(`    pub const ${field} = bridge.iterator(Stub, .{ .async = ${member.kind === "async-iterable"} });`);
+    } else if (member.kind === "callable") {
+      lines.push(`    pub const ${field} = bridge.callable(Stub.noop, .{});`);
+    } else if (member.kind === "stringifier") {
+      lines.push(`    pub const ${field} = bridge.function(Stub.returnEmptyString, .{ .js_name = "toString" });`);
     }
   }
   lines.push("};", "");
@@ -200,6 +251,16 @@ async function existingInterfaceNames(actualPath) {
       return !generated;
     })
     .map((item) => item.name));
+}
+
+async function existingInterfaces(actualPath) {
+  if (!actualPath) return [];
+  const actual = typeof actualPath === "string" ? await readJson(actualPath) : actualPath;
+  return (actual.interfaces ?? []).filter((item) => {
+    const file = item.source?.file ?? "";
+    return !file.includes("generated_stubs") && !file.includes("/modules/webref/") &&
+      !(file.includes("/modules/") && file.includes("/generated/"));
+  });
 }
 
 async function writeGenerated(file, source) {
@@ -241,6 +302,8 @@ async function removeStaleGenerated(directory, keep) {
 export async function generateZigStubs({ inventory, actual = null, output, aggregate = null, aggregates = null }) {
   const expected = typeof inventory === "string" ? await readJson(inventory) : inventory;
   const actualNames = await existingInterfaceNames(actual);
+  const actualRecords = await existingInterfaces(actual);
+  const actualByName = new Map(actualRecords.map((item) => [item.name, item]));
   const definitions = mergeDefinitions(expected.definitions.filter((definition) =>
     ["interface", "callback-interface", "namespace"].includes(definition.kind) &&
     definition.applicable !== false && !actualNames.has(definition.name)
@@ -248,6 +311,7 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
   const destination = resolve(output);
   await mkdir(destination, { recursive: true });
   const imports = [];
+  const supplements = [];
   for (const definition of definitions.sort((a, b) => a.id.localeCompare(b.id))) {
     const fileName = `${sourceFolder(definition)}/generated/${fileSlug(definition.name)}.zig`;
     const file = join(destination, fileName);
@@ -255,7 +319,20 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     await writeGenerated(file, renderStub(definition, relativePrefix));
     imports.push({ definition, fileName });
   }
-  await removeStaleGenerated(destination, new Set(imports.map((item) => join(destination, item.fileName))));
+  for (const definition of expected.definitions.filter((item) =>
+    ["interface", "callback-interface", "namespace"].includes(item.kind) && item.applicable !== false && actualByName.has(item.name)
+  )) {
+    const owner = actualByName.get(definition.name)?.source?.file ?? "unknown owner";
+    const actualMembers = [...(actualByName.get(definition.name)?.members ?? []), ...(actualByName.get(definition.name)?.constructors ?? [])];
+    const missing = (definition.members ?? []).filter((member) => !actualMembers.some((candidate) => actualMemberMatches(member, candidate)));
+    if (!missing.length) continue;
+    const fileName = `${sourceFolder(definition)}/generated/${fileSlug(definition.name)}.supplement.zig`;
+    const file = join(destination, fileName);
+    // modules/<spec>/generated -> webapi/types
+    await writeGenerated(file, renderSupplement(definition, owner, missing, "../../../"));
+    supplements.push({ definition, fileName, missing: missing.length });
+  }
+  await removeStaleGenerated(destination, new Set([...imports, ...supplements].map((item) => join(destination, item.fileName))));
   const aggregatePaths = aggregates ?? (aggregate ? { page: aggregate } : {});
   for (const [context, aggregateFile] of Object.entries(aggregatePaths)) {
     const aggregatePath = resolve(aggregateFile);
@@ -276,7 +353,7 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     lines.push("    };", "}", "");
     await writeGenerated(aggregatePath, lines.join("\n"));
   }
-  return { generated: imports.length, output: destination, aggregate: aggregate ? resolve(aggregate) : null, names: imports.map((item) => item.definition.name) };
+  return { generated: imports.length, supplements: supplements.length, supplementedMembers: supplements.reduce((total, item) => total + item.missing, 0), output: destination, aggregate: aggregate ? resolve(aggregate) : null, aggregates: Object.fromEntries(Object.entries(aggregatePaths).map(([context, file]) => [context, resolve(file)])), names: imports.map((item) => item.definition.name) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

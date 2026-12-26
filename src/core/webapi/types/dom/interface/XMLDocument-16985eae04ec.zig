@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: dom.idl:313
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/XMLDocument",
+    .name = "XMLDocument",
+    .kind = .interface,
+    .specification = "DOM",
+    .source_file = "dom.idl",
+    .source_line = 313,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = false,
+    .inheritance = "Document",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{},
+    .owner = "src/core/webapi/modules/base/XMLDocument.zig",
+    .owner_kind = .handwritten,
+    .structural_status = .integrated,
+    .implementation_status = .implemented,
+};

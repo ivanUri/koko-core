@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: webnn.idl:814
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/enum/MLPaddingMode",
+    .name = "MLPaddingMode",
+    .kind = .enum,
+    .specification = "OTHER",
+    .source_file = "webnn.idl",
+    .source_line = 814,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{ "constant", "edge", "reflection" },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

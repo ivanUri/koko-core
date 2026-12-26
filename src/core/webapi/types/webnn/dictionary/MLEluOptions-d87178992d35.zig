@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: webnn.idl:465
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/MLEluOptions",
+    .name = "MLEluOptions",
+    .kind = .dictionary,
+    .specification = "OTHER",
+    .source_file = "webnn.idl",
+    .source_line = 465,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "MLOperatorOptions",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/MLEluOptions/dictionary-member/alpha/0f5d1af49ef271db40df23a5", .name = "alpha", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"alpha\",\"static\":false,\"special\":[],\"type\":\"double\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "1", .source_file = "webnn.idl", .source_line = 466, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

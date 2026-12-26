@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: webmidi.idl:67
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/enum/MIDIPortConnectionState",
+    .name = "MIDIPortConnectionState",
+    .kind = .enum,
+    .specification = "OTHER",
+    .source_file = "webmidi.idl",
+    .source_line = 67,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{ "open", "closed", "pending" },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

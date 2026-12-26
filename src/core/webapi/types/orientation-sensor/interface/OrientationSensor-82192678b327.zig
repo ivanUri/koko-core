@@ -1,0 +1,28 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: orientation-sensor.idl:9
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/OrientationSensor",
+    .name = "OrientationSensor",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "orientation-sensor.idl",
+    .source_line = 9,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = true,
+    .inheritance = "Sensor",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "OrientationSensor/attribute/quaternion/043b19c3ba717498ea650cb8", .name = "quaternion", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"quaternion\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<double>?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = true, .children = &.{ .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "orientation-sensor.idl", .source_line = 10, .structural_status = .integrated },
+        .{ .id = "OrientationSensor/operation/populateMatrix/f936ea0005c64a9162d8871e", .name = "populateMatrix", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"populateMatrix\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"RotationMatrixType\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .arguments = &.{ .{ .name = "targetMatrix", .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "RotationMatrixType", .name = "RotationMatrixType", .nullable = false, .target = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } }, .optional = false, .variadic = false, .default_value = "", .extended_attributes_json = "[]" } }, .default_value = "", .source_file = "orientation-sensor.idl", .source_line = 11, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

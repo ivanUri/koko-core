@@ -1,0 +1,34 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: EXT_texture_norm16.idl:7
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/EXT_texture_norm16",
+    .name = "EXT_texture_norm16",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "EXT_texture_norm16.idl",
+    .source_line = 7,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window", "Worker" },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "EXT_texture_norm16/constant/R16_EXT/9a06df7372ba5181a63f15c2", .name = "R16_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"R16_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 8, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/R16_SNORM_EXT/858c813c01169cca9903bd0a", .name = "R16_SNORM_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"R16_SNORM_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 12, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/RG16_EXT/3c55a814c12865a0ac6d3985", .name = "RG16_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"RG16_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 9, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/RG16_SNORM_EXT/e7e463779ae722325af68f62", .name = "RG16_SNORM_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"RG16_SNORM_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 13, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/RGB16_EXT/2cf2777785753f77a1811f6e", .name = "RGB16_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"RGB16_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 10, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/RGB16_SNORM_EXT/2e30c7f89acf8885038263f5", .name = "RGB16_SNORM_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"RGB16_SNORM_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 14, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/RGBA16_EXT/ff3fdf840aeaca8190ae7892", .name = "RGBA16_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"RGBA16_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 11, .structural_status = .integrated },
+        .{ .id = "EXT_texture_norm16/constant/RGBA16_SNORM_EXT/592d5e8782f87ac20dd5272a", .name = "RGBA16_SNORM_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"RGBA16_SNORM_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_norm16.idl", .source_line = 15, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

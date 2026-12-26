@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: html.idl:2166
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/PageRevealEventInit",
+    .name = "PageRevealEventInit",
+    .kind = .dictionary,
+    .specification = "OTHER",
+    .source_file = "html.idl",
+    .source_line = 2166,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "EventInit",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/PageRevealEventInit/dictionary-member/viewTransition/0010a7e82c619a95d59c5eb4", .name = "viewTransition", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"viewTransition\",\"static\":false,\"special\":[],\"type\":\"ViewTransition?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "ViewTransition", .name = "ViewTransition", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "null", .source_file = "html.idl", .source_line = 2167, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

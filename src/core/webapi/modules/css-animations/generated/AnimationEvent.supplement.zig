@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/event/AnimationEvent.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "AnimationEvent";
+pub const definition_id = "webref/interface/AnimationEvent";
+pub const missing_members = &.{
+    structural.Member{ .id = "AnimationEvent/attribute/animation/f91fe58b063f973da3f668dd", .name = "animation", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"animation\",\"static\":false,\"special\":[],\"type\":\"CSSAnimation?\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSAnimation?" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-animations-2.idl", .source_line = 8, .structural_status = .integrated },
+    structural.Member{ .id = "AnimationEvent/attribute/animationName/b81953f659417b8499be7426", .name = "animationName", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"animationName\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-animations.idl", .source_line = 9, .structural_status = .integrated },
+    structural.Member{ .id = "AnimationEvent/attribute/elapsedTime/f5ebba6bd9105319cbd6ae53", .name = "elapsedTime", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"elapsedTime\",\"static\":false,\"special\":[],\"type\":\"double\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "double" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-animations.idl", .source_line = 10, .structural_status = .integrated },
+    structural.Member{ .id = "AnimationEvent/attribute/pseudoElement/07956b92aef97ac4818673fd", .name = "pseudoElement", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"pseudoElement\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-animations.idl", .source_line = 11, .structural_status = .integrated },
+    structural.Member{ .id = "AnimationEvent/constructor/constructor/2b967a10c8853ca1d7b37615", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"CSSOMString\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]},{\"type\":\"AnimationEventInit\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-animations.idl", .source_line = 8, .structural_status = .integrated },
+};

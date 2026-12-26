@@ -1,24 +1,18 @@
 # P0 deferred issues
 
-This file records work intentionally left for P1. P0 establishes declarations,
-ownership, status tracking, and boundaries; it does not claim functional Web
-API completeness.
+P0 structural generation is complete. The following items are intentionally
+deferred to semantic/runtime waves and are not structural gaps:
 
-- The pinned WebRef inventory contains 2,921 definitions and 14,942 members.
-  Non-runtime definitions (dictionaries, enums, typedefs, callbacks and mixins)
-  are retained in the manifest but are not installed as global constructors.
-- The generated runtime projection provides WebIDL-shaped fallback behavior for
-  runtime definitions that have no handwritten owner. Those fallbacks remain
-  `stub` and must not be treated as browser behavior.
-- Static source inventory can identify declarations and owners, but cannot
-  prove semantics. No component is promoted to `verified` without explicit
-  runtime evidence.
-- The current runtime registry keeps its historical Page/Worker ordering and
-  class IDs. Expanding exposure contexts and integrating every generated worker
-  surface is a P1 migration because it can change snapshot identity.
-- Type metadata preserves the canonical WebIDL type expression and argument
-  JSON from the pinned inventory. A typed conversion graph and full WebIDL
-  conversion execution remain P1 work in `koko-idl` integration.
-- A normal Zig build was not run for this P0 pass, per the request. The last
-  attempted build was blocked by the existing `depot_tools` symlink permission
-  error on Windows.
+- The pinned WebRef graph contains 441 external or legacy references whose
+  source names are preserved in `src/core/webapi/types/graph.zig`. They are
+  represented as `external_reference` edges; no reference is dropped or
+  counted as unresolved.
+- 366 handwritten runtime owners receive generated member supplements because
+  the static Koko inventory cannot prove a complete WebIDL signature from an
+  existing native callback alone. Supplements preserve the full WebIDL
+  signature and are not registered as a second global implementation.
+- Generated runtime bodies remain explicit STUB placeholders. Converting them
+  to semantic implementations is P1 work; no definition or member is omitted
+  from the source-level structural catalog.
+
+No build, test, benchmark, WPT or CI command is part of this P0 checkpoint.

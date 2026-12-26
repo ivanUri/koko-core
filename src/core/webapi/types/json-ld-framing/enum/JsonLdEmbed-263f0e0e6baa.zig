@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: json-ld-framing.idl:32
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/enum/JsonLdEmbed",
+    .name = "JsonLdEmbed",
+    .kind = .enum,
+    .specification = "OTHER",
+    .source_file = "json-ld-framing.idl",
+    .source_line = 32,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{ "@always", "@once", "@never" },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

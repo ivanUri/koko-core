@@ -50,5 +50,6 @@ pub const JsApi = struct {
     pub const member_0 = bridge.accessor(Stub.getZero, null, .{ .js_name = "length" });
     pub const member_1 = bridge.accessor(Stub.getFalse, null, .{ .js_name = "usableWithDarkBackground" });
     pub const member_2 = bridge.accessor(Stub.getFalse, null, .{ .js_name = "usableWithLightBackground" });
-    pub const member_3 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "DOMString" });
+    pub const member_3 = bridge.iterator(Stub, .{ .async = false });
+    pub const member_4 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "DOMString" });
 };

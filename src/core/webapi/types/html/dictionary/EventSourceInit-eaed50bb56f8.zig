@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: html.idl:2728
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/EventSourceInit",
+    .name = "EventSourceInit",
+    .kind = .dictionary,
+    .specification = "OTHER",
+    .source_file = "html.idl",
+    .source_line = 2728,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/EventSourceInit/dictionary-member/withCredentials/077e9fe2ff333853a23e3353", .name = "withCredentials", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"withCredentials\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "false", .source_file = "html.idl", .source_line = 2729, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

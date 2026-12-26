@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: css-parser-api.idl:58
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/CSSParserValue",
+    .name = "CSSParserValue",
+    .kind = .interface,
+    .specification = "CSSOM",
+    .source_file = "css-parser-api.idl",
+    .source_line = 58,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

@@ -167,3 +167,86 @@ pub const Engine = struct {
         self.js.destroy_context(self.js.userdata, realm_id);
     }
 };
+
+// Named seams used by the standalone Web Engine. These aliases keep the
+// contract vocabulary explicit without duplicating ownership or introducing a
+// dependency on Browser, protocol, CLI or V8 implementation types.
+pub const WebEngine = Engine;
+pub const ExecutionContext = RuntimeContext;
+pub const RealmContext = RuntimeContext;
+pub const HostContext = HostCapabilities;
+pub const DocumentContext = DocumentLifecycle;
+pub const EventLoop = TaskQueue;
+pub const TaskScheduler = TaskQueue;
+pub const NetworkProvider = NetworkHost;
+pub const StorageProvider = StorageHost;
+
+pub const EngineConfig = struct {
+    max_realms: usize = 1,
+    enable_workers: bool = true,
+    enable_rendering: bool = true,
+};
+
+pub const EngineLifecycle = struct {
+    userdata: *anyopaque,
+    initialize: *const fn (*anyopaque, EngineConfig) anyerror!void,
+    drain: *const fn (*anyopaque) anyerror!void,
+    deinit: *const fn (*anyopaque) void,
+};
+
+pub const MicrotaskScheduler = struct {
+    userdata: *anyopaque,
+    enqueue: *const fn (*anyopaque, RealmId, *const fn (*anyopaque) void, *anyopaque) anyerror!void,
+    checkpoint: *const fn (*anyopaque, RealmId) anyerror!void,
+};
+
+pub const PromiseRuntime = struct {
+    userdata: *anyopaque,
+    create: *const fn (*anyopaque, RealmId) anyerror!ObjectId,
+    resolve: *const fn (*anyopaque, RealmId, ObjectId, []const u8) anyerror!void,
+    reject: *const fn (*anyopaque, RealmId, ObjectId, JsException) anyerror!void,
+};
+
+pub const ExceptionRuntime = struct {
+    userdata: *anyopaque,
+    throw: *const fn (*anyopaque, RealmId, JsException) anyerror!void,
+    pending: *const fn (*anyopaque, RealmId) ?JsException,
+    clear: *const fn (*anyopaque, RealmId) void,
+};
+
+pub const GarbageCollection = struct {
+    userdata: *anyopaque,
+    collect: *const fn (*anyopaque, RealmId) void,
+    retain: *const fn (*anyopaque, ObjectIdentity) anyerror!void,
+    release: *const fn (*anyopaque, ObjectIdentity) void,
+};
+
+pub const ResourceLoader = struct {
+    userdata: *anyopaque,
+    load: *const fn (*anyopaque, RealmId, []const u8) anyerror!NetworkResponse,
+    cancel: *const fn (*anyopaque, TaskId) void,
+};
+
+pub const LayoutContext = struct {
+    userdata: *anyopaque,
+    request: *const fn (*anyopaque, RealmId, DocumentId) anyerror!void,
+    flush: *const fn (*anyopaque, RealmId, DocumentId) anyerror!void,
+};
+
+pub const RenderingContext = RenderingHost;
+
+pub const SecurityContext = struct {
+    userdata: *anyopaque,
+    origin: *const fn (*anyopaque, RealmId) []const u8,
+    is_secure: *const fn (*anyopaque, RealmId) bool,
+    can_access: *const fn (*anyopaque, RealmId, RealmId) bool,
+};
+
+pub const PlatformServices = struct {
+    network: ?NetworkProvider = null,
+    storage: ?StorageProvider = null,
+    resources: ?ResourceLoader = null,
+    rendering: ?RenderingContext = null,
+    layout: ?LayoutContext = null,
+    security: ?SecurityContext = null,
+};

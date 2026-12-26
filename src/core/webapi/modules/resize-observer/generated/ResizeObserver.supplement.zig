@@ -1,0 +1,14 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/ResizeObserver.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "ResizeObserver";
+pub const definition_id = "webref/interface/ResizeObserver";
+pub const missing_members = &.{
+    structural.Member{ .id = "ResizeObserver/constructor/constructor/b9a7b08a5a4de87c945d5822", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"ResizeObserverCallback\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "resize-observer.idl", .source_line = 16, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserver/operation/disconnect/66d641eaabf15f9efb01e79f", .name = "disconnect", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"disconnect\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "resize-observer.idl", .source_line = 19, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserver/operation/observe/491e31c9750c9295593bf8c5", .name = "observe", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"observe\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"Element\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]},{\"type\":\"ResizeObserverOptions\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "resize-observer.idl", .source_line = 17, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserver/operation/unobserve/e51963453643e30482451e49", .name = "unobserve", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"unobserve\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"Element\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "resize-observer.idl", .source_line = 18, .structural_status = .integrated },
+};

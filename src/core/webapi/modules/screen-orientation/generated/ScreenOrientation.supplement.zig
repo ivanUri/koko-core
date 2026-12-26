@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/Screen.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "ScreenOrientation";
+pub const definition_id = "webref/interface/ScreenOrientation";
+pub const missing_members = &.{
+    structural.Member{ .id = "ScreenOrientation/attribute/angle/72814c78e0d778b9438b7be3", .name = "angle", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"angle\",\"static\":false,\"special\":[],\"type\":\"unsigned short\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "unsigned short" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "screen-orientation.idl", .source_line = 15, .structural_status = .integrated },
+    structural.Member{ .id = "ScreenOrientation/attribute/onchange/6691fb272de23bff31c272f5", .name = "onchange", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"onchange\",\"static\":false,\"special\":[],\"type\":\"EventHandler\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "EventHandler" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "screen-orientation.idl", .source_line = 16, .structural_status = .integrated },
+    structural.Member{ .id = "ScreenOrientation/attribute/type/e3146ce1d1423077bafdcd7b", .name = "type", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"OrientationType\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "OrientationType" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "screen-orientation.idl", .source_line = 14, .structural_status = .integrated },
+    structural.Member{ .id = "ScreenOrientation/operation/lock/7bfc3eff2b1f159767ad8038", .name = "lock", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"lock\",\"static\":false,\"special\":[],\"type\":\"Promise<undefined>\",\"returnType\":\"Promise<undefined>\",\"arguments\":[{\"type\":\"OrientationLockType\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<undefined>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<undefined>" }, .source_file = "screen-orientation.idl", .source_line = 12, .structural_status = .integrated },
+    structural.Member{ .id = "ScreenOrientation/operation/unlock/d6f1b0da07a6cb069973a2e4", .name = "unlock", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"unlock\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "screen-orientation.idl", .source_line = 13, .structural_status = .integrated },
+};

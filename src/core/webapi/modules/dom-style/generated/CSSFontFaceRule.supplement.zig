@@ -1,0 +1,11 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/css/CSSFontFaceRule.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "CSSFontFaceRule";
+pub const definition_id = "webref/interface/CSSFontFaceRule";
+pub const missing_members = &.{
+    structural.Member{ .id = "CSSFontFaceRule/attribute/style/609e76a8f73d53de4f472fe1", .name = "style", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"style\",\"static\":false,\"special\":[],\"type\":\"CSSStyleDeclaration\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSStyleDeclaration" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "DOM-Style.idl", .source_line = 104, .structural_status = .integrated },
+};

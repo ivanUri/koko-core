@@ -25,6 +25,19 @@ pub const ImplementationStatus = enum {
     }
 };
 
+/// Structural state is independent from behavior. A declaration can be fully
+/// represented and typed while its implementation remains a stub.
+pub const StructuralStatus = enum {
+    missing,
+    declared,
+    typed,
+    integrated,
+
+    pub fn asString(self: StructuralStatus) []const u8 {
+        return @tagName(self);
+    }
+};
+
 pub const OwnershipKind = enum {
     handwritten,
     generated,
@@ -38,5 +51,6 @@ pub const ComponentStatus = struct {
     owner_kind: OwnershipKind = .metadata,
     missing_implementation: []const []const u8 = &.{},
     dependencies: []const []const u8 = &.{},
+    structural_status: StructuralStatus = .missing,
 };
 

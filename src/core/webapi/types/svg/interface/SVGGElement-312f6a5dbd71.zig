@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: SVG.idl:245
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/SVGGElement",
+    .name = "SVGGElement",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "SVG.idl",
+    .source_line = 245,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = false,
+    .inheritance = "SVGGraphicsElement",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{},
+    .owner = "src/core/webapi/modules/element/svg/G.zig",
+    .owner_kind = .handwritten,
+    .structural_status = .integrated,
+    .implementation_status = .implemented,
+};

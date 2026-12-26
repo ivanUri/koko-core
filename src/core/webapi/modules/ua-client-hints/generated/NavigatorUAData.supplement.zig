@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/NavigatorUAData.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "NavigatorUAData";
+pub const definition_id = "webref/interface/NavigatorUAData";
+pub const missing_members = &.{
+    structural.Member{ .id = "NavigatorUAData/attribute/brands/317da8e1f7c4401394f1477d", .name = "brands", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"brands\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<NavigatorUABrandVersion>\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "FrozenArray<NavigatorUABrandVersion>" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "ua-client-hints.idl", .source_line = 33, .structural_status = .integrated },
+    structural.Member{ .id = "NavigatorUAData/attribute/mobile/efe66f4b06290ee1915bf921", .name = "mobile", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"mobile\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "boolean" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "ua-client-hints.idl", .source_line = 34, .structural_status = .integrated },
+    structural.Member{ .id = "NavigatorUAData/attribute/platform/8a862485b4849e51fe784131", .name = "platform", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"platform\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "ua-client-hints.idl", .source_line = 35, .structural_status = .integrated },
+    structural.Member{ .id = "NavigatorUAData/operation/getHighEntropyValues/46b392491130a6408c21a57d", .name = "getHighEntropyValues", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"getHighEntropyValues\",\"static\":false,\"special\":[],\"type\":\"Promise<UADataValues>\",\"returnType\":\"Promise<UADataValues>\",\"arguments\":[{\"type\":\"sequence<DOMString>\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<UADataValues>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<UADataValues>" }, .source_file = "ua-client-hints.idl", .source_line = 36, .structural_status = .integrated },
+    structural.Member{ .id = "NavigatorUAData/operation/toJSON/3da79492b921224a8e62b1d1", .name = "toJSON", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"toJSON\",\"static\":false,\"special\":[],\"type\":\"UALowEntropyJSON\",\"returnType\":\"UALowEntropyJSON\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "UALowEntropyJSON" }, .return_type = .{ .kind = .unknown, .idl = "UALowEntropyJSON" }, .source_file = "ua-client-hints.idl", .source_line = 37, .structural_status = .integrated },
+};

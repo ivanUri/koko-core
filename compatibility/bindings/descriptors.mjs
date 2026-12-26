@@ -8,9 +8,12 @@ const DEFINITION_KINDS = new Set([
   "typedef",
   "callback",
 ]);
+import { describeType } from "../webidl/type-system.mjs";
+import { normalizePinnedInventory } from "../webref/inventory.mjs";
 
 const RUNTIME_KINDS = new Set(["interface", "callback-interface", "namespace"]);
 const IMPLEMENTATION_STATUSES = ["stub", "partial", "implemented", "verified", "out_of_scope"];
+const STRUCTURAL_STATUSES = ["missing", "declared", "typed", "integrated"];
 
 function json(value) {
   return JSON.stringify(value ?? null);
@@ -52,7 +55,24 @@ function compactArguments(argumentsList) {
     variadic: Boolean(argument.variadic),
     default: argument.default ?? null,
     extendedAttributes: argument.extendedAttributes ?? [],
+    typeDescriptor: argument.typeDescriptor ?? null,
   }));
+}
+
+function typeDescriptor(value, inventory) {
+  if (value?.typeDescriptor) return value.typeDescriptor;
+  const definitions = new Map(inventory.definitions.map((definition) => [definition.name, definition]));
+  return describeType(value?.type ?? value?.returnType ?? value ?? null, definitions);
+}
+
+function structuralStatusForDefinition(definition, members) {
+  if (!definition) return "missing";
+  if (!members) return "declared";
+  return members.every((member) => member.structuralStatus === "integrated") ? "integrated" : "typed";
+}
+
+function structuralStatusForMember(member) {
+  return member ? "integrated" : "missing";
 }
 
 function actualInterfaces(actual) {
@@ -65,16 +85,39 @@ function actualInterfaces(actual) {
 }
 
 function memberKey(member) {
-  return JSON.stringify([member.kind ?? null, member.name ?? null, Boolean(member.static)]);
+  const special = Array.isArray(member.modifiers) ? member.modifiers : member.special ? [member.special] : [];
+  return JSON.stringify({
+    kind: member.kind ?? null,
+    name: member.name ?? null,
+    static: Boolean(member.static),
+    special: special.filter((value) => ["getter", "setter", "deleter", "legacycaller", "stringifier", "static"].includes(value)).sort(),
+    type: member.type ?? null,
+    returnType: member.returnType ?? null,
+    arguments: (member.arguments ?? []).map((argument) => ({
+      type: argument.type ?? null,
+      optional: Boolean(argument.optional),
+      variadic: Boolean(argument.variadic),
+      default: argument.default ?? null,
+      extendedAttributes: argument.extendedAttributes ?? [],
+    })),
+  });
 }
 
 function actualMemberKeys(api) {
   const keys = new Set();
   for (const member of [...(api?.members ?? []), ...(api?.constructors ?? [])]) {
+    if (member.webidlSignature ?? member.signature) {
+      keys.add(typeof (member.webidlSignature ?? member.signature) === "string" ? (member.webidlSignature ?? member.signature) : JSON.stringify(member.webidlSignature ?? member.signature));
+      continue;
+    }
     keys.add(memberKey({
       kind: member.kind,
       name: member.name ?? member.declaredName ?? null,
       static: member.static ?? member.binding?.static,
+      special: member.special,
+      type: member.type,
+      returnType: member.returnType,
+      arguments: member.arguments,
     }));
   }
   return keys;
@@ -193,6 +236,7 @@ function normalizeDefinition(inventory, definition, memberStart, members, implem
     inheritance: definition.inherited ?? null,
     inheritanceChain: definition.inheritanceChain ?? [],
     type: definition.type ?? definition.returnType ?? null,
+    typeDescriptor: typeDescriptor(definition, inventory),
     returnType: definition.returnType ?? null,
     arguments: compactArguments(definition.arguments),
     extendedAttributes: definition.extendedAttributes ?? [],
@@ -201,6 +245,7 @@ function normalizeDefinition(inventory, definition, memberStart, members, implem
     valueStart,
     valueCount: values.length,
     specification: definition.specification ?? definition.source?.spec ?? definition.category ?? "OTHER",
+    structuralStatus: structuralStatusForDefinition(definition, members),
     implementation: normalizeImplementation(implementation),
   };
 }
@@ -220,14 +265,17 @@ function normalizeMember(member, implementation) {
     variadic: Boolean(member.variadic),
     type: member.type ?? null,
     returnType: member.returnType ?? null,
+    typeDescriptor: typeDescriptor(member, { definitions: [] }),
     default: member.default ?? null,
     arguments: compactArguments(member.arguments),
     extendedAttributes: member.extendedAttributes ?? [],
+    structuralStatus: structuralStatusForMember(member),
     implementation: normalizeImplementation(implementation),
   };
 }
 
 export function buildWebRefDescriptor(inventory, { actual = null } = {}) {
+  inventory = normalizePinnedInventory(inventory);
   if (!inventory || !Array.isArray(inventory.definitions) || !Array.isArray(inventory.members)) {
     throw new TypeError("Expected a WebRef/WebIDL inventory with definitions and members");
   }
@@ -239,7 +287,7 @@ export function buildWebRefDescriptor(inventory, { actual = null } = {}) {
   const values = [];
   const implementation = implementationIndex(inventory, actual);
   const sortedDefinitions = [...inventory.definitions].sort((a, b) => String(a.id).localeCompare(String(b.id), "en"));
-  const working = { members: inventory.members, __valueCount: 0 };
+  const working = { members: inventory.members, definitions: inventory.definitions, __valueCount: 0 };
   for (const definition of sortedDefinitions) {
     const definitionMembersList = definitionMembers(working, definition)
       .map((member) => normalizeMember(member, implementation.members.get(member.id)))
@@ -261,8 +309,20 @@ export function buildWebRefDescriptor(inventory, { actual = null } = {}) {
       definitions: implementation.statusCounts,
       members: implementation.memberStatusCounts,
       structuralCompleteness: {
-        definitions: definitions.length ? 1 : 0,
-        members: members.length ? 1 : 0,
+        definitions: {
+          missing: definitions.filter((definition) => definition.structuralStatus === "missing").length,
+          declared: definitions.filter((definition) => definition.structuralStatus === "declared").length,
+          typed: definitions.filter((definition) => definition.structuralStatus === "typed").length,
+          integrated: definitions.filter((definition) => definition.structuralStatus === "integrated").length,
+          total: definitions.length,
+        },
+        members: {
+          missing: members.filter((member) => member.structuralStatus === "missing").length,
+          declared: members.filter((member) => member.structuralStatus === "declared").length,
+          typed: members.filter((member) => member.structuralStatus === "typed").length,
+          integrated: members.filter((member) => member.structuralStatus === "integrated").length,
+          total: members.length,
+        },
       },
       functionalCompleteness: {
         verifiedDefinitions: implementation.statusCounts.verified,
@@ -284,11 +344,11 @@ export function buildWebRefDescriptor(inventory, { actual = null } = {}) {
 }
 
 function definitionRow(definition) {
-  return `    .{ .id = ${zigString(definition.id)}, .name = ${zigString(definition.name)}, .kind = ${zigString(definition.kind)}, .category = ${zigString(definition.category)}, .context = ${zigString(definition.context)}, .source_file = ${zigString(definition.source.file)}, .source_line = ${definition.source.line}, .applicable = ${definition.applicable === null ? "null" : definition.applicable ? "true" : "false"}, .partial = ${definition.partial}, .exposure_json = ${zigString(json(definition.exposure))}, .extended_attributes_json = ${zigString(json(definition.extendedAttributes))}, .inheritance = ${zigString(definition.inheritance)}, .inheritance_chain_json = ${zigString(json(definition.inheritanceChain))}, .type_json = ${zigString(json(definition.type ?? null))}, .return_type = ${zigString(definition.returnType)}, .arguments_json = ${zigString(json(definition.arguments))}, .member_start = ${definition.memberStart}, .member_count = ${definition.memberCount}, .value_start = ${definition.valueStart}, .value_count = ${definition.valueCount}, .specification = ${zigString(definition.specification)}, .implementation_status = ${zigString(definition.implementation.status)}, .implementation_json = ${zigString(json(definition.implementation))} },`;
+  return `    .{ .id = ${zigString(definition.id)}, .name = ${zigString(definition.name)}, .kind = ${zigString(definition.kind)}, .category = ${zigString(definition.category)}, .context = ${zigString(definition.context)}, .source_file = ${zigString(definition.source.file)}, .source_line = ${definition.source.line}, .applicable = ${definition.applicable === null ? "null" : definition.applicable ? "true" : "false"}, .partial = ${definition.partial}, .exposure_json = ${zigString(json(definition.exposure))}, .extended_attributes_json = ${zigString(json(definition.extendedAttributes))}, .inheritance = ${zigString(definition.inheritance)}, .inheritance_chain_json = ${zigString(json(definition.inheritanceChain))}, .type_json = ${zigString(json(definition.type ?? null))}, .type_descriptor_json = ${zigString(json(definition.typeDescriptor))}, .return_type = ${zigString(definition.returnType)}, .arguments_json = ${zigString(json(definition.arguments))}, .member_start = ${definition.memberStart}, .member_count = ${definition.memberCount}, .value_start = ${definition.valueStart}, .value_count = ${definition.valueCount}, .specification = ${zigString(definition.specification)}, .structural_status = ${zigString(definition.structuralStatus)}, .implementation_status = ${zigString(definition.implementation.status)}, .implementation_json = ${zigString(json(definition.implementation))} },`;
 }
 
 function memberRow(member) {
-  return `    .{ .id = ${zigString(member.id)}, .interface_id = ${zigString(member.interfaceId)}, .interface_name = ${zigString(member.interface)}, .name = ${zigString(member.name)}, .kind = ${zigString(member.kind)}, .source_file = ${zigString(member.source.file)}, .source_line = ${member.source.line}, .applicable = ${member.applicable === null ? "null" : member.applicable ? "true" : "false"}, .static = ${member.static}, .readonly = ${member.readonly}, .required = ${member.required}, .variadic = ${member.variadic}, .type = ${zigString(member.type)}, .return_type = ${zigString(member.returnType)}, .default_value = ${zigString(member.default)}, .arguments_json = ${zigString(json(member.arguments))}, .extended_attributes_json = ${zigString(json(member.extendedAttributes))}, .implementation_status = ${zigString(member.implementation.status)}, .implementation_json = ${zigString(json(member.implementation))} },`;
+  return `    .{ .id = ${zigString(member.id)}, .interface_id = ${zigString(member.interfaceId)}, .interface_name = ${zigString(member.interface)}, .name = ${zigString(member.name)}, .kind = ${zigString(member.kind)}, .source_file = ${zigString(member.source.file)}, .source_line = ${member.source.line}, .applicable = ${member.applicable === null ? "null" : member.applicable ? "true" : "false"}, .static = ${member.static}, .readonly = ${member.readonly}, .required = ${member.required}, .variadic = ${member.variadic}, .type = ${zigString(member.type)}, .type_descriptor_json = ${zigString(json(member.typeDescriptor))}, .return_type = ${zigString(member.returnType)}, .default_value = ${zigString(member.default)}, .arguments_json = ${zigString(json(member.arguments))}, .extended_attributes_json = ${zigString(json(member.extendedAttributes))}, .structural_status = ${zigString(member.structuralStatus)}, .implementation_status = ${zigString(member.implementation.status)}, .implementation_json = ${zigString(json(member.implementation))} },`;
 }
 
 export function renderZigDescriptor(descriptor) {
@@ -323,6 +383,7 @@ export function renderZigDescriptor(descriptor) {
     "    inheritance: []const u8,",
     "    inheritance_chain_json: []const u8,",
     "    type_json: []const u8,",
+    "    type_descriptor_json: []const u8,",
     "    return_type: []const u8,",
     "    arguments_json: []const u8,",
     "    member_start: usize,",
@@ -330,6 +391,7 @@ export function renderZigDescriptor(descriptor) {
     "    value_start: usize,",
     "    value_count: usize,",
     "    specification: []const u8,",
+    "    structural_status: []const u8,",
     "    implementation_status: []const u8,",
     "    implementation_json: []const u8,",
     "};",
@@ -348,10 +410,12 @@ export function renderZigDescriptor(descriptor) {
     "    required: bool,",
     "    variadic: bool,",
     "    type: []const u8,",
+    "    type_descriptor_json: []const u8,",
     "    return_type: []const u8,",
     "    default_value: []const u8,",
     "    arguments_json: []const u8,",
     "    extended_attributes_json: []const u8,",
+    "    structural_status: []const u8,",
     "    implementation_status: []const u8,",
     "    implementation_json: []const u8,",
     "};",

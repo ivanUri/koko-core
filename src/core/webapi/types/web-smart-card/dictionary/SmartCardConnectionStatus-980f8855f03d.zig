@@ -1,0 +1,29 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: web-smart-card.idl:135
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/SmartCardConnectionStatus",
+    .name = "SmartCardConnectionStatus",
+    .kind = .dictionary,
+    .specification = "OTHER",
+    .source_file = "web-smart-card.idl",
+    .source_line = 135,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/SmartCardConnectionStatus/dictionary-member/answerToReset/9f3e3f6984cfdb3212042d8e", .name = "answerToReset", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"answerToReset\",\"static\":false,\"special\":[],\"type\":\"ArrayBuffer\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .reference, .idl = "ArrayBuffer", .name = "ArrayBuffer", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "web-smart-card.idl", .source_line = 138, .structural_status = .integrated },
+        .{ .id = "dictionary/SmartCardConnectionStatus/dictionary-member/readerName/f95d08ec96359ca59fd35876", .name = "readerName", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"readerName\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "web-smart-card.idl", .source_line = 136, .structural_status = .integrated },
+        .{ .id = "dictionary/SmartCardConnectionStatus/dictionary-member/state/595547a2b332b69c3d86264e", .name = "state", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"state\",\"static\":false,\"special\":[],\"type\":\"SmartCardConnectionState\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "SmartCardConnectionState", .name = "SmartCardConnectionState", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "web-smart-card.idl", .source_line = 137, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

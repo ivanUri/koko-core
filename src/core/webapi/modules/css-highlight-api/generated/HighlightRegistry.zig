@@ -47,5 +47,6 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const member_0 = bridge.function(Stub.returnUndefined, .{ .length = 2, .js_name = "highlightsFromPoint" });
+    pub const member_0 = bridge.iterator(Stub, .{ .async = false });
+    pub const member_1 = bridge.function(Stub.returnUndefined, .{ .length = 2, .js_name = "highlightsFromPoint" });
 };

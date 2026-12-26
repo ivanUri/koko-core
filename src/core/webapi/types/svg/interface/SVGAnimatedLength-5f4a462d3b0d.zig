@@ -1,0 +1,28 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: SVG.idl:155
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/SVGAnimatedLength",
+    .name = "SVGAnimatedLength",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "SVG.idl",
+    .source_line = 155,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "SVGAnimatedLength/attribute/animVal/de26b1fc6d7d8014d417ecdf", .name = "animVal", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"animVal\",\"static\":false,\"special\":[],\"type\":\"SVGLength\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "SVGLength", .name = "SVGLength", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "SVG.idl", .source_line = 157, .structural_status = .integrated },
+        .{ .id = "SVGAnimatedLength/attribute/baseVal/073498491974c3518faff8b5", .name = "baseVal", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"baseVal\",\"static\":false,\"special\":[],\"type\":\"SVGLength\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "SVGLength", .name = "SVGLength", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "SVG.idl", .source_line = 156, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/credentials_api.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "PasswordCredential";
+pub const definition_id = "webref/interface/PasswordCredential";
+pub const missing_members = &.{
+    structural.Member{ .id = "PasswordCredential/attribute/iconURL/eac77f5a2e19304efd1dd922", .name = "iconURL", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"iconURL\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "USVString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "credential-management.idl", .source_line = 16, .structural_status = .integrated },
+    structural.Member{ .id = "PasswordCredential/attribute/name/369655be3a28402ad5f03890", .name = "name", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"name\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "USVString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "credential-management.idl", .source_line = 15, .structural_status = .integrated },
+    structural.Member{ .id = "PasswordCredential/attribute/password/be204594dc269d9935ed74a1", .name = "password", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"password\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "USVString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "credential-management.idl", .source_line = 62, .structural_status = .integrated },
+    structural.Member{ .id = "PasswordCredential/constructor/constructor/0db7a0d9a36756feecfdcf56", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"PasswordCredentialData\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "credential-management.idl", .source_line = 61, .structural_status = .integrated },
+    structural.Member{ .id = "PasswordCredential/constructor/constructor/59a452d5a532077a7c7e06a2", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"HTMLFormElement\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "credential-management.idl", .source_line = 60, .structural_status = .integrated },
+};

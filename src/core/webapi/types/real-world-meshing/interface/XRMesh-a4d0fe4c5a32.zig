@@ -1,0 +1,31 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: real-world-meshing.idl:6
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/XRMesh",
+    .name = "XRMesh",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "real-world-meshing.idl",
+    .source_line = 6,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window" },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "XRMesh/attribute/indices/794d37e04cc83eca3a4a9f23", .name = "indices", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"indices\",\"static\":false,\"special\":[],\"type\":\"Uint32Array\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .reference, .idl = "Uint32Array", .name = "Uint32Array", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "real-world-meshing.idl", .source_line = 10, .structural_status = .integrated },
+        .{ .id = "XRMesh/attribute/lastChangedTime/9c76559a60f9236515cd21fc", .name = "lastChangedTime", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"lastChangedTime\",\"static\":false,\"special\":[],\"type\":\"DOMHighResTimeStamp\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "DOMHighResTimeStamp", .name = "DOMHighResTimeStamp", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "real-world-meshing.idl", .source_line = 11, .structural_status = .integrated },
+        .{ .id = "XRMesh/attribute/meshSpace/7375c4100dabc540ed8efbe3", .name = "meshSpace", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"meshSpace\",\"static\":false,\"special\":[],\"type\":\"XRSpace\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "XRSpace", .name = "XRSpace", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "real-world-meshing.idl", .source_line = 7, .structural_status = .integrated },
+        .{ .id = "XRMesh/attribute/semanticLabel/8b0881152960b4d2b67dccae", .name = "semanticLabel", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"semanticLabel\",\"static\":false,\"special\":[],\"type\":\"DOMString?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "real-world-meshing.idl", .source_line = 12, .structural_status = .integrated },
+        .{ .id = "XRMesh/attribute/vertices/ac3af6a2c4e03ff66a8e64b4", .name = "vertices", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"vertices\",\"static\":false,\"special\":[],\"type\":\"Float32Array\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .reference, .idl = "Float32Array", .name = "Float32Array", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "real-world-meshing.idl", .source_line = 9, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

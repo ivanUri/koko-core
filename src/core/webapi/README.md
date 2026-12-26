@@ -10,9 +10,11 @@ src/core/webapi/                 domain implementations
     <domain>/                    CSS, events, network, streams, etc.
     <domain>/generated/          WebRef stubs co-located with their source spec
   generated/                     context-specific generated aggregates
+  types/                         typed definition skeletons and dependency graph
   catalog.zig                    ordered catalog of handwritten JsApi types
   status.zig                     shared implementation-state vocabulary
   status_report.json             generated P0 structural/functional summary
+  structural_report.json         generated typed declaration coverage report
   generated_manifest.json        complete WebRef declaration inventory
   generated_types.zig            generated declaration metadata
 
@@ -37,6 +39,9 @@ Each definition and member also carries `stub`, `partial`, `implemented`,
 `verified`, or `out_of_scope` status, its owner, dependencies, and missing
 implementation IDs. Structural completeness is intentionally reported
 separately from functional verification.
+`types/catalog.zig` is the source-level structural catalog for every WebIDL
+definition kind; `types/graph.zig` records inheritance, includes and named type
+dependencies without installing non-runtime definitions as globals.
 
 The ownership contract is machine-readable in
 `compatibility/inventory/webapi-architecture.json`. New handwritten APIs must

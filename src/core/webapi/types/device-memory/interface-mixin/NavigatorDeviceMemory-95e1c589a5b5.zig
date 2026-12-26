@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: device-memory.idl:9
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface-mixin/NavigatorDeviceMemory",
+    .name = "NavigatorDeviceMemory",
+    .kind = .interface_mixin,
+    .specification = "OTHER",
+    .source_file = "device-memory.idl",
+    .source_line = 9,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window", "Worker" },
+    .secure_context = true,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "interface-mixin/NavigatorDeviceMemory/attribute/deviceMemory/df0961a9ca1d55c15b082354", .name = "deviceMemory", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"deviceMemory\",\"static\":false,\"special\":[],\"type\":\"double\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "device-memory.idl", .source_line = 10, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

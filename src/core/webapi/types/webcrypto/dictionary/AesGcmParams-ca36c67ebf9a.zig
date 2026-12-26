@@ -1,0 +1,29 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: webcrypto.idl:231
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/AesGcmParams",
+    .name = "AesGcmParams",
+    .kind = .dictionary,
+    .specification = "OTHER",
+    .source_file = "webcrypto.idl",
+    .source_line = 231,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "Algorithm",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/AesGcmParams/dictionary-member/additionalData/73104570d7551b9494c15875", .name = "additionalData", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"additionalData\",\"static\":false,\"special\":[],\"type\":\"BufferSource\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "BufferSource", .name = "BufferSource", .nullable = false, .target = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 233, .structural_status = .integrated },
+        .{ .id = "dictionary/AesGcmParams/dictionary-member/iv/eb9ce870e1f9473a240d1fe8", .name = "iv", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"iv\",\"static\":false,\"special\":[],\"type\":\"BufferSource\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "BufferSource", .name = "BufferSource", .nullable = false, .target = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 232, .structural_status = .integrated },
+        .{ .id = "dictionary/AesGcmParams/dictionary-member/tagLength/42e0c9792578d5b4fe8ac631", .name = "tagLength", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"tagLength\",\"static\":false,\"special\":[],\"type\":\"octet\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u8, .idl = "octet", .name = "octet", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 234, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/ResizeObserver.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "ResizeObserverEntry";
+pub const definition_id = "webref/interface/ResizeObserverEntry";
+pub const missing_members = &.{
+    structural.Member{ .id = "ResizeObserverEntry/attribute/borderBoxSize/f0b7a129957a001f738db49c", .name = "borderBoxSize", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"borderBoxSize\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<ResizeObserverSize>\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "FrozenArray<ResizeObserverSize>" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "resize-observer.idl", .source_line = 28, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserverEntry/attribute/contentBoxSize/6a893426eb489ee7cf6e1d3e", .name = "contentBoxSize", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"contentBoxSize\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<ResizeObserverSize>\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "FrozenArray<ResizeObserverSize>" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "resize-observer.idl", .source_line = 29, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserverEntry/attribute/contentRect/14228bdd57f09cb4bb0bbfc0", .name = "contentRect", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"contentRect\",\"static\":false,\"special\":[],\"type\":\"DOMRectReadOnly\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMRectReadOnly" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "resize-observer.idl", .source_line = 27, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserverEntry/attribute/devicePixelContentBoxSize/2544e24094f5bce9bb105577", .name = "devicePixelContentBoxSize", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"devicePixelContentBoxSize\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<ResizeObserverSize>\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "FrozenArray<ResizeObserverSize>" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "resize-observer.idl", .source_line = 30, .structural_status = .integrated },
+    structural.Member{ .id = "ResizeObserverEntry/attribute/target/3aac9f37fcfd37eccb352d71", .name = "target", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"target\",\"static\":false,\"special\":[],\"type\":\"Element\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "Element" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "resize-observer.idl", .source_line = 26, .structural_status = .integrated },
+};

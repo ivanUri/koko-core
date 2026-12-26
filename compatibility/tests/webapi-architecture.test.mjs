@@ -14,12 +14,14 @@ test("Web API ownership has one handwritten catalog and one generated projection
     "handwritten-runtime",
     "generated-runtime",
     "generated-metadata",
+    "structural-types",
     "registration",
   ]);
   assert.equal(new Set(architecture.layers.map((layer) => layer.catalog)).size, architecture.layers.length);
 
   for (const layer of architecture.layers) await access(layer.catalog);
   await access(architecture.layers.find((layer) => layer.id === "generated-metadata").manifest);
+  await access(architecture.layers.find((layer) => layer.id === "generated-metadata").structuralReport);
 
   assert.doesNotMatch(handwritten, /generated_stubs/);
   assert.doesNotMatch(handwritten, /status: STUB/);
@@ -31,6 +33,7 @@ test("Web API ownership has one handwritten catalog and one generated projection
   for (const aggregate of architecture.layers.find((layer) => layer.id === "generated-runtime").aggregates) {
     await access(aggregate);
   }
+  await access(architecture.layers.find((layer) => layer.id === "structural-types").graph);
 });
 
 test("handwritten catalogs do not duplicate a module import within a context", () => {

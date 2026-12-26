@@ -3,6 +3,15 @@
   "description": "Ownership targets for registered native source files; not physical placement or runtime coverage. Exact files or explicit directory prefixes.",
   "groups": [
     {
+      "layer": "engine",
+      "family": "host-independent-contracts",
+      "selectors": [
+        "src/engine.zig",
+        "src/engine/contracts.zig",
+        "src/engine/v8_adapter_contracts.zig"
+      ]
+    },
+    {
       "layer": "core",
       "family": "webapi-registry",
       "selectors": [
@@ -105,7 +114,8 @@
         "src/core/webapi/modules/base/KokoIdlSmoke.zig",
         "src/core/webapi/modules/*/generated/",
         "src/core/webapi/generated/",
-        "src/core/webapi/generated_types.zig"
+        "src/core/webapi/generated_types.zig",
+        "src/core/webapi/types/"
       ]
     },
     {

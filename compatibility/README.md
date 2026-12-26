@@ -61,6 +61,17 @@ node compatibility/cli.mjs zig-stubs \
   --aggregate-dir src/core/webapi/generated
 ```
 
+Generate typed Zig declarations for every WebIDL definition kind and member,
+including dictionaries, enums, typedefs, callbacks, mixins and includes:
+
+```sh
+node compatibility/cli.mjs structural-bindings \
+  --inventory /tmp/koko-webref.json \
+  --root . \
+  --output src/core/webapi/types \
+  --report src/core/webapi/structural_report.json
+```
+
 The complete WebRef declaration model is generated separately from the
 runtime registration projection. This keeps dictionaries, enums, typedefs,
 callbacks and mixins available for conversion and semantic binding without

@@ -1,0 +1,13 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/event/CompositionEvent.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "CompositionEvent";
+pub const definition_id = "webref/interface/CompositionEvent";
+pub const missing_members = &.{
+    structural.Member{ .id = "CompositionEvent/attribute/data/93602bbe7988577ec200893a", .name = "data", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"data\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "USVString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "uievents.idl", .source_line = 95, .structural_status = .integrated },
+    structural.Member{ .id = "CompositionEvent/constructor/constructor/a5855f7ae9579758beb2d4d7", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"DOMString\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]},{\"type\":\"CompositionEventInit\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "uievents.idl", .source_line = 94, .structural_status = .integrated },
+    structural.Member{ .id = "CompositionEvent/operation/initCompositionEvent/2dee41ba2d2d0b796b3d2a05", .name = "initCompositionEvent", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"initCompositionEvent\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"DOMString\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]},{\"type\":\"boolean\",\"optional\":true,\"variadic\":false,\"default\":\"false\",\"extendedAttributes\":[]},{\"type\":\"boolean\",\"optional\":true,\"variadic\":false,\"default\":\"false\",\"extendedAttributes\":[]},{\"type\":\"WindowProxy?\",\"optional\":true,\"variadic\":false,\"default\":\"null\",\"extendedAttributes\":[]},{\"type\":\"DOMString\",\"optional\":true,\"variadic\":false,\"default\":\"\\\"\\\"\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "uievents.idl", .source_line = 127, .structural_status = .integrated },
+};

@@ -47,4 +47,5 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
+    pub const member_1 = bridge.iterator(Stub, .{ .async = false });
 };

@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: streams.idl:31
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/ReadableStreamIteratorOptions",
+    .name = "ReadableStreamIteratorOptions",
+    .kind = .dictionary,
+    .specification = "STREAMS",
+    .source_file = "streams.idl",
+    .source_line = 31,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/ReadableStreamIteratorOptions/dictionary-member/preventCancel/89bcd4de36b0a068c3051bdb", .name = "preventCancel", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"preventCancel\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "false", .source_file = "streams.idl", .source_line = 32, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

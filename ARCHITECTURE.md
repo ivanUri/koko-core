@@ -654,7 +654,8 @@ contexts, source locations and dependencies. `status.zig` defines the shared
 implementation vocabulary, while `status_report.json` keeps structural
 completeness separate from functional verification.
 
-The extraction seam is `src/engine/contracts.zig`. It defines opaque contracts
+The extraction seam is `src/engine/contracts.zig` and
+`src/engine/v8_adapter_contracts.zig`. They define opaque contracts
 for runtime contexts, document/DOM lifecycle, object identity and ownership,
 JavaScript adapter operations, binding registration, task/microtask and Promise
 delivery, network, storage, workers, and rendering/layout. These contracts do

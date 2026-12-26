@@ -1,0 +1,16 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/element/svg/Rect.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "SVGRectElement";
+pub const definition_id = "webref/interface/SVGRectElement";
+pub const missing_members = &.{
+    structural.Member{ .id = "SVGRectElement/attribute/height/68570ad5534baac206553bbb", .name = "height", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"height\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGAnimatedLength" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 377, .structural_status = .integrated },
+    structural.Member{ .id = "SVGRectElement/attribute/rx/6b31574d8cd3ab854a2e2d34", .name = "rx", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"rx\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGAnimatedLength" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 378, .structural_status = .integrated },
+    structural.Member{ .id = "SVGRectElement/attribute/ry/f853aa9bad620c87657a5a41", .name = "ry", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"ry\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGAnimatedLength" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 379, .structural_status = .integrated },
+    structural.Member{ .id = "SVGRectElement/attribute/width/983fbe38e91fa21974da60e7", .name = "width", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"width\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGAnimatedLength" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 376, .structural_status = .integrated },
+    structural.Member{ .id = "SVGRectElement/attribute/x/4f0906128504dcce26d56686", .name = "x", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"x\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGAnimatedLength" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 374, .structural_status = .integrated },
+    structural.Member{ .id = "SVGRectElement/attribute/y/d2b31fdba5014c81b0b6219a", .name = "y", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"y\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGAnimatedLength" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 375, .structural_status = .integrated },
+};

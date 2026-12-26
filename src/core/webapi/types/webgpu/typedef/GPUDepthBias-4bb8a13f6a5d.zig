@@ -1,0 +1,25 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: webgpu.idl:1329
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/typedef/GPUDepthBias",
+    .name = "GPUDepthBias",
+    .kind = .typedef,
+    .specification = "OTHER",
+    .source_file = "webgpu.idl",
+    .source_line = 1329,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]long", .name = "[EnforceRange]long", .nullable = false },
+    .values = &.{  },
+    .members = &.{},
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

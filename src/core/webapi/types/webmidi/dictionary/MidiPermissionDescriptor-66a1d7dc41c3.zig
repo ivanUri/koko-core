@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: webmidi.idl:6
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/dictionary/MidiPermissionDescriptor",
+    .name = "MidiPermissionDescriptor",
+    .kind = .dictionary,
+    .specification = "OTHER",
+    .source_file = "webmidi.idl",
+    .source_line = 6,
+    .partial = false,
+    .applicable = null,
+    .exposure_contexts = &.{  },
+    .secure_context = false,
+    .inheritance = "PermissionDescriptor",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "dictionary/MidiPermissionDescriptor/dictionary-member/sysex/0e6e57cf3b9d937c23ac199c", .name = "sysex", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"sysex\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "false", .source_file = "webmidi.idl", .source_line = 7, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .out_of_scope,
+};

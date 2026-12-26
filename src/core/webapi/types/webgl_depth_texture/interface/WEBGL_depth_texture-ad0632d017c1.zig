@@ -1,0 +1,27 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: WEBGL_depth_texture.idl:7
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/WEBGL_depth_texture",
+    .name = "WEBGL_depth_texture",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "WEBGL_depth_texture.idl",
+    .source_line = 7,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "Window", "Worker" },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "WEBGL_depth_texture/constant/UNSIGNED_INT_24_8_WEBGL/9b14f7450ac7aaa2c774cacf", .name = "UNSIGNED_INT_24_8_WEBGL", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"UNSIGNED_INT_24_8_WEBGL\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "WEBGL_depth_texture.idl", .source_line = 8, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

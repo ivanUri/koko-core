@@ -1,0 +1,14 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/navigator_extras.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "Clipboard";
+pub const definition_id = "webref/interface/Clipboard";
+pub const missing_members = &.{
+    structural.Member{ .id = "Clipboard/operation/read/563e777ca06e09dd6bb6d2e3", .name = "read", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"read\",\"static\":false,\"special\":[],\"type\":\"Promise<ClipboardItems>\",\"returnType\":\"Promise<ClipboardItems>\",\"arguments\":[{\"type\":\"ClipboardUnsanitizedFormats\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<ClipboardItems>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<ClipboardItems>" }, .source_file = "clipboard-apis.idl", .source_line = 57, .structural_status = .integrated },
+    structural.Member{ .id = "Clipboard/operation/readText/a91d95b147568deb09ded48b", .name = "readText", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"readText\",\"static\":false,\"special\":[],\"type\":\"Promise<DOMString>\",\"returnType\":\"Promise<DOMString>\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "Promise<DOMString>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<DOMString>" }, .source_file = "clipboard-apis.idl", .source_line = 58, .structural_status = .integrated },
+    structural.Member{ .id = "Clipboard/operation/write/647856043ce10dab37c6c0a9", .name = "write", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"write\",\"static\":false,\"special\":[],\"type\":\"Promise<undefined>\",\"returnType\":\"Promise<undefined>\",\"arguments\":[{\"type\":\"ClipboardItems\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<undefined>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<undefined>" }, .source_file = "clipboard-apis.idl", .source_line = 59, .structural_status = .integrated },
+    structural.Member{ .id = "Clipboard/operation/writeText/ddf109d8fab36ab5e54fb987", .name = "writeText", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"writeText\",\"static\":false,\"special\":[],\"type\":\"Promise<undefined>\",\"returnType\":\"Promise<undefined>\",\"arguments\":[{\"type\":\"DOMString\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<undefined>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<undefined>" }, .source_file = "clipboard-apis.idl", .source_line = 60, .structural_status = .integrated },
+};

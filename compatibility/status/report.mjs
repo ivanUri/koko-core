@@ -1,9 +1,14 @@
 import { classifyImplementation } from "../bindings/descriptors.mjs";
 
 const STATUSES = ["stub", "partial", "implemented", "verified", "out_of_scope"];
+const STRUCTURAL_STATUSES = ["missing", "declared", "typed", "integrated"];
 
 function emptyCounts() {
   return Object.fromEntries(STATUSES.map((status) => [status, 0]));
+}
+
+function emptyStructuralCounts() {
+  return Object.fromEntries(STRUCTURAL_STATUSES.map((status) => [status, 0]));
 }
 
 function actualNames(actual) {
@@ -42,6 +47,8 @@ export function buildStatusReport(manifest, actual = null) {
   actual = handwrittenActual(actual);
   const definitionCounts = emptyCounts();
   const memberCounts = emptyCounts();
+  const structuralDefinitionCounts = emptyStructuralCounts();
+  const structuralMemberCounts = emptyStructuralCounts();
   const missingDefinitions = [];
   const missingMembers = [];
   const owners = new Map();
@@ -56,17 +63,17 @@ export function buildStatusReport(manifest, actual = null) {
     const owner = current.definitions.get(definition.id)?.owner ?? definition.implementation?.owner;
     if (owner) owners.set(owner, (owners.get(owner) ?? 0) + 1);
     if (["stub", "partial"].includes(status)) missingDefinitions.push(definition.id);
+    const structuralStatus = STRUCTURAL_STATUSES.includes(definition.structuralStatus) ? definition.structuralStatus : "declared";
+    structuralDefinitionCounts[structuralStatus] += 1;
   }
   for (const member of members) {
     const status = current.members.get(member.id)?.status ?? member.implementation?.status ?? "stub";
     memberCounts[status] = (memberCounts[status] ?? 0) + 1;
     if (["stub", "partial"].includes(status)) missingMembers.push(member.id);
+    const structuralStatus = STRUCTURAL_STATUSES.includes(member.structuralStatus) ? member.structuralStatus : "declared";
+    structuralMemberCounts[structuralStatus] += 1;
   }
 
-  const structural = {
-    definitions: { represented: definitions.length, total: manifest.counts?.definitions ?? definitions.length, complete: definitions.length === (manifest.counts?.definitions ?? definitions.length) },
-    members: { represented: members.length, total: manifest.counts?.members ?? members.length, complete: members.length === (manifest.counts?.members ?? members.length) },
-  };
   const functional = {
     definitionsVerified: definitionCounts.verified,
     membersVerified: memberCounts.verified,
@@ -82,8 +89,11 @@ export function buildStatusReport(manifest, actual = null) {
       definitions: definitionCounts,
       members: memberCounts,
       owners: Object.fromEntries([...owners.entries()].sort((a, b) => a[0].localeCompare(b[0]))),
-      structural,
       functional,
+      structural: {
+        definitions: { ...structuralDefinitionCounts, total: definitions.length, complete: structuralDefinitionCounts.missing === 0 && structuralDefinitionCounts.integrated === definitions.length },
+        members: { ...structuralMemberCounts, total: members.length, complete: structuralMemberCounts.missing === 0 && structuralMemberCounts.integrated === members.length },
+      },
       unmappedDefinitions: missingDefinitions.length,
       unmappedMembers: missingMembers.length,
       duplicateDefinitions: duplicateCount(definitions.map((definition) => definition.id)),

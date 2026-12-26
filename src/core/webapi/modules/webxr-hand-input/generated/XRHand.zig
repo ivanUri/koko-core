@@ -48,5 +48,6 @@ pub const JsApi = struct {
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
     pub const member_0 = bridge.accessor(Stub.getZero, null, .{ .js_name = "size" });
-    pub const member_1 = bridge.function(Stub.returnUndefined, .{ .length = 1, .js_name = "get" });
+    pub const member_1 = bridge.iterator(Stub, .{ .async = false });
+    pub const member_2 = bridge.function(Stub.returnUndefined, .{ .length = 1, .js_name = "get" });
 };

@@ -1,0 +1,16 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/element/html/Style.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "HTMLStyleElement";
+pub const definition_id = "webref/interface/HTMLStyleElement";
+pub const missing_members = &.{
+    structural.Member{ .id = "HTMLStyleElement/attribute/blocking/1c7e505795b8a130930bb17e", .name = "blocking", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"blocking\",\"static\":false,\"special\":[],\"type\":\"DOMTokenList\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMTokenList" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 254, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLStyleElement/attribute/disabled/6c1f61c918a04a56c52d9976", .name = "disabled", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"disabled\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "boolean" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 252, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLStyleElement/attribute/media/5072922c0c7ecaa80cba59df", .name = "media", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"media\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 253, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLStyleElement/attribute/sheet/ba23e8aef8fb0b50c6c4a0d8", .name = "sheet", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"sheet\",\"static\":false,\"special\":[],\"type\":\"CSSStyleSheet?\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSStyleSheet?" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "cssom.idl", .source_line = 63, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLStyleElement/attribute/type/e3146ce1d1423077bafdcd7b", .name = "type", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 3138, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLStyleElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 250, .structural_status = .integrated },
+};

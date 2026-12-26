@@ -22,6 +22,7 @@ Commands:
   tasks --report <json> --output <json>
   skeleton --expected <json> --output <directory> [--actual <json>] [--report <json>]
   zig-stubs --inventory <json> --output <directory> --aggregate-dir <directory> [--actual <json>|--root <repository>]
+  structural-bindings --inventory <json> --output <directory> --report <json> [--actual <json>|--root <repository>]
   webref-descriptors --inventory <json> --manifest <json> --zig <zig> [--actual <koko-inventory.json>|--root <repository>]
   status --manifest <json> --output <json> [--actual <koko-inventory.json>|--root <repository>]
   binding-cases --interface <name> --operation <name> --output <json>
@@ -111,7 +112,21 @@ if (command === "update-upstream") {
       worklet: join(aggregateDir, "worklet.zig"),
     },
   });
-  process.stdout.write(`${JSON.stringify({ generated: result.generated, output: result.output, aggregate: result.aggregate }, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify({ generated: result.generated, supplements: result.supplements, supplementedMembers: result.supplementedMembers, output: result.output, aggregate: result.aggregate, aggregates: result.aggregates }, null, 2)}\n`);
+} else if (command === "structural-bindings") {
+  const { generateStructuralBindings } = await import("./bindings/structural.mjs");
+  const actual = options.actual
+    ? await readJson(options.actual)
+    : options.root
+      ? await (await import("./inventory/koko-api-inventory.mjs")).buildKokoInventory({ root: resolve(options.root) })
+      : null;
+  const result = await generateStructuralBindings({
+    inventory: required(options, "inventory"),
+    actual,
+    output: required(options, "output"),
+    report: required(options, "report"),
+  });
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 } else if (command === "webref-descriptors") {
   const { buildWebRefDescriptor, renderZigDescriptor } = await import("./bindings/descriptors.mjs");
   const actual = options.actual

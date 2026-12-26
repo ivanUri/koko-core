@@ -1,0 +1,14 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/base/navigator_extras.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "PushManager";
+pub const definition_id = "webref/interface/PushManager";
+pub const missing_members = &.{
+    structural.Member{ .id = "PushManager/attribute/supportedContentEncodings/12914a0687e5a5a9ac145af1", .name = "supportedContentEncodings", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"supportedContentEncodings\",\"static\":true,\"special\":[],\"type\":\"FrozenArray<DOMString>\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "FrozenArray<DOMString>" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "push-api.idl", .source_line = 19, .structural_status = .integrated },
+    structural.Member{ .id = "PushManager/operation/getSubscription/6798e61dfd704f28f75f759c", .name = "getSubscription", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"getSubscription\",\"static\":false,\"special\":[],\"type\":\"Promise<PushSubscription?>\",\"returnType\":\"Promise<PushSubscription?>\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "Promise<PushSubscription?>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<PushSubscription?>" }, .source_file = "push-api.idl", .source_line = 22, .structural_status = .integrated },
+    structural.Member{ .id = "PushManager/operation/permissionState/bcc43f470403505199e75a82", .name = "permissionState", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"permissionState\",\"static\":false,\"special\":[],\"type\":\"Promise<PermissionState>\",\"returnType\":\"Promise<PermissionState>\",\"arguments\":[{\"type\":\"PushSubscriptionOptionsInit\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<PermissionState>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<PermissionState>" }, .source_file = "push-api.idl", .source_line = 23, .structural_status = .integrated },
+    structural.Member{ .id = "PushManager/operation/subscribe/fcaefea11b2673c168195a82", .name = "subscribe", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"subscribe\",\"static\":false,\"special\":[],\"type\":\"Promise<PushSubscription>\",\"returnType\":\"Promise<PushSubscription>\",\"arguments\":[{\"type\":\"PushSubscriptionOptionsInit\",\"optional\":true,\"variadic\":false,\"default\":\"{ }\",\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "Promise<PushSubscription>" }, .return_type = .{ .kind = .unknown, .idl = "Promise<PushSubscription>" }, .source_file = "push-api.idl", .source_line = 21, .structural_status = .integrated },
+};

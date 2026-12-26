@@ -49,7 +49,8 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 1 });
     pub const member_0 = bridge.accessor(Stub.getFalse, null, .{ .js_name = "is2D" });
     pub const member_1 = bridge.accessor(Stub.getZero, null, .{ .js_name = "length" });
-    pub const member_3 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "CSSTransformComponent" });
-    pub const member_4 = bridge.function(Stub.returnUndefined, .{ .length = 0, .js_name = "toMatrix" });
-    pub const member_5 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "undefined" });
+    pub const member_3 = bridge.iterator(Stub, .{ .async = false });
+    pub const member_4 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "CSSTransformComponent" });
+    pub const member_5 = bridge.function(Stub.returnUndefined, .{ .length = 0, .js_name = "toMatrix" });
+    pub const member_6 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "undefined" });
 };

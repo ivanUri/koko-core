@@ -1,0 +1,12 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/canvas/WebGLRenderingContext.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "WEBGL_lose_context";
+pub const definition_id = "webref/interface/WEBGL_lose_context";
+pub const missing_members = &.{
+    structural.Member{ .id = "WEBGL_lose_context/operation/loseContext/e0f644dc674c4e1f2c48c614", .name = "loseContext", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"loseContext\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "WEBGL_lose_context.idl", .source_line = 8, .structural_status = .integrated },
+    structural.Member{ .id = "WEBGL_lose_context/operation/restoreContext/4394a2f061da06bc0b3d6a53", .name = "restoreContext", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"restoreContext\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "WEBGL_lose_context.idl", .source_line = 9, .structural_status = .integrated },
+};

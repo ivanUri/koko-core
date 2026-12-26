@@ -121,7 +121,42 @@ function normalizeMember(member) {
       arguments: (member.arguments ?? []).map(normalizeArgument), readonly: Boolean(member.readonly),
     };
   }
+  // A few WebRef parser records are emitted without a `field` type even
+  // though their raw IDL is an unambiguous dictionary member. Preserve the
+  // declaration instead of leaking an `unknown` member into the structural
+  // graph.
+  if ((!member.type || member.type === "unknown") && typeof member.raw === "string") {
+    const field = member.raw.trim().match(/^(.+?)([A-Za-z_][A-Za-z0-9_]*)\s*(?:=(.*))?$/);
+    if (field) {
+      return {
+        ...base,
+        kind: "dictionary-member",
+        name: field[2],
+        type: field[1].trim(),
+        required: Boolean(member.required),
+        default: field[3]?.trim() ?? null,
+      };
+    }
+  }
   return { ...base, kind: member.type ?? "unknown", name: member.name ?? member.type ?? null, type: stringifyType(member.idlType) };
+}
+
+export function normalizePinnedInventory(inventory) {
+  if (!inventory || !Array.isArray(inventory.members)) return inventory;
+  const members = inventory.members.map((member) => {
+    if (member.kind !== "unknown" || typeof member.raw !== "string") return member;
+    const field = member.raw.trim().match(/^(.+?)([A-Za-z_][A-Za-z0-9_]*)\s*(?:=(.*))?$/);
+    if (!field) return member;
+    return {
+      ...member,
+      kind: "dictionary-member",
+      name: field[2],
+      type: field[1].trim(),
+      required: Boolean(member.required),
+      default: field[3]?.trim() ?? null,
+    };
+  });
+  return { ...inventory, members };
 }
 
 function normalizeDefinition(definition, file, spec) {

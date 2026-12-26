@@ -1,0 +1,32 @@
+// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.
+// This declaration is a typed WebIDL structural contract, not a global runtime registration.
+// Source: mediacapture-extensions.idl:25
+const structural = @import("../../Structural.zig");
+
+pub const definition = structural.Definition{
+    .id = "webref/interface/MediaStreamTrackAudioStats",
+    .name = "MediaStreamTrackAudioStats",
+    .kind = .interface,
+    .specification = "OTHER",
+    .source_file = "mediacapture-extensions.idl",
+    .source_line = 25,
+    .partial = false,
+    .applicable = true,
+    .exposure_contexts = &.{ "DedicatedWorker", "Window" },
+    .secure_context = false,
+    .inheritance = "",
+    .type = .{ .kind = .none },
+    .values = &.{  },
+    .members = &.{
+        .{ .id = "MediaStreamTrackAudioStats/attribute/averageLatency/d76c450148f30c8a71bc6d56", .name = "averageLatency", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"averageLatency\",\"static\":false,\"special\":[],\"type\":\"DOMHighResTimeStamp\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "DOMHighResTimeStamp", .name = "DOMHighResTimeStamp", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-extensions.idl", .source_line = 27, .structural_status = .integrated },
+        .{ .id = "MediaStreamTrackAudioStats/attribute/latency/36230e7e188f43f3bc79d4a1", .name = "latency", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"latency\",\"static\":false,\"special\":[],\"type\":\"DOMHighResTimeStamp\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "DOMHighResTimeStamp", .name = "DOMHighResTimeStamp", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-extensions.idl", .source_line = 26, .structural_status = .integrated },
+        .{ .id = "MediaStreamTrackAudioStats/attribute/maximumLatency/f9b0ea2c48be30f94bad69df", .name = "maximumLatency", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"maximumLatency\",\"static\":false,\"special\":[],\"type\":\"DOMHighResTimeStamp\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "DOMHighResTimeStamp", .name = "DOMHighResTimeStamp", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-extensions.idl", .source_line = 29, .structural_status = .integrated },
+        .{ .id = "MediaStreamTrackAudioStats/attribute/minimumLatency/316696d1729ead020a9e55fc", .name = "minimumLatency", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"minimumLatency\",\"static\":false,\"special\":[],\"type\":\"DOMHighResTimeStamp\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "DOMHighResTimeStamp", .name = "DOMHighResTimeStamp", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-extensions.idl", .source_line = 28, .structural_status = .integrated },
+        .{ .id = "MediaStreamTrackAudioStats/operation/resetLatency/6a598d724f2907f1e6613e49", .name = "resetLatency", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"resetLatency\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-extensions.idl", .source_line = 30, .structural_status = .integrated },
+        .{ .id = "MediaStreamTrackAudioStats/operation/toJSON/3da79492b921224a8e62b1d1", .name = "toJSON", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"toJSON\",\"static\":false,\"special\":[],\"type\":\"object\",\"returnType\":\"object\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .object, .idl = "object", .name = "object", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .object, .idl = "object", .name = "object", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-extensions.idl", .source_line = 31, .structural_status = .integrated }
+    },
+    .owner = "",
+    .owner_kind = .generated,
+    .structural_status = .integrated,
+    .implementation_status = .stub,
+};

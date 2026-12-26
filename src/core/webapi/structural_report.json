@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "koko-p0-structural-report",
+  "source": "webref",
+  "contentHash": "sha256:f52a1aacf8e35db6b4f8de57a1398cf7613527a6c1846dc9628213d64b09b172",
+  "counts": {
+    "definitions": 2921,
+    "members": 14942,
+    "specificationGroups": 335,
+    "definitionKinds": {
+      "callback": 78,
+      "callback-interface": 3,
+      "dictionary": 964,
+      "enum": 414,
+      "interface": 1199,
+      "interface-mixin": 99,
+      "namespace": 9,
+      "typedef": 155
+    },
+    "memberKinds": {
+      "attribute": 5631,
+      "constant": 1935,
+      "constructor": 472,
+      "dictionary-member": 3437,
+      "iterable": 17,
+      "maplike": 14,
+      "operation": 3426,
+      "setlike": 10
+    },
+    "includes": 272,
+    "unresolvedTypeReferences": 0,
+    "externalReferences": 441,
+    "handwrittenOwners": 381,
+    "generatedOwners": 2540,
+    "declarationFiles": 2921,
+    "typedDefinitions": 2921,
+    "integratedDefinitions": 2921,
+    "typedMembers": 14942,
+    "integratedMembers": 14942
+  },
+  "paths": {
+    "root": "src/core/webapi/types",
+    "catalog": "catalog.zig",
+    "graph": "graph.zig"
+  }
+}

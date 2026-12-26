@@ -41,8 +41,18 @@
       "catalog": "src/core/webapi/generated_types.zig",
       "manifest": "src/core/webapi/generated_manifest.json",
       "statusReport": "src/core/webapi/status_report.json",
+      "structuralReport": "src/core/webapi/structural_report.json",
       "ownership": "generated",
       "sourceRoots": []
+    },
+    {
+      "id": "structural-types",
+      "role": "typed WebIDL definitions, members and dependency graph",
+      "status": "structural",
+      "catalog": "src/core/webapi/types/catalog.zig",
+      "graph": "src/core/webapi/types/graph.zig",
+      "ownership": "generated",
+      "sourceRoots": ["src/core/webapi/types/"]
     },
     {
       "id": "registration",
@@ -57,30 +67,35 @@
       "name": "Page",
       "handwrittenTypes": "Handwritten.PageTypes",
       "generatedTypes": "GeneratedPage.registerTypes()",
+      "structuralTypes": "TypesCatalog.declarations",
       "registryExport": "PageJsApis"
     },
     {
       "name": "DedicatedWorker",
       "handwrittenTypes": "Handwritten.WorkerTypes",
       "generatedTypes": "GeneratedDedicatedWorker.registerTypes()",
+      "structuralTypes": "TypesCatalog.declarations",
       "registryExport": "WorkerJsApis"
     },
     {
       "name": "SharedWorker",
       "handwrittenTypes": "Handwritten.SharedWorkerTypes",
       "generatedTypes": "GeneratedSharedWorker.registerTypes()",
+      "structuralTypes": "TypesCatalog.declarations",
       "registryExport": "SharedWorkerJsApis"
     },
     {
       "name": "ServiceWorker",
       "handwrittenTypes": "none",
       "generatedTypes": "GeneratedServiceWorker.registerTypes()",
+      "structuralTypes": "TypesCatalog.declarations",
       "registryExport": "ServiceWorkerJsApis"
     },
     {
       "name": "Worklet",
       "handwrittenTypes": "none",
       "generatedTypes": "GeneratedWorklet.registerTypes()",
+      "structuralTypes": "TypesCatalog.declarations",
       "registryExport": "WorkletJsApis"
     }
   ],
@@ -88,6 +103,8 @@
     "catalog.zig owns registration order for handwritten modules",
     "generated/page.zig and its context aggregates are the only runtime aggregates generated from WebRef",
     "generated WebRef files are co-located under modules/<spec>/generated/",
+    "types/catalog.zig contains typed structural declarations for every WebIDL definition kind",
+    "types/graph.zig is the canonical inheritance, includes and named-type dependency graph",
     "generated metadata never installs dictionaries, enums, callbacks, or mixins as globals",
     "ApiRegistry.zig may flatten and compose catalogs but must not implement Web APIs",
     "generated files must never overwrite handwritten source files"

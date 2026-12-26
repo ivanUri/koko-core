@@ -1,0 +1,15 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/css/MediaQueryList.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "MediaQueryList";
+pub const definition_id = "webref/interface/MediaQueryList";
+pub const missing_members = &.{
+    structural.Member{ .id = "MediaQueryList/attribute/matches/2900c7c2e82f73e60b0c23aa", .name = "matches", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"matches\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "boolean" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "cssom-view.idl", .source_line = 60, .structural_status = .integrated },
+    structural.Member{ .id = "MediaQueryList/attribute/media/5072922c0c7ecaa80cba59df", .name = "media", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"media\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "cssom-view.idl", .source_line = 59, .structural_status = .integrated },
+    structural.Member{ .id = "MediaQueryList/attribute/onchange/6691fb272de23bff31c272f5", .name = "onchange", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"onchange\",\"static\":false,\"special\":[],\"type\":\"EventHandler\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "EventHandler" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "cssom-view.idl", .source_line = 63, .structural_status = .integrated },
+    structural.Member{ .id = "MediaQueryList/operation/addListener/b3f849dc908c47d872552a85", .name = "addListener", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"addListener\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"EventListener?\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "cssom-view.idl", .source_line = 61, .structural_status = .integrated },
+    structural.Member{ .id = "MediaQueryList/operation/removeListener/5d9b79e8fe419c2bfdf48705", .name = "removeListener", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"removeListener\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[{\"type\":\"EventListener?\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .type = .{ .kind = .unknown, .idl = "undefined" }, .return_type = .{ .kind = .unknown, .idl = "undefined" }, .source_file = "cssom-view.idl", .source_line = 62, .structural_status = .integrated },
+};
