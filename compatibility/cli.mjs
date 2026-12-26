@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { buildWebIDLInventory } from "./webidl/inventory.mjs";
 import { compareSurfaces } from "./introspection/surface.mjs";
 import { buildReport, validateReport } from "./report/classify.mjs";
@@ -21,7 +21,7 @@ Commands:
   surface-compare --expected <json> --actual <json> --output <json>
   tasks --report <json> --output <json>
   skeleton --expected <json> --output <directory> [--actual <json>] [--report <json>]
-  zig-stubs --inventory <json> --actual <json> --output <directory> --aggregate <zig>
+  zig-stubs --inventory <json> --output <directory> --aggregate-dir <directory> [--actual <json>|--root <repository>]
   webref-descriptors --inventory <json> --manifest <json> --zig <zig> [--actual <koko-inventory.json>|--root <repository>]
   status --manifest <json> --output <json> [--actual <koko-inventory.json>|--root <repository>]
   binding-cases --interface <name> --operation <name> --output <json>
@@ -93,11 +93,23 @@ if (command === "update-upstream") {
   process.stdout.write(`${JSON.stringify(result.manifest, null, 2)}\n`);
 } else if (command === "zig-stubs") {
   const { generateZigStubs } = await import("./bindings/stubs.mjs");
+  const aggregateDir = resolve(options["aggregate-dir"] ?? "src/core/webapi/generated");
+  const actual = options.actual
+    ? await readJson(options.actual)
+    : options.root
+      ? await (await import("./inventory/koko-api-inventory.mjs")).buildKokoInventory({ root: resolve(options.root) })
+      : null;
   const result = await generateZigStubs({
     inventory: required(options, "inventory"),
-    actual: required(options, "actual"),
+    actual,
     output: required(options, "output"),
-    aggregate: required(options, "aggregate"),
+    aggregates: {
+      page: join(aggregateDir, "page.zig"),
+      dedicated_worker: join(aggregateDir, "dedicated_worker.zig"),
+      shared_worker: join(aggregateDir, "shared_worker.zig"),
+      service_worker: join(aggregateDir, "service_worker.zig"),
+      worklet: join(aggregateDir, "worklet.zig"),
+    },
   });
   process.stdout.write(`${JSON.stringify({ generated: result.generated, output: result.output, aggregate: result.aggregate }, null, 2)}\n`);
 } else if (command === "webref-descriptors") {

@@ -879,6 +879,8 @@ const ApiRegistry = @import("ApiRegistry.zig");
 pub const PageJsApis = ApiRegistry.PageJsApis;
 pub const WorkerJsApis = ApiRegistry.WorkerJsApis;
 pub const SharedWorkerJsApis = ApiRegistry.SharedWorkerJsApis;
+pub const ServiceWorkerJsApis = ApiRegistry.ServiceWorkerJsApis;
+pub const WorkletJsApis = ApiRegistry.WorkletJsApis;
 pub const JsApis = ApiRegistry.JsApis;
 
 test "production page API list excludes the WPT WebDriver helper" {

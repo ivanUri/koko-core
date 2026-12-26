@@ -103,8 +103,8 @@
       "family": "webidl-generated",
       "selectors": [
         "src/core/webapi/modules/base/KokoIdlSmoke.zig",
-        "src/core/webapi/modules/webref/",
-        "src/core/webapi/modules/webref.zig",
+        "src/core/webapi/modules/*/generated/",
+        "src/core/webapi/generated/",
         "src/core/webapi/generated_types.zig"
       ]
     },

@@ -16,7 +16,8 @@ function handwrittenActual(actual) {
     ...actual,
     interfaces: actual.interfaces.filter((item) => {
       const file = item.source?.file ?? "";
-      return !file.includes("/modules/webref/") && !file.includes("/generated_stubs/");
+      return !file.includes("/modules/webref/") && !file.includes("/generated_stubs/") &&
+        !(file.includes("/modules/") && file.includes("/generated/"));
     }),
   };
 }

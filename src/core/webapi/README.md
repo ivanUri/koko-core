@@ -8,8 +8,8 @@ src/core/webapi/                 domain implementations
     base/                        former top-level Web API modules
     dom/                         DOM implementation modules
     <domain>/                    CSS, events, network, streams, etc.
-    webref/                      WebRef source-grouped runtime stubs
-    webref.zig                   generated runtime aggregate
+    <domain>/generated/          WebRef stubs co-located with their source spec
+  generated/                     context-specific generated aggregates
   catalog.zig                    ordered catalog of handwritten JsApi types
   status.zig                     shared implementation-state vocabulary
   status_report.json             generated P0 structural/functional summary
@@ -26,9 +26,11 @@ order for Page, DedicatedWorker and SharedWorker. This keeps class IDs and
 snapshot indices stable while allowing the implementation files to remain
 organized by Web API domain.
 
-`modules/webref/` is the generated projection inside the same module tree. The aggregate is
-appended to the Page catalog and is never allowed to replace a handwritten
-binding. `generated_manifest.json` and `generated_types.zig` describe all
+Generated WebRef stubs are co-located under `modules/<spec>/generated/`, next
+to the handwritten owner for that specification. The context aggregates in
+`generated/` select the same stubs for Page, DedicatedWorker, SharedWorker,
+ServiceWorker and Worklet; they never replace a handwritten binding.
+`generated_manifest.json` and `generated_types.zig` describe all
 WebRef definitions, including declarations that are not runtime constructors;
 they are metadata inputs for future semantic bindings, not global APIs.
 Each definition and member also carries `stub`, `partial`, `implemented`,
@@ -39,5 +41,6 @@ separately from functional verification.
 The ownership contract is machine-readable in
 `compatibility/inventory/webapi-architecture.json`. New handwritten APIs must
 be added to a domain module and to `catalog.zig`; new WebRef surfaces must be
-regenerated into `modules/webref/`. `ApiRegistry.zig` should only compose
-these catalogs and preserve their order.
+regenerated into `modules/<spec>/generated/` with aggregates refreshed in
+`generated/`. `ApiRegistry.zig` should only compose these catalogs and
+preserve their order.

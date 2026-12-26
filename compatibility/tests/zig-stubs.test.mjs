@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import test from "node:test";
 import { generateZigStubs } from "../bindings/stubs.mjs";
 
-test("Zig WebIDL stubs follow WebRef source folders and merge partial definitions", async () => {
+test("Zig WebIDL stubs co-locate by WebRef source folder and merge partial definitions", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "koko-zig-stubs-"));
   try {
     const output = path.join(root, "generated_stubs");
@@ -37,19 +37,19 @@ test("Zig WebIDL stubs follow WebRef source folders and merge partial definition
     const result = await generateZigStubs({ inventory, actual: actualPath, output, aggregate });
     assert.equal(result.generated, 4);
 
-    const audio = await readFile(path.join(output, "webcodecs", "AudioData.zig"), "utf8");
-    assert.match(audio, /@import\("\.\.\/\.\.\/\.\.\/js\/js\.zig"\)/);
+    const audio = await readFile(path.join(output, "webcodecs", "generated", "AudioData.zig"), "utf8");
+    assert.match(audio, /@import\("\.\.\/\.\.\/\.\.\/\.\.\/js\/js\.zig"\)/);
     assert.match(audio, /js_name = "duration"/);
     assert.match(audio, /js_name = "close"/);
-    const webAssembly = await readFile(path.join(output, "wasm-js-api", "WebAssembly.zig"), "utf8");
+    const webAssembly = await readFile(path.join(output, "wasm-js-api", "generated", "WebAssembly.zig"), "utf8");
     assert.match(webAssembly, /pub const skip_global = true/);
     assert.deepEqual((await readdir(output)).sort(), ["console", "handwritten.zig", "streams", "wasm-js-api", "webcodecs"]);
     assert.equal(await readFile(path.join(output, "handwritten.zig"), "utf8"), "const handwritten = true;\n");
     await assert.rejects(readFile(path.join(output, "old", "OldStub.zig")));
 
     const aggregateSource = await readFile(aggregate, "utf8");
-    assert.match(aggregateSource, /generated_stubs\/webcodecs\/AudioData\.zig/);
-    assert.match(aggregateSource, /generated_stubs\/streams\/ReadableStream\.zig/);
+    assert.match(aggregateSource, /generated_stubs\/webcodecs\/generated\/AudioData\.zig/);
+    assert.match(aggregateSource, /generated_stubs\/streams\/generated\/ReadableStream\.zig/);
     assert.doesNotMatch(aggregateSource, /generated_stubs\/old\/OldStub\.zig/);
   } finally {
     await rm(root, { recursive: true, force: true });

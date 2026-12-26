@@ -57,8 +57,8 @@ node compatibility/cli.mjs baseline \
 node compatibility/cli.mjs zig-stubs \
   --inventory /tmp/koko-webref.json \
   --actual /tmp/koko-api.json \
-  --output src/core/webapi/modules/webref \
-  --aggregate src/core/webapi/modules/webref.zig
+  --output src/core/webapi/modules \
+  --aggregate-dir src/core/webapi/generated
 ```
 
 The complete WebRef declaration model is generated separately from the
@@ -89,8 +89,9 @@ the source for future WebIDL conversion and semantic binding tiers.
 
 Runtime ownership is one physical module tree with two explicit ownership
 markers. `src/core/webapi/catalog.zig` owns the ordered handwritten
-registration groups; `src/core/webapi/modules/webref.zig` owns the WebRef
-runtime stubs; `src/core/bindings/ApiRegistry.zig` only composes them and
+registration groups; `src/core/webapi/modules/<spec>/generated/` owns the
+co-located WebRef runtime stubs and `src/core/webapi/generated/` owns their
+context aggregates; `src/core/bindings/ApiRegistry.zig` only composes them and
 preserves class-ID order. The complete contract is documented in
 [`src/core/webapi/README.md`](../src/core/webapi/README.md) and checked by
 `compatibility/tests/webapi-architecture.test.mjs`.

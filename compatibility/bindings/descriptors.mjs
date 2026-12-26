@@ -59,7 +59,8 @@ function actualInterfaces(actual) {
   const interfaces = !actual ? [] : Array.isArray(actual) ? actual : Array.isArray(actual.interfaces) ? actual.interfaces : [];
   return interfaces.filter((item) => {
     const file = item.source?.file ?? "";
-    return !file.includes("/modules/webref/") && !file.includes("/generated_stubs/");
+    return !file.includes("/modules/webref/") && !file.includes("/generated_stubs/") &&
+      !(file.includes("/modules/") && file.includes("/generated/"));
   });
 }
 

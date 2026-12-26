@@ -10,8 +10,8 @@
       "ownership": "handwritten",
       "sourceRoots": ["src/core/webapi/modules/"],
       "excludedSources": [
-        "src/core/webapi/modules/webref/",
-        "src/core/webapi/modules/webref.zig",
+        "src/core/webapi/modules/*/generated/",
+        "src/core/webapi/generated/",
         "src/core/webapi/modules/assets/",
         "src/core/webapi/generated_manifest.json",
         "src/core/webapi/generated_types.zig",
@@ -22,11 +22,18 @@
     },
     {
       "id": "generated-runtime",
-      "role": "WebRef-shaped runtime stubs",
+      "role": "context-specific WebRef-shaped runtime stubs",
       "status": "stub",
-      "catalog": "src/core/webapi/modules/webref.zig",
+      "catalog": "src/core/webapi/generated/page.zig",
       "ownership": "generated",
-      "sourceRoots": ["src/core/webapi/modules/webref/"]
+      "sourceRoots": ["src/core/webapi/modules/*/generated/"],
+      "aggregates": [
+        "src/core/webapi/generated/page.zig",
+        "src/core/webapi/generated/dedicated_worker.zig",
+        "src/core/webapi/generated/shared_worker.zig",
+        "src/core/webapi/generated/service_worker.zig",
+        "src/core/webapi/generated/worklet.zig"
+      ]
     },
     {
       "id": "generated-metadata",
@@ -49,25 +56,38 @@
     {
       "name": "Page",
       "handwrittenTypes": "Handwritten.PageTypes",
-      "generatedTypes": "GeneratedStubs.registerTypes()",
+      "generatedTypes": "GeneratedPage.registerTypes()",
       "registryExport": "PageJsApis"
     },
     {
       "name": "DedicatedWorker",
       "handwrittenTypes": "Handwritten.WorkerTypes",
-      "generatedTypes": "none",
+      "generatedTypes": "GeneratedDedicatedWorker.registerTypes()",
       "registryExport": "WorkerJsApis"
     },
     {
       "name": "SharedWorker",
       "handwrittenTypes": "Handwritten.SharedWorkerTypes",
-      "generatedTypes": "none",
+      "generatedTypes": "GeneratedSharedWorker.registerTypes()",
       "registryExport": "SharedWorkerJsApis"
+    },
+    {
+      "name": "ServiceWorker",
+      "handwrittenTypes": "none",
+      "generatedTypes": "GeneratedServiceWorker.registerTypes()",
+      "registryExport": "ServiceWorkerJsApis"
+    },
+    {
+      "name": "Worklet",
+      "handwrittenTypes": "none",
+      "generatedTypes": "GeneratedWorklet.registerTypes()",
+      "registryExport": "WorkletJsApis"
     }
   ],
   "invariants": [
     "catalog.zig owns registration order for handwritten modules",
-    "modules/webref.zig is the only runtime aggregate generated from WebRef",
+    "generated/page.zig and its context aggregates are the only runtime aggregates generated from WebRef",
+    "generated WebRef files are co-located under modules/<spec>/generated/",
     "generated metadata never installs dictionaries, enums, callbacks, or mixins as globals",
     "ApiRegistry.zig may flatten and compose catalogs but must not implement Web APIs",
     "generated files must never overwrite handwritten source files"

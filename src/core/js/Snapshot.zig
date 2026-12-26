@@ -211,6 +211,20 @@ pub fn create() !Snapshot {
     };
 }
 
+fn isExposedToContext(comptime JsApi: type, comptime GlobalScopeApi: type) bool {
+    if (!@hasDecl(JsApi.Meta, "exposure_contexts")) return true;
+    const global_name = GlobalScopeApi.Meta.name;
+    inline for (JsApi.Meta.exposure_contexts) |exposure| {
+        if (std.mem.eql(u8, exposure, "*") or
+            (std.mem.eql(u8, global_name, "Window") and std.mem.eql(u8, exposure, "Window")) or
+            (std.mem.eql(u8, global_name, "DedicatedWorkerGlobalScope") and
+                (std.mem.eql(u8, exposure, "DedicatedWorker") or std.mem.eql(u8, exposure, "Worker"))) or
+            (std.mem.eql(u8, global_name, "SharedWorkerGlobalScope") and
+                (std.mem.eql(u8, exposure, "SharedWorker") or std.mem.eql(u8, exposure, "Worker")))) return true;
+    }
+    return false;
+}
+
 fn createSnapshotContext(
     comptime ContextApis: []const type,
     comptime GlobalScopeApi: type,
@@ -265,6 +279,7 @@ fn createSnapshotContext(
 
     // Attach constructors for this context's APIs to the global
     inline for (ContextApis) |JsApi| {
+        if (comptime !isExposedToContext(JsApi, GlobalScopeApi)) continue;
         if (@hasDecl(JsApi.Meta, "skip_global") and JsApi.Meta.skip_global == true) continue;
         const template_index = comptime bridge.JsApiLookup.getId(JsApi);
         const func = v8.v8__FunctionTemplate__GetFunction(templates[template_index], context);

@@ -35,7 +35,8 @@ function actualMember(actual, member) {
 
 function isGeneratedStub(value) {
   const file = value?.source?.file ?? "";
-  return file.includes("/generated_stubs/") || file.includes("/modules/webref/");
+  return file.includes("/generated_stubs/") || file.includes("/modules/webref/") ||
+    (file.includes("/modules/") && file.includes("/generated/"));
 }
 
 function memberPresent(actual,member) {

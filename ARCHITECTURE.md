@@ -645,8 +645,9 @@ include this target. Direct source-build equivalents:
 
 The P0 structural surface is now represented by the pinned WebRef descriptor
 in `src/core/webapi/generated_manifest.json`. `catalog.zig` remains the only
-ordered handwritten runtime catalog; `modules/webref.zig` is the generated
-fallback projection in the same physical module tree. The descriptor retains
+ordered handwritten runtime catalog; generated WebRef stubs are co-located
+under `modules/<spec>/generated/`, with context aggregates under
+`src/core/webapi/generated/`. The descriptor retains
 all definitions and members, including dictionaries, enums, typedefs,
 callbacks, mixins, partial declarations, overload signatures, exposure
 contexts, source locations and dependencies. `status.zig` defines the shared

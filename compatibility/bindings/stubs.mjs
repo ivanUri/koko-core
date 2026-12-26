@@ -3,6 +3,7 @@ import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { readJson } from "../lib/io.mjs";
 
 const GENERATED_MARKER = "// Koko generated Web API stub; status: STUB; do not hand-edit.\n";
+const GENERATED_PREFIX = "// Koko generated Web API stub; status: STUB; do not hand-edit.";
 const ZIG_KEYWORDS = new Set("addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern fn for if inline noalias noinline nosuspend opaque or orelse packed pub resume return linksection struct suspend switch test threadlocal try union unreachable usingnamespace var volatile while".split(" "));
 
 // V8 installs this namespace while creating a context. Keep the WebRef
@@ -23,6 +24,21 @@ function sourceFolder(definition) {
   const sourceFile = definition.source?.file ?? "other.idl";
   const sourceName = basename(sourceFile).replace(/\.[^.]+$/, "");
   return fileSlug(sourceName.toLowerCase());
+}
+
+function exposureContexts(definition) {
+  return Array.isArray(definition.exposure?.contexts) ? definition.exposure.contexts : [];
+}
+
+function contextMatches(definition, context) {
+  const contexts = exposureContexts(definition);
+  if (contexts.length === 0 || contexts.includes("*")) return true;
+  if (context === "page") return contexts.includes("Window");
+  if (context === "dedicated_worker") return contexts.includes("DedicatedWorker") || contexts.includes("Worker");
+  if (context === "shared_worker") return contexts.includes("SharedWorker") || contexts.includes("Worker");
+  if (context === "service_worker") return contexts.includes("ServiceWorker") || contexts.includes("Worker");
+  if (context === "worklet") return contexts.some((item) => item.endsWith("Worklet") || item === "Worklet");
+  return contexts.includes(context);
 }
 
 function mergeDefinitions(definitions) {
@@ -143,6 +159,8 @@ function renderStub(definition, relativePrefix) {
     "    pub const bridge = js.Bridge(Stub);",
     "    pub const Meta = struct {",
     `        pub const name = ${JSON.stringify(definition.name)};`,
+    `        pub const exposure_contexts = &.{ ${exposureContexts(definition).map((context) => JSON.stringify(context)).join(", ")} };`,
+    `        pub const secure_context = ${Boolean(definition.exposure?.secureContext)};`,
     "        pub const prototype_chain = bridge.prototypeChain();",
     "        pub var class_id: bridge.ClassId = undefined;",
     "        pub const enumerable = false;",
@@ -173,11 +191,13 @@ function renderStub(definition, relativePrefix) {
 
 async function existingInterfaceNames(actualPath) {
   if (!actualPath) return new Set();
-  const actual = await readJson(actualPath);
+  const actual = typeof actualPath === "string" ? await readJson(actualPath) : actualPath;
   return new Set((actual.interfaces ?? [])
     .filter((item) => {
       const file = item.source?.file ?? "";
-      return !file.includes("generated_stubs") && !file.includes("/modules/webref/");
+      const generated = file.includes("generated_stubs") || file.includes("/modules/webref/") ||
+        (file.includes("/modules/") && file.includes("/generated/"));
+      return !generated;
     })
     .map((item) => item.name));
 }
@@ -185,7 +205,7 @@ async function existingInterfaceNames(actualPath) {
 async function writeGenerated(file, source) {
   try {
     const existing = await readFile(file, "utf8");
-    if (!existing.startsWith(GENERATED_MARKER)) throw new Error(`Refusing to overwrite handwritten file: ${file}`);
+    if (!existing.startsWith(GENERATED_PREFIX)) throw new Error(`Refusing to overwrite handwritten file: ${file}`);
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
@@ -214,11 +234,11 @@ async function removeStaleGenerated(directory, keep) {
     }
     if (!entry.isFile() || !entry.name.endsWith(".zig") || keep.has(file)) continue;
     const source = await readFile(file, "utf8");
-    if (source.startsWith(GENERATED_MARKER)) await unlink(file);
+    if (source.startsWith(GENERATED_PREFIX)) await unlink(file);
   }
 }
 
-export async function generateZigStubs({ inventory, actual = null, output, aggregate }) {
+export async function generateZigStubs({ inventory, actual = null, output, aggregate = null, aggregates = null }) {
   const expected = typeof inventory === "string" ? await readJson(inventory) : inventory;
   const actualNames = await existingInterfaceNames(actual);
   const definitions = mergeDefinitions(expected.definitions.filter((definition) =>
@@ -229,28 +249,30 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
   await mkdir(destination, { recursive: true });
   const imports = [];
   for (const definition of definitions.sort((a, b) => a.id.localeCompare(b.id))) {
-    const fileName = `${sourceFolder(definition)}/${fileSlug(definition.name)}.zig`;
+    const fileName = `${sourceFolder(definition)}/generated/${fileSlug(definition.name)}.zig`;
     const file = join(destination, fileName);
     const relativePrefix = "../".repeat(fileName.split("/").length + 1);
     await writeGenerated(file, renderStub(definition, relativePrefix));
     imports.push({ definition, fileName });
   }
   await removeStaleGenerated(destination, new Set(imports.map((item) => join(destination, item.fileName))));
-  if (aggregate) {
-    const aggregatePath = resolve(aggregate);
+  const aggregatePaths = aggregates ?? (aggregate ? { page: aggregate } : {});
+  for (const [context, aggregateFile] of Object.entries(aggregatePaths)) {
+    const aggregatePath = resolve(aggregateFile);
+    const selected = context === "page" ? imports : imports.filter((item) => contextMatches(item.definition, context));
     const lines = [
       GENERATED_MARKER,
       "// Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.",
-      `// Scope: ${definitions.length} applicable interface-like definitions; WebRef inventory has ${expected.definitions.length} total definitions.`,
-      "// Files are grouped by their source IDL filename; this is a runtime surface stub, not semantic WebIDL implementation.",
+      `// Scope: ${selected.length} generated definitions for ${context}; WebRef inventory has ${expected.definitions.length} total definitions.`,
+      "// Files are co-located under their WebRef specification owner folder.",
       "",
     ];
-    for (const item of imports) {
-      let importPath = relative(dirname(aggregatePath), join(destination, item.fileName)).split(sep).join("/");
+    for (const item of selected) {
+      const importPath = relative(dirname(aggregatePath), join(destination, item.fileName)).split(sep).join("/");
       lines.push(`const ${fileSlug(item.definition.name)} = @import(\"${importPath}\");`);
     }
     lines.push("", "pub fn registerTypes() []const type {", "    return &.{");
-    for (const item of imports) lines.push(`        ${fileSlug(item.definition.name)},`);
+    for (const item of selected) lines.push(`        ${fileSlug(item.definition.name)},`);
     lines.push("    };", "}", "");
     await writeGenerated(aggregatePath, lines.join("\n"));
   }

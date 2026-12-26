@@ -5,7 +5,7 @@ import test from "node:test";
 
 const architecture = JSON.parse(await readFile("compatibility/inventory/webapi-architecture.json", "utf8"));
 const handwritten = await readFile("src/core/webapi/catalog.zig", "utf8");
-const generated = await readFile("src/core/webapi/modules/webref.zig", "utf8");
+const generated = await readFile("src/core/webapi/generated/page.zig", "utf8");
 const registry = await readFile("src/core/bindings/ApiRegistry.zig", "utf8");
 
 test("Web API ownership has one handwritten catalog and one generated projection", async () => {
@@ -25,8 +25,12 @@ test("Web API ownership has one handwritten catalog and one generated projection
   assert.doesNotMatch(handwritten, /status: STUB/);
   assert.match(generated, /status: STUB/);
   assert.match(registry, /const Handwritten = @import\("\.\.\/webapi\/catalog\.zig"\)/);
-  assert.match(registry, /const GeneratedStubs = @import\("\.\.\/webapi\/modules\/webref\.zig"\)/);
+  assert.match(registry, /const GeneratedPage = @import\("\.\.\/webapi\/generated\/page\.zig"\)/);
   assert.match(registry, /PageJsApis = flattenTypes\(Handwritten\.PageTypes\) \+\+/);
+  assert.doesNotMatch(registry, /modules\/webref/);
+  for (const aggregate of architecture.layers.find((layer) => layer.id === "generated-runtime").aggregates) {
+    await access(aggregate);
+  }
 });
 
 test("handwritten catalogs do not duplicate a module import within a context", () => {
