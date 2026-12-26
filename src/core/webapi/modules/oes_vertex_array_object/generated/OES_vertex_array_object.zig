@@ -47,7 +47,7 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const VERTEX_ARRAY_BINDING_OES = bridge.property(null, .{ .template = true });
+    pub const VERTEX_ARRAY_BINDING_OES = bridge.property(0x85B5, .{ .template = true });
     pub const member_1 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "bindVertexArrayOES" });
     pub const member_2 = bridge.function(Stub.returnUndefined, .{ .length = 0, .js_name = "createVertexArrayOES" });
     pub const member_3 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "deleteVertexArrayOES" });

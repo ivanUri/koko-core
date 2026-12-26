@@ -1,0 +1,5484 @@
+{
+ "ElementInternals.ariaAtomic": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaAutoComplete": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaBrailleLabel": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaBrailleRoleDescription": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaBusy": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaChecked": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaColCount": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaColIndex": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaColIndexText": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaColSpan": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaCurrent": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaDescription": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaDisabled": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaExpanded": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaHasPopup": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaHidden": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaInvalid": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaKeyShortcuts": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaLabel": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaLevel": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaLive": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaModal": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaMultiLine": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaMultiSelectable": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaOrientation": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaPlaceholder": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaPosInSet": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaPressed": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaReadOnly": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRelevant": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRequired": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRoleDescription": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRowCount": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRowIndex": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRowIndexText": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaRowSpan": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaSelected": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaSetSize": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaSort": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaValueMax": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaValueMin": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaValueNow": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.ariaValueText": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "ElementInternals.role": {
+  "kind": "AriaString",
+  "file": "src/core/webapi/modules/element/ElementInternals.zig",
+  "status": "unverified"
+ },
+ "HTMLAreaElement.hreflang": {
+  "kind": "String",
+  "content": "hreflang",
+  "file": "src/core/webapi/modules/element/html/Area.zig",
+  "status": "unverified"
+ },
+ "HTMLAreaElement.ping": {
+  "kind": "String",
+  "content": "ping",
+  "file": "src/core/webapi/modules/element/html/Area.zig",
+  "status": "unverified"
+ },
+ "HTMLAreaElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/Area.zig",
+  "status": "unverified"
+ },
+ "HTMLBaseElement.target": {
+  "kind": "String",
+  "content": "target",
+  "file": "src/core/webapi/modules/element/html/Base.zig",
+  "status": "unverified"
+ },
+ "HTMLBodyElement.aLink": {
+  "kind": "LegacyNullString",
+  "content": "alink",
+  "file": "src/core/webapi/modules/element/html/Body.zig",
+  "status": "unverified"
+ },
+ "HTMLBodyElement.background": {
+  "kind": "String",
+  "content": "background",
+  "file": "src/core/webapi/modules/element/html/Body.zig",
+  "status": "unverified"
+ },
+ "HTMLBodyElement.bgColor": {
+  "kind": "LegacyNullString",
+  "content": "bgcolor",
+  "file": "src/core/webapi/modules/element/html/Body.zig",
+  "status": "unverified"
+ },
+ "HTMLBodyElement.link": {
+  "kind": "LegacyNullString",
+  "content": "link",
+  "file": "src/core/webapi/modules/element/html/Body.zig",
+  "status": "unverified"
+ },
+ "HTMLBodyElement.text": {
+  "kind": "LegacyNullString",
+  "content": "text",
+  "file": "src/core/webapi/modules/element/html/Body.zig",
+  "status": "unverified"
+ },
+ "HTMLBodyElement.vLink": {
+  "kind": "LegacyNullString",
+  "content": "vlink",
+  "file": "src/core/webapi/modules/element/html/Body.zig",
+  "status": "unverified"
+ },
+ "HTMLBRElement.clear": {
+  "kind": "String",
+  "content": "clear",
+  "file": "src/core/webapi/modules/element/html/BR.zig",
+  "status": "unverified"
+ },
+ "HTMLDirectoryElement.compact": {
+  "kind": "Boolean",
+  "content": "compact",
+  "file": "src/core/webapi/modules/element/html/Directory.zig",
+  "status": "unverified"
+ },
+ "HTMLDivElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/Div.zig",
+  "status": "unverified"
+ },
+ "HTMLDListElement.compact": {
+  "kind": "Boolean",
+  "content": "compact",
+  "file": "src/core/webapi/modules/element/html/DList.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.height": {
+  "kind": "String",
+  "content": "height",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.hspace": {
+  "kind": "NonNegativeInteger",
+  "content": "hspace",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.src": {
+  "kind": "Url",
+  "content": "src",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.vspace": {
+  "kind": "NonNegativeInteger",
+  "content": "vspace",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLEmbedElement.width": {
+  "kind": "String",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/Embed.zig",
+  "status": "unverified"
+ },
+ "HTMLFontElement.color": {
+  "kind": "LegacyNullString",
+  "content": "color",
+  "file": "src/core/webapi/modules/element/html/Font.zig",
+  "status": "unverified"
+ },
+ "HTMLFontElement.face": {
+  "kind": "String",
+  "content": "face",
+  "file": "src/core/webapi/modules/element/html/Font.zig",
+  "status": "unverified"
+ },
+ "HTMLFontElement.size": {
+  "kind": "String",
+  "content": "size",
+  "file": "src/core/webapi/modules/element/html/Font.zig",
+  "status": "unverified"
+ },
+ "HTMLFrameSetElement.cols": {
+  "kind": "String",
+  "content": "cols",
+  "file": "src/core/webapi/modules/element/html/FrameSet.zig",
+  "status": "unverified"
+ },
+ "HTMLFrameSetElement.rows": {
+  "kind": "String",
+  "content": "rows",
+  "file": "src/core/webapi/modules/element/html/FrameSet.zig",
+  "status": "unverified"
+ },
+ "HTMLHeadingElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/Heading.zig",
+  "status": "unverified"
+ },
+ "HTMLHRElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/HR.zig",
+  "status": "unverified"
+ },
+ "HTMLHRElement.color": {
+  "kind": "String",
+  "content": "color",
+  "file": "src/core/webapi/modules/element/html/HR.zig",
+  "status": "unverified"
+ },
+ "HTMLHRElement.noShade": {
+  "kind": "Boolean",
+  "content": "noshade",
+  "file": "src/core/webapi/modules/element/html/HR.zig",
+  "status": "unverified"
+ },
+ "HTMLHRElement.size": {
+  "kind": "String",
+  "content": "size",
+  "file": "src/core/webapi/modules/element/html/HR.zig",
+  "status": "unverified"
+ },
+ "HTMLHRElement.width": {
+  "kind": "String",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/HR.zig",
+  "status": "unverified"
+ },
+ "HTMLHtmlElement.version": {
+  "kind": "String",
+  "content": "version",
+  "file": "src/core/webapi/modules/element/html/Html.zig",
+  "status": "unverified"
+ },
+ "HTMLLegendElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/Legend.zig",
+  "status": "unverified"
+ },
+ "HTMLLIElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/LI.zig",
+  "status": "unverified"
+ },
+ "HTMLMapElement.name": {
+  "kind": "String",
+  "content": "name",
+  "file": "src/core/webapi/modules/element/html/Map.zig",
+  "status": "unverified"
+ },
+ "HTMLMetaElement.scheme": {
+  "kind": "String",
+  "content": "scheme",
+  "file": "src/core/webapi/modules/element/html/Meta.zig",
+  "status": "unverified"
+ },
+ "HTMLModElement.cite": {
+  "kind": "Url",
+  "content": "cite",
+  "file": "src/core/webapi/modules/element/html/Mod.zig",
+  "status": "unverified"
+ },
+ "HTMLModElement.dateTime": {
+  "kind": "String",
+  "content": "datetime",
+  "file": "src/core/webapi/modules/element/html/Mod.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.archive": {
+  "kind": "String",
+  "content": "archive",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.border": {
+  "kind": "LegacyNullString",
+  "content": "border",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.code": {
+  "kind": "String",
+  "content": "code",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.codeBase": {
+  "kind": "Url",
+  "content": "codebase",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.codeType": {
+  "kind": "String",
+  "content": "codetype",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.data": {
+  "kind": "Url",
+  "content": "data",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.declare": {
+  "kind": "Boolean",
+  "content": "declare",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.height": {
+  "kind": "String",
+  "content": "height",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.hspace": {
+  "kind": "NonNegativeInteger",
+  "content": "hspace",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.standby": {
+  "kind": "String",
+  "content": "standby",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.useMap": {
+  "kind": "String",
+  "content": "usemap",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.vspace": {
+  "kind": "NonNegativeInteger",
+  "content": "vspace",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLObjectElement.width": {
+  "kind": "String",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/Object.zig",
+  "status": "unverified"
+ },
+ "HTMLOListElement.compact": {
+  "kind": "Boolean",
+  "content": "compact",
+  "file": "src/core/webapi/modules/element/html/OL.zig",
+  "status": "unverified"
+ },
+ "HTMLOutputElement.name": {
+  "kind": "String",
+  "content": "name",
+  "file": "src/core/webapi/modules/element/html/Output.zig",
+  "status": "unverified"
+ },
+ "HTMLParagraphElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/Paragraph.zig",
+  "status": "unverified"
+ },
+ "HTMLParamElement.name": {
+  "kind": "String",
+  "content": "name",
+  "file": "src/core/webapi/modules/element/html/Param.zig",
+  "status": "unverified"
+ },
+ "HTMLParamElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/Param.zig",
+  "status": "unverified"
+ },
+ "HTMLParamElement.value": {
+  "kind": "String",
+  "content": "value",
+  "file": "src/core/webapi/modules/element/html/Param.zig",
+  "status": "unverified"
+ },
+ "HTMLParamElement.valueType": {
+  "kind": "String",
+  "content": "valuetype",
+  "file": "src/core/webapi/modules/element/html/Param.zig",
+  "status": "unverified"
+ },
+ "HTMLPreElement.width": {
+  "kind": "Long",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/Pre.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.height": {
+  "kind": "NonNegativeInteger",
+  "content": "height",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.media": {
+  "kind": "String",
+  "content": "media",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.sizes": {
+  "kind": "String",
+  "content": "sizes",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.src": {
+  "kind": "Url",
+  "content": "src",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.srcset": {
+  "kind": "String",
+  "content": "srcset",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLSourceElement.width": {
+  "kind": "NonNegativeInteger",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/Source.zig",
+  "status": "unverified"
+ },
+ "HTMLTableCaptionElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/TableCaption.zig",
+  "status": "unverified"
+ },
+ "HTMLTableCellElement.bgColor": {
+  "kind": "LegacyNullString",
+  "content": "bgcolor",
+  "file": "src/core/webapi/modules/element/html/TableCell.zig",
+  "status": "unverified"
+ },
+ "HTMLTableColElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/TableCol.zig",
+  "status": "unverified"
+ },
+ "HTMLTableColElement.ch": {
+  "kind": "String",
+  "content": "char",
+  "file": "src/core/webapi/modules/element/html/TableCol.zig",
+  "status": "unverified"
+ },
+ "HTMLTableColElement.chOff": {
+  "kind": "String",
+  "content": "charoff",
+  "file": "src/core/webapi/modules/element/html/TableCol.zig",
+  "status": "unverified"
+ },
+ "HTMLTableColElement.vAlign": {
+  "kind": "String",
+  "content": "valign",
+  "file": "src/core/webapi/modules/element/html/TableCol.zig",
+  "status": "unverified"
+ },
+ "HTMLTableColElement.width": {
+  "kind": "String",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/TableCol.zig",
+  "status": "unverified"
+ },
+ "HTMLTableElement.bgColor": {
+  "kind": "LegacyNullString",
+  "content": "bgcolor",
+  "file": "src/core/webapi/modules/element/html/Table.zig",
+  "status": "unverified"
+ },
+ "HTMLTableElement.cellPadding": {
+  "kind": "LegacyNullString",
+  "content": "cellpadding",
+  "file": "src/core/webapi/modules/element/html/Table.zig",
+  "status": "unverified"
+ },
+ "HTMLTableElement.cellSpacing": {
+  "kind": "LegacyNullString",
+  "content": "cellspacing",
+  "file": "src/core/webapi/modules/element/html/Table.zig",
+  "status": "unverified"
+ },
+ "HTMLTableRowElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/TableRow.zig",
+  "status": "unverified"
+ },
+ "HTMLTableRowElement.bgColor": {
+  "kind": "LegacyNullString",
+  "content": "bgcolor",
+  "file": "src/core/webapi/modules/element/html/TableRow.zig",
+  "status": "unverified"
+ },
+ "HTMLTableRowElement.ch": {
+  "kind": "String",
+  "content": "char",
+  "file": "src/core/webapi/modules/element/html/TableRow.zig",
+  "status": "unverified"
+ },
+ "HTMLTableRowElement.chOff": {
+  "kind": "String",
+  "content": "charoff",
+  "file": "src/core/webapi/modules/element/html/TableRow.zig",
+  "status": "unverified"
+ },
+ "HTMLTableRowElement.vAlign": {
+  "kind": "String",
+  "content": "valign",
+  "file": "src/core/webapi/modules/element/html/TableRow.zig",
+  "status": "unverified"
+ },
+ "HTMLTableSectionElement.align": {
+  "kind": "String",
+  "content": "align",
+  "file": "src/core/webapi/modules/element/html/TableSection.zig",
+  "status": "unverified"
+ },
+ "HTMLTableSectionElement.ch": {
+  "kind": "String",
+  "content": "char",
+  "file": "src/core/webapi/modules/element/html/TableSection.zig",
+  "status": "unverified"
+ },
+ "HTMLTableSectionElement.chOff": {
+  "kind": "String",
+  "content": "charoff",
+  "file": "src/core/webapi/modules/element/html/TableSection.zig",
+  "status": "unverified"
+ },
+ "HTMLTableSectionElement.vAlign": {
+  "kind": "String",
+  "content": "valign",
+  "file": "src/core/webapi/modules/element/html/TableSection.zig",
+  "status": "unverified"
+ },
+ "HTMLTemplateElement.htmlFor": {
+  "kind": "String",
+  "content": "for",
+  "file": "src/core/webapi/modules/element/html/Template.zig",
+  "status": "unverified"
+ },
+ "HTMLTemplateElement.shadowRootClonable": {
+  "kind": "Boolean",
+  "content": "shadowrootclonable",
+  "file": "src/core/webapi/modules/element/html/Template.zig",
+  "status": "unverified"
+ },
+ "HTMLTemplateElement.shadowRootDelegatesFocus": {
+  "kind": "Boolean",
+  "content": "shadowrootdelegatesfocus",
+  "file": "src/core/webapi/modules/element/html/Template.zig",
+  "status": "unverified"
+ },
+ "HTMLTemplateElement.shadowRootSerializable": {
+  "kind": "Boolean",
+  "content": "shadowrootserializable",
+  "file": "src/core/webapi/modules/element/html/Template.zig",
+  "status": "unverified"
+ },
+ "HTMLTrackElement.default": {
+  "kind": "Boolean",
+  "content": "default",
+  "file": "src/core/webapi/modules/element/html/Track.zig",
+  "status": "unverified"
+ },
+ "HTMLTrackElement.label": {
+  "kind": "String",
+  "content": "label",
+  "file": "src/core/webapi/modules/element/html/Track.zig",
+  "status": "unverified"
+ },
+ "HTMLTrackElement.src": {
+  "kind": "Url",
+  "content": "src",
+  "file": "src/core/webapi/modules/element/html/Track.zig",
+  "status": "unverified"
+ },
+ "HTMLTrackElement.srclang": {
+  "kind": "String",
+  "content": "srclang",
+  "file": "src/core/webapi/modules/element/html/Track.zig",
+  "status": "unverified"
+ },
+ "HTMLUListElement.compact": {
+  "kind": "Boolean",
+  "content": "compact",
+  "file": "src/core/webapi/modules/element/html/UL.zig",
+  "status": "unverified"
+ },
+ "HTMLUListElement.type": {
+  "kind": "String",
+  "content": "type",
+  "file": "src/core/webapi/modules/element/html/UL.zig",
+  "status": "unverified"
+ },
+ "HTMLVideoElement.height": {
+  "kind": "NonNegativeInteger",
+  "content": "height",
+  "file": "src/core/webapi/modules/element/html/Video.zig",
+  "status": "unverified"
+ },
+ "HTMLVideoElement.playsInline": {
+  "kind": "Boolean",
+  "content": "playsinline",
+  "file": "src/core/webapi/modules/element/html/Video.zig",
+  "status": "unverified"
+ },
+ "HTMLVideoElement.width": {
+  "kind": "NonNegativeInteger",
+  "content": "width",
+  "file": "src/core/webapi/modules/element/html/Video.zig",
+  "status": "unverified"
+ },
+ "PerformanceNavigation.TYPE_BACK_FORWARD": {
+  "kind": "constant",
+  "value": 2,
+  "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
+  "status": "unverified"
+ },
+ "PerformanceNavigation.TYPE_NAVIGATE": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
+  "status": "unverified"
+ },
+ "PerformanceNavigation.TYPE_RELOAD": {
+  "kind": "constant",
+  "value": 1,
+  "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
+  "status": "unverified"
+ },
+ "PerformanceNavigation.TYPE_RESERVED": {
+  "kind": "constant",
+  "value": 255,
+  "file": "src/core/webapi/modules/performance-timeline/Performance.zig",
+  "status": "unverified"
+ },
+ "SVGElement.autofocus": {
+  "kind": "Boolean",
+  "content": "autofocus",
+  "file": "src/core/webapi/modules/element/Svg.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT1_WEBGL": {
+  "kind": "constant",
+  "value": 36065,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT10_WEBGL": {
+  "kind": "constant",
+  "value": 36074,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT11_WEBGL": {
+  "kind": "constant",
+  "value": 36075,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT12_WEBGL": {
+  "kind": "constant",
+  "value": 36076,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT13_WEBGL": {
+  "kind": "constant",
+  "value": 36077,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT14_WEBGL": {
+  "kind": "constant",
+  "value": 36078,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT15_WEBGL": {
+  "kind": "constant",
+  "value": 36079,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT2_WEBGL": {
+  "kind": "constant",
+  "value": 36066,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT3_WEBGL": {
+  "kind": "constant",
+  "value": 36067,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT4_WEBGL": {
+  "kind": "constant",
+  "value": 36068,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT5_WEBGL": {
+  "kind": "constant",
+  "value": 36069,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT6_WEBGL": {
+  "kind": "constant",
+  "value": 36070,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT7_WEBGL": {
+  "kind": "constant",
+  "value": 36071,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT8_WEBGL": {
+  "kind": "constant",
+  "value": 36072,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.COLOR_ATTACHMENT9_WEBGL": {
+  "kind": "constant",
+  "value": 36073,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER10_WEBGL": {
+  "kind": "constant",
+  "value": 34863,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER11_WEBGL": {
+  "kind": "constant",
+  "value": 34864,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER12_WEBGL": {
+  "kind": "constant",
+  "value": 34865,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER13_WEBGL": {
+  "kind": "constant",
+  "value": 34866,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER14_WEBGL": {
+  "kind": "constant",
+  "value": 34867,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER15_WEBGL": {
+  "kind": "constant",
+  "value": 34868,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER2_WEBGL": {
+  "kind": "constant",
+  "value": 34855,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER3_WEBGL": {
+  "kind": "constant",
+  "value": 34856,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER4_WEBGL": {
+  "kind": "constant",
+  "value": 34857,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER5_WEBGL": {
+  "kind": "constant",
+  "value": 34858,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER6_WEBGL": {
+  "kind": "constant",
+  "value": 34859,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER7_WEBGL": {
+  "kind": "constant",
+  "value": 34860,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER8_WEBGL": {
+  "kind": "constant",
+  "value": 34861,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.DRAW_BUFFER9_WEBGL": {
+  "kind": "constant",
+  "value": 34862,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WEBGL_draw_buffers.MAX_COLOR_ATTACHMENTS_WEBGL": {
+  "kind": "constant",
+  "value": 36063,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ACTIVE_ATTRIBUTES": {
+  "kind": "constant",
+  "value": 35721,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ACTIVE_TEXTURE": {
+  "kind": "constant",
+  "value": 34016,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ACTIVE_UNIFORM_BLOCKS": {
+  "kind": "constant",
+  "value": 35382,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ACTIVE_UNIFORMS": {
+  "kind": "constant",
+  "value": 35718,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ALPHA": {
+  "kind": "constant",
+  "value": 6406,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ALPHA_BITS": {
+  "kind": "constant",
+  "value": 3413,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ALREADY_SIGNALED": {
+  "kind": "constant",
+  "value": 37146,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ALWAYS": {
+  "kind": "constant",
+  "value": 519,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ANY_SAMPLES_PASSED": {
+  "kind": "constant",
+  "value": 35887,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ANY_SAMPLES_PASSED_CONSERVATIVE": {
+  "kind": "constant",
+  "value": 36202,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ARRAY_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 34964,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ATTACHED_SHADERS": {
+  "kind": "constant",
+  "value": 35717,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BACK": {
+  "kind": "constant",
+  "value": 1029,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND": {
+  "kind": "constant",
+  "value": 3042,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_COLOR": {
+  "kind": "constant",
+  "value": 32773,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_DST_ALPHA": {
+  "kind": "constant",
+  "value": 32970,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_DST_RGB": {
+  "kind": "constant",
+  "value": 32968,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_EQUATION": {
+  "kind": "constant",
+  "value": 32777,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_EQUATION_ALPHA": {
+  "kind": "constant",
+  "value": 34877,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_EQUATION_RGB": {
+  "kind": "constant",
+  "value": 32777,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_SRC_ALPHA": {
+  "kind": "constant",
+  "value": 32971,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLEND_SRC_RGB": {
+  "kind": "constant",
+  "value": 32969,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BLUE_BITS": {
+  "kind": "constant",
+  "value": 3412,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BOOL": {
+  "kind": "constant",
+  "value": 35670,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BOOL_VEC2": {
+  "kind": "constant",
+  "value": 35671,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BOOL_VEC3": {
+  "kind": "constant",
+  "value": 35672,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BOOL_VEC4": {
+  "kind": "constant",
+  "value": 35673,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BROWSER_DEFAULT_WEBGL": {
+  "kind": "constant",
+  "value": 37444,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BUFFER_SIZE": {
+  "kind": "constant",
+  "value": 34660,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BUFFER_USAGE": {
+  "kind": "constant",
+  "value": 34661,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.BYTE": {
+  "kind": "constant",
+  "value": 5120,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CCW": {
+  "kind": "constant",
+  "value": 2305,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CLAMP_TO_EDGE": {
+  "kind": "constant",
+  "value": 33071,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR": {
+  "kind": "constant",
+  "value": 6144,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT0": {
+  "kind": "constant",
+  "value": 36064,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT1": {
+  "kind": "constant",
+  "value": 36065,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT10": {
+  "kind": "constant",
+  "value": 36074,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT11": {
+  "kind": "constant",
+  "value": 36075,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT12": {
+  "kind": "constant",
+  "value": 36076,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT13": {
+  "kind": "constant",
+  "value": 36077,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT14": {
+  "kind": "constant",
+  "value": 36078,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT15": {
+  "kind": "constant",
+  "value": 36079,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT2": {
+  "kind": "constant",
+  "value": 36066,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT3": {
+  "kind": "constant",
+  "value": 36067,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT4": {
+  "kind": "constant",
+  "value": 36068,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT5": {
+  "kind": "constant",
+  "value": 36069,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT6": {
+  "kind": "constant",
+  "value": 36070,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT7": {
+  "kind": "constant",
+  "value": 36071,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT8": {
+  "kind": "constant",
+  "value": 36072,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_ATTACHMENT9": {
+  "kind": "constant",
+  "value": 36073,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_CLEAR_VALUE": {
+  "kind": "constant",
+  "value": 3106,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COLOR_WRITEMASK": {
+  "kind": "constant",
+  "value": 3107,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COMPARE_REF_TO_TEXTURE": {
+  "kind": "constant",
+  "value": 34894,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COMPRESSED_TEXTURE_FORMATS": {
+  "kind": "constant",
+  "value": 34467,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CONDITION_SATISFIED": {
+  "kind": "constant",
+  "value": 37148,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CONSTANT_ALPHA": {
+  "kind": "constant",
+  "value": 32771,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CONSTANT_COLOR": {
+  "kind": "constant",
+  "value": 32769,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CONTEXT_LOST_WEBGL": {
+  "kind": "constant",
+  "value": 37442,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COPY_READ_BUFFER": {
+  "kind": "constant",
+  "value": 36662,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COPY_READ_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36662,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COPY_WRITE_BUFFER": {
+  "kind": "constant",
+  "value": 36663,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.COPY_WRITE_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36663,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CULL_FACE": {
+  "kind": "constant",
+  "value": 2884,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CULL_FACE_MODE": {
+  "kind": "constant",
+  "value": 2885,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CURRENT_PROGRAM": {
+  "kind": "constant",
+  "value": 35725,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CURRENT_QUERY": {
+  "kind": "constant",
+  "value": 34917,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CURRENT_VERTEX_ATTRIB": {
+  "kind": "constant",
+  "value": 34342,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.CW": {
+  "kind": "constant",
+  "value": 2304,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DECR": {
+  "kind": "constant",
+  "value": 7683,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DECR_WRAP": {
+  "kind": "constant",
+  "value": 34056,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DELETE_STATUS": {
+  "kind": "constant",
+  "value": 35712,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH": {
+  "kind": "constant",
+  "value": 6145,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36096,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_BITS": {
+  "kind": "constant",
+  "value": 3414,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_CLEAR_VALUE": {
+  "kind": "constant",
+  "value": 2931,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_COMPONENT": {
+  "kind": "constant",
+  "value": 6402,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_COMPONENT16": {
+  "kind": "constant",
+  "value": 33189,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_COMPONENT24": {
+  "kind": "constant",
+  "value": 33190,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_COMPONENT32F": {
+  "kind": "constant",
+  "value": 36012,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_FUNC": {
+  "kind": "constant",
+  "value": 2932,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_RANGE": {
+  "kind": "constant",
+  "value": 2928,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_STENCIL": {
+  "kind": "constant",
+  "value": 34041,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_STENCIL_ATTACHMENT": {
+  "kind": "constant",
+  "value": 33306,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_TEST": {
+  "kind": "constant",
+  "value": 2929,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH_WRITEMASK": {
+  "kind": "constant",
+  "value": 2930,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH24_STENCIL8": {
+  "kind": "constant",
+  "value": 35056,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DEPTH32F_STENCIL8": {
+  "kind": "constant",
+  "value": 36013,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DITHER": {
+  "kind": "constant",
+  "value": 3024,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DONT_CARE": {
+  "kind": "constant",
+  "value": 4352,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER0": {
+  "kind": "constant",
+  "value": 34853,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER1": {
+  "kind": "constant",
+  "value": 34854,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER10": {
+  "kind": "constant",
+  "value": 34863,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER11": {
+  "kind": "constant",
+  "value": 34864,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER12": {
+  "kind": "constant",
+  "value": 34865,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER13": {
+  "kind": "constant",
+  "value": 34866,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER14": {
+  "kind": "constant",
+  "value": 34867,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER15": {
+  "kind": "constant",
+  "value": 34868,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER2": {
+  "kind": "constant",
+  "value": 34855,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER3": {
+  "kind": "constant",
+  "value": 34856,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER4": {
+  "kind": "constant",
+  "value": 34857,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER5": {
+  "kind": "constant",
+  "value": 34858,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER6": {
+  "kind": "constant",
+  "value": 34859,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER7": {
+  "kind": "constant",
+  "value": 34860,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER8": {
+  "kind": "constant",
+  "value": 34861,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_BUFFER9": {
+  "kind": "constant",
+  "value": 34862,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_FRAMEBUFFER": {
+  "kind": "constant",
+  "value": 36009,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DRAW_FRAMEBUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36006,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DST_ALPHA": {
+  "kind": "constant",
+  "value": 772,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DST_COLOR": {
+  "kind": "constant",
+  "value": 774,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DYNAMIC_COPY": {
+  "kind": "constant",
+  "value": 35050,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DYNAMIC_DRAW": {
+  "kind": "constant",
+  "value": 35048,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.DYNAMIC_READ": {
+  "kind": "constant",
+  "value": 35049,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ELEMENT_ARRAY_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 34965,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.EQUAL": {
+  "kind": "constant",
+  "value": 514,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FASTEST": {
+  "kind": "constant",
+  "value": 4353,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_32_UNSIGNED_INT_24_8_REV": {
+  "kind": "constant",
+  "value": 36269,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT2": {
+  "kind": "constant",
+  "value": 35674,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT2x3": {
+  "kind": "constant",
+  "value": 35685,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT2x4": {
+  "kind": "constant",
+  "value": 35686,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT3": {
+  "kind": "constant",
+  "value": 35675,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT3x2": {
+  "kind": "constant",
+  "value": 35687,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT3x4": {
+  "kind": "constant",
+  "value": 35688,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT4": {
+  "kind": "constant",
+  "value": 35676,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT4x2": {
+  "kind": "constant",
+  "value": 35689,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_MAT4x3": {
+  "kind": "constant",
+  "value": 35690,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_VEC2": {
+  "kind": "constant",
+  "value": 35664,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_VEC3": {
+  "kind": "constant",
+  "value": 35665,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FLOAT_VEC4": {
+  "kind": "constant",
+  "value": 35666,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAGMENT_SHADER_DERIVATIVE_HINT": {
+  "kind": "constant",
+  "value": 35723,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER": {
+  "kind": "constant",
+  "value": 36160,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE": {
+  "kind": "constant",
+  "value": 33301,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_BLUE_SIZE": {
+  "kind": "constant",
+  "value": 33300,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING": {
+  "kind": "constant",
+  "value": 33296,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE": {
+  "kind": "constant",
+  "value": 33297,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE": {
+  "kind": "constant",
+  "value": 33302,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_GREEN_SIZE": {
+  "kind": "constant",
+  "value": 33299,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_OBJECT_NAME": {
+  "kind": "constant",
+  "value": 36049,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE": {
+  "kind": "constant",
+  "value": 36048,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_RED_SIZE": {
+  "kind": "constant",
+  "value": 33298,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE": {
+  "kind": "constant",
+  "value": 33303,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE": {
+  "kind": "constant",
+  "value": 36051,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER": {
+  "kind": "constant",
+  "value": 36052,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL": {
+  "kind": "constant",
+  "value": 36050,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36006,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_COMPLETE": {
+  "kind": "constant",
+  "value": 36053,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_DEFAULT": {
+  "kind": "constant",
+  "value": 33304,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36054,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_DIMENSIONS": {
+  "kind": "constant",
+  "value": 36057,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36055,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_INCOMPLETE_MULTISAMPLE": {
+  "kind": "constant",
+  "value": 36182,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRAMEBUFFER_UNSUPPORTED": {
+  "kind": "constant",
+  "value": 36061,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRONT": {
+  "kind": "constant",
+  "value": 1028,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRONT_AND_BACK": {
+  "kind": "constant",
+  "value": 1032,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FRONT_FACE": {
+  "kind": "constant",
+  "value": 2886,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FUNC_ADD": {
+  "kind": "constant",
+  "value": 32774,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FUNC_REVERSE_SUBTRACT": {
+  "kind": "constant",
+  "value": 32779,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.FUNC_SUBTRACT": {
+  "kind": "constant",
+  "value": 32778,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.GENERATE_MIPMAP_HINT": {
+  "kind": "constant",
+  "value": 33170,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.GEQUAL": {
+  "kind": "constant",
+  "value": 518,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.GREATER": {
+  "kind": "constant",
+  "value": 516,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.GREEN_BITS": {
+  "kind": "constant",
+  "value": 3411,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.HALF_FLOAT": {
+  "kind": "constant",
+  "value": 5131,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.IMPLEMENTATION_COLOR_READ_FORMAT": {
+  "kind": "constant",
+  "value": 35739,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.IMPLEMENTATION_COLOR_READ_TYPE": {
+  "kind": "constant",
+  "value": 35738,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INCR": {
+  "kind": "constant",
+  "value": 7682,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INCR_WRAP": {
+  "kind": "constant",
+  "value": 34055,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT": {
+  "kind": "constant",
+  "value": 5124,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_2_10_10_10_REV": {
+  "kind": "constant",
+  "value": 36255,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_SAMPLER_2D": {
+  "kind": "constant",
+  "value": 36298,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_SAMPLER_2D_ARRAY": {
+  "kind": "constant",
+  "value": 36303,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_SAMPLER_3D": {
+  "kind": "constant",
+  "value": 36299,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_SAMPLER_CUBE": {
+  "kind": "constant",
+  "value": 36300,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_VEC2": {
+  "kind": "constant",
+  "value": 35667,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_VEC3": {
+  "kind": "constant",
+  "value": 35668,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INT_VEC4": {
+  "kind": "constant",
+  "value": 35669,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INTERLEAVED_ATTRIBS": {
+  "kind": "constant",
+  "value": 35980,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INVALID_ENUM": {
+  "kind": "constant",
+  "value": 1280,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INVALID_FRAMEBUFFER_OPERATION": {
+  "kind": "constant",
+  "value": 1286,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INVALID_INDEX": {
+  "kind": "constant",
+  "value": 4294967295,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INVALID_OPERATION": {
+  "kind": "constant",
+  "value": 1282,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INVALID_VALUE": {
+  "kind": "constant",
+  "value": 1281,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.INVERT": {
+  "kind": "constant",
+  "value": 5386,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.KEEP": {
+  "kind": "constant",
+  "value": 7680,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LEQUAL": {
+  "kind": "constant",
+  "value": 515,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LESS": {
+  "kind": "constant",
+  "value": 513,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LINE_LOOP": {
+  "kind": "constant",
+  "value": 2,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LINE_STRIP": {
+  "kind": "constant",
+  "value": 3,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LINE_WIDTH": {
+  "kind": "constant",
+  "value": 2849,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LINEAR": {
+  "kind": "constant",
+  "value": 9729,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LINEAR_MIPMAP_LINEAR": {
+  "kind": "constant",
+  "value": 9987,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LINEAR_MIPMAP_NEAREST": {
+  "kind": "constant",
+  "value": 9985,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LUMINANCE": {
+  "kind": "constant",
+  "value": 6409,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.LUMINANCE_ALPHA": {
+  "kind": "constant",
+  "value": 6410,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.MAX": {
+  "kind": "constant",
+  "value": 32776,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.MIN": {
+  "kind": "constant",
+  "value": 32775,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.MIN_PROGRAM_TEXEL_OFFSET": {
+  "kind": "constant",
+  "value": 35076,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.MIRRORED_REPEAT": {
+  "kind": "constant",
+  "value": 33648,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NEAREST": {
+  "kind": "constant",
+  "value": 9728,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NEAREST_MIPMAP_LINEAR": {
+  "kind": "constant",
+  "value": 9986,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NEAREST_MIPMAP_NEAREST": {
+  "kind": "constant",
+  "value": 9984,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NEVER": {
+  "kind": "constant",
+  "value": 512,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NICEST": {
+  "kind": "constant",
+  "value": 4354,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NO_ERROR": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NONE": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.NOTEQUAL": {
+  "kind": "constant",
+  "value": 517,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.OBJECT_TYPE": {
+  "kind": "constant",
+  "value": 37138,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE": {
+  "kind": "constant",
+  "value": 1,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE_MINUS_CONSTANT_ALPHA": {
+  "kind": "constant",
+  "value": 32772,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE_MINUS_CONSTANT_COLOR": {
+  "kind": "constant",
+  "value": 32770,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE_MINUS_DST_ALPHA": {
+  "kind": "constant",
+  "value": 773,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE_MINUS_DST_COLOR": {
+  "kind": "constant",
+  "value": 775,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE_MINUS_SRC_ALPHA": {
+  "kind": "constant",
+  "value": 771,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ONE_MINUS_SRC_COLOR": {
+  "kind": "constant",
+  "value": 769,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.OUT_OF_MEMORY": {
+  "kind": "constant",
+  "value": 1285,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PACK_ALIGNMENT": {
+  "kind": "constant",
+  "value": 3333,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PACK_ROW_LENGTH": {
+  "kind": "constant",
+  "value": 3330,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PACK_SKIP_PIXELS": {
+  "kind": "constant",
+  "value": 3332,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PACK_SKIP_ROWS": {
+  "kind": "constant",
+  "value": 3331,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PIXEL_PACK_BUFFER": {
+  "kind": "constant",
+  "value": 35051,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PIXEL_PACK_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 35053,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PIXEL_UNPACK_BUFFER": {
+  "kind": "constant",
+  "value": 35052,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.PIXEL_UNPACK_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 35055,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.POLYGON_OFFSET_FACTOR": {
+  "kind": "constant",
+  "value": 32824,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.POLYGON_OFFSET_FILL": {
+  "kind": "constant",
+  "value": 32823,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.POLYGON_OFFSET_UNITS": {
+  "kind": "constant",
+  "value": 10752,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.QUERY_RESULT": {
+  "kind": "constant",
+  "value": 34918,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.QUERY_RESULT_AVAILABLE": {
+  "kind": "constant",
+  "value": 34919,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R11F_G11F_B10F": {
+  "kind": "constant",
+  "value": 35898,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R16F": {
+  "kind": "constant",
+  "value": 33325,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R16I": {
+  "kind": "constant",
+  "value": 33331,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R16UI": {
+  "kind": "constant",
+  "value": 33332,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R32F": {
+  "kind": "constant",
+  "value": 33326,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R32I": {
+  "kind": "constant",
+  "value": 33333,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R32UI": {
+  "kind": "constant",
+  "value": 33334,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R8": {
+  "kind": "constant",
+  "value": 33321,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R8_SNORM": {
+  "kind": "constant",
+  "value": 36756,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R8I": {
+  "kind": "constant",
+  "value": 33329,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.R8UI": {
+  "kind": "constant",
+  "value": 33330,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RASTERIZER_DISCARD": {
+  "kind": "constant",
+  "value": 35977,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.READ_BUFFER": {
+  "kind": "constant",
+  "value": 3074,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.READ_FRAMEBUFFER": {
+  "kind": "constant",
+  "value": 36008,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.READ_FRAMEBUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36010,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RED": {
+  "kind": "constant",
+  "value": 6403,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RED_BITS": {
+  "kind": "constant",
+  "value": 3410,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RED_INTEGER": {
+  "kind": "constant",
+  "value": 36244,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER": {
+  "kind": "constant",
+  "value": 36161,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_ALPHA_SIZE": {
+  "kind": "constant",
+  "value": 36179,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36007,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_BLUE_SIZE": {
+  "kind": "constant",
+  "value": 36178,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_DEPTH_SIZE": {
+  "kind": "constant",
+  "value": 36180,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_GREEN_SIZE": {
+  "kind": "constant",
+  "value": 36177,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_HEIGHT": {
+  "kind": "constant",
+  "value": 36163,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_INTERNAL_FORMAT": {
+  "kind": "constant",
+  "value": 36164,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_RED_SIZE": {
+  "kind": "constant",
+  "value": 36176,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_SAMPLES": {
+  "kind": "constant",
+  "value": 36011,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_STENCIL_SIZE": {
+  "kind": "constant",
+  "value": 36181,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RENDERBUFFER_WIDTH": {
+  "kind": "constant",
+  "value": 36162,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.REPEAT": {
+  "kind": "constant",
+  "value": 10497,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.REPLACE": {
+  "kind": "constant",
+  "value": 7681,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG": {
+  "kind": "constant",
+  "value": 33319,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG_INTEGER": {
+  "kind": "constant",
+  "value": 33320,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG16F": {
+  "kind": "constant",
+  "value": 33327,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG16I": {
+  "kind": "constant",
+  "value": 33337,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG16UI": {
+  "kind": "constant",
+  "value": 33338,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG32F": {
+  "kind": "constant",
+  "value": 33328,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG32I": {
+  "kind": "constant",
+  "value": 33339,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG32UI": {
+  "kind": "constant",
+  "value": 33340,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG8": {
+  "kind": "constant",
+  "value": 33323,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG8_SNORM": {
+  "kind": "constant",
+  "value": 36757,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG8I": {
+  "kind": "constant",
+  "value": 33335,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RG8UI": {
+  "kind": "constant",
+  "value": 33336,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB": {
+  "kind": "constant",
+  "value": 6407,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB_INTEGER": {
+  "kind": "constant",
+  "value": 36248,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB10_A2": {
+  "kind": "constant",
+  "value": 32857,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB10_A2UI": {
+  "kind": "constant",
+  "value": 36975,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB16F": {
+  "kind": "constant",
+  "value": 34843,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB16I": {
+  "kind": "constant",
+  "value": 36233,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB16UI": {
+  "kind": "constant",
+  "value": 36215,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB32F": {
+  "kind": "constant",
+  "value": 34837,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB32I": {
+  "kind": "constant",
+  "value": 36227,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB32UI": {
+  "kind": "constant",
+  "value": 36209,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB5_A1": {
+  "kind": "constant",
+  "value": 32855,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB565": {
+  "kind": "constant",
+  "value": 36194,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB8": {
+  "kind": "constant",
+  "value": 32849,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB8_SNORM": {
+  "kind": "constant",
+  "value": 36758,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB8I": {
+  "kind": "constant",
+  "value": 36239,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB8UI": {
+  "kind": "constant",
+  "value": 36221,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGB9_E5": {
+  "kind": "constant",
+  "value": 35901,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA_INTEGER": {
+  "kind": "constant",
+  "value": 36249,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA16F": {
+  "kind": "constant",
+  "value": 34842,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA16I": {
+  "kind": "constant",
+  "value": 36232,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA16UI": {
+  "kind": "constant",
+  "value": 36214,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA32F": {
+  "kind": "constant",
+  "value": 34836,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA32I": {
+  "kind": "constant",
+  "value": 36226,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA32UI": {
+  "kind": "constant",
+  "value": 36208,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA4": {
+  "kind": "constant",
+  "value": 32854,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA8": {
+  "kind": "constant",
+  "value": 32856,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA8_SNORM": {
+  "kind": "constant",
+  "value": 36759,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA8I": {
+  "kind": "constant",
+  "value": 36238,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.RGBA8UI": {
+  "kind": "constant",
+  "value": 36220,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLE_ALPHA_TO_COVERAGE": {
+  "kind": "constant",
+  "value": 32926,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLE_BUFFERS": {
+  "kind": "constant",
+  "value": 32936,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLE_COVERAGE": {
+  "kind": "constant",
+  "value": 32928,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLE_COVERAGE_INVERT": {
+  "kind": "constant",
+  "value": 32939,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLE_COVERAGE_VALUE": {
+  "kind": "constant",
+  "value": 32938,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_2D": {
+  "kind": "constant",
+  "value": 35678,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_2D_ARRAY": {
+  "kind": "constant",
+  "value": 36289,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_2D_ARRAY_SHADOW": {
+  "kind": "constant",
+  "value": 36292,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_2D_SHADOW": {
+  "kind": "constant",
+  "value": 35682,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_3D": {
+  "kind": "constant",
+  "value": 35679,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_BINDING": {
+  "kind": "constant",
+  "value": 35097,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_CUBE": {
+  "kind": "constant",
+  "value": 35680,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLER_CUBE_SHADOW": {
+  "kind": "constant",
+  "value": 36293,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SAMPLES": {
+  "kind": "constant",
+  "value": 32937,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SCISSOR_BOX": {
+  "kind": "constant",
+  "value": 3088,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SCISSOR_TEST": {
+  "kind": "constant",
+  "value": 3089,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SEPARATE_ATTRIBS": {
+  "kind": "constant",
+  "value": 35981,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SHADER_TYPE": {
+  "kind": "constant",
+  "value": 35663,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SHORT": {
+  "kind": "constant",
+  "value": 5122,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SIGNALED": {
+  "kind": "constant",
+  "value": 37145,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SIGNED_NORMALIZED": {
+  "kind": "constant",
+  "value": 36764,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SRC_ALPHA": {
+  "kind": "constant",
+  "value": 770,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SRC_ALPHA_SATURATE": {
+  "kind": "constant",
+  "value": 776,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SRC_COLOR": {
+  "kind": "constant",
+  "value": 768,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SRGB": {
+  "kind": "constant",
+  "value": 35904,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SRGB8": {
+  "kind": "constant",
+  "value": 35905,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SRGB8_ALPHA8": {
+  "kind": "constant",
+  "value": 35907,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STATIC_COPY": {
+  "kind": "constant",
+  "value": 35046,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STATIC_READ": {
+  "kind": "constant",
+  "value": 35045,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL": {
+  "kind": "constant",
+  "value": 6146,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36128,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_BACK_FAIL": {
+  "kind": "constant",
+  "value": 34817,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_BACK_FUNC": {
+  "kind": "constant",
+  "value": 34816,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_BACK_PASS_DEPTH_FAIL": {
+  "kind": "constant",
+  "value": 34818,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_BACK_PASS_DEPTH_PASS": {
+  "kind": "constant",
+  "value": 34819,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_BACK_REF": {
+  "kind": "constant",
+  "value": 36003,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_BITS": {
+  "kind": "constant",
+  "value": 3415,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_CLEAR_VALUE": {
+  "kind": "constant",
+  "value": 2961,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_FAIL": {
+  "kind": "constant",
+  "value": 2964,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_FUNC": {
+  "kind": "constant",
+  "value": 2962,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_INDEX8": {
+  "kind": "constant",
+  "value": 36168,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_PASS_DEPTH_FAIL": {
+  "kind": "constant",
+  "value": 2965,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_PASS_DEPTH_PASS": {
+  "kind": "constant",
+  "value": 2966,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_REF": {
+  "kind": "constant",
+  "value": 2967,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STENCIL_TEST": {
+  "kind": "constant",
+  "value": 2960,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STREAM_COPY": {
+  "kind": "constant",
+  "value": 35042,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STREAM_DRAW": {
+  "kind": "constant",
+  "value": 35040,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.STREAM_READ": {
+  "kind": "constant",
+  "value": 35041,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SYNC_CONDITION": {
+  "kind": "constant",
+  "value": 37139,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SYNC_FENCE": {
+  "kind": "constant",
+  "value": 37142,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SYNC_FLAGS": {
+  "kind": "constant",
+  "value": 37141,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SYNC_FLUSH_COMMANDS_BIT": {
+  "kind": "constant",
+  "value": 1,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SYNC_GPU_COMMANDS_COMPLETE": {
+  "kind": "constant",
+  "value": 37143,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.SYNC_STATUS": {
+  "kind": "constant",
+  "value": 37140,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE": {
+  "kind": "constant",
+  "value": 5890,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_2D": {
+  "kind": "constant",
+  "value": 3553,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_2D_ARRAY": {
+  "kind": "constant",
+  "value": 35866,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_3D": {
+  "kind": "constant",
+  "value": 32879,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_BASE_LEVEL": {
+  "kind": "constant",
+  "value": 33084,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_BINDING_2D": {
+  "kind": "constant",
+  "value": 32873,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_BINDING_2D_ARRAY": {
+  "kind": "constant",
+  "value": 35869,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_BINDING_3D": {
+  "kind": "constant",
+  "value": 32874,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_BINDING_CUBE_MAP": {
+  "kind": "constant",
+  "value": 34068,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_COMPARE_FUNC": {
+  "kind": "constant",
+  "value": 34893,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_COMPARE_MODE": {
+  "kind": "constant",
+  "value": 34892,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP": {
+  "kind": "constant",
+  "value": 34067,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP_NEGATIVE_X": {
+  "kind": "constant",
+  "value": 34070,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP_NEGATIVE_Y": {
+  "kind": "constant",
+  "value": 34072,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP_NEGATIVE_Z": {
+  "kind": "constant",
+  "value": 34074,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP_POSITIVE_X": {
+  "kind": "constant",
+  "value": 34069,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP_POSITIVE_Y": {
+  "kind": "constant",
+  "value": 34071,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_CUBE_MAP_POSITIVE_Z": {
+  "kind": "constant",
+  "value": 34073,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_IMMUTABLE_FORMAT": {
+  "kind": "constant",
+  "value": 37167,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_IMMUTABLE_LEVELS": {
+  "kind": "constant",
+  "value": 33503,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_MAG_FILTER": {
+  "kind": "constant",
+  "value": 10240,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_MAX_LEVEL": {
+  "kind": "constant",
+  "value": 33085,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_MAX_LOD": {
+  "kind": "constant",
+  "value": 33083,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_MIN_FILTER": {
+  "kind": "constant",
+  "value": 10241,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_MIN_LOD": {
+  "kind": "constant",
+  "value": 33082,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_WRAP_R": {
+  "kind": "constant",
+  "value": 32882,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_WRAP_S": {
+  "kind": "constant",
+  "value": 10242,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE_WRAP_T": {
+  "kind": "constant",
+  "value": 10243,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE0": {
+  "kind": "constant",
+  "value": 33984,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE1": {
+  "kind": "constant",
+  "value": 33985,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE10": {
+  "kind": "constant",
+  "value": 33994,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE11": {
+  "kind": "constant",
+  "value": 33995,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE12": {
+  "kind": "constant",
+  "value": 33996,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE13": {
+  "kind": "constant",
+  "value": 33997,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE14": {
+  "kind": "constant",
+  "value": 33998,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE15": {
+  "kind": "constant",
+  "value": 33999,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE16": {
+  "kind": "constant",
+  "value": 34000,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE17": {
+  "kind": "constant",
+  "value": 34001,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE18": {
+  "kind": "constant",
+  "value": 34002,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE19": {
+  "kind": "constant",
+  "value": 34003,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE2": {
+  "kind": "constant",
+  "value": 33986,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE20": {
+  "kind": "constant",
+  "value": 34004,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE21": {
+  "kind": "constant",
+  "value": 34005,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE22": {
+  "kind": "constant",
+  "value": 34006,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE23": {
+  "kind": "constant",
+  "value": 34007,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE24": {
+  "kind": "constant",
+  "value": 34008,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE25": {
+  "kind": "constant",
+  "value": 34009,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE26": {
+  "kind": "constant",
+  "value": 34010,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE27": {
+  "kind": "constant",
+  "value": 34011,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE28": {
+  "kind": "constant",
+  "value": 34012,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE29": {
+  "kind": "constant",
+  "value": 34013,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE3": {
+  "kind": "constant",
+  "value": 33987,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE30": {
+  "kind": "constant",
+  "value": 34014,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE31": {
+  "kind": "constant",
+  "value": 34015,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE4": {
+  "kind": "constant",
+  "value": 33988,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE5": {
+  "kind": "constant",
+  "value": 33989,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE6": {
+  "kind": "constant",
+  "value": 33990,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE7": {
+  "kind": "constant",
+  "value": 33991,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE8": {
+  "kind": "constant",
+  "value": 33992,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TEXTURE9": {
+  "kind": "constant",
+  "value": 33993,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TIMEOUT_EXPIRED": {
+  "kind": "constant",
+  "value": 37147,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TIMEOUT_IGNORED": {
+  "kind": "constant",
+  "value": -1,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK": {
+  "kind": "constant",
+  "value": 36386,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_ACTIVE": {
+  "kind": "constant",
+  "value": 36388,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_BINDING": {
+  "kind": "constant",
+  "value": 36389,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_BUFFER": {
+  "kind": "constant",
+  "value": 35982,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 35983,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_BUFFER_MODE": {
+  "kind": "constant",
+  "value": 35967,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_BUFFER_SIZE": {
+  "kind": "constant",
+  "value": 35973,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_BUFFER_START": {
+  "kind": "constant",
+  "value": 35972,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_PAUSED": {
+  "kind": "constant",
+  "value": 36387,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN": {
+  "kind": "constant",
+  "value": 35976,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRANSFORM_FEEDBACK_VARYINGS": {
+  "kind": "constant",
+  "value": 35971,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRIANGLE_FAN": {
+  "kind": "constant",
+  "value": 6,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.TRIANGLE_STRIP": {
+  "kind": "constant",
+  "value": 5,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_ARRAY_STRIDE": {
+  "kind": "constant",
+  "value": 35388,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES": {
+  "kind": "constant",
+  "value": 35395,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_ACTIVE_UNIFORMS": {
+  "kind": "constant",
+  "value": 35394,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_BINDING": {
+  "kind": "constant",
+  "value": 35391,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_DATA_SIZE": {
+  "kind": "constant",
+  "value": 35392,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_INDEX": {
+  "kind": "constant",
+  "value": 35386,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER": {
+  "kind": "constant",
+  "value": 35398,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BLOCK_REFERENCED_BY_VERTEX_SHADER": {
+  "kind": "constant",
+  "value": 35396,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BUFFER": {
+  "kind": "constant",
+  "value": 35345,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 35368,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BUFFER_OFFSET_ALIGNMENT": {
+  "kind": "constant",
+  "value": 35380,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BUFFER_SIZE": {
+  "kind": "constant",
+  "value": 35370,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_BUFFER_START": {
+  "kind": "constant",
+  "value": 35369,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_IS_ROW_MAJOR": {
+  "kind": "constant",
+  "value": 35390,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_MATRIX_STRIDE": {
+  "kind": "constant",
+  "value": 35389,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_OFFSET": {
+  "kind": "constant",
+  "value": 35387,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_SIZE": {
+  "kind": "constant",
+  "value": 35384,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNIFORM_TYPE": {
+  "kind": "constant",
+  "value": 35383,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_ALIGNMENT": {
+  "kind": "constant",
+  "value": 3317,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_COLORSPACE_CONVERSION_WEBGL": {
+  "kind": "constant",
+  "value": 37443,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_FLIP_Y_WEBGL": {
+  "kind": "constant",
+  "value": 37440,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_IMAGE_HEIGHT": {
+  "kind": "constant",
+  "value": 32878,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_PREMULTIPLY_ALPHA_WEBGL": {
+  "kind": "constant",
+  "value": 37441,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_ROW_LENGTH": {
+  "kind": "constant",
+  "value": 3314,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_SKIP_IMAGES": {
+  "kind": "constant",
+  "value": 32877,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_SKIP_PIXELS": {
+  "kind": "constant",
+  "value": 3316,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNPACK_SKIP_ROWS": {
+  "kind": "constant",
+  "value": 3315,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNALED": {
+  "kind": "constant",
+  "value": 37144,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT": {
+  "kind": "constant",
+  "value": 5125,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_10F_11F_11F_REV": {
+  "kind": "constant",
+  "value": 35899,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_2_10_10_10_REV": {
+  "kind": "constant",
+  "value": 33640,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_24_8": {
+  "kind": "constant",
+  "value": 34042,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_5_9_9_9_REV": {
+  "kind": "constant",
+  "value": 35902,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_SAMPLER_2D": {
+  "kind": "constant",
+  "value": 36306,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_SAMPLER_2D_ARRAY": {
+  "kind": "constant",
+  "value": 36311,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_SAMPLER_3D": {
+  "kind": "constant",
+  "value": 36307,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_SAMPLER_CUBE": {
+  "kind": "constant",
+  "value": 36308,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_VEC2": {
+  "kind": "constant",
+  "value": 36294,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_VEC3": {
+  "kind": "constant",
+  "value": 36295,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_INT_VEC4": {
+  "kind": "constant",
+  "value": 36296,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_NORMALIZED": {
+  "kind": "constant",
+  "value": 35863,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_SHORT": {
+  "kind": "constant",
+  "value": 5123,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_SHORT_4_4_4_4": {
+  "kind": "constant",
+  "value": 32819,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_SHORT_5_5_5_1": {
+  "kind": "constant",
+  "value": 32820,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.UNSIGNED_SHORT_5_6_5": {
+  "kind": "constant",
+  "value": 33635,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VALIDATE_STATUS": {
+  "kind": "constant",
+  "value": 35715,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ARRAY_BINDING": {
+  "kind": "constant",
+  "value": 34229,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 34975,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_DIVISOR": {
+  "kind": "constant",
+  "value": 35070,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_ENABLED": {
+  "kind": "constant",
+  "value": 34338,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_INTEGER": {
+  "kind": "constant",
+  "value": 35069,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_NORMALIZED": {
+  "kind": "constant",
+  "value": 34922,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_POINTER": {
+  "kind": "constant",
+  "value": 34373,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_SIZE": {
+  "kind": "constant",
+  "value": 34339,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_STRIDE": {
+  "kind": "constant",
+  "value": 34340,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VERTEX_ATTRIB_ARRAY_TYPE": {
+  "kind": "constant",
+  "value": 34341,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.VIEWPORT": {
+  "kind": "constant",
+  "value": 2978,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.WAIT_FAILED": {
+  "kind": "constant",
+  "value": 37149,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGL2RenderingContext.ZERO": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/canvas/WebGL2RenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ACTIVE_ATTRIBUTES": {
+  "kind": "constant",
+  "value": 35721,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ACTIVE_TEXTURE": {
+  "kind": "constant",
+  "value": 34016,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ACTIVE_UNIFORMS": {
+  "kind": "constant",
+  "value": 35718,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ALPHA": {
+  "kind": "constant",
+  "value": 6406,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ALPHA_BITS": {
+  "kind": "constant",
+  "value": 3413,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ALWAYS": {
+  "kind": "constant",
+  "value": 519,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ARRAY_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 34964,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ATTACHED_SHADERS": {
+  "kind": "constant",
+  "value": 35717,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BACK": {
+  "kind": "constant",
+  "value": 1029,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND": {
+  "kind": "constant",
+  "value": 3042,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_COLOR": {
+  "kind": "constant",
+  "value": 32773,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_DST_ALPHA": {
+  "kind": "constant",
+  "value": 32970,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_DST_RGB": {
+  "kind": "constant",
+  "value": 32968,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_EQUATION": {
+  "kind": "constant",
+  "value": 32777,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_EQUATION_ALPHA": {
+  "kind": "constant",
+  "value": 34877,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_EQUATION_RGB": {
+  "kind": "constant",
+  "value": 32777,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_SRC_ALPHA": {
+  "kind": "constant",
+  "value": 32971,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLEND_SRC_RGB": {
+  "kind": "constant",
+  "value": 32969,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BLUE_BITS": {
+  "kind": "constant",
+  "value": 3412,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BOOL": {
+  "kind": "constant",
+  "value": 35670,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BOOL_VEC2": {
+  "kind": "constant",
+  "value": 35671,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BOOL_VEC3": {
+  "kind": "constant",
+  "value": 35672,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BOOL_VEC4": {
+  "kind": "constant",
+  "value": 35673,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BROWSER_DEFAULT_WEBGL": {
+  "kind": "constant",
+  "value": 37444,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BUFFER_SIZE": {
+  "kind": "constant",
+  "value": 34660,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BUFFER_USAGE": {
+  "kind": "constant",
+  "value": 34661,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.BYTE": {
+  "kind": "constant",
+  "value": 5120,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CCW": {
+  "kind": "constant",
+  "value": 2305,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CLAMP_TO_EDGE": {
+  "kind": "constant",
+  "value": 33071,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.COLOR_ATTACHMENT0": {
+  "kind": "constant",
+  "value": 36064,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.COLOR_CLEAR_VALUE": {
+  "kind": "constant",
+  "value": 3106,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.COLOR_WRITEMASK": {
+  "kind": "constant",
+  "value": 3107,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.COMPRESSED_TEXTURE_FORMATS": {
+  "kind": "constant",
+  "value": 34467,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CONSTANT_ALPHA": {
+  "kind": "constant",
+  "value": 32771,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CONSTANT_COLOR": {
+  "kind": "constant",
+  "value": 32769,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CONTEXT_LOST_WEBGL": {
+  "kind": "constant",
+  "value": 37442,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CULL_FACE": {
+  "kind": "constant",
+  "value": 2884,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CULL_FACE_MODE": {
+  "kind": "constant",
+  "value": 2885,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CURRENT_PROGRAM": {
+  "kind": "constant",
+  "value": 35725,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CURRENT_VERTEX_ATTRIB": {
+  "kind": "constant",
+  "value": 34342,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.CW": {
+  "kind": "constant",
+  "value": 2304,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DECR": {
+  "kind": "constant",
+  "value": 7683,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DECR_WRAP": {
+  "kind": "constant",
+  "value": 34056,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DELETE_STATUS": {
+  "kind": "constant",
+  "value": 35712,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36096,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_BITS": {
+  "kind": "constant",
+  "value": 3414,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_CLEAR_VALUE": {
+  "kind": "constant",
+  "value": 2931,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_COMPONENT": {
+  "kind": "constant",
+  "value": 6402,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_COMPONENT16": {
+  "kind": "constant",
+  "value": 33189,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_FUNC": {
+  "kind": "constant",
+  "value": 2932,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_RANGE": {
+  "kind": "constant",
+  "value": 2928,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_STENCIL": {
+  "kind": "constant",
+  "value": 34041,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_STENCIL_ATTACHMENT": {
+  "kind": "constant",
+  "value": 33306,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_TEST": {
+  "kind": "constant",
+  "value": 2929,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DEPTH_WRITEMASK": {
+  "kind": "constant",
+  "value": 2930,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DITHER": {
+  "kind": "constant",
+  "value": 3024,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DONT_CARE": {
+  "kind": "constant",
+  "value": 4352,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DST_ALPHA": {
+  "kind": "constant",
+  "value": 772,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DST_COLOR": {
+  "kind": "constant",
+  "value": 774,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.DYNAMIC_DRAW": {
+  "kind": "constant",
+  "value": 35048,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ELEMENT_ARRAY_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 34965,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.EQUAL": {
+  "kind": "constant",
+  "value": 514,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FASTEST": {
+  "kind": "constant",
+  "value": 4353,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FLOAT_MAT2": {
+  "kind": "constant",
+  "value": 35674,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FLOAT_MAT3": {
+  "kind": "constant",
+  "value": 35675,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FLOAT_MAT4": {
+  "kind": "constant",
+  "value": 35676,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FLOAT_VEC2": {
+  "kind": "constant",
+  "value": 35664,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FLOAT_VEC3": {
+  "kind": "constant",
+  "value": 35665,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FLOAT_VEC4": {
+  "kind": "constant",
+  "value": 35666,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER": {
+  "kind": "constant",
+  "value": 36160,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_ATTACHMENT_OBJECT_NAME": {
+  "kind": "constant",
+  "value": 36049,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE": {
+  "kind": "constant",
+  "value": 36048,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE": {
+  "kind": "constant",
+  "value": 36051,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL": {
+  "kind": "constant",
+  "value": 36050,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36006,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_COMPLETE": {
+  "kind": "constant",
+  "value": 36053,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_INCOMPLETE_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36054,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_INCOMPLETE_DIMENSIONS": {
+  "kind": "constant",
+  "value": 36057,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36055,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRAMEBUFFER_UNSUPPORTED": {
+  "kind": "constant",
+  "value": 36061,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRONT": {
+  "kind": "constant",
+  "value": 1028,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRONT_AND_BACK": {
+  "kind": "constant",
+  "value": 1032,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FRONT_FACE": {
+  "kind": "constant",
+  "value": 2886,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FUNC_ADD": {
+  "kind": "constant",
+  "value": 32774,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FUNC_REVERSE_SUBTRACT": {
+  "kind": "constant",
+  "value": 32779,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.FUNC_SUBTRACT": {
+  "kind": "constant",
+  "value": 32778,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.GENERATE_MIPMAP_HINT": {
+  "kind": "constant",
+  "value": 33170,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.GEQUAL": {
+  "kind": "constant",
+  "value": 518,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.GREATER": {
+  "kind": "constant",
+  "value": 516,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.GREEN_BITS": {
+  "kind": "constant",
+  "value": 3411,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.IMPLEMENTATION_COLOR_READ_FORMAT": {
+  "kind": "constant",
+  "value": 35739,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.IMPLEMENTATION_COLOR_READ_TYPE": {
+  "kind": "constant",
+  "value": 35738,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INCR": {
+  "kind": "constant",
+  "value": 7682,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INCR_WRAP": {
+  "kind": "constant",
+  "value": 34055,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INT": {
+  "kind": "constant",
+  "value": 5124,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INT_VEC2": {
+  "kind": "constant",
+  "value": 35667,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INT_VEC3": {
+  "kind": "constant",
+  "value": 35668,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INT_VEC4": {
+  "kind": "constant",
+  "value": 35669,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INVALID_ENUM": {
+  "kind": "constant",
+  "value": 1280,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INVALID_FRAMEBUFFER_OPERATION": {
+  "kind": "constant",
+  "value": 1286,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INVALID_OPERATION": {
+  "kind": "constant",
+  "value": 1282,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INVALID_VALUE": {
+  "kind": "constant",
+  "value": 1281,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.INVERT": {
+  "kind": "constant",
+  "value": 5386,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.KEEP": {
+  "kind": "constant",
+  "value": 7680,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LEQUAL": {
+  "kind": "constant",
+  "value": 515,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LESS": {
+  "kind": "constant",
+  "value": 513,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LINE_LOOP": {
+  "kind": "constant",
+  "value": 2,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LINE_STRIP": {
+  "kind": "constant",
+  "value": 3,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LINE_WIDTH": {
+  "kind": "constant",
+  "value": 2849,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LINEAR": {
+  "kind": "constant",
+  "value": 9729,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LINEAR_MIPMAP_LINEAR": {
+  "kind": "constant",
+  "value": 9987,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LINEAR_MIPMAP_NEAREST": {
+  "kind": "constant",
+  "value": 9985,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LUMINANCE": {
+  "kind": "constant",
+  "value": 6409,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.LUMINANCE_ALPHA": {
+  "kind": "constant",
+  "value": 6410,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.MIRRORED_REPEAT": {
+  "kind": "constant",
+  "value": 33648,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NEAREST": {
+  "kind": "constant",
+  "value": 9728,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NEAREST_MIPMAP_LINEAR": {
+  "kind": "constant",
+  "value": 9986,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NEAREST_MIPMAP_NEAREST": {
+  "kind": "constant",
+  "value": 9984,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NEVER": {
+  "kind": "constant",
+  "value": 512,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NICEST": {
+  "kind": "constant",
+  "value": 4354,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NO_ERROR": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NONE": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.NOTEQUAL": {
+  "kind": "constant",
+  "value": 517,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE": {
+  "kind": "constant",
+  "value": 1,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE_MINUS_CONSTANT_ALPHA": {
+  "kind": "constant",
+  "value": 32772,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE_MINUS_CONSTANT_COLOR": {
+  "kind": "constant",
+  "value": 32770,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE_MINUS_DST_ALPHA": {
+  "kind": "constant",
+  "value": 773,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE_MINUS_DST_COLOR": {
+  "kind": "constant",
+  "value": 775,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE_MINUS_SRC_ALPHA": {
+  "kind": "constant",
+  "value": 771,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ONE_MINUS_SRC_COLOR": {
+  "kind": "constant",
+  "value": 769,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.OUT_OF_MEMORY": {
+  "kind": "constant",
+  "value": 1285,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.PACK_ALIGNMENT": {
+  "kind": "constant",
+  "value": 3333,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.POLYGON_OFFSET_FACTOR": {
+  "kind": "constant",
+  "value": 32824,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.POLYGON_OFFSET_FILL": {
+  "kind": "constant",
+  "value": 32823,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.POLYGON_OFFSET_UNITS": {
+  "kind": "constant",
+  "value": 10752,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RED_BITS": {
+  "kind": "constant",
+  "value": 3410,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER": {
+  "kind": "constant",
+  "value": 36161,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_ALPHA_SIZE": {
+  "kind": "constant",
+  "value": 36179,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_BINDING": {
+  "kind": "constant",
+  "value": 36007,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_BLUE_SIZE": {
+  "kind": "constant",
+  "value": 36178,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_DEPTH_SIZE": {
+  "kind": "constant",
+  "value": 36180,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_GREEN_SIZE": {
+  "kind": "constant",
+  "value": 36177,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_HEIGHT": {
+  "kind": "constant",
+  "value": 36163,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_INTERNAL_FORMAT": {
+  "kind": "constant",
+  "value": 36164,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_RED_SIZE": {
+  "kind": "constant",
+  "value": 36176,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_STENCIL_SIZE": {
+  "kind": "constant",
+  "value": 36181,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RENDERBUFFER_WIDTH": {
+  "kind": "constant",
+  "value": 36162,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.REPEAT": {
+  "kind": "constant",
+  "value": 10497,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.REPLACE": {
+  "kind": "constant",
+  "value": 7681,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RGB": {
+  "kind": "constant",
+  "value": 6407,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RGB5_A1": {
+  "kind": "constant",
+  "value": 32855,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RGB565": {
+  "kind": "constant",
+  "value": 36194,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RGBA4": {
+  "kind": "constant",
+  "value": 32854,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.RGBA8": {
+  "kind": "constant",
+  "value": 32856,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLE_ALPHA_TO_COVERAGE": {
+  "kind": "constant",
+  "value": 32926,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLE_BUFFERS": {
+  "kind": "constant",
+  "value": 32936,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLE_COVERAGE": {
+  "kind": "constant",
+  "value": 32928,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLE_COVERAGE_INVERT": {
+  "kind": "constant",
+  "value": 32939,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLE_COVERAGE_VALUE": {
+  "kind": "constant",
+  "value": 32938,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLER_2D": {
+  "kind": "constant",
+  "value": 35678,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLER_CUBE": {
+  "kind": "constant",
+  "value": 35680,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SAMPLES": {
+  "kind": "constant",
+  "value": 32937,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SCISSOR_BOX": {
+  "kind": "constant",
+  "value": 3088,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SCISSOR_TEST": {
+  "kind": "constant",
+  "value": 3089,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SHADER_TYPE": {
+  "kind": "constant",
+  "value": 35663,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SHORT": {
+  "kind": "constant",
+  "value": 5122,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SRC_ALPHA": {
+  "kind": "constant",
+  "value": 770,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SRC_ALPHA_SATURATE": {
+  "kind": "constant",
+  "value": 776,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.SRC_COLOR": {
+  "kind": "constant",
+  "value": 768,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_ATTACHMENT": {
+  "kind": "constant",
+  "value": 36128,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_BACK_FAIL": {
+  "kind": "constant",
+  "value": 34817,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_BACK_FUNC": {
+  "kind": "constant",
+  "value": 34816,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_BACK_PASS_DEPTH_FAIL": {
+  "kind": "constant",
+  "value": 34818,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_BACK_PASS_DEPTH_PASS": {
+  "kind": "constant",
+  "value": 34819,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_BACK_REF": {
+  "kind": "constant",
+  "value": 36003,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_BITS": {
+  "kind": "constant",
+  "value": 3415,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_CLEAR_VALUE": {
+  "kind": "constant",
+  "value": 2961,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_FAIL": {
+  "kind": "constant",
+  "value": 2964,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_FUNC": {
+  "kind": "constant",
+  "value": 2962,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_INDEX8": {
+  "kind": "constant",
+  "value": 36168,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_PASS_DEPTH_FAIL": {
+  "kind": "constant",
+  "value": 2965,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_PASS_DEPTH_PASS": {
+  "kind": "constant",
+  "value": 2966,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_REF": {
+  "kind": "constant",
+  "value": 2967,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STENCIL_TEST": {
+  "kind": "constant",
+  "value": 2960,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.STREAM_DRAW": {
+  "kind": "constant",
+  "value": 35040,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE": {
+  "kind": "constant",
+  "value": 5890,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_2D": {
+  "kind": "constant",
+  "value": 3553,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_BINDING_2D": {
+  "kind": "constant",
+  "value": 32873,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_BINDING_CUBE_MAP": {
+  "kind": "constant",
+  "value": 34068,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP": {
+  "kind": "constant",
+  "value": 34067,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP_NEGATIVE_X": {
+  "kind": "constant",
+  "value": 34070,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP_NEGATIVE_Y": {
+  "kind": "constant",
+  "value": 34072,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP_NEGATIVE_Z": {
+  "kind": "constant",
+  "value": 34074,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP_POSITIVE_X": {
+  "kind": "constant",
+  "value": 34069,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP_POSITIVE_Y": {
+  "kind": "constant",
+  "value": 34071,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_CUBE_MAP_POSITIVE_Z": {
+  "kind": "constant",
+  "value": 34073,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_MAG_FILTER": {
+  "kind": "constant",
+  "value": 10240,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_MIN_FILTER": {
+  "kind": "constant",
+  "value": 10241,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_WRAP_S": {
+  "kind": "constant",
+  "value": 10242,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE_WRAP_T": {
+  "kind": "constant",
+  "value": 10243,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE0": {
+  "kind": "constant",
+  "value": 33984,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE1": {
+  "kind": "constant",
+  "value": 33985,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE10": {
+  "kind": "constant",
+  "value": 33994,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE11": {
+  "kind": "constant",
+  "value": 33995,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE12": {
+  "kind": "constant",
+  "value": 33996,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE13": {
+  "kind": "constant",
+  "value": 33997,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE14": {
+  "kind": "constant",
+  "value": 33998,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE15": {
+  "kind": "constant",
+  "value": 33999,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE16": {
+  "kind": "constant",
+  "value": 34000,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE17": {
+  "kind": "constant",
+  "value": 34001,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE18": {
+  "kind": "constant",
+  "value": 34002,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE19": {
+  "kind": "constant",
+  "value": 34003,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE2": {
+  "kind": "constant",
+  "value": 33986,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE20": {
+  "kind": "constant",
+  "value": 34004,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE21": {
+  "kind": "constant",
+  "value": 34005,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE22": {
+  "kind": "constant",
+  "value": 34006,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE23": {
+  "kind": "constant",
+  "value": 34007,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE24": {
+  "kind": "constant",
+  "value": 34008,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE25": {
+  "kind": "constant",
+  "value": 34009,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE26": {
+  "kind": "constant",
+  "value": 34010,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE27": {
+  "kind": "constant",
+  "value": 34011,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE28": {
+  "kind": "constant",
+  "value": 34012,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE29": {
+  "kind": "constant",
+  "value": 34013,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE3": {
+  "kind": "constant",
+  "value": 33987,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE30": {
+  "kind": "constant",
+  "value": 34014,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE31": {
+  "kind": "constant",
+  "value": 34015,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE4": {
+  "kind": "constant",
+  "value": 33988,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE5": {
+  "kind": "constant",
+  "value": 33989,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE6": {
+  "kind": "constant",
+  "value": 33990,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE7": {
+  "kind": "constant",
+  "value": 33991,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE8": {
+  "kind": "constant",
+  "value": 33992,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TEXTURE9": {
+  "kind": "constant",
+  "value": 33993,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TRIANGLE_FAN": {
+  "kind": "constant",
+  "value": 6,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.TRIANGLE_STRIP": {
+  "kind": "constant",
+  "value": 5,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNPACK_ALIGNMENT": {
+  "kind": "constant",
+  "value": 3317,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNPACK_COLORSPACE_CONVERSION_WEBGL": {
+  "kind": "constant",
+  "value": 37443,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNPACK_FLIP_Y_WEBGL": {
+  "kind": "constant",
+  "value": 37440,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNPACK_PREMULTIPLY_ALPHA_WEBGL": {
+  "kind": "constant",
+  "value": 37441,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNSIGNED_INT": {
+  "kind": "constant",
+  "value": 5125,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNSIGNED_SHORT": {
+  "kind": "constant",
+  "value": 5123,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNSIGNED_SHORT_4_4_4_4": {
+  "kind": "constant",
+  "value": 32819,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNSIGNED_SHORT_5_5_5_1": {
+  "kind": "constant",
+  "value": 32820,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.UNSIGNED_SHORT_5_6_5": {
+  "kind": "constant",
+  "value": 33635,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VALIDATE_STATUS": {
+  "kind": "constant",
+  "value": 35715,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING": {
+  "kind": "constant",
+  "value": 34975,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_ENABLED": {
+  "kind": "constant",
+  "value": 34338,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_NORMALIZED": {
+  "kind": "constant",
+  "value": 34922,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_POINTER": {
+  "kind": "constant",
+  "value": 34373,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_SIZE": {
+  "kind": "constant",
+  "value": 34339,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_STRIDE": {
+  "kind": "constant",
+  "value": 34340,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VERTEX_ATTRIB_ARRAY_TYPE": {
+  "kind": "constant",
+  "value": 34341,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.VIEWPORT": {
+  "kind": "constant",
+  "value": 2978,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ },
+ "WebGLRenderingContext.ZERO": {
+  "kind": "constant",
+  "value": 0,
+  "file": "src/core/webapi/modules/canvas/WebGLRenderingContext.zig",
+  "status": "unverified"
+ }
+}

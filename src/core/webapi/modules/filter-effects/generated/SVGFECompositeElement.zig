@@ -59,11 +59,11 @@ pub const JsApi = struct {
     pub const member_9 = bridge.accessor(Stub.getNull, null, .{ .js_name = "width" });
     pub const member_10 = bridge.accessor(Stub.getNull, null, .{ .js_name = "x" });
     pub const member_11 = bridge.accessor(Stub.getNull, null, .{ .js_name = "y" });
-    pub const SVG_FECOMPOSITE_OPERATOR_ARITHMETIC = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPOSITE_OPERATOR_ATOP = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPOSITE_OPERATOR_IN = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPOSITE_OPERATOR_OUT = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPOSITE_OPERATOR_OVER = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPOSITE_OPERATOR_UNKNOWN = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPOSITE_OPERATOR_XOR = bridge.property(null, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_ARITHMETIC = bridge.property(6, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_ATOP = bridge.property(4, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_IN = bridge.property(2, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_OUT = bridge.property(3, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_OVER = bridge.property(1, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_UNKNOWN = bridge.property(0, .{ .template = true });
+    pub const SVG_FECOMPOSITE_OPERATOR_XOR = bridge.property(5, .{ .template = true });
 };

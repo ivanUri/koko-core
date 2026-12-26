@@ -47,6 +47,6 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const DEPTH_STENCIL_TEXTURE_MODE_WEBGL = bridge.property(null, .{ .template = true });
-    pub const STENCIL_INDEX_WEBGL = bridge.property(null, .{ .template = true });
+    pub const DEPTH_STENCIL_TEXTURE_MODE_WEBGL = bridge.property(0x90EA, .{ .template = true });
+    pub const STENCIL_INDEX_WEBGL = bridge.property(0x1901, .{ .template = true });
 };

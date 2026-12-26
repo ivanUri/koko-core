@@ -47,9 +47,9 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const GPU_DISJOINT_EXT = bridge.property(null, .{ .template = true });
-    pub const QUERY_COUNTER_BITS_EXT = bridge.property(null, .{ .template = true });
-    pub const TIME_ELAPSED_EXT = bridge.property(null, .{ .template = true });
-    pub const TIMESTAMP_EXT = bridge.property(null, .{ .template = true });
+    pub const GPU_DISJOINT_EXT = bridge.property(0x8FBB, .{ .template = true });
+    pub const QUERY_COUNTER_BITS_EXT = bridge.property(0x8864, .{ .template = true });
+    pub const TIME_ELAPSED_EXT = bridge.property(0x88BF, .{ .template = true });
+    pub const TIMESTAMP_EXT = bridge.property(0x8E28, .{ .template = true });
     pub const member_4 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "queryCounterEXT" });
 };

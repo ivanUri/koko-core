@@ -49,7 +49,7 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
     pub const member_0 = bridge.accessor(Stub.getZero, null, .{ .js_name = "code" });
     pub const member_1 = bridge.accessor(Stub.getEmptyString, null, .{ .js_name = "message" });
-    pub const PERMISSION_DENIED = bridge.property(null, .{ .template = true });
-    pub const POSITION_UNAVAILABLE = bridge.property(null, .{ .template = true });
-    pub const TIMEOUT = bridge.property(null, .{ .template = true });
+    pub const PERMISSION_DENIED = bridge.property(1, .{ .template = true });
+    pub const POSITION_UNAVAILABLE = bridge.property(2, .{ .template = true });
+    pub const TIMEOUT = bridge.property(3, .{ .template = true });
 };

@@ -46,10 +46,10 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
         pub const enumerable = false;
     };
-    pub const COPY_DST = bridge.property(null, .{ .template = true });
-    pub const COPY_SRC = bridge.property(null, .{ .template = true });
-    pub const RENDER_ATTACHMENT = bridge.property(null, .{ .template = true });
-    pub const STORAGE_BINDING = bridge.property(null, .{ .template = true });
-    pub const TEXTURE_BINDING = bridge.property(null, .{ .template = true });
-    pub const TRANSIENT_ATTACHMENT = bridge.property(null, .{ .template = true });
+    pub const COPY_DST = bridge.property(0x02, .{ .template = true });
+    pub const COPY_SRC = bridge.property(0x01, .{ .template = true });
+    pub const RENDER_ATTACHMENT = bridge.property(0x10, .{ .template = true });
+    pub const STORAGE_BINDING = bridge.property(0x08, .{ .template = true });
+    pub const TEXTURE_BINDING = bridge.property(0x04, .{ .template = true });
+    pub const TRANSIENT_ATTACHMENT = bridge.property(0x20, .{ .template = true });
 };

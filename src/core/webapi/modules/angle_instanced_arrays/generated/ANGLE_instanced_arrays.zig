@@ -47,7 +47,7 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const VERTEX_ATTRIB_ARRAY_DIVISOR_ANGLE = bridge.property(null, .{ .template = true });
+    pub const VERTEX_ATTRIB_ARRAY_DIVISOR_ANGLE = bridge.property(0x88FE, .{ .template = true });
     pub const member_1 = bridge.function(Stub.noop, .{ .length = 4, .js_name = "drawArraysInstancedANGLE" });
     pub const member_2 = bridge.function(Stub.noop, .{ .length = 5, .js_name = "drawElementsInstancedANGLE" });
     pub const member_3 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "vertexAttribDivisorANGLE" });

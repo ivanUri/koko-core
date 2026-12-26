@@ -47,9 +47,9 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const FILL_WEBGL = bridge.property(null, .{ .template = true });
-    pub const LINE_WEBGL = bridge.property(null, .{ .template = true });
-    pub const POLYGON_MODE_WEBGL = bridge.property(null, .{ .template = true });
-    pub const POLYGON_OFFSET_LINE_WEBGL = bridge.property(null, .{ .template = true });
+    pub const FILL_WEBGL = bridge.property(0x1B02, .{ .template = true });
+    pub const LINE_WEBGL = bridge.property(0x1B01, .{ .template = true });
+    pub const POLYGON_MODE_WEBGL = bridge.property(0x0B40, .{ .template = true });
+    pub const POLYGON_OFFSET_LINE_WEBGL = bridge.property(0x2A02, .{ .template = true });
     pub const member_4 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "polygonModeWEBGL" });
 };

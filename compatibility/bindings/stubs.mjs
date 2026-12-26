@@ -237,7 +237,7 @@ function renderStub(definition, relativePrefix) {
       const setter = member.readonly ? "null" : member.static ? "Stub.setNullStatic" : "Stub.setNull";
       lines.push(`    pub const ${field} = bridge.accessor(${getter}, ${setter}, ${options(Boolean(member.static), name)});`);
     } else if (member.kind === "constant") {
-      lines.push(`    pub const ${zigIdent(name)} = bridge.property(null, .{ .template = true });`);
+      lines.push(`    pub const ${zigIdent(name)} = bridge.property(${/^-?(0x[0-9A-Fa-f]+|\d+)$/.test(String(member.value)) ? member.value : "null"}, .{ .template = true });`);
     } else if (["iterable", "async-iterable", "maplike", "setlike"].includes(member.kind)) {
       lines.push(`    pub const ${field} = bridge.iterator(Stub, .{ .async = ${member.kind === "async-iterable"} });`);
     } else if (member.kind === "callable") {

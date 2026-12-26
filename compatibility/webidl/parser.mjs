@@ -29,7 +29,7 @@ function tokenize(source) {
       tokens.push({ value: source.slice(start, index), start });
       continue;
     }
-    const match = source.slice(index).match(/^(?:[A-Za-z_$][\w$-]*|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/);
+    const match = source.slice(index).match(/^(?:[A-Za-z_$][\w$-]*|-?0[xX][0-9A-Fa-f]+|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/);
     if (match) {
       index += match[0].length;
       tokens.push({ value: match[0], start });

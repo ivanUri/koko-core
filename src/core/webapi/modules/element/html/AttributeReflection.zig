@@ -201,3 +201,21 @@ pub fn InputDimension(comptime T: type, comptime name: []const u8) type {
         pub const set = NonNegativeInteger(T, name).set;
     };
 }
+
+// Reflected long: any 32-bit signed integer, zero when absent or invalid.
+pub fn Long(comptime T: type, comptime name: []const u8) type {
+    return struct {
+        pub fn get(self: *T) i32 {
+            const raw = self.asElement().getAttributeSafe(.wrap(name)) orelse return 0;
+            const value = std.mem.trimStart(u8, raw, " \t\n\r\x0c");
+            var end: usize = if (value.len > 0 and (value[0] == '-' or value[0] == '+')) 1 else 0;
+            while (end < value.len and std.ascii.isDigit(value[end])) : (end += 1) {}
+            return std.fmt.parseInt(i32, value[0..end], 10) catch 0;
+        }
+        pub fn set(self: *T, value: i32, frame: *Frame) !void {
+            var buffer: [16]u8 = undefined;
+            const text = try std.fmt.bufPrint(&buffer, "{d}", .{value});
+            try self.asElement().setAttributeSafe(.wrap(name), .wrap(text), frame);
+        }
+    };
+}

@@ -47,5 +47,5 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const UNSIGNED_INT_24_8_WEBGL = bridge.property(null, .{ .template = true });
+    pub const UNSIGNED_INT_24_8_WEBGL = bridge.property(0x84FA, .{ .template = true });
 };

@@ -47,6 +47,6 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const POLYGON_OFFSET_CLAMP_EXT = bridge.property(null, .{ .template = true });
+    pub const POLYGON_OFFSET_CLAMP_EXT = bridge.property(0x8E1B, .{ .template = true });
     pub const member_1 = bridge.function(Stub.noop, .{ .length = 3, .js_name = "polygonOffsetClampEXT" });
 };

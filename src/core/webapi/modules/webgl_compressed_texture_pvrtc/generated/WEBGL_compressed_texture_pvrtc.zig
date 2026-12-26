@@ -47,8 +47,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const COMPRESSED_RGB_PVRTC_2BPPV1_IMG = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGB_PVRTC_4BPPV1_IMG = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGBA_PVRTC_2BPPV1_IMG = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGBA_PVRTC_4BPPV1_IMG = bridge.property(null, .{ .template = true });
+    pub const COMPRESSED_RGB_PVRTC_2BPPV1_IMG = bridge.property(0x8C01, .{ .template = true });
+    pub const COMPRESSED_RGB_PVRTC_4BPPV1_IMG = bridge.property(0x8C00, .{ .template = true });
+    pub const COMPRESSED_RGBA_PVRTC_2BPPV1_IMG = bridge.property(0x8C03, .{ .template = true });
+    pub const COMPRESSED_RGBA_PVRTC_4BPPV1_IMG = bridge.property(0x8C02, .{ .template = true });
 };

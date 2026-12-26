@@ -47,9 +47,9 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_OVR = bridge.property(null, .{ .template = true });
-    pub const FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_OVR = bridge.property(null, .{ .template = true });
-    pub const FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR = bridge.property(null, .{ .template = true });
-    pub const MAX_VIEWS_OVR = bridge.property(null, .{ .template = true });
+    pub const FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_OVR = bridge.property(0x9632, .{ .template = true });
+    pub const FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_OVR = bridge.property(0x9630, .{ .template = true });
+    pub const FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR = bridge.property(0x9633, .{ .template = true });
+    pub const MAX_VIEWS_OVR = bridge.property(0x9631, .{ .template = true });
     pub const member_4 = bridge.function(Stub.noop, .{ .length = 6, .js_name = "framebufferTextureMultiviewOVR" });
 };

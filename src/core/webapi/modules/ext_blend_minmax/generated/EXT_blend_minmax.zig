@@ -47,6 +47,6 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const MAX_EXT = bridge.property(null, .{ .template = true });
-    pub const MIN_EXT = bridge.property(null, .{ .template = true });
+    pub const MAX_EXT = bridge.property(0x8008, .{ .template = true });
+    pub const MIN_EXT = bridge.property(0x8007, .{ .template = true });
 };

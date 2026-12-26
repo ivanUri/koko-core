@@ -55,9 +55,9 @@ pub const JsApi = struct {
     pub const member_5 = bridge.accessor(Stub.getNull, null, .{ .js_name = "width" });
     pub const member_6 = bridge.accessor(Stub.getNull, null, .{ .js_name = "x" });
     pub const member_7 = bridge.accessor(Stub.getNull, null, .{ .js_name = "y" });
-    pub const SVG_FECOLORMATRIX_TYPE_HUEROTATE = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOLORMATRIX_TYPE_LUMINANCETOALPHA = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOLORMATRIX_TYPE_MATRIX = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOLORMATRIX_TYPE_SATURATE = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOLORMATRIX_TYPE_UNKNOWN = bridge.property(null, .{ .template = true });
+    pub const SVG_FECOLORMATRIX_TYPE_HUEROTATE = bridge.property(3, .{ .template = true });
+    pub const SVG_FECOLORMATRIX_TYPE_LUMINANCETOALPHA = bridge.property(4, .{ .template = true });
+    pub const SVG_FECOLORMATRIX_TYPE_MATRIX = bridge.property(1, .{ .template = true });
+    pub const SVG_FECOLORMATRIX_TYPE_SATURATE = bridge.property(2, .{ .template = true });
+    pub const SVG_FECOLORMATRIX_TYPE_UNKNOWN = bridge.property(0, .{ .template = true });
 };

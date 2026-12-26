@@ -21,8 +21,6 @@ const Element = @import("../dom/Element.zig");
 
 pub const Lookup = std.AutoHashMapUnmanaged(Key, *AnimatedString);
 
-const String = String;
-
 const AnimatedString = @This();
 
 _kind: Kind,

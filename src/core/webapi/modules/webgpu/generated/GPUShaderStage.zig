@@ -46,7 +46,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
         pub const enumerable = false;
     };
-    pub const COMPUTE = bridge.property(null, .{ .template = true });
-    pub const FRAGMENT = bridge.property(null, .{ .template = true });
-    pub const VERTEX = bridge.property(null, .{ .template = true });
+    pub const COMPUTE = bridge.property(0x4, .{ .template = true });
+    pub const FRAGMENT = bridge.property(0x2, .{ .template = true });
+    pub const VERTEX = bridge.property(0x1, .{ .template = true });
 };
