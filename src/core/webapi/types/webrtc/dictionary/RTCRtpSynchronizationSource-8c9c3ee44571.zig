@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 384,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "RTCRtpContributingSource",
     .type = .{ .kind = .none },
-    .values = &.{  },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .dictionary,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .dictionary,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

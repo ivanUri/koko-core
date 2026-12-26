@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "TextEvent";
 pub const definition_id = "webref/interface/TextEvent";
 pub const owner = "src/core/webapi/modules/event/TextEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "TextEvent/attribute/data/93602bbe7988577ec200893a", .name = "data", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"data\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "uievents.idl", .source_line = 157, .structural_status = .typed },

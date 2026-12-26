@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 69,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "union/9b22d31abcee7dff6097f9fc", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/interface/File", .kind = .interface, .native_kind = .reference, .idl = "File", .name = "File", .nullable = false }, .{ .id = "builtin/USVString", .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false } } },
-    .values = &.{  },
+    .type = .{ .id = "union/9b22d31abcee7dff6097f9fc", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/interface/File", .kind = .interface, .native_kind = .reference, .idl = "File", .name = "File", .nullable = false }, .{ .id = "builtin/USVString", .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false } } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

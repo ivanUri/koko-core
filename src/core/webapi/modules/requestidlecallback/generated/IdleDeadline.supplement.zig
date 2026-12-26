@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "IdleDeadline";
 pub const definition_id = "webref/interface/IdleDeadline";
 pub const owner = "src/core/webapi/modules/scheduling-apis/IdleDeadline.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "IdleDeadline/attribute/didTimeout/e2b0fcb8b4a4f913a44658fe", .name = "didTimeout", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"didTimeout\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "requestidlecallback.idl", .source_line = 17, .structural_status = .typed },

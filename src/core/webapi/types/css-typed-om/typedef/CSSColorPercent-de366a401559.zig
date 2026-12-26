@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 356,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "union/5aa9ea8e94e2df44e73c3a41", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/typedef/CSSNumberish", .kind = .typedef, .native_kind = .typedef, .idl = "CSSNumberish", .name = "CSSNumberish", .nullable = false, .target = &.{ .id = "union/11a6bbcdeb9ed84a2f79282e", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } }, .{ .id = "webref/typedef/CSSKeywordish", .kind = .typedef, .native_kind = .typedef, .idl = "CSSKeywordish", .name = "CSSKeywordish", .nullable = false, .target = &.{ .id = "union/77314ea41cd78b50c54d0e37", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } } } },
-    .values = &.{  },
+    .type = .{ .id = "union/5aa9ea8e94e2df44e73c3a41", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/typedef/CSSNumberish", .kind = .typedef, .native_kind = .typedef, .idl = "CSSNumberish", .name = "CSSNumberish", .nullable = false, .target = &.{ .id = "union/11a6bbcdeb9ed84a2f79282e", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false } }, .{ .id = "webref/typedef/CSSKeywordish", .kind = .typedef, .native_kind = .typedef, .idl = "CSSKeywordish", .name = "CSSKeywordish", .nullable = false, .target = &.{ .id = "union/77314ea41cd78b50c54d0e37", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false } } } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

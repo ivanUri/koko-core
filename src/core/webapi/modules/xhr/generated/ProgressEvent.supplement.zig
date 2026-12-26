@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "ProgressEvent";
 pub const definition_id = "webref/interface/ProgressEvent";
 pub const owner = "src/core/webapi/modules/event/ProgressEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "ProgressEvent/attribute/lengthComputable/66d0dc65e14f15814a049c41", .name = "lengthComputable", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"lengthComputable\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "xhr.idl", .source_line = 90, .structural_status = .typed },

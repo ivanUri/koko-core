@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 6,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "union/9162eafaff985e7b3825008f", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .{ .id = "generic/sequence", .kind = .generic, .native_kind = .sequence, .idl = "sequence", .name = "sequence", .nullable = false } } },
-    .values = &.{  },
+    .type = .{ .id = "union/9162eafaff985e7b3825008f", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .{ .id = "generic/sequence", .kind = .generic, .native_kind = .sequence, .idl = "sequence", .name = "sequence", .nullable = false } } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "CloseEvent";
 pub const definition_id = "webref/interface/CloseEvent";
 pub const owner = "src/core/webapi/modules/event/CloseEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "CloseEvent/attribute/code/df43a45b85367a1117c5b44b", .name = "code", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"code\",\"static\":false,\"special\":[],\"type\":\"unsigned short\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned short", .kind = .builtin, .native_kind = .u16, .idl = "unsigned short", .name = "unsigned short", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "websockets.idl", .source_line = 40, .structural_status = .typed },

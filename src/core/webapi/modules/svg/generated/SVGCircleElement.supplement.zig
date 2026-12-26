@@ -13,5 +13,4 @@ pub const missing_members = &.{
     structural.Member{ .id = "SVGCircleElement/attribute/r/afb76f71c2867e4e8f0791f3", .name = "r", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"r\",\"static\":false,\"special\":[],\"type\":\"SVGAnimatedLength\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/SVGAnimatedLength", .kind = .interface, .native_kind = .reference, .idl = "SVGAnimatedLength", .name = "SVGAnimatedLength", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "SVG.idl", .source_line = 385, .structural_status = .typed },
 };
 
-pub const unverified_members = &.{
-};
+pub const unverified_members = &.{};

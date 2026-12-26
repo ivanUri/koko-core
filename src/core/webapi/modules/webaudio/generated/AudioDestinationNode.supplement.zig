@@ -11,5 +11,4 @@ pub const missing_members = &.{
     structural.Member{ .id = "AudioDestinationNode/attribute/maxChannelCount/89fa21730a7ba2ae847907a1", .name = "maxChannelCount", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"maxChannelCount\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webaudio.idl", .source_line = 288, .structural_status = .typed },
 };
 
-pub const unverified_members = &.{
-};
+pub const unverified_members = &.{};

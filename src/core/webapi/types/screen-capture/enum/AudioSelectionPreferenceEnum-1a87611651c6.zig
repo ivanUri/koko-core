@@ -6,17 +6,17 @@ const structural = @import("../../Structural.zig");
 pub const definition = structural.Definition{
     .id = "webref/enum/AudioSelectionPreferenceEnum",
     .name = "AudioSelectionPreferenceEnum",
-    .kind = .enum,
+    .kind = .@"enum",
     .specification = "OTHER",
     .source_file = "screen-capture.idl",
     .source_line = 48,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
     .type = .{ .kind = .none },
-    .values = &.{ "preferred" },
+    .values = &.{"preferred"},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .enum,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .@"enum",
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "HashChangeEvent";
 pub const definition_id = "webref/interface/HashChangeEvent";
 pub const owner = "src/core/webapi/modules/event/HashChangeEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "HashChangeEvent/attribute/newURL/e5140a8d0b6465db901e7c16", .name = "newURL", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"newURL\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/USVString", .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2140, .structural_status = .typed },

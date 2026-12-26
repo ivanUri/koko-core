@@ -29,5 +29,4 @@ pub const missing_members = &.{
     structural.Member{ .id = "SVGAElement/attribute/username/b47c9599c1d076736ba3b57a", .name = "username", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"username\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/USVString", .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 399, .structural_status = .typed },
 };
 
-pub const unverified_members = &.{
-};
+pub const unverified_members = &.{};

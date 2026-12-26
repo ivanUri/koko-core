@@ -16,10 +16,8 @@ pub const definition = structural.Definition{
     .secure_context = false,
     .inheritance = "",
     .type = .{ .kind = .none },
-    .values = &.{  },
-    .members = &.{
-        structural.Member{ .id = "EXT_depth_clamp/constant/DEPTH_CLAMP_EXT/5f66b1f85ee21b08414d3993", .name = "DEPTH_CLAMP_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"DEPTH_CLAMP_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/typedef/GLenum", .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = &.{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_depth_clamp.idl", .source_line = 8, .structural_status = .integrated }
-    },
+    .values = &.{},
+    .members = &.{structural.Member{ .id = "EXT_depth_clamp/constant/DEPTH_CLAMP_EXT/5f66b1f85ee21b08414d3993", .name = "DEPTH_CLAMP_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"DEPTH_CLAMP_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/typedef/GLenum", .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = &.{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_depth_clamp.idl", .source_line = 8, .structural_status = .integrated }},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
@@ -27,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .interface,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .interface,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "FocusEvent";
 pub const definition_id = "webref/interface/FocusEvent";
 pub const owner = "src/core/webapi/modules/event/FocusEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "FocusEvent/attribute/relatedTarget/f200dca23ba9f3506214ab61", .name = "relatedTarget", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"relatedTarget\",\"static\":false,\"special\":[],\"type\":\"EventTarget?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/EventTarget", .kind = .interface, .native_kind = .reference, .idl = "EventTarget", .name = "EventTarget", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "uievents.idl", .source_line = 21, .structural_status = .typed },

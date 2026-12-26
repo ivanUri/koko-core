@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "WEBGL_lose_context";
 pub const definition_id = "webref/interface/WEBGL_lose_context";
 pub const owner = "src/core/webapi/modules/canvas/WebGLRenderingContext.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "WEBGL_lose_context/operation/loseContext/e0f644dc674c4e1f2c48c614", .name = "loseContext", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"loseContext\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/undefined", .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .return_type = .{ .id = "builtin/undefined", .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "WEBGL_lose_context.idl", .source_line = 8, .structural_status = .typed },

@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "TextMetrics";
 pub const definition_id = "webref/interface/TextMetrics";
 pub const owner = "src/core/webapi/modules/canvas/TextMetrics.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "TextMetrics/attribute/actualBoundingBoxAscent/9c47a2996ac01c2263613b9b", .name = "actualBoundingBoxAscent", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"actualBoundingBoxAscent\",\"static\":false,\"special\":[],\"type\":\"double\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/double", .kind = .builtin, .native_kind = .f64, .idl = "double", .name = "double", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1562, .structural_status = .typed },

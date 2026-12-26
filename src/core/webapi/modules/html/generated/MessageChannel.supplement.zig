@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "MessageChannel";
 pub const definition_id = "webref/interface/MessageChannel";
 pub const owner = "src/core/webapi/modules/event/MessageChannel.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "MessageChannel/attribute/port1/13762631a7af0490b5e58eca", .name = "port1", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"port1\",\"static\":false,\"special\":[],\"type\":\"MessagePort\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/MessagePort", .kind = .interface, .native_kind = .reference, .idl = "MessagePort", .name = "MessagePort", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2736, .structural_status = .typed },

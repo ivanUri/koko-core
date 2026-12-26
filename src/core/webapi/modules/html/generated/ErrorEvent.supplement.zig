@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "ErrorEvent";
 pub const definition_id = "webref/interface/ErrorEvent";
 pub const owner = "src/core/webapi/modules/event/ErrorEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "ErrorEvent/attribute/colno/2335ab55c71928661334f047", .name = "colno", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"colno\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2210, .structural_status = .typed },

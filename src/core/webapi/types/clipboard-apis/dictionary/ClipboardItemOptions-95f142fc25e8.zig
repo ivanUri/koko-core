@@ -12,14 +12,12 @@ pub const definition = structural.Definition{
     .source_line = 49,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
     .type = .{ .kind = .none },
-    .values = &.{  },
-    .members = &.{
-        structural.Member{ .id = "dictionary/ClipboardItemOptions/dictionary-member/presentationStyle/d062226d27ea1fd39e65d1fd", .name = "presentationStyle", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"presentationStyle\",\"static\":false,\"special\":[],\"type\":\"PresentationStyle\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/enum/PresentationStyle", .kind = .enum, .native_kind = .enum, .idl = "PresentationStyle", .name = "PresentationStyle", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"unspecified\"", .source_file = "clipboard-apis.idl", .source_line = 50, .structural_status = .integrated }
-    },
+    .values = &.{},
+    .members = &.{structural.Member{ .id = "dictionary/ClipboardItemOptions/dictionary-member/presentationStyle/d062226d27ea1fd39e65d1fd", .name = "presentationStyle", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"presentationStyle\",\"static\":false,\"special\":[],\"type\":\"PresentationStyle\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/enum/PresentationStyle", .kind = .@"enum", .native_kind = .@"enum", .idl = "PresentationStyle", .name = "PresentationStyle", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"unspecified\"", .source_file = "clipboard-apis.idl", .source_line = 50, .structural_status = .integrated }},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
@@ -27,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .dictionary,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .dictionary,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

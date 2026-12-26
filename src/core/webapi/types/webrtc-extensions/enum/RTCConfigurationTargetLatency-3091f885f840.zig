@@ -6,13 +6,13 @@ const structural = @import("../../Structural.zig");
 pub const definition = structural.Definition{
     .id = "webref/enum/RTCConfigurationTargetLatency",
     .name = "RTCConfigurationTargetLatency",
-    .kind = .enum,
+    .kind = .@"enum",
     .specification = "WEBRTC",
     .source_file = "webrtc-extensions.idl",
     .source_line = 90,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
     .type = .{ .kind = .none },
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .enum,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .@"enum",
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

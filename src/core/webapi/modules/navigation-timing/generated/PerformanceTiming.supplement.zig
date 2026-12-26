@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "PerformanceTiming";
 pub const definition_id = "webref/interface/PerformanceTiming";
 pub const owner = "src/core/webapi/modules/performance-timeline/Performance.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "PerformanceTiming/attribute/connectEnd/8384348c7c22e70497d79c6f", .name = "connectEnd", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"connectEnd\",\"static\":false,\"special\":[],\"type\":\"unsigned long long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned long long", .kind = .builtin, .native_kind = .u64, .idl = "unsigned long long", .name = "unsigned long long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "navigation-timing.idl", .source_line = 53, .structural_status = .typed },

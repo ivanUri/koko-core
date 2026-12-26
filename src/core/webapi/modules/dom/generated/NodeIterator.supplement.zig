@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "NodeIterator";
 pub const definition_id = "webref/interface/NodeIterator";
 pub const owner = "src/core/webapi/modules/dom/DOMNodeIterator.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "NodeIterator/attribute/filter/6afef76fb8fe4f9ada71adc6", .name = "filter", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"filter\",\"static\":false,\"special\":[],\"type\":\"NodeFilter?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/callback-interface/NodeFilter", .kind = .callback_interface, .native_kind = .callback, .idl = "NodeFilter", .name = "NodeFilter", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 554, .structural_status = .typed },

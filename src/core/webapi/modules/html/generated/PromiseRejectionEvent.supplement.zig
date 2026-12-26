@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "PromiseRejectionEvent";
 pub const definition_id = "webref/interface/PromiseRejectionEvent";
 pub const owner = "src/core/webapi/modules/event/PromiseRejectionEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "PromiseRejectionEvent/attribute/promise/4c0ea742a9ac8ea7d5f20478", .name = "promise", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"promise\",\"static\":false,\"special\":[],\"type\":\"object\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/object", .kind = .builtin, .native_kind = .object, .idl = "object", .name = "object", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2226, .structural_status = .typed },

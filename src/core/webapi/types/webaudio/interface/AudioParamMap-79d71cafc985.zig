@@ -12,14 +12,12 @@ pub const definition = structural.Definition{
     .source_line = 627,
     .partial = false,
     .applicable = true,
-    .exposure_contexts = &.{ "Window" },
+    .exposure_contexts = &.{"Window"},
     .secure_context = false,
     .inheritance = "",
     .type = .{ .kind = .none },
-    .values = &.{  },
-    .members = &.{
-        structural.Member{ .id = "AudioParamMap/maplike/anonymous/e03a6be1254ef3344c724e7f", .name = "maplike", .kind = .maplike, .signature = "{\"kind\":\"maplike\",\"name\":null,\"static\":false,\"special\":[],\"type\":\"DOMString,AudioParam\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "external/DOMString,AudioParam", .kind = .external, .native_kind = .reference, .idl = "DOMString,AudioParam", .name = "DOMString,AudioParam", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webaudio.idl", .source_line = 628, .structural_status = .integrated }
-    },
+    .values = &.{},
+    .members = &.{structural.Member{ .id = "AudioParamMap/maplike/anonymous/e03a6be1254ef3344c724e7f", .name = "maplike", .kind = .maplike, .signature = "{\"kind\":\"maplike\",\"name\":null,\"static\":false,\"special\":[],\"type\":\"DOMString,AudioParam\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "external/DOMString,AudioParam", .kind = .external, .native_kind = .reference, .idl = "DOMString,AudioParam", .name = "DOMString,AudioParam", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webaudio.idl", .source_line = 628, .structural_status = .integrated }},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
@@ -27,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .interface,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .interface,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

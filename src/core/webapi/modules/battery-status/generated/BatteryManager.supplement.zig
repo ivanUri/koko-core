@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "BatteryManager";
 pub const definition_id = "webref/interface/BatteryManager";
 pub const owner = "src/core/webapi/modules/battery-status/BatteryManager.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "BatteryManager/attribute/charging/90d228fba68e558b1cce0e10", .name = "charging", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"charging\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "battery-status.idl", .source_line = 13, .structural_status = .typed },

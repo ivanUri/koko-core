@@ -12,14 +12,12 @@ pub const definition = structural.Definition{
     .source_line = 215,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "KeyAlgorithm",
     .type = .{ .kind = .none },
-    .values = &.{  },
-    .members = &.{
-        structural.Member{ .id = "dictionary/AesKeyAlgorithm/dictionary-member/length/4a776683b7c5d03734db0c1d", .name = "length", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"length\",\"static\":false,\"special\":[],\"type\":\"[EnforceRange]unsigned short\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .id = "external/[EnforceRange]unsigned short", .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]unsigned short", .name = "[EnforceRange]unsigned short", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 216, .structural_status = .integrated }
-    },
+    .values = &.{},
+    .members = &.{structural.Member{ .id = "dictionary/AesKeyAlgorithm/dictionary-member/length/4a776683b7c5d03734db0c1d", .name = "length", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"length\",\"static\":false,\"special\":[],\"type\":\"[EnforceRange]unsigned short\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .id = "external/[EnforceRange]unsigned short", .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]unsigned short", .name = "[EnforceRange]unsigned short", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto.idl", .source_line = 216, .structural_status = .integrated }},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
@@ -27,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .dictionary,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .dictionary,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

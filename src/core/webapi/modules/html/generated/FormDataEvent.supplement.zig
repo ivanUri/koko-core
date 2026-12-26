@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "FormDataEvent";
 pub const definition_id = "webref/interface/FormDataEvent";
 pub const owner = "src/core/webapi/modules/event/FormDataEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "FormDataEvent/attribute/formData/9437464c815b6ece86ec0506", .name = "formData", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"formData\",\"static\":false,\"special\":[],\"type\":\"FormData\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/FormData", .kind = .interface, .native_kind = .reference, .idl = "FormData", .name = "FormData", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1227, .structural_status = .typed },

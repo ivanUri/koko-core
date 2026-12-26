@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 6,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "union/251144ea6f5aa6a61c3b3504", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/Float32Array", .kind = .builtin, .native_kind = .reference, .idl = "Float32Array", .name = "Float32Array", .nullable = false }, .{ .id = "builtin/Float64Array", .kind = .builtin, .native_kind = .reference, .idl = "Float64Array", .name = "Float64Array", .nullable = false }, .{ .id = "webref/interface/DOMMatrix", .kind = .interface, .native_kind = .reference, .idl = "DOMMatrix", .name = "DOMMatrix", .nullable = false } } },
-    .values = &.{  },
+    .type = .{ .id = "union/251144ea6f5aa6a61c3b3504", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/Float32Array", .kind = .builtin, .native_kind = .reference, .idl = "Float32Array", .name = "Float32Array", .nullable = false }, .{ .id = "builtin/Float64Array", .kind = .builtin, .native_kind = .reference, .idl = "Float64Array", .name = "Float64Array", .nullable = false }, .{ .id = "webref/interface/DOMMatrix", .kind = .interface, .native_kind = .reference, .idl = "DOMMatrix", .name = "DOMMatrix", .nullable = false } } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "ValidityState";
 pub const definition_id = "webref/interface/ValidityState";
 pub const owner = "src/core/webapi/modules/element/html/ValidityState.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "ValidityState/attribute/badInput/4d8077224505fc692c4daad2", .name = "badInput", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"badInput\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1207, .structural_status = .typed },

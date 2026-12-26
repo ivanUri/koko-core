@@ -12,5 +12,4 @@ pub const missing_members = &.{
     structural.Member{ .id = "SVGPolygonElement/attribute/points/a2090e3ab383f225eb2a5544", .name = "points", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"points\",\"static\":false,\"special\":[],\"type\":\"SVGPointList\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/SVGPointList", .kind = .interface, .native_kind = .reference, .idl = "SVGPointList", .name = "SVGPointList", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "SVG.idl", .source_line = 402, .structural_status = .typed },
 };
 
-pub const unverified_members = &.{
-};
+pub const unverified_members = &.{};

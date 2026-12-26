@@ -16,7 +16,7 @@ pub const definition = structural.Definition{
     .secure_context = false,
     .inheritance = "XMLHttpRequestEventTarget",
     .type = .{ .kind = .none },
-    .values = &.{  },
+    .values = &.{},
     .members = &.{},
     .owner = "src/core/webapi/modules/net/XMLHttpRequestUpload.zig",
     .owner_kind = .handwritten,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .interface,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .interface,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

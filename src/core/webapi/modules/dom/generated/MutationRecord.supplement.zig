@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "MutationRecord";
 pub const definition_id = "webref/interface/MutationRecord";
 pub const owner = "src/core/webapi/modules/dom/MutationObserver.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "MutationRecord/attribute/addedNodes/e665f5541005ebedb648fa2c", .name = "addedNodes", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"addedNodes\",\"static\":false,\"special\":[],\"type\":\"NodeList\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/NodeList", .kind = .interface, .native_kind = .reference, .idl = "NodeList", .name = "NodeList", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 199, .structural_status = .typed },

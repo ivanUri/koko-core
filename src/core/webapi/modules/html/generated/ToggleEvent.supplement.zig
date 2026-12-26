@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "ToggleEvent";
 pub const definition_id = "webref/interface/ToggleEvent";
 pub const owner = "src/core/webapi/modules/event/ToggleEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "ToggleEvent/attribute/newState/e24f020f5e506ecd3b185fac", .name = "newState", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"newState\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1730, .structural_status = .typed },

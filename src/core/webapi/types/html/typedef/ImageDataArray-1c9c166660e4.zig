@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 2629,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "union/d9428f42eead0bf1842fd9e3", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/Uint8ClampedArray", .kind = .builtin, .native_kind = .reference, .idl = "Uint8ClampedArray", .name = "Uint8ClampedArray", .nullable = false }, .{ .id = "builtin/Float16Array", .kind = .builtin, .native_kind = .reference, .idl = "Float16Array", .name = "Float16Array", .nullable = false } } },
-    .values = &.{  },
+    .type = .{ .id = "union/d9428f42eead0bf1842fd9e3", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/Uint8ClampedArray", .kind = .builtin, .native_kind = .reference, .idl = "Uint8ClampedArray", .name = "Uint8ClampedArray", .nullable = false }, .{ .id = "builtin/Float16Array", .kind = .builtin, .native_kind = .reference, .idl = "Float16Array", .name = "Float16Array", .nullable = false } } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

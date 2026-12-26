@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "PageTransitionEvent";
 pub const definition_id = "webref/interface/PageTransitionEvent";
 pub const owner = "src/core/webapi/modules/event/PageTransitionEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "PageTransitionEvent/attribute/persisted/d5737537c21e3d80c3d64ffa", .name = "persisted", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"persisted\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2174, .structural_status = .typed },

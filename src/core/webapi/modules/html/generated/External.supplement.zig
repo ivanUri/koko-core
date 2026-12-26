@@ -12,5 +12,4 @@ pub const missing_members = &.{
     structural.Member{ .id = "External/operation/IsSearchProviderInstalled/8d3c5a5e32f6126eec079fab", .name = "IsSearchProviderInstalled", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"IsSearchProviderInstalled\",\"static\":false,\"special\":[],\"type\":\"undefined\",\"returnType\":\"undefined\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/undefined", .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .return_type = .{ .id = "builtin/undefined", .kind = .builtin, .native_kind = .void, .idl = "undefined", .name = "undefined", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 3222, .structural_status = .typed },
 };
 
-pub const unverified_members = &.{
-};
+pub const unverified_members = &.{};

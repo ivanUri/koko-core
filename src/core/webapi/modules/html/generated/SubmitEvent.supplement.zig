@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "SubmitEvent";
 pub const definition_id = "webref/interface/SubmitEvent";
 pub const owner = "src/core/webapi/modules/event/SubmitEvent.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "SubmitEvent/attribute/submitter/64e6df846ab0d3164a35385b", .name = "submitter", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"submitter\",\"static\":false,\"special\":[],\"type\":\"HTMLElement?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/HTMLElement", .kind = .interface, .native_kind = .reference, .idl = "HTMLElement", .name = "HTMLElement", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1216, .structural_status = .typed },

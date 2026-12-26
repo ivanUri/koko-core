@@ -19,7 +19,7 @@ pub const ImplementationStatus = enum {
 
     pub fn fromString(value: []const u8) ?ImplementationStatus {
         inline for (std.meta.fields(ImplementationStatus)) |field| {
-            if (std.mem.eql(u8, value, field.name)) return @enumFromInt(field.value);
+            if (std.mem.eql(u8, value, field.name)) return @fromBackingInt(@intCast(field.value));
         }
         return null;
     }
@@ -53,4 +53,3 @@ pub const ComponentStatus = struct {
     dependencies: []const []const u8 = &.{},
     structural_status: StructuralStatus = .missing,
 };
-

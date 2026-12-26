@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 19,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "webref/typedef/AlgorithmIdentifier", .kind = .typedef, .native_kind = .typedef, .idl = "AlgorithmIdentifier", .name = "AlgorithmIdentifier", .nullable = false, .target = &.{ .id = "union/65d0e70a393a38456557a96d", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } },
-    .values = &.{  },
+    .type = .{ .id = "webref/typedef/AlgorithmIdentifier", .kind = .typedef, .native_kind = .typedef, .idl = "AlgorithmIdentifier", .name = "AlgorithmIdentifier", .nullable = false, .target = &.{ .id = "union/65d0e70a393a38456557a96d", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };

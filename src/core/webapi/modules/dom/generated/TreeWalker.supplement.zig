@@ -7,8 +7,7 @@ const structural = @import("../../../types/Structural.zig");
 pub const interface_name = "TreeWalker";
 pub const definition_id = "webref/interface/TreeWalker";
 pub const owner = "src/core/webapi/modules/dom/DOMTreeWalker.zig";
-pub const missing_members = &.{
-};
+pub const missing_members = &.{};
 
 pub const unverified_members = &.{
     structural.Member{ .id = "TreeWalker/attribute/currentNode/a8ecce10ff9e5c407f3b5199", .name = "currentNode", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"currentNode\",\"static\":false,\"special\":[],\"type\":\"Node\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/typedef/Node", .kind = .interface, .native_kind = .reference, .idl = "Node", .name = "Node", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 567, .structural_status = .typed },

@@ -12,11 +12,11 @@ pub const definition = structural.Definition{
     .source_line = 2658,
     .partial = false,
     .applicable = null,
-    .exposure_contexts = &.{  },
+    .exposure_contexts = &.{},
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .id = "union/502c63500b627b943bf324a9", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/typedef/CanvasImageSource", .kind = .typedef, .native_kind = .typedef, .idl = "CanvasImageSource", .name = "CanvasImageSource", .nullable = false, .target = &.{ .id = "union/3524e3120d9f0642ef4e3e22", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false } }, .{ .id = "webref/interface/Blob", .kind = .interface, .native_kind = .reference, .idl = "Blob", .name = "Blob", .nullable = false }, .{ .id = "webref/interface/ImageData", .kind = .interface, .native_kind = .reference, .idl = "ImageData", .name = "ImageData", .nullable = false } } },
-    .values = &.{  },
+    .type = .{ .id = "union/502c63500b627b943bf324a9", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/typedef/CanvasImageSource", .kind = .typedef, .native_kind = .typedef, .idl = "CanvasImageSource", .name = "CanvasImageSource", .nullable = false, .target = &.{ .id = "union/3524e3120d9f0642ef4e3e22", .kind = .@"union", .native_kind = .@"union", .idl = "", .name = "", .nullable = false } }, .{ .id = "webref/interface/Blob", .kind = .interface, .native_kind = .reference, .idl = "Blob", .name = "Blob", .nullable = false }, .{ .id = "webref/interface/ImageData", .kind = .interface, .native_kind = .reference, .idl = "ImageData", .name = "ImageData", .nullable = false } } },
+    .values = &.{},
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
@@ -25,6 +25,11 @@ pub const definition = structural.Definition{
 };
 
 pub const native = structural.NativeSkeleton{
-    .id = definition.id, .name = definition.name, .kind = .typedef,
-    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+    .id = definition.id,
+    .name = definition.name,
+    .kind = .typedef,
+    .definition = &definition,
+    .members = definition.members,
+    .values = definition.values,
+    .type = definition.type,
 };
