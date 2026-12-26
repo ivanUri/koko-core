@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/KmacKeyGenParams/dictionary-member/length/4a776683b7c5d03734db0c1d", .name = "length", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"length\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto-modern-algos.idl", .source_line = 94, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/KmacKeyGenParams/dictionary-member/length/4a776683b7c5d03734db0c1d", .name = "length", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"length\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcrypto-modern-algos.idl", .source_line = 94, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "interface-mixin/Slottable/attribute/assignedSlot/7f297ca13942dba0bae3d1e0", .name = "assignedSlot", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"assignedSlot\",\"static\":false,\"special\":[],\"type\":\"HTMLSlotElement?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "HTMLSlotElement", .name = "HTMLSlotElement", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 155, .structural_status = .integrated }
+        structural.Member{ .id = "interface-mixin/Slottable/attribute/assignedSlot/7f297ca13942dba0bae3d1e0", .name = "assignedSlot", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"assignedSlot\",\"static\":false,\"special\":[],\"type\":\"HTMLSlotElement?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/HTMLSlotElement", .kind = .interface, .native_kind = .reference, .idl = "HTMLSlotElement", .name = "HTMLSlotElement", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 155, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface_mixin,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

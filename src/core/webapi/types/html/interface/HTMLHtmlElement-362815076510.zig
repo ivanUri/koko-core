@@ -18,11 +18,16 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "HTMLHtmlElement/attribute/version/f9fca0757c6c6c31a3f2e463", .name = "version", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"version\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 3047, .structural_status = .integrated },
-        .{ .id = "HTMLHtmlElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 186, .structural_status = .integrated }
+        structural.Member{ .id = "HTMLHtmlElement/attribute/version/f9fca0757c6c6c31a3f2e463", .name = "version", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"version\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 3047, .structural_status = .integrated },
+        structural.Member{ .id = "HTMLHtmlElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 186, .structural_status = .integrated }
     },
     .owner = "src/core/webapi/modules/element/html/Html.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .partial,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

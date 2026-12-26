@@ -18,11 +18,16 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "FileSystem/attribute/name/369655be3a28402ad5f03890", .name = "name", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"name\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "entries-api.idl", .source_line = 69, .structural_status = .integrated },
-        .{ .id = "FileSystem/attribute/root/711e8d5221f43615c7fae74f", .name = "root", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"root\",\"static\":false,\"special\":[],\"type\":\"FileSystemDirectoryEntry\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "FileSystemDirectoryEntry", .name = "FileSystemDirectoryEntry", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "entries-api.idl", .source_line = 70, .structural_status = .integrated }
+        structural.Member{ .id = "FileSystem/attribute/name/369655be3a28402ad5f03890", .name = "name", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"name\",\"static\":false,\"special\":[],\"type\":\"USVString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/USVString", .kind = .builtin, .native_kind = .string, .idl = "USVString", .name = "USVString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "entries-api.idl", .source_line = 69, .structural_status = .integrated },
+        structural.Member{ .id = "FileSystem/attribute/root/711e8d5221f43615c7fae74f", .name = "root", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"root\",\"static\":false,\"special\":[],\"type\":\"FileSystemDirectoryEntry\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/FileSystemDirectoryEntry", .kind = .interface, .native_kind = .reference, .idl = "FileSystemDirectoryEntry", .name = "FileSystemDirectoryEntry", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "entries-api.idl", .source_line = 70, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

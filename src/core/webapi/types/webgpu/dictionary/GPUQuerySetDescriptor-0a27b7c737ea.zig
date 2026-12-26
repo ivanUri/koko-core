@@ -18,11 +18,16 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/GPUQuerySetDescriptor/dictionary-member/count/11acc1de3c3eb903bc80b70e", .name = "count", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"count\",\"static\":false,\"special\":[],\"type\":\"GPUSize32\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GPUSize32", .name = "GPUSize32", .nullable = false, .target = .{ .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]unsigned long", .name = "[EnforceRange]unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webgpu.idl", .source_line = 1226, .structural_status = .integrated },
-        .{ .id = "dictionary/GPUQuerySetDescriptor/dictionary-member/type/1883619bdf4fd9160939568b", .name = "type", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"GPUQueryType\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "GPUQueryType", .name = "GPUQueryType", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webgpu.idl", .source_line = 1225, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/GPUQuerySetDescriptor/dictionary-member/count/11acc1de3c3eb903bc80b70e", .name = "count", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"count\",\"static\":false,\"special\":[],\"type\":\"GPUSize32\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .id = "webref/typedef/GPUSize32", .kind = .typedef, .native_kind = .typedef, .idl = "GPUSize32", .name = "GPUSize32", .nullable = false, .target = &.{ .id = "external/[EnforceRange]unsigned long", .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]unsigned long", .name = "[EnforceRange]unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webgpu.idl", .source_line = 1226, .structural_status = .integrated },
+        structural.Member{ .id = "dictionary/GPUQuerySetDescriptor/dictionary-member/type/1883619bdf4fd9160939568b", .name = "type", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"type\",\"static\":false,\"special\":[],\"type\":\"GPUQueryType\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .id = "webref/enum/GPUQueryType", .kind = .enum, .native_kind = .enum, .idl = "GPUQueryType", .name = "GPUQueryType", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webgpu.idl", .source_line = 1225, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

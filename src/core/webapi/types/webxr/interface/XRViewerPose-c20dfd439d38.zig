@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "XRViewerPose/attribute/views/863ee1f1f6364749124dbbab", .name = "views", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"views\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<XRView>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = false, .children = &.{ .{ .kind = .interface, .native_kind = .reference, .idl = "XRView", .name = "XRView", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webxr.idl", .source_line = 167, .structural_status = .integrated }
+        structural.Member{ .id = "XRViewerPose/attribute/views/863ee1f1f6364749124dbbab", .name = "views", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"views\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<XRView>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "generic/FrozenArray", .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = false, .children = &.{ .{ .id = "webref/interface/XRView", .kind = .interface, .native_kind = .reference, .idl = "XRView", .name = "XRView", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webxr.idl", .source_line = 167, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .enum, .native_kind = .enum, .idl = "DigitalCredentialPresentationProtocol", .name = "DigitalCredentialPresentationProtocol", .nullable = false }, .{ .kind = .enum, .native_kind = .enum, .idl = "DigitalCredentialIssuanceProtocol", .name = "DigitalCredentialIssuanceProtocol", .nullable = false } } },
+    .type = .{ .id = "union/a892f7d656cf886881b92076", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/enum/DigitalCredentialPresentationProtocol", .kind = .enum, .native_kind = .enum, .idl = "DigitalCredentialPresentationProtocol", .name = "DigitalCredentialPresentationProtocol", .nullable = false }, .{ .id = "webref/enum/DigitalCredentialIssuanceProtocol", .kind = .enum, .native_kind = .enum, .idl = "DigitalCredentialIssuanceProtocol", .name = "DigitalCredentialIssuanceProtocol", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

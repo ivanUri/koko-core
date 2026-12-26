@@ -6,6 +6,10 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "CSSFontFaceRule";
 pub const definition_id = "webref/interface/CSSFontFaceRule";
+pub const owner = "src/core/webapi/modules/css/CSSFontFaceRule.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "CSSFontFaceRule/attribute/style/609e76a8f73d53de4f472fe1", .name = "style", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"style\",\"static\":false,\"special\":[],\"type\":\"CSSStyleDeclaration\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSStyleDeclaration" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "DOM-Style.idl", .source_line = 104, .structural_status = .integrated },
+};
+
+pub const unverified_members = &.{
+    structural.Member{ .id = "CSSFontFaceRule/attribute/style/609e76a8f73d53de4f472fe1", .name = "style", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"style\",\"static\":false,\"special\":[],\"type\":\"CSSStyleDeclaration\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/CSSStyleDeclaration", .kind = .interface, .native_kind = .reference, .idl = "CSSStyleDeclaration", .name = "CSSStyleDeclaration", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "DOM-Style.idl", .source_line = 104, .structural_status = .typed },
 };

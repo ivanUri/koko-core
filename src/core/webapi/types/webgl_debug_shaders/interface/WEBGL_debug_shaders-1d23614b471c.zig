@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "WEBGL_debug_shaders/operation/getTranslatedShaderSource/ef3015f026f9baa1dc2bbb77", .name = "getTranslatedShaderSource", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"getTranslatedShaderSource\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":\"DOMString\",\"arguments\":[{\"type\":\"WebGLShader\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .arguments = &.{ .{ .name = "shader", .type = .{ .kind = .interface, .native_kind = .reference, .idl = "WebGLShader", .name = "WebGLShader", .nullable = false }, .optional = false, .variadic = false, .default_value = "", .extended_attributes_json = "[]" } }, .default_value = "", .source_file = "WEBGL_debug_shaders.idl", .source_line = 9, .structural_status = .integrated }
+        structural.Member{ .id = "WEBGL_debug_shaders/operation/getTranslatedShaderSource/ef3015f026f9baa1dc2bbb77", .name = "getTranslatedShaderSource", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"getTranslatedShaderSource\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":\"DOMString\",\"arguments\":[{\"type\":\"WebGLShader\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .arguments = &.{ .{ .name = "shader", .type = .{ .id = "webref/interface/WebGLShader", .kind = .interface, .native_kind = .reference, .idl = "WebGLShader", .name = "WebGLShader", .nullable = false }, .optional = false, .variadic = false, .default_value = "", .extended_attributes_json = "[]" } }, .default_value = "", .source_file = "WEBGL_debug_shaders.idl", .source_line = 9, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

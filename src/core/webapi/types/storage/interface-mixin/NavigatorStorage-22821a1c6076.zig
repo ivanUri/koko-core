@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "interface-mixin/NavigatorStorage/attribute/storage/30ef0499dc303bb3b6f0e394", .name = "storage", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"storage\",\"static\":false,\"special\":[],\"type\":\"StorageManager\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "StorageManager", .name = "StorageManager", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "storage.idl", .source_line = 8, .structural_status = .integrated }
+        structural.Member{ .id = "interface-mixin/NavigatorStorage/attribute/storage/30ef0499dc303bb3b6f0e394", .name = "storage", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"storage\",\"static\":false,\"special\":[],\"type\":\"StorageManager\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/StorageManager", .kind = .interface, .native_kind = .reference, .idl = "StorageManager", .name = "StorageManager", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "storage.idl", .source_line = 8, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface_mixin,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

@@ -18,11 +18,16 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "UserActivation/attribute/hasBeenActive/f856a2e563a05c34300b1bf8", .name = "hasBeenActive", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"hasBeenActive\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1718, .structural_status = .integrated },
-        .{ .id = "UserActivation/attribute/isActive/c377141fc78be09637cdcf6e", .name = "isActive", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"isActive\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1719, .structural_status = .integrated }
+        structural.Member{ .id = "UserActivation/attribute/hasBeenActive/f856a2e563a05c34300b1bf8", .name = "hasBeenActive", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"hasBeenActive\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1718, .structural_status = .integrated },
+        structural.Member{ .id = "UserActivation/attribute/isActive/c377141fc78be09637cdcf6e", .name = "isActive", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"isActive\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1719, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

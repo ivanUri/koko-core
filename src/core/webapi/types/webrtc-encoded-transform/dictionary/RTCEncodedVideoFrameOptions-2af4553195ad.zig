@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/RTCEncodedVideoFrameOptions/dictionary-member/metadata/09da7256d8af07793271098d", .name = "metadata", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"metadata\",\"static\":false,\"special\":[],\"type\":\"RTCEncodedVideoFrameMetadata\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .dictionary, .native_kind = .dictionary, .idl = "RTCEncodedVideoFrameMetadata", .name = "RTCEncodedVideoFrameMetadata", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webrtc-encoded-transform.idl", .source_line = 125, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/RTCEncodedVideoFrameOptions/dictionary-member/metadata/09da7256d8af07793271098d", .name = "metadata", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"metadata\",\"static\":false,\"special\":[],\"type\":\"RTCEncodedVideoFrameMetadata\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/dictionary/RTCEncodedVideoFrameMetadata", .kind = .dictionary, .native_kind = .dictionary, .idl = "RTCEncodedVideoFrameMetadata", .name = "RTCEncodedVideoFrameMetadata", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webrtc-encoded-transform.idl", .source_line = 125, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

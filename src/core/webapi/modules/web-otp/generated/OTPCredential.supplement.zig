@@ -6,6 +6,10 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "OTPCredential";
 pub const definition_id = "webref/interface/OTPCredential";
+pub const owner = "src/core/webapi/modules/credential-management/credentials_api.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "OTPCredential/attribute/code/df43a45b85367a1117c5b44b", .name = "code", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"code\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "web-otp.idl", .source_line = 8, .structural_status = .integrated },
+    structural.Member{ .id = "OTPCredential/attribute/code/df43a45b85367a1117c5b44b", .name = "code", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"code\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "web-otp.idl", .source_line = 8, .structural_status = .typed },
+};
+
+pub const unverified_members = &.{
 };

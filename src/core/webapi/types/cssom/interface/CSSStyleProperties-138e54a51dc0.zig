@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "CSSStyleProperties/attribute/cssFloat/0e75715f18620a66cb06a1eb", .name = "cssFloat", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"cssFloat\",\"static\":false,\"special\":[],\"type\":\"[LegacyNullToEmptyString]CSSOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .external, .native_kind = .reference, .idl = "[LegacyNullToEmptyString]CSSOMString", .name = "[LegacyNullToEmptyString]CSSOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "cssom.idl", .source_line = 163, .structural_status = .integrated }
+        structural.Member{ .id = "CSSStyleProperties/attribute/cssFloat/0e75715f18620a66cb06a1eb", .name = "cssFloat", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"cssFloat\",\"static\":false,\"special\":[],\"type\":\"[LegacyNullToEmptyString]CSSOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "external/[LegacyNullToEmptyString]CSSOMString", .kind = .external, .native_kind = .reference, .idl = "[LegacyNullToEmptyString]CSSOMString", .name = "[LegacyNullToEmptyString]CSSOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "cssom.idl", .source_line = 163, .structural_status = .integrated }
     },
     .owner = "src/core/webapi/modules/css/CSSStyleProperties.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
-    .implementation_status = .partial,
+    .implementation_status = .implemented,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

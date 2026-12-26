@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .interface, .native_kind = .reference, .idl = "OffscreenCanvasRenderingContext2D", .name = "OffscreenCanvasRenderingContext2D", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "ImageBitmapRenderingContext", .name = "ImageBitmapRenderingContext", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "WebGLRenderingContext", .name = "WebGLRenderingContext", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "WebGL2RenderingContext", .name = "WebGL2RenderingContext", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "GPUCanvasContext", .name = "GPUCanvasContext", .nullable = false } } },
+    .type = .{ .id = "union/fa86d4f85b4acb1f161829f6", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/interface/OffscreenCanvasRenderingContext2D", .kind = .interface, .native_kind = .reference, .idl = "OffscreenCanvasRenderingContext2D", .name = "OffscreenCanvasRenderingContext2D", .nullable = false }, .{ .id = "webref/interface/ImageBitmapRenderingContext", .kind = .interface, .native_kind = .reference, .idl = "ImageBitmapRenderingContext", .name = "ImageBitmapRenderingContext", .nullable = false }, .{ .id = "webref/interface/WebGLRenderingContext", .kind = .interface, .native_kind = .reference, .idl = "WebGLRenderingContext", .name = "WebGLRenderingContext", .nullable = false }, .{ .id = "webref/interface/WebGL2RenderingContext", .kind = .interface, .native_kind = .reference, .idl = "WebGL2RenderingContext", .name = "WebGL2RenderingContext", .nullable = false }, .{ .id = "webref/interface/GPUCanvasContext", .kind = .interface, .native_kind = .reference, .idl = "GPUCanvasContext", .name = "GPUCanvasContext", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

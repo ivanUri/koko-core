@@ -123,6 +123,16 @@ function actualMemberKeys(api) {
   return keys;
 }
 
+function actualMemberRecords(apis) {
+  return apis.flatMap((api) => [...(api?.members ?? []), ...(api?.constructors ?? [])]);
+}
+
+function sameMemberIdentity(expected, actual) {
+  return expected.kind === actual.kind &&
+    (expected.name ?? expected.kind) === (actual.name ?? actual.declaredName ?? actual.kind) &&
+    Boolean(expected.static) === Boolean(actual.static ?? actual.binding?.static);
+}
+
 function referencedNames(type, knownNames) {
   const result = new Set();
   for (const match of String(type ?? "").matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)) {
@@ -144,15 +154,18 @@ function implementationIndex(inventory, actual) {
   const members = new Map();
   const statusCounts = Object.fromEntries(IMPLEMENTATION_STATUSES.map((status) => [status, 0]));
   const memberStatusCounts = Object.fromEntries(IMPLEMENTATION_STATUSES.map((status) => [status, 0]));
+  let unverifiedSignatureCount = 0;
 
   for (const definition of inventory.definitions) {
     const apis = actualByName.get(definition.name) ?? [];
     const api = apis[0] ?? null;
     const runtime = RUNTIME_KINDS.has(definition.kind) && definition.applicable !== false;
     const definitionMembers = inventory.members.filter((member) => member.interfaceId === definition.id);
+    const actualMembers = actualMemberRecords(apis);
     const apiKeys = new Set();
     for (const item of apis) for (const key of actualMemberKeys(item)) apiKeys.add(key);
     const missing = [];
+    const unverifiedSignatures = [];
     const dependencyNames = new Set();
     for (const type of [definition.type, definition.returnType, ...(definition.arguments ?? []).map((argument) => argument.type)]) {
       for (const name of referencedNames(type, knownNames)) dependencyNames.add(name);
@@ -163,7 +176,9 @@ function implementationIndex(inventory, actual) {
     else if (!api) definitionStatus = "stub";
     else {
       for (const member of definitionMembers) {
-        if (!apiKeys.has(memberKey(member))) missing.push(member.id);
+        const present = actualMembers.some((candidate) => sameMemberIdentity(member, candidate));
+        if (!present) missing.push(member.id);
+        else if (!apiKeys.has(memberKey(member))) unverifiedSignatures.push(member.id);
         for (const argument of member.arguments ?? []) for (const name of referencedNames(argument.type, knownNames)) dependencyNames.add(name);
         for (const name of referencedNames(member.type ?? member.returnType, knownNames)) dependencyNames.add(name);
       }
@@ -181,12 +196,16 @@ function implementationIndex(inventory, actual) {
       owner,
       ownerKind: api ? "handwritten" : runtime ? "generated" : "metadata",
       missingImplementation: missing.sort(),
+      unverifiedSignatures: unverifiedSignatures.sort(),
       dependencies,
     });
     statusCounts[definitionStatus] += 1;
+    unverifiedSignatureCount += unverifiedSignatures.length;
 
     for (const member of definitionMembers) {
-      const memberStatus = !runtime ? "out_of_scope" : !api ? "stub" : apiKeys.has(memberKey(member)) ? "implemented" : "stub";
+      const present = actualMembers.some((candidate) => sameMemberIdentity(member, candidate));
+      const exact = apiKeys.has(memberKey(member));
+      const memberStatus = !runtime ? "out_of_scope" : !api ? "stub" : !present ? "stub" : "implemented";
       const memberDependencies = new Set();
       for (const type of [member.type, member.returnType, ...(member.arguments ?? []).map((argument) => argument.type)]) {
         for (const name of referencedNames(type, knownNames)) if (name !== definition.name && definitionByName.has(name)) memberDependencies.add(definitionByName.get(name));
@@ -196,12 +215,13 @@ function implementationIndex(inventory, actual) {
         owner,
         ownerKind: api ? "handwritten" : runtime ? "generated" : "metadata",
         missingImplementation: memberStatus === "stub" ? [member.id] : [],
+        unverifiedSignature: Boolean(runtime && api && present && !exact),
         dependencies: [...memberDependencies].sort(),
       });
       memberStatusCounts[memberStatus] += 1;
     }
   }
-  return { definitions, members, statusCounts, memberStatusCounts };
+  return { definitions, members, statusCounts, memberStatusCounts, unverifiedSignatureCount };
 }
 
 export function classifyImplementation(inventory, actual = null) {
@@ -215,6 +235,8 @@ function normalizeImplementation(record) {
     owner: record?.owner ?? null,
     ownerKind: record?.ownerKind ?? "metadata",
     missingImplementation: [...(record?.missingImplementation ?? [])].sort(),
+    unverifiedSignatures: [...(record?.unverifiedSignatures ?? [])].sort(),
+    unverifiedSignature: Boolean(record?.unverifiedSignature),
     dependencies: [...(record?.dependencies ?? [])].sort(),
   };
 }

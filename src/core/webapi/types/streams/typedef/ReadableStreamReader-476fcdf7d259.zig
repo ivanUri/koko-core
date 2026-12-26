@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .interface, .native_kind = .reference, .idl = "ReadableStreamDefaultReader", .name = "ReadableStreamDefaultReader", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "ReadableStreamBYOBReader", .name = "ReadableStreamBYOBReader", .nullable = false } } },
+    .type = .{ .id = "union/a92b762f010945e5dc1e5802", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/interface/ReadableStreamDefaultReader", .kind = .interface, .native_kind = .reference, .idl = "ReadableStreamDefaultReader", .name = "ReadableStreamDefaultReader", .nullable = false }, .{ .id = "webref/interface/ReadableStreamBYOBReader", .kind = .interface, .native_kind = .reference, .idl = "ReadableStreamBYOBReader", .name = "ReadableStreamBYOBReader", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

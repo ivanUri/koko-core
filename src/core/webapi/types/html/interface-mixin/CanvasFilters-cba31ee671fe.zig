@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "interface-mixin/CanvasFilters/attribute/filter/6afef76fb8fe4f9ada71adc6", .name = "filter", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"filter\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1435, .structural_status = .integrated }
+        structural.Member{ .id = "interface-mixin/CanvasFilters/attribute/filter/6afef76fb8fe4f9ada71adc6", .name = "filter", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"filter\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 1435, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface_mixin,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

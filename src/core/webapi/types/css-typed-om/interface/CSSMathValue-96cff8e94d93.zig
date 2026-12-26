@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "CSSMathValue/attribute/operator/4058347c8e58f8a2114915bf", .name = "operator", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"operator\",\"static\":false,\"special\":[],\"type\":\"CSSMathOperator\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "CSSMathOperator", .name = "CSSMathOperator", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-typed-om.idl", .source_line = 118, .structural_status = .integrated }
+        structural.Member{ .id = "CSSMathValue/attribute/operator/4058347c8e58f8a2114915bf", .name = "operator", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"operator\",\"static\":false,\"special\":[],\"type\":\"CSSMathOperator\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/enum/CSSMathOperator", .kind = .enum, .native_kind = .enum, .idl = "CSSMathOperator", .name = "CSSMathOperator", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-typed-om.idl", .source_line = 118, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

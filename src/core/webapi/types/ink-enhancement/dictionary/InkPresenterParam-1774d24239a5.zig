@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/InkPresenterParam/dictionary-member/presentationArea/0b6f415417b35cab7db86850", .name = "presentationArea", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"presentationArea\",\"static\":false,\"special\":[],\"type\":\"Element?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "Element", .name = "Element", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "null", .source_file = "ink-enhancement.idl", .source_line = 13, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/InkPresenterParam/dictionary-member/presentationArea/0b6f415417b35cab7db86850", .name = "presentationArea", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"presentationArea\",\"static\":false,\"special\":[],\"type\":\"Element?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/typedef/Element", .kind = .interface, .native_kind = .reference, .idl = "Element", .name = "Element", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "null", .source_file = "ink-enhancement.idl", .source_line = 13, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

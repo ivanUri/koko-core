@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .interface, .native_kind = .reference, .idl = "MediaStream", .name = "MediaStream", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "MediaSource", .name = "MediaSource", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "Blob", .name = "Blob", .nullable = false } } },
+    .type = .{ .id = "union/62718af16485f3983dd6d3ad", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/interface/MediaStream", .kind = .interface, .native_kind = .reference, .idl = "MediaStream", .name = "MediaStream", .nullable = false }, .{ .id = "webref/interface/MediaSource", .kind = .interface, .native_kind = .reference, .idl = "MediaSource", .name = "MediaSource", .nullable = false }, .{ .id = "webref/interface/Blob", .kind = .interface, .native_kind = .reference, .idl = "Blob", .name = "Blob", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

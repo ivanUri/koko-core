@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .dictionary, .native_kind = .dictionary, .idl = "RouterSourceDict", .name = "RouterSourceDict", .nullable = false }, .{ .kind = .enum, .native_kind = .enum, .idl = "RouterSourceEnum", .name = "RouterSourceEnum", .nullable = false } } },
+    .type = .{ .id = "union/8a9fa5212110df15afd43bac", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "webref/dictionary/RouterSourceDict", .kind = .dictionary, .native_kind = .dictionary, .idl = "RouterSourceDict", .name = "RouterSourceDict", .nullable = false }, .{ .id = "webref/enum/RouterSourceEnum", .kind = .enum, .native_kind = .enum, .idl = "RouterSourceEnum", .name = "RouterSourceEnum", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

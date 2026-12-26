@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .builtin, .native_kind = .reference, .idl = "ArrayBuffer", .name = "ArrayBuffer", .nullable = false }, .{ .kind = .external, .native_kind = .reference, .idl = "SharedArrayBuffer or[AllowShared]ArrayBufferView", .name = "SharedArrayBuffer or[AllowShared]ArrayBufferView", .nullable = false } } },
+    .type = .{ .id = "union/98c298e75d2f0163d06c13d6", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/ArrayBuffer", .kind = .builtin, .native_kind = .reference, .idl = "ArrayBuffer", .name = "ArrayBuffer", .nullable = false }, .{ .id = "external/SharedArrayBuffer or[AllowShared]ArrayBufferView", .kind = .external, .native_kind = .reference, .idl = "SharedArrayBuffer or[AllowShared]ArrayBufferView", .name = "SharedArrayBuffer or[AllowShared]ArrayBufferView", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

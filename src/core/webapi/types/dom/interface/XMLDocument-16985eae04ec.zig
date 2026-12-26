@@ -23,3 +23,8 @@ pub const definition = structural.Definition{
     .structural_status = .integrated,
     .implementation_status = .implemented,
 };
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
+};

@@ -6,7 +6,11 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "TrustedHTML";
 pub const definition_id = "webref/interface/TrustedHTML";
+pub const owner = "src/core/webapi/modules/trusted-types/trusted_types.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "TrustedHTML/dictionary-member/stringifier/0a175323fab97b39034c19e1", .name = "stringifier", .kind = .unknown, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"stringifier\",\"static\":false,\"special\":[\"stringifier\"],\"type\":\"\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "trusted-types.idl", .source_line = 8, .structural_status = .integrated },
-    structural.Member{ .id = "TrustedHTML/operation/toJSON/3da79492b921224a8e62b1d1", .name = "toJSON", .kind = .unknown, .signature = "{\"kind\":\"operation\",\"name\":\"toJSON\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":\"DOMString\",\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "DOMString" }, .return_type = .{ .kind = .unknown, .idl = "DOMString" }, .source_file = "trusted-types.idl", .source_line = 9, .structural_status = .integrated },
+    structural.Member{ .id = "TrustedHTML/dictionary-member/stringifier/0a175323fab97b39034c19e1", .name = "stringifier", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"stringifier\",\"static\":false,\"special\":[\"stringifier\"],\"type\":\"\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "trusted-types.idl", .source_line = 8, .structural_status = .typed },
+    structural.Member{ .id = "TrustedHTML/operation/toJSON/3da79492b921224a8e62b1d1", .name = "toJSON", .kind = .operation, .signature = "{\"kind\":\"operation\",\"name\":\"toJSON\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":\"DOMString\",\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .arguments = &.{}, .default_value = "", .source_file = "trusted-types.idl", .source_line = 9, .structural_status = .typed },
+};
+
+pub const unverified_members = &.{
 };

@@ -6,6 +6,10 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "CSSLayerBlockRule";
 pub const definition_id = "webref/interface/CSSLayerBlockRule";
+pub const owner = "src/core/webapi/modules/css/CSSLayerBlockRule.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "CSSLayerBlockRule/attribute/name/369655be3a28402ad5f03890", .name = "name", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"name\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSOMString" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-cascade.idl", .source_line = 8, .structural_status = .integrated },
+};
+
+pub const unverified_members = &.{
+    structural.Member{ .id = "CSSLayerBlockRule/attribute/name/369655be3a28402ad5f03890", .name = "name", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"name\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "external/CSSOMString", .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-cascade.idl", .source_line = 8, .structural_status = .typed },
 };

@@ -6,7 +6,11 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "CSSScopeRule";
 pub const definition_id = "webref/interface/CSSScopeRule";
+pub const owner = "src/core/webapi/modules/css/CSSScopeRule.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "CSSScopeRule/attribute/end/7b53b6f4a409d5ede2e7cb39", .name = "end", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"end\",\"static\":false,\"special\":[],\"type\":\"CSSOMString?\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSOMString?" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-cascade-6.idl", .source_line = 9, .structural_status = .integrated },
-    structural.Member{ .id = "CSSScopeRule/attribute/start/006c54ad4daa90cc373fd53d", .name = "start", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"start\",\"static\":false,\"special\":[],\"type\":\"CSSOMString?\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "CSSOMString?" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "css-cascade-6.idl", .source_line = 8, .structural_status = .integrated },
+};
+
+pub const unverified_members = &.{
+    structural.Member{ .id = "CSSScopeRule/attribute/end/7b53b6f4a409d5ede2e7cb39", .name = "end", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"end\",\"static\":false,\"special\":[],\"type\":\"CSSOMString?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "external/CSSOMString", .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-cascade-6.idl", .source_line = 9, .structural_status = .typed },
+    structural.Member{ .id = "CSSScopeRule/attribute/start/006c54ad4daa90cc373fd53d", .name = "start", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"start\",\"static\":false,\"special\":[],\"type\":\"CSSOMString?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "external/CSSOMString", .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-cascade-6.idl", .source_line = 8, .structural_status = .typed },
 };

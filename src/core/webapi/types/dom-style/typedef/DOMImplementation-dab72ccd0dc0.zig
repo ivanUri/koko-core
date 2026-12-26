@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .external, .native_kind = .reference, .idl = "dom : : DOMImplementation", .name = "dom : : DOMImplementation", .nullable = false },
+    .type = .{ .id = "external/dom : : DOMImplementation", .kind = .external, .native_kind = .reference, .idl = "dom : : DOMImplementation", .name = "dom : : DOMImplementation", .nullable = false },
     .values = &.{  },
     .members = &.{},
     .owner = "src/core/webapi/modules/dom/DOMImplementation.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .external, .native_kind = .reference, .idl = "sequence<GPUIntegerCoordinate>or GPUExtent3DDict", .name = "sequence<GPUIntegerCoordinate>or GPUExtent3DDict", .nullable = false } } },
+    .type = .{ .id = "union/ea36e10b19da32ba8f35769a", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "external/sequence<GPUIntegerCoordinate>or GPUExtent3DDict", .kind = .external, .native_kind = .reference, .idl = "sequence<GPUIntegerCoordinate>or GPUExtent3DDict", .name = "sequence<GPUIntegerCoordinate>or GPUExtent3DDict", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

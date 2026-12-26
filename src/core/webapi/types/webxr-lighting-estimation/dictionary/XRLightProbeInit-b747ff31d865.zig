@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/XRLightProbeInit/dictionary-member/reflectionFormat/228f1a4cf66219dcfda86cbf", .name = "reflectionFormat", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"reflectionFormat\",\"static\":false,\"special\":[],\"type\":\"XRReflectionFormat\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "XRReflectionFormat", .name = "XRReflectionFormat", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"srgba8\"", .source_file = "webxr-lighting-estimation.idl", .source_line = 25, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/XRLightProbeInit/dictionary-member/reflectionFormat/228f1a4cf66219dcfda86cbf", .name = "reflectionFormat", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"reflectionFormat\",\"static\":false,\"special\":[],\"type\":\"XRReflectionFormat\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/enum/XRReflectionFormat", .kind = .enum, .native_kind = .enum, .idl = "XRReflectionFormat", .name = "XRReflectionFormat", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"srgba8\"", .source_file = "webxr-lighting-estimation.idl", .source_line = 25, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

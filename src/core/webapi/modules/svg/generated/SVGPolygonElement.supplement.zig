@@ -6,7 +6,11 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "SVGPolygonElement";
 pub const definition_id = "webref/interface/SVGPolygonElement";
+pub const owner = "src/core/webapi/modules/element/svg/Polygon.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "SVGPolygonElement/attribute/animatedPoints/ba0c50f8d44c844bb06362bb", .name = "animatedPoints", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"animatedPoints\",\"static\":false,\"special\":[],\"type\":\"SVGPointList\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGPointList" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 403, .structural_status = .integrated },
-    structural.Member{ .id = "SVGPolygonElement/attribute/points/a2090e3ab383f225eb2a5544", .name = "points", .kind = .unknown, .signature = "{\"kind\":\"attribute\",\"name\":\"points\",\"static\":false,\"special\":[],\"type\":\"SVGPointList\",\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "SVGPointList" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "SVG.idl", .source_line = 402, .structural_status = .integrated },
+    structural.Member{ .id = "SVGPolygonElement/attribute/animatedPoints/ba0c50f8d44c844bb06362bb", .name = "animatedPoints", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"animatedPoints\",\"static\":false,\"special\":[],\"type\":\"SVGPointList\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/SVGPointList", .kind = .interface, .native_kind = .reference, .idl = "SVGPointList", .name = "SVGPointList", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "SVG.idl", .source_line = 403, .structural_status = .typed },
+    structural.Member{ .id = "SVGPolygonElement/attribute/points/a2090e3ab383f225eb2a5544", .name = "points", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"points\",\"static\":false,\"special\":[],\"type\":\"SVGPointList\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/SVGPointList", .kind = .interface, .native_kind = .reference, .idl = "SVGPointList", .name = "SVGPointList", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "SVG.idl", .source_line = 402, .structural_status = .typed },
+};
+
+pub const unverified_members = &.{
 };

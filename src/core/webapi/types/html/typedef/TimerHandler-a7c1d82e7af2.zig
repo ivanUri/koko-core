@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .{ .kind = .callback, .native_kind = .callback, .idl = "Function", .name = "Function", .nullable = false }, .{ .kind = .interface, .native_kind = .reference, .idl = "TrustedScript", .name = "TrustedScript", .nullable = false } } },
+    .type = .{ .id = "union/b6b707c95d3a664f84f6fe4e", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .{ .id = "webref/callback/Function", .kind = .callback, .native_kind = .callback, .idl = "Function", .name = "Function", .nullable = false }, .{ .id = "webref/interface/TrustedScript", .kind = .interface, .native_kind = .reference, .idl = "TrustedScript", .name = "TrustedScript", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

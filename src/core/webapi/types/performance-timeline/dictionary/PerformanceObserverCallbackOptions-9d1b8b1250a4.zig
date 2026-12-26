@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/PerformanceObserverCallbackOptions/dictionary-member/droppedEntriesCount/bb88c059f261d0910f7a51f0", .name = "droppedEntriesCount", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"droppedEntriesCount\",\"static\":false,\"special\":[],\"type\":\"unsigned long long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u64, .idl = "unsigned long long", .name = "unsigned long long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "performance-timeline.idl", .source_line = 37, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/PerformanceObserverCallbackOptions/dictionary-member/droppedEntriesCount/bb88c059f261d0910f7a51f0", .name = "droppedEntriesCount", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"droppedEntriesCount\",\"static\":false,\"special\":[],\"type\":\"unsigned long long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned long long", .kind = .builtin, .native_kind = .u64, .idl = "unsigned long long", .name = "unsigned long long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "performance-timeline.idl", .source_line = 37, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

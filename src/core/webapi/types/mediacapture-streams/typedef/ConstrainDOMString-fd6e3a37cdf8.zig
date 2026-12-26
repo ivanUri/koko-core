@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .{ .kind = .external, .native_kind = .reference, .idl = "sequence<DOMString>or ConstrainDOMStringParameters", .name = "sequence<DOMString>or ConstrainDOMStringParameters", .nullable = false } } },
+    .type = .{ .id = "union/3f989c194c981047904892c6", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .{ .id = "external/sequence<DOMString>or ConstrainDOMStringParameters", .kind = .external, .native_kind = .reference, .idl = "sequence<DOMString>or ConstrainDOMStringParameters", .name = "sequence<DOMString>or ConstrainDOMStringParameters", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

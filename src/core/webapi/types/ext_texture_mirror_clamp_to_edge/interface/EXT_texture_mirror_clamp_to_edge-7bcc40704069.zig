@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "EXT_texture_mirror_clamp_to_edge/constant/MIRROR_CLAMP_TO_EDGE_EXT/5390f3a9a19745c7f80df95e", .name = "MIRROR_CLAMP_TO_EDGE_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"MIRROR_CLAMP_TO_EDGE_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = .{ .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_mirror_clamp_to_edge.idl", .source_line = 8, .structural_status = .integrated }
+        structural.Member{ .id = "EXT_texture_mirror_clamp_to_edge/constant/MIRROR_CLAMP_TO_EDGE_EXT/5390f3a9a19745c7f80df95e", .name = "MIRROR_CLAMP_TO_EDGE_EXT", .kind = .constant, .signature = "{\"kind\":\"constant\",\"name\":\"MIRROR_CLAMP_TO_EDGE_EXT\",\"static\":false,\"special\":[],\"type\":\"GLenum\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/typedef/GLenum", .kind = .typedef, .native_kind = .typedef, .idl = "GLenum", .name = "GLenum", .nullable = false, .target = &.{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "EXT_texture_mirror_clamp_to_edge.idl", .source_line = 8, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

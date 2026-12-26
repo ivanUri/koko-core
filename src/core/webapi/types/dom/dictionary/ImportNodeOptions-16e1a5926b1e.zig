@@ -18,11 +18,16 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/ImportNodeOptions/dictionary-member/customElementRegistry/6d72741d8cb2b544c69a80c6", .name = "customElementRegistry", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"customElementRegistry\",\"static\":false,\"special\":[],\"type\":\"CustomElementRegistry\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "CustomElementRegistry", .name = "CustomElementRegistry", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 321, .structural_status = .integrated },
-        .{ .id = "dictionary/ImportNodeOptions/dictionary-member/selfOnly/f74e121e223fd8ebaf6471bd", .name = "selfOnly", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"selfOnly\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "false", .source_file = "dom.idl", .source_line = 322, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/ImportNodeOptions/dictionary-member/customElementRegistry/6d72741d8cb2b544c69a80c6", .name = "customElementRegistry", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"customElementRegistry\",\"static\":false,\"special\":[],\"type\":\"CustomElementRegistry\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/interface/CustomElementRegistry", .kind = .interface, .native_kind = .reference, .idl = "CustomElementRegistry", .name = "CustomElementRegistry", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "dom.idl", .source_line = 321, .structural_status = .integrated },
+        structural.Member{ .id = "dictionary/ImportNodeOptions/dictionary-member/selfOnly/f74e121e223fd8ebaf6471bd", .name = "selfOnly", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"selfOnly\",\"static\":false,\"special\":[],\"type\":\"boolean\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/boolean", .kind = .builtin, .native_kind = .boolean, .idl = "boolean", .name = "boolean", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "false", .source_file = "dom.idl", .source_line = 322, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

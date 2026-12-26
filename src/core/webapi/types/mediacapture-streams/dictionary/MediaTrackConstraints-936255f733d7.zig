@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/MediaTrackConstraints/dictionary-member/advanced/9c896df190b9d26028b02288", .name = "advanced", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"advanced\",\"static\":false,\"special\":[],\"type\":\"sequence<MediaTrackConstraintSet>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .generic, .native_kind = .sequence, .idl = "sequence", .name = "sequence", .nullable = false, .children = &.{ .{ .kind = .dictionary, .native_kind = .dictionary, .idl = "MediaTrackConstraintSet", .name = "MediaTrackConstraintSet", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-streams.idl", .source_line = 87, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/MediaTrackConstraints/dictionary-member/advanced/9c896df190b9d26028b02288", .name = "advanced", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"advanced\",\"static\":false,\"special\":[],\"type\":\"sequence<MediaTrackConstraintSet>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "generic/sequence", .kind = .generic, .native_kind = .sequence, .idl = "sequence", .name = "sequence", .nullable = false, .children = &.{ .{ .id = "webref/dictionary/MediaTrackConstraintSet", .kind = .dictionary, .native_kind = .dictionary, .idl = "MediaTrackConstraintSet", .name = "MediaTrackConstraintSet", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "mediacapture-streams.idl", .source_line = 87, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

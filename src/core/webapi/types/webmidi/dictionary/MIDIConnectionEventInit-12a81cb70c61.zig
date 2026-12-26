@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/MIDIConnectionEventInit/dictionary-member/port/5954746c42d801a4708ea02e", .name = "port", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"port\",\"static\":false,\"special\":[],\"type\":\"MIDIPort\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "MIDIPort", .name = "MIDIPort", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webmidi.idl", .source_line = 90, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/MIDIConnectionEventInit/dictionary-member/port/5954746c42d801a4708ea02e", .name = "port", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"port\",\"static\":false,\"special\":[],\"type\":\"MIDIPort\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/interface/MIDIPort", .kind = .interface, .native_kind = .reference, .idl = "MIDIPort", .name = "MIDIPort", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webmidi.idl", .source_line = 90, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

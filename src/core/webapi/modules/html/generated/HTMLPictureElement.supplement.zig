@@ -6,6 +6,10 @@ const structural = @import("../../../types/Structural.zig");
 
 pub const interface_name = "HTMLPictureElement";
 pub const definition_id = "webref/interface/HTMLPictureElement";
+pub const owner = "src/core/webapi/modules/element/html/Picture.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "HTMLPictureElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .unknown, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .type = .{ .kind = .unknown, .idl = "" }, .return_type = .{ .kind = .unknown, .idl = "" }, .source_file = "html.idl", .source_line = 427, .structural_status = .integrated },
+    structural.Member{ .id = "HTMLPictureElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 427, .structural_status = .typed },
+};
+
+pub const unverified_members = &.{
 };

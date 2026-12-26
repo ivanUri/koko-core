@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/VideoEncoderEncodeOptionsForAvc/dictionary-member/quantizer/6c6df585b09adecc7b0992f3", .name = "quantizer", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"quantizer\",\"static\":false,\"special\":[],\"type\":\"unsigned short?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .builtin, .native_kind = .u16, .idl = "unsigned short", .name = "unsigned short", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcodecs-avc-codec-registration.idl", .source_line = 24, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/VideoEncoderEncodeOptionsForAvc/dictionary-member/quantizer/6c6df585b09adecc7b0992f3", .name = "quantizer", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"quantizer\",\"static\":false,\"special\":[],\"type\":\"unsigned short?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned short", .kind = .builtin, .native_kind = .u16, .idl = "unsigned short", .name = "unsigned short", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webcodecs-avc-codec-registration.idl", .source_line = 24, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

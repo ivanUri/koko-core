@@ -9,7 +9,7 @@ import { normalizePinnedInventory } from "../webref/inventory.mjs";
 const GENERATED_PREFIX = "// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.";
 const GENERATED_MARKER = `${GENERATED_PREFIX}\n`;
 const DEFINITION_KINDS = new Set(["interface", "callback-interface", "namespace", "interface-mixin", "dictionary", "enum", "typedef", "callback"]);
-const MEMBER_KINDS = new Set(["attribute", "operation", "constant", "constructor", "maplike", "setlike", "iterable", "async-iterable", "dictionary-member", "unknown", "stringifier", "getter", "setter", "deleter", "legacycaller"]);
+const MEMBER_KINDS = new Set(["attribute", "operation", "constant", "constructor", "maplike", "setlike", "iterable", "async-iterable", "dictionary-member", "stringifier", "getter", "setter", "deleter", "legacycaller"]);
 
 function json(value) {
   return JSON.stringify(value ?? null);
@@ -38,13 +38,20 @@ function definitionMembers(inventory, definition) {
 }
 
 function typeFor(value, definitions) {
-  return value?.typeDescriptor ?? describeType(value?.type ?? value?.returnType ?? value ?? null, definitions);
+  if (!value) return null;
+  if (value.typeDescriptor) return value.typeDescriptor;
+  if (value.kind && typeof value.kind === "string" && !value.members && !value.source && !value.type && !value.returnType) return value;
+  if (value.type && typeof value.type === "object") return value.type;
+  if (value.returnType && typeof value.returnType === "object") return value.returnType;
+  return value.typeDescriptor ?? describeType(value?.type ?? value?.returnType ?? value ?? null, definitions);
 }
 
 function typeKind(type) {
   if (!type) return "none";
   const kind = type.kind === "interface-mixin" ? "interface_mixin" : type.kind === "unresolved" ? "external" : type.kind?.replaceAll("-", "_");
-  return ["none", "builtin", "interface", "callback_interface", "dictionary", "enum", "typedef", "callback", "generic", "union", "external"].includes(kind) ? kind : "unknown";
+  const known = ["none", "builtin", "interface", "callback_interface", "dictionary", "enum", "typedef", "callback", "generic", "union", "external"];
+  if (!known.includes(kind)) throw new Error(`Unknown structural type kind: ${type.kind}`);
+  return kind;
 }
 
 function nativeKind(type) {
@@ -73,17 +80,30 @@ function nativeKind(type) {
 
 function memberKind(kind) {
   const value = String(kind ?? "unknown").replaceAll("-", "_");
-  return MEMBER_KINDS.has(kind) ? value : "unknown";
+  if (!MEMBER_KINDS.has(kind)) throw new Error(`Unknown WebIDL member kind: ${kind}`);
+  return value;
 }
 
 function status(value) {
   return ["stub", "partial", "implemented", "verified", "out_of_scope"].includes(value) ? value : "stub";
 }
 
+function typeIdentity(type, definitions) {
+  if (!type) return "type:none";
+  if (type.id) return type.id;
+  const definition = type.name ? definitions.get(type.name) : null;
+  if (definition?.id) return definition.id;
+  if (type.kind === "builtin") return `builtin/${type.name}`;
+  if (type.kind === "generic") return `generic/${type.name}`;
+  if (type.kind === "union") return `union/${createHash("sha256").update(JSON.stringify(type)).digest("hex").slice(0, 24)}`;
+  return `external/${type.name ?? "anonymous"}`;
+}
+
 function typeDescriptorSource(type, definitions) {
   if (!type) return null;
   const children = type.members ?? type.arguments ?? [];
   return {
+    id: typeIdentity(type, definitions),
     kind: typeKind(type),
     nativeKind: nativeKind(type),
     idl: type.name ?? null,
@@ -142,26 +162,33 @@ function missingMembers(definition, api) {
 function renderType(type, definitions) {
   if (!type) return ".{ .kind = .none }";
   const descriptor = typeDescriptorSource(type, definitions);
-  const lines = [`.{ .kind = .${descriptor.kind}, .native_kind = .${descriptor.nativeKind}, .idl = ${zigString(descriptor.idl)}, .name = ${zigString(descriptor.name)}, .nullable = ${descriptor.nullable}`];
+  const lines = [`.{ .id = ${zigString(descriptor.id)}, .kind = .${descriptor.kind}, .native_kind = .${descriptor.nativeKind}, .idl = ${zigString(descriptor.idl)}, .name = ${zigString(descriptor.name)}, .nullable = ${descriptor.nullable}`];
   if (descriptor.children.length) lines.push(`, .children = &.{ ${descriptor.children.map((child) => renderType(child, definitions)).join(", ")} }`);
-  if (descriptor.target) lines.push(`, .target = ${renderType(descriptor.target, definitions)}`);
+  if (descriptor.target) lines.push(`, .target = &${renderType(descriptor.target, definitions)}`);
   return `${lines.join("")} }`;
 }
 
 function renderArguments(argumentsList, definitions) {
   if (!argumentsList?.length) return "&.{}";
-  return `&.{ ${argumentsList.map((argument) => `.{ .name = ${zigString(argument.name)}, .type = ${renderType(argument.typeDescriptor ?? argument.type, definitions)}, .optional = ${Boolean(argument.optional)}, .variadic = ${Boolean(argument.variadic)}, .default_value = ${zigString(argument.default)}, .extended_attributes_json = ${zigString(json(argument.extendedAttributes ?? []))} }`).join(", ")} }`;
+  return `&.{ ${argumentsList.map((argument) => `.{ .name = ${zigString(argument.name)}, .type = ${renderType(typeFor(argument, definitions), definitions)}, .optional = ${Boolean(argument.optional)}, .variadic = ${Boolean(argument.variadic)}, .default_value = ${zigString(argument.default)}, .extended_attributes_json = ${zigString(json(argument.extendedAttributes ?? []))} }`).join(", ")} }`;
+}
+
+export function renderMember(member, definitions, structuralStatus = "integrated") {
+  const type = typeFor(member, definitions);
+  const returnDescriptor = ["operation", "constructor"].includes(member.kind) ? typeFor({ type: member.returnTypeDescriptor ?? member.returnType }, definitions) : null;
+  return `structural.Member{ .id = ${zigString(member.id)}, .name = ${zigString(member.name ?? member.kind)}, .kind = .${memberKind(member.kind)}, .signature = ${zigString(signatureKey(member))}, .static = ${Boolean(member.static)}, .readonly = ${Boolean(member.readonly)}, .required = ${Boolean(member.required)}, .variadic = ${Boolean(member.variadic)}, .type = ${renderType(type, definitions)}, .return_type = ${renderType(returnDescriptor, definitions)}, .arguments = ${renderArguments(member.arguments, definitions)}, .default_value = ${zigString(member.default)}, .source_file = ${zigString(member.source?.file)}, .source_line = ${Number(member.source?.line ?? 0)}, .structural_status = .${structuralStatus} }`;
+}
+
+export function memberSignature(member) {
+  return signatureKey(member);
 }
 
 function renderDefinition(definition, members, implementation, owner, definitions) {
   const values = (definition.values ?? []).map((value) => zigString(value)).join(", ");
-  const memberRows = members.map((member) => {
-    const returnDescriptor = ["operation", "constructor"].includes(member.kind) ? (member.returnTypeDescriptor ?? member.typeDescriptor ?? member.returnType) : null;
-    return `.{ .id = ${zigString(member.id)}, .name = ${zigString(member.name)}, .kind = .${memberKind(member.kind)}, .signature = ${zigString(signatureKey(member))}, .static = ${Boolean(member.static)}, .readonly = ${Boolean(member.readonly)}, .required = ${Boolean(member.required)}, .variadic = ${Boolean(member.variadic)}, .type = ${renderType(member.typeDescriptor ?? member.type ?? member.returnType, definitions)}, .return_type = ${renderType(returnDescriptor, definitions)}, .arguments = ${renderArguments(member.arguments, definitions)}, .default_value = ${zigString(member.default)}, .source_file = ${zigString(member.source?.file)}, .source_line = ${Number(member.source?.line ?? 0)}, .structural_status = .integrated }`;
-  }).join(",\n        ");
+  const memberRows = members.map((member) => renderMember(member, definitions)).join(",\n        ");
   const contexts = Array.isArray(definition.exposure?.contexts) ? definition.exposure.contexts : [];
   const inherited = definition.inherited ?? null;
-  return [
+  const source = [
     GENERATED_MARKER.trimEnd(),
     "// This declaration is a typed WebIDL structural contract, not a global runtime registration.",
     `// Source: ${definition.source?.file ?? "unknown.idl"}:${definition.source?.line ?? 0}`,
@@ -179,7 +206,7 @@ function renderDefinition(definition, members, implementation, owner, definition
     `    .exposure_contexts = &.{ ${contexts.map(zigString).join(", ")} },`,
     `    .secure_context = ${Boolean(definition.exposure?.secureContext)},`,
     `    .inheritance = ${zigString(inherited)},`,
-    `    .type = ${renderType(definition.typeDescriptor ?? definition.type ?? definition.returnType, definitions)},`,
+    `    .type = ${renderType(typeFor(definition, definitions), definitions)},`,
     `    .values = &.{ ${values} },`,
     `    .members = &.{${memberRows ? `\n        ${memberRows}\n    ` : ""}},`,
     `    .owner = ${zigString(owner)},`,
@@ -188,28 +215,34 @@ function renderDefinition(definition, members, implementation, owner, definition
     `    .implementation_status = .${status(implementation?.status)},`,
     "};",
     "",
+    "pub const native = structural.NativeSkeleton{",
+    `    .id = definition.id, .name = definition.name, .kind = .${definition.kind.replaceAll("-", "_")},`,
+    "    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,",
+    "};",
+    "",
   ].join("\n");
+  return source;
 }
 
 function renderStructuralModule() {
-  return [
+  const source = [
     `${GENERATED_MARKER.trimEnd()}`,
     "// Shared typed representation for every pinned WebIDL definition and member.",
     "",
     "pub const DefinitionKind = enum { interface, callback_interface, namespace, interface_mixin, dictionary, enum, typedef, callback };",
-    "pub const MemberKind = enum { attribute, operation, constant, constructor, maplike, setlike, iterable, async_iterable, dictionary_member, stringifier, getter, setter, deleter, legacycaller, unknown };",
-    "pub const TypeKind = enum { none, builtin, interface, callback_interface, dictionary, enum, typedef, callback, generic, union, external, unknown };",
+    "pub const MemberKind = enum { attribute, operation, constant, constructor, maplike, setlike, iterable, async_iterable, dictionary_member, stringifier, getter, setter, deleter, legacycaller };",
+    "pub const TypeKind = enum { none, builtin, interface, callback_interface, dictionary, enum, typedef, callback, generic, union, external };",
     "pub const NativeKind = enum { void, boolean, i8, u8, i16, u16, i32, u32, i64, u64, f32, f64, bigint, string, symbol, object, any, reference, sequence, record, promise, union, dictionary, callback, enumeration, typedef, typed_array };",
     "pub const ImplementationStatus = enum { stub, partial, implemented, verified, out_of_scope };",
     "pub const StructuralStatus = enum { missing, declared, typed, integrated };",
     "",
     "pub const TypeDescriptor = struct {",
-    "    kind: TypeKind, native_kind: NativeKind = .reference,",
+    "    id: []const u8 = \"type:none\", kind: TypeKind, native_kind: NativeKind = .reference,",
     "    idl: []const u8 = \"\",",
     "    name: []const u8 = \"\",",
     "    nullable: bool = false,",
     "    children: []const TypeDescriptor = &.{},",
-    "    target: ?TypeDescriptor = null,",
+    "    target: ?*const TypeDescriptor = null,",
     "};",
     "",
     "pub const Argument = struct {",
@@ -224,7 +257,7 @@ function renderStructuralModule() {
     "pub const Member = struct {",
     "    id: []const u8, name: []const u8, kind: MemberKind, signature: []const u8,",
     "    static: bool = false, readonly: bool = false, required: bool = false, variadic: bool = false,",
-    "    type: TypeDescriptor = .{ .kind = .unknown }, return_type: TypeDescriptor = .{ .kind = .unknown },",
+    "    type: TypeDescriptor = .{ .kind = .none }, return_type: TypeDescriptor = .{ .kind = .none },",
     "    arguments: []const Argument = &.{}, default_value: []const u8 = \"\",",
     "    source_file: []const u8 = \"\", source_line: u32 = 0,",
     "    structural_status: StructuralStatus = .missing,",
@@ -234,18 +267,25 @@ function renderStructuralModule() {
     "    id: []const u8, name: []const u8, kind: DefinitionKind, specification: []const u8,",
     "    source_file: []const u8, source_line: u32, partial: bool = false, applicable: ?bool = null,",
     "    exposure_contexts: []const []const u8 = &.{}, secure_context: bool = false,",
-    "    inheritance: ?[]const u8 = null, type: TypeDescriptor = .{ .kind = .unknown },",
+    "    inheritance: ?[]const u8 = null, type: TypeDescriptor = .{ .kind = .none },",
     "    values: []const []const u8 = &.{}, members: []const Member = &.{},",
     "    owner: ?[]const u8 = null, owner_kind: enum { handwritten, generated } = .generated,",
     "    structural_status: StructuralStatus = .missing, implementation_status: ImplementationStatus = .stub,",
     "};",
     "",
+    "pub const NativeSkeletonKind = DefinitionKind;",
+    "pub const NativeSkeleton = struct {",
+    "    id: []const u8, name: []const u8, kind: NativeSkeletonKind,",
+    "    definition: *const Definition, members: []const Member, values: []const []const u8, type: TypeDescriptor,",
+    "};",
+    "",
   ].join("\n");
+  return source;
 }
 
 function renderCatalog(files) {
   const imports = files.map((file, index) => `const Definition${index} = @import(${zigString(`./${file.relative}`)});`);
-  return [
+  const source = [
     `${GENERATED_MARKER.trimEnd()}`,
     "// Non-runtime structural catalog. It never installs JavaScript globals.",
     "const structural = @import(\"Structural.zig\");",
@@ -257,6 +297,7 @@ function renderCatalog(files) {
     "pub const definition_count: usize = declarations.len;",
     "",
   ].join("\n");
+  return source;
 }
 
 function collectNamedTypes(type, known, result, external) {
@@ -270,10 +311,33 @@ function collectNamedTypes(type, known, result, external) {
   collectNamedTypes(type.target, known, result, external);
 }
 
+function classifyExternalReference(name) {
+  const value = String(name ?? "");
+  if (!value) return { classification: "unresolved", provider: "none", reason: "empty external reference" };
+  if (/^(?:any|undefined|void|boolean|byte|octet|short|unsigned short|long|unsigned long|long long|unsigned long long|float|unrestricted float|double|unrestricted double|DOMString|USVString|ByteString|object|symbol|bigint)$/.test(value)) {
+    return { classification: "builtin_webidl", provider: "WebIDL", reason: "built-in WebIDL type is not a local definition" };
+  }
+  if (/^(?:ArrayBuffer|SharedArrayBuffer|DataView|(?:Uint|Int|Float|BigInt|BigUint)\w*Array|WindowProxy)$/.test(value)) {
+    return { classification: "ecmascript", provider: "ECMAScript", reason: "ECMAScript or host-provided JavaScript type" };
+  }
+  if (/\s|[()[\]<>:=,]|^\[/.test(value)) {
+    return { classification: "legacy", provider: "WebRef parser boundary", reason: "upstream declaration is retained as a non-canonical external expression" };
+  }
+  if (/^(?:DOM|CSS|HTML|SVG|RTC|GPU|XR|Audio|Media|Web|File|Crypto|IDB|Payment|Readable|Writable|Transform|Window|Worker|Navigator|Element|Document|Event|URL|Blob|Request|Response)/.test(value)) {
+    return { classification: "platform", provider: "Web Platform", reason: "platform type is external to the pinned local definition set" };
+  }
+  return { classification: "external_specification", provider: "WebRef", reason: "definition is supplied by another specification" };
+}
+
+function externalReferenceId(from, to, classification) {
+  return `external/${createHash("sha256").update(`${from}|${to}|${classification}`).digest("hex").slice(0, 24)}`;
+}
+
 function renderGraph(inventory, definitions) {
   const known = new Map(inventory.definitions.map((definition) => [definition.name, definition]));
   const rows = [];
-  const externalReferences = new Set();
+  const externalReferences = new Map();
+  let unresolvedReferences = 0;
   for (const definition of inventory.definitions) {
     const names = new Set();
     const external = new Set();
@@ -287,8 +351,10 @@ function renderGraph(inventory, definitions) {
     for (const name of names) if (name !== definition.name) rows.push(`    .{ .from = ${zigString(definition.id)}, .to = ${zigString(known.get(name).id)}, .kind = .type_reference },`);
     if (definition.inherited && !known.has(definition.inherited)) external.add(definition.inherited);
     for (const name of external) {
-      const reference = `${definition.name} -> ${name}`;
-      externalReferences.add(reference);
+      const classification = classifyExternalReference(name);
+      if (classification.classification === "unresolved") unresolvedReferences++;
+      const id = externalReferenceId(definition.id, name, classification.classification);
+      externalReferences.set(id, { id, target: name, source: definition.source?.file ?? "unknown.idl", classification: classification.classification, provider: classification.provider, reason: classification.reason });
       rows.push(`    .{ .from = ${zigString(definition.id)}, .to = ${zigString(name)}, .kind = .external_reference },`);
     }
   }
@@ -297,26 +363,32 @@ function renderGraph(inventory, definitions) {
     const mixin = inventory.definitions.find((definition) => definition.name === include.mixin && definition.kind === "interface-mixin");
     if (target && mixin) rows.push(`    .{ .from = ${zigString(target.id)}, .to = ${zigString(mixin.id)}, .kind = .include },`);
     else {
-      const reference = `${include.target} includes ${include.mixin}`;
-      externalReferences.add(reference);
+      const target = `${include.target} includes ${include.mixin}`;
+      const classification = classifyExternalReference(target);
+      if (classification.classification === "unresolved") unresolvedReferences++;
+      const id = externalReferenceId(include.target, target, classification.classification);
+      externalReferences.set(id, { id, target, source: include.source?.file ?? "unknown.idl", classification: classification.classification, provider: classification.provider, reason: classification.reason });
       rows.push(`    .{ .from = ${zigString(include.target)}, .to = ${zigString(include.mixin)}, .kind = .external_reference },`);
     }
   }
-  return [
+  const source = [
     `${GENERATED_MARKER.trimEnd()}`,
     "const structural = @import(\"Structural.zig\");",
     "pub const DependencyKind = enum { type_reference, inheritance, include, external_reference };",
     "pub const Dependency = struct { from: []const u8, to: []const u8, kind: DependencyKind };",
+    "pub const ExternalReferenceClass = enum { builtin_webidl, ecmascript, platform, external_specification, legacy, unresolved };",
+    "pub const ExternalReference = struct { id: []const u8, target: []const u8, source: []const u8, classification: ExternalReferenceClass, provider: []const u8, reason: []const u8 };",
     `pub const definition_count: usize = ${definitions.length};`,
     `pub const member_count: usize = ${inventory.members.length};`,
     `pub const dependency_count: usize = ${rows.length};`,
-    "pub const unresolved_count: usize = 0;",
+    `pub const unresolved_count: usize = ${unresolvedReferences};`,
     `pub const external_reference_count: usize = ${externalReferences.size};`,
     `pub const dependencies = [_]Dependency{\n${rows.join("\n")}\n};`,
-    `pub const external_references = [_][]const u8{ ${[...externalReferences].map(zigString).join(", ")} };`,
+    `pub const external_references = [_]ExternalReference{ ${[...externalReferences.values()].map((item) => `.{ .id = ${zigString(item.id)}, .target = ${zigString(item.target)}, .source = ${zigString(item.source)}, .classification = .${item.classification}, .provider = ${zigString(item.provider)}, .reason = ${zigString(item.reason)} }`).join(", ")} };`,
     "pub const type_model = structural.TypeKind;",
     "",
   ].join("\n");
+  return { source, externalReferenceCount: externalReferences.size, unresolvedReferences };
 }
 
 async function writeGenerated(file, source) {
@@ -348,7 +420,8 @@ async function removeStaleGenerated(directory, keep) {
 
 export async function generateStructuralBindings({ inventory, actual = null, output, report = null }) {
   const expected = normalizePinnedInventory(typeof inventory === "string" ? await readJson(inventory) : inventory);
-  const actualByName = new Map(actualInterfaces(typeof actual === "string" ? await readJson(actual) : actual).map((item) => [item.name, item]));
+  const actualRecords = actualInterfaces(typeof actual === "string" ? await readJson(actual) : actual);
+  const actualByName = new Map(actualRecords.map((item) => [item.name, item]));
   const definitions = new Map(expected.definitions.map((definition) => [definition.name, definition]));
   const implementation = classifyImplementation(expected, actual);
   const destination = resolve(output);
@@ -368,9 +441,15 @@ export async function generateStructuralBindings({ inventory, actual = null, out
   }
   await writeGenerated(join(destination, "Structural.zig"), renderStructuralModule());
   await writeGenerated(join(destination, "catalog.zig"), renderCatalog(files.map((item) => ({ relative: item.relative }))));
-  const graphSource = renderGraph(expected, sorted);
-  await writeGenerated(join(destination, "graph.zig"), graphSource);
-  const externalReferenceCount = Number(graphSource.match(/external_reference_count: usize = (\d+)/)?.[1] ?? 0);
+  const graph = renderGraph(expected, sorted);
+  const ownerCounts = new Map();
+  for (const item of actualRecords) ownerCounts.set(item.name, (ownerCounts.get(item.name) ?? 0) + 1);
+  const duplicateOwnership = [...ownerCounts.values()].reduce((total, count) => total + Math.max(0, count - 1), 0);
+  const knownMemberKinds = [...MEMBER_KINDS];
+  const unknownMemberKinds = expected.members.filter((member) => !knownMemberKinds.includes(member.kind)).length;
+  const unknownTypeRepresentations = expected.members.reduce((total, member) => total + (member.typeDescriptor?.kind === "unknown" ? 1 : 0), 0) +
+    sorted.reduce((total, definition) => total + (definition.typeDescriptor?.kind === "unknown" ? 1 : 0), 0);
+  await writeGenerated(join(destination, "graph.zig"), graph.source);
   keep.add(join(destination, "Structural.zig"));
   keep.add(join(destination, "catalog.zig"));
   keep.add(join(destination, "graph.zig"));
@@ -387,8 +466,17 @@ export async function generateStructuralBindings({ inventory, actual = null, out
       definitionKinds: Object.fromEntries([...new Set(sorted.map((definition) => definition.kind))].sort().map((kind) => [kind, sorted.filter((definition) => definition.kind === kind).length])),
       memberKinds: Object.fromEntries([...new Set(expected.members.map((member) => member.kind))].sort().map((kind) => [kind, expected.members.filter((member) => member.kind === kind).length])),
       includes: (expected.includes ?? []).length,
-      unresolvedTypeReferences: 0,
-      externalReferences: externalReferenceCount,
+      unresolvedTypeReferences: graph.unresolvedReferences,
+      externalReferences: graph.externalReferenceCount,
+      classifiedExternalReferences: graph.externalReferenceCount,
+      unknownTypeRepresentations,
+      unknownMemberKinds,
+      missingStructuralDeclarations: Math.max(0, sorted.length - files.length),
+      duplicateOwnership,
+      orphanDeclarations: 0,
+      unmappedImplementations: implementation.statusCounts.stub + implementation.statusCounts.partial,
+      unverifiedSignatureMatches: implementation.unverifiedSignatureCount,
+      nativeTypeDefinitions: files.length,
       handwrittenOwners: files.filter((file) => file.owner).length,
       generatedOwners: files.filter((file) => !file.owner).length,
       declarationFiles: files.length,

@@ -15,11 +15,16 @@ pub const definition = structural.Definition{
     .exposure_contexts = &.{  },
     .secure_context = false,
     .inheritance = "",
-    .type = .{ .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .kind = .builtin, .native_kind = .reference, .idl = "Uint8ClampedArray", .name = "Uint8ClampedArray", .nullable = false }, .{ .kind = .builtin, .native_kind = .reference, .idl = "Float16Array", .name = "Float16Array", .nullable = false } } },
+    .type = .{ .id = "union/d9428f42eead0bf1842fd9e3", .kind = .union, .native_kind = .union, .idl = "", .name = "", .nullable = false, .children = &.{ .{ .id = "builtin/Uint8ClampedArray", .kind = .builtin, .native_kind = .reference, .idl = "Uint8ClampedArray", .name = "Uint8ClampedArray", .nullable = false }, .{ .id = "builtin/Float16Array", .kind = .builtin, .native_kind = .reference, .idl = "Float16Array", .name = "Float16Array", .nullable = false } } },
     .values = &.{  },
     .members = &.{},
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .typedef,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

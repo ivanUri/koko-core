@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/GyroscopeSensorOptions/dictionary-member/referenceFrame/023c840784ef0fbe8798fe75", .name = "referenceFrame", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"referenceFrame\",\"static\":false,\"special\":[],\"type\":\"GyroscopeLocalCoordinateSystem\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "GyroscopeLocalCoordinateSystem", .name = "GyroscopeLocalCoordinateSystem", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"device\"", .source_file = "gyroscope.idl", .source_line = 17, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/GyroscopeSensorOptions/dictionary-member/referenceFrame/023c840784ef0fbe8798fe75", .name = "referenceFrame", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"referenceFrame\",\"static\":false,\"special\":[],\"type\":\"GyroscopeLocalCoordinateSystem\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/enum/GyroscopeLocalCoordinateSystem", .kind = .enum, .native_kind = .enum, .idl = "GyroscopeLocalCoordinateSystem", .name = "GyroscopeLocalCoordinateSystem", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"device\"", .source_file = "gyroscope.idl", .source_line = 17, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

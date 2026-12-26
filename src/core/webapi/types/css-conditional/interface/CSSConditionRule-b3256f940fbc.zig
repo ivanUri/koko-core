@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "CSSConditionRule/attribute/conditionText/db0f4d70fc8da409266ec843", .name = "conditionText", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"conditionText\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-conditional.idl", .source_line = 13, .structural_status = .integrated }
+        structural.Member{ .id = "CSSConditionRule/attribute/conditionText/db0f4d70fc8da409266ec843", .name = "conditionText", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"conditionText\",\"static\":false,\"special\":[],\"type\":\"CSSOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "external/CSSOMString", .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-conditional.idl", .source_line = 13, .structural_status = .integrated }
     },
     .owner = "src/core/webapi/modules/css/CSSConditionRule.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
-    .implementation_status = .partial,
+    .implementation_status = .implemented,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

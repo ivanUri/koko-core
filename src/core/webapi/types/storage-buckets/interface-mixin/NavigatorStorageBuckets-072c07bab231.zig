@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "interface-mixin/NavigatorStorageBuckets/attribute/storageBuckets/898d3ef35ab0a64dbd5a9bbf", .name = "storageBuckets", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"storageBuckets\",\"static\":false,\"special\":[],\"type\":\"StorageBucketManager\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "StorageBucketManager", .name = "StorageBucketManager", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "storage-buckets.idl", .source_line = 8, .structural_status = .integrated }
+        structural.Member{ .id = "interface-mixin/NavigatorStorageBuckets/attribute/storageBuckets/898d3ef35ab0a64dbd5a9bbf", .name = "storageBuckets", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"storageBuckets\",\"static\":false,\"special\":[],\"type\":\"StorageBucketManager\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/StorageBucketManager", .kind = .interface, .native_kind = .reference, .idl = "StorageBucketManager", .name = "StorageBucketManager", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "storage-buckets.idl", .source_line = 8, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface_mixin,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

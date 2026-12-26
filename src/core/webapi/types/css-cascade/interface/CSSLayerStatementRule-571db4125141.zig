@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "CSSLayerStatementRule/attribute/nameList/9aa26a29aa565039a2cb7986", .name = "nameList", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"nameList\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<CSSOMString>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = false, .children = &.{ .{ .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-cascade.idl", .source_line = 13, .structural_status = .integrated }
+        structural.Member{ .id = "CSSLayerStatementRule/attribute/nameList/9aa26a29aa565039a2cb7986", .name = "nameList", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"nameList\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<CSSOMString>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "generic/FrozenArray", .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = false, .children = &.{ .{ .id = "external/CSSOMString", .kind = .external, .native_kind = .reference, .idl = "CSSOMString", .name = "CSSOMString", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "css-cascade.idl", .source_line = 13, .structural_status = .integrated }
     },
     .owner = "src/core/webapi/modules/css/CSSLayerStatementRule.zig",
     .owner_kind = .handwritten,
     .structural_status = .integrated,
-    .implementation_status = .partial,
+    .implementation_status = .implemented,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

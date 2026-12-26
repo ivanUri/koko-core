@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, rmdir, unlink, writeFile } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { readJson } from "../lib/io.mjs";
+import { renderMember } from "./structural.mjs";
 
 const GENERATED_MARKER = "// Koko generated Web API stub; status: STUB; do not hand-edit.\n";
 const GENERATED_PREFIX = "// Koko generated Web API stub; status: STUB; do not hand-edit.";
@@ -68,7 +69,13 @@ function actualMemberMatches(expected, actual) {
   return signature && (signature === memberSignature(expected) || JSON.stringify(signature) === memberSignature(expected));
 }
 
-function renderSupplement(definition, owner, missing, relativePrefix) {
+function sameMemberIdentity(expected, actual) {
+  return expected.kind === actual.kind &&
+    (expected.name ?? expected.kind) === (actual.name ?? actual.declaredName ?? actual.kind) &&
+    Boolean(expected.static) === Boolean(actual.static ?? actual.binding?.static);
+}
+
+function renderSupplement(definition, owner, missing, unverified, definitions, relativePrefix) {
   const lines = [
     GENERATED_MARKER,
     "// Structural member supplement; it is not a second runtime owner and is not registered globally.",
@@ -77,11 +84,14 @@ function renderSupplement(definition, owner, missing, relativePrefix) {
     "",
     `pub const interface_name = ${JSON.stringify(definition.name)};`,
     `pub const definition_id = ${JSON.stringify(definition.id)};`,
+    `pub const owner = ${JSON.stringify(owner)};`,
     "pub const missing_members = &.{",
   ];
   for (const member of missing) {
-    lines.push(`    structural.Member{ .id = ${JSON.stringify(member.id)}, .name = ${JSON.stringify(member.name ?? member.kind)}, .kind = .unknown, .signature = ${JSON.stringify(memberSignature(member))}, .type = .{ .kind = .unknown, .idl = ${JSON.stringify(member.type ?? member.returnType ?? "")} }, .return_type = .{ .kind = .unknown, .idl = ${JSON.stringify(member.returnType ?? "")} }, .source_file = ${JSON.stringify(member.source?.file ?? "")}, .source_line = ${Number(member.source?.line ?? 0)}, .structural_status = .integrated },`);
+    lines.push(`    ${renderMember(member, definitions, "typed")},`);
   }
+  lines.push("};", "", "pub const unverified_members = &.{");
+  for (const member of unverified) lines.push(`    ${renderMember(member, definitions, "typed")},`);
   lines.push("};", "");
   return lines.join("\n");
 }
@@ -324,13 +334,16 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
   )) {
     const owner = actualByName.get(definition.name)?.source?.file ?? "unknown owner";
     const actualMembers = [...(actualByName.get(definition.name)?.members ?? []), ...(actualByName.get(definition.name)?.constructors ?? [])];
-    const missing = (definition.members ?? []).filter((member) => !actualMembers.some((candidate) => actualMemberMatches(member, candidate)));
-    if (!missing.length) continue;
+    const missing = (definition.members ?? []).filter((member) => !actualMembers.some((candidate) => sameMemberIdentity(member, candidate)));
+    const unverified = (definition.members ?? []).filter((member) => actualMembers.some((candidate) => sameMemberIdentity(member, candidate)) &&
+      !actualMembers.some((candidate) => sameMemberIdentity(member, candidate) && actualMemberMatches(member, candidate)));
+    if (!missing.length && !unverified.length) continue;
     const fileName = `${sourceFolder(definition)}/generated/${fileSlug(definition.name)}.supplement.zig`;
     const file = join(destination, fileName);
     // modules/<spec>/generated -> webapi/types
-    await writeGenerated(file, renderSupplement(definition, owner, missing, "../../../"));
-    supplements.push({ definition, fileName, missing: missing.length });
+    const definitionsByName = new Map(expected.definitions.map((item) => [item.name, item]));
+    await writeGenerated(file, renderSupplement(definition, owner, missing, unverified, definitionsByName, "../../../"));
+    supplements.push({ definition, fileName, missing: missing.length, unverified: unverified.length });
   }
   await removeStaleGenerated(destination, new Set([...imports, ...supplements].map((item) => join(destination, item.fileName))));
   const aggregatePaths = aggregates ?? (aggregate ? { page: aggregate } : {});
@@ -353,7 +366,7 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     lines.push("    };", "}", "");
     await writeGenerated(aggregatePath, lines.join("\n"));
   }
-  return { generated: imports.length, supplements: supplements.length, supplementedMembers: supplements.reduce((total, item) => total + item.missing, 0), output: destination, aggregate: aggregate ? resolve(aggregate) : null, aggregates: Object.fromEntries(Object.entries(aggregatePaths).map(([context, file]) => [context, resolve(file)])), names: imports.map((item) => item.definition.name) };
+  return { generated: imports.length, supplements: supplements.length, supplementedMembers: supplements.reduce((total, item) => total + item.missing, 0), unverifiedMembers: supplements.reduce((total, item) => total + item.unverified, 0), output: destination, aggregate: aggregate ? resolve(aggregate) : null, aggregates: Object.fromEntries(Object.entries(aggregatePaths).map(([context, file]) => [context, resolve(file)])), names: imports.map((item) => item.definition.name) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

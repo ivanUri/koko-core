@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "XRBoundedReferenceSpace/attribute/boundsGeometry/fdde64b9ae52d0d0231cecff", .name = "boundsGeometry", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"boundsGeometry\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<DOMPointReadOnly>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = false, .children = &.{ .{ .kind = .interface, .native_kind = .reference, .idl = "DOMPointReadOnly", .name = "DOMPointReadOnly", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webxr.idl", .source_line = 118, .structural_status = .integrated }
+        structural.Member{ .id = "XRBoundedReferenceSpace/attribute/boundsGeometry/fdde64b9ae52d0d0231cecff", .name = "boundsGeometry", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"boundsGeometry\",\"static\":false,\"special\":[],\"type\":\"FrozenArray<DOMPointReadOnly>\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "generic/FrozenArray", .kind = .generic, .native_kind = .sequence, .idl = "FrozenArray", .name = "FrozenArray", .nullable = false, .children = &.{ .{ .id = "webref/interface/DOMPointReadOnly", .kind = .interface, .native_kind = .reference, .idl = "DOMPointReadOnly", .name = "DOMPointReadOnly", .nullable = false } } }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "webxr.idl", .source_line = 118, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

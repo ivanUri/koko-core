@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "interface-mixin/WindowLocalStorage/attribute/localStorage/74739616869aa2c0bdc1629a", .name = "localStorage", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"localStorage\",\"static\":false,\"special\":[],\"type\":\"Storage\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "Storage", .name = "Storage", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2895, .structural_status = .integrated }
+        structural.Member{ .id = "interface-mixin/WindowLocalStorage/attribute/localStorage/74739616869aa2c0bdc1629a", .name = "localStorage", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"localStorage\",\"static\":false,\"special\":[],\"type\":\"Storage\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/Storage", .kind = .interface, .native_kind = .reference, .idl = "Storage", .name = "Storage", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "html.idl", .source_line = 2895, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface_mixin,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/BluetoothManufacturerDataFilterInit/dictionary-member/companyIdentifier/458e075cbce05c4d9d840d40", .name = "companyIdentifier", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"companyIdentifier\",\"static\":false,\"special\":[],\"type\":\"[EnforceRange]unsigned short\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]unsigned short", .name = "[EnforceRange]unsigned short", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "bluetooth.idl", .source_line = 12, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/BluetoothManufacturerDataFilterInit/dictionary-member/companyIdentifier/458e075cbce05c4d9d840d40", .name = "companyIdentifier", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"companyIdentifier\",\"static\":false,\"special\":[],\"type\":\"[EnforceRange]unsigned short\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = true, .variadic = false, .type = .{ .id = "external/[EnforceRange]unsigned short", .kind = .external, .native_kind = .reference, .idl = "[EnforceRange]unsigned short", .name = "[EnforceRange]unsigned short", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "bluetooth.idl", .source_line = 12, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/ResizeObserverOptions/dictionary-member/box/4711cc8af3293e56e7d3283c", .name = "box", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"box\",\"static\":false,\"special\":[],\"type\":\"ResizeObserverBoxOptions\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "ResizeObserverBoxOptions", .name = "ResizeObserverBoxOptions", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"content-box\"", .source_file = "resize-observer.idl", .source_line = 11, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/ResizeObserverOptions/dictionary-member/box/4711cc8af3293e56e7d3283c", .name = "box", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"box\",\"static\":false,\"special\":[],\"type\":\"ResizeObserverBoxOptions\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/enum/ResizeObserverBoxOptions", .kind = .enum, .native_kind = .enum, .idl = "ResizeObserverBoxOptions", .name = "ResizeObserverBoxOptions", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "\"content-box\"", .source_file = "resize-observer.idl", .source_line = 11, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

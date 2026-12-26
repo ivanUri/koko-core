@@ -5,7 +5,6 @@ Koko keeps Web API ownership in three explicit layers:
 ```text
 src/core/webapi/                 domain implementations
   modules/                       one physical API module tree
-    base/                        former top-level Web API modules
     dom/                         DOM implementation modules
     <domain>/                    CSS, events, network, streams, etc.
     <domain>/generated/          WebRef stubs co-located with their source spec
@@ -28,8 +27,9 @@ order for Page, DedicatedWorker and SharedWorker. This keeps class IDs and
 snapshot indices stable while allowing the implementation files to remain
 organized by Web API domain.
 
-Generated WebRef stubs are co-located under `modules/<spec>/generated/`, next
-to the handwritten owner for that specification. The context aggregates in
+There is no `modules/base/` compatibility bucket: handwritten ownership is
+domain-local and the catalog is the only registration index. Generated WebRef
+stubs are co-located under `modules/<spec>/generated/`, next to the handwritten owner for that specification. The context aggregates in
 `generated/` select the same stubs for Page, DedicatedWorker, SharedWorker,
 ServiceWorker and Worklet; they never replace a handwritten binding.
 `generated_manifest.json` and `generated_types.zig` describe all

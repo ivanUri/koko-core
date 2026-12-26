@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "dictionary/ClipboardEventInit/dictionary-member/clipboardData/7d0e11e093455d109bc6996a", .name = "clipboardData", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"clipboardData\",\"static\":false,\"special\":[],\"type\":\"DataTransfer?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .interface, .native_kind = .reference, .idl = "DataTransfer", .name = "DataTransfer", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "null", .source_file = "clipboard-apis.idl", .source_line = 7, .structural_status = .integrated }
+        structural.Member{ .id = "dictionary/ClipboardEventInit/dictionary-member/clipboardData/7d0e11e093455d109bc6996a", .name = "clipboardData", .kind = .dictionary_member, .signature = "{\"kind\":\"dictionary-member\",\"name\":\"clipboardData\",\"static\":false,\"special\":[],\"type\":\"DataTransfer?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "webref/interface/DataTransfer", .kind = .interface, .native_kind = .reference, .idl = "DataTransfer", .name = "DataTransfer", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "null", .source_file = "clipboard-apis.idl", .source_line = 7, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .out_of_scope,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .dictionary,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };

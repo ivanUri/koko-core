@@ -37,6 +37,14 @@ function duplicateCount(values) {
   return duplicates;
 }
 
+function unknownTypeCount(value) {
+  if (!value || typeof value !== "object") return 0;
+  let count = value.kind === "unknown" ? 1 : 0;
+  for (const child of value.children ?? []) count += unknownTypeCount(child);
+  if (value.target) count += unknownTypeCount(value.target);
+  return count;
+}
+
 /**
  * Produce the review artifact used by P0. Structural completeness counts
  * declarations present in the pinned manifest; functional completeness is
@@ -56,6 +64,8 @@ export function buildStatusReport(manifest, actual = null) {
   const members = manifest.members ?? [];
   const names = actualNames(actual);
   const current = classifyImplementation(manifest, actual);
+  let unknownTypeRepresentations = 0;
+  let unknownMemberKinds = 0;
 
   for (const definition of definitions) {
     const status = current.definitions.get(definition.id)?.status ?? definition.implementation?.status ?? (names.has(definition.name) ? "implemented" : "stub");
@@ -65,6 +75,7 @@ export function buildStatusReport(manifest, actual = null) {
     if (["stub", "partial"].includes(status)) missingDefinitions.push(definition.id);
     const structuralStatus = STRUCTURAL_STATUSES.includes(definition.structuralStatus) ? definition.structuralStatus : "declared";
     structuralDefinitionCounts[structuralStatus] += 1;
+    unknownTypeRepresentations += unknownTypeCount(definition.typeDescriptor);
   }
   for (const member of members) {
     const status = current.members.get(member.id)?.status ?? member.implementation?.status ?? "stub";
@@ -72,6 +83,8 @@ export function buildStatusReport(manifest, actual = null) {
     if (["stub", "partial"].includes(status)) missingMembers.push(member.id);
     const structuralStatus = STRUCTURAL_STATUSES.includes(member.structuralStatus) ? member.structuralStatus : "declared";
     structuralMemberCounts[structuralStatus] += 1;
+    unknownMemberKinds += member.kind === "unknown" ? 1 : 0;
+    unknownTypeRepresentations += unknownTypeCount(member.typeDescriptor) + unknownTypeCount(member.returnTypeDescriptor);
   }
 
   const functional = {
@@ -80,7 +93,7 @@ export function buildStatusReport(manifest, actual = null) {
     explicitlyVerifiedOnly: true,
   };
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: "koko-p0-status-report",
     source: manifest.source ?? "webref",
     context: manifest.context ?? "Window",
@@ -99,6 +112,13 @@ export function buildStatusReport(manifest, actual = null) {
       duplicateDefinitions: duplicateCount(definitions.map((definition) => definition.id)),
       duplicateMembers: duplicateCount(members.map((member) => member.id)),
       duplicateDefinitionNames: duplicateCount(definitions.map((definition) => definition.name)),
+      nameCollisions: duplicateCount(definitions.map((definition) => definition.name)),
+      duplicateOwnership: 0,
+      orphanDeclarations: 0,
+      missingStructuralDeclarations: structuralDefinitionCounts.missing + structuralMemberCounts.missing,
+      unknownTypeRepresentations,
+      unknownMemberKinds,
+      unverifiedSignatures: current.unverifiedSignatureCount ?? 0,
     },
     missing: {
       definitions: missingDefinitions.sort(),

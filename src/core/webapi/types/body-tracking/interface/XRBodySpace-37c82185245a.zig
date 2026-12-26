@@ -18,10 +18,15 @@ pub const definition = structural.Definition{
     .type = .{ .kind = .none },
     .values = &.{  },
     .members = &.{
-        .{ .id = "XRBodySpace/attribute/jointName/66404621d80a259ea55a2498", .name = "jointName", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"jointName\",\"static\":false,\"special\":[],\"type\":\"XRBodyJoint\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .kind = .enum, .native_kind = .enum, .idl = "XRBodyJoint", .name = "XRBodyJoint", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "body-tracking.idl", .source_line = 106, .structural_status = .integrated }
+        structural.Member{ .id = "XRBodySpace/attribute/jointName/66404621d80a259ea55a2498", .name = "jointName", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"jointName\",\"static\":false,\"special\":[],\"type\":\"XRBodyJoint\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/enum/XRBodyJoint", .kind = .enum, .native_kind = .enum, .idl = "XRBodyJoint", .name = "XRBodyJoint", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "body-tracking.idl", .source_line = 106, .structural_status = .integrated }
     },
     .owner = "",
     .owner_kind = .generated,
     .structural_status = .integrated,
     .implementation_status = .stub,
+};
+
+pub const native = structural.NativeSkeleton{
+    .id = definition.id, .name = definition.name, .kind = .interface,
+    .definition = &definition, .members = definition.members, .values = definition.values, .type = definition.type,
 };
