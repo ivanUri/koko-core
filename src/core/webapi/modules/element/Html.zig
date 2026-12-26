@@ -1707,6 +1707,9 @@ const testing = @import("../../../../testing/testing.zig");
 test "WebApi: HTML.event_listeners" {
     try testing.htmlRunner("element/html/event_listeners.html", .{});
 }
+test "WebApi: generated events" {
+    try testing.htmlRunner("generated_events.html", .{});
+}
 test "WebApi: generated members" {
     try testing.htmlRunner("generated_members.html", .{});
 }
