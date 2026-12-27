@@ -1657,3 +1657,6 @@ test "WebApi: WebIDL signatures" {
 test "WebApi: generated WebIDL stubs" {
     try testing.htmlRunner("regression/generated_webapi_stubs.html", .{});
 }
+test "WebApi: generated WebIDL contracts" {
+    try testing.htmlRunner("regression/generated_contracts.html", .{});
+}

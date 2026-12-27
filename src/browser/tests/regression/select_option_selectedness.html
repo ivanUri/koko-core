@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const check = (condition, message) => { if (!condition) throw Error(message); };
+
+  const select = document.createElement("select");
+  select.innerHTML = '<option value="a">A</option><option value="b">B</option><option value="c">C</option>';
+  document.body.append(select);
+  const [a, b, c] = select.options;
+
+  a.selected = true;
+  check(a.selected && !b.selected && !c.selected, "select-one selects only target");
+  c.selected = true;
+  check(!a.selected && !b.selected && c.selected, "select-one clears previous selection");
+  c.selected = false;
+  check(!a.selected && !b.selected && !c.selected, "select-one can clear selection");
+
+  select.multiple = true;
+  a.selected = true;
+  c.selected = true;
+  check(a.selected && !b.selected && c.selected, "multiple preserves selections");
+  check(select.selectedOptions.length === 2, "selectedOptions follows selectedness");
+
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

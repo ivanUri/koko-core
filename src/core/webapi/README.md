@@ -13,6 +13,8 @@ src/core/webapi/                 domain implementations
   catalog.zig                    ordered catalog of handwritten JsApi types
   status.zig                     shared implementation-state vocabulary
   status_report.json             generated P0 structural/functional summary
+  compatibility/reports/generated-runtime-tests.json
+                                latest deterministic generated-runtime test evidence
   structural_report.json         generated typed declaration coverage report
   generated_manifest.json        complete WebRef declaration inventory
   generated_types.zig            generated declaration metadata
@@ -49,3 +51,16 @@ be added to a domain module and to `catalog.zig`; new WebRef surfaces must be
 regenerated into `modules/<spec>/generated/` with aggregates refreshed in
 `generated/`. `ApiRegistry.zig` should only compose these catalogs and
 preserve their order.
+
+Run `npm run bindings:contracts` to regenerate the deterministic contract
+fixture and worklist. The fixture checks generated globals, prototype
+placement, constructor arity and member callability. It reports
+`unsupported` for secure-context or non-Window exposure and fails only for a
+missing generated surface; it does not promote a stub to semantic support.
+The latest runtime evidence is recorded in
+`compatibility/reports/generated-contract-runtime.json`.
+
+The selectedness-setting regression is covered by
+`regression/select_option_selectedness.html`: `option.selected` delegates to
+the owning `HTMLSelectElement`, preserving the select-one exclusivity invariant
+while leaving multiple-select options independent.

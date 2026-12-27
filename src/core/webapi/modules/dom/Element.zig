@@ -91,8 +91,10 @@ pub const Namespace = enum(u8) {
 
     pub fn parse(namespace_: ?[]const u8) Namespace {
         const namespace = namespace_ orelse return .null;
-        if (namespace.len == "http://www.w3.org/1999/xhtml".len) {
-            // Common case, avoid the string comparison. Recklessly
+        if (namespace.len == "http://www.w3.org/1999/xhtml".len and
+            std.mem.eql(u8, namespace, "http://www.w3.org/1999/xhtml"))
+        {
+            // Common case, keep the length check before the string comparison.
             @branchHint(.likely);
             return .html;
         }
@@ -203,13 +205,24 @@ pub fn attributesEql(self: *const Element, other: *Element) bool {
     return other._attributes == null;
 }
 
-/// TODO: localName and prefix comparison.
-pub fn isEqualNode(self: *Element, other: *Element) bool {
-    const self_tag = self.getTagNameDump();
-    const other_tag = other.getTagNameDump();
-    // Compare namespaces and tags.
-    const dirty = self._namespace != other._namespace or !std.mem.eql(u8, self_tag, other_tag);
-    if (dirty) {
+pub fn isEqualNode(self: *Element, other: *Element, frame: *Frame) bool {
+    const self_namespace = self.getNamespaceUri(frame);
+    const other_namespace = other.getNamespaceUri(frame);
+    const namespaces_equal = self._namespace == other._namespace and
+        if (self_namespace) |namespace| blk: {
+            break :blk if (other_namespace) |other_uri|
+                std.mem.eql(u8, namespace, other_uri)
+            else
+                false;
+        } else other_namespace == null;
+    const local_names_equal = std.mem.eql(u8, self.getLocalName(), other.getLocalName());
+    const prefixes_equal = if (self._prefix()) |prefix| blk: {
+        break :blk if (other._prefix()) |other_prefix|
+            std.mem.eql(u8, prefix, other_prefix)
+        else
+            false;
+    } else other._prefix() == null;
+    if (!namespaces_equal or !local_names_equal or !prefixes_equal) {
         return false;
     }
 
@@ -226,7 +239,7 @@ pub fn isEqualNode(self: *Element, other: *Element) bool {
     while (self_iter.next()) |self_node| : (self_count += 1) {
         const other_node = other_iter.next() orelse return false;
         other_count += 1;
-        if (self_node.isEqualNode(other_node)) {
+        if (self_node.isEqualNode(other_node, frame)) {
             continue;
         }
 
@@ -413,13 +426,14 @@ pub fn getTagNameDump(self: *const Element) []const u8 {
     }
 }
 
-pub fn getNamespaceURI(self: *const Element) ?[]const u8 {
-    return self._namespace.toUri();
+pub fn getNamespaceURI(self: *const Element, frame: *Frame) ?[]const u8 {
+    return self.getNamespaceUri(frame);
 }
 
-pub fn getNamespaceUri(self: *Element, frame: *Frame) ?[]const u8 {
+pub fn getNamespaceUri(self: *const Element, frame: *Frame) ?[]const u8 {
     if (self._namespace != .unknown) return self._namespace.toUri();
-    return frame._element_namespace_uris.get(self);
+    const owner_frame = self.asConstNode().ownerFrame(frame);
+    return owner_frame._element_namespace_uris.get(@constCast(self));
 }
 
 pub fn lookupNamespaceURIForElement(self: *Element, prefix: ?[]const u8, frame: *Frame) ?[]const u8 {
@@ -510,7 +524,7 @@ fn _prefix(self: *const Element) ?[]const u8 {
     return null;
 }
 
-pub fn getLocalName(self: *Element) []const u8 {
+pub fn getLocalName(self: *const Element) []const u8 {
     const name = self.getTagNameLower();
     if (std.mem.indexOfPos(u8, name, 0, ":")) |pos| {
         return name[pos + 1 ..];
@@ -834,7 +848,7 @@ pub fn hasDisabledConcept(self: *const Element) bool {
     };
 }
 
-pub fn isDisabled(self: *Element) bool {
+pub fn isDisabled(self: *const Element) bool {
     if (!self.hasDisabledConcept()) {
         return false;
     }
@@ -848,7 +862,7 @@ pub fn isDisabled(self: *Element) bool {
     // <optgroup disabled>. It does NOT inherit from <select disabled> or
     // an ancestor <fieldset disabled>.
     if (self.getTag() == .option) {
-        if (self.asNode()._parent) |parent_node| {
+        if (self.asConstNode()._parent) |parent_node| {
             if (parent_node.is(Element)) |parent_el| {
                 if (parent_el.getTag() == .optgroup and
                     parent_el.getAttributeSafe(comptime .wrap("disabled")) != null)
@@ -860,21 +874,26 @@ pub fn isDisabled(self: *Element) bool {
         return false;
     }
 
-    const element_node = self.asNode();
+    const element_node = self.asConstNode();
     var current: ?*Node = element_node._parent;
     while (current) |node| {
         current = node._parent;
         const ancestor = node.is(Element) orelse continue;
 
         if (ancestor.getTag() == .fieldset and ancestor.getAttributeSafe(comptime .wrap("disabled")) != null) {
+            var exempted_by_first_legend = false;
             var child = ancestor.firstElementChild();
             while (child) |c| {
                 if (c.getTag() == .legend) {
-                    if (c.asNode().contains(element_node)) return false;
+                    // The first legend exempts this fieldset only. A nested
+                    // disabled fieldset must not hide another disabled
+                    // fieldset higher in the ancestor chain.
+                    exempted_by_first_legend = c.asNode().contains(element_node);
                     break;
                 }
                 child = c.nextElementSibling();
             }
+            if (exempted_by_first_legend) continue;
             return true;
         }
     }
@@ -3812,6 +3831,10 @@ pub const Build = struct {
 
 test "WebApi: Element scroll dimensions reflect visible content" {
     try testing.htmlRunner("element/scroll_dimensions.html", .{});
+}
+
+test "WebApi: createElementNS preserves same-length foreign namespace URIs" {
+    try testing.htmlRunner("regression/create_element_ns_preserves_uri.html", .{});
 }
 
 test "Element: parseForMatch HTML tag aliases" {

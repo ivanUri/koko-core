@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const html = document.createElementNS("http://www.w3.org/1999/xhtml", "widget");
+  // This URI intentionally has the same byte length as the HTML namespace.
+  const foreignUri = "urn:namespace:xxxxxxxxxxxxxx";
+  const otherForeignUri = "urn:namespace:yyyyyyyyyyyyyy";
+  const foreign = document.createElementNS(foreignUri, "widget");
+  const otherForeign = document.createElementNS(otherForeignUri, "widget");
+
+  const result = {
+    htmlNamespace: html.namespaceURI === "http://www.w3.org/1999/xhtml",
+    foreignNamespace: foreign.namespaceURI === foreignUri,
+    differentNodes: !foreign.isEqualNode(html),
+    differentForeignNamespaces: !foreign.isEqualNode(otherForeign),
+  };
+  document.body.textContent = JSON.stringify(result);
+  if (Object.values(result).every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

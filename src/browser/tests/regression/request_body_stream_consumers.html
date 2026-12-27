@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+function streamFrom(text) {
+  return new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode(text));
+      controller.close();
+    },
+  });
+}
+
+(async () => {
+  try {
+    const byteRequest = new Request("https://example.test/bytes", {
+      method: "POST",
+      body: "byte-backed body",
+    });
+    const firstBody = byteRequest.body;
+    const secondBody = byteRequest.body;
+    const unusedBeforeRead = byteRequest.bodyUsed === false;
+    const byteText = await byteRequest.text();
+
+    const streamRequest = new Request("https://example.test/stream", {
+      method: "POST",
+      body: streamFrom('{"answer":42}'),
+      duplex: "half",
+    });
+    const streamJson = await streamRequest.json();
+
+    const bytesRequest = new Request("https://example.test/raw", {
+      method: "POST",
+      body: streamFrom("raw bytes"),
+      duplex: "half",
+    });
+    const raw = await bytesRequest.bytes();
+    const rawText = new TextDecoder().decode(raw);
+
+    const formRequest = new Request("https://example.test/form", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: streamFrom("name=koko&mode=stream"),
+      duplex: "half",
+    });
+    const form = await formRequest.formData();
+
+    const result = {
+      bodyExists: firstBody instanceof ReadableStream,
+      bodyIdentity: firstBody === secondBody,
+      unusedBeforeRead,
+      byteText: byteText === "byte-backed body",
+      byteUsed: byteRequest.bodyUsed === true,
+      streamJson: streamJson.answer === 42,
+      streamUsed: streamRequest.bodyUsed === true,
+      rawBytes: rawText === "raw bytes",
+      formData: form.get("name") === "koko" && form.get("mode") === "stream",
+    };
+    document.body.textContent = JSON.stringify(result);
+    if (Object.values(result).every(Boolean)) document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error?.stack || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

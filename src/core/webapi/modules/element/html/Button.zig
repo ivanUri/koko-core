@@ -41,7 +41,7 @@ pub fn asNode(self: *Button) *Node {
 }
 
 pub fn getDisabled(self: *const Button) bool {
-    return self.asConstElement().getAttributeSafe(comptime .wrap("disabled")) != null;
+    return self.asConstElement().isDisabled();
 }
 
 pub fn setDisabled(self: *Button, disabled: bool, frame: *Frame) !void {

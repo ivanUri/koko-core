@@ -9,7 +9,7 @@ import { normalizePinnedInventory } from "../webref/inventory.mjs";
 const GENERATED_PREFIX = "// Koko generated WebIDL structural declaration; status: STRUCTURAL; do not hand-edit.";
 const GENERATED_MARKER = `${GENERATED_PREFIX}\n`;
 const DEFINITION_KINDS = new Set(["interface", "callback-interface", "namespace", "interface-mixin", "dictionary", "enum", "typedef", "callback"]);
-const MEMBER_KINDS = new Set(["attribute", "operation", "constant", "constructor", "maplike", "setlike", "iterable", "async-iterable", "dictionary-member", "stringifier", "getter", "setter", "deleter", "legacycaller"]);
+const MEMBER_KINDS = new Set(["attribute", "operation", "special-operation", "constant", "constructor", "maplike", "setlike", "iterable", "async-iterable", "dictionary-member", "stringifier", "getter", "setter", "deleter", "legacycaller"]);
 
 function json(value) {
   return JSON.stringify(value ?? null);
@@ -233,7 +233,7 @@ function renderStructuralModule() {
     "// Shared typed representation for every pinned WebIDL definition and member.",
     "",
     "pub const DefinitionKind = enum { interface, callback_interface, namespace, interface_mixin, dictionary, @\"enum\", typedef, callback };",
-    "pub const MemberKind = enum { attribute, operation, constant, constructor, maplike, setlike, iterable, async_iterable, dictionary_member, stringifier, getter, setter, deleter, legacycaller };",
+    "pub const MemberKind = enum { attribute, operation, special_operation, constant, constructor, maplike, setlike, iterable, async_iterable, dictionary_member, stringifier, getter, setter, deleter, legacycaller };",
     "pub const TypeKind = enum { none, builtin, interface, callback_interface, dictionary, @\"enum\", typedef, callback, generic, @\"union\", external };",
     "pub const NativeKind = enum { void, boolean, i8, u8, i16, u16, i32, u32, i64, u64, f32, f64, bigint, string, symbol, object, any, reference, sequence, record, promise, @\"union\", dictionary, callback, enumeration, typedef, typed_array };",
     "pub const ImplementationStatus = enum { stub, partial, implemented, verified, out_of_scope };",

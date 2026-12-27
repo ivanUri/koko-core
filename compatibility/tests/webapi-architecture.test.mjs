@@ -6,6 +6,7 @@ import test from "node:test";
 const architecture = JSON.parse(await readFile("compatibility/inventory/webapi-architecture.json", "utf8"));
 const handwritten = await readFile("src/core/webapi/catalog.zig", "utf8");
 const generated = await readFile("src/core/webapi/generated/page.zig", "utf8");
+const css = await readFile("src/core/webapi/modules/css/CSS.zig", "utf8");
 const registry = await readFile("src/core/bindings/ApiRegistry.zig", "utf8");
 
 test("Web API ownership has one handwritten catalog and one generated projection", async () => {
@@ -26,6 +27,8 @@ test("Web API ownership has one handwritten catalog and one generated projection
   assert.doesNotMatch(handwritten, /generated_stubs/);
   assert.doesNotMatch(handwritten, /status: STUB/);
   assert.match(generated, /status: STUB/);
+  assert.match(css, /pub const name = "Css"/);
+  assert.doesNotMatch(generated, /modules\/cssom-1\/generated\/CSS\.zig/);
   assert.match(registry, /const Handwritten = @import\("\.\.\/webapi\/catalog\.zig"\)/);
   assert.match(registry, /const GeneratedPage = @import\("\.\.\/webapi\/generated\/page\.zig"\)/);
   assert.match(registry, /PageJsApis = flattenTypes\(Handwritten\.PageTypes\) \+\+/);

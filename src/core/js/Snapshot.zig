@@ -225,6 +225,13 @@ fn isExposedToContext(comptime JsApi: type, comptime GlobalScopeApi: type) bool 
     return false;
 }
 
+fn hasRegisteredGlobalName(names: []const []const u8, name: []const u8) bool {
+    for (names) |registered| {
+        if (std.mem.eql(u8, registered, name)) return true;
+    }
+    return false;
+}
+
 fn createSnapshotContext(
     comptime ContextApis: []const type,
     comptime GlobalScopeApi: type,
@@ -278,33 +285,53 @@ fn createSnapshotContext(
     const global_obj = v8.v8__Context__Global(context);
 
     // Attach constructors for this context's APIs to the global
+    //
+    // Handwritten registrations are the semantic owner of a Web API name. The
+    // generated projection is still kept in JsApis so class IDs and snapshot
+    // template indices remain stable, but it must not replace an earlier
+    // same-named constructor with a surface stub. Keep this ownership state
+    // local to snapshot construction so inherited V8 properties do not count
+    // as registrations and no comptime O(n^2) scan is needed.
+    var registered_global_names: [ContextApis.len * 2][]const u8 = undefined;
+    var registered_global_name_count: usize = 0;
     inline for (ContextApis) |JsApi| {
         if (comptime !isExposedToContext(JsApi, GlobalScopeApi)) continue;
         if (@hasDecl(JsApi.Meta, "skip_global") and JsApi.Meta.skip_global == true) continue;
-        const template_index = comptime bridge.JsApiLookup.getId(JsApi);
-        const func = v8.v8__FunctionTemplate__GetFunction(templates[template_index], context);
         if (@hasDecl(JsApi.Meta, "name")) {
-            if (@hasDecl(JsApi.Meta, "constructor_alias")) {
-                const alias = JsApi.Meta.constructor_alias;
-                const v8_class_name = v8.v8__String__NewFromUtf8(isolate, alias.ptr, v8.kNormal, @intCast(alias.len));
-                var maybe_result: v8.MaybeBool = undefined;
-                v8.v8__Object__Set(global_obj, context, v8_class_name, func, &maybe_result);
+            const name = JsApi.Meta.name;
+            if (!hasRegisteredGlobalName(registered_global_names[0..registered_global_name_count], name)) {
+                const template_index = comptime bridge.JsApiLookup.getId(JsApi);
+                const func = v8.v8__FunctionTemplate__GetFunction(templates[template_index], context);
+                if (@hasDecl(JsApi.Meta, "constructor_alias")) {
+                    const alias = JsApi.Meta.constructor_alias;
+                    if (!hasRegisteredGlobalName(registered_global_names[0..registered_global_name_count], alias)) {
+                        const v8_class_name = v8.v8__String__NewFromUtf8(isolate, alias.ptr, v8.kNormal, @intCast(alias.len));
+                        var maybe_result: v8.MaybeBool = undefined;
+                        v8.v8__Object__Set(global_obj, context, v8_class_name, func, &maybe_result);
+                        registered_global_names[registered_global_name_count] = alias;
+                        registered_global_name_count += 1;
+                    }
 
-                const name = JsApi.Meta.name;
-                const illegal_class_name = v8.v8__String__NewFromUtf8(isolate, name.ptr, v8.kNormal, @intCast(name.len));
-                var maybe_result2: v8.MaybeBool = undefined;
-                v8.v8__Object__DefineOwnProperty(global_obj, context, illegal_class_name, func, 0, &maybe_result2);
-            } else {
-                const name = JsApi.Meta.name;
-                const v8_class_name = v8.v8__String__NewFromUtf8(isolate, name.ptr, v8.kNormal, @intCast(name.len));
-                var maybe_result: v8.MaybeBool = undefined;
-                // Web IDL: interface objects on the global are non-enumerable
-                // by default. Opt back in via JsApi.Meta.enumerable = true.
-                var properties: v8.PropertyAttribute = v8.DontEnum;
-                if (@hasDecl(JsApi.Meta, "enumerable") and JsApi.Meta.enumerable == true) {
-                    properties = v8.None;
+                    if (!hasRegisteredGlobalName(registered_global_names[0..registered_global_name_count], name)) {
+                        const illegal_class_name = v8.v8__String__NewFromUtf8(isolate, name.ptr, v8.kNormal, @intCast(name.len));
+                        var maybe_result2: v8.MaybeBool = undefined;
+                        v8.v8__Object__DefineOwnProperty(global_obj, context, illegal_class_name, func, 0, &maybe_result2);
+                        registered_global_names[registered_global_name_count] = name;
+                        registered_global_name_count += 1;
+                    }
+                } else {
+                    const v8_class_name = v8.v8__String__NewFromUtf8(isolate, name.ptr, v8.kNormal, @intCast(name.len));
+                    var maybe_result: v8.MaybeBool = undefined;
+                    // Web IDL: interface objects on the global are non-enumerable
+                    // by default. Opt back in via JsApi.Meta.enumerable = true.
+                    var properties: v8.PropertyAttribute = v8.DontEnum;
+                    if (@hasDecl(JsApi.Meta, "enumerable") and JsApi.Meta.enumerable == true) {
+                        properties = v8.None;
+                    }
+                    v8.v8__Object__DefineOwnProperty(global_obj, context, v8_class_name, func, properties, &maybe_result);
+                    registered_global_names[registered_global_name_count] = name;
+                    registered_global_name_count += 1;
                 }
-                v8.v8__Object__DefineOwnProperty(global_obj, context, v8_class_name, func, properties, &maybe_result);
             }
         }
     }
@@ -767,7 +794,15 @@ fn attachClass(comptime JsApi: type, isolate: *v8.Isolate, template: *const v8.F
             bridge.Property => {
                 const js_value = switch (value.value) {
                     .null => js.simpleZigValueToJs(.{ .handle = isolate }, null, true, false),
-                    inline .bool, .int, .float, .string => |v| js.simpleZigValueToJs(.{ .handle = isolate }, v, true, false),
+                    .bool => |v| js.simpleZigValueToJs(.{ .handle = isolate }, v, true, false),
+                    .float => |v| js.simpleZigValueToJs(.{ .handle = isolate }, v, true, false),
+                    .string => |v| js.simpleZigValueToJs(.{ .handle = isolate }, v, true, false),
+                    // WebIDL integer constants are JavaScript Numbers. The
+                    // bridge stores them as i64 so values are not truncated,
+                    // but passing that type to the generic conversion makes
+                    // negative values become BigInt while positive small
+                    // values become Number. Normalize the constant explicitly.
+                    .int => |v| js.simpleZigValueToJs(.{ .handle = isolate }, @as(f64, @floatFromInt(v)), true, false),
                 };
                 const js_name = v8.v8__String__NewFromUtf8(isolate, name.ptr, v8.kNormal, @intCast(name.len));
 

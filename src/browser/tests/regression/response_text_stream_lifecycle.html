@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+async function readText(stream) {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let result = "";
+  while (true) {
+    const item = await reader.read();
+    if (item.done) return result;
+    result += decoder.decode(item.value, { stream: true });
+  }
+}
+
+(async () => {
+  try {
+    const payload = "response text stream";
+    const response = new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(payload));
+        controller.close();
+      },
+    }));
+    const text = await readText(response.textStream());
+    const usedBeforeClone = response.bodyUsed === true;
+    let cloneThrows = false;
+    try {
+      response.clone();
+    } catch (_) {
+      cloneThrows = true;
+    }
+    const result = {
+      readsSource: text === payload,
+      usedBeforeClone,
+      cloneThrows,
+    };
+    document.body.textContent = JSON.stringify(result);
+    if (Object.values(result).every(Boolean)) document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error?.stack || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

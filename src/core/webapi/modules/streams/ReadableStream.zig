@@ -369,12 +369,28 @@ pub fn pipeTo(self: *ReadableStream, destination: *WritableStream, options_: ?Pi
 }
 
 pub fn tee(self: *ReadableStream, exec: *const Execution) !js.Value {
+    const streams = try self.teeStreams(exec);
+    const local = exec.context.local.?;
+    var result = local.newArray(2);
+    _ = try result.set(0, streams[0], .{});
+    _ = try result.set(1, streams[1], .{});
+    return result.toValue();
+}
+
+pub fn teeStreams(self: *ReadableStream, exec: *const Execution) ![2]*ReadableStream {
     if (self.getLocked()) return error.TypeError;
     const local = exec.context.local.?;
     const reader = try self.getReader(exec);
     errdefer reader.releaseLock();
     const run = try local.compileFunction(@embedFile("tee.js"), &.{"reader"}, &.{});
-    return run.call(js.Value, .{reader});
+    const result = try run.call(js.Value, .{reader});
+    if (!result.isArray()) return error.TypeError;
+    const streams = result.toArray();
+    if (streams.len() != 2) return error.TypeError;
+    return .{
+        try local.jsValueToZig(*ReadableStream, try streams.get(0)),
+        try local.jsValueToZig(*ReadableStream, try streams.get(1)),
+    };
 }
 
 pub fn from(iterable: js.Value, exec: *const Execution) !js.Value {

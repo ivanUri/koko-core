@@ -94,8 +94,9 @@ pub fn getSelected(self: *const Option) bool {
 }
 
 pub fn setSelected(self: *Option, selected: bool, frame: *Frame) !void {
-    // TODO: When setting selected=true, may need to unselect other options
-    // in the parent <select> if it doesn't have multiple attribute
+    if (self.ownerSelect()) |select| {
+        return select.setOptionSelected(self, selected, frame);
+    }
     self._selected = selected;
     frame.domChanged();
 }
@@ -116,7 +117,7 @@ pub fn setDefaultSelected(self: *Option, selected: bool, frame: *Frame) !void {
 }
 
 pub fn getDisabled(self: *const Option) bool {
-    return self._disabled;
+    return self.asConstElement().isDisabled();
 }
 
 pub fn setDisabled(self: *Option, disabled: bool, frame: *Frame) !void {

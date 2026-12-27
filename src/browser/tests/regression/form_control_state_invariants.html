@@ -19,6 +19,17 @@ try {
     <input id="check" name="check" type="checkbox" value="yes">
     <input id="r1" name="choice" type="radio" value="one" checked>
     <input id="r2" name="choice" type="radio" value="two">
+    <fieldset id="group" disabled>
+      <legend><input id="legendInput"></legend>
+      <input id="fieldsetInput">
+    </fieldset>
+    <fieldset id="outerGroup" disabled>
+      <legend>Outer</legend>
+      <fieldset disabled>
+        <legend><input id="nestedLegendInput"></legend>
+        <input id="nestedInput">
+      </fieldset>
+    </fieldset>
     <select id="select" name="select">
       <option value="a">A</option><option value="b" selected>B</option>
     </select>`;
@@ -39,12 +50,18 @@ try {
   r2.click();
   const select = form.querySelector("#select");
   select.value = "a";
+  const fieldsetInput = form.querySelector("#fieldsetInput");
+  const legendInput = form.querySelector("#legendInput");
+  const nestedLegendInput = form.querySelector("#nestedLegendInput");
+  const nestedInput = form.querySelector("#nestedInput");
   const data = new FormData(form);
 
   const result = {
     dirtyValuePreserved: text.value === "dirty" && text.defaultValue === "attribute-update",
     checkboxActivation: check.checked && events.join(",") === "input,change",
     radioExclusivity: !r1.checked && r2.checked,
+    fieldsetDisabledState: fieldsetInput.disabled && !legendInput.disabled,
+    nestedFieldsetDisabledState: nestedLegendInput.disabled && nestedInput.disabled,
     selectState: select.selectedIndex === 0 && select.value === "a",
     formDataUsesLiveState: data.get("text") === "dirty" && data.get("check") === "yes" &&
       data.get("choice") === "two" && data.get("select") === "a",

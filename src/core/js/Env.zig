@@ -856,7 +856,7 @@ fn clearSchedulerSuppression(self: *Env) void {
     for (self.contexts[0..self.context_count]) |ctx| {
         switch (ctx.global) {
             .frame => |frame| frame.clearSchedulerSuppression(),
-            .worker => {},
+            .worker => |worker| worker.clearSchedulerSuppression(),
         }
     }
 }
@@ -1025,18 +1025,14 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
                 RealmLifecycleKernel.traceMicrotaskRunawayDetected(frame_id, epoch, st, checkpoint_passes);
                 switch (ctx.global) {
                     .frame => |frame| frame.suppressScheduler(.runaway),
-                    .worker => {
-                        // TODO: worker realms intentionally lack scheduler_suppressed;
-                        // add equivalent worker suppression before enabling worker checkpoints.
-                        RealmLifecycleKernel.traceWorkerContainmentNotImplemented(frame_id, epoch, st);
-                    },
+                    .worker => |worker| worker.suppressScheduler(.runaway),
                 }
                 RealmLifecycleKernel.traceMicrotaskCheckpointSuppressed(frame_id, epoch, st);
                 RealmLifecycleKernel.traceMicrotaskCheckpointAborted(frame_id, epoch, st);
                 if (comptime IS_DEBUG) {
                     switch (ctx.global) {
                         .frame => std.debug.assert(exec.schedulerSuppressed()),
-                        .worker => {},
+                        .worker => std.debug.assert(exec.schedulerSuppressed()),
                     }
                 }
                 continue;

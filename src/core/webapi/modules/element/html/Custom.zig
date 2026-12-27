@@ -16,6 +16,7 @@ const builtin = @import("builtin");
 
 const js = @import("../../../../js/js.zig");
 const Frame = @import("../../../../browser/Frame.zig");
+const EventManagerBase = @import("../../../../browser/EventManagerBase.zig");
 
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
@@ -28,6 +29,7 @@ const String = @import("../../../../../support/string.zig").String;
 const RealmLifecycleKernel = @import("../../../../../runtime/RealmLifecycleKernel.zig");
 
 const Custom = @This();
+pub const _webapi_html_element = true;
 _proto: *HtmlElement,
 _tag_name: String,
 _definition: ?*CustomElementDefinition,
@@ -191,10 +193,7 @@ fn invokeCallbackOnElement(element: *Element, definition: *CustomElementDefiniti
 
     // Get the JS element object
     const js_val = ls.local.zigValueToJs(element, .{}) catch return;
-    const js_element = js_val.toObject();
-
-    // Call the callback method if it exists
-    js_element.callMethod(void, callback_name, args) catch return;
+    invokeJsCallback(js_val.toObject(), callback_name, args, &ls.local);
 }
 
 pub fn attachBuiltInDefinition(element: *Element, definition: *CustomElementDefinition, frame: *Frame, comptime invoke_constructor: bool) !void {
@@ -275,9 +274,33 @@ fn invokeCallback(self: *Custom, comptime callback_name: [:0]const u8, args: any
     defer ls.deinit();
 
     const js_val = ls.local.zigValueToJs(self, .{}) catch return;
-    const js_element = js_val.toObject();
+    invokeJsCallback(js_val.toObject(), callback_name, args, &ls.local);
+}
 
-    js_element.callMethod(void, callback_name, args) catch return;
+fn invokeJsCallback(element: js.Object, comptime callback_name: [:0]const u8, args: anytype, local: *const js.Local) void {
+    const callback = (element.getFunction(callback_name) catch return) orelse return;
+
+    // Custom-element reactions report exceptions to the incumbent realm. The
+    // reaction itself is not allowed to turn a DOM mutation into a native
+    // error, so keep the callback contained while preserving its exception
+    // object for Window's normal error-event reporting path.
+    var try_catch: js.TryCatch = undefined;
+    try_catch.init(local);
+    var try_catch_active = true;
+    defer if (try_catch_active) try_catch.deinit();
+
+    callback.callWithThisRethrow(void, element, args) catch |err| {
+        if (err != error.JsException) {
+            log.warn(.js, "custom element callback", .{ .name = callback_name, .err = err });
+            return;
+        }
+        const caught = try_catch.caughtOrError(local.call_arena, err);
+        const ex = caught.exception_value orelse try_catch.exceptionValue() orelse return;
+        try_catch.deinit();
+        try_catch_active = false;
+        local.ctx.pending_callback_exception = false;
+        EventManagerBase.reportCallbackException(local, local.ctx, ex, caught);
+    };
 }
 
 pub const JsApi = struct {

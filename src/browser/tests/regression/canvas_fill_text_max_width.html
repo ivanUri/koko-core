@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.dataset.result === "pass",
+  printTimeoutState: () => console.log(document.body.dataset.failures),
+};
+
+const failures = [];
+const check = (name, ok) => { if (!ok) failures.push(name); };
+const rightmostPaintedPixel = (context) => {
+  const data = context.getImageData(0, 0, 80, 24).data;
+  let rightmost = -1;
+  for (let y = 0; y < 24; y++) {
+    for (let x = 0; x < 80; x++) {
+      if (data[(y * 80 + x) * 4 + 3] !== 0) rightmost = x;
+    }
+  }
+  return rightmost;
+};
+
+const naturalCanvas = document.createElement("canvas");
+naturalCanvas.width = 80;
+naturalCanvas.height = 24;
+const naturalContext = naturalCanvas.getContext("2d");
+naturalContext.font = "10px sans-serif";
+naturalContext.fillStyle = "#ff0000";
+naturalContext.fillText("WWWW", 0, 16);
+
+const constrainedCanvas = document.createElement("canvas");
+constrainedCanvas.width = 80;
+constrainedCanvas.height = 24;
+const constrainedContext = constrainedCanvas.getContext("2d");
+constrainedContext.font = "10px sans-serif";
+constrainedContext.fillStyle = "#ff0000";
+constrainedContext.fillText("WWWW", 0, 16, 8);
+
+const zeroCanvas = document.createElement("canvas");
+zeroCanvas.width = 80;
+zeroCanvas.height = 24;
+const zeroContext = zeroCanvas.getContext("2d");
+zeroContext.font = "10px sans-serif";
+zeroContext.fillStyle = "#ff0000";
+zeroContext.fillText("WWWW", 0, 16, 0);
+
+const nanCanvas = document.createElement("canvas");
+nanCanvas.width = 80;
+nanCanvas.height = 24;
+const nanContext = nanCanvas.getContext("2d");
+nanContext.font = "10px sans-serif";
+nanContext.fillStyle = "#ff0000";
+nanContext.fillText("WWWW", 0, 16, NaN);
+
+check("unconstrained text paints past cap", rightmostPaintedPixel(naturalContext) > 8);
+check("maxWidth constrains painted text", rightmostPaintedPixel(constrainedContext) <= 8);
+check("zero maxWidth aborts drawing", rightmostPaintedPixel(zeroContext) === -1);
+check("NaN maxWidth aborts drawing", rightmostPaintedPixel(nanContext) === -1);
+
+document.body.dataset.failures = failures.join("\n");
+document.body.dataset.result = failures.length ? "fail" : "pass";
+</script>

@@ -91,6 +91,7 @@ _loader_id: u32,
 
 _realm_epoch: RealmLifecycleKernel.Epoch = 0,
 _realm_state: RealmLifecycleKernel.State = .active,
+_scheduler_suppressed: bool = false,
 
 // Event management for non-DOM targets in worker context
 _event_manager: EventManagerBase,
@@ -190,6 +191,39 @@ pub fn realmState(self: *const WorkerGlobalScope) RealmLifecycleKernel.State {
     return self._realm_state;
 }
 
+/// Returns true after this worker exhausts its microtask checkpoint budget or
+/// enters teardown containment.
+pub fn schedulerSuppressed(self: *const WorkerGlobalScope) bool {
+    return self._scheduler_suppressed;
+}
+
+/// Suppress further microtask checkpoints for this worker realm until the
+/// owning Env starts a new scheduler turn.
+pub fn suppressScheduler(self: *WorkerGlobalScope, reason: Frame.SuppressReason) void {
+    if (self._scheduler_suppressed) return;
+    self._scheduler_suppressed = true;
+    switch (reason) {
+        .runaway => {
+            RealmLifecycleKernel.traceSchedulerSuppressed(self._frame_id, self._realm_epoch, self._realm_state);
+            RealmLifecycleKernel.trace(.scheduler_suppressed, self._frame_id, self._realm_epoch, null);
+        },
+        .teardown => {
+            if (comptime IS_DEBUG) {
+                log.debug(.frame, "worker.realm.scheduler_suppressed.teardown", .{
+                    .frame_id = self._frame_id,
+                    .current_epoch = self._realm_epoch,
+                    .realm_state = @tagName(self._realm_state),
+                });
+            }
+            RealmLifecycleKernel.trace(.scheduler_suppressed, self._frame_id, self._realm_epoch, null);
+        },
+    }
+}
+
+pub fn clearSchedulerSuppression(self: *WorkerGlobalScope) void {
+    self._scheduler_suppressed = false;
+}
+
 fn enterRealmDraining(self: *WorkerGlobalScope) void {
     if (self._realm_state == .active) {
         self._realm_state = .draining;
@@ -209,6 +243,7 @@ pub fn deinit(self: *WorkerGlobalScope) void {
 }
 
 pub fn deinitForSession(self: *WorkerGlobalScope, session: *Session) void {
+    self.suppressScheduler(.teardown);
     self.enterRealmDraining();
     // Worker-owned callbacks retain this scope and V8 function handles.  Drop
     // them before destroying the worker context; otherwise the next browser
@@ -876,6 +911,7 @@ pub fn notifyPromiseRejection(self: *WorkerGlobalScope, no_handler: bool, promis
 pub fn close(self: *WorkerGlobalScope) void {
     if (self._closed) return;
     self._closed = true;
+    self.suppressScheduler(.teardown);
     self.js.scheduler.reset();
     self.releasePendingUndelivered();
 }

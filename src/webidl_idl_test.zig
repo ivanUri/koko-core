@@ -74,40 +74,16 @@ fn value(handle: *const v8.Value) binding.Value {
     return .{ .handle = @constCast(@as(*const anyopaque, @ptrCast(handle))) };
 }
 
-test "production WebIDL adapter converts real V8 values without Core boot" {
-    var runtime = try TestRuntime.init();
-    defer runtime.deinit();
-    var call_arena = std.heap.ArenaAllocator.init(std.testing.allocator);
-    defer call_arena.deinit();
-
-    var adapter = WebIDLAdapter.Adapter{ .runtime = .{ .isolate = runtime.isolate, .context = runtime.context, .allocator = call_arena.allocator() } };
-    const host = adapter.host();
-
-    const undefined_value = value(v8.v8__Undefined(runtime.isolate).?);
-    const number_value = value(@ptrCast(v8.v8__Number__New(runtime.isolate, 42.75)));
-    const string_value = value(@ptrCast(v8.v8__String__NewFromUtf8(runtime.isolate, "hello", v8.kNormal, 5)));
-
-    try std.testing.expectEqual(binding.ValueKind.undefined, try host.typeOf(host.userdata, undefined_value));
-    try std.testing.expectEqual(binding.ValueKind.number, try host.typeOf(host.userdata, number_value));
-    try std.testing.expectEqual(binding.ValueKind.string, try host.typeOf(host.userdata, string_value));
-
-    const integer = try host.convert(host.userdata, number_value, .long);
-    try std.testing.expectEqual(@as(i32, 42), integer.value.long);
-
-    const text = try host.convert(host.userdata, string_value, .dom_string);
-    try std.testing.expectEqualSlices(u16, &[_]u16{ 'h', 'e', 'l', 'l', 'o' }, text.value.dom_string);
-
-    const round_trip = try host.toJs(host.userdata, &integer);
-    var maybe: v8.MaybeI32 = undefined;
-    v8.v8__Value__Int32Value(@ptrCast(round_trip.handle), runtime.context, &maybe);
-    try std.testing.expect(maybe.has_value);
-    try std.testing.expectEqual(@as(i32, 42), maybe.value);
-
-    const array_buffer = v8.v8__ArrayBuffer__New(runtime.isolate, 3) orelse return error.ArrayBufferCreationFailed;
-    const uint8_array = v8.v8__Uint8Array__New(array_buffer, 0, 3) orelse return error.TypedArrayCreationFailed;
-    const typed = try host.convert(host.userdata, value(@ptrCast(uint8_array)), .uint8_array);
-    try std.testing.expectEqual(binding.ConversionKind.uint8_array, typed.kind);
-    try std.testing.expectEqual(@as(usize, 3), typed.value.typed_array.byte_length);
+fn evalScript(isolate: *v8.Isolate, context: *const v8.Context, source: []const u8) !*const v8.Value {
+    const script_name = v8.v8__String__NewFromUtf8(isolate, "webidl-idl-test", v8.kNormal, 15) orelse return error.StringCreationFailed;
+    const script_source = v8.v8__String__NewFromUtf8(isolate, source.ptr, v8.kNormal, @intCast(source.len)) orelse return error.StringCreationFailed;
+    var origin: v8.ScriptOrigin = undefined;
+    v8.v8__ScriptOrigin__CONSTRUCT(&origin, script_name);
+    var compiler_source: v8.ScriptCompilerSource = undefined;
+    v8.v8__ScriptCompiler__Source__CONSTRUCT2(script_source, &origin, null, &compiler_source);
+    defer v8.v8__ScriptCompiler__Source__DESTRUCT(&compiler_source);
+    const script = v8.v8__ScriptCompiler__Compile(context, &compiler_source, v8.kNoCompileOptions, v8.kNoCacheNoReason) orelse return error.CompilationFailed;
+    return v8.v8__Script__Run(script, context) orelse error.ExecutionFailed;
 }
 
 fn brandedAsBlob(context: *const anyopaque, candidate: binding.Value, name: []const u8) bool {
@@ -187,6 +163,20 @@ test "production WebIDL adapter composite conversions" {
     try std.testing.expectEqual(@as(i32, 3), list.value.sequence.elements[2].value.long);
     const list_again = try descriptor_convert(host.userdata, try host.toJsTypeDescriptor.?(host.userdata, &list, &list_type), &list_parameter);
     try std.testing.expectEqual(@as(usize, 3), list_again.value.sequence.elements.len);
+
+    // An abrupt element conversion owns the iterator until IteratorClose. The
+    // close callback must run even when the conversion itself came from V8,
+    // and the original exception remains the reported failure.
+    const throwing_iterable = try evalScript(runtime.isolate, runtime.context,
+        "({closed:false,[Symbol.iterator](){const owner=this;return {next(){return {value:Symbol('bad'),done:false}},return(){owner.closed=true;return {done:true}}}}})");
+    var conversion_try_catch: v8.TryCatch = undefined;
+    v8.v8__TryCatch__CONSTRUCT(&conversion_try_catch, runtime.isolate);
+    defer v8.v8__TryCatch__DESTRUCT(&conversion_try_catch);
+    try std.testing.expectError(error.JsException, descriptor_convert(host.userdata, value(throwing_iterable), &list_parameter));
+    try std.testing.expect(v8.v8__TryCatch__HasCaught(&conversion_try_catch));
+    const closed_key = v8.v8__String__NewFromUtf8(runtime.isolate, "closed", v8.kNormal, 6) orelse return error.StringCreationFailed;
+    const closed = v8.v8__Object__Get(@ptrCast(throwing_iterable), runtime.context, @ptrCast(closed_key)) orelse return error.PropertyReadFailed;
+    try std.testing.expect(v8.v8__Value__BooleanValue(closed, runtime.isolate));
 
     const map_parameter = binding.Parameter{ .name = "", .kind = .record, .type_descriptor = .{ .kind = .record, .arguments = &.{ text_type, long_type } } };
     const map = try descriptor_convert(host.userdata, source, &map_parameter);

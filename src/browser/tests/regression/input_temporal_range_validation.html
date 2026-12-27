@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const form = document.createElement("form");
+  form.innerHTML = `
+    <input id="date" type="date" min="2024-01-01" max="2024-12-31" value="2023-12-31">
+    <input id="time" type="time" min="09:30" max="17:00" value="17:00:00.001">
+    <input id="month" type="month" min="2024-02" max="2024-11" value="2024-01">
+    <input id="week" type="week" min="2024-W02" max="2024-W40" value="2024-W41">
+    <input id="datetime" type="datetime-local" min="2024-01-01T09:00" max="2024-01-01T17:00" value="2024-01-01T08:59:59.999">`;
+  document.body.appendChild(form);
+
+  const result = {
+    dateUnderflow: form.querySelector("#date").validity.rangeUnderflow,
+    timeOverflow: form.querySelector("#time").validity.rangeOverflow,
+    monthUnderflow: form.querySelector("#month").validity.rangeUnderflow,
+    weekOverflow: form.querySelector("#week").validity.rangeOverflow,
+    datetimeUnderflow: form.querySelector("#datetime").validity.rangeUnderflow,
+  };
+  document.body.textContent = JSON.stringify(result);
+  if (Object.values(result).every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

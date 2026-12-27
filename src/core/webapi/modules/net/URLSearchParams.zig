@@ -19,7 +19,6 @@ const FormData = @import("FormData.zig");
 const KeyValueList = @import("../dom/KeyValueList.zig");
 const TaggedOpaque = @import("../../../js/TaggedOpaque.zig");
 
-const log = @import("../../../../support/log.zig");
 const String = @import("../../../../support/string.zig").String;
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
@@ -153,10 +152,9 @@ pub fn forEach(self: *URLSearchParams, cb_: js.Function, js_this_: ?js.Object) !
     const cb = if (js_this_) |js_this| try cb_.withThis(js_this) else cb_;
 
     for (self._params._entries.items) |entry| {
-        cb.call(void, .{ entry.value.str(), entry.name.str(), self }) catch |err| {
-            // this is a non-JS error
-            log.warn(.js, "URLSearchParams.forEach", .{ .err = err });
-        };
+        // The callback's thrown value must cross the Web API boundary intact;
+        // swallowing it would incorrectly continue iteration.
+        try cb.callRethrow(void, .{ entry.value.str(), entry.name.str(), self });
     }
 }
 
@@ -248,6 +246,21 @@ fn hasIterator(obj: js.Object, exec: *const Execution) !bool {
     return true;
 }
 
+// The iterator remains owned by this conversion until it is exhausted.  If a
+// step, pair, string conversion, or allocation fails, close it before the
+// original error escapes.  A close failure must not hide that original error.
+fn closeIteratorAfterFailure(iter_obj: js.Object) void {
+    var caught: js.TryCatch = undefined;
+    caught.init(iter_obj.local);
+    defer caught.deinit();
+
+    const return_val = iter_obj.get("return") catch return;
+    if (return_val.isNullOrUndefined() or !return_val.isFunction()) return;
+
+    const return_fn = js.Function{ .local = iter_obj.local, .handle = @ptrCast(return_val.handle) };
+    _ = return_fn.callWithThis(js.Value, iter_obj, .{}) catch return;
+}
+
 fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Execution) !KeyValueList {
     const local = exec.context.local orelse return error.InvalidArgument;
     const iterator_sym = js.v8.v8__Symbol__GetIterator(local.isolate.handle).?;
@@ -260,12 +273,18 @@ fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Executi
     const iter_obj = iter_val.toObject();
 
     var params = KeyValueList.init();
+    var iterator_completed = false;
+    defer if (!iterator_completed) closeIteratorAfterFailure(iter_obj);
+
     while (true) {
         const step = try iter_obj.callMethod(js.Value, "next", .{});
         if (!step.isObject()) return error.TypeError;
         const step_obj = step.toObject();
         const done_val = try step_obj.get("done");
-        if (done_val.isTrue()) break;
+        if (done_val.isTrue()) {
+            iterator_completed = true;
+            break;
+        }
 
         const value_val = try step_obj.get("value");
         if (!value_val.isArray()) return error.TypeError;
@@ -377,4 +396,12 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: URLSearchParams" {
     try testing.htmlRunner("net/url_search_params.html", .{});
+}
+
+test "WebApi: URLSearchParams closes iterators on conversion failure" {
+    try testing.htmlRunner("regression/url_search_params_iterator_close.html", .{});
+}
+
+test "WebApi: URLSearchParams.forEach propagates callback exceptions" {
+    try testing.htmlRunner("regression/url_search_params_foreach_exception.html", .{});
 }

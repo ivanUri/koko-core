@@ -475,3 +475,7 @@ test "CustomElementRegistry: parse extends tag aliases" {
 test "WebApi: CustomElementRegistry" {
     try testing.htmlRunner("custom_elements", .{});
 }
+
+test "WebApi: custom element callback exceptions are reported" {
+    try testing.htmlRunner("regression/custom_element_callback_exception.html", .{});
+}

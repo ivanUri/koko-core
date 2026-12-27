@@ -475,7 +475,7 @@ pub fn isDefaultNamespace(self: *Node, namespace_arg: ?[]const u8, frame: *Frame
     return false;
 }
 
-pub fn isEqualNode(self: *Node, other: *Node) bool {
+pub fn isEqualNode(self: *Node, other: *Node, frame: *Frame) bool {
     if (self == other) {
         return true;
     }
@@ -485,17 +485,16 @@ pub fn isEqualNode(self: *Node, other: *Node) bool {
         return false;
     }
 
-    // TODO: Compare `localName` and prefix.
     return switch (self._type) {
-        .element => self.as(Element).isEqualNode(other.as(Element)),
+        .element => self.as(Element).isEqualNode(other.as(Element), frame),
         .attribute => self.as(Element.Attribute).isEqualNode(other.as(Element.Attribute)),
         .cdata => self.as(CData).isEqualNode(other.as(CData)),
         .document_type => self.as(DocumentType).isEqualNode(other.as(DocumentType)),
-        .document_fragment, .document => self.isEqualChildren(other),
+        .document_fragment, .document => self.isEqualChildren(other, frame),
     };
 }
 
-pub fn isEqualChildren(self: *Node, other: *Node) bool {
+pub fn isEqualChildren(self: *Node, other: *Node, frame: *Frame) bool {
     var self_iter = self.childrenIterator();
     var other_iter = other.childrenIterator();
 
@@ -511,7 +510,7 @@ pub fn isEqualChildren(self: *Node, other: *Node) bool {
             return true;
         }
 
-        if (!self_child.?.isEqualNode(other_child.?)) {
+        if (!self_child.?.isEqualNode(other_child.?, frame)) {
             return false;
         }
     }

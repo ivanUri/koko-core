@@ -42,6 +42,35 @@ function contextMatches(definition, context) {
   return contexts.includes(context);
 }
 
+function interfaceNames(record) {
+  // `name` is the public bridge identity parsed from JsApi.Meta. Internal
+  // qualified names and owner types are implementation details: using them
+  // as WebIDL identities can suppress an unrelated generated definition
+  // (for example a Zig `Font` owner implementing HTMLFontElement).
+  const casingAlias = typeof record.name === "string" &&
+    typeof record.qualifiedName === "string" &&
+    record.name.toLowerCase() === record.qualifiedName.toLowerCase()
+    ? record.qualifiedName
+    : null;
+  return [record.name, record.meta?.webidl_name, casingAlias]
+    .filter((name) => typeof name === "string" && name.length > 0);
+}
+
+function materializeMembers(inventory, definition) {
+  if (Array.isArray(definition.members)) return definition.members;
+  if (!Array.isArray(inventory.members)) return [];
+  const start = Number.isInteger(definition.memberStart) ? definition.memberStart : 0;
+  const count = Number.isInteger(definition.memberCount) ? definition.memberCount : 0;
+  return inventory.members.slice(start, start + count);
+}
+
+function materializeDefinitions(inventory) {
+  return (inventory.definitions ?? []).map((definition) => ({
+    ...definition,
+    members: materializeMembers(inventory, definition),
+  }));
+}
+
 // Reconciliation identity is deliberately stronger than a display name. A
 // handwritten member can satisfy a WebIDL declaration only when its complete
 // declaration identity is available; otherwise a non-runtime supplement is
@@ -117,13 +146,42 @@ function minArity(members) {
 function groupedMembers(definition) {
   const groups = new Map();
   for (const member of definition.members ?? []) {
-    if (!["operation", "attribute", "constant", "constructor", "iterable", "async-iterable", "maplike", "setlike", "callable", "stringifier"].includes(member.kind)) continue;
-    const key = JSON.stringify([member.kind, member.name ?? member.kind, Boolean(member.static)]);
+    if (!["operation", "special-operation", "attribute", "constant", "constructor", "iterable", "async-iterable", "maplike", "setlike", "callable", "stringifier"].includes(member.kind)) continue;
+    // WebIDL special operations named item()/namedItem()/getItem() still
+    // expose callable methods. Only the anonymous getter/setter/deleter
+    // forms are property-interceptor declarations.
+    const kind = member.kind === "special-operation" && !["getter", "setter", "deleter"].includes(member.name)
+      ? "operation"
+      : member.kind;
+    const key = JSON.stringify([kind, member.name ?? member.kind, Boolean(member.static)]);
     const group = groups.get(key) ?? { ...member, overloads: [] };
     group.overloads.push(member);
     groups.set(key, group);
   }
   return [...groups.values()].sort((a, b) => `${a.kind}/${a.name}`.localeCompare(`${b.kind}/${b.name}`));
+}
+
+function specialOperations(definition, name) {
+  return (definition.members ?? []).filter((member) =>
+    member.kind === "special-operation" && member.name === name && member.static !== true,
+  );
+}
+
+function argumentType(argument) {
+  return String(argument?.type ?? "").replace(/\s+/g, "");
+}
+
+function indexedSpecialOperation(definition, name) {
+  return specialOperations(definition, name).find((member) =>
+    argumentType(member.arguments?.[0]).startsWith("unsigned") ||
+    /^(?:long|short|byte|octet|double|float|unrestricted)/.test(argumentType(member.arguments?.[0])),
+  );
+}
+
+function namedSpecialOperation(definition, name) {
+  return specialOperations(definition, name).find((member) =>
+    /^(?:DOMString|USVString|ByteString|CSSOMString)$/.test(argumentType(member.arguments?.[0])),
+  );
 }
 
 function options(staticMember, name) {
@@ -138,12 +196,17 @@ function webidlType(member) {
 }
 
 function returnShape(member) {
-  const type = webidlType(member);
+  // WebIDL nullable primitives retain their primitive conversion shape. The
+  // previous exact-match checks sent DOMString?, boolean?, and numeric?
+  // members through the object fallback, which exposed undefined at runtime.
+  const type = webidlType(member).replace(/\?$/, "");
   if (/^Promise(?:<|$)/.test(type)) return "promise";
   if (type === "undefined" || type === "void" || type === "") return "void";
   if (type === "boolean") return "boolean";
-  if (/^(?:DOMString|USVString|ByteString)$/.test(type)) return "string";
+  if (/^(?:DOMString|USVString|ByteString|CSSOMString)$/.test(type)) return "string";
   if (/^(?:unrestricted)?(?:double|float|long|short|byte|bigint|unsigned)/.test(type)) return "number";
+  if (/^(?:sequence|FrozenArray|ObservableArray)</.test(type)) return "sequence";
+  if (type === "object" || type === "any" || /^record</.test(type)) return "object";
   return "value";
 }
 
@@ -154,6 +217,8 @@ function operationHandler(member, staticMember) {
     case "boolean": return `Stub.returnFalse${suffix}`;
     case "number": return `Stub.returnZero${suffix}`;
     case "string": return `Stub.returnEmptyString${suffix}`;
+    case "sequence": return `Stub.returnSequence${suffix}`;
+    case "object": return `Stub.returnObject${suffix}`;
     case "value": return `Stub.returnUndefined${suffix}`;
     default: return `Stub.noop${suffix}`;
   }
@@ -166,8 +231,16 @@ function accessorHandler(member, staticMember) {
     case "number": return `Stub.getZero${suffix}`;
     case "string": return `Stub.getEmptyString${suffix}`;
     case "promise": return `Stub.getPromise${suffix}`;
+    case "sequence": return `Stub.getSequence${suffix}`;
+    case "object": return `Stub.getObject${suffix}`;
     default: return `Stub.getNull${suffix}`;
   }
+}
+
+function collectionMethods(kind) {
+  if (kind === "maplike") return ["get", "has", "delete", "clear", "entries", "keys", "values", "forEach"];
+  if (kind === "setlike") return ["add", "has", "delete", "clear", "entries", "keys", "values", "forEach"];
+  return [];
 }
 
 function renderStub(definition, relativePrefix) {
@@ -193,6 +266,26 @@ function renderStub(definition, relativePrefix) {
     "fn getZeroStatic() f64 { return 0; }",
     "fn getEmptyString(_: *const Stub) []const u8 { return \"\"; }",
     "fn getEmptyStringStatic() []const u8 { return \"\"; }",
+    "fn getObject(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }",
+    "fn getObjectStatic(frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }",
+    "fn getSequence(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }",
+    "fn getSequenceStatic(frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }",
+    "fn indexedGet(_: *const Stub, _: u32, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }",
+    "fn indexedSet(_: *Stub, _: u32, _: js.Value, _: *Frame) bool { return false; }",
+    "fn indexedDelete(_: *Stub, _: u32, _: *Frame) !bool { return false; }",
+    "fn namedGet(_: *const Stub, _: []const u8, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }",
+    "fn namedSet(_: *Stub, _: []const u8, _: js.Value, _: *Frame) bool { return false; }",
+    "fn namedDelete(_: *Stub, _: []const u8, _: *Frame) !bool { return false; }",
+    "fn getCollectionSize(_: *const Stub) u32 { return 0; }",
+    "fn emptyCollectionIterator(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.exec(\"({ next() { return { done: true, value: undefined }; }, [Symbol.iterator]() { return this; } })\", \"generated-empty-collection-iterator\"); }",
+    "fn emptyCollectionIteratorStatic(frame: *Frame) !js.Value { return frame.js.local.?.exec(\"({ next() { return { done: true, value: undefined }; }, [Symbol.iterator]() { return this; } })\", \"generated-empty-collection-iterator-static\"); }",
+    "fn collectionHas(_: *const Stub, _: js.Value) bool { return false; }",
+    "fn collectionDelete(_: *const Stub, _: js.Value) bool { return false; }",
+    "fn collectionClear(_: *const Stub) void {}",
+    "fn collectionForEach(_: *const Stub, _: js.Value, _: js.Value) void {}",
+    "fn collectionGet(_: *const Stub, _: js.Value, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }",
+    "fn collectionAdd(_: *const Stub, _: js.Value, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }",
+    "fn collectionSet(_: *const Stub, _: js.Value, _: js.Value, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }",
     "fn getPromise(_: *const Stub, frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
     "fn getPromiseStatic(frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
     "fn setNull(_: *Stub, _: js.Value) void {}",
@@ -205,6 +298,10 @@ function renderStub(definition, relativePrefix) {
     "fn returnZeroStatic() f64 { return 0; }",
     "fn returnEmptyString(_: *const Stub) []const u8 { return \"\"; }",
     "fn returnEmptyStringStatic() []const u8 { return \"\"; }",
+    "fn returnObject(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }",
+    "fn returnObjectStatic(frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }",
+    "fn returnSequence(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }",
+    "fn returnSequenceStatic(frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }",
     "fn resolvePromise(_: *const Stub, frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
     "fn resolvePromiseStatic(frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }",
     "fn returnUndefined(_: *const Stub, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }",
@@ -222,6 +319,22 @@ function renderStub(definition, relativePrefix) {
     ...(NATIVE_GLOBAL_NAMES.has(definition.name) ? ["        pub const skip_global = true;"] : []),
     "    };",
   ];
+  const indexedGetter = indexedSpecialOperation(definition, "getter");
+  const indexedSetter = indexedSpecialOperation(definition, "setter");
+  const indexedDeleter = indexedSpecialOperation(definition, "deleter");
+  const namedGetter = namedSpecialOperation(definition, "getter");
+  const namedSetter = namedSpecialOperation(definition, "setter");
+  const namedDeleter = namedSpecialOperation(definition, "deleter");
+  if (indexedGetter) {
+    if (indexedSetter || indexedDeleter) {
+      lines.push(`    pub const @"[int]" = bridge.indexedWithSetterDeleter(Stub.indexedGet, null, ${indexedSetter ? "Stub.indexedSet" : "null"}, ${indexedDeleter ? "Stub.indexedDelete" : "null"}, .{ .null_as_undefined = true });`);
+    } else {
+      lines.push(`    pub const @"[int]" = bridge.indexed(Stub.indexedGet, null, .{ .null_as_undefined = true });`);
+    }
+  }
+  if (namedGetter) {
+    lines.push(`    pub const @"[str]" = bridge.namedIndexed(Stub.namedGet, ${namedSetter ? "Stub.namedSet" : "null"}, ${namedDeleter ? "Stub.namedDelete" : "null"}, null, .{ .null_as_undefined = true });`);
+  }
   if (["interface", "callback-interface"].includes(definition.kind)) {
     lines.push(`    pub const constructor = bridge.constructor(Stub.init, .{ .length = ${minArity(members.filter((member) => member.kind === "constructor"))} });`);
   }
@@ -229,17 +342,37 @@ function renderStub(definition, relativePrefix) {
   for (const member of members) {
     const field = `member_${index++}`;
     const name = member.name ?? member.kind;
+    // WebIDL namespace members are exposed on the namespace object. The
+    // inventory may omit the implicit static flag, so derive it from the
+    // definition kind before selecting handlers and bridge options.
+    const staticMember = definition.kind === "namespace" || Boolean(member.static);
     if (member.kind === "constructor") continue;
-    if (member.kind === "operation") {
-      lines.push(`    pub const ${field} = bridge.function(${operationHandler(member, Boolean(member.static))}, .{ .length = ${minArity(member.overloads)},${member.static ? " .static = true," : ""} .js_name = ${JSON.stringify(name)} });`);
+    const memberKind = member.kind === "special-operation" && !["getter", "setter", "deleter"].includes(member.name)
+      ? "operation"
+      : member.kind;
+    if (memberKind === "operation") {
+      lines.push(`    pub const ${field} = bridge.function(${operationHandler(member, staticMember)}, .{ .length = ${minArity(member.overloads)},${staticMember ? " .static = true," : ""} .js_name = ${JSON.stringify(name)} });`);
     } else if (member.kind === "attribute") {
-      const getter = accessorHandler(member, Boolean(member.static));
-      const setter = member.readonly ? "null" : member.static ? "Stub.setNullStatic" : "Stub.setNull";
-      lines.push(`    pub const ${field} = bridge.accessor(${getter}, ${setter}, ${options(Boolean(member.static), name)});`);
+      const getter = accessorHandler(member, staticMember);
+      const setter = member.readonly ? "null" : staticMember ? "Stub.setNullStatic" : "Stub.setNull";
+      lines.push(`    pub const ${field} = bridge.accessor(${getter}, ${setter}, ${options(staticMember, name)});`);
     } else if (member.kind === "constant") {
       lines.push(`    pub const ${zigIdent(name)} = bridge.property(${/^-?(0x[0-9A-Fa-f]+|\d+)$/.test(String(member.value)) ? member.value : "null"}, .{ .template = true });`);
     } else if (["iterable", "async-iterable", "maplike", "setlike"].includes(member.kind)) {
       lines.push(`    pub const ${field} = bridge.iterator(Stub, .{ .async = ${member.kind === "async-iterable"} });`);
+      if (["maplike", "setlike"].includes(member.kind)) {
+        lines.push(`    pub const ${field}_size = bridge.accessor(Stub.getCollectionSize, null, .{ .js_name = "size" });`);
+        for (const method of collectionMethods(member.kind)) {
+          const handler = method === "get" ? "Stub.collectionGet" :
+            method === "set" ? "Stub.collectionSet" :
+            method === "has" ? "Stub.collectionHas" :
+            method === "delete" ? "Stub.collectionDelete" :
+            method === "clear" ? "Stub.collectionClear" :
+            method === "forEach" ? "Stub.collectionForEach" : "Stub.emptyCollectionIterator";
+          const arity = method === "get" || method === "has" || method === "delete" || method === "add" ? 1 : method === "set" ? 2 : method === "forEach" ? 1 : 0;
+          lines.push(`    pub const ${field}_${method} = bridge.function(${handler}, .{ .length = ${arity}, .js_name = ${JSON.stringify(method)} });`);
+        }
+      }
     } else if (member.kind === "callable") {
       lines.push(`    pub const ${field} = bridge.callable(Stub.noop, .{});`);
     } else if (member.kind === "stringifier") {
@@ -260,7 +393,7 @@ async function existingInterfaceNames(actualPath) {
         (file.includes("/modules/") && file.includes("/generated/"));
       return !generated;
     })
-    .map((item) => item.name));
+    .flatMap(interfaceNames));
 }
 
 async function existingInterfaces(actualPath) {
@@ -311,10 +444,11 @@ async function removeStaleGenerated(directory, keep) {
 
 export async function generateZigStubs({ inventory, actual = null, output, aggregate = null, aggregates = null }) {
   const expected = typeof inventory === "string" ? await readJson(inventory) : inventory;
+  const expectedDefinitions = materializeDefinitions(expected);
   const actualNames = await existingInterfaceNames(actual);
   const actualRecords = await existingInterfaces(actual);
-  const actualByName = new Map(actualRecords.map((item) => [item.name, item]));
-  const definitions = mergeDefinitions(expected.definitions.filter((definition) =>
+  const actualByName = new Map(actualRecords.flatMap((item) => interfaceNames(item).map((name) => [name, item])));
+  const definitions = mergeDefinitions(expectedDefinitions.filter((definition) =>
     ["interface", "callback-interface", "namespace"].includes(definition.kind) &&
     definition.applicable !== false && !actualNames.has(definition.name)
   ));
@@ -329,7 +463,7 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     await writeGenerated(file, renderStub(definition, relativePrefix));
     imports.push({ definition, fileName });
   }
-  for (const definition of expected.definitions.filter((item) =>
+  for (const definition of expectedDefinitions.filter((item) =>
     ["interface", "callback-interface", "namespace"].includes(item.kind) && item.applicable !== false && actualByName.has(item.name)
   )) {
     const owner = actualByName.get(definition.name)?.source?.file ?? "unknown owner";
@@ -341,7 +475,7 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     const fileName = `${sourceFolder(definition)}/generated/${fileSlug(definition.name)}.supplement.zig`;
     const file = join(destination, fileName);
     // modules/<spec>/generated -> webapi/types
-    const definitionsByName = new Map(expected.definitions.map((item) => [item.name, item]));
+    const definitionsByName = new Map(expectedDefinitions.map((item) => [item.name, item]));
     await writeGenerated(file, renderSupplement(definition, owner, missing, unverified, definitionsByName, "../../../"));
     supplements.push({ definition, fileName, missing: missing.length, unverified: unverified.length });
   }
@@ -353,7 +487,7 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     const lines = [
       GENERATED_MARKER,
       "// Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.",
-      `// Scope: ${selected.length} generated definitions for ${context}; WebRef inventory has ${expected.definitions.length} total definitions.`,
+      `// Scope: ${selected.length} generated definitions for ${context}; WebRef inventory has ${expectedDefinitions.length} total definitions.`,
       "// Files are co-located under their WebRef specification owner folder.",
       "",
     ];

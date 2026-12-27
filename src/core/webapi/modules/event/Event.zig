@@ -640,3 +640,7 @@ pub const JsApi = struct {
 test "WebApi: WebIDL dictionary Event constructors" {
     try testing.htmlRunner("regression/webidl_dictionary_event.html", .{});
 }
+
+test "WebApi: handwritten event constructors retain prototype ownership" {
+    try testing.htmlRunner("regression/handwritten_event_registration.html", .{});
+}

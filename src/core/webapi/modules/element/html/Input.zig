@@ -451,34 +451,178 @@ pub fn suffersRangeOverflow(self: *const Input) bool {
     return numericRangeBreach(self, .overflow);
 }
 
+/// Return whether the current value is outside the step lattice defined by
+/// the control's `min` (or default value) and `step` attributes.
+pub fn suffersStepMismatch(self: *const Input) bool {
+    if (!self.getWillValidate()) return false;
+    if (std.ascii.eqlIgnoreCase(self.getStep(), "any")) return false;
+
+    return switch (self._input_type) {
+        .number, .range => self.numericStepMismatch(),
+        .date, .month, .time, .@"datetime-local" => self.temporalStepMismatch(),
+        else => false,
+    };
+}
+
+fn numericStepMismatch(self: *const Input) bool {
+    const value = parseNumeric(self.getValue()) orelse return false;
+    const step = parsePositiveStep(self.getStep(), 1);
+    const base = parseNumeric(self.getMin()) orelse parseNumeric(self.getDefaultValue()) orelse 0;
+    return isStepOffLattice(value, base, step);
+}
+
+fn temporalStepMismatch(self: *const Input) bool {
+    const value_key = temporalRangeValue(self._input_type, self.getValue()) orelse return false;
+    const base_key = temporalRangeValue(self._input_type, self.getMin()) orelse
+        temporalRangeValue(self._input_type, self.getDefaultValue()) orelse
+        temporalStepBase(self._input_type);
+    const step_scale: f64 = switch (self._input_type) {
+        .date, .month => 1,
+        .time, .@"datetime-local" => 1000,
+        else => return false,
+    };
+    const default_step: f64 = switch (self._input_type) {
+        .date, .month => 1,
+        .time, .@"datetime-local" => 60,
+        else => return false,
+    };
+    const step = parsePositiveStep(self.getStep(), default_step) * step_scale;
+    const delta: f64 = @floatFromInt(value_key - base_key);
+    return isStepOffLattice(delta, 0, step);
+}
+
+fn parsePositiveStep(value: []const u8, default_step: f64) f64 {
+    const candidate = parseNumeric(value) orelse return default_step;
+    return if (candidate > 0 and std.math.isFinite(candidate)) candidate else default_step;
+}
+
+fn isStepOffLattice(value: f64, base: f64, step: f64) bool {
+    if (!(step > 0) or !std.math.isFinite(step)) return false;
+
+    const ratio = (value - base) / step;
+    if (!std.math.isFinite(ratio)) return false;
+
+    // Use a relative tolerance so decimal values such as 0.3 on a 0.1
+    // lattice are not rejected solely because binary floating point cannot
+    // represent either decimal exactly.
+    const nearest = @round(ratio);
+    const tolerance = 1e-9 * @max(@as(f64, 1), @abs(ratio));
+    return @abs(ratio - nearest) > tolerance;
+}
+
+fn temporalStepBase(input_type: Type) i128 {
+    return switch (input_type) {
+        .date => dateToDayNumber(1970, 1, 1),
+        .month => @as(i128, 1970) * 12 + 1,
+        .time => 0,
+        .@"datetime-local" => dateToDayNumber(1970, 1, 1) * 86_400_000,
+        else => 0,
+    };
+}
+
 fn numericRangeBreach(self: *const Input, comptime kind: enum { underflow, overflow }) bool {
-    // Only number/range use floating-point comparison. date/time/month/week/
-    // datetime-local also have range constraints per spec, but their values
-    // require type-specific conversion (date → days since epoch, time → ms
-    // since midnight, etc.) before comparison — not yet implemented.
-    // TODO: implement range checks for date/time/month/week/datetime-local.
     switch (self._input_type) {
-        .number, .range => {},
+        .number, .range => {
+            const value = self._value orelse return false;
+            if (value.len == 0) return false;
+            const v = parseNumeric(value) orelse return false;
+
+            const attr = switch (kind) {
+                .underflow => self.getMin(),
+                .overflow => self.getMax(),
+            };
+            const bound = parseNumeric(attr) orelse return false;
+            return switch (kind) {
+                .underflow => v < bound,
+                .overflow => v > bound,
+            };
+        },
+        .date, .time, .@"datetime-local", .month, .week => {
+            const value = self._value orelse return false;
+            const value_key = temporalRangeValue(self._input_type, value) orelse return false;
+            const attr = switch (kind) {
+                .underflow => self.getMin(),
+                .overflow => self.getMax(),
+            };
+            const bound_key = temporalRangeValue(self._input_type, attr) orelse return false;
+            return switch (kind) {
+                .underflow => value_key < bound_key,
+                .overflow => value_key > bound_key,
+            };
+        },
         else => return false,
     }
+}
 
-    const value = self._value orelse return false;
-    if (value.len == 0) return false;
-    if (!isValidFloatingPoint(value)) return false;
-    const v = std.fmt.parseFloat(f64, value) catch return false;
+/// Convert a valid temporal input value to a monotonic key for range
+/// comparison. The exact epoch is irrelevant; ordering is what matters.
+fn temporalRangeValue(input_type: Type, value: []const u8) ?i128 {
+    switch (input_type) {
+        .date => {
+            const year_len = value.len -| 6;
+            if (!isValidDate(value) or year_len < 4) return null;
+            const year = parseAllDigits(value[0..year_len]) orelse return null;
+            const month = parseAllDigits(value[year_len + 1 .. year_len + 3]) orelse return null;
+            const day = parseAllDigits(value[year_len + 4 .. year_len + 6]) orelse return null;
+            return dateToDayNumber(year, month, day);
+        },
+        .month => {
+            const year_len = value.len -| 3;
+            if (!isValidMonth(value) or year_len < 4) return null;
+            const year = parseAllDigits(value[0..year_len]) orelse return null;
+            const month = parseAllDigits(value[year_len + 1 .. year_len + 3]) orelse return null;
+            return @as(i128, year) * 12 + @as(i128, month);
+        },
+        .week => {
+            const year_len = value.len -| 4;
+            if (!isValidWeek(value) or year_len < 4) return null;
+            const year = parseAllDigits(value[0..year_len]) orelse return null;
+            const week = parseAllDigits(value[year_len + 2 .. year_len + 4]) orelse return null;
+            return @as(i128, year) * 53 + @as(i128, week);
+        },
+        .time => return timeToMilliseconds(value),
+        .@"datetime-local" => {
+            const separator = std.mem.indexOfScalar(u8, value, 'T') orelse return null;
+            const date_key = temporalRangeValue(.date, value[0..separator]) orelse return null;
+            const time_key = temporalRangeValue(.time, value[separator + 1 ..]) orelse return null;
+            return date_key * 86_400_000 + time_key;
+        },
+        else => return null,
+    }
+}
 
-    const attr = switch (kind) {
-        .underflow => self.getMin(),
-        .overflow => self.getMax(),
-    };
-    if (attr.len == 0) return false;
-    if (!isValidFloatingPoint(attr)) return false;
-    const bound = std.fmt.parseFloat(f64, attr) catch return false;
+fn timeToMilliseconds(value: []const u8) ?i128 {
+    if (!isValidTime(value)) return null;
+    const hour = parseAllDigits(value[0..2]) orelse return null;
+    const minute = parseAllDigits(value[3..5]) orelse return null;
+    var second: u32 = 0;
+    var milliseconds: u32 = 0;
+    if (value.len > 5) {
+        second = parseAllDigits(value[6..8]) orelse return null;
+        if (value.len > 8) {
+            const fraction = value[9..];
+            const fraction_value = parseAllDigits(fraction) orelse return null;
+            milliseconds = switch (fraction.len) {
+                1 => fraction_value * 100,
+                2 => fraction_value * 10,
+                3 => fraction_value,
+                else => return null,
+            };
+        }
+    }
+    return (((@as(i128, hour) * 60 + minute) * 60 + second) * 1000) + milliseconds;
+}
 
-    return switch (kind) {
-        .underflow => v < bound,
-        .overflow => v > bound,
-    };
+fn dateToDayNumber(year: u32, month: u32, day: u32) i128 {
+    var adjusted_year: i128 = year;
+    var adjusted_month: i128 = month;
+    if (adjusted_month <= 2) {
+        adjusted_year -= 1;
+        adjusted_month += 12;
+    }
+    return 365 * adjusted_year + @divTrunc(adjusted_year, 4) - @divTrunc(adjusted_year, 100) +
+        @divTrunc(adjusted_year, 400) + @divTrunc(153 * (adjusted_month - 3) + 2, 5) +
+        @as(i128, day) - 1;
 }
 
 fn radioGroupHasChecked(self: *const Input, frame: *Frame) bool {
@@ -592,9 +736,7 @@ fn codepointCount(value: []const u8) usize {
 }
 
 pub fn getDisabled(self: *const Input) bool {
-    // TODO: Also check for disabled fieldset ancestors
-    // (but not if we're inside a <legend> of that fieldset)
-    return self.asConstElement().getAttributeSafe(comptime .wrap("disabled")) != null;
+    return self.asConstElement().isDisabled();
 }
 
 pub fn setDisabled(self: *Input, disabled: bool, frame: *Frame) !void {
@@ -1714,6 +1856,14 @@ test "WebApi: HTML.Input" {
     try testing.htmlRunner("element/html/input_radio.html", .{});
     try testing.htmlRunner("element/html/input-attrs.html", .{});
     try testing.htmlRunner("element/html/input-validity.html", .{});
+}
+
+test "WebApi: HTML.Input temporal range validation" {
+    try testing.htmlRunner("regression/input_temporal_range_validation.html", .{});
+}
+
+test "WebApi: HTML.Input step mismatch validation" {
+    try testing.htmlRunner("regression/input_step_mismatch.html", .{});
 }
 
 test "isValidFloatingPoint" {

@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const headers = new Headers([["X-First", "one"], ["X-Second", "two"]]);
+  const sentinel = new Error("headers sentinel");
+  let calls = 0;
+  let caught;
+  try {
+    headers.forEach(() => {
+      calls++;
+      throw sentinel;
+    });
+  } catch (error) {
+    caught = error;
+  }
+  if (caught !== sentinel) throw new Error("Headers.forEach did not propagate original exception");
+  if (calls !== 1) throw new Error("Headers.forEach continued after callback exception");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

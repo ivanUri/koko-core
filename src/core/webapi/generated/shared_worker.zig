@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 273 generated definitions for shared_worker; WebRef inventory has 2921 total definitions.
+// Scope: 229 generated definitions for shared_worker; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
 const EventListener = @import("../modules/dom/generated/EventListener.zig");
@@ -13,60 +13,45 @@ const BackgroundFetchRecord = @import("../modules/background-fetch/generated/Bac
 const BackgroundFetchRegistration = @import("../modules/background-fetch/generated/BackgroundFetchRegistration.zig");
 const BarcodeDetector = @import("../modules/shape-detection-api/generated/BarcodeDetector.zig");
 const Browser = @import("../modules/webextensions-browser-global/generated/Browser.zig");
-const ByteLengthQueuingStrategy = @import("../modules/streams/generated/ByteLengthQueuingStrategy.zig");
 const CanvasPattern = @import("../modules/html/generated/CanvasPattern.zig");
 const ContentIndex = @import("../modules/content-index/generated/ContentIndex.zig");
-const Counter = @import("../modules/dom-style/generated/Counter.zig");
-const CountQueuingStrategy = @import("../modules/streams/generated/CountQueuingStrategy.zig");
 const CropTarget = @import("../modules/mediacapture-region/generated/CropTarget.zig");
 const CrossOriginStorageManager = @import("../modules/cross-origin-storage/generated/CrossOriginStorageManager.zig");
-const CSS2Properties = @import("../modules/dom-style/generated/CSS2Properties.zig");
-const CSSCharsetRule = @import("../modules/dom-style/generated/CSSCharsetRule.zig");
-const CSSColor = @import("../modules/css-typed-om/generated/CSSColor.zig");
-const CSSColorValue = @import("../modules/css-typed-om/generated/CSSColorValue.zig");
-const CSSHSL = @import("../modules/css-typed-om/generated/CSSHSL.zig");
-const CSSHWB = @import("../modules/css-typed-om/generated/CSSHWB.zig");
-const CSSImageValue = @import("../modules/css-typed-om/generated/CSSImageValue.zig");
-const CSSKeywordValue = @import("../modules/css-typed-om/generated/CSSKeywordValue.zig");
-const CSSLab = @import("../modules/css-typed-om/generated/CSSLab.zig");
-const CSSLCH = @import("../modules/css-typed-om/generated/CSSLCH.zig");
-const CSSMathClamp = @import("../modules/css-typed-om/generated/CSSMathClamp.zig");
-const CSSMathInvert = @import("../modules/css-typed-om/generated/CSSMathInvert.zig");
-const CSSMathMax = @import("../modules/css-typed-om/generated/CSSMathMax.zig");
-const CSSMathMin = @import("../modules/css-typed-om/generated/CSSMathMin.zig");
-const CSSMathNegate = @import("../modules/css-typed-om/generated/CSSMathNegate.zig");
-const CSSMathProduct = @import("../modules/css-typed-om/generated/CSSMathProduct.zig");
-const CSSMathSum = @import("../modules/css-typed-om/generated/CSSMathSum.zig");
-const CSSMathValue = @import("../modules/css-typed-om/generated/CSSMathValue.zig");
-const CSSMatrixComponent = @import("../modules/css-typed-om/generated/CSSMatrixComponent.zig");
-const CSSNumericArray = @import("../modules/css-typed-om/generated/CSSNumericArray.zig");
-const CSSNumericValue = @import("../modules/css-typed-om/generated/CSSNumericValue.zig");
-const CSSOKLab = @import("../modules/css-typed-om/generated/CSSOKLab.zig");
-const CSSOKLCH = @import("../modules/css-typed-om/generated/CSSOKLCH.zig");
-const CSSPerspective = @import("../modules/css-typed-om/generated/CSSPerspective.zig");
-const CSSPrimitiveValue = @import("../modules/dom-style/generated/CSSPrimitiveValue.zig");
-const CSSRGB = @import("../modules/css-typed-om/generated/CSSRGB.zig");
-const CSSRotate = @import("../modules/css-typed-om/generated/CSSRotate.zig");
-const CSSScale = @import("../modules/css-typed-om/generated/CSSScale.zig");
-const CSSSkew = @import("../modules/css-typed-om/generated/CSSSkew.zig");
-const CSSSkewX = @import("../modules/css-typed-om/generated/CSSSkewX.zig");
-const CSSSkewY = @import("../modules/css-typed-om/generated/CSSSkewY.zig");
-const CSSStyleValue = @import("../modules/css-typed-om/generated/CSSStyleValue.zig");
-const CSSTransformComponent = @import("../modules/css-typed-om/generated/CSSTransformComponent.zig");
-const CSSTransformValue = @import("../modules/css-typed-om/generated/CSSTransformValue.zig");
-const CSSTranslate = @import("../modules/css-typed-om/generated/CSSTranslate.zig");
-const CSSUnknownRule = @import("../modules/dom-style/generated/CSSUnknownRule.zig");
-const CSSUnparsedValue = @import("../modules/css-typed-om/generated/CSSUnparsedValue.zig");
-const CSSValue = @import("../modules/dom-style/generated/CSSValue.zig");
-const CSSValueList = @import("../modules/dom-style/generated/CSSValueList.zig");
-const CSSVariableReferenceValue = @import("../modules/css-typed-om/generated/CSSVariableReferenceValue.zig");
-const DeprecationReportBody = @import("../modules/deprecation-reporting/generated/DeprecationReportBody.zig");
-const DocumentCSS = @import("../modules/dom-style/generated/DocumentCSS.zig");
-const DocumentStyle = @import("../modules/dom-style/generated/DocumentStyle.zig");
-const DOMImplementationCSS = @import("../modules/dom-style/generated/DOMImplementationCSS.zig");
-const DOMQuad = @import("../modules/geometry/generated/DOMQuad.zig");
-const ElementCSSInlineStyle = @import("../modules/dom-style/generated/ElementCSSInlineStyle.zig");
-const Exception = @import("../modules/wasm-js-api/generated/Exception.zig");
+const CSSColor = @import("../modules/css-typed-om-1/generated/CSSColor.zig");
+const CSSColorValue = @import("../modules/css-typed-om-1/generated/CSSColorValue.zig");
+const CSSHSL = @import("../modules/css-typed-om-1/generated/CSSHSL.zig");
+const CSSHWB = @import("../modules/css-typed-om-1/generated/CSSHWB.zig");
+const CSSImageValue = @import("../modules/css-typed-om-1/generated/CSSImageValue.zig");
+const CSSKeywordValue = @import("../modules/css-typed-om-1/generated/CSSKeywordValue.zig");
+const CSSLab = @import("../modules/css-typed-om-1/generated/CSSLab.zig");
+const CSSLCH = @import("../modules/css-typed-om-1/generated/CSSLCH.zig");
+const CSSMathClamp = @import("../modules/css-typed-om-1/generated/CSSMathClamp.zig");
+const CSSMathInvert = @import("../modules/css-typed-om-1/generated/CSSMathInvert.zig");
+const CSSMathMax = @import("../modules/css-typed-om-1/generated/CSSMathMax.zig");
+const CSSMathMin = @import("../modules/css-typed-om-1/generated/CSSMathMin.zig");
+const CSSMathNegate = @import("../modules/css-typed-om-1/generated/CSSMathNegate.zig");
+const CSSMathProduct = @import("../modules/css-typed-om-1/generated/CSSMathProduct.zig");
+const CSSMathSum = @import("../modules/css-typed-om-1/generated/CSSMathSum.zig");
+const CSSMathValue = @import("../modules/css-typed-om-1/generated/CSSMathValue.zig");
+const CSSMatrixComponent = @import("../modules/css-typed-om-1/generated/CSSMatrixComponent.zig");
+const CSSNumericArray = @import("../modules/css-typed-om-1/generated/CSSNumericArray.zig");
+const CSSNumericValue = @import("../modules/css-typed-om-1/generated/CSSNumericValue.zig");
+const CSSOKLab = @import("../modules/css-typed-om-1/generated/CSSOKLab.zig");
+const CSSOKLCH = @import("../modules/css-typed-om-1/generated/CSSOKLCH.zig");
+const CSSPerspective = @import("../modules/css-typed-om-1/generated/CSSPerspective.zig");
+const CSSRGB = @import("../modules/css-typed-om-1/generated/CSSRGB.zig");
+const CSSRotate = @import("../modules/css-typed-om-1/generated/CSSRotate.zig");
+const CSSScale = @import("../modules/css-typed-om-1/generated/CSSScale.zig");
+const CSSSkew = @import("../modules/css-typed-om-1/generated/CSSSkew.zig");
+const CSSSkewX = @import("../modules/css-typed-om-1/generated/CSSSkewX.zig");
+const CSSSkewY = @import("../modules/css-typed-om-1/generated/CSSSkewY.zig");
+const CSSStyleValue = @import("../modules/css-typed-om-1/generated/CSSStyleValue.zig");
+const CSSTransformComponent = @import("../modules/css-typed-om-1/generated/CSSTransformComponent.zig");
+const CSSTransformValue = @import("../modules/css-typed-om-1/generated/CSSTransformValue.zig");
+const CSSTranslate = @import("../modules/css-typed-om-1/generated/CSSTranslate.zig");
+const CSSUnparsedValue = @import("../modules/css-typed-om-1/generated/CSSUnparsedValue.zig");
+const CSSVariableReferenceValue = @import("../modules/css-typed-om-1/generated/CSSVariableReferenceValue.zig");
+const DOMQuad = @import("../modules/geometry-1/generated/DOMQuad.zig");
 const EXT_blend_minmax = @import("../modules/ext_blend_minmax/generated/EXT_blend_minmax.zig");
 const EXT_clip_control = @import("../modules/ext_clip_control/generated/EXT_clip_control.zig");
 const EXT_color_buffer_float = @import("../modules/ext_color_buffer_float/generated/EXT_color_buffer_float.zig");
@@ -90,12 +75,11 @@ const FileSystemDirectoryHandle = @import("../modules/fs/generated/FileSystemDir
 const FileSystemFileHandle = @import("../modules/fs/generated/FileSystemFileHandle.zig");
 const FileSystemHandle = @import("../modules/fs/generated/FileSystemHandle.zig");
 const FileSystemWritableFileStream = @import("../modules/fs/generated/FileSystemWritableFileStream.zig");
-const FontFaceFeatures = @import("../modules/css-font-loading/generated/FontFaceFeatures.zig");
-const FontFacePalette = @import("../modules/css-font-loading/generated/FontFacePalette.zig");
-const FontFacePalettes = @import("../modules/css-font-loading/generated/FontFacePalettes.zig");
-const FontFaceVariationAxis = @import("../modules/css-font-loading/generated/FontFaceVariationAxis.zig");
-const FontFaceVariations = @import("../modules/css-font-loading/generated/FontFaceVariations.zig");
-const Global = @import("../modules/wasm-js-api/generated/Global.zig");
+const FontFaceFeatures = @import("../modules/css-font-loading-3/generated/FontFaceFeatures.zig");
+const FontFacePalette = @import("../modules/css-font-loading-3/generated/FontFacePalette.zig");
+const FontFacePalettes = @import("../modules/css-font-loading-3/generated/FontFacePalettes.zig");
+const FontFaceVariationAxis = @import("../modules/css-font-loading-3/generated/FontFaceVariationAxis.zig");
+const FontFaceVariations = @import("../modules/css-font-loading-3/generated/FontFaceVariations.zig");
 const GPUAdapterInfo = @import("../modules/webgpu/generated/GPUAdapterInfo.zig");
 const GPUBindGroup = @import("../modules/webgpu/generated/GPUBindGroup.zig");
 const GPUBindGroupLayout = @import("../modules/webgpu/generated/GPUBindGroupLayout.zig");
@@ -126,16 +110,12 @@ const GPUSupportedLimits = @import("../modules/webgpu/generated/GPUSupportedLimi
 const GPUTexture = @import("../modules/webgpu/generated/GPUTexture.zig");
 const GPUTextureView = @import("../modules/webgpu/generated/GPUTextureView.zig");
 const GPUValidationError = @import("../modules/webgpu/generated/GPUValidationError.zig");
-const IDBCursorWithValue = @import("../modules/indexeddb/generated/IDBCursorWithValue.zig");
-const IDBRecord = @import("../modules/indexeddb/generated/IDBRecord.zig");
+const IDBCursorWithValue = @import("../modules/indexeddb-3/generated/IDBCursorWithValue.zig");
+const IDBRecord = @import("../modules/indexeddb-3/generated/IDBRecord.zig");
 const ImageBitmap = @import("../modules/html/generated/ImageBitmap.zig");
 const ImageBitmapRenderingContext = @import("../modules/html/generated/ImageBitmapRenderingContext.zig");
-const Instance = @import("../modules/wasm-js-api/generated/Instance.zig");
-const InterventionReportBody = @import("../modules/intervention-reporting/generated/InterventionReportBody.zig");
 const KHR_parallel_shader_compile = @import("../modules/khr_parallel_shader_compile/generated/KHR_parallel_shader_compile.zig");
-const LinkStyle = @import("../modules/dom-style/generated/LinkStyle.zig");
 const Lock = @import("../modules/web-locks/generated/Lock.zig");
-const Memory = @import("../modules/wasm-js-api/generated/Memory.zig");
 const MIDIAccess = @import("../modules/webmidi/generated/MIDIAccess.zig");
 const MIDIInput = @import("../modules/webmidi/generated/MIDIInput.zig");
 const MIDIInputMap = @import("../modules/webmidi/generated/MIDIInputMap.zig");
@@ -148,10 +128,8 @@ const MLGraph = @import("../modules/webnn/generated/MLGraph.zig");
 const MLGraphBuilder = @import("../modules/webnn/generated/MLGraphBuilder.zig");
 const MLOperand = @import("../modules/webnn/generated/MLOperand.zig");
 const MLTensor = @import("../modules/webnn/generated/MLTensor.zig");
-const Module = @import("../modules/wasm-js-api/generated/Module.zig");
 const NavigationPreloadManager = @import("../modules/service-workers/generated/NavigationPreloadManager.zig");
 const NV_shader_noperspective_interpolation = @import("../modules/nv_shader_noperspective_interpolation/generated/NV_shader_noperspective_interpolation.zig");
-const Observable = @import("../modules/observable/generated/Observable.zig");
 const OES_draw_buffers_indexed = @import("../modules/oes_draw_buffers_indexed/generated/OES_draw_buffers_indexed.zig");
 const OES_element_index_uint = @import("../modules/oes_element_index_uint/generated/OES_element_index_uint.zig");
 const OES_fbo_render_mipmap = @import("../modules/oes_fbo_render_mipmap/generated/OES_fbo_render_mipmap.zig");
@@ -164,7 +142,6 @@ const OES_texture_half_float = @import("../modules/oes_texture_half_float/genera
 const OES_texture_half_float_linear = @import("../modules/oes_texture_half_float_linear/generated/OES_texture_half_float_linear.zig");
 const OES_vertex_array_object = @import("../modules/oes_vertex_array_object/generated/OES_vertex_array_object.zig");
 const OnAlarmEvent = @import("../modules/webextensions/generated/OnAlarmEvent.zig");
-const Origin = @import("../modules/html/generated/Origin.zig");
 const OVR_multiview2 = @import("../modules/ovr_multiview2/generated/OVR_multiview2.zig");
 const Path2D = @import("../modules/html/generated/Path2D.zig");
 const PerformanceResourceTiming = @import("../modules/resource-timing/generated/PerformanceResourceTiming.zig");
@@ -175,27 +152,11 @@ const PressureRecord = @import("../modules/compute-pressure/generated/PressureRe
 const Profiler = @import("../modules/js-self-profiling/generated/Profiler.zig");
 const PushSubscription = @import("../modules/push-api/generated/PushSubscription.zig");
 const PushSubscriptionOptions = @import("../modules/push-api/generated/PushSubscriptionOptions.zig");
-const QuotaExceededError = @import("../modules/webidl/generated/QuotaExceededError.zig");
-const ReadableByteStreamController = @import("../modules/streams/generated/ReadableByteStreamController.zig");
-const ReadableStreamBYOBReader = @import("../modules/streams/generated/ReadableStreamBYOBReader.zig");
-const ReadableStreamBYOBRequest = @import("../modules/streams/generated/ReadableStreamBYOBRequest.zig");
-const Rect = @import("../modules/dom-style/generated/Rect.zig");
-const ReportingObserver = @import("../modules/reporting/generated/ReportingObserver.zig");
+const ReportingObserver = @import("../modules/reporting-1/generated/ReportingObserver.zig");
 const RestrictionTarget = @import("../modules/element-capture/generated/RestrictionTarget.zig");
-const RGBColor = @import("../modules/dom-style/generated/RGBColor.zig");
-const ScriptingPolicyReportBody = @import("../modules/csp-next/generated/ScriptingPolicyReportBody.zig");
-const SmartCardConnection = @import("../modules/web-smart-card/generated/SmartCardConnection.zig");
-const SmartCardContext = @import("../modules/web-smart-card/generated/SmartCardContext.zig");
-const SmartCardError = @import("../modules/web-smart-card/generated/SmartCardError.zig");
-const SmartCardResourceManager = @import("../modules/web-smart-card/generated/SmartCardResourceManager.zig");
 const StorageBucket = @import("../modules/storage-buckets/generated/StorageBucket.zig");
 const StorageBucketManager = @import("../modules/storage-buckets/generated/StorageBucketManager.zig");
-const StyleSheet = @import("../modules/dom-style/generated/StyleSheet.zig");
-const Subscriber = @import("../modules/observable/generated/Subscriber.zig");
-const SVGPathSegment = @import("../modules/svg-paths/generated/SVGPathSegment.zig");
 const SyncManager = @import("../modules/background-sync/generated/SyncManager.zig");
-const Table = @import("../modules/wasm-js-api/generated/Table.zig");
-const Tag = @import("../modules/wasm-js-api/generated/Tag.zig");
 const TextDetector = @import("../modules/text-detection-api/generated/TextDetector.zig");
 const URLPattern = @import("../modules/urlpattern/generated/URLPattern.zig");
 const USB = @import("../modules/usb/generated/USB.zig");
@@ -211,7 +172,6 @@ const USBIsochronousOutTransferPacket = @import("../modules/usb/generated/USBIso
 const USBIsochronousOutTransferResult = @import("../modules/usb/generated/USBIsochronousOutTransferResult.zig");
 const USBOutTransferResult = @import("../modules/usb/generated/USBOutTransferResult.zig");
 const USBPermissionResult = @import("../modules/usb/generated/USBPermissionResult.zig");
-const ViewCSS = @import("../modules/dom-style/generated/ViewCSS.zig");
 const WEBGL_blend_equation_advanced_coherent = @import("../modules/webgl_blend_equation_advanced_coherent/generated/WEBGL_blend_equation_advanced_coherent.zig");
 const WEBGL_blend_func_extended = @import("../modules/webgl_blend_func_extended/generated/WEBGL_blend_func_extended.zig");
 const WEBGL_clip_cull_distance = @import("../modules/webgl_clip_cull_distance/generated/WEBGL_clip_cull_distance.zig");
@@ -257,17 +217,13 @@ const WebTransportError = @import("../modules/webtransport/generated/WebTranspor
 const WebTransportReceiveStream = @import("../modules/webtransport/generated/WebTransportReceiveStream.zig");
 const WebTransportSendGroup = @import("../modules/webtransport/generated/WebTransportSendGroup.zig");
 const WebTransportSendStream = @import("../modules/webtransport/generated/WebTransportSendStream.zig");
-const WebTransportWriter = @import("../modules/webtransport/generated/WebTransportWriter.zig");
 const WGSLLanguageFeatures = @import("../modules/webgpu/generated/WGSLLanguageFeatures.zig");
-const console = @import("../modules/console/generated/console.zig");
-const CSS = @import("../modules/cssom/generated/CSS.zig");
 const GPUBufferUsage = @import("../modules/webgpu/generated/GPUBufferUsage.zig");
 const GPUColorWrite = @import("../modules/webgpu/generated/GPUColorWrite.zig");
 const GPUMapMode = @import("../modules/webgpu/generated/GPUMapMode.zig");
 const GPUShaderStage = @import("../modules/webgpu/generated/GPUShaderStage.zig");
 const GPUTextureUsage = @import("../modules/webgpu/generated/GPUTextureUsage.zig");
 const TestUtils = @import("../modules/testutils/generated/TestUtils.zig");
-const WebAssembly = @import("../modules/wasm-js-api/generated/WebAssembly.zig");
 
 pub fn registerTypes() []const type {
     return &.{
@@ -280,15 +236,10 @@ pub fn registerTypes() []const type {
         BackgroundFetchRegistration,
         BarcodeDetector,
         Browser,
-        ByteLengthQueuingStrategy,
         CanvasPattern,
         ContentIndex,
-        Counter,
-        CountQueuingStrategy,
         CropTarget,
         CrossOriginStorageManager,
-        CSS2Properties,
-        CSSCharsetRule,
         CSSColor,
         CSSColorValue,
         CSSHSL,
@@ -311,7 +262,6 @@ pub fn registerTypes() []const type {
         CSSOKLab,
         CSSOKLCH,
         CSSPerspective,
-        CSSPrimitiveValue,
         CSSRGB,
         CSSRotate,
         CSSScale,
@@ -322,18 +272,9 @@ pub fn registerTypes() []const type {
         CSSTransformComponent,
         CSSTransformValue,
         CSSTranslate,
-        CSSUnknownRule,
         CSSUnparsedValue,
-        CSSValue,
-        CSSValueList,
         CSSVariableReferenceValue,
-        DeprecationReportBody,
-        DocumentCSS,
-        DocumentStyle,
-        DOMImplementationCSS,
         DOMQuad,
-        ElementCSSInlineStyle,
-        Exception,
         EXT_blend_minmax,
         EXT_clip_control,
         EXT_color_buffer_float,
@@ -362,7 +303,6 @@ pub fn registerTypes() []const type {
         FontFacePalettes,
         FontFaceVariationAxis,
         FontFaceVariations,
-        Global,
         GPUAdapterInfo,
         GPUBindGroup,
         GPUBindGroupLayout,
@@ -397,12 +337,8 @@ pub fn registerTypes() []const type {
         IDBRecord,
         ImageBitmap,
         ImageBitmapRenderingContext,
-        Instance,
-        InterventionReportBody,
         KHR_parallel_shader_compile,
-        LinkStyle,
         Lock,
-        Memory,
         MIDIAccess,
         MIDIInput,
         MIDIInputMap,
@@ -415,10 +351,8 @@ pub fn registerTypes() []const type {
         MLGraphBuilder,
         MLOperand,
         MLTensor,
-        Module,
         NavigationPreloadManager,
         NV_shader_noperspective_interpolation,
-        Observable,
         OES_draw_buffers_indexed,
         OES_element_index_uint,
         OES_fbo_render_mipmap,
@@ -431,7 +365,6 @@ pub fn registerTypes() []const type {
         OES_texture_half_float_linear,
         OES_vertex_array_object,
         OnAlarmEvent,
-        Origin,
         OVR_multiview2,
         Path2D,
         PerformanceResourceTiming,
@@ -442,27 +375,11 @@ pub fn registerTypes() []const type {
         Profiler,
         PushSubscription,
         PushSubscriptionOptions,
-        QuotaExceededError,
-        ReadableByteStreamController,
-        ReadableStreamBYOBReader,
-        ReadableStreamBYOBRequest,
-        Rect,
         ReportingObserver,
         RestrictionTarget,
-        RGBColor,
-        ScriptingPolicyReportBody,
-        SmartCardConnection,
-        SmartCardContext,
-        SmartCardError,
-        SmartCardResourceManager,
         StorageBucket,
         StorageBucketManager,
-        StyleSheet,
-        Subscriber,
-        SVGPathSegment,
         SyncManager,
-        Table,
-        Tag,
         TextDetector,
         URLPattern,
         USB,
@@ -478,7 +395,6 @@ pub fn registerTypes() []const type {
         USBIsochronousOutTransferResult,
         USBOutTransferResult,
         USBPermissionResult,
-        ViewCSS,
         WEBGL_blend_equation_advanced_coherent,
         WEBGL_blend_func_extended,
         WEBGL_clip_cull_distance,
@@ -524,16 +440,12 @@ pub fn registerTypes() []const type {
         WebTransportReceiveStream,
         WebTransportSendGroup,
         WebTransportSendStream,
-        WebTransportWriter,
         WGSLLanguageFeatures,
-        console,
-        CSS,
         GPUBufferUsage,
         GPUColorWrite,
         GPUMapMode,
         GPUShaderStage,
         GPUTextureUsage,
         TestUtils,
-        WebAssembly,
     };
 }

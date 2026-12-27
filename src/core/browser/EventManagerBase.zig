@@ -98,14 +98,16 @@ pub fn endDispatch(self: *EventManagerBase) void {
     }
 }
 
-fn reportListenerException(
+/// Report an exception raised by a callback invoked from native browser code.
+/// The caller owns the callback TryCatch and must release it before re-entering
+/// JavaScript through the realm's error-event machinery.
+pub fn reportCallbackException(
     local: *const js.Local,
     ctx: *js.Context,
-    try_catch: js.TryCatch,
+    ex: js.Value,
     caught: js.TryCatch.Caught,
 ) void {
-    const ex = try_catch.exceptionValue() orelse return;
-    const message = ex.toStringSlice() catch "Uncaught exception";
+    const message = caught.exception orelse ex.toStringSlice() catch "Uncaught exception";
     const line: u32 = caught.line orelse 0;
 
     // Listener exceptions are reported on the listener's realm (incumbent), not the
@@ -139,7 +141,8 @@ pub fn invokeListener(
 ) void {
     var try_catch: js.TryCatch = undefined;
     try_catch.init(local);
-    defer try_catch.deinit();
+    var try_catch_active = true;
+    defer if (try_catch_active) try_catch.deinit();
 
     var caught: js.TryCatch.Caught = undefined;
     func.tryCallWithThis(void, this, .{event}, &caught) catch |err| {
@@ -148,7 +151,10 @@ pub fn invokeListener(
             return;
         }
         ctx.pending_callback_exception = false;
-        reportListenerException(local, ctx, try_catch, caught);
+        const ex = try_catch.exceptionValue() orelse return;
+        try_catch.deinit();
+        try_catch_active = false;
+        reportCallbackException(local, ctx, ex, caught);
     };
 }
 
@@ -162,7 +168,8 @@ pub fn invokeCallback(
 ) ?T {
     var try_catch: js.TryCatch = undefined;
     try_catch.init(local);
-    defer try_catch.deinit();
+    var try_catch_active = true;
+    defer if (try_catch_active) try_catch.deinit();
 
     var caught: js.TryCatch.Caught = undefined;
     return func.tryCall(T, args, &caught) catch |err| {
@@ -171,7 +178,10 @@ pub fn invokeCallback(
             return null;
         }
         ctx.pending_callback_exception = false;
-        reportListenerException(local, ctx, try_catch, caught);
+        const ex = try_catch.exceptionValue() orelse return null;
+        try_catch.deinit();
+        try_catch_active = false;
+        reportCallbackException(local, ctx, ex, caught);
         return null;
     };
 }
@@ -206,7 +216,8 @@ pub fn invokeListenerString(
 
     var try_catch: js.TryCatch = undefined;
     try_catch.init(local);
-    defer try_catch.deinit();
+    var try_catch_active = true;
+    defer if (try_catch_active) try_catch.deinit();
 
     local.eval(str, null) catch |err| {
         if (err != error.JsException) {
@@ -215,7 +226,10 @@ pub fn invokeListenerString(
         }
         const caught = try_catch.caughtOrError(arena, err);
         ctx.pending_callback_exception = false;
-        reportListenerException(local, ctx, try_catch, caught);
+        const ex = try_catch.exceptionValue() orelse return;
+        try_catch.deinit();
+        try_catch_active = false;
+        reportCallbackException(local, ctx, ex, caught);
     };
 }
 

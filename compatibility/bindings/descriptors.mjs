@@ -84,6 +84,11 @@ function actualInterfaces(actual) {
   });
 }
 
+function publicInterfaceNames(api) {
+  return [api?.name, api?.meta?.webidl_name]
+    .filter((name) => typeof name === "string" && name.length > 0);
+}
+
 function memberKey(member) {
   const special = Array.isArray(member.modifiers) ? member.modifiers : member.special ? [member.special] : [];
   return JSON.stringify({
@@ -144,9 +149,11 @@ function referencedNames(type, knownNames) {
 function implementationIndex(inventory, actual) {
   const actualByName = new Map();
   for (const item of actualInterfaces(actual)) {
-    const list = actualByName.get(item.name) ?? [];
-    list.push(item);
-    actualByName.set(item.name, list);
+    for (const name of publicInterfaceNames(item)) {
+      const list = actualByName.get(name) ?? [];
+      list.push(item);
+      actualByName.set(name, list);
+    }
   }
   const knownNames = new Set(inventory.definitions.map((definition) => definition.name));
   const definitionByName = new Map(inventory.definitions.map((definition) => [definition.name, definition.id]));

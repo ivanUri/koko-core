@@ -438,11 +438,44 @@ pub fn callNoArgs(context: *const v8.Context, method: *const v8.Value, receiver:
     return v8.v8__Function__Call(@ptrCast(method), context, receiver, 0, null) orelse error.JsException;
 }
 
+/// Close an iterator after an abrupt sequence conversion. The original
+/// conversion failure remains authoritative: errors raised while reading or
+/// calling `return` are caught and discarded, as required by IteratorClose.
+/// This helper deliberately owns no handle beyond the current V8 scope.
+fn closeIterator(self: *const Adapter, iterator: *const v8.Value) void {
+    var close_try_catch: v8.TryCatch = undefined;
+    v8.v8__TryCatch__CONSTRUCT(&close_try_catch, self.runtime.isolate);
+    defer v8.v8__TryCatch__DESTRUCT(&close_try_catch);
+
+    const key = utf8Handle(self, "return") catch return;
+    const method = v8.v8__Object__Get(@ptrCast(iterator), self.runtime.context, @ptrCast(key)) orelse return;
+    if (v8.v8__Value__IsNull(method) or v8.v8__Value__IsUndefined(method)) return;
+    if (!v8.v8__Value__IsFunction(method)) return;
+    _ = v8.v8__Function__Call(@ptrCast(method), self.runtime.context, iterator, 0, null);
+}
+
 fn sequenceFromMethod(userdata: *anyopaque, value: *const v8.Value, method: *const v8.Value, descriptor: *const binding.TypeDescriptor, kind: binding.ConversionKind) binding.Error!binding.NativeValue {
     const self = fromUserdata(userdata);
     if (descriptor.arguments.len != 1) return error.Unsupported;
     const iterator = try callNoArgs(self.runtime.context, method, value);
     if (!v8.v8__Value__IsObject(iterator)) return error.TypeError;
+
+    // The iterator is owned by this conversion until normal exhaustion. A
+    // getter, next(), element conversion, or allocation can all fail; every
+    // such path must close the iterator exactly once before returning.
+    var conversion_try_catch: v8.TryCatch = undefined;
+    v8.v8__TryCatch__CONSTRUCT(&conversion_try_catch, self.runtime.isolate);
+    defer v8.v8__TryCatch__DESTRUCT(&conversion_try_catch);
+    var completed = false;
+    defer {
+        if (!completed) {
+            closeIterator(self, iterator);
+            if (v8.v8__TryCatch__HasCaught(&conversion_try_catch)) {
+                _ = v8.v8__TryCatch__ReThrow(&conversion_try_catch);
+            }
+        }
+    }
+
     const next = try namedProperty(self, iterator, "next");
     if (!v8.v8__Value__IsFunction(next)) return error.TypeError;
 
@@ -457,6 +490,7 @@ fn sequenceFromMethod(userdata: *anyopaque, value: *const v8.Value, method: *con
         elements.append(self.runtime.allocator, converted) catch |err| return failure(err);
     }
     const sequence = binding.SequenceValue{ .elements = elements.items };
+    completed = true;
     return .{ .kind = kind, .value = switch (kind) {
         .frozen_array => .{ .frozen_array = sequence },
         .observable_array => .{ .observable_array = sequence },

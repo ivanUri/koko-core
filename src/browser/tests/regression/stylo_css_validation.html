@@ -4,6 +4,9 @@
 window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
 try {
  function eq(a,b){if(a!==b)throw Error(a+" != "+b);}
+ eq(typeof CSS,"object");
+ eq(typeof CSS.escape,"function");
+ eq(typeof CSS.supports,"function");
  eq(CSS.supports("display","grid"),true);
  eq(CSS.supports("color","not-a-color"),false);
  eq(CSS.supports("unknown-koko-property","1"),false);

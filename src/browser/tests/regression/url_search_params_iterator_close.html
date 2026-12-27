@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  let closeCount = 0;
+  let errorName;
+  const iterable = {
+    [Symbol.iterator]() {
+      return {
+        next() {
+          return { value: ["only-one"], done: false };
+        },
+        return() {
+          closeCount += 1;
+          return { done: true };
+        },
+      };
+    },
+  };
+
+  try {
+    new URLSearchParams(iterable);
+  } catch (error) {
+    errorName = error.name;
+  }
+
+  if (errorName === "TypeError" && closeCount === 1) {
+    document.body.id = "pass";
+  } else {
+    document.body.textContent = JSON.stringify({ errorName, closeCount });
+    document.body.id = "fail";
+  }
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

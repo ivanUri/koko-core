@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const form = document.createElement("form");
+  form.innerHTML = `
+    <input id="off" type="number" min="0" step="0.2" value="0.3">
+    <input id="on" type="number" min="0" step="0.2" value="0.4">
+    <input id="any" type="number" min="0" step="any" value="0.3">
+    <input id="default" type="number" value="0.5">
+    <input id="invalid" type="number" min="0" step="-2" value="0.5">
+    <input id="dateOff" type="date" min="2024-01-01" step="2" value="2024-01-02">
+    <input id="dateOn" type="date" min="2024-01-01" step="2" value="2024-01-03">
+    <input id="monthOff" type="month" min="2024-01" step="2" value="2024-02">
+    <input id="timeOff" type="time" min="09:00" step="60" value="09:00:30">
+    <input id="datetimeOff" type="datetime-local" min="2024-01-01T09:00" step="60" value="2024-01-01T09:00:30">`;
+  document.body.appendChild(form);
+  form.querySelector("#default").value = "1";
+
+  const result = {
+    offMismatch: form.querySelector("#off").validity.stepMismatch,
+    offInvalid: !form.querySelector("#off").validity.valid,
+    onMismatch: form.querySelector("#on").validity.stepMismatch,
+    anyMismatch: form.querySelector("#any").validity.stepMismatch,
+    defaultMismatch: form.querySelector("#default").validity.stepMismatch,
+    invalidStepMismatch: form.querySelector("#invalid").validity.stepMismatch,
+    dateOffMismatch: form.querySelector("#dateOff").validity.stepMismatch,
+    dateOnMismatch: form.querySelector("#dateOn").validity.stepMismatch,
+    monthOffMismatch: form.querySelector("#monthOff").validity.stepMismatch,
+    timeOffMismatch: form.querySelector("#timeOff").validity.stepMismatch,
+    datetimeOffMismatch: form.querySelector("#datetimeOff").validity.stepMismatch,
+  };
+  document.body.textContent = JSON.stringify(result);
+  if (result.offMismatch && result.offInvalid && !result.onMismatch &&
+      !result.anyMismatch && result.defaultMismatch && result.invalidStepMismatch &&
+      result.dateOffMismatch && !result.dateOnMismatch && result.monthOffMismatch &&
+      result.timeOffMismatch && result.datetimeOffMismatch) {
+    document.body.id = "pass";
+  }
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

@@ -171,10 +171,7 @@ pub fn realmState(self: *const Execution) RealmLifecycleKernel.State {
 pub fn schedulerSuppressed(self: *const Execution) bool {
     return switch (self.context.global) {
         .frame => |f| f.schedulerSuppressed(),
-        // TODO(lifecycle): workers do not currently have a scheduler_suppressed
-        // flag. Keep this asymmetry explicit until worker teardown gets the
-        // same legality-driven circuit breaker as frame realms.
-        .worker => false,
+        .worker => |w| w.schedulerSuppressed(),
     };
 }
 

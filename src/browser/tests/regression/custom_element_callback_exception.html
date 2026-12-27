@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  let called = false;
+  let reported = false;
+  window.onerror = message => {
+    reported = String(message).includes("connected callback failure");
+    return true;
+  };
+  window.addEventListener("error", event => {
+    reported = reported || event.message.includes("connected callback failure");
+    event.preventDefault();
+  });
+
+  customElements.define("x-callback-throws", class extends HTMLElement {
+    connectedCallback() {
+      called = true;
+      throw new Error("connected callback failure");
+    }
+  });
+
+  const element = document.createElement("x-callback-throws");
+  document.body.append(element);
+  const connected = element.isConnected === true;
+  const ok = called && reported && connected;
+  document.body.id = ok ? "pass" : "fail";
+  document.body.textContent = JSON.stringify({ called, reported, connected });
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

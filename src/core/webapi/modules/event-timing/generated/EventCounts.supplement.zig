@@ -8,7 +8,8 @@ pub const interface_name = "EventCounts";
 pub const definition_id = "webref/interface/EventCounts";
 pub const owner = "src/core/webapi/modules/event/EventCounts.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "EventCounts/maplike/anonymous/e03a6be1254ef3344c724e7f", .name = "maplike", .kind = .maplike, .signature = "{\"kind\":\"maplike\",\"name\":null,\"static\":false,\"special\":[],\"type\":\"DOMString,unsigned long long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "external/DOMString,unsigned long long", .kind = .external, .native_kind = .reference, .idl = "DOMString,unsigned long long", .name = "DOMString,unsigned long long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "event-timing.idl", .source_line = 19, .structural_status = .typed },
+    structural.Member{ .id = "EventCounts/maplike/maplike/7d38147b2f0915137a5441ea", .name = "maplike", .kind = .maplike, .signature = "{\"kind\":\"maplike\",\"name\":\"maplike\",\"static\":false,\"special\":[],\"type\":\"DOMString, unsigned long long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "external/DOMString, unsigned long long", .kind = .external, .native_kind = .reference, .idl = "DOMString, unsigned long long", .name = "DOMString, unsigned long long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/event-timing.json", .source_line = 0, .structural_status = .typed },
 };
 
-pub const unverified_members = &.{};
+pub const unverified_members = &.{
+};

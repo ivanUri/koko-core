@@ -884,6 +884,7 @@ pub const WorkletJsApis = ApiRegistry.WorkletJsApis;
 pub const JsApis = ApiRegistry.JsApis;
 
 test "production page API list excludes the WPT WebDriver helper" {
+    @setEvalBranchQuota(100_000);
     inline for (PageJsApis) |JsApi| {
         if (@hasDecl(JsApi.Meta, "name")) {
             try std.testing.expect(!std.mem.eql(u8, JsApi.Meta.name, "WebDriver"));

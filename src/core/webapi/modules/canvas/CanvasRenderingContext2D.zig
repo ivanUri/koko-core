@@ -438,9 +438,10 @@ pub fn fill(self: *CanvasRenderingContext2D, path_or_rule: ?js.Value, rule: ?[]c
 pub fn stroke(_: *CanvasRenderingContext2D) void {}
 pub fn clip(_: *CanvasRenderingContext2D) void {}
 pub fn fillText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f64, max_width: ?f64, frame: *Frame) !void {
-    _ = max_width; // TODO: respect max_width in future
-
     if (text.len == 0) return;
+    if (max_width) |width| {
+        if (std.math.isNan(width) or width <= 0) return;
+    }
 
     self._probe.recordFillText(
         self._canvas.getWidth(),
@@ -455,17 +456,30 @@ pub fn fillText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f6
 
     // CoreText can block on emoji / non-Latin runs during CreepJS paintCanvas strokeText.
     const use_native = NativeCanvas.useNativeText(frame) and !textNeedsRasterFallback(text);
+    const measured = if (max_width != null) try TextMetrics.init(text, self._font, frame) else null;
+    const constrained_width = if (max_width) |width| blk: {
+        // The canvas algorithm may adjust the rendered text to fit a positive
+        // maxWidth. The headless rasterizer has no font-condensing primitive,
+        // so preserve the measured glyph shape and scale its advance width.
+        if (measured) |metrics| {
+            const natural_width = metrics.getWidth();
+            if (natural_width > width) {
+                break :blk width;
+            }
+        }
+        break :blk null;
+    } else null;
 
-    if (use_native) {
+    if (use_native and constrained_width == null) {
         NativeCanvas.fillText(buffer, text, x, y, self._font, self._fill_style, frame) catch {
-            const metrics = try TextMetrics.init(text, self._font, frame);
-            try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame);
+            const metrics = measured orelse try TextMetrics.init(text, self._font, frame);
+            try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame, null);
         };
         return;
     }
 
-    const metrics = try TextMetrics.init(text, self._font, frame);
-    try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame);
+    const metrics = measured orelse try TextMetrics.init(text, self._font, frame);
+    try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame, constrained_width);
 }
 
 pub fn strokeText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f64, max_width: ?f64, frame: *Frame) !void {
@@ -486,14 +500,18 @@ fn rasterizeText(
     metrics: *const TextMetrics,
     fill_style: color.RGBA,
     frame: *Frame,
+    target_width: ?f64,
 ) !void {
     const baseline_y = y - metrics.getActualBoundingBoxAscent();
     const glyph_height = @max(1.0, metrics._font_size);
     const glyph_count = countGlyphs(text);
     if (glyph_count == 0) return;
 
-    const total_width = @max(metrics._width, 1.0);
-    const glyph_width = @max(1.0, total_width / @as(f64, @floatFromInt(glyph_count)));
+    const total_width = target_width orelse @max(metrics._width, 1.0);
+    const glyph_width = if (target_width != null)
+        total_width / @as(f64, @floatFromInt(glyph_count))
+    else
+        @max(1.0, total_width / @as(f64, @floatFromInt(glyph_count)));
 
     var byte_index: usize = 0;
     var glyph_index: usize = 0;
@@ -707,6 +725,10 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: CanvasRenderingContext2D" {
     try testing.htmlRunner("canvas/canvas_rendering_context_2d.html", .{});
+}
+
+test "WebApi: CanvasRenderingContext2D fillText maxWidth" {
+    try testing.htmlRunner("regression/canvas_fill_text_max_width.html", .{});
 }
 
 test "WebApi: fingerprint surface smoke test" {

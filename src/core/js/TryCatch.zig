@@ -60,9 +60,9 @@ pub fn caught(self: TryCatch, allocator: Allocator) ?Caught {
         break :blk if (line < 0) null else @intCast(line);
     };
 
+    const exception_value = self.exceptionValue();
     const exception: ?[]const u8 = blk: {
-        const handle = v8.v8__TryCatch__Exception(&self.handle) orelse break :blk null;
-        var js_val = js.Value{ .local = l, .handle = handle };
+        var js_val = exception_value orelse break :blk null;
 
         // If it's an Error object, try to get the message property
         if (js_val.isObject()) {
@@ -101,6 +101,10 @@ pub fn caught(self: TryCatch, allocator: Allocator) ?Caught {
         .stack = stack,
         .caught = true,
         .exception = exception,
+        // Preserve the original local handle across the nested TryCatch's
+        // destruction. Native callback dispatchers may need the actual Error
+        // object, not only its copied message, to report a realm error event.
+        .exception_value = exception_value,
     };
 }
 
@@ -110,6 +114,7 @@ pub fn caughtOrError(self: TryCatch, allocator: Allocator, err: anyerror) Caught
         .line = null,
         .stack = null,
         .exception = @errorName(err),
+        .exception_value = null,
     };
 }
 
@@ -122,6 +127,7 @@ pub const Caught = struct {
     caught: bool = false,
     stack: ?[]const u8 = null,
     exception: ?[]const u8 = null,
+    exception_value: ?js.Value = null,
 
     pub fn format(self: Caught, writer: *std.Io.Writer) !void {
         const separator = @import("../../support/log.zig").separator();

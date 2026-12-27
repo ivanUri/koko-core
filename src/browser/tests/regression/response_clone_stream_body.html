@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+(async () => {
+  try {
+    const payload = "stream body survives clone";
+    const source = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(payload));
+        controller.close();
+      },
+    });
+    const response = new Response(source);
+    const clone = response.clone();
+    const values = await Promise.all([response.text(), clone.text()]);
+
+    let consumedCloneThrows = false;
+    try {
+      clone.clone();
+    } catch (_) {
+      consumedCloneThrows = true;
+    }
+
+    const result = {
+      original: values[0] === payload,
+      cloned: values[1] === payload,
+      originalUsed: response.bodyUsed === true,
+      cloneUsed: clone.bodyUsed === true,
+      consumedCloneThrows,
+    };
+    document.body.textContent = JSON.stringify(result);
+    if (Object.values(result).every(Boolean)) document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error?.stack || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

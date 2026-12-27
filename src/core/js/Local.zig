@@ -707,24 +707,36 @@ fn zigJsonToJs(self: *const Local, value: std.json.Value) !js.Value {
         .string => |v| return .{ .local = self, .handle = js.simpleZigValueToJs(isolate, v, true, false) },
         .null => return .{ .local = self, .handle = isolate.initNull() },
 
-        // TODO handle number_string.
-        // It is used to represent too big numbers.
-        .number_string => return error.TODO,
+        // std.json uses number_string when the literal does not fit its
+        // integer representation. JavaScript has one numeric representation
+        // for JSON numbers, so preserve the literal's numeric meaning by
+        // converting it to the same IEEE-754 double used by V8.
+        .number_string => |v| {
+            const number = std.fmt.parseFloat(f64, v) catch return error.InvalidArgument;
+            return .{ .local = self, .handle = js.simpleZigValueToJs(isolate, number, true, false) };
+        },
 
         .array => |v| {
             const js_arr = self.newArray(@intCast(v.items.len));
             for (v.items, 0..) |array_value, i| {
-                if (try js_arr.set(@intCast(i), array_value, .{}) == false) {
+                const js_value = try zigJsonToJs(self, array_value);
+                var out: v8.MaybeBool = undefined;
+                v8.v8__Object__SetAtIndex(@ptrCast(js_arr.handle), self.handle, @intCast(i), js_value.handle, &out);
+                if (!out.has_value) {
                     return error.JSObjectSetValue;
                 }
             }
-            return js_arr.toArray();
+            return js_arr.toValue();
         },
         .object => |v| {
-            var js_obj = self.newObject();
+            const js_obj = self.newObject();
             var it = v.iterator();
             while (it.next()) |kv| {
-                if (try js_obj.set(kv.key_ptr.*, kv.value_ptr.*, .{}) == false) {
+                const js_value = try zigJsonToJs(self, kv.value_ptr.*);
+                const key_handle = self.isolate.initStringHandle(kv.key_ptr.*);
+                var out: v8.MaybeBool = undefined;
+                v8.v8__Object__Set(js_obj.handle, self.handle, key_handle, js_value.handle, &out);
+                if (!out.has_value) {
                     return error.JSObjectSetValue;
                 }
             }
@@ -1896,3 +1908,21 @@ pub const Scope = struct {
         return self.local.toLocal(global);
     }
 };
+
+const testing = @import("../../testing/testing.zig");
+
+test "WebApi: JSON number strings convert to JavaScript numbers" {
+    defer testing.reset();
+    const frame = try testing.pageTest("mcp_extract.html", .{});
+    defer testing.test_session.removePage();
+
+    var ls: js.Local.Scope = undefined;
+    frame.js.localScope(&ls);
+    defer ls.deinit();
+
+    const json_value: std.json.Value = .{ .number_string = "9007199254740993" };
+    const js_value = try ls.local.zigValueToJs(json_value, .{});
+
+    try testing.expect(js_value.isNumber());
+    try testing.expectEqual(@as(f64, 9007199254740992.0), try js_value.toF64());
+}

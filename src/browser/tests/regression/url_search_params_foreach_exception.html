@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const params = new URLSearchParams("a=1&b=2");
+  const sentinel = new Error("params sentinel");
+  let calls = 0;
+  let caught;
+  try {
+    params.forEach(() => {
+      calls++;
+      throw sentinel;
+    });
+  } catch (error) {
+    caught = error;
+  }
+  if (caught !== sentinel) throw new Error("URLSearchParams.forEach did not propagate original exception");
+  if (calls !== 1) throw new Error("URLSearchParams.forEach continued after callback exception");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

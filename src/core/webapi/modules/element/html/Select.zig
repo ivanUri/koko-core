@@ -82,7 +82,6 @@ pub fn setValue(self: *Select, value: []const u8, frame: *Frame) !void {
         option._selected = selected;
         if (selected) found = true;
     }
-    frame.domChanged();
 }
 
 pub fn getSelectedIndex(self: *Select) i32 {
@@ -116,6 +115,22 @@ pub fn setSelectedIndex(self: *Select, index: i32) !void {
     }
 }
 
+/// Apply the selectedness-setting algorithm for an option owned by this
+/// select. A select without `multiple` may have at most one selected option;
+/// changing `option.selected` must therefore update the other options in the
+/// same select, while a multiple select preserves their independent state.
+pub fn setOptionSelected(self: *Select, target: *Option, selected: bool, frame: *Frame) !void {
+    if (selected and !self.getMultiple()) {
+        var iter = self.optionTree();
+        while (iter.next()) |child| {
+            const option = child.is(Option) orelse continue;
+            if (option != target) option._selected = false;
+        }
+    }
+    target._selected = selected;
+    frame.domChanged();
+}
+
 pub fn getMultiple(self: *const Select) bool {
     return self.asConstElement().getAttributeSafe(comptime .wrap("multiple")) != null;
 }
@@ -134,7 +149,7 @@ pub fn setMultiple(self: *Select, multiple: bool, frame: *Frame) !void {
 }
 
 pub fn getDisabled(self: *const Select) bool {
-    return self.asConstElement().getAttributeSafe(comptime .wrap("disabled")) != null;
+    return self.asConstElement().isDisabled();
 }
 
 pub fn setDisabled(self: *Select, disabled: bool, frame: *Frame) !void {
@@ -444,4 +459,7 @@ const testing = @import("../../../../../testing/testing.zig");
 test "WebApi: HTML.Select" {
     try testing.htmlRunner("element/html/select.html", .{});
     try testing.htmlRunner("element/html/select-validity.html", .{});
+}
+test "WebApi: HTML.Select option selectedness" {
+    try testing.htmlRunner("regression/select_option_selectedness.html", .{});
 }

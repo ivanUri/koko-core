@@ -290,7 +290,17 @@ pub fn textStream(self: *const Blob, exec: *Execution) !*ReadableStream {
 }
 
 pub fn text(self: *const Blob, exec: *Execution) !js.Promise {
-    return exec.context.local.?.resolvePromise(self._slice);
+    // Blob.text() is defined in terms of UTF-8 decoding, not JS string
+    // coercion.  In particular, malformed byte sequences become U+FFFD and a
+    // leading UTF-8 BOM is ignored.  Keep this on the shared WHATWG decoder so
+    // Blob.text(), FileReader.readAsText(), and other byte-backed APIs use the
+    // same conversion rules.
+    const decoded = try @import("../encoding/TextDecoder.zig").decodeBytes(
+        exec.arena,
+        "utf-8",
+        self._slice,
+    );
+    return exec.context.local.?.resolvePromise(decoded);
 }
 
 /// Extension to Blob; works on Firefox and Safari.
@@ -414,4 +424,8 @@ test "WebApi: Blob WebIDL clamp conversion" {
 
 test "WebApi: Blob generated metadata bindings" {
     try testing.htmlRunner("regression/blob_file_generated_binding.html", .{});
+}
+
+test "WebApi: Blob.text performs UTF-8 decoding" {
+    try testing.htmlRunner("regression/blob_text_utf8.html", .{});
 }

@@ -141,6 +141,36 @@ pub fn decode(self: *TextDecoder, input_: ?[]const u8, opts_: ?DecodeOpts) ![]co
     return self._decode(input, null, true);
 }
 
+/// Decode an in-memory byte sequence with the Encoding Standard's one-shot
+/// decoder. This is shared by APIs such as FileReader that need the same
+/// label resolution, UTF-8 output sizing, and BOM handling without owning a
+/// persistent TextDecoder object or its streaming state.
+pub fn decodeBytes(arena: Allocator, label_: ?[]const u8, input: []const u8) ![]const u8 {
+    const label = label_ orelse "utf-8";
+    const info = html5ever.encoding_for_label(label.ptr, label.len);
+    if (!info.isValid()) return error.RangeError;
+
+    const encoding_name = info.name();
+    if (std.mem.eql(u8, encoding_name, "replacement")) return error.RangeError;
+
+    if (input.len == 0) return "";
+
+    const max_out = html5ever.encoding_max_utf8_buffer_length(info.handle.?, input.len);
+    if (max_out == 0) return "";
+
+    const output = try arena.alloc(u8, max_out);
+    const result = html5ever.encoding_decode(
+        info.handle.?,
+        input.ptr,
+        input.len,
+        output.ptr,
+        output.len,
+        1,
+    );
+
+    return stripBom(output[0..result.bytes_written]);
+}
+
 fn _decode(self: *TextDecoder, input: []const u8, streaming_decoder: ?*anyopaque, is_last: bool) ![]const u8 {
     if (input.len == 0 and !is_last) {
         return "";

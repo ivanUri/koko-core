@@ -18,6 +18,9 @@ try {
   const children = root.children;
   const childNodes = root.childNodes;
   const byClass = root.getElementsByClassName("tracked");
+  const lookupRoot = document.createElement("div");
+  document.body.appendChild(lookupRoot);
+  const byTag = lookupRoot.getElementsByTagName("span");
 
   const first = document.createElement("span");
   first.className = "tracked";
@@ -30,12 +33,20 @@ try {
   first.classList.remove("tracked");
   root.removeChild(first);
 
+  const foreignNamed = document.createElement("div");
+  foreignNamed.setAttribute("name", "foreign");
+  lookupRoot.appendChild(foreignNamed);
+  const matchingNamed = document.createElement("span");
+  matchingNamed.setAttribute("name", "matching");
+  lookupRoot.appendChild(matchingNamed);
+
   const result = {
     childrenIsStableWrapper: children === root.children,
     childNodesIsStableWrapper: childNodes === root.childNodes,
     childrenTracksElementsOnly: children.length === 1 && children[0] === second,
     childNodesTracksTextAndElements: childNodes.length === 2 && childNodes[1] === second,
     classCollectionTracksAttributeChanges: byClass.length === 1 && byClass[0] === second,
+    namedItemStaysWithinCollection: byTag.namedItem("foreign") === null && byTag.namedItem("matching") === matchingNamed,
     querySelectorAllStaysStatic: snapshot.length === 1 && snapshot[0] === first,
   };
   document.body.textContent = JSON.stringify(result);

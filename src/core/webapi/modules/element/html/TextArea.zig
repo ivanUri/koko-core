@@ -124,7 +124,7 @@ pub fn setDefaultValue(self: *TextArea, value: []const u8, frame: *Frame) !void 
 }
 
 pub fn getDisabled(self: *const TextArea) bool {
-    return self.asConstElement().getAttributeSafe(comptime .wrap("disabled")) != null;
+    return self.asConstElement().isDisabled();
 }
 
 pub fn setDisabled(self: *TextArea, disabled: bool, frame: *Frame) !void {

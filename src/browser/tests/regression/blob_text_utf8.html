@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+(async () => {
+  try {
+    const blob = new Blob([
+      new Uint8Array([0xef, 0xbb, 0xbf, 0x41, 0xc3, 0x28]),
+    ]);
+    const value = await blob.text();
+
+    // The BOM is consumed by the UTF-8 decoder.  The incomplete UTF-8 lead
+    // byte is replaced, while the following ASCII byte remains intact.
+    if (value !== "A\ufffd(") {
+      throw new Error("Blob.text did not use UTF-8 replacement/BOM rules: " + JSON.stringify(value));
+    }
+
+    document.body.textContent = JSON.stringify({ value });
+    document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error.stack || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

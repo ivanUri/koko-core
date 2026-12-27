@@ -22,6 +22,7 @@ const URL = @import("../../../browser/URL.zig");
 
 const Blob = @import("../fileapi/Blob.zig");
 const ReadableStream = @import("../streams/ReadableStream.zig");
+const TextDecoder = @import("../encoding/TextDecoder.zig");
 
 const Headers = @import("Headers.zig");
 const FormData = @import("FormData.zig");
@@ -254,12 +255,13 @@ pub fn getBody(self: *Response, exec: *const Execution) !?*ReadableStream {
         } else null,
         .stream => |stream| stream,
         .bytes => |body| {
-            if (body.len == 0) {
+            const stream = if (body.len == 0) blk: {
                 const stream = try ReadableStream.init(null, null, exec);
                 try stream._controller.close();
-                return stream;
-            }
-            return ReadableStream.initWithData(body, exec);
+                break :blk stream;
+            } else try ReadableStream.initWithData(body, exec);
+            self._body = .{ .stream = stream };
+            return stream;
         },
     };
 }
@@ -272,16 +274,9 @@ pub fn getBodyUsed(self: *const Response) bool {
     // bodyless response is never "used" per spec
     return switch (self._body) {
         .empty => false,
-        else => self._body_used,
+        .bytes => self._body_used,
+        .stream => |stream| self._body_used or stream.getLocked(),
     };
-}
-
-fn stripBom(data: []const u8) []const u8 {
-    // Strip UTF-8 BOM (U+FEFF = EF BB BF) per Fetch spec body text decode
-    if (data.len >= 3 and data[0] == 0xEF and data[1] == 0xBB and data[2] == 0xBF) {
-        return data[3..];
-    }
-    return data;
 }
 
 pub fn getText(self: *Response, exec: *const Execution) !js.Promise {
@@ -301,7 +296,10 @@ pub fn getText(self: *Response, exec: *const Execution) !js.Promise {
         },
     };
     self._body_used = true;
-    return local.resolvePromise(stripBom(body));
+    const decoded = TextDecoder.decodeBytes(exec.call_arena, "utf-8", body) catch {
+        return local.rejectPromise(.{ .type_error = "failed to decode body" });
+    };
+    return local.resolvePromise(decoded);
 }
 
 pub fn getJson(self: *Response, exec: *const Execution) !js.Promise {
@@ -347,7 +345,7 @@ pub fn arrayBuffer(self: *Response, exec: *const Execution) !js.Promise {
 }
 
 /// Async consumer for reading all data from a ReadableStream
-const StreamConsumer = struct {
+pub const StreamConsumer = struct {
     const ReadableStreamDefaultReader = @import("../streams/ReadableStreamDefaultReader.zig");
 
     execution: *const Execution,
@@ -359,27 +357,28 @@ const StreamConsumer = struct {
     mode: Mode,
     content_type: []const u8,
 
-    const Mode = enum {
+    pub const Mode = enum {
         array_buffer,
         text,
         json,
         bytes,
         blob,
+        form_data,
     };
 
-    fn start(stream: *ReadableStream, exec: *const Execution) !js.Promise {
+    pub fn start(stream: *ReadableStream, exec: *const Execution) !js.Promise {
         return startWithMode(stream, exec, .array_buffer, "");
     }
 
-    fn startText(stream: *ReadableStream, exec: *const Execution) !js.Promise {
+    pub fn startText(stream: *ReadableStream, exec: *const Execution) !js.Promise {
         return startWithMode(stream, exec, .text, "");
     }
 
-    fn startJson(stream: *ReadableStream, exec: *const Execution) !js.Promise {
+    pub fn startJson(stream: *ReadableStream, exec: *const Execution) !js.Promise {
         return startWithMode(stream, exec, .json, "");
     }
 
-    fn startWithMode(stream: *ReadableStream, exec: *const Execution, mode: Mode, content_type: []const u8) !js.Promise {
+    pub fn startWithMode(stream: *ReadableStream, exec: *const Execution, mode: Mode, content_type: []const u8) !js.Promise {
         const local = exec.context.local.?;
         var resolver = local.createPromiseResolver();
         const promise = resolver.promise();
@@ -429,6 +428,7 @@ const StreamConsumer = struct {
     fn onReadFulfilled(self: *StreamConsumer, data_: ?ReadData) void {
         const local = self.execution.context.local orelse {
             // Context gone; nothing we can settle on V8.
+            self.reader.releaseLock();
             return;
         };
 
@@ -451,11 +451,24 @@ const StreamConsumer = struct {
             const result = try self.concatenateChunks(exec.call_arena);
             switch (self.mode) {
                 .array_buffer => local.toLocal(self.resolver).resolve("arrayBuffer complete", js.ArrayBuffer{ .values = result }),
-                .text => local.toLocal(self.resolver).resolve("text complete", stripBom(result)),
+                .text => {
+                    const decoded = TextDecoder.decodeBytes(exec.call_arena, "utf-8", result) catch {
+                        local.toLocal(self.resolver).rejectError("text decode", .{ .type_error = "Failed to decode stream body" });
+                        return;
+                    };
+                    local.toLocal(self.resolver).resolve("text complete", decoded);
+                },
                 .bytes => local.toLocal(self.resolver).resolve("bytes complete", js.TypedArray(u8){ .values = result }),
                 .blob => {
                     const value = try Blob.initFromBytes(result, self.content_type, true, exec.context.page);
                     local.toLocal(self.resolver).resolve("blob complete", value);
+                },
+                .form_data => {
+                    const value = FormData.fromUrlEncodedBody(result, exec) catch {
+                        local.toLocal(self.resolver).rejectError("formData parse", .{ .type_error = "Failed to parse form data" });
+                        return;
+                    };
+                    local.toLocal(self.resolver).resolve("formData complete", value);
                 },
                 .json => {
                     const value = local.parseJSON(result) catch {
@@ -494,6 +507,8 @@ const StreamConsumer = struct {
     fn onReadRejected(self: *StreamConsumer) void {
         if (self.execution.context.local) |local| {
             self.finish(local, null);
+        } else {
+            self.reader.releaseLock();
         }
     }
 
@@ -579,7 +594,11 @@ pub fn formData(self: *Response, exec: *const Execution) !js.Promise {
             const fd = try FormData.fromUrlEncodedBody("", exec);
             return local.resolvePromise(fd);
         },
-        .stream => return local.rejectPromise(.{ .type_error = "Cannot read formData from stream body" }),
+        .stream => |stream| {
+            if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+            self._body_used = true;
+            return StreamConsumer.startWithMode(stream, exec, .form_data, "");
+        },
     };
     const fd = try FormData.fromUrlEncodedBody(body, exec);
     return local.resolvePromise(fd);
@@ -622,11 +641,17 @@ pub fn textStream(self: *Response, exec: *const Execution) !*ReadableStream {
             try stream._controller.close();
             break :blk stream;
         },
-        .stream => |stream| stream,
+        .stream => |stream| blk: {
+            if (stream.getLocked()) return error.TypeError;
+            self._body_used = true;
+            break :blk stream;
+        },
     };
 }
 
-pub fn clone(self: *const Response, exec: *const Execution) !*Response {
+pub fn clone(self: *Response, exec: *const Execution) !*Response {
+    if (self._body_used) return error.TypeError;
+
     const session = exec.context.page.session;
     const body_len = switch (self._body) {
         .bytes => |b| b.len,
@@ -639,7 +664,11 @@ pub fn clone(self: *const Response, exec: *const Execution) !*Response {
     const body: Body = switch (self._body) {
         .bytes => |b| .{ .bytes = try arena.dupe(u8, b) },
         .empty => .empty,
-        .stream => .empty, // TODO: implement stream tee for proper cloning
+        .stream => |stream| blk: {
+            const streams = try ReadableStream.teeStreams(stream, exec);
+            self._body = .{ .stream = streams[0] };
+            break :blk .{ .stream = streams[1] };
+        },
     };
     const status_text = try arena.dupe(u8, self._status_text);
     const url = try std.fmt.allocPrintSentinel(arena, "{s}", .{self._url}, 0);
@@ -695,4 +724,16 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: Response" {
     try testing.htmlRunner("net/response.html", .{});
+}
+
+test "WebApi: Response.clone tees stream bodies and rejects consumed bodies" {
+    try testing.htmlRunner("regression/response_clone_stream_body.html", .{});
+}
+
+test "WebApi: Response.textStream marks stream bodies used" {
+    try testing.htmlRunner("regression/response_text_stream_lifecycle.html", .{});
+}
+
+test "WebApi: Response.body preserves stream identity" {
+    try testing.htmlRunner("regression/response_body_identity.html", .{});
 }

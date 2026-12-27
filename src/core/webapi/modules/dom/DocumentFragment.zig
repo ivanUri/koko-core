@@ -185,8 +185,8 @@ pub fn cloneFragment(self: *DocumentFragment, deep: bool, frame: *Frame) !*Node 
     return fragment_node;
 }
 
-pub fn isEqualNode(self: *DocumentFragment, other: *DocumentFragment) bool {
-    return self.asNode().isEqualChildren(other.asNode());
+pub fn isEqualNode(self: *DocumentFragment, other: *DocumentFragment, frame: *Frame) bool {
+    return self.asNode().isEqualChildren(other.asNode(), frame);
 }
 
 pub const JsApi = struct {

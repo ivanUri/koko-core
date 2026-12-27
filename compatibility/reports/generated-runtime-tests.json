@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "koko-generated-runtime-test-report",
+  "commit": "285b0f5f",
+  "scope": "deterministic Web API generated/runtime regression tests",
+  "results": [
+    {
+      "name": "WebApi: generated events",
+      "status": "PASS",
+      "fixed": true,
+      "command": "node scripts/build-with-v8.mjs test -Dtest-filter='WebApi: generated events'",
+      "evidence": "49 event constructors and 102 event attributes passed prototype, base Event fields, init fields, and dispatch identity checks",
+      "fixedIssues": [
+        "The generated fixture depended on a missing testing.js; events.mjs now emits its deterministic test harness inline"
+      ]
+    },
+    {
+      "name": "WebApi: generated members",
+      "status": "PASS",
+      "fixed": true,
+      "command": "node scripts/build-with-v8.mjs test -Dtest-filter='WebApi: generated'",
+      "fixedIssues": [
+        "HTML custom elements now satisfy the HTML element type invariant required by ElementInternals.attach",
+        "WebIDL integer constants are exposed as JavaScript Numbers instead of BigInts"
+      ]
+    },
+    {
+      "name": "WebApi: generated WebIDL stubs",
+      "status": "PASS",
+      "fixed": false,
+      "command": "node scripts/build-with-v8.mjs test -Dtest-filter='WebApi: generated'"
+    },
+    {
+      "name": "WebApi: generated HTML reflection bindings",
+      "status": "PASS",
+      "fixed": false,
+      "command": "node scripts/build-with-v8.mjs test -Dtest-filter='WebApi: generated'"
+    },
+    {
+      "name": "WebApi: element internals",
+      "status": "PASS",
+      "fixed": true,
+      "command": "node scripts/build-with-v8.mjs test -Dtest-filter='WebApi: element internals'"
+    },
+    {
+      "name": "WebApi: HTML.Select option selectedness",
+      "status": "PASS",
+      "fixed": true,
+      "command": "node scripts/build-with-v8.mjs test -Dtest-filter='WebApi: HTML.Select option selectedness'",
+      "evidence": "select-one option.selected clears sibling selectedness, clearing the selected option is observable, and multiple selects preserve independent selectedOptions"
+    }
+  ],
+  "remaining": {
+    "status": "PARTIAL",
+    "source": "src/core/webapi/status_report.json",
+    "definitions": {
+      "implemented": 120,
+      "partial": 247,
+      "stub": 784,
+      "verified": 0,
+      "out_of_scope": 1770
+    },
+    "members": {
+      "implemented": 2562,
+      "partial": 0,
+      "stub": 7234,
+      "verified": 0,
+      "out_of_scope": 5146
+    },
+    "generatorWarnings": [
+      "DeviceChangeEvent.userInsertedDevices has no matching init member",
+      "TrackEvent.track has no matching init member"
+    ],
+    "note": "Generated structure and tested surfaces are not equivalent to full Web API semantics. Stub/partial/out_of_scope entries remain explicitly tracked for future implementation."
+  }
+}

@@ -1676,7 +1676,7 @@ fn styloReadNode(
                 info.shadow_root_id = frame.styleNodeId(shadow_root.asNode());
             }
             info.tag_name = styloSlice(element.getTagNameLower());
-            info.namespace_name = styloSlice(element.getNamespaceURI() orelse "");
+            info.namespace_name = styloSlice(element.getNamespaceUri(frame) orelse "");
             info.id = styloSlice(element.getId());
             info.classes = styloSlice(element.getClassName());
             info.style = styloSlice(element.getAttributeSafe(comptime .wrap("style")) orelse "");

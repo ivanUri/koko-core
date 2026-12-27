@@ -214,7 +214,13 @@ pub const JsApi = struct {
     pub const bridge = js.Bridge(CSS);
 
     pub const Meta = struct {
+        // `Css` is the internal bridge identity for the namespace object;
+        // the Window accessor exposes it as the Web API global `CSS`.
         pub const name = "Css";
+        // Keep the public WebIDL/global identity explicit. The inventory must
+        // not infer it from the Zig owner name, because this namespace is
+        // exposed through Window rather than as the bridge class name.
+        pub const webidl_name = "CSS";
 
         // Per the CSSOM spec, CSS is a namespace object — members are own
         // properties so Object.entries(CSS) returns them.

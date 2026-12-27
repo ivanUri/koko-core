@@ -4,7 +4,6 @@ const js = @import("../../../js/js.zig");
 
 const KeyValueList = @import("../dom/KeyValueList.zig");
 
-const log = @import("../../../../support/log.zig");
 const ForbiddenHeaders = @import("ForbiddenHeaders.zig");
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
@@ -90,9 +89,27 @@ pub fn entries(self: *Headers, exec: *const js.Execution) !*KeyValueList.Combine
     return KeyValueList.CombinedEntryIterator.init(.{ .list = self, .kv = &self._list }, exec);
 }
 
-pub fn getSetCookie(self: *Headers, exec: *const Execution) js.Array {
-    _ = self;
-    return exec.context.local.?.newArray(0);
+/// Return each response `Set-Cookie` field-value without combining it with the
+/// other fields.  `Headers.get()` uses the normal comma-joined representation,
+/// but Set-Cookie is intentionally not a comma-list: cookie attributes may
+/// contain commas (for example in Expires).  Keep this extraction on the
+/// canonical header list so both constructed and network responses have the
+/// same semantics.
+pub fn getSetCookie(self: *Headers, exec: *const Execution) !js.Array {
+    const local = exec.context.local orelse return error.InvalidState;
+    var count: u32 = 0;
+    for (self._list._entries.items) |entry| {
+        if (std.ascii.eqlIgnoreCase(entry.name.str(), "set-cookie")) count += 1;
+    }
+
+    const result = local.newArray(count);
+    var index: u32 = 0;
+    for (self._list._entries.items) |entry| {
+        if (!std.ascii.eqlIgnoreCase(entry.name.str(), "set-cookie")) continue;
+        if (!try result.set(index, entry.value.str(), .{})) return error.FailedToCreateArray;
+        index += 1;
+    }
+    return result;
 }
 
 pub fn forEach(self: *Headers, cb_: js.Function, js_this_: ?js.Object, exec: *const Execution) !void {
@@ -101,10 +118,10 @@ pub fn forEach(self: *Headers, cb_: js.Function, js_this_: ?js.Object, exec: *co
     // Spec: forEach sees combined values (same as iterator).
     var it: KeyValueList.Iterator = .{ .index = 0, .kv = &self._list, .list = self };
     while (it.nextCombined(exec)) |entry| {
-        var caught: js.TryCatch.Caught = undefined;
-        cb.tryCall(void, .{ entry[1], entry[0], self }, &caught) catch {
-            log.debug(.js, "forEach callback", .{ .caught = caught, .source = "headers" });
-        };
+        // Web IDL callback exceptions are observable by the caller.  Re-throw
+        // the original JS value instead of converting it to a log-only native
+        // error and continuing with the remaining headers.
+        try cb.callRethrow(void, .{ entry[1], entry[0], self });
     }
 }
 
@@ -171,4 +188,12 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: Headers" {
     try testing.htmlRunner("net/headers.html", .{});
+}
+
+test "WebApi: Headers.getSetCookie preserves response field values" {
+    try testing.htmlRunner("regression/headers_get_set_cookie.html", .{});
+}
+
+test "WebApi: Headers.forEach propagates callback exceptions" {
+    try testing.htmlRunner("regression/headers_foreach_exception.html", .{});
 }

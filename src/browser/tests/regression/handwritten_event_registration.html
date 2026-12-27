@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const event = new AnimationEvent("animationend", {
+    animationName: "spin",
+    elapsedTime: 1.5,
+    pseudoElement: "::before",
+    bubbles: true,
+  });
+  const checks = {
+    eventInheritance: event instanceof Event,
+    prototypeInheritance: AnimationEvent.prototype instanceof Event,
+    constructorIdentity: event.constructor === AnimationEvent,
+    animationName: event.animationName === "spin",
+    elapsedTime: event.elapsedTime === 1.5,
+    pseudoElement: event.pseudoElement === "::before",
+    bubbles: event.bubbles === true,
+  };
+  document.body.textContent = JSON.stringify(checks);
+  document.body.id = Object.values(checks).every(Boolean) ? "pass" : "fail";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

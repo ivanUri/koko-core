@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+(async () => {
+  try {
+    const response = new Response("ok", {
+      headers: [
+        ["Set-Cookie", "session=abc; Expires=Wed, 21 Oct 2015 07:28:00 GMT"],
+        ["set-cookie", "theme=dark; Path=/"],
+        ["X-Test", "kept"],
+      ],
+    });
+    const cookies = response.headers.getSetCookie();
+    const result = {
+      isArray: Array.isArray(cookies),
+      count: cookies.length === 2,
+      preservesCommas: cookies[0] === "session=abc; Expires=Wed, 21 Oct 2015 07:28:00 GMT",
+      preservesOrder: cookies[1] === "theme=dark; Path=/",
+      excludesOtherHeaders: !cookies.includes("kept"),
+    };
+    document.body.textContent = JSON.stringify(result);
+    if (Object.values(result).every(Boolean)) document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error?.stack || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

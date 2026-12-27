@@ -22,6 +22,8 @@ const Frame = @import("../../../browser/Frame.zig");
 const EventTarget = @import("../event/EventTarget.zig");
 const ProgressEvent = @import("../event/ProgressEvent.zig");
 const Blob = @import("Blob.zig");
+const TextDecoder = @import("../encoding/TextDecoder.zig");
+const html5ever = @import("../../../parser/html5ever.zig");
 
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
@@ -155,20 +157,19 @@ pub fn getError(self: *const FileReader) ?[]const u8 {
 }
 
 pub fn readAsArrayBuffer(self: *FileReader, blob: *Blob) !void {
-    try self.readInternal(blob, .arraybuffer);
+    try self.readInternal(blob, .arraybuffer, null);
 }
 
 pub fn readAsBinaryString(self: *FileReader, blob: *Blob) !void {
-    try self.readInternal(blob, .binary_string);
+    try self.readInternal(blob, .binary_string, null);
 }
 
 pub fn readAsText(self: *FileReader, blob: *Blob, encoding_: ?[]const u8) !void {
-    _ = encoding_; // TODO: Handle encoding properly
-    try self.readInternal(blob, .text);
+    try self.readInternal(blob, .text, encoding_);
 }
 
 pub fn readAsDataURL(self: *FileReader, blob: *Blob) !void {
-    try self.readInternal(blob, .data_url);
+    try self.readInternal(blob, .data_url, null);
 }
 
 const ReadType = enum {
@@ -178,7 +179,7 @@ const ReadType = enum {
     data_url,
 };
 
-fn readInternal(self: *FileReader, blob: *Blob, read_type: ReadType) !void {
+fn readInternal(self: *FileReader, blob: *Blob, read_type: ReadType, encoding_: ?[]const u8) !void {
     if (self._ready_state == .loading) {
         return error.InvalidStateError;
     }
@@ -208,7 +209,7 @@ fn readInternal(self: *FileReader, blob: *Blob, read_type: ReadType) !void {
     self._result = switch (read_type) {
         .arraybuffer => .{ .arraybuffer = .{ .values = data } },
         .binary_string => .{ .binary_string = .{ .bytes = data } },
-        .text => .{ .string = data },
+        .text => .{ .string = try decodeText(self._arena, encoding_, data) },
         .data_url => blk: {
             // Create data URL with base64 encoding
             const mime = if (blob._mime.len > 0) blob._mime else "application/octet-stream";
@@ -221,6 +222,19 @@ fn readInternal(self: *FileReader, blob: *Blob, read_type: ReadType) !void {
 
     try self.dispatch(.load, .{ .loaded = size, .total = size }, exec);
     try self.dispatch(.load_end, .{ .loaded = size, .total = size }, exec);
+}
+
+fn decodeText(arena: Allocator, encoding_: ?[]const u8, data: []const u8) ![]const u8 {
+    // FileReader uses UTF-8 when the supplied label is absent or unknown.
+    // TextDecoder itself correctly reports an invalid label, so resolve the
+    // File API's fallback here and keep the shared decoder strict.
+    const encoding = if (encoding_) |label| blk: {
+        const info = html5ever.encoding_for_label(label.ptr, label.len);
+        if (info.isValid() and !std.mem.eql(u8, info.name(), "replacement")) break :blk label;
+        break :blk "utf-8";
+    } else "utf-8";
+
+    return TextDecoder.decodeBytes(arena, encoding, data);
 }
 
 pub fn abort(self: *FileReader) !void {

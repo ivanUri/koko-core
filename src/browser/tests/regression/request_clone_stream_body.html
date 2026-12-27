@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+async function readText(stream) {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let result = "";
+  while (true) {
+    const item = await reader.read();
+    if (item.done) return result;
+    result += decoder.decode(item.value, { stream: true });
+  }
+}
+
+(async () => {
+  try {
+    const payload = "request stream survives clone";
+    const source = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(payload));
+        controller.close();
+      },
+    });
+    const request = new Request("https://example.test/submit", {
+      method: "POST",
+      body: source,
+      duplex: "half",
+    });
+    const clone = request.clone();
+    const values = await Promise.all([
+      readText(request.body),
+      readText(clone.body),
+    ]);
+
+    const consumed = new Request("https://example.test/consumed", {
+      method: "POST",
+      body: "already consumed",
+    });
+    await consumed.text();
+    let consumedCloneThrows = false;
+    try {
+      consumed.clone();
+    } catch (_) {
+      consumedCloneThrows = true;
+    }
+
+    const result = {
+      original: values[0] === payload,
+      cloned: values[1] === payload,
+      consumedCloneThrows,
+    };
+
+    const extractedRequest = new Request("https://example.test/extracted", {
+      method: "POST",
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode("textStream payload"));
+          controller.close();
+        },
+      }),
+      duplex: "half",
+    });
+    const extracted = await readText(extractedRequest.textStream());
+    result.textStreamReadsSource = extracted === "textStream payload";
+    result.textStreamMarksUsed = extractedRequest.bodyUsed === true;
+    let extractedCloneThrows = false;
+    try {
+      extractedRequest.clone();
+    } catch (_) {
+      extractedCloneThrows = true;
+    }
+    result.textStreamCloneThrows = extractedCloneThrows;
+
+    document.body.textContent = JSON.stringify(result);
+    if (Object.values(result).every(Boolean)) document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error?.stack || error);
+    document.body.id = "fail";
+  }
+})();
+</script>

@@ -23,6 +23,8 @@ const AbortSignal = @import("../abort/AbortSignal.zig");
 const FormData = @import("FormData.zig");
 const RequestBody = @import("RequestBody.zig");
 const ReadableStream = @import("../streams/ReadableStream.zig");
+const Response = @import("Response.zig");
+const TextDecoder = @import("../encoding/TextDecoder.zig");
 
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
@@ -340,21 +342,30 @@ pub fn getIsHistoryNavigation(self: *const Request) bool {
 }
 
 pub fn getBody(self: *Request, exec: *const Execution) !?*ReadableStream {
-    _ = exec;
-    return self._body_stream;
+    if (self._body_stream) |stream| return stream;
+    const body = self._body orelse return null;
+    const stream = try ReadableStream.initWithData(body, exec);
+    self._body_stream = stream;
+    return stream;
 }
 
 pub fn textStream(self: *Request, exec: *const Execution) !*ReadableStream {
     if (self._body_used) {
         return error.TypeError;
     }
-    const body = self._body orelse {
-        const stream = try ReadableStream.init(null, null, exec);
-        try stream._controller.close();
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return error.TypeError;
+        self._body_used = true;
         return stream;
-    };
-    self._body_used = true;
-    return ReadableStream.initWithData(body, exec);
+    }
+    if (self._body != null) {
+        const stream = (try self.getBody(exec)).?;
+        self._body_used = true;
+        return stream;
+    }
+    const stream = try ReadableStream.init(null, null, exec);
+    try stream._controller.close();
+    return stream;
 }
 
 pub fn getHeaders(self: *Request, exec: *const Execution) !*Headers {
@@ -367,17 +378,12 @@ pub fn getHeaders(self: *Request, exec: *const Execution) !*Headers {
     return headers;
 }
 
-fn stripBom(data: []const u8) []const u8 {
-    // Strip UTF-8 BOM (U+FEFF = EF BB BF) per Fetch spec body text decode
-    if (data.len >= 3 and data[0] == 0xEF and data[1] == 0xBB and data[2] == 0xBF) {
-        return data[3..];
-    }
-    return data;
-}
-
 pub fn getBodyUsed(self: *const Request) bool {
     // null body is never "used" per spec
-    if (self._body == null) return false;
+    if (self._body == null and self._body_stream == null) return false;
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return true;
+    }
     return self._body_used;
 }
 
@@ -385,6 +391,13 @@ pub fn blob(self: *Request, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
     if (self._body_used) {
         return local.rejectPromise(.{ .type_error = "body has already been consumed" });
+    }
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+        const headers = try self.getHeaders(exec);
+        const content_type = try headers.get("content-type", exec) orelse "";
+        self._body_used = true;
+        return Response.StreamConsumer.startWithMode(stream, exec, .blob, content_type);
     }
     const body = self._body orelse {
         const headers = try self.getHeaders(exec);
@@ -404,15 +417,28 @@ pub fn text(self: *Request, exec: *const Execution) !js.Promise {
     if (self._body_used) {
         return local.rejectPromise(.{ .type_error = "body has already been consumed" });
     }
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+        self._body_used = true;
+        return Response.StreamConsumer.startText(stream, exec);
+    }
     const body = self._body orelse return local.resolvePromise(@as([]const u8, ""));
     self._body_used = true;
-    return local.resolvePromise(stripBom(body));
+    const decoded = TextDecoder.decodeBytes(exec.call_arena, "utf-8", body) catch {
+        return local.rejectPromise(.{ .type_error = "failed to decode body" });
+    };
+    return local.resolvePromise(decoded);
 }
 
 pub fn json(self: *Request, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
     if (self._body_used) {
         return local.rejectPromise(.{ .type_error = "body has already been consumed" });
+    }
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+        self._body_used = true;
+        return Response.StreamConsumer.startJson(stream, exec);
     }
     const body = self._body orelse return local.rejectPromise(.{ .syntax_error = "failed to parse" });
     self._body_used = true;
@@ -427,6 +453,11 @@ pub fn arrayBuffer(self: *Request, exec: *const Execution) !js.Promise {
     if (self._body_used) {
         return local.rejectPromise(.{ .type_error = "body has already been consumed" });
     }
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+        self._body_used = true;
+        return Response.StreamConsumer.start(stream, exec);
+    }
     const body = self._body orelse return local.resolvePromise(js.ArrayBuffer{ .values = "" });
     self._body_used = true;
     return local.resolvePromise(js.ArrayBuffer{ .values = body });
@@ -436,6 +467,11 @@ pub fn bytes(self: *Request, exec: *const Execution) !js.Promise {
     const local = exec.context.local.?;
     if (self._body_used) {
         return local.rejectPromise(.{ .type_error = "body has already been consumed" });
+    }
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+        self._body_used = true;
+        return Response.StreamConsumer.startWithMode(stream, exec, .bytes, "");
     }
     const body = self._body orelse return local.resolvePromise(js.TypedArray(u8){ .values = "" });
     self._body_used = true;
@@ -452,6 +488,11 @@ pub fn formData(self: *Request, exec: *const Execution) !js.Promise {
     if (!FormData.isUrlEncodedContentType(content_type)) {
         return local.rejectPromise(.{ .type_error = "body is not a URL-encoded form" });
     }
+    if (self._body_stream) |stream| {
+        if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
+        self._body_used = true;
+        return Response.StreamConsumer.startWithMode(stream, exec, .form_data, "");
+    }
     const body = self._body orelse {
         const fd = try FormData.fromUrlEncodedBody("", exec);
         return local.resolvePromise(fd);
@@ -461,7 +502,16 @@ pub fn formData(self: *Request, exec: *const Execution) !js.Promise {
     return local.resolvePromise(fd);
 }
 
-pub fn clone(self: *const Request, exec: *const Execution) !*Request {
+pub fn clone(self: *Request, exec: *const Execution) !*Request {
+    if (self._body_used) return error.TypeError;
+
+    var body_stream = self._body_stream;
+    if (self._body_stream) |stream| {
+        const streams = try stream.teeStreams(exec);
+        self._body_stream = streams[0];
+        body_stream = streams[1];
+    }
+
     return exec._factory.create(Request{
         ._url = self._url,
         ._arena = self._arena,
@@ -470,7 +520,7 @@ pub fn clone(self: *const Request, exec: *const Execution) !*Request {
         ._cache = self._cache,
         ._credentials = self._credentials,
         ._body = self._body,
-        ._body_stream = self._body_stream,
+        ._body_stream = body_stream,
         ._body_content_type = self._body_content_type,
         ._body_used = false,
         ._signal = self._signal,
@@ -528,4 +578,12 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: Request" {
     try testing.htmlRunner("net/request.html", .{});
+}
+
+test "WebApi: Request.clone tees stream bodies and rejects consumed bodies" {
+    try testing.htmlRunner("regression/request_clone_stream_body.html", .{});
+}
+
+test "WebApi: Request body getters consume the canonical body stream" {
+    try testing.htmlRunner("regression/request_body_stream_consumers.html", .{});
 }

@@ -1753,3 +1753,28 @@ test "Worker: every parent scheduler callback is owned by its worker" {
     try std.testing.expectEqual(target, parentTaskWorker(&undelivered, DeferFlushUndeliveredCallback.run));
     try std.testing.expectEqual(target, parentTaskWorker(&message, ReceiveMessageCallback.run));
 }
+
+test "Worker: scheduler suppression is owned by the worker realm" {
+    const session = testing.test_session;
+    const frame = try session.createPage();
+    defer session.removePage();
+
+    const worker = try Worker.init("data:text/javascript,postMessage('ready')", null, &frame.js.execution);
+    defer if (!worker._terminated) worker.terminate();
+
+    const scope = worker._worker_scope;
+    try std.testing.expect(!scope.schedulerSuppressed());
+    try std.testing.expect(!scope.js.execution.schedulerSuppressed());
+
+    scope.suppressScheduler(.runaway);
+    try std.testing.expect(scope.schedulerSuppressed());
+    try std.testing.expect(scope.js.execution.schedulerSuppressed());
+
+    scope.clearSchedulerSuppression();
+    try std.testing.expect(!scope.schedulerSuppressed());
+    try std.testing.expect(!scope.js.execution.schedulerSuppressed());
+
+    scope.close();
+    try std.testing.expect(scope.schedulerSuppressed());
+    try std.testing.expect(scope.js.execution.schedulerSuppressed());
+}
