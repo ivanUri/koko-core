@@ -5,6 +5,7 @@ const Frame = @import("../../../browser/Frame.zig");
 const CSSRule = @import("CSSRule.zig");
 const CSSConditionRule = @import("CSSConditionRule.zig");
 const CSSMediaList = @import("CSSMediaList.zig");
+const MediaQueryList = @import("MediaQueryList.zig");
 
 const CSSMediaRule = @This();
 
@@ -51,6 +52,10 @@ pub fn getConditionText(self: *const CSSMediaRule) []const u8 {
     return self._media.getMediaText();
 }
 
+pub fn getMatches(self: *const CSSMediaRule, frame: *Frame) bool {
+    return MediaQueryList.matchesForFrame(self._media.getMediaText(), frame);
+}
+
 pub fn getCssText(self: *const CSSMediaRule, frame: *Frame) ![]const u8 {
     const carrier = self._proto._proto;
     const rules = (try CSSRule.getCssRules(carrier, frame)) orelse return "";
@@ -81,4 +86,10 @@ pub const JsApi = struct {
 
     pub const media = bridge.accessor(CSSMediaRule.getMedia, CSSMediaRule.setMedia, .{});
     pub const conditionText = bridge.accessor(CSSMediaRule.getConditionText, null, .{});
+    pub const matches = bridge.accessor(CSSMediaRule.getMatches, null, .{});
 };
+
+const testing = @import("../../../../testing/testing.zig");
+test "WebApi: CSSMediaRule matches" {
+    try testing.htmlRunner("regression/css_media_rule_matches.html", .{});
+}

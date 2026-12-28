@@ -42,7 +42,12 @@ fn colorSchemeFromProfile(frame: *Frame) MediaQueryEval.Viewport.ColorScheme {
     return .light;
 }
 
-pub fn getMatches(self: *const MediaQueryList, frame: *Frame) bool {
+/// Evaluate a media query against the current frame viewport.
+///
+/// CSSMediaRule.matches and MediaQueryList.matches are two views of the same
+/// media-query state. Keep viewport construction here so both APIs observe
+/// identical width, device, color-scheme, and gamut semantics.
+pub fn matchesForFrame(query: []const u8, frame: *Frame) bool {
     const profile = frame.identityProfile();
     const screen = profile.screen;
     // CSS media `width`/`height` are the *viewport* (window.inner*), not the
@@ -57,7 +62,11 @@ pub fn getMatches(self: *const MediaQueryList, frame: *Frame) bool {
         .color_scheme = colorSchemeFromProfile(frame),
         .color_gamut = .p3,
     };
-    return MediaQueryEval.matches(self._media, vp);
+    return MediaQueryEval.matches(query, vp);
+}
+
+pub fn getMatches(self: *const MediaQueryList, frame: *Frame) bool {
+    return matchesForFrame(self._media, frame);
 }
 
 // Legacy aliases share the real EventTarget listener registry, including

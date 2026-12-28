@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync("@media screen { .target { display: block; } }");
+  const rule = sheet.cssRules[0];
+  check(rule instanceof CSSMediaRule, "media rule type");
+  check(rule.media instanceof MediaList, "media list type");
+  check(rule.matches === true, "screen media matches");
+
+  rule.media.mediaText = "print";
+  check(rule.matches === false, "updated media list is re-evaluated");
+  check(rule.media.mediaText === "print", "media text update");
+
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>

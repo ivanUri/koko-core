@@ -72274,12 +72274,10 @@
         "dependencies": [
           "webref/interface/MediaList"
         ],
-        "missingImplementation": [
-          "CSSMediaRule/attribute/matches/2900c7c2e82f73e60b0c23aa"
-        ],
+        "missingImplementation": [],
         "owner": "src/core/webapi/modules/css/CSSMediaRule.zig",
         "ownerKind": "handwritten",
-        "status": "partial",
+        "status": "implemented",
         "unverifiedSignature": false,
         "unverifiedSignatures": [
           "CSSMediaRule/attribute/media/5072922c0c7ecaa80cba59df"
