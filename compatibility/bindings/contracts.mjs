@@ -122,7 +122,8 @@ export function renderContractHtml(plan) {
   const addPass = (definition, member, status, reason) => {
     results.push({ definition, member: member ?? null, status, reason });
   };
-  const matchesShape = (shape, value) => {
+  const matchesShape = (shape, value, returnType) => {
+    if (value === null && String(returnType ?? '').trim().endsWith('?')) return true;
     if (shape === 'value' || shape === 'void') return true;
     if (shape === 'boolean') return typeof value === 'boolean';
     if (shape === 'number') return typeof value === 'number';
@@ -221,7 +222,7 @@ export function renderContractHtml(plan) {
         } else {
           value = valueTarget[member.name];
         }
-        const shapeOk = matchesShape(member.shape, value);
+        const shapeOk = matchesShape(member.shape, value, member.returnType);
         if (!shapeOk) {
           addFailure(definition.name, member.name, 'conversion shape mismatch: expected ' + member.shape + ', got ' + typeof value);
         } else if (member.shape !== 'value' && member.shape !== 'void') {

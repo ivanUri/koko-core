@@ -8,8 +8,10 @@ function check(ok,message){if(!ok){document.body.textContent=message;throw new E
 const video=document.getElementById("video");
 const tracks=video.textTracks;
 check(tracks===video.textTracks&&tracks.length===1,"track element listed");
-check(tracks[0]===document.getElementById("en").track&&tracks.getTrackById("en")===tracks[0],"identity");
-check(tracks[0].kind==="captions"&&tracks[0].language==="en"&&tracks[0].mode==="showing","metadata");
+const trackElement=document.getElementById("en");
+check(tracks[0]===trackElement.track&&tracks.getTrackById("en")===tracks[0],"identity");
+check(trackElement.kind==="captions","HTMLTrackElement.kind reflects markup");
+check(tracks[0].kind==="captions"&&tracks[0].language==="en"&&tracks[0].mode==="showing",`metadata:${tracks[0].kind}/${tracks[0].language}/${tracks[0].mode}`);
 
 const added=new Promise(resolve=>tracks.onaddtrack=resolve);
 const track=video.addTextTrack("subtitles","Tieng Viet","vi");

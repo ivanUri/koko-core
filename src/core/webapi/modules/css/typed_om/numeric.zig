@@ -824,9 +824,7 @@ const Parser = struct {
                 try items.append(self.frame.arena, wrapped._proto._proto);
             } else break;
         }
-        if (items.items.len == 1) return items.items[0];
-        _ = try productType(items.items);
-        return (try newList(CSSMathProduct, .product, items.items, self.frame))._proto._proto;
+        return productOf(items.items, self.frame);
     }
 
     fn operand(self: *Parser, depth: u8) anyerror!*CSSNumericValue {
@@ -858,9 +856,8 @@ const Parser = struct {
 
         const list = args.items;
         if (std.ascii.eqlIgnoreCase(word, "calc") and list.len == 1) {
-            // calc() always yields a math value.
-            if (list[0]._type == .math) return list[0];
-            return (try newList(CSSMathSum, .sum, list, self.frame))._proto._proto;
+            // Normalization may reduce a calc expression to a single unit.
+            return list[0];
         }
         _ = try commonType(list);
         if (std.ascii.eqlIgnoreCase(word, "min")) return (try newList(CSSMathMin, .min, list, self.frame))._proto._proto;

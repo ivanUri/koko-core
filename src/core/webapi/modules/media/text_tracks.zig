@@ -102,9 +102,7 @@ pub const TextTrack = struct {
 
     pub fn getKind(self: *const TextTrack) []const u8 {
         const element = self._element orelse return self._kind;
-        // The element's kind defaults to subtitles when the attribute is absent.
-        if (element.asElement().getAttributeSafe(comptime .wrap("kind")) == null) return "subtitles";
-        return element._kind.str();
+        return element.getKindSlice();
     }
     pub fn getLabel(self: *const TextTrack) []const u8 {
         return if (self._element) |element| attribute(element, "label") else self._label;

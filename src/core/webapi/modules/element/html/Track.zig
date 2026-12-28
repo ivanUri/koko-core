@@ -49,36 +49,35 @@ pub fn asNode(self: *Track) *Node {
     return self.asElement().asNode();
 }
 
+fn normalizeKind(value: []const u8) []const u8 {
+    if (std.ascii.eqlIgnoreCase(value, "subtitles")) return "subtitles";
+    if (std.ascii.eqlIgnoreCase(value, "captions")) return "captions";
+    if (std.ascii.eqlIgnoreCase(value, "descriptions")) return "descriptions";
+    if (std.ascii.eqlIgnoreCase(value, "chapters")) return "chapters";
+    return "metadata";
+}
+
 pub fn setKind(self: *Track, maybe_kind: ?String) void {
     const kind = maybe_kind orelse {
         self._kind = comptime .wrap("metadata");
         return;
     };
 
-    // Special case, for some reason, FF does this case-insensitive.
-    if (std.ascii.eqlIgnoreCase(kind.str(), "subtitles")) {
-        self._kind = comptime .wrap("subtitles");
-        return;
-    }
-    if (kind.eql(comptime .wrap("captions"))) {
-        self._kind = comptime .wrap("captions");
-        return;
-    }
-    if (kind.eql(comptime .wrap("descriptions"))) {
-        self._kind = comptime .wrap("descriptions");
-        return;
-    }
-    if (kind.eql(comptime .wrap("chapters"))) {
-        self._kind = comptime .wrap("chapters");
-        return;
-    }
+    self._kind = String.wrap(normalizeKind(kind.str()));
+}
 
-    // Anything else must be considered as `metadata`.
-    self._kind = comptime .wrap("metadata");
+pub fn getKindSlice(self: *const Track) []const u8 {
+    // The parser populates attributes after constructing the typed element, so
+    // the initial `_kind` is only a fallback. Read the reflected content
+    // attribute here so markup and later attribute mutations are observable.
+    if (self._proto._proto.getAttributeSafe(comptime .wrap("kind"))) |value| {
+        return normalizeKind(value);
+    }
+    return self._kind.str();
 }
 
 pub fn getKind(self: *const Track) String {
-    return self._kind;
+    return String.wrap(self.getKindSlice());
 }
 
 pub const JsApi = struct {
