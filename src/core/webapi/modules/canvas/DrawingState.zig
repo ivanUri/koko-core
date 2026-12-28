@@ -7,6 +7,7 @@ const js = @import("../../../js/js.zig");
 const Execution = js.Execution;
 const color = @import("../../../browser/color.zig");
 const CanvasGradient = @import("CanvasGradient.zig");
+const CanvasPattern = @import("CanvasPattern.zig");
 
 const DrawingState = @This();
 
@@ -28,6 +29,7 @@ const composite_operations = std.StaticStringMap(void).initComptime(.{
 global_alpha: f64 = 1,
 composite_operation: []const u8 = "source-over",
 stroke_style: color.RGBA = color.RGBA.Named.black,
+stroke_pattern: ?CanvasPattern.Ref = null,
 line_width: f64 = 1,
 line_cap: LineCap = .butt,
 line_join: LineJoin = .miter,
@@ -64,16 +66,20 @@ pub fn Accessors(comptime T: type) type {
             const index = composite_operations.getIndex(value) orelse return;
             self._state.composite_operation = composite_operations.keys()[index];
         }
-        pub fn getStrokeStyle(self: *const T, exec: *const Execution) ![]const u8 {
-            return serialize(self._state.stroke_style, exec);
+        pub fn getStrokeStyle(self: *const T, exec: *const Execution) !CanvasPattern.Style {
+            if (self._state.stroke_pattern) |ref| return .{ .pattern = ref.pattern };
+            return .{ .color = try serialize(self._state.stroke_style, exec) };
         }
         pub fn setStrokeStyle(self: *T, value: js.Value) !void {
             if (value.isString() != null) {
                 self._state.stroke_style = color.RGBA.parse(try value.toStringSlice()) catch return;
+                CanvasPattern.clear(&self._state.stroke_pattern);
                 return;
             }
+            if (try CanvasPattern.assign(&self._state.stroke_pattern, value)) return;
             const gradient = value.toZig(*CanvasGradient) catch return;
             if (gradient.firstColor()) |c| self._state.stroke_style = c;
+            CanvasPattern.clear(&self._state.stroke_pattern);
         }
         pub fn getLineWidth(self: *const T) f64 {
             return self._state.line_width;

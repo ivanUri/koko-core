@@ -38,6 +38,8 @@ const Mode = enum {
     links,
     anchors,
     form,
+    table_rows,
+    table_cells,
 };
 
 pub const TagNameNsFilter = struct {
@@ -58,9 +60,11 @@ const Filters = union(Mode) {
     links,
     anchors,
     form: struct { form: *Form, form_id: ?[]const u8 },
+    table_rows,
+    table_cells,
 
     fn TypeOf(comptime mode: Mode) type {
-        @setEvalBranchQuota(2000);
+        @setEvalBranchQuota(4000);
         return std.meta.fieldInfo(Filters, mode).type;
     }
 };
@@ -86,7 +90,8 @@ pub fn NodeLive(comptime mode: Mode) type {
     const Filter = Filters.TypeOf(mode);
     const TW = switch (mode) {
         .tag, .tag_name, .tag_name_ns, .class_name, .name, .all_elements, .links, .anchors, .form => TreeWalker.FullExcludeSelf,
-        .child_elements, .child_tag, .selected_options => TreeWalker.Children,
+        .child_elements, .child_tag, .selected_options, .table_cells => TreeWalker.Children,
+        .table_rows => @import("../element/html/Table.zig").RowWalker,
     };
     return struct {
         _tw: TW,
@@ -272,6 +277,12 @@ pub fn NodeLive(comptime mode: Mode) type {
                 },
                 .all_elements => return node._type == .element,
                 .child_elements => return node._type == .element,
+                // The row walker yields only the table's own rows.
+                .table_rows => return true,
+                .table_cells => {
+                    const el = node.is(Element) orelse return false;
+                    return el.is(Element.Html.TableCell) != null;
+                },
                 .child_tag => {
                     const el = node.is(Element) orelse return false;
                     return el.getTag() == self._filter;
@@ -372,6 +383,8 @@ pub fn NodeLive(comptime mode: Mode) type {
                 .links => HTMLCollection{ ._data = .{ .links = self } },
                 .anchors => HTMLCollection{ ._data = .{ .anchors = self } },
                 .form => HTMLCollection{ ._data = .{ .form = self } },
+                .table_rows => HTMLCollection{ ._data = .{ .table_rows = self } },
+                .table_cells => HTMLCollection{ ._data = .{ .table_cells = self } },
             };
             return frame._factory.create(collection);
         }

@@ -328,6 +328,7 @@ pub const PageTypes = &.{
     @import("./modules/navigation/NavigationHistoryEntry.zig"),
     @import("./modules/navigation/NavigationActivation.zig"),
     @import("./modules/canvas/CanvasGradient.zig"),
+    @import("./modules/canvas/CanvasPattern.zig"),
     @import("./modules/canvas/CanvasRenderingContext2D.zig"),
     @import("./modules/canvas/TextMetrics.zig"),
     @import("./modules/canvas/WebGLRenderingContext.zig"),
@@ -350,6 +351,20 @@ pub const PageTypes = &.{
     @import("./modules/geolocation/Geolocation.zig"),
     @import("./modules/web-locks/LockManager.zig").Lock,
     @import("./modules/fs/FileSystem.zig"),
+    // Generic Sensor family.
+    @import("./modules/accelerometer/Accelerometer.zig"),
+    @import("./modules/accelerometer/GravitySensor.zig"),
+    @import("./modules/gyroscope/Gyroscope.zig"),
+    @import("./modules/accelerometer/LinearAccelerationSensor.zig"),
+    @import("./modules/magnetometer/Magnetometer.zig"),
+    @import("./modules/generic-sensor/Sensor.zig"),
+    @import("./modules/magnetometer/UncalibratedMagnetometer.zig"),
+    @import("./modules/event/BeforeUnloadEvent.zig"),
+    @import("./modules/event/DeviceMotionEvent.zig"),
+    @import("./modules/event/DeviceOrientationEvent.zig"),
+    @import("./modules/media/VTTRegion.zig"),
+    @import("./modules/webcodecs/VideoColorSpace.zig"),
+    @import("./modules/element/CustomStateSet.zig"),
 };
 
 pub const WorkerTypes = &.{
@@ -393,6 +408,7 @@ pub const WorkerTypes = &.{
     @import("./modules/net/WebSocket.zig"),
     @import("./modules/event/CloseEvent.zig"),
     @import("./modules/canvas/CanvasGradient.zig"),
+    @import("./modules/canvas/CanvasPattern.zig"),
     @import("./modules/canvas/TextMetrics.zig"),
     @import("./modules/canvas/OffscreenCanvas.zig"),
     @import("./modules/canvas/ImageBitmap.zig"),
@@ -453,6 +469,8 @@ pub const WorkerTypes = &.{
     @import("./modules/web-locks/LockManager.zig"),
     @import("./modules/web-locks/LockManager.zig").Lock,
     @import("./modules/fs/FileSystem.zig"),
+    // Generic Sensor family.
+    @import("./modules/generic-sensor/Sensor.zig"),
 };
 
 pub const SharedWorkerTypes = &.{
@@ -495,6 +513,7 @@ pub const SharedWorkerTypes = &.{
     @import("./modules/net/WebSocket.zig"),
     @import("./modules/event/CloseEvent.zig"),
     @import("./modules/canvas/CanvasGradient.zig"),
+    @import("./modules/canvas/CanvasPattern.zig"),
     @import("./modules/canvas/TextMetrics.zig"),
     @import("./modules/canvas/OffscreenCanvas.zig"),
     @import("./modules/canvas/ImageBitmap.zig"),

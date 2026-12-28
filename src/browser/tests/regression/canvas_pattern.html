@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body id="pending">
+<canvas id="source" width="2" height="1"></canvas>
+<canvas id="target" width="6" height="2"></canvas>
+<script>
+  const testing = {
+    assertOk() { return document.body.id === 'pass'; },
+    printTimeoutState() {},
+  };
+</script>
+<script>
+const failures = [];
+const check = (label, expected, actual) => {
+  if (expected !== actual) failures.push(`${label}: expected ${expected}, got ${actual}`);
+};
+try {
+  const source = document.getElementById('source').getContext('2d');
+  source.fillStyle = '#ff0000';
+  source.fillRect(0, 0, 1, 1);
+  source.fillStyle = '#0000ff';
+  source.fillRect(1, 0, 1, 1);
+
+  const context = document.getElementById('target').getContext('2d');
+  const pixel = (x, y) => Array.from(context.getImageData(x, y, 1, 1).data).join(',');
+  const pattern = context.createPattern(source.canvas, 'repeat');
+  check('class', true, pattern instanceof CanvasPattern);
+
+  // The pattern is a snapshot: later source drawing does not change it.
+  source.clearRect(0, 0, 2, 1);
+  context.fillStyle = pattern;
+  check('identity', true, context.fillStyle === pattern);
+  context.fillRect(0, 0, 6, 2);
+  check('first', '255,0,0,255', pixel(0, 0));
+  check('second', '0,0,255,255', pixel(1, 0));
+  check('repeat x', '255,0,0,255', pixel(2, 0));
+  check('repeat y', '0,0,255,255', pixel(3, 1));
+
+  context.clearRect(0, 0, 6, 2);
+  pattern.setTransform({ e: 1 });
+  context.fillRect(0, 0, 6, 2);
+  check('translated', '0,0,255,255', pixel(0, 0));
+
+  source.fillStyle = '#00ff00';
+  source.fillRect(0, 0, 2, 1);
+  context.clearRect(0, 0, 6, 2);
+  context.fillStyle = context.createPattern(source.canvas, 'no-repeat');
+  const path = new Path2D();
+  path.rect(0, 0, 6, 2);
+  context.fill(path);
+  check('path inside', '0,255,0,255', pixel(1, 0));
+  check('path outside', '0,0,0,0', pixel(2, 0));
+
+  context.fillStyle = '#000000';
+  check('color again', '#000000', context.fillStyle);
+  context.strokeStyle = pattern;
+  check('stroke identity', true, context.strokeStyle === pattern);
+
+  let name = '';
+  try { context.createPattern(source.canvas, 'sideways'); } catch (error) { name = error.name; }
+  check('bad repetition', 'SyntaxError', name);
+  check('unloaded image', null, context.createPattern(new Image(), ''));
+  const offscreen = new OffscreenCanvas(2, 2).getContext('2d');
+  const blank = offscreen.createPattern(source.canvas, null);
+  offscreen.fillStyle = blank;
+  check('offscreen identity', true, offscreen.fillStyle === blank);
+} catch (error) {
+  failures.push(String(error?.stack || error));
+}
+document.body.textContent = failures.join('; ');
+document.body.id = failures.length ? 'fail' : 'pass';
+</script>

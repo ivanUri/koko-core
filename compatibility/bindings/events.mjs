@@ -205,37 +205,17 @@ await edit("src/core/webapi/modules/event/Event.zig", (source) => {
   return region(source, "casts", "        ", arms, (s) => s.indexOf("        .ui_event => |e| {"));
 });
 
-// Register each class in the contexts the IDL exposes it to. Service workers
-// and worklets have no handwritten list, so their placeholders stay.
+// Register each class in the contexts the IDL exposes it to.
 const lists = [
   { context: "page", list: "PageTypes", exposed: ["Window"] },
   { context: "dedicated_worker", list: "WorkerTypes", exposed: ["Worker", "DedicatedWorker", "*"] },
   { context: "shared_worker", list: "SharedWorkerTypes", exposed: ["Worker", "SharedWorker", "*"] },
 ];
-const stubs = new Set();
 for (const { context, list, exposed } of lists) {
   const selected = events.filter((e) => e.contexts.some((c) => exposed.includes(c)));
-  const names = new Set(selected.map((e) => e.name));
   await edit("src/core/webapi/catalog.zig", (source) => region(source, context, "    ",
     selected.map((e) => `@import("./modules/event/data/${e.name}.zig"),`),
     (s) => s.indexOf("\n};", s.indexOf(`pub const ${list} = &.{`)) + 1));
-  // A real class replaces its placeholder in this context.
-  await edit(`src/core/webapi/generated/${context}.zig`, (source) => source.split("\n").filter((line) => {
-    const imported = line.match(/^const (\S+) = @import\("(.+)"\);$/);
-    if (imported && names.has(imported[1])) {
-      stubs.add(path.posix.join("src/core/webapi/generated", imported[2]));
-      return false;
-    }
-    const listed = line.match(/^\s+(\w+),$/);
-    return !listed || !names.has(listed[1]);
-  }).join("\n"));
-}
-// Delete a placeholder only when no context still imports it.
-const kept = (await Promise.all(["service_worker", "worklet", "dedicated_worker", "shared_worker", "page"]
-  .map((context) => fs.readFile(at(`src/core/webapi/generated/${context}.zig`), "utf8")))).join("\n");
-for (const stub of stubs) {
-  if (kept.includes(path.posix.relative("src/core/webapi/generated", stub))) stubs.delete(stub);
-  else await fs.rm(at(stub), { force: true });
 }
 
 const cases = events.map((event) => {
@@ -286,5 +266,5 @@ const ledger = JSON.parse(await fs.readFile(ledgerPath, "utf8"));
 for (const event of events) ledger[event.name] ??= { kind: "event", file: `${folder}/${event.name}.zig`, status: "unverified" };
 await fs.writeFile(ledgerPath, JSON.stringify(Object.fromEntries(Object.entries(ledger).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n");
 
-console.log(`[events] ${events.length} classes, ${events.reduce((n, e) => n + e.fields.length, 0)} attributes, ${stubs.size} stubs removed; skipped ${skipped.length}`);
+console.log(`[events] ${events.length} classes, ${events.reduce((n, e) => n + e.fields.length, 0)} attributes; skipped ${skipped.length}`);
 if (skipped.length) console.log(skipped.join("\n"));

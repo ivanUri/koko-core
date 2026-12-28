@@ -1686,12 +1686,18 @@ const PrivateSymbols = struct {
     child_nodes: Private,
     children: Private,
     options: Private,
+    rows: Private,
+    cells: Private,
+    t_bodies: Private,
 
     fn init(isolate: *v8.Isolate) PrivateSymbols {
         return .{
             .child_nodes = Private.init(isolate, "child_nodes"),
             .children = Private.init(isolate, "children"),
             .options = Private.init(isolate, "options"),
+            .rows = Private.init(isolate, "rows"),
+            .cells = Private.init(isolate, "cells"),
+            .t_bodies = Private.init(isolate, "t_bodies"),
         };
     }
 
@@ -1699,6 +1705,9 @@ const PrivateSymbols = struct {
         self.child_nodes.deinit();
         self.children.deinit();
         self.options.deinit();
+        self.rows.deinit();
+        self.cells.deinit();
+        self.t_bodies.deinit();
     }
 };
 

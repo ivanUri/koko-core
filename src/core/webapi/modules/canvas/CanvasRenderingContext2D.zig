@@ -27,6 +27,8 @@ const ImageData = @import("ImageData.zig");
 const ImageBitmap = @import("ImageBitmap.zig");
 const TextMetrics = @import("TextMetrics.zig");
 const LineDash = @import("LineDash.zig");
+const CanvasPattern = @import("CanvasPattern.zig");
+const PixelBuffer = @import("PixelBuffer.zig").PixelBuffer;
 const FingerprintSeed = @import("../../../../runtime/profile/FingerprintSeed.zig");
 const NativeCanvas = @import("../../../../runtime/profile/NativeCanvas.zig");
 const CanvasIntelligent = @import("../../../../runtime/profile/CanvasIntelligent.zig");
@@ -40,6 +42,8 @@ const CanvasRenderingContext2D = @This();
 /// https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/canvas
 _canvas: *Canvas,
 _fill_style: color.RGBA = color.RGBA.Named.black,
+/// Set while the fill style is a pattern; `_fill_style` is unused then.
+_fill_pattern: ?CanvasPattern.Ref = null,
 /// Current font (CSS font shorthand). Per spec the default is
 /// "10px sans-serif". The string is stored in the page arena so it outlives
 /// the call that set it.
@@ -62,22 +66,26 @@ pub fn getCanvas(self: *const CanvasRenderingContext2D) *Canvas {
     return self._canvas;
 }
 
-pub fn getFillStyle(self: *const CanvasRenderingContext2D, frame: *Frame) ![]const u8 {
+pub fn getFillStyle(self: *const CanvasRenderingContext2D, frame: *Frame) !CanvasPattern.Style {
+    if (self._fill_pattern) |ref| return .{ .pattern = ref.pattern };
     var w = std.Io.Writer.Allocating.init(frame.call_arena);
     try self._fill_style.format(&w.writer);
-    return w.written();
+    return .{ .color = w.written() };
 }
 
 pub fn setFillStyle(self: *CanvasRenderingContext2D, value: js.Value, frame: *Frame) !void {
     _ = frame;
     if (value.isString() != null) {
         const s = try value.toStringSlice();
-        self._fill_style = color.RGBA.parse(s) catch self._fill_style;
+        self._fill_style = color.RGBA.parse(s) catch return;
+        CanvasPattern.clear(&self._fill_pattern);
         return;
     }
+    if (try CanvasPattern.assign(&self._fill_pattern, value)) return;
     const gradient = value.toZig(*CanvasGradient) catch null;
     if (gradient) |g| {
         if (g.firstColor()) |c| self._fill_style = c;
+        CanvasPattern.clear(&self._fill_pattern);
     }
 }
 
@@ -326,6 +334,7 @@ pub fn clearRect(self: *CanvasRenderingContext2D, x: f64, y: f64, w: f64, h: f64
 
 pub fn fillRect(self: *CanvasRenderingContext2D, x: f64, y: f64, w: f64, h: f64, frame: *Frame) !void {
     const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
+    if (self._fill_pattern) |ref| return ref.pattern.fillRect(buffer, x, y, w, h, self._state.global_alpha);
     buffer.fillRect(x, y, w, h, self._fill_style);
 }
 
@@ -416,6 +425,11 @@ pub fn fill(self: *CanvasRenderingContext2D, path_or_rule: ?js.Value, rule: ?[]c
         const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
         var rgba = self._fill_style;
         rgba.a = @intFromFloat(@round(@as(f64, @floatFromInt(rgba.a)) * self._state.global_alpha));
+        if (self._fill_pattern) |ref| {
+            const mask = try PixelBuffer.init(buffer.width, buffer.height, frame.call_arena);
+            try path.fillInto(mask, color.RGBA.Named.white, std.mem.eql(u8, rule orelse "nonzero", "evenodd"), frame.call_arena);
+            return ref.pattern.fillMask(buffer, mask, self._state.global_alpha);
+        }
         return path.fillInto(buffer, rgba, std.mem.eql(u8, rule orelse "nonzero", "evenodd"), frame.call_arena);
     };
     const canvas = self._canvas;
@@ -431,7 +445,11 @@ pub fn fill(self: *CanvasRenderingContext2D, path_or_rule: ?js.Value, rule: ?[]c
         self._probe.recordLowEntropyArc(canvas.getWidth(), canvas.getHeight());
     } else {
         const d = arc_state.r * 2.0;
-        buffer.fillRect(arc_state.cx - arc_state.r, arc_state.cy - arc_state.r, d, d, self._fill_style);
+        if (self._fill_pattern) |ref| {
+            ref.pattern.fillRect(buffer, arc_state.cx - arc_state.r, arc_state.cy - arc_state.r, d, d, self._state.global_alpha);
+        } else {
+            buffer.fillRect(arc_state.cx - arc_state.r, arc_state.cy - arc_state.r, d, d, self._fill_style);
+        }
     }
     self._arc = null;
 }
@@ -453,7 +471,11 @@ pub fn fillText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f6
         y,
     );
 
-    const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
+    const target = try self._canvas.getOrCreatePixelBuffer(frame);
+    // Text in a pattern is drawn as a coverage mask and then painted.
+    const buffer = if (self._fill_pattern == null) target else try PixelBuffer.init(target.width, target.height, frame.call_arena);
+    const ink = if (self._fill_pattern == null) self._fill_style else color.RGBA.Named.white;
+    defer if (self._fill_pattern) |ref| ref.pattern.fillMask(target, buffer, self._state.global_alpha);
 
     // CoreText can block on emoji / non-Latin runs during CreepJS paintCanvas strokeText.
     const use_native = NativeCanvas.useNativeText(frame) and !textNeedsRasterFallback(text);
@@ -472,15 +494,15 @@ pub fn fillText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f6
     } else null;
 
     if (use_native and constrained_width == null) {
-        NativeCanvas.fillText(buffer, text, x, y, self._font, self._fill_style, frame) catch {
+        NativeCanvas.fillText(buffer, text, x, y, self._font, ink, frame) catch {
             const metrics = measured orelse try TextMetrics.init(text, self._font, &frame.js.execution);
-            try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame, null);
+            try rasterizeText(buffer, text, x, y, metrics, ink, frame, null);
         };
         return;
     }
 
     const metrics = measured orelse try TextMetrics.init(text, self._font, &frame.js.execution);
-    try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame, constrained_width);
+    try rasterizeText(buffer, text, x, y, metrics, ink, frame, constrained_width);
 }
 
 pub fn strokeText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f64, max_width: ?f64, frame: *Frame) !void {
@@ -621,6 +643,10 @@ fn hashBytes(bytes: []const u8, seed: u64) u32 {
     }
     return FingerprintSeed.mixHash(hash, seed);
 }
+pub fn createPattern(_: *const CanvasRenderingContext2D, image: js.Value, repetition: ?[]const u8, frame: *Frame) !?*CanvasPattern {
+    return CanvasPattern.create(image, repetition, &frame.js.execution);
+}
+
 pub fn createLinearGradient(
     _: *CanvasRenderingContext2D,
     x0: f64,
@@ -718,6 +744,7 @@ pub const JsApi = struct {
     pub const fillText = bridge.function(CanvasRenderingContext2D.fillText, .{});
     pub const strokeText = bridge.function(CanvasRenderingContext2D.strokeText, .{});
     pub const measureText = bridge.function(CanvasRenderingContext2D.measureText, .{});
+    pub const createPattern = bridge.function(CanvasRenderingContext2D.createPattern, .{ .dom_exception = true });
     pub const createLinearGradient = bridge.function(CanvasRenderingContext2D.createLinearGradient, .{});
     pub const createRadialGradient = bridge.function(CanvasRenderingContext2D.createRadialGradient, .{ .dom_exception = true });
     pub const createConicGradient = bridge.function(CanvasRenderingContext2D.createConicGradient, .{});

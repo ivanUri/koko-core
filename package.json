@@ -32,7 +32,6 @@
     "architecture:check": "node scripts/architecture.mjs --base HEAD",
     "bindings:check": "node compatibility/bindings/generate.mjs --check",
     "bindings:verify": "node compatibility/bindings/generate.mjs --verify-idl",
-    "bindings:contracts": "node compatibility/bindings/contracts.mjs src/core/webapi/generated_manifest.json",
     "bindings:generate": "node compatibility/bindings/generate.mjs --write",
     "engine:build": "node scripts/build-with-v8.mjs engine-build",
     "engine:smoke": "node scripts/build-with-v8.mjs engine-smoke",

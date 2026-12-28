@@ -78,6 +78,9 @@ pub const EventPhase = enum(u8) {
 
 pub const Type = union(enum) {
     generic,
+    before_unload_event: *@import("BeforeUnloadEvent.zig"),
+    device_motion_event: *@import("DeviceMotionEvent.zig"),
+    device_orientation_event: *@import("DeviceOrientationEvent.zig"),
     error_event: *@import("ErrorEvent.zig"),
     custom_event: *@import("CustomEvent.zig"),
     message_event: *@import("MessageEvent.zig"),
@@ -261,6 +264,9 @@ pub fn as(self: *Event, comptime T: type) *T {
 pub fn is(self: *Event, comptime T: type) ?*T {
     switch (self._type) {
         .generic => return if (T == Event) self else null,
+        .before_unload_event => |e| return if (T == @import("BeforeUnloadEvent.zig")) e else null,
+        .device_motion_event => |e| return if (T == @import("DeviceMotionEvent.zig")) e else null,
+        .device_orientation_event => |e| return if (T == @import("DeviceOrientationEvent.zig")) e else null,
         .error_event => |e| return if (T == @import("ErrorEvent.zig")) e else null,
         .custom_event => |e| return if (T == @import("CustomEvent.zig")) e else null,
         .message_event => |e| return if (T == @import("MessageEvent.zig")) e else null,

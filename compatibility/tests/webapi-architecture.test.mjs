@@ -5,38 +5,20 @@ import test from "node:test";
 
 const architecture = JSON.parse(await readFile("compatibility/inventory/webapi-architecture.json", "utf8"));
 const handwritten = await readFile("src/core/webapi/catalog.zig", "utf8");
-const generated = await readFile("src/core/webapi/generated/page.zig", "utf8");
 const css = await readFile("src/core/webapi/modules/css/CSS.zig", "utf8");
 const registry = await readFile("src/core/bindings/ApiRegistry.zig", "utf8");
 
-test("Web API ownership has one handwritten catalog and one generated projection", async () => {
+test("Web API ownership has one catalog and no placeholder projection", async () => {
   assert.equal(architecture.schemaVersion, 1);
-  assert.deepEqual(architecture.layers.map((layer) => layer.id), [
-    "handwritten-runtime",
-    "generated-runtime",
-    "generated-metadata",
-    "structural-types",
-    "registration",
-  ]);
-  assert.equal(new Set(architecture.layers.map((layer) => layer.catalog)).size, architecture.layers.length);
-
+  assert.deepEqual(architecture.layers.map((layer) => layer.id), ["runtime", "registration"]);
   for (const layer of architecture.layers) await access(layer.catalog);
-  await access(architecture.layers.find((layer) => layer.id === "generated-metadata").manifest);
-  await access(architecture.layers.find((layer) => layer.id === "generated-metadata").structuralReport);
 
-  assert.doesNotMatch(handwritten, /generated_stubs/);
-  assert.doesNotMatch(handwritten, /status: STUB/);
-  assert.match(generated, /status: STUB/);
+  assert.doesNotMatch(handwritten, /\/generated\//);
   assert.match(css, /pub const name = "Css"/);
-  assert.doesNotMatch(generated, /modules\/cssom-1\/generated\/CSS\.zig/);
-  assert.match(registry, /const Handwritten = @import\("\.\.\/webapi\/catalog\.zig"\)/);
-  assert.match(registry, /const GeneratedPage = @import\("\.\.\/webapi\/generated\/page\.zig"\)/);
-  assert.match(registry, /PageJsApis = flattenTypes\(Handwritten\.PageTypes\) \+\+/);
-  assert.doesNotMatch(registry, /modules\/webref/);
-  for (const aggregate of architecture.layers.find((layer) => layer.id === "generated-runtime").aggregates) {
-    await access(aggregate);
-  }
-  await access(architecture.layers.find((layer) => layer.id === "structural-types").graph);
+  assert.match(registry, /const Catalog = @import\("\.\.\/webapi\/catalog\.zig"\)/);
+  assert.match(registry, /PageJsApis = flattenTypes\(Catalog\.PageTypes\)/);
+  assert.doesNotMatch(registry, /webapi\/generated|modules\/webref/);
+  await assert.rejects(access("src/core/webapi/generated"));
 });
 
 test("handwritten catalogs do not duplicate a module import within a context", () => {

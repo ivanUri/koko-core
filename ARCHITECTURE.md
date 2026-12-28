@@ -641,18 +641,11 @@ include this target. Direct source-build equivalents:
 `zig build engine-build -Dengine-only=true` and
 `zig build engine-smoke -Dengine-only=true`.
 
-### P0 Web Engine skeleton and WebRef ownership
+### Web API ownership
 
-The P0 structural surface is now represented by the pinned WebRef descriptor
-in `src/core/webapi/generated_manifest.json`. `catalog.zig` remains the only
-ordered handwritten runtime catalog; generated WebRef stubs are co-located
-under `modules/<spec>/generated/`, with context aggregates under
-`src/core/webapi/generated/`. The descriptor retains
-all definitions and members, including dictionaries, enums, typedefs,
-callbacks, mixins, partial declarations, overload signatures, exposure
-contexts, source locations and dependencies. `status.zig` defines the shared
-implementation vocabulary, while `status_report.json` keeps structural
-completeness separate from functional verification.
+`src/core/webapi/catalog.zig` is the only runtime catalog. Koko does not
+generate placeholder interfaces: an API without a real implementation is not
+exposed, so feature detection reports it as unsupported.
 
 The extraction seam is `src/engine/contracts.zig` and
 `src/engine/v8_adapter_contracts.zig`. They define opaque contracts

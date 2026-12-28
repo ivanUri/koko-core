@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body>
+<script>
+  // Sections run in order; any failure is recorded and fails the page.
+  const failures = [];
+  addEventListener('error', (event) => failures.push(String(event.message)));
+  const testing = {
+    assertOk() { return failures.length === 0 && window.finished === true; },
+    printTimeoutState() { document.body.textContent = failures.join('; '); },
+    expectEqual(expected, actual) {
+      if (expected !== actual) throw new Error('expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
+    },
+    expectError(name, run) {
+      try { run(); } catch (error) { testing.expectEqual(name, error.name); return; }
+      throw new Error('expected ' + name);
+    },
+  };
+</script>
+<script id=ported_events>
+{
+  const motion = new DeviceMotionEvent('devicemotion', { interval: 16 });
+  testing.expectEqual(16, motion.interval);
+  testing.expectEqual(null, motion.acceleration);
+
+  const orientation = new DeviceOrientationEvent('deviceorientation', { alpha: 1.5, absolute: true });
+  testing.expectEqual(1.5, orientation.alpha);
+  testing.expectEqual(null, orientation.beta);
+  testing.expectEqual(true, orientation.absolute);
+  testing.expectEqual(true, orientation instanceof Event);
+
+  testing.expectEqual('function', typeof BeforeUnloadEvent);
+}
+</script>
+
+<script id=ported_values>
+{
+  const region = new VTTRegion();
+  testing.expectEqual(100, region.width);
+  region.scroll = 'up';
+  region.scroll = 'sideways';
+  testing.expectEqual('up', region.scroll);
+  let name = '';
+  try { region.width = 101; } catch (e) { name = e.name; }
+  testing.expectEqual('IndexSizeError', name);
+
+  const space = new VideoColorSpace({ primaries: 'bt709', fullRange: false });
+  testing.expectEqual('bt709', space.primaries);
+  testing.expectEqual(null, space.matrix);
+  testing.expectEqual(false, space.toJSON().fullRange);
+  testing.expectError('TypeError', () => new VideoColorSpace({ matrix: 'nope' }));
+}
+</script>
+
+<script id=custom_states>
+{
+  let internals;
+  class StateElement extends HTMLElement {
+    constructor() { super(); internals = this.attachInternals(); }
+  }
+  customElements.define('state-element', StateElement);
+  document.createElement('state-element');
+
+  const states = internals.states;
+  testing.expectEqual(true, states === internals.states);
+  states.add('a').add('b').add('a');
+  testing.expectEqual(2, states.size);
+  testing.expectEqual('a,b', [...states].join(','));
+  testing.expectEqual(true, states.delete('a'));
+  testing.expectEqual(false, states.has('a'));
+  const seen = [];
+  states.forEach((value) => seen.push(value));
+  testing.expectEqual('b', seen.join(','));
+  states.clear();
+  testing.expectEqual(0, states.size);
+}
+</script>
+
+<script id=no_placeholders>
+{
+  // An interface without an implementation must not be on the global object.
+  testing.expectEqual('undefined', typeof PaymentRequest);
+  testing.expectEqual('undefined', typeof VideoDecoder);
+  testing.expectEqual('function', typeof Accelerometer);
+  window.finished = true;
+}
+</script>

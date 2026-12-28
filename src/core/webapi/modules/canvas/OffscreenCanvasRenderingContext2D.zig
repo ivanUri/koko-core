@@ -19,6 +19,7 @@ const DrawingState = @import("DrawingState.zig");
 const Execution = js.Execution;
 
 const CanvasGradient = @import("CanvasGradient.zig");
+const CanvasPattern = @import("CanvasPattern.zig");
 const ImageData = @import("ImageData.zig");
 const TextMetrics = @import("TextMetrics.zig");
 const LineDash = @import("LineDash.zig");
@@ -32,26 +33,35 @@ const OffscreenCanvasRenderingContext2D = @This();
 /// https://html.spec.whatwg.org/multipage/canvas.html#dom-offscreencanvasrenderingcontext2d-canvas
 _canvas: *OffscreenCanvas,
 /// Fill color.
-/// TODO: Add support for `CanvasGradient` and `CanvasPattern`.
 _fill_style: color.RGBA = color.RGBA.Named.black,
+_fill_pattern: ?CanvasPattern.Ref = null,
 /// Current font (CSS font shorthand). See CanvasRenderingContext2D._font.
 _font: []const u8 = "10px sans-serif",
 _line_dash: []const f64 = &.{},
 _line_dash_offset: f64 = 0.0,
 _state: DrawingState = .{},
 
-pub fn getFillStyle(self: *const OffscreenCanvasRenderingContext2D, exec: *const Execution) ![]const u8 {
+pub fn getFillStyle(self: *const OffscreenCanvasRenderingContext2D, exec: *const Execution) !CanvasPattern.Style {
+    if (self._fill_pattern) |ref| return .{ .pattern = ref.pattern };
     var w = std.Io.Writer.Allocating.init(exec.call_arena);
     try self._fill_style.format(&w.writer);
-    return w.written();
+    return .{ .color = w.written() };
 }
 
 pub fn setFillStyle(
     self: *OffscreenCanvasRenderingContext2D,
-    value: []const u8,
+    value: js.Value,
 ) !void {
-    // Prefer the same fill_style if fails.
-    self._fill_style = color.RGBA.parse(value) catch self._fill_style;
+    if (value.isString() != null) {
+        // An unparseable colour leaves the style unchanged.
+        self._fill_style = color.RGBA.parse(try value.toStringSlice()) catch return;
+        CanvasPattern.clear(&self._fill_pattern);
+        return;
+    }
+    if (try CanvasPattern.assign(&self._fill_pattern, value)) return;
+    const gradient = value.toZig(*CanvasGradient) catch return;
+    if (gradient.firstColor()) |c| self._fill_style = c;
+    CanvasPattern.clear(&self._fill_pattern);
 }
 
 pub fn getFont(self: *const OffscreenCanvasRenderingContext2D) []const u8 {
@@ -175,6 +185,10 @@ pub fn measureText(self: *OffscreenCanvasRenderingContext2D, text: []const u8, e
     return TextMetrics.init(text, self._font, exec);
 }
 
+pub fn createPattern(_: *const OffscreenCanvasRenderingContext2D, image: js.Value, repetition: ?[]const u8, exec: *const Execution) !?*CanvasPattern {
+    return CanvasPattern.create(image, repetition, exec);
+}
+
 pub fn createLinearGradient(
     _: *OffscreenCanvasRenderingContext2D,
     x0: f64,
@@ -272,6 +286,7 @@ pub const JsApi = struct {
     pub const fillText = bridge.function(OffscreenCanvasRenderingContext2D.fillText, .{ .noop = true });
     pub const strokeText = bridge.function(OffscreenCanvasRenderingContext2D.strokeText, .{ .noop = true });
     pub const measureText = bridge.function(OffscreenCanvasRenderingContext2D.measureText, .{});
+    pub const createPattern = bridge.function(OffscreenCanvasRenderingContext2D.createPattern, .{ .dom_exception = true });
     pub const createLinearGradient = bridge.function(OffscreenCanvasRenderingContext2D.createLinearGradient, .{});
     pub const createRadialGradient = bridge.function(OffscreenCanvasRenderingContext2D.createRadialGradient, .{ .dom_exception = true });
     pub const createConicGradient = bridge.function(OffscreenCanvasRenderingContext2D.createConicGradient, .{});

@@ -1,5 +1,5 @@
 //! ElementInternals for autonomous custom elements: the shadow root, form
-//! association, submission value and custom validity. Custom states, the ARIA
+//! association, submission value, custom validity and custom states. The ARIA
 //! mixin and the form-associated lifecycle callbacks are not implemented.
 //! Approximations: reportValidity() is checkValidity() (headless, no UI to draw),
 //! and the `state` argument of setFormValue() is not retained because there is
@@ -19,6 +19,7 @@ const ValidityState = @import("html/ValidityState.zig");
 const Label = @import("html/Label.zig");
 
 const ElementInternals = @This();
+const CustomStateSet = @import("CustomStateSet.zig");
 
 pub const Flags = struct {
     valueMissing: bool = false,
@@ -46,6 +47,7 @@ _value: ?[]const u8 = null,
 _flags: Flags = .{},
 _message: []const u8 = "",
 _validity: ?*ValidityState = null,
+_states: ?*CustomStateSet = null,
 /// ARIA defaults set by the element. No accessibility tree consumes them yet.
 _aria: std.StringHashMapUnmanaged([]const u8) = .empty,
 
@@ -78,6 +80,13 @@ fn formAssociated(self: *const ElementInternals) !void {
     const custom = self._element.is(Custom) orelse return error.NotSupported;
     const definition = custom._definition orelse return error.NotSupported;
     if (!definition.form_associated) return error.NotSupported;
+}
+
+pub fn getStates(self: *ElementInternals, frame: *Frame) !*CustomStateSet {
+    if (self._states) |states| return states;
+    const states = try frame._factory.create(CustomStateSet{});
+    self._states = states;
+    return states;
 }
 
 pub fn getShadowRoot(self: *const ElementInternals, frame: *Frame) ?*ShadowRoot {
@@ -165,6 +174,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
+    pub const states = bridge.accessor(ElementInternals.getStates, null, .{});
     pub const shadowRoot = bridge.accessor(ElementInternals.getShadowRoot, null, .{});
     pub const form = bridge.accessor(ElementInternals.getForm, null, .{ .dom_exception = true });
     pub const labels = bridge.accessor(ElementInternals.getLabels, null, .{ .dom_exception = true });

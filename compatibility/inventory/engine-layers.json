@@ -112,11 +112,7 @@
       "layer": "modules",
       "family": "webidl-generated",
       "selectors": [
-        "src/core/webapi/modules/webidl/KokoIdlSmoke.zig",
-        "src/core/webapi/modules/*/generated/",
-        "src/core/webapi/generated/",
-        "src/core/webapi/generated_types.zig",
-        "src/core/webapi/types/"
+        "src/core/webapi/modules/webidl/KokoIdlSmoke.zig"
       ]
     },
     {

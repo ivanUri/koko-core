@@ -32,6 +32,8 @@ const Mode = enum {
     links,
     anchors,
     form,
+    table_rows,
+    table_cells,
     empty,
 };
 
@@ -49,6 +51,8 @@ _data: union(Mode) {
     links: NodeLive(.links),
     anchors: NodeLive(.anchors),
     form: NodeLive(.form),
+    table_rows: NodeLive(.table_rows),
+    table_cells: NodeLive(.table_cells),
     empty: void,
 },
 
@@ -135,6 +139,8 @@ pub fn iterator(self: *HTMLCollection, exec: *const Execution) !*Iterator {
             .links => |*impl| .{ .links = impl._tw.clone() },
             .anchors => |*impl| .{ .anchors = impl._tw.clone() },
             .form => |*impl| .{ .form = impl._tw.clone() },
+            .table_rows => |*impl| .{ .table_rows = impl._tw.clone() },
+            .table_cells => |*impl| .{ .table_cells = impl._tw.clone() },
             .empty => .empty,
         },
     }, exec);
@@ -155,6 +161,8 @@ pub const Iterator = GenericIterator(struct {
         links: TreeWalker.FullExcludeSelf,
         anchors: TreeWalker.FullExcludeSelf,
         form: TreeWalker.FullExcludeSelf,
+        table_rows: @import("../element/html/Table.zig").RowWalker,
+        table_cells: TreeWalker.Children,
         empty: void,
     },
 
@@ -171,6 +179,8 @@ pub const Iterator = GenericIterator(struct {
             .links => |*impl| impl.nextTw(&self.tw.links),
             .anchors => |*impl| impl.nextTw(&self.tw.anchors),
             .form => |*impl| impl.nextTw(&self.tw.form),
+            .table_rows => |*impl| impl.nextTw(&self.tw.table_rows),
+            .table_cells => |*impl| impl.nextTw(&self.tw.table_cells),
             .empty => return null,
         };
     }

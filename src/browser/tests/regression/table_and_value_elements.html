@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending">
+<table id="t">
+  <caption>c</caption>
+  <tfoot><tr id="f"><td>f</td></tr></tfoot>
+  <tbody><tr id="b"><td>1</td><th>2</th></tr></tbody>
+  <thead><tr id="h"><th>h</th></tr></thead>
+</table>
+<form id="form"><output id="o">start</output></form>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const results = {};
+  const table = document.getElementById("t");
+  const ids = list => [...list].map(node => node.id).join();
+
+  const rows = table.rows;
+  results.order = ids(rows) === "h,b,f";
+  results.sameObject = table.rows === rows;
+  results.sections = table.tHead.tagName === "THEAD" && table.tBodies.length === 1 &&
+    table.caption.textContent === "c";
+  const body = table.tBodies[0];
+  results.cells = body.rows[0].cells.length === 2;
+  results.indexes = document.getElementById("b").rowIndex === 1 &&
+    document.getElementById("b").sectionRowIndex === 0;
+
+  const added = table.insertRow(2);
+  added.insertCell().textContent = "x";
+  results.insert = rows.length === 4 && added.rowIndex === 2 && added.parentNode === body &&
+    added.cells[0].tagName === "TD";
+  table.deleteRow(-1);
+  results.delete = rows.length === 3 && table.tFoot.rows.length === 0;
+  try { table.insertRow(10); results.range = false; }
+  catch (error) { results.range = error.name === "IndexSizeError"; }
+
+  const empty = document.createElement("table");
+  empty.insertRow();
+  results.impliedBody = empty.tBodies.length === 1 && empty.rows.length === 1;
+
+  const progress = document.createElement("progress");
+  results.indeterminate = progress.position === -1 && progress.value === 0 && progress.max === 1;
+  progress.max = 10;
+  progress.value = 25;
+  results.progress = progress.value === 10 && progress.position === 1 &&
+    progress.getAttribute("value") === "25";
+
+  const meter = document.createElement("meter");
+  meter.setAttribute("min", "2");
+  meter.setAttribute("max", "8");
+  results.meter = meter.value === 2 && meter.optimum === 5 && meter.low === 2 && meter.high === 8;
+
+  const output = document.getElementById("o");
+  results.outputDefault = output.value === "start" && output.type === "output" &&
+    output.form === document.getElementById("form");
+  output.value = "changed";
+  results.output = output.textContent === "changed" && output.defaultValue === "start";
+
+  const ok = Object.values(results).every(Boolean);
+  document.body.id = ok ? "pass" : "fail";
+  if (!ok) document.body.textContent = JSON.stringify(results);
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

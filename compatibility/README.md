@@ -47,65 +47,14 @@ node compatibility/cli.mjs binding-cases \
 node compatibility/cli.mjs baseline \
   --input compatibility/upstream/webref --format webref-curated \
   --output compatibility/reports/webref-curated-window
-
-# Generate runtime-visible Zig WebIDL stubs for definitions not yet owned by a
-# handwritten binding. Unimplemented members use deterministic WebIDL-shaped
-# fallback values (Promise, numeric, string, boolean or undefined); generated
-# files are marked STUB, grouped by their WebRef source IDL, and appended after
-# handwritten APIs. This covers the runtime interface-like surface, not every
-# WebRef dictionary/enum/typedef definition.
-node compatibility/cli.mjs zig-stubs \
-  --inventory /tmp/koko-webref.json \
-  --actual /tmp/koko-api.json \
-  --output src/core/webapi/modules \
-  --aggregate-dir src/core/webapi/generated
 ```
-
-Generate typed Zig declarations for every WebIDL definition kind and member,
-including dictionaries, enums, typedefs, callbacks, mixins and includes:
-
-```sh
-node compatibility/cli.mjs structural-bindings \
-  --inventory /tmp/koko-webref.json \
-  --root . \
-  --output src/core/webapi/types \
-  --report src/core/webapi/structural_report.json
-```
-
-The complete WebRef declaration model is generated separately from the
-runtime registration projection. This keeps dictionaries, enums, typedefs,
-callbacks and mixins available for conversion and semantic binding without
-installing them as Window globals:
-
-```sh
-node compatibility/cli.mjs webref-descriptors \
-  --inventory /tmp/koko-webref.json \
-  --actual /tmp/koko-api.json \
-  --manifest src/core/webapi/generated_manifest.json \
-  --zig src/core/webapi/generated_types.zig
-
-node compatibility/cli.mjs status \
-  --manifest src/core/webapi/generated_manifest.json \
-  --actual /tmp/koko-api.json \
-  --output src/core/webapi/status_report.json
-```
-
-The descriptor contains every WebRef definition and member, including a
-member-level implementation status, owner, dependency list and missing-work
-list. `generated_stubs`
-contains only applicable runtime interface-like definitions; the descriptor is
-the source for future WebIDL conversion and semantic binding tiers.
 
 ## Web API ownership
 
-Runtime ownership is one physical module tree with two explicit ownership
-markers. `src/core/webapi/catalog.zig` owns the ordered handwritten
-registration groups; `src/core/webapi/modules/<spec>/generated/` owns the
-co-located WebRef runtime stubs and `src/core/webapi/generated/` owns their
-context aggregates; `src/core/bindings/ApiRegistry.zig` only composes them and
-preserves class-ID order. The complete contract is documented in
-[`src/core/webapi/README.md`](../src/core/webapi/README.md) and checked by
-`compatibility/tests/webapi-architecture.test.mjs`.
+`src/core/webapi/catalog.zig` owns the ordered registration groups and
+`src/core/bindings/ApiRegistry.zig` only composes them. The contract is
+documented in [`src/core/webapi/README.md`](../src/core/webapi/README.md) and
+checked by `compatibility/tests/webapi-architecture.test.mjs`.
 
 The fixture is only a parser regression input; it is not a compatibility
 baseline. Run `node compatibility/cli.mjs update-upstream` to fetch the pinned

@@ -30,7 +30,7 @@ _pixels: ?[]const u8 = null,
 _closed: bool = false,
 
 /// What a source contributes: its size and, when known, its pixels.
-const Source = struct {
+pub const Source = struct {
     width: u32,
     height: u32,
     pixels: ?[]const u8 = null,
@@ -106,7 +106,7 @@ fn parseOptions(value: ?js.Value) !Options {
 }
 
 /// Null means the source is in a state that cannot produce a bitmap.
-fn readSource(source: js.Value, local: *const js.Local) !?Source {
+pub fn readSource(source: js.Value, local: *const js.Local) !?Source {
     if (!source.isObject()) return error.TypeError;
 
     if (source.toZig(*ImageBitmap)) |bitmap| {
