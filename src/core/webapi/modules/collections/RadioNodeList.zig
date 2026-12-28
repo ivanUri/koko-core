@@ -64,7 +64,7 @@ pub fn getValue(self: *RadioNodeList) ![]const u8 {
         if (!input.getChecked()) {
             continue;
         }
-        return element.getAttributeSafe(comptime .wrap("value")) orelse "on";
+        return input.getValue();
     }
     return "";
 }
@@ -77,14 +77,7 @@ pub fn setValue(self: *RadioNodeList, value: []const u8, frame: *Frame) !void {
             continue;
         }
 
-        const input_value = element.getAttributeSafe(comptime .wrap("value"));
-        const matches_value = blk: {
-            if (std.mem.eql(u8, value, "on")) {
-                break :blk input_value == null or (input_value != null and std.mem.eql(u8, input_value.?, "on"));
-            } else {
-                break :blk input_value != null and std.mem.eql(u8, input_value.?, value);
-            }
-        };
+        const matches_value = std.mem.eql(u8, input.getValue(), value);
 
         if (matches_value) {
             try input.setChecked(true, frame);

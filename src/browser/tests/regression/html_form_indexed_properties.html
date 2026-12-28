@@ -18,6 +18,32 @@ try {
   check(form.first === first && form.second === second, "form named lookup");
   check(form.elements[0] === first && form.elements.second === second, "collection lookup");
 
+  const choiceA = document.createElement("input");
+  choiceA.type = "radio";
+  choiceA.name = "choice";
+  choiceA.value = "a";
+  const choiceB = document.createElement("input");
+  choiceB.type = "radio";
+  choiceB.name = "choice";
+  choiceB.value = "b";
+  choiceB.checked = true;
+  form.append(choiceA, choiceB);
+  const choices = form.elements.choice;
+  check(choices instanceof RadioNodeList, "radio named lookup type");
+  const namedChoices = form.elements.namedItem("choice");
+  check(namedChoices instanceof RadioNodeList && namedChoices.length === 2, "radio namedItem lookup");
+  check(choices.length === 2 && choices[0] === choiceA && choices.item(1) === choiceB, "radio indexed lookup");
+  check(choices.value === "b", "radio value getter");
+  choices.value = "a";
+  check(choiceA.checked && !choiceB.checked && choices.value === "a", "radio value setter");
+
+  const choiceC = document.createElement("input");
+  choiceC.type = "radio";
+  choiceC.name = "choice";
+  choiceC.value = "c";
+  form.append(choiceC);
+  check(choices.length === 3 && choices[2] === choiceC, "radio live collection");
+
   const select = document.createElement("select");
   const a = document.createElement("option");
   const b = document.createElement("option");
