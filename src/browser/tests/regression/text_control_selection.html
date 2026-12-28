@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  attempts: 0,
+  assertOk() {
+    if (document.body.id === "pass") return true;
+    if (++this.attempts > 80) throw new Error(document.body.textContent);
+    return false;
+  },
+  printTimeoutState() {},
+};
+
+try {
+  const input = document.createElement("input");
+  input.value = "abcdef";
+  input.setSelectionRange(1, 4);
+  input.setRangeText("XYZW", 1, 4, "preserve");
+  const preserve = input.value === "aXYZWef" && input.selectionStart === 1 && input.selectionEnd === 5;
+
+  const textarea = document.createElement("textarea");
+  textarea.textContent = "hello";
+  textarea.setSelectionRange(1, 4);
+  textarea.setRangeText("X", 1, 4, "select");
+
+  input.selectionStart = 100;
+  const clampedToEnd = input.selectionStart === 7 && input.selectionEnd === 7;
+  input.selectionEnd = 2;
+  const setterKeepsOrderedRange = input.selectionStart === 2 && input.selectionEnd === 2;
+
+  let reversedRangeThrows = false;
+  try {
+    input.setRangeText("x", 5, 2);
+  } catch (error) {
+    reversedRangeThrows = error.name === "IndexSizeError";
+  }
+
+  const result = {
+    preserve,
+    textarea: textarea.value === "hXo" && textarea.selectionStart === 1 && textarea.selectionEnd === 2,
+    clampedToEnd,
+    setterKeepsOrderedRange,
+    reversedRangeThrows,
+  };
+  document.body.textContent = JSON.stringify(result);
+  if (Object.values(result).every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>

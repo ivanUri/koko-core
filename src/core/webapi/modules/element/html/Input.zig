@@ -25,6 +25,7 @@ const Selection = @import("../../selection-api/Selection.zig");
 const Event = @import("../../event/Event.zig");
 const InputEvent = @import("../../event/InputEvent.zig");
 const ValidityState = @import("ValidityState.zig");
+const TextControlSelection = @import("TextControlSelection.zig");
 
 const String = @import("../../../../../support/string.zig").String;
 
@@ -1246,7 +1247,9 @@ pub fn getSelectionStart(self: *const Input) !?u32 {
 
 pub fn setSelectionStart(self: *Input, value: u32, frame: *Frame) !void {
     if (!self.selectionAvailable()) return error.InvalidStateError;
-    self._selection_start = value;
+    const range = TextControlSelection.setStart(self.getValue().len, self._selection_end, value);
+    self._selection_start = range.start;
+    self._selection_end = range.end;
     try self.dispatchSelectionChangeEvent(frame);
 }
 
@@ -1257,7 +1260,9 @@ pub fn getSelectionEnd(self: *const Input) !?u32 {
 
 pub fn setSelectionEnd(self: *Input, value: u32, frame: *Frame) !void {
     if (!self.selectionAvailable()) return error.InvalidStateError;
-    self._selection_end = value;
+    const range = TextControlSelection.setEnd(self.getValue().len, self._selection_start, value);
+    self._selection_start = range.start;
+    self._selection_end = range.end;
     try self.dispatchSelectionChangeEvent(frame);
 }
 
@@ -1276,25 +1281,11 @@ pub fn setSelectionRange(
         } else break :blk .none;
     };
 
-    const value = self._value orelse {
-        self._selection_start = 0;
-        self._selection_end = 0;
-        self._selection_direction = .none;
-        return;
-    };
-
-    const len_u32: u32 = @intCast(value.len);
-    var start: u32 = if (selection_start > len_u32) len_u32 else selection_start;
-    const end: u32 = if (selection_end > len_u32) len_u32 else selection_end;
-
-    // If end is less than start, both are equal to end.
-    if (end < start) {
-        start = end;
-    }
+    const range = TextControlSelection.clampRange(self.getValue().len, selection_start, selection_end);
 
     self._selection_direction = direction;
-    self._selection_start = start;
-    self._selection_end = end;
+    self._selection_start = range.start;
+    self._selection_end = range.end;
 
     try self.dispatchSelectionChangeEvent(frame);
 }
@@ -1309,29 +1300,14 @@ pub fn setRangeText(
 ) !void {
     if (!self.selectionAvailable()) return error.InvalidStateError;
     const current = self.getValue();
-    const len: u32 = @intCast(current.len);
-    const start = @min(start_ orelse self._selection_start, len);
-    var end = @min(end_ orelse self._selection_end, len);
-    if (end < start) end = start;
-    const updated = try std.mem.concat(frame.arena, u8, &.{ current[0..start], replacement, current[end..] });
+    const current_selection = TextControlSelection.clampRange(current.len, self._selection_start, self._selection_end);
+    const replaced = try TextControlSelection.replacementRange(current.len, current_selection.start, current_selection.end, start_, end_);
+    const updated = try std.mem.concat(frame.arena, u8, &.{ current[0..replaced.start], replacement, current[replaced.end..] });
     self._value = updated;
 
-    const mode = selection_mode orelse "preserve";
-    const new_end: u32 = start + @as(u32, @intCast(replacement.len));
-    if (std.mem.eql(u8, mode, "select")) {
-        self._selection_start = start;
-        self._selection_end = new_end;
-    } else if (std.mem.eql(u8, mode, "start")) {
-        self._selection_start = start;
-        self._selection_end = start;
-    } else if (std.mem.eql(u8, mode, "end")) {
-        self._selection_start = new_end;
-        self._selection_end = new_end;
-    } else {
-        const delta: i64 = @as(i64, @intCast(replacement.len)) - @as(i64, @intCast(end - start));
-        self._selection_start = @intCast(@max(@as(i64, 0), @as(i64, @intCast(self._selection_start)) + delta));
-        self._selection_end = @intCast(@max(@as(i64, 0), @as(i64, @intCast(self._selection_end)) + delta));
-    }
+    const range = TextControlSelection.afterReplacement(current_selection, replaced, replacement.len, try TextControlSelection.parseSelectionMode(selection_mode));
+    self._selection_start = range.start;
+    self._selection_end = range.end;
     try self.dispatchSelectionChangeEvent(frame);
     try self.dispatchInputEvent(replacement, "insertReplacementText", frame);
 }
@@ -1992,6 +1968,10 @@ test "WebApi: HTML.Input step mismatch validation" {
 
 test "WebApi: HTML.Input valueAsDate" {
     try testing.htmlRunner("regression/input_value_as_date.html", .{});
+}
+
+test "WebApi: HTML text control selection" {
+    try testing.htmlRunner("regression/text_control_selection.html", .{});
 }
 
 test "isValidFloatingPoint" {
