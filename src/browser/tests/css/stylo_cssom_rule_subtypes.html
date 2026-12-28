@@ -42,6 +42,7 @@
     assert(supportsRule.type === ruleType("SUPPORTS_RULE", 12), "CSSSupportsRule.type mismatch");
     assert(typeof supportsRule.conditionText === "string" && supportsRule.conditionText.length > 0,
       "CSSSupportsRule.conditionText is unavailable");
+    assert(supportsRule.matches === true, "CSSSupportsRule.matches did not evaluate a supported condition");
     assert(supportsRule.cssRules && supportsRule.cssRules.length === 1,
       "CSSSupportsRule.cssRules is not a live one-rule list");
     assert(supportsRule.cssRules[0].parentRule === supportsRule,
@@ -50,6 +51,15 @@
       "nested support rule did not retain parentStyleSheet");
     assert(/@supports\s+\(display:\s*grid\)/.test(supportsRule.cssText),
       "CSSSupportsRule.cssText lost its condition");
+
+    const unsupportedSheet = new CSSStyleSheet();
+    unsupportedSheet.replaceSync(`
+      @supports (unknown-koko-property: impossible) {
+        #fixture-target { color: rgb(9, 8, 7); }
+      }
+    `);
+    assert(unsupportedSheet.cssRules[0].matches === false,
+      "CSSSupportsRule.matches accepted an unsupported condition");
 
     const nestedBefore = supportsRule.cssRules.length;
     supportsRule.insertRule("#fixture-target { background: rgb(4, 5, 6); }", nestedBefore);

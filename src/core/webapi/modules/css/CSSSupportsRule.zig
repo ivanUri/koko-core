@@ -4,6 +4,7 @@ const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const CSSRule = @import("CSSRule.zig");
 const CSSConditionRule = @import("CSSConditionRule.zig");
+const testing = @import("../../../../testing/testing.zig");
 
 const CSSSupportsRule = @This();
 
@@ -39,6 +40,10 @@ pub fn getCssText(self: *CSSSupportsRule, frame: *Frame) ![]const u8 {
     return output.written();
 }
 
+pub fn getMatches(self: *const CSSSupportsRule) bool {
+    return @import("../../../browser/style_engine/CssValidation.zig").supports(self._proto._condition_text, null);
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(CSSSupportsRule);
 
@@ -49,4 +54,9 @@ pub const JsApi = struct {
     };
 
     pub const cssText = bridge.accessor(CSSSupportsRule.getCssText, null, .{});
+    pub const matches = bridge.accessor(CSSSupportsRule.getMatches, null, .{});
 };
+
+test "WebApi: CSSSupportsRule matches" {
+    try testing.htmlRunner("regression/css_supports_rule_matches.html", .{});
+}

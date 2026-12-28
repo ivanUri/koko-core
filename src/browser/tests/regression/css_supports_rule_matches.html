@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const supported = new CSSStyleSheet();
+  supported.replaceSync("@supports (display: grid) {}");
+  check(supported.cssRules[0] instanceof CSSSupportsRule, "supports rule type");
+  check(supported.cssRules[0].matches === true, "supported condition match");
+
+  const unsupported = new CSSStyleSheet();
+  unsupported.replaceSync("@supports (unknown-koko-property: impossible) {}");
+  check(unsupported.cssRules[0].matches === false, "unsupported condition match");
+
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>
