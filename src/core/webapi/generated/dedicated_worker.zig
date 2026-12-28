@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 249 generated definitions for dedicated_worker; WebRef inventory has 2876 total definitions.
+// Scope: 243 generated definitions for dedicated_worker; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
 const Alarms = @import("../modules/webextensions/generated/Alarms.zig");
@@ -53,7 +53,6 @@ const CSSTransformValue = @import("../modules/css-typed-om-1/generated/CSSTransf
 const CSSTranslate = @import("../modules/css-typed-om-1/generated/CSSTranslate.zig");
 const CSSUnparsedValue = @import("../modules/css-typed-om-1/generated/CSSUnparsedValue.zig");
 const CSSVariableReferenceValue = @import("../modules/css-typed-om-1/generated/CSSVariableReferenceValue.zig");
-const DOMQuad = @import("../modules/geometry-1/generated/DOMQuad.zig");
 const EncodedAudioChunk = @import("../modules/webcodecs/generated/EncodedAudioChunk.zig");
 const EncodedVideoChunk = @import("../modules/webcodecs/generated/EncodedVideoChunk.zig");
 const EXT_blend_minmax = @import("../modules/ext_blend_minmax/generated/EXT_blend_minmax.zig");
@@ -75,10 +74,6 @@ const EXT_texture_compression_rgtc = @import("../modules/ext_texture_compression
 const EXT_texture_mirror_clamp_to_edge = @import("../modules/ext_texture_mirror_clamp_to_edge/generated/EXT_texture_mirror_clamp_to_edge.zig");
 const EXT_texture_norm16 = @import("../modules/ext_texture_norm16/generated/EXT_texture_norm16.zig");
 const FaceDetector = @import("../modules/shape-detection-api/generated/FaceDetector.zig");
-const FileSystemDirectoryHandle = @import("../modules/fs/generated/FileSystemDirectoryHandle.zig");
-const FileSystemFileHandle = @import("../modules/fs/generated/FileSystemFileHandle.zig");
-const FileSystemHandle = @import("../modules/fs/generated/FileSystemHandle.zig");
-const FileSystemWritableFileStream = @import("../modules/fs/generated/FileSystemWritableFileStream.zig");
 const FontFaceFeatures = @import("../modules/css-font-loading-3/generated/FontFaceFeatures.zig");
 const FontFacePalette = @import("../modules/css-font-loading-3/generated/FontFacePalette.zig");
 const FontFacePalettes = @import("../modules/css-font-loading-3/generated/FontFacePalettes.zig");
@@ -125,7 +120,6 @@ const ImageDecoder = @import("../modules/webcodecs/generated/ImageDecoder.zig");
 const ImageTrack = @import("../modules/webcodecs/generated/ImageTrack.zig");
 const ImageTrackList = @import("../modules/webcodecs/generated/ImageTrackList.zig");
 const KHR_parallel_shader_compile = @import("../modules/khr_parallel_shader_compile/generated/KHR_parallel_shader_compile.zig");
-const Lock = @import("../modules/web-locks/generated/Lock.zig");
 const ManagedMediaSource = @import("../modules/media-source-2/generated/ManagedMediaSource.zig");
 const ManagedSourceBuffer = @import("../modules/media-source-2/generated/ManagedSourceBuffer.zig");
 const MediaSourceHandle = @import("../modules/media-source-2/generated/MediaSourceHandle.zig");
@@ -305,7 +299,6 @@ pub fn registerTypes() []const type {
         CSSTranslate,
         CSSUnparsedValue,
         CSSVariableReferenceValue,
-        DOMQuad,
         EncodedAudioChunk,
         EncodedVideoChunk,
         EXT_blend_minmax,
@@ -327,10 +320,6 @@ pub fn registerTypes() []const type {
         EXT_texture_mirror_clamp_to_edge,
         EXT_texture_norm16,
         FaceDetector,
-        FileSystemDirectoryHandle,
-        FileSystemFileHandle,
-        FileSystemHandle,
-        FileSystemWritableFileStream,
         FontFaceFeatures,
         FontFacePalette,
         FontFacePalettes,
@@ -377,7 +366,6 @@ pub fn registerTypes() []const type {
         ImageTrack,
         ImageTrackList,
         KHR_parallel_shader_compile,
-        Lock,
         ManagedMediaSource,
         ManagedSourceBuffer,
         MediaSourceHandle,

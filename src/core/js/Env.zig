@@ -848,6 +848,8 @@ pub fn destroyContext(self: *Env, context: *Context) void {
     // Realm-owned registries must be detached while the Context identity is
     // still valid and before Context.deinit resets its V8 global.
     context.page.unregisterBroadcastChannelsForContext(context);
+    context.page.web_locks.releaseContext(context);
+    context.page.file_writables.releaseContext(context);
 
     context.deinit();
 }

@@ -35,6 +35,8 @@ const h5e = @import("../parser/html5ever.zig");
 const URL = @import("URL.zig");
 const ContentSecurityPolicy = @import("ContentSecurityPolicy.zig");
 const ReferrerPolicy = @import("ReferrerPolicy.zig");
+const datetime = @import("../../support/datetime.zig");
+const SvgCache = @import("../webapi/modules/svg/cache.zig");
 const Blob = @import("../webapi/modules/fileapi/Blob.zig");
 const Node = @import("../webapi/modules/dom/Node.zig");
 const DOMNodeIterator = @import("../webapi/modules/dom/DOMNodeIterator.zig");
@@ -491,6 +493,8 @@ _element_sandbox_lists: Element.SandboxListLookup = .empty,
 _element_html_for_lists: Element.HtmlForListLookup = .empty,
 _element_sizes_lists: Element.SizesListLookup = .empty,
 _element_shadow_roots: Element.ShadowRootLookup = .empty,
+/// SVG DOM objects, stable per element and attribute.
+_svg_values: SvgCache.Lookup = .empty,
 _node_owner_documents: Node.OwnerDocumentLookup = .empty,
 _element_assigned_slots: Element.AssignedSlotLookup = .empty,
 _manual_slot_assignments: std.AutoHashMapUnmanaged(*Element.Html.Slot, []const *Node) = .{},
@@ -734,6 +738,8 @@ referrer_policy: ReferrerPolicy.Policy = .@"strict-origin-when-cross-origin",
 
 // Document charset (canonical name from encoding_rs, static lifetime)
 charset: []const u8 = "UTF-8",
+/// The response's Last-Modified, for `document.lastModified`.
+last_modified: ?datetime.DateTime = null,
 
 // Arbitrary buffer. Need to temporarily lowercase a value? Use this. No lifetime
 // guarantee - it's valid until someone else uses it.
@@ -762,6 +768,7 @@ workers: std.ArrayList(*Worker) = .empty,
 
 // Press-half state for split CDP mouse press/release sequences.
 _input_press_hit: ?InputHit = null,
+_pointer_capture: @import("../webapi/modules/event/pointer_capture.zig").State = .{},
 _last_pointer_x: f64 = 120,
 _last_pointer_y: f64 = 120,
 _automation_scrubbed: bool = false,
@@ -5177,12 +5184,15 @@ fn frameHeaderDoneCallback(response: HttpClient.Response) !bool {
 
     self.content_security_policy = null;
     self.referrer_policy = .@"strict-origin-when-cross-origin";
+    self.last_modified = null;
     var hdr_it = response.headerIterator();
     while (hdr_it.next()) |hdr| {
         if (std.ascii.eqlIgnoreCase(hdr.name, "content-security-policy")) {
             self.content_security_policy = ContentSecurityPolicy.Policy.parse(self.arena, hdr.value) catch null;
         } else if (std.ascii.eqlIgnoreCase(hdr.name, "referrer-policy")) {
             self.referrer_policy = ReferrerPolicy.Policy.parse(hdr.value);
+        } else if (std.ascii.eqlIgnoreCase(hdr.name, "last-modified")) {
+            self.last_modified = datetime.DateTime.parseRFC822(hdr.value) catch null;
         }
     }
 
@@ -7652,21 +7662,7 @@ pub fn createElementNS(self: *Frame, namespace: Element.Namespace, name: []const
 
             return self.createHtmlElementT(Element.Html.Unknown, namespace, attribute_iterator, .{ ._proto = undefined, ._tag_name = tag_name });
         },
-        .svg => {
-            const tag_name = try String.init(self.arena, name, .{});
-            if (std.ascii.eqlIgnoreCase(name, "svg")) {
-                return self.createSvgElementT(Element.Svg, name, attribute_iterator, .{
-                    ._proto = undefined,
-                    ._type = .svg,
-                    ._tag_name = tag_name,
-                });
-            }
-
-            // Other SVG elements (rect, circle, text, g, etc.)
-            const lower = std.ascii.lowerString(&self.buf, name);
-            const tag = std.meta.stringToEnum(Element.Tag, lower) orelse .unknown;
-            return self.createSvgElementT(Element.Svg.Generic, name, attribute_iterator, .{ ._proto = undefined, ._tag = tag });
-        },
+        .svg => return self.createSvgElement(name, attribute_iterator),
         else => {
             const tag_name = try String.init(self.arena, name, .{});
             return self.createHtmlElementT(Element.Html.Unknown, namespace, attribute_iterator, .{ ._proto = undefined, ._tag_name = tag_name });
@@ -7701,9 +7697,20 @@ fn createHtmlMediaElementT(self: *Frame, comptime E: type, namespace: Element.Na
     return element.asNode();
 }
 
-fn createSvgElementT(self: *Frame, comptime E: type, tag_name: []const u8, attribute_iterator: anytype, svg_element: E) !*Node {
-    const svg_element_ptr = try self._factory.svgElement(tag_name, svg_element);
-    var element = svg_element_ptr.asElement();
+fn createSvgElement(self: *Frame, name: []const u8, attribute_iterator: anytype) !*Node {
+    const lower = std.ascii.lowerString(&self.buf, name);
+    const tag = std.meta.stringToEnum(Element.Tag, lower) orelse .unknown;
+    inline for (Element.Svg.tags) |entry| {
+        if (std.mem.eql(u8, name, entry[0])) {
+            return self.createSvgElementT(entry[1], name, tag, attribute_iterator);
+        }
+    }
+    return self.createSvgElementT(Element.Svg, name, tag, attribute_iterator);
+}
+
+fn createSvgElementT(self: *Frame, comptime E: type, tag_name: []const u8, tag: Element.Tag, attribute_iterator: anytype) !*Node {
+    const leaf = try self._factory.svgElement(tag_name, tag, E);
+    const element = @import("../webapi/modules/element/svg/reflect.zig").elementOf(leaf);
     element._namespace = .svg;
     try self.populateElementAttributes(element, attribute_iterator);
     return element.asNode();

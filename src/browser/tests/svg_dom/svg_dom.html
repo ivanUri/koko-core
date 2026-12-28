@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><body>
+<svg id="root" width="200" height="100" viewBox="0 0 20 10">
+  <rect id="rect" x="1" y="2" width="30" height="40" class="a"></rect>
+  <path id="path" d="M0 0 h10 v10 h-10 z"></path>
+  <polyline id="line" points="0,0 3,4"></polyline>
+  <g id="group" transform="translate(5 6)"><circle id="circle" cx="0" cy="0" r="2"></circle></g>
+  <text id="text" x="1 2 3">abc</text>
+  <linearGradient id="gradient"><stop id="stop" offset="50%"></stop></linearGradient>
+  <filter><feGaussianBlur id="blur" stdDeviation="2 3"></feGaussianBlur></filter>
+  <madeup id="unknown"></madeup>
+</svg>
+</body>
+<script>
+let failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const near = (a, b) => Math.abs(a - b) < 0.05;
+const $ = (id) => document.getElementById(id);
+try {
+  const root = $('root'), rect = $('rect'), path = $('path');
+
+  check(root instanceof SVGSVGElement && root instanceof SVGGraphicsElement, 'root interface');
+  check(rect instanceof SVGRectElement && rect instanceof SVGGeometryElement && rect instanceof SVGElement, 'rect interface');
+  check($('text') instanceof SVGTextElement && $('text') instanceof SVGTextContentElement, 'text interface');
+  check(Object.getPrototypeOf($('unknown')) === SVGElement.prototype, 'unknown element is SVGElement');
+  check(rect.ownerSVGElement === root && root.ownerSVGElement === null, 'ownerSVGElement');
+  check(rect.className.baseVal === 'a', 'className');
+
+  check(rect.x === rect.x && rect.x.baseVal.value === 1, 'animated length identity');
+  rect.width.baseVal.value = 50;
+  check(rect.getAttribute('width') === '50', 'length writes attribute');
+  rect.setAttribute('width', '1in');
+  check(rect.width.baseVal.value === 96 && rect.width.baseVal.unitType === SVGLength.SVG_LENGTHTYPE_IN, 'units');
+  let threw = '';
+  try { rect.width.animVal.value = 1; } catch (e) { threw = e.name; }
+  check(threw === 'NoModificationAllowedError', 'animVal is read only');
+
+  check(root.viewBox.baseVal.width === 20, 'viewBox read');
+  root.viewBox.baseVal.width = 40;
+  check(root.getAttribute('viewBox') === '0 0 40 10', 'viewBox write');
+  check(root.preserveAspectRatio.baseVal.align === 6, 'preserveAspectRatio');
+
+  const points = $('line').points;
+  check(points.numberOfItems === 2 && points.getItem(1).y === 4, 'points');
+  points.getItem(1).x = 6;
+  check($('line').getAttribute('points') === '0,0 6,4', 'point writes back');
+  const extra = root.createSVGPoint();
+  extra.x = 1;
+  points.appendItem(extra);
+  check(points.length === 3 && points[2].x === 1, 'appendItem');
+  $('line').setAttribute('points', '9 9');
+  check(points.length === 1 && points[0].x === 9, 'list follows attribute');
+
+  const transforms = $('group').transform.baseVal;
+  check(transforms.length === 1 && transforms[0].type === SVGTransform.SVG_TRANSFORM_TRANSLATE, 'transform list');
+  check(transforms[0].matrix.e === 5 && transforms[0].matrix.f === 6, 'transform matrix');
+  transforms[0].setTranslate(7, 8);
+  check($('group').getAttribute('transform') === 'translate(7 8)', 'transform writes back');
+
+  const box = path.getBBox();
+  check(box.width === 10 && box.height === 10, 'path bbox');
+  check(path.getTotalLength() === 40, 'total length');
+  const at = path.getPointAtLength(15);
+  check(near(at.x, 10) && near(at.y, 5), 'point at length');
+  check(path.isPointInFill({ x: 5, y: 5 }) && !path.isPointInFill({ x: 50, y: 5 }), 'isPointInFill');
+  const groupBox = $('group').getBBox();
+  check(near(groupBox.x, -2) && near(groupBox.width, 4), 'group bbox');
+  check($('circle').getCTM() instanceof DOMMatrix, 'getCTM');
+
+  check($('text').x.baseVal.length === 3 && $('text').x.baseVal[1].value === 2, 'length list');
+  check($('text').getNumberOfChars() === 3, 'text metrics');
+  check($('gradient').gradientUnits.baseVal === SVGUnitTypes.SVG_UNIT_TYPE_OBJECTBOUNDINGBOX, 'gradient units');
+  check($('stop').offset.baseVal === 0.5, 'stop offset');
+  check($('blur').stdDeviationX.baseVal === 2 && $('blur').stdDeviationY.baseVal === 3, 'paired numbers');
+  $('blur').setStdDeviation(4, 5);
+  check($('blur').getAttribute('stdDeviation') === '4 5', 'setStdDeviation');
+
+  const created = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+  check(created instanceof SVGLinearGradientElement && created.x2.baseVal.valueInSpecifiedUnits === 100, 'createElementNS');
+} catch (e) { failure = failure || String(e); }
+window.testing = { assertOk: () => !failure, printTimeoutState: () => console.log('svg_dom', failure) };
+</script>

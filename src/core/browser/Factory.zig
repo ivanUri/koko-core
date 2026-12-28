@@ -350,17 +350,13 @@ pub fn htmlMediaElement(self: *Factory, child: anytype) !*@TypeOf(child) {
     ).create(allocator, child);
 }
 
-pub fn svgElement(self: *Factory, tag_name: []const u8, child: anytype) !*@TypeOf(child) {
+/// Allocate `EventTarget -> Node -> Element -> SVGElement -> ... -> Leaf`,
+/// following the leaf's `_proto` fields. `Element.Svg` itself as the leaf makes
+/// a plain `SVGElement`.
+pub fn svgElement(self: *Factory, tag_name: []const u8, tag: Element.Tag, comptime Leaf: type) !*Leaf {
     const allocator = self._slab.allocator();
-    const ChildT = @TypeOf(child);
-
-    if (ChildT == Element.Svg) {
-        return self.element(child);
-    }
-
-    const chain = try PrototypeChain(
-        &.{ EventTarget, Node, Element, Element.Svg, ChildT },
-    ).allocate(allocator);
+    const types = comptime svgChain(Leaf);
+    const chain = try PrototypeChain(types).allocate(allocator);
 
     chain.setRoot(EventTarget.Type);
     chain.setMiddle(1, Node.Type);
@@ -368,16 +364,29 @@ pub fn svgElement(self: *Factory, tag_name: []const u8, child: anytype) !*@TypeO
 
     // will never allocate, can't fail
     const tag_name_str = String.init(self._arena, tag_name, .{}) catch unreachable;
-
-    // Manually set Element.Svg with the tag_name
+    const last = types.len - 1;
     chain.set(3, .{
         ._proto = chain.get(2),
         ._tag_name = tag_name_str,
-        ._type = unionInit(Element.Svg.Type, chain.get(4)),
+        ._tag = tag,
+        ._type = if (Leaf == Element.Svg) .unknown else unionInit(Element.Svg.Type, chain.get(last)),
     });
 
-    chain.setLeaf(4, child);
-    return chain.get(4);
+    // Every field below SVGElement other than `_proto` has a default.
+    inline for (4..types.len) |i| {
+        chain.get(i).* = .{ ._proto = chain.get(i - 1) };
+    }
+    return chain.get(last);
+}
+
+fn svgChain(comptime Leaf: type) []const type {
+    var list: []const type = &.{Leaf};
+    var T = Leaf;
+    while (T != Element.Svg) {
+        T = @typeInfo(@FieldType(T, "_proto")).pointer.child;
+        list = &[_]type{T} ++ list;
+    }
+    return &[_]type{ EventTarget, Node, Element } ++ list;
 }
 
 pub fn xhrEventTarget(_: *const Factory, allocator: Allocator, child: anytype) !*@TypeOf(child) {

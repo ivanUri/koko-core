@@ -58,6 +58,9 @@ pub struct Sink<'arena> {
     pub reparent_children_callback: ReparentChildrenCallback,
     pub append_before_sibling_callback: AppendBeforeSiblingCallback,
     pub append_based_on_parent_node_callback: AppendBasedOnParentNodeCallback,
+    // None for parsers that must treat declarative templates as inert markup
+    // (fragment and XML parsing).
+    pub attach_declarative_shadow_callback: Option<AttachDeclarativeShadowCallback>,
 }
 
 impl<'arena> TreeSink for Sink<'arena> {
@@ -112,6 +115,26 @@ impl<'arena> TreeSink for Sink<'arena> {
         let opaque = unsafe { (self.get_data_callback)(*target) };
         let data = opaque as *mut ElementData;
         return unsafe { (*data).mathml_annotation_xml_integration_point };
+    }
+
+    fn attach_declarative_shadow(&self, host: &Ref, template: &Ref, attrs: &[Attribute]) -> bool {
+        let Some(callback) = self.attach_declarative_shadow_callback else {
+            return false;
+        };
+        let find = |name: &str| attrs.iter().find(|attr| attr.name.local.as_ref() == name);
+        let Some(mode) = find("shadowrootmode") else {
+            return false;
+        };
+        unsafe {
+            callback(
+                self.ctx,
+                *host,
+                *template,
+                mode.value.as_ref() == "open",
+                find("shadowrootdelegatesfocus").is_some(),
+                find("shadowrootserializable").is_some(),
+            )
+        }
     }
 
     fn pop(&self, node: &Ref) {

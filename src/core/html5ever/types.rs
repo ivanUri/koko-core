@@ -51,6 +51,18 @@ pub type AppendCallback = unsafe extern "C" fn(
 
 pub type ParseErrorCallback = unsafe extern "C" fn(ctx: Ref, str: StringSlice) -> ();
 
+// Returns true when a shadow root was attached to `host`; html5ever then
+// streams the template's children into the template contents, which the host
+// side points at that shadow root.
+pub type AttachDeclarativeShadowCallback = unsafe extern "C" fn(
+    ctx: Ref,
+    host: Ref,
+    template: Ref,
+    open: bool,
+    delegates_focus: bool,
+    serializable: bool,
+) -> bool;
+
 pub type PopCallback = unsafe extern "C" fn(ctx: Ref, node: Ref) -> ();
 
 pub type AddAttrsIfMissingCallback = unsafe extern "C" fn(

@@ -431,27 +431,7 @@ pub const CredentialsContainer = struct {
     };
 };
 
-pub const LockManager = struct {
-    _pad: bool = false,
-
-    pub fn request(self: *const LockManager, _: []const u8, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        const obj = local.newObject();
-        return local.resolvePromise(obj);
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(LockManager);
-        pub const Meta = struct {
-            pub const name = "LockManager";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-            pub const empty_with_no_proto = true;
-        };
-        pub const request = bridge.function(LockManager.request, .{});
-    };
-};
+pub const LockManager = @import("../web-locks/LockManager.zig");
 
 pub const WakeLock = struct {
     _pad: bool = false,

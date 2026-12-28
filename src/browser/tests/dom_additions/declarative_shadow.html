@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="open"><template shadowrootmode="open" shadowrootserializable><b id="in">shadow</b><script>window.ranInShadow = true;</script></template>light</div>
+<section id="closed"><template shadowrootmode="closed">x</template></section>
+<ul id="list"><template shadowrootmode="open">y</template></ul>
+<div id="twice"><template shadowrootmode="open">first</template><template shadowrootmode="open">second</template></div>
+<div id="adopt"><template shadowrootmode="open"><i>server</i></template></div>
+<template id="inert"><div><template shadowrootmode="open">z</template></div></template>
+</body>
+<script>
+let failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+try {
+  const open = document.getElementById('open');
+  check(open.shadowRoot && open.shadowRoot.getElementById('in').textContent === 'shadow', 'open root');
+  check(open.shadowRoot.serializable === true, 'serializable');
+  check(open.querySelector('template') === null && open.textContent === 'light', 'template not in light tree');
+  check(window.ranInShadow === true, 'script in shadow root runs');
+
+  const closed = document.getElementById('closed');
+  check(closed.shadowRoot === null && closed.querySelector('template') === null, 'closed root');
+
+  const list = document.getElementById('list');
+  check(list.shadowRoot === null && list.querySelector('template') !== null, 'invalid host keeps template');
+
+  const twice = document.getElementById('twice');
+  check(twice.shadowRoot.textContent === 'first' && twice.querySelectorAll('template').length === 1, 'second template stays');
+
+  const adopt = document.getElementById('adopt');
+  const root = adopt.shadowRoot;
+  check(adopt.attachShadow({ mode: 'open' }) === root && root.childNodes.length === 0, 'attachShadow empties declarative root');
+
+  const inert = document.getElementById('inert').content.firstElementChild;
+  check(inert.shadowRoot === null && inert.querySelector('template') !== null, 'inert inside template');
+
+  const parsed = new DOMParser().parseFromString('<div><template shadowrootmode="open">n</template></div>', 'text/html');
+  check(parsed.body.firstElementChild.shadowRoot === null, 'DOMParser inert');
+} catch (e) { failure = failure || String(e); }
+window.testing = { assertOk: () => !failure, printTimeoutState: () => console.log('declarative_shadow', failure) };
+</script>

@@ -33,7 +33,7 @@ _pad: bool = false,
 const QueryDescriptor = struct {
     name: []const u8,
 };
-fn permissionState(name: []const u8, frame: *Frame) []const u8 {
+pub fn permissionState(name: []const u8, frame: *Frame) []const u8 {
     if (frame._session.emulation) |em| {
         if (em.isPermissionGranted(name)) return "granted";
     }

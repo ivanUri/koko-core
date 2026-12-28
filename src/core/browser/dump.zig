@@ -34,6 +34,13 @@ pub const Opts = struct {
     include_cssom_snapshot: bool = true,
     strip: Opts.Strip = .{},
     shadow: Opts.Shadow = .rendered,
+    /// Shadow roots to write as `<template shadowrootmode>` (getHTML).
+    declarative_shadow: ?DeclarativeShadow = null,
+
+    pub const DeclarativeShadow = struct {
+        serializable: bool,
+        roots: []const *@import("../webapi/modules/dom/ShadowRoot.zig"),
+    };
 
     pub const Strip = packed struct(u3) {
         js: bool = false,
@@ -135,6 +142,7 @@ fn _deep(node: *Node, opts: Opts, comptime force_slot: bool, writer: *std.Io.Wri
             }
 
             try el.format(writer);
+            try declarativeShadowRoot(el, opts, writer, frame);
 
             if (opts.snapshot_base) |base| {
                 if (std.mem.eql(u8, el.getTagNameDump(), "head")) {
@@ -347,6 +355,25 @@ fn dumpCssomOnlyStyle(style: *Style, writer: *std.Io.Writer, frame: *Frame) erro
         if (try writeCssRuleSnapshot(rule, writer)) wrote_rule = true;
     }
     return wrote_rule;
+}
+
+/// Write `el`'s shadow root as a declarative template when `opts` asks for it.
+pub fn declarativeShadowRoot(el: *Node.Element, opts: Opts, writer: *std.Io.Writer, frame: *Frame) error{WriteFailed}!void {
+    const wanted = opts.declarative_shadow orelse return;
+    const shadow = frame._element_shadow_roots.get(el) orelse return;
+    const listed = for (wanted.roots) |candidate| {
+        if (candidate == shadow) break true;
+    } else false;
+    if (!listed and !(wanted.serializable and shadow._serializable)) return;
+
+    try writer.writeAll("<template shadowrootmode=\"");
+    try writer.writeAll(shadow.getMode());
+    try writer.writeByte('"');
+    if (shadow._delegates_focus) try writer.writeAll(" shadowrootdelegatesfocus=\"\"");
+    if (shadow._serializable) try writer.writeAll(" shadowrootserializable=\"\"");
+    try writer.writeByte('>');
+    try children(shadow.asNode(), opts, writer, frame);
+    try writer.writeAll("</template>");
 }
 
 pub fn children(parent: *Node, opts: Opts, writer: *std.Io.Writer, frame: *Frame) !void {

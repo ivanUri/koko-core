@@ -20,6 +20,7 @@ const Node = @import("Node.zig");
 const DocumentFragment = @import("DocumentFragment.zig");
 const AbstractRange = @import("AbstractRange.zig");
 const DOMRect = @import("DOMRect.zig");
+const DOMRectList = @import("DOMRectList.zig");
 
 const String = @import("../../../../support/string.zig").String;
 
@@ -737,7 +738,10 @@ pub const JsApi = struct {
     pub const createContextualFragment = bridge.function(Range.createContextualFragment, .{ .dom_exception = true });
     pub const toString = bridge.function(Range.toString, .{ .dom_exception = true });
     pub const getBoundingClientRect = bridge.function(Range.getBoundingClientRect, .{});
-    pub const getClientRects = bridge.function(Range.getClientRects, .{});
+    pub const getClientRects = bridge.function(_getClientRects, .{});
+    fn _getClientRects(self: *const Range, frame: *Frame) !*DOMRectList {
+        return DOMRectList.fromSlice(try self.getClientRects(frame), frame);
+    }
 };
 
 const testing = @import("../../../../testing/testing.zig");

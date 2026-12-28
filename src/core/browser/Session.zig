@@ -57,6 +57,8 @@ arena: Allocator,
 history: History,
 navigation: Navigation,
 storage_shed: storage.Shed,
+/// Origin private file systems, in memory. Owned by the app allocator.
+opfs: @import("../webapi/modules/fs/Store.zig").Shed = .{},
 // Borrowed event registry. Its owner must keep it alive until this Session
 // has been closed because deinit emits frame_remove while Page is valid.
 notification: *Notification,
@@ -229,6 +231,7 @@ pub fn deinit(self: *Session) void {
     // root before returning that arena to the pool; freeing entries through the
     // app allocator would mix allocator ownership.
     self.storage_shed = .{};
+    self.opfs.deinit(self.browser.app.allocator);
     self.arena_pool.release(self.arena);
 }
 

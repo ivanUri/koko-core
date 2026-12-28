@@ -20,6 +20,9 @@ const Element = @import("../webapi/modules/dom/Element.zig");
 
 pub const AttributeIterator = h5e.AttributeIterator;
 
+const ShadowRoot = @import("../webapi/modules/dom/ShadowRoot.zig");
+const html_unsafe = @import("../webapi/modules/dom/html_unsafe.zig");
+
 const Allocator = std.mem.Allocator;
 const IS_DEBUG = @import("builtin").optimize == .debug;
 const log = @import("../../support/log.zig");
@@ -101,6 +104,7 @@ pub fn parse(self: *Parser, html: []const u8) void {
         reparentChildrenCallback,
         appendBeforeSiblingCallback,
         appendBasedOnParentNodeCallback,
+        attachDeclarativeShadowCallback,
     );
 }
 
@@ -127,6 +131,7 @@ pub fn parseWithEncoding(self: *Parser, html: []const u8, charset: []const u8) v
         reparentChildrenCallback,
         appendBeforeSiblingCallback,
         appendBasedOnParentNodeCallback,
+        attachDeclarativeShadowCallback,
     );
 }
 
@@ -214,6 +219,7 @@ pub const Streaming = struct {
             reparentChildrenCallback,
             appendBeforeSiblingCallback,
             appendBasedOnParentNodeCallback,
+            attachDeclarativeShadowCallback,
         ) orelse return error.ParserCreationFailed;
     }
 
@@ -399,6 +405,33 @@ fn _addAttrsIfMissingCallback(self: *Parser, node: *Node, attributes: h5e.Attrib
     }
 }
 
+fn attachDeclarativeShadowCallback(ctx: *anyopaque, host_ref: *anyopaque, template_ref: *anyopaque, open: bool, delegates_focus: bool, serializable: bool) callconv(.c) bool {
+    const self: *Parser = @ptrCast(@alignCast(ctx));
+    return self._attachDeclarativeShadow(getNode(host_ref), getNode(template_ref), open, delegates_focus, serializable) catch |err| {
+        self.err = .{ .err = err, .source = .get_template_content };
+        return false;
+    };
+}
+
+/// Declarative shadow roots are honoured only while parsing the frame's own
+/// document; other documents (DOMParser, template contents) keep the template.
+fn _attachDeclarativeShadow(self: *Parser, host_node: *Node, template_node: *Node, open: bool, delegates_focus: bool, serializable: bool) !bool {
+    const frame = self.frame;
+    if (frame._realm_state != .active) return false;
+    if (self.container.node != frame.document.asNode()) return false;
+    if (host_node._is_template_content) return false;
+
+    const host = host_node.is(Element) orelse return false;
+    if (!html_unsafe.canHostDeclaratively(host) or frame._element_shadow_roots.get(host) != null) return false;
+    const template = template_node.as(Element).is(Element.Html.Template) orelse return false;
+
+    const shadow = try host.attachShadowWithOptions(if (open) "open" else "closed", delegates_focus, "named", frame);
+    shadow._serializable = serializable;
+    shadow._declarative = true;
+    template._content = shadow.asDocumentFragment();
+    return true;
+}
+
 fn getTemplateContentsCallback(ctx: *anyopaque, target_ref: *anyopaque) callconv(.c) ?*anyopaque {
     const self: *Parser = @ptrCast(@alignCast(ctx));
     return self._getTemplateContentsCallback(getNode(target_ref)) catch |err| {
@@ -411,7 +444,10 @@ fn _getTemplateContentsCallback(self: *Parser, node: *Node) !*anyopaque {
     const element = node.as(Element);
     const template = element._type.html.is(Element.Html.Template) orelse unreachable;
     const content_node = template.getContent().asNode();
-    content_node._is_template_content = true;
+    // A declarative shadow template writes into its shadow root, which is live.
+    if (content_node.is(ShadowRoot) == null) {
+        content_node._is_template_content = true;
+    }
 
     // Create a ParsedNode wrapper for the content DocumentFragment
     const pn = try self.arena.create(ParsedNode);

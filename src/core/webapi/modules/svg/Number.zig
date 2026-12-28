@@ -1,28 +1,20 @@
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as
-// published by the Free Software Foundation, either version 3 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
 const js = @import("../../../js/js.zig");
+const Frame = @import("../../../browser/Frame.zig");
+const Hook = @import("values.zig").Hook;
 
 const Number = @This();
 _value: f32 = 0,
+_read_only: bool = false,
+_hook: ?Hook = null,
 
 pub fn getValue(self: *const Number) f32 {
     return self._value;
 }
 
-pub fn setValue(self: *Number, value: f32) void {
+pub fn setValue(self: *Number, value: f32, frame: *Frame) !void {
+    if (self._read_only) return error.NoModificationAllowed;
     self._value = value;
+    if (self._hook) |hook| try hook.run(frame);
 }
 
 pub const JsApi = struct {
@@ -34,5 +26,5 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const value = bridge.accessor(Number.getValue, Number.setValue, .{});
+    pub const value = bridge.accessor(Number.getValue, Number.setValue, .{ .dom_exception = true });
 };

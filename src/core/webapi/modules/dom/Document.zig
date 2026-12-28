@@ -45,6 +45,9 @@ const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Document = @This();
 
+const fullscreen_api = @import("fullscreen.zig");
+const legacy = @import("document_legacy.zig");
+
 _type: Type,
 _proto: *Node,
 _frame: ?*Frame = null,
@@ -70,6 +73,7 @@ _selection: Selection = .{ ._rc = .init(1) },
 _throw_on_dynamic_markup_insertion_counter: u32 = 0,
 
 _visibility_hidden: bool = false,
+_design_mode: bool = false,
 
 _on_selectionchange: ?js.Function.Global = null,
 /// Set through `document.domain`. Like Chrome's origin-keyed documents, the
@@ -1521,6 +1525,14 @@ pub fn setLocation(self: *Document, url: [:0]const u8, frame: *Frame) !void {
     return owner.scheduleNavigation(url, .{ .reason = .script, .kind = .{ .push = null } }, .{ .script = frame });
 }
 
+pub fn parseHTMLUnsafe(html: []const u8, frame: *Frame) !*Document {
+    const DOMParser = @import("DOMParser.zig");
+    const parser: DOMParser = .{};
+    const document = try parser.parseFromString(html, "text/html", frame);
+    try @import("html_unsafe.zig").convertShadowTemplates(document.asNode(), frame);
+    return document;
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Document);
 
@@ -1660,6 +1672,7 @@ pub const JsApi = struct {
     // creepjs_compat_shim never installs a null-returning placeholder.
     pub const currentScript = bridge.accessor(Document.getCurrentScript, null, .{});
     pub const createElement = bridge.function(Document.createElement, .{ .dom_exception = true });
+    pub const parseHTMLUnsafe = bridge.function(Document.parseHTMLUnsafe, .{ .static = true });
     pub const createElementNS = bridge.function(Document.createElementNS, .{ .length = 2, .dom_exception = true });
     pub const createDocumentFragment = bridge.function(Document.createDocumentFragment, .{});
     pub const createComment = bridge.function(Document.createComment, .{});
@@ -1726,6 +1739,35 @@ pub const JsApi = struct {
     }.defaultView, null, .{ .null_as_undefined = false });
     pub const hasFocus = bridge.function(Document.hasFocus, .{});
     pub const startViewTransition = bridge.function(Document.startViewTransition, .{ .dom_exception = true });
+
+    pub const fullscreen = bridge.attribute(false, .{});
+    pub const fullscreenEnabled = bridge.attribute(false, .{});
+    pub const fullscreenElement = bridge.attribute(null, .{});
+    pub const exitFullscreen = bridge.function(fullscreen_api.exitFullscreen, .{});
+    pub const pointerLockElement = bridge.attribute(null, .{});
+    pub const exitPointerLock = bridge.function(legacy.noop, .{});
+    pub const onpointerlockchange = bridge.accessor(EventHandler(.onpointerlockchange).get, EventHandler(.onpointerlockchange).set, .{});
+    pub const onpointerlockerror = bridge.accessor(EventHandler(.onpointerlockerror).get, EventHandler(.onpointerlockerror).set, .{});
+    pub const pictureInPictureEnabled = bridge.attribute(false, .{});
+    pub const wasDiscarded = bridge.attribute(false, .{});
+
+    pub const bgColor = bridge.accessor(legacy.BodyColor("bgcolor").get, legacy.BodyColor("bgcolor").set, .{});
+    pub const fgColor = bridge.accessor(legacy.BodyColor("text").get, legacy.BodyColor("text").set, .{});
+    pub const linkColor = bridge.accessor(legacy.BodyColor("link").get, legacy.BodyColor("link").set, .{});
+    pub const vlinkColor = bridge.accessor(legacy.BodyColor("vlink").get, legacy.BodyColor("vlink").set, .{});
+    pub const alinkColor = bridge.accessor(legacy.BodyColor("alink").get, legacy.BodyColor("alink").set, .{});
+    pub const lastModified = bridge.accessor(legacy.getLastModified, null, .{});
+    pub const designMode = bridge.accessor(legacy.getDesignMode, legacy.setDesignMode, .{});
+    pub const rootElement = bridge.accessor(legacy.getRootElement, null, .{});
+    pub const clear = bridge.function(legacy.noop, .{});
+    pub const captureEvents = bridge.function(legacy.noop, .{});
+    pub const releaseEvents = bridge.function(legacy.noop, .{});
+    pub const execCommand = bridge.function(legacy.execCommand, .{});
+    pub const queryCommandEnabled = bridge.function(legacy.commandUnsupported, .{});
+    pub const queryCommandIndeterm = bridge.function(legacy.commandUnsupported, .{});
+    pub const queryCommandState = bridge.function(legacy.commandUnsupported, .{});
+    pub const queryCommandSupported = bridge.function(legacy.commandUnsupported, .{});
+    pub const queryCommandValue = bridge.function(legacy.queryCommandValue, .{});
 
     pub const prerendering = bridge.attribute(false, .{});
     pub const characterSet = bridge.accessor(getCharacterSet, null, .{});

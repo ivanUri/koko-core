@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body bgcolor="red"><div id="box">x</div></body>
+<script>
+let failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const events = [];
+try {
+  check(document.bgColor === 'red' && document.fgColor === '', 'body colors read');
+  document.linkColor = 'blue';
+  check(document.body.getAttribute('link') === 'blue', 'body colors reflect');
+  check(/^\d\d\/\d\d\/\d{4} \d\d:\d\d:\d\d$/.test(document.lastModified), 'lastModified ' + document.lastModified);
+  check(document.designMode === 'off', 'designMode default');
+  document.designMode = 'ON';
+  check(document.designMode === 'on', 'designMode set');
+  check(document.rootElement === null, 'rootElement in HTML');
+  document.clear(); document.captureEvents(); document.releaseEvents();
+  check(document.execCommand('bold') === false && document.queryCommandSupported('bold') === false, 'commands');
+  check(document.queryCommandValue('bold') === '', 'command value');
+  check(document.fullscreenEnabled === false && document.fullscreenElement === null, 'fullscreen state');
+  check(document.pointerLockElement === null, 'pointer lock state');
+
+  const box = document.getElementById('box');
+  const rects = box.getClientRects();
+  check(rects instanceof DOMRectList && rects.length === 1, 'DOMRectList');
+  check(rects[0] instanceof DOMRect && rects.item(0) === rects[0] && rects.item(5) === null, 'item');
+  check([...rects].length === 1, 'iterable');
+
+  document.addEventListener('fullscreenerror', e => events.push(e.type + ':' + e.target.id));
+  document.onpointerlockerror = () => events.push('pointerlockerror');
+  box.requestFullscreen().catch(e => events.push('fullscreen:' + e.name));
+  box.requestPointerLock().catch(e => events.push('lock:' + e.name));
+  document.exitFullscreen().catch(e => events.push('exit:' + e.name));
+} catch (e) { failure = failure || String(e); }
+window.testing = {
+  assertOk: () => {
+    const seen = events.slice().sort().join();
+    const expected = ['exit:TypeError', 'fullscreen:TypeError', 'fullscreenerror:box', 'lock:NotSupportedError', 'pointerlockerror'].join();
+    return !failure && seen === expected;
+  },
+  printTimeoutState: () => console.log('document_members', failure, events.join()),
+};
+</script>

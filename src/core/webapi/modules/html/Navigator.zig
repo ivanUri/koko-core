@@ -26,6 +26,7 @@ const NavigatorUAData = @import("NavigatorUAData.zig");
 const BatteryManager = @import("../battery-status/BatteryManager.zig");
 const NetworkInformation = @import("../netinfo/NetworkInformation.zig");
 const MediaCapabilities = @import("../media-capabilities/MediaCapabilities.zig");
+const Geolocation = @import("../geolocation/Geolocation.zig");
 const navigator_extras = @import("navigator_extras.zig");
 const Scheduling = @import("../scheduling-apis/scheduler_api.zig").Scheduling;
 const NavigatorLogin = @import("../credential-management/credentials_api.zig").NavigatorLogin;
@@ -37,6 +38,8 @@ _pad: bool = false,
 // Heap-backed PluginArray avoids identity-map collisions between the embedded
 // field address and the parent Navigator pointer (see Permissions._pad note).
 _plugin_store: ?*PluginArray = null,
+// Heap-backed for the same identity-map reason as `_plugin_store`.
+_geolocation_store: ?*Geolocation = null,
 _permissions: Permissions = .{},
 _storage: StorageManager = .{},
 _ua_data: NavigatorUAData = .{},
@@ -109,6 +112,14 @@ pub fn getMimeTypes(self: *Navigator, frame: *Frame) *PluginArray.MimeTypeArray 
 
 pub fn getPermissions(self: *Navigator) *Permissions {
     return &self._permissions;
+}
+
+pub fn getGeolocation(self: *Navigator, frame: *Frame) !*Geolocation {
+    if (self._geolocation_store) |geolocation| return geolocation;
+    const geolocation = try frame.arena.create(Geolocation);
+    geolocation.* = .{};
+    self._geolocation_store = geolocation;
+    return geolocation;
 }
 
 pub fn getStorage(self: *Navigator) *StorageManager {
@@ -456,6 +467,7 @@ pub const JsApi = struct {
     pub const javaEnabled = bridge.function(Navigator.javaEnabled, .{});
     pub const getBattery = bridge.function(Navigator.getBattery, .{});
     pub const permissions = bridge.accessor(Navigator.getPermissions, null, .{});
+    pub const geolocation = bridge.accessor(Navigator.getGeolocation, null, .{});
     pub const storage = bridge.accessor(Navigator.getStorage, null, .{});
     pub const userAgentData = bridge.accessor(Navigator.getUserAgentData, null, .{});
     pub const connection = bridge.accessor(Navigator.getConnection, null, .{});

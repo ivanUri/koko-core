@@ -23,6 +23,7 @@ const interactive = @import("interactive.zig");
 const log = @import("../../support/log.zig");
 const MouseEvent = @import("../webapi/modules/event/MouseEvent.zig");
 const PointerEvent = @import("../webapi/modules/event/PointerEvent.zig");
+const pointer_capture = @import("../webapi/modules/event/pointer_capture.zig");
 const String = @import("../../support/string.zig").String;
 const HumanInput = @import("HumanInput.zig");
 const WheelEvent = @import("../webapi/modules/event/WheelEvent.zig");
@@ -694,6 +695,7 @@ fn dispatchPointerDown(hit: Frame.InputHit) !void {
     const base = baseEventOpts(hit);
     var down_opts = base;
     down_opts.buttons = primary_button_mask;
+    hit.frame._pointer_capture.buttons_down = true;
 
     try dispatchPointerEvent(hit, comptime .wrap("pointerdown"), down_opts, 0.5);
     try dispatchMouseEvent(hit, comptime .wrap("mousedown"), down_opts);
@@ -707,9 +709,14 @@ fn dispatchPointerUpAndClick(hit: Frame.InputHit) !void {
     try dispatchPointerEvent(hit, comptime .wrap("pointerup"), up_opts, 0.0);
     try dispatchMouseEvent(hit, comptime .wrap("mouseup"), up_opts);
 
+    // A captured click goes to the capture target, although capture itself is
+    // released before the click fires.
+    const click_hit = captured(hit);
+    try pointer_capture.end(hit.frame);
+
     var click_opts = base;
     click_opts.detail = 1;
-    try dispatchMouseEvent(hit, comptime .wrap("click"), click_opts);
+    try dispatchMouseEvent(click_hit, comptime .wrap("click"), click_opts);
 }
 
 fn baseEventOpts(hit: Frame.InputHit) MouseEvent.Options {
@@ -737,9 +744,19 @@ fn shouldFocusOnActivation(element: *Element, frame: *Frame) bool {
     return false;
 }
 
+/// Retarget input to the element holding pointer capture, if any.
+fn captured(hit: Frame.InputHit) Frame.InputHit {
+    var result = hit;
+    if (hit.frame._pointer_capture.active) |element| result.element = element;
+    return result;
+}
+
 fn dispatchMouseEvent(hit: Frame.InputHit, typ: String, opts: MouseEvent.Options) !void {
-    const mouse_event = try MouseEvent.initTrusted(typ, opts, hit.frame);
-    try hit.frame._event_manager.dispatch(hit.element.asEventTarget(), mouse_event.asEvent());
+    // `click` picks its target before capture is released.
+    const is_click = std.mem.eql(u8, typ.str(), "click");
+    const target = if (is_click) hit else captured(hit);
+    const mouse_event = try MouseEvent.initTrusted(typ, opts, target.frame);
+    try target.frame._event_manager.dispatch(target.element.asEventTarget(), mouse_event.asEvent());
 }
 
 fn dispatchPointerEvent(
@@ -763,8 +780,10 @@ fn dispatchPointerEvent(
         .isPrimary = true,
         .pressure = pressure,
     };
-    const pointer_event = try PointerEvent.initTrusted(typ, opts, hit.frame);
-    try hit.frame._event_manager.dispatch(hit.element.asEventTarget(), pointer_event.asEvent());
+    try pointer_capture.process(hit.frame);
+    const target = captured(hit);
+    const pointer_event = try PointerEvent.initTrusted(typ, opts, target.frame);
+    try target.frame._event_manager.dispatch(target.element.asEventTarget(), pointer_event.asEvent());
 }
 
 const testing = @import("../../testing/testing.zig");

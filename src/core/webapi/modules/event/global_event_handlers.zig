@@ -130,6 +130,8 @@ pub const Handler = enum(u7) {
     onpointerdown,
     onpointerenter,
     onpointerleave,
+    onpointerlockchange,
+    onpointerlockerror,
     onpointermove,
     onpointerout,
     onpointerover,

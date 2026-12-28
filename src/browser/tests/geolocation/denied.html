@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script>
+let code = 0, sync = true, asynchronous = false, unexpected = 0, illegal = false;
+const geo = navigator.geolocation;
+const same = geo === navigator.geolocation && geo instanceof Geolocation;
+try { new GeolocationPosition(); } catch (e) { illegal = e instanceof TypeError; }
+const fail = () => { unexpected++; };
+geo.clearWatch(geo.watchPosition(fail, fail));
+geo.getCurrentPosition(fail, (error) => {
+  asynchronous = !sync;
+  if (error instanceof GeolocationPositionError && error.PERMISSION_DENIED === 1 && error.message) code = error.code;
+});
+sync = false;
+window.testing = {
+  assertOk: () => same && illegal && asynchronous && code === 1 && unexpected === 0,
+  printTimeoutState: () => console.log('geolocation', same, illegal, asynchronous, code, unexpected),
+};
+</script>

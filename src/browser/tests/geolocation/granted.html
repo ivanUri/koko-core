@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script>
+let current = false, watched = false, failures = 0, reported = false;
+const boom = new Error('boom');
+window.addEventListener('error', (event) => { if (event.error === boom) { reported = true; event.preventDefault(); } });
+navigator.geolocation.getCurrentPosition(() => { throw boom; });
+const fail = () => { failures++; };
+const matches = (p) => p instanceof GeolocationPosition
+  && p.coords instanceof GeolocationCoordinates
+  && p.coords === p.coords
+  && p.coords.latitude === 10.5 && p.coords.longitude === 106.5 && p.coords.accuracy === 3
+  && p.coords.altitude === null && p.coords.speed === null
+  && p.timestamp > 0
+  && p.toJSON().coords.latitude === 10.5;
+navigator.geolocation.getCurrentPosition((p) => { current = matches(p); }, fail);
+const id = navigator.geolocation.watchPosition((p) => {
+  watched = matches(p);
+  navigator.geolocation.clearWatch(id);
+}, fail);
+window.testing = {
+  assertOk: () => current && watched && reported && id > 0 && failures === 0,
+  printTimeoutState: () => console.log('geolocation', current, watched, reported, id, failures),
+};
+</script>

@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 683 generated definitions for page; WebRef inventory has 2876 total definitions.
+// Scope: 673 generated definitions for page; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
 const AbsoluteOrientationSensor = @import("../modules/orientation-sensor/generated/AbsoluteOrientationSensor.zig");
@@ -159,8 +159,6 @@ const DevicePosture = @import("../modules/device-posture/generated/DevicePosture
 const DigitalGoodsService = @import("../modules/digital-goods/generated/DigitalGoodsService.zig");
 const DocumentPictureInPicture = @import("../modules/document-picture-in-picture/generated/DocumentPictureInPicture.zig");
 const DocumentTimeline = @import("../modules/web-animations-1/generated/DocumentTimeline.zig");
-const DOMQuad = @import("../modules/geometry-1/generated/DOMQuad.zig");
-const DOMRectList = @import("../modules/geometry-1/generated/DOMRectList.zig");
 const EditContext = @import("../modules/edit-context/generated/EditContext.zig");
 const EncodedAudioChunk = @import("../modules/webcodecs/generated/EncodedAudioChunk.zig");
 const EncodedVideoChunk = @import("../modules/webcodecs/generated/EncodedVideoChunk.zig");
@@ -190,13 +188,9 @@ const FencedFrameConfig = @import("../modules/fenced-frame/generated/FencedFrame
 const FetchLaterResult = @import("../modules/fetch/generated/FetchLaterResult.zig");
 const FileSystem = @import("../modules/entries-api/generated/FileSystem.zig");
 const FileSystemDirectoryEntry = @import("../modules/entries-api/generated/FileSystemDirectoryEntry.zig");
-const FileSystemDirectoryHandle = @import("../modules/fs/generated/FileSystemDirectoryHandle.zig");
 const FileSystemDirectoryReader = @import("../modules/entries-api/generated/FileSystemDirectoryReader.zig");
 const FileSystemEntry = @import("../modules/entries-api/generated/FileSystemEntry.zig");
 const FileSystemFileEntry = @import("../modules/entries-api/generated/FileSystemFileEntry.zig");
-const FileSystemFileHandle = @import("../modules/fs/generated/FileSystemFileHandle.zig");
-const FileSystemHandle = @import("../modules/fs/generated/FileSystemHandle.zig");
-const FileSystemWritableFileStream = @import("../modules/fs/generated/FileSystemWritableFileStream.zig");
 const Font = @import("../modules/font-metrics-api-1/generated/Font.zig");
 const FontData = @import("../modules/local-font-access/generated/FontData.zig");
 const FontFaceFeatures = @import("../modules/css-font-loading-3/generated/FontFaceFeatures.zig");
@@ -209,10 +203,6 @@ const FragmentDirective = @import("../modules/scroll-to-text-fragment/generated/
 const Gamepad = @import("../modules/gamepad/generated/Gamepad.zig");
 const GamepadButton = @import("../modules/gamepad/generated/GamepadButton.zig");
 const GamepadHapticActuator = @import("../modules/gamepad/generated/GamepadHapticActuator.zig");
-const Geolocation = @import("../modules/geolocation/generated/Geolocation.zig");
-const GeolocationCoordinates = @import("../modules/geolocation/generated/GeolocationCoordinates.zig");
-const GeolocationPosition = @import("../modules/geolocation/generated/GeolocationPosition.zig");
-const GeolocationPositionError = @import("../modules/geolocation/generated/GeolocationPositionError.zig");
 const GPUAdapterInfo = @import("../modules/webgpu/generated/GPUAdapterInfo.zig");
 const GPUBindGroup = @import("../modules/webgpu/generated/GPUBindGroup.zig");
 const GPUBindGroupLayout = @import("../modules/webgpu/generated/GPUBindGroupLayout.zig");
@@ -295,7 +285,6 @@ const LaunchQueue = @import("../modules/web-app-launch/generated/LaunchQueue.zig
 const LayoutShift = @import("../modules/layout-instability/generated/LayoutShift.zig");
 const LayoutShiftAttribution = @import("../modules/layout-instability/generated/LayoutShiftAttribution.zig");
 const LinearAccelerationSensor = @import("../modules/accelerometer/LinearAccelerationSensor.zig");
-const Lock = @import("../modules/web-locks/generated/Lock.zig");
 const Magnetometer = @import("../modules/magnetometer/Magnetometer.zig");
 const ManagedMediaSource = @import("../modules/media-source-2/generated/ManagedMediaSource.zig");
 const ManagedSourceBuffer = @import("../modules/media-source-2/generated/ManagedSourceBuffer.zig");
@@ -450,83 +439,7 @@ const StorageBucketManager = @import("../modules/storage-buckets/generated/Stora
 const StylePropertyMap = @import("../modules/css-typed-om-1/generated/StylePropertyMap.zig");
 const StyleSheet = @import("../modules/cssom-1/generated/StyleSheet.zig");
 const Summarizer = @import("../modules/writing-assistance-apis/generated/Summarizer.zig");
-const SVGAngle = @import("../modules/svg2/generated/SVGAngle.zig");
-const SVGAnimatedAngle = @import("../modules/svg2/generated/SVGAnimatedAngle.zig");
-const SVGAnimatedBoolean = @import("../modules/svg2/generated/SVGAnimatedBoolean.zig");
-const SVGAnimatedEnumeration = @import("../modules/svg2/generated/SVGAnimatedEnumeration.zig");
-const SVGAnimatedInteger = @import("../modules/svg2/generated/SVGAnimatedInteger.zig");
-const SVGAnimatedLength = @import("../modules/svg2/generated/SVGAnimatedLength.zig");
-const SVGAnimatedLengthList = @import("../modules/svg2/generated/SVGAnimatedLengthList.zig");
-const SVGAnimatedNumber = @import("../modules/svg2/generated/SVGAnimatedNumber.zig");
-const SVGAnimatedNumberList = @import("../modules/svg2/generated/SVGAnimatedNumberList.zig");
-const SVGAnimatedPreserveAspectRatio = @import("../modules/svg2/generated/SVGAnimatedPreserveAspectRatio.zig");
-const SVGAnimatedRect = @import("../modules/svg2/generated/SVGAnimatedRect.zig");
-const SVGAnimatedTransformList = @import("../modules/svg2/generated/SVGAnimatedTransformList.zig");
-const SVGAnimateElement = @import("../modules/svg-animations/generated/SVGAnimateElement.zig");
-const SVGAnimateMotionElement = @import("../modules/svg-animations/generated/SVGAnimateMotionElement.zig");
-const SVGAnimateTransformElement = @import("../modules/svg-animations/generated/SVGAnimateTransformElement.zig");
-const SVGAnimationElement = @import("../modules/svg-animations/generated/SVGAnimationElement.zig");
-const SVGClipPathElement = @import("../modules/css-masking-1/generated/SVGClipPathElement.zig");
-const SVGComponentTransferFunctionElement = @import("../modules/filter-effects-1/generated/SVGComponentTransferFunctionElement.zig");
-const SVGDescElement = @import("../modules/svg2/generated/SVGDescElement.zig");
-const SVGFEBlendElement = @import("../modules/filter-effects-1/generated/SVGFEBlendElement.zig");
-const SVGFEColorMatrixElement = @import("../modules/filter-effects-1/generated/SVGFEColorMatrixElement.zig");
-const SVGFEComponentTransferElement = @import("../modules/filter-effects-1/generated/SVGFEComponentTransferElement.zig");
-const SVGFECompositeElement = @import("../modules/filter-effects-1/generated/SVGFECompositeElement.zig");
-const SVGFEConvolveMatrixElement = @import("../modules/filter-effects-1/generated/SVGFEConvolveMatrixElement.zig");
-const SVGFEDiffuseLightingElement = @import("../modules/filter-effects-1/generated/SVGFEDiffuseLightingElement.zig");
-const SVGFEDisplacementMapElement = @import("../modules/filter-effects-1/generated/SVGFEDisplacementMapElement.zig");
-const SVGFEDistantLightElement = @import("../modules/filter-effects-1/generated/SVGFEDistantLightElement.zig");
-const SVGFEDropShadowElement = @import("../modules/filter-effects-1/generated/SVGFEDropShadowElement.zig");
-const SVGFEFloodElement = @import("../modules/filter-effects-1/generated/SVGFEFloodElement.zig");
-const SVGFEFuncAElement = @import("../modules/filter-effects-1/generated/SVGFEFuncAElement.zig");
-const SVGFEFuncBElement = @import("../modules/filter-effects-1/generated/SVGFEFuncBElement.zig");
-const SVGFEFuncGElement = @import("../modules/filter-effects-1/generated/SVGFEFuncGElement.zig");
-const SVGFEFuncRElement = @import("../modules/filter-effects-1/generated/SVGFEFuncRElement.zig");
-const SVGFEGaussianBlurElement = @import("../modules/filter-effects-1/generated/SVGFEGaussianBlurElement.zig");
-const SVGFEImageElement = @import("../modules/filter-effects-1/generated/SVGFEImageElement.zig");
-const SVGFEMergeElement = @import("../modules/filter-effects-1/generated/SVGFEMergeElement.zig");
-const SVGFEMergeNodeElement = @import("../modules/filter-effects-1/generated/SVGFEMergeNodeElement.zig");
-const SVGFEMorphologyElement = @import("../modules/filter-effects-1/generated/SVGFEMorphologyElement.zig");
-const SVGFEOffsetElement = @import("../modules/filter-effects-1/generated/SVGFEOffsetElement.zig");
-const SVGFEPointLightElement = @import("../modules/filter-effects-1/generated/SVGFEPointLightElement.zig");
-const SVGFESpecularLightingElement = @import("../modules/filter-effects-1/generated/SVGFESpecularLightingElement.zig");
-const SVGFESpotLightElement = @import("../modules/filter-effects-1/generated/SVGFESpotLightElement.zig");
-const SVGFETileElement = @import("../modules/filter-effects-1/generated/SVGFETileElement.zig");
-const SVGFETurbulenceElement = @import("../modules/filter-effects-1/generated/SVGFETurbulenceElement.zig");
-const SVGFilterElement = @import("../modules/filter-effects-1/generated/SVGFilterElement.zig");
-const SVGForeignObjectElement = @import("../modules/svg2/generated/SVGForeignObjectElement.zig");
-const SVGGradientElement = @import("../modules/svg2/generated/SVGGradientElement.zig");
-const SVGLength = @import("../modules/svg2/generated/SVGLength.zig");
-const SVGLengthList = @import("../modules/svg2/generated/SVGLengthList.zig");
-const SVGLinearGradientElement = @import("../modules/svg2/generated/SVGLinearGradientElement.zig");
-const SVGMarkerElement = @import("../modules/svg2/generated/SVGMarkerElement.zig");
-const SVGMaskElement = @import("../modules/css-masking-1/generated/SVGMaskElement.zig");
-const SVGMetadataElement = @import("../modules/svg2/generated/SVGMetadataElement.zig");
-const SVGMPathElement = @import("../modules/svg-animations/generated/SVGMPathElement.zig");
-const SVGNumberList = @import("../modules/svg2/generated/SVGNumberList.zig");
 const SVGPathSegment = @import("../modules/svg-paths/generated/SVGPathSegment.zig");
-const SVGPatternElement = @import("../modules/svg2/generated/SVGPatternElement.zig");
-const SVGPointList = @import("../modules/svg2/generated/SVGPointList.zig");
-const SVGPreserveAspectRatio = @import("../modules/svg2/generated/SVGPreserveAspectRatio.zig");
-const SVGRadialGradientElement = @import("../modules/svg2/generated/SVGRadialGradientElement.zig");
-const SVGScriptElement = @import("../modules/svg2/generated/SVGScriptElement.zig");
-const SVGSetElement = @import("../modules/svg-animations/generated/SVGSetElement.zig");
-const SVGStopElement = @import("../modules/svg2/generated/SVGStopElement.zig");
-const SVGStringList = @import("../modules/svg2/generated/SVGStringList.zig");
-const SVGStyleElement = @import("../modules/svg2/generated/SVGStyleElement.zig");
-const SVGSwitchElement = @import("../modules/svg2/generated/SVGSwitchElement.zig");
-const SVGSymbolElement = @import("../modules/svg2/generated/SVGSymbolElement.zig");
-const SVGTextContentElement = @import("../modules/svg2/generated/SVGTextContentElement.zig");
-const SVGTextElement = @import("../modules/svg2/generated/SVGTextElement.zig");
-const SVGTextPathElement = @import("../modules/svg2/generated/SVGTextPathElement.zig");
-const SVGTextPositioningElement = @import("../modules/svg2/generated/SVGTextPositioningElement.zig");
-const SVGTitleElement = @import("../modules/svg2/generated/SVGTitleElement.zig");
-const SVGTransform = @import("../modules/svg2/generated/SVGTransform.zig");
-const SVGTransformList = @import("../modules/svg2/generated/SVGTransformList.zig");
-const SVGTSpanElement = @import("../modules/svg2/generated/SVGTSpanElement.zig");
-const SVGUnitTypes = @import("../modules/svg2/generated/SVGUnitTypes.zig");
-const SVGViewElement = @import("../modules/svg2/generated/SVGViewElement.zig");
 const SyncManager = @import("../modules/background-sync/generated/SyncManager.zig");
 const TaskAttributionTiming = @import("../modules/longtasks/generated/TaskAttributionTiming.zig");
 const TextDetector = @import("../modules/text-detection-api/generated/TextDetector.zig");
@@ -845,8 +758,6 @@ pub fn registerTypes() []const type {
         DigitalGoodsService,
         DocumentPictureInPicture,
         DocumentTimeline,
-        DOMQuad,
-        DOMRectList,
         EditContext,
         EncodedAudioChunk,
         EncodedVideoChunk,
@@ -876,13 +787,9 @@ pub fn registerTypes() []const type {
         FetchLaterResult,
         FileSystem,
         FileSystemDirectoryEntry,
-        FileSystemDirectoryHandle,
         FileSystemDirectoryReader,
         FileSystemEntry,
         FileSystemFileEntry,
-        FileSystemFileHandle,
-        FileSystemHandle,
-        FileSystemWritableFileStream,
         Font,
         FontData,
         FontFaceFeatures,
@@ -895,10 +802,6 @@ pub fn registerTypes() []const type {
         Gamepad,
         GamepadButton,
         GamepadHapticActuator,
-        Geolocation,
-        GeolocationCoordinates,
-        GeolocationPosition,
-        GeolocationPositionError,
         GPUAdapterInfo,
         GPUBindGroup,
         GPUBindGroupLayout,
@@ -981,7 +884,6 @@ pub fn registerTypes() []const type {
         LayoutShift,
         LayoutShiftAttribution,
         LinearAccelerationSensor,
-        Lock,
         Magnetometer,
         ManagedMediaSource,
         ManagedSourceBuffer,
@@ -1136,83 +1038,7 @@ pub fn registerTypes() []const type {
         StylePropertyMap,
         StyleSheet,
         Summarizer,
-        SVGAngle,
-        SVGAnimatedAngle,
-        SVGAnimatedBoolean,
-        SVGAnimatedEnumeration,
-        SVGAnimatedInteger,
-        SVGAnimatedLength,
-        SVGAnimatedLengthList,
-        SVGAnimatedNumber,
-        SVGAnimatedNumberList,
-        SVGAnimatedPreserveAspectRatio,
-        SVGAnimatedRect,
-        SVGAnimatedTransformList,
-        SVGAnimateElement,
-        SVGAnimateMotionElement,
-        SVGAnimateTransformElement,
-        SVGAnimationElement,
-        SVGClipPathElement,
-        SVGComponentTransferFunctionElement,
-        SVGDescElement,
-        SVGFEBlendElement,
-        SVGFEColorMatrixElement,
-        SVGFEComponentTransferElement,
-        SVGFECompositeElement,
-        SVGFEConvolveMatrixElement,
-        SVGFEDiffuseLightingElement,
-        SVGFEDisplacementMapElement,
-        SVGFEDistantLightElement,
-        SVGFEDropShadowElement,
-        SVGFEFloodElement,
-        SVGFEFuncAElement,
-        SVGFEFuncBElement,
-        SVGFEFuncGElement,
-        SVGFEFuncRElement,
-        SVGFEGaussianBlurElement,
-        SVGFEImageElement,
-        SVGFEMergeElement,
-        SVGFEMergeNodeElement,
-        SVGFEMorphologyElement,
-        SVGFEOffsetElement,
-        SVGFEPointLightElement,
-        SVGFESpecularLightingElement,
-        SVGFESpotLightElement,
-        SVGFETileElement,
-        SVGFETurbulenceElement,
-        SVGFilterElement,
-        SVGForeignObjectElement,
-        SVGGradientElement,
-        SVGLength,
-        SVGLengthList,
-        SVGLinearGradientElement,
-        SVGMarkerElement,
-        SVGMaskElement,
-        SVGMetadataElement,
-        SVGMPathElement,
-        SVGNumberList,
         SVGPathSegment,
-        SVGPatternElement,
-        SVGPointList,
-        SVGPreserveAspectRatio,
-        SVGRadialGradientElement,
-        SVGScriptElement,
-        SVGSetElement,
-        SVGStopElement,
-        SVGStringList,
-        SVGStyleElement,
-        SVGSwitchElement,
-        SVGSymbolElement,
-        SVGTextContentElement,
-        SVGTextElement,
-        SVGTextPathElement,
-        SVGTextPositioningElement,
-        SVGTitleElement,
-        SVGTransform,
-        SVGTransformList,
-        SVGTSpanElement,
-        SVGUnitTypes,
-        SVGViewElement,
         SyncManager,
         TaskAttributionTiming,
         TextDetector,

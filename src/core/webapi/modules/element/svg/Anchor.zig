@@ -1,9 +1,15 @@
-// SVGAElement — SVG <a> linking interface (feature-detect + relList on SVG anchors).
-
 const js = @import("../../../../js/js.zig");
-const G = @import("Generic.zig");
+const Frame = @import("../../../../browser/Frame.zig");
+const collections = @import("../../collections/collections.zig");
+const Graphics = @import("Graphics.zig");
+const reflect = @import("reflect.zig");
 
-pub const Anchor = G;
+const Anchor = @This();
+_proto: *Graphics,
+
+fn getRelList(self: *Anchor, frame: *Frame) !?*collections.DOMTokenList {
+    return reflect.elementOf(self).getRelList(frame);
+}
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Anchor);
@@ -14,15 +20,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const style = G.JsApi.style;
-    pub const getBBox = G.JsApi.getBBox;
-    pub const getComputedTextLength = G.JsApi.getComputedTextLength;
-    pub const getSubStringLength = G.JsApi.getSubStringLength;
-    pub const getNumberOfChars = G.JsApi.getNumberOfChars;
-    pub const getExtentOfChar = G.JsApi.getExtentOfChar;
-    pub const getStartPositionOfChar = G.JsApi.getStartPositionOfChar;
-    pub const getEndPositionOfChar = G.JsApi.getEndPositionOfChar;
-    pub const getRotationOfChar = G.JsApi.getRotationOfChar;
-    pub const getCharNumAtPosition = G.JsApi.getCharNumAtPosition;
-    pub const relList = G.JsApi.relList;
+    pub const href = bridge.accessor(reflect.string(Anchor, "href"), null, .{});
+    pub const target = bridge.accessor(reflect.string(Anchor, "target"), null, .{});
+    pub const relList = bridge.accessor(Anchor.getRelList, null, .{ .null_as_undefined = true });
 };

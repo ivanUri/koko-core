@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><body><div id="box">x</div></body>
+<script>
+let failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const throws = (fn, name) => { try { fn(); check(false, 'no throw ' + name); } catch (e) { check(e.name === name, name + ' got ' + e.name); } };
+try {
+  const quad = DOMQuad.fromRect({ x: 1, y: 2, width: -3, height: 4 });
+  check(quad.p1 instanceof DOMPoint && quad.p1 === quad.p1 && quad.p2.x === -2 && quad.p3.y === 6, 'fromRect');
+  const bounds = quad.getBounds();
+  check(bounds.x === -2 && bounds.y === 2 && bounds.width === 3 && bounds.height === 4, 'getBounds');
+  check(new DOMQuad().p4.w === 1, 'defaults');
+  check(Number.isNaN(new DOMQuad({ x: NaN }).getBounds().width), 'NaN');
+  check(DOMQuad.fromQuad(quad).p2.x === -2, 'fromQuad');
+  check(JSON.parse(JSON.stringify(quad)).p1.x === 1, 'toJSON');
+
+  const box = document.getElementById('box');
+  check(box.hasPointerCapture(1) === false, 'no capture');
+  box.setPointerCapture(1);
+  check(box.hasPointerCapture(1) === false, 'no button down');
+  throws(() => box.setPointerCapture(7), 'NotFoundError');
+  throws(() => document.createElement('div').setPointerCapture(1), 'InvalidStateError');
+  box.releasePointerCapture(1);
+} catch (e) { failure = failure || String(e); }
+window.testing = { assertOk: () => !failure, printTimeoutState: () => console.log('quad', failure) };
+</script>

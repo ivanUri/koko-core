@@ -14,6 +14,7 @@
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
+const FileSystem = @import("../fs/FileSystem.zig");
 
 pub fn registerTypes() []const type {
     return &.{ StorageManager, StorageEstimate };
@@ -25,10 +26,14 @@ _pad: bool = false,
 
 pub fn estimate(_: *const StorageManager, frame: *Frame) !js.Promise {
     const est = try frame._factory.create(StorageEstimate{
-        ._usage = 0,
-        ._quota = 1024 * 1024 * 1024, // 1 GiB
+        ._usage = if (frame.origin) |origin| if (frame._session.opfs.origins.get(origin)) |store| store.usage else 0 else 0,
+        ._quota = FileSystem.Store.quota,
     });
     return frame.js.local.?.resolvePromise(est);
+}
+
+pub fn getDirectory(_: *const StorageManager, exec: *const js.Execution) !js.Promise {
+    return FileSystem.getDirectory(exec);
 }
 
 const StorageEstimate = struct {
@@ -64,4 +69,5 @@ pub const JsApi = struct {
         pub const empty_with_no_proto = true;
     };
     pub const estimate = bridge.function(StorageManager.estimate, .{});
+    pub const getDirectory = bridge.function(StorageManager.getDirectory, .{});
 };

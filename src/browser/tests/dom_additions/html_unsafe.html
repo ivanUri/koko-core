@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body><div id="box"></div></body>
+<script>
+let failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+try {
+  const box = document.getElementById('box');
+  box.setHTMLUnsafe('<div id="host"><template shadowrootmode="open" shadowrootserializable><b>in</b></template>light</div>');
+  const host = box.firstElementChild;
+  check(host.shadowRoot && host.shadowRoot.innerHTML === '<b>in</b>', 'declarative shadow root');
+  check(host.shadowRoot.serializable === true, 'serializable');
+  check(host.querySelector('template') === null && host.textContent === 'light', 'template removed');
+  check(box.getHTML() === '<div id="host">light</div>', 'plain getHTML ' + box.getHTML());
+  const full = '<div id="host"><template shadowrootmode="open" shadowrootserializable=""><b>in</b></template>light</div>';
+  check(box.getHTML({ serializableShadowRoots: true }) === full, 'serializable getHTML');
+  check(box.getHTML({ shadowRoots: [host.shadowRoot] }) === full, 'listed getHTML');
+
+  // innerHTML stays inert.
+  box.innerHTML = '<div><template shadowrootmode="open">x</template></div>';
+  check(box.firstElementChild.shadowRoot === null && box.querySelector('template'), 'innerHTML inert');
+
+  const parsed = Document.parseHTMLUnsafe('<div><template shadowrootmode="closed">y</template></div>');
+  check(parsed.querySelector('template') === null && parsed.body.firstElementChild.shadowRoot === null, 'closed root');
+
+  const template = document.createElement('template');
+  template.setHTMLUnsafe('<i></i>');
+  check(template.content.firstChild.localName === 'i' && template.childNodes.length === 0, 'template target');
+} catch (e) { failure = failure || String(e); }
+window.testing = { assertOk: () => !failure, printTimeoutState: () => console.log('html_unsafe', failure) };
+</script>

@@ -41,6 +41,9 @@ const AttrAssociatedElement = @import("AttrAssociatedElement.zig");
 const log = @import("../../../../support/log.zig");
 const String = @import("../../../../support/string.zig").String;
 
+const html_unsafe = @import("html_unsafe.zig");
+const fullscreen = @import("fullscreen.zig");
+const DOMRectList = @import("DOMRectList.zig");
 const Element = @This();
 
 fn assert(ok: bool, comptime msg: []const u8, args: anytype) void {
@@ -605,6 +608,27 @@ pub fn setInnerHTML(self: *Element, html: []const u8, frame: *Frame) !void {
     try owner_frame.parseHtmlAsChildren(parent, html);
 }
 
+pub fn setPointerCapture(self: *Element, pointer_id: i32, frame: *Frame) !void {
+    return self.asNode().ownerFrame(frame)._pointer_capture.set(self, pointer_id);
+}
+
+pub fn releasePointerCapture(self: *Element, pointer_id: i32, frame: *Frame) !void {
+    return self.asNode().ownerFrame(frame)._pointer_capture.release(self, pointer_id);
+}
+
+pub fn hasPointerCapture(self: *Element, pointer_id: i32, frame: *Frame) bool {
+    return self.asNode().ownerFrame(frame)._pointer_capture.has(self, pointer_id);
+}
+
+pub fn setHTMLUnsafe(self: *Element, html: []const u8, frame: *Frame) !void {
+    const target = if (self.is(Html.Template)) |template| template.getContent().asNode() else self.asNode();
+    return html_unsafe.setHTML(target, html, frame);
+}
+
+pub fn getHTML(self: *Element, options: ?html_unsafe.GetOptions, frame: *Frame) ![]const u8 {
+    return html_unsafe.getHTML(self.asNode(), options, frame);
+}
+
 pub fn getId(self: *const Element) []const u8 {
     return self.getAttributeSafe(comptime .wrap("id")) orelse "";
 }
@@ -975,8 +999,16 @@ pub fn attachShadowWithOptions(
         // React Strict Mode / SDK re-init may call attachShadow twice on the same
         // element. Return the existing root when the mode matches (open roots are
         // retrievable via element.shadowRoot anyway).
-        if (existing._mode == mode) return existing;
-        return error.AlreadyHasShadowRoot;
+        if (existing._mode != mode) return error.AlreadyHasShadowRoot;
+        // Spec: taking over a declarative root empties it.
+        if (existing._declarative) {
+            const root = existing.asNode();
+            while (root.firstChild()) |child| {
+                frame.removeNode(root, child, .{ .will_be_reconnected = false });
+            }
+            existing._declarative = false;
+        }
+        return existing;
     }
     const shadow_root = try ShadowRoot.init(self, mode, frame, delegates_focus, slot_assignment);
     try frame._element_shadow_roots.put(frame.arena, self, shadow_root);
@@ -3397,10 +3429,7 @@ pub fn getTag(self: *const Element) Tag {
             .head => .head,
             .unknown => .unknown,
         },
-        .svg => |se| switch (se._type) {
-            .svg => .svg,
-            .generic => |g| g._tag,
-        },
+        .svg => |se| se._tag,
     };
 }
 
@@ -3723,6 +3752,11 @@ pub const JsApi = struct {
     pub const customElementRegistry = bridge.accessor(Element.getCustomElementRegistry, null, .{ .null_as_undefined = false });
     pub const attachShadow = bridge.function(_attachShadow, .{ .dom_exception = true });
     pub const insertAdjacentHTML = bridge.function(Element.insertAdjacentHTML, .{ .dom_exception = true });
+    pub const setHTMLUnsafe = bridge.function(Element.setHTMLUnsafe, .{ .dom_exception = true });
+    pub const getHTML = bridge.function(Element.getHTML, .{});
+    pub const setPointerCapture = bridge.function(Element.setPointerCapture, .{ .dom_exception = true });
+    pub const releasePointerCapture = bridge.function(Element.releasePointerCapture, .{ .dom_exception = true });
+    pub const hasPointerCapture = bridge.function(Element.hasPointerCapture, .{});
     pub const insertAdjacentElement = bridge.function(Element.insertAdjacentElement, .{ .dom_exception = true });
     pub const insertAdjacentText = bridge.function(Element.insertAdjacentText, .{ .dom_exception = true });
 
@@ -3773,7 +3807,12 @@ pub const JsApi = struct {
     pub const offsetLeft = bridge.accessor(Element.getOffsetLeft, null, .{});
     pub const offsetWidth = bridge.accessor(Element.getOffsetWidth, null, .{});
     pub const offsetHeight = bridge.accessor(Element.getOffsetHeight, null, .{});
-    pub const getClientRects = bridge.function(Element.getClientRects, .{});
+    pub const getClientRects = bridge.function(_getClientRects, .{});
+    fn _getClientRects(self: *Element, frame: *Frame) !*DOMRectList {
+        return DOMRectList.fromSlice(try self.getClientRects(frame), frame);
+    }
+    pub const requestFullscreen = bridge.function(fullscreen.requestFullscreen, .{});
+    pub const requestPointerLock = bridge.function(fullscreen.requestPointerLock, .{});
     pub const getBoundingClientRect = bridge.function(Element.getBoundingClientRectForJs, .{});
     pub const getElementsByTagName = bridge.function(Element.getElementsByTagName, .{});
     pub const getElementsByTagNameNS = bridge.function(Element.getElementsByTagNameNS, .{ .length = 2 });

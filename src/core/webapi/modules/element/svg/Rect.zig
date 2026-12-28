@@ -1,30 +1,9 @@
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as
-// published by the Free Software Foundation, either version 3 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
 const js = @import("../../../../js/js.zig");
-const Node = @import("../../dom/Node.zig");
-const Element = @import("../../dom/Element.zig");
-const Svg = @import("../Svg.zig");
+const Geometry = @import("Geometry.zig");
+const reflect = @import("reflect.zig");
 
 const Rect = @This();
-_proto: *Svg,
-
-pub fn asElement(self: *Rect) *Element {
-    return self._proto._proto;
-}
-pub fn asNode(self: *Rect) *Node {
-    return self.asElement().asNode();
-}
+_proto: *Geometry,
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Rect);
@@ -34,4 +13,11 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const x = bridge.accessor(reflect.length(Rect, "x", .x, "0"), null, .{});
+    pub const y = bridge.accessor(reflect.length(Rect, "y", .y, "0"), null, .{});
+    pub const width = bridge.accessor(reflect.length(Rect, "width", .x, "0"), null, .{});
+    pub const height = bridge.accessor(reflect.length(Rect, "height", .y, "0"), null, .{});
+    pub const rx = bridge.accessor(reflect.length(Rect, "rx", .x, "0"), null, .{});
+    pub const ry = bridge.accessor(reflect.length(Rect, "ry", .y, "0"), null, .{});
 };

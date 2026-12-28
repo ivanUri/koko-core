@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script>
+let done = false, failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const rejects = (promise, name) => promise.then(() => check(false, 'resolved, expected ' + name), (e) => check(e.name === name, name + ' got ' + e.name));
+
+(async () => {
+  const locks = navigator.locks;
+  const order = [];
+
+  // Exclusive requests run one at a time, in request order.
+  const first = locks.request('a', async (lock) => {
+    check(lock instanceof Lock && lock.name === 'a' && lock.mode === 'exclusive', 'lock shape');
+    await new Promise((r) => setTimeout(r, 5));
+    order.push('first');
+    return 'result';
+  });
+  const second = locks.request('a', () => { order.push('second'); });
+  const state = await locks.query();
+  check(state.held.length === 1 && state.pending.length === 1, 'query');
+  await locks.request('a', { ifAvailable: true }, (lock) => check(lock === null, 'ifAvailable'));
+  check(await first === 'result', 'return value');
+  await second;
+  check(order.join() === 'first,second', 'order ' + order.join());
+
+  // Shared locks are held together.
+  let inside = 0, peak = 0;
+  const reader = async () => { peak = Math.max(peak, ++inside); await null; await null; inside--; };
+  await Promise.all([locks.request('s', { mode: 'shared' }, reader), locks.request('s', { mode: 'shared' }, reader)]);
+  check(peak === 2, 'shared');
+
+  // A throwing callback releases the lock and rejects with the thrown value.
+  const thrown = new RangeError('x');
+  await locks.request('t', () => { throw thrown; }).then(() => check(false, 'throw resolved'), (e) => check(e === thrown, 'thrown identity'));
+  await locks.request('t', (lock) => check(lock !== null, 'released after throw'));
+
+  // Abort only affects a waiting request.
+  let release;
+  const holder = locks.request('b', () => new Promise((r) => { release = r; }));
+  const controller = new AbortController();
+  const waiting = locks.request('b', { signal: controller.signal }, () => check(false, 'aborted request ran'));
+  controller.abort();
+  await rejects(waiting, 'AbortError');
+
+  // Stealing rejects the holder and grants the thief.
+  const thief = locks.request('b', { steal: true }, () => 'stolen');
+  await rejects(holder, 'AbortError');
+  check(await thief === 'stolen', 'steal');
+  release();
+
+  await rejects(locks.request('-x', () => {}), 'NotSupportedError');
+  await rejects(locks.request('c', { steal: true, ifAvailable: true }, () => {}), 'NotSupportedError');
+  await rejects(locks.request('c', { mode: 'other' }, () => {}), 'TypeError');
+
+  const after = await locks.query();
+  check(after.held.length === 0 && after.pending.length === 0, 'leftover');
+  done = true;
+})().catch((e) => { failure = failure || String(e); done = true; });
+
+window.testing = {
+  assertOk: () => done && !failure,
+  printTimeoutState: () => console.log('web-locks', done, failure),
+};
+</script>

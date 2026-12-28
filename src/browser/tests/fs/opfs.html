@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script>
+let done = false, failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const rejects = (promise, name) => promise.then(() => check(false, 'resolved, expected ' + name), (e) => check(e.name === name, name + ' got ' + e.name));
+const text = async (handle) => (await handle.getFile()).text();
+
+(async () => {
+  const root = await navigator.storage.getDirectory();
+  check(root instanceof FileSystemDirectoryHandle && root instanceof FileSystemHandle && root.kind === 'directory' && root.name === '', 'root');
+
+  await rejects(root.getFileHandle('a.txt'), 'NotFoundError');
+  const dir = await root.getDirectoryHandle('d', { create: true });
+  const file = await dir.getFileHandle('a.txt', { create: true });
+  await rejects(root.getFileHandle('d'), 'TypeMismatchError');
+  await rejects(root.getFileHandle('x/y', { create: true }), 'TypeError');
+  check(await file.isSameEntry(await dir.getFileHandle('a.txt')), 'isSameEntry');
+  check((await root.resolve(file)).join('/') === 'd/a.txt', 'resolve');
+  check(await dir.resolve(root) === null, 'resolve outside');
+
+  const writable = await file.createWritable();
+  check(writable instanceof FileSystemWritableFileStream && writable instanceof WritableStream, 'writable shape');
+  await writable.write('hello');
+  await writable.write(new Uint8Array([32]));
+  await writable.write(new Blob(['world']));
+  await writable.write({ type: 'write', position: 0, data: 'J' });
+  check(await text(file) === '', 'visible before close');
+  await rejects(dir.removeEntry('a.txt'), 'NoModificationAllowedError');
+  await writable.close();
+  check(await text(file) === 'Jello world', 'content ' + await text(file));
+  const snapshot = await file.getFile();
+  check(snapshot instanceof File && snapshot.name === 'a.txt' && snapshot.type === 'text/plain', 'file');
+
+  const second = await file.createWritable({ keepExistingData: true });
+  await second.truncate(5);
+  await second.seek(5);
+  await second.write('!');
+  await second.close();
+  check(await text(file) === 'Jello!', 'truncate and seek');
+
+  const aborted = await file.createWritable();
+  await aborted.write('discard');
+  await aborted.abort();
+  check(await text(file) === 'Jello!', 'abort');
+
+  const names = [];
+  for await (const [name, handle] of root) names.push(name + ':' + handle.kind);
+  check(names.join() === 'd:directory', 'entries ' + names.join());
+  for await (const key of dir.keys()) check(key === 'a.txt', 'keys');
+
+  await rejects(root.removeEntry('d'), 'InvalidModificationError');
+  await root.removeEntry('d', { recursive: true });
+  await rejects(file.getFile(), 'NotFoundError');
+  done = true;
+})().catch((e) => { failure = failure || String(e); done = true; });
+
+window.testing = {
+  assertOk: () => done && !failure,
+  printTimeoutState: () => console.log('fs', done, failure),
+};
+</script>

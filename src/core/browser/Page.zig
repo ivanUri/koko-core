@@ -125,6 +125,12 @@ queued_queued_navigation: std.ArrayList(*Frame) = .empty,
 // The root Frame of this Page. Non-optional — a Page always has a root frame.
 frame: Frame,
 
+// Web Locks arbitration shared by every realm of this Page.
+web_locks: @import("../webapi/modules/web-locks/LockManager.zig").Registry = .{},
+
+// Open FileSystemWritableFileStreams, released with their realm.
+file_writables: @import("../webapi/modules/fs/FileSystem.zig").Writables = .{},
+
 // BroadcastChannel registry keyed by "{origin_key}\x1f{channel_name}".
 broadcast_channels: std.StringHashMapUnmanaged(std.ArrayList(*BroadcastChannel)) = .empty,
 

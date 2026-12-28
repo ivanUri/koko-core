@@ -18,9 +18,15 @@ const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Node = @import("../dom/Node.zig");
 const Element = @import("../dom/Element.zig");
-const DOMRect = @import("../dom/DOMRect.zig");
 const SVGRect = @import("../dom/SVGRect.zig");
-pub const Generic = @import("svg/Generic.zig");
+const AnimatedString = @import("../svg/AnimatedString.zig");
+
+const Anchor = @import("svg/Anchor.zig");
+const Rect = @import("svg/Rect.zig");
+const SvgRoot = @import("svg/SvgRoot.zig");
+pub const Graphics = @import("svg/Graphics.zig");
+pub const Geometry = @import("svg/Geometry.zig");
+pub const classes = @import("svg/classes.zig");
 
 const String = @import("../../../../support/string.zig").String;
 
@@ -29,25 +35,155 @@ pub const _webapi_svg_element = true;
 _type: Type,
 _proto: *Element,
 _tag_name: String, // Svg elements are case-preserving
+_tag: Element.Tag = .unknown,
 
+/// The concrete interface of the element. Abstract interfaces are reached by
+/// following `_proto` from here. `unknown` is a plain `SVGElement`.
 pub const Type = union(enum) {
-    svg,
-    generic: *Generic,
+    unknown: void,
+    svg: *SvgRoot,
+    a: *Anchor,
+    rect: *Rect,
+    g: *classes.G,
+    defs: *classes.Defs,
+    @"switch": *classes.Switch,
+    use: *classes.Use,
+    image: *classes.Image,
+    foreignObject: *classes.ForeignObject,
+    symbol: *classes.Symbol,
+    circle: *classes.Circle,
+    ellipse: *classes.Ellipse,
+    line: *classes.Line,
+    path: *classes.Path,
+    polygon: *classes.Polygon,
+    polyline: *classes.Polyline,
+    text: *classes.Text,
+    tspan: *classes.TSpan,
+    textPath: *classes.TextPath,
+    linearGradient: *classes.LinearGradient,
+    radialGradient: *classes.RadialGradient,
+    stop: *classes.Stop,
+    pattern: *classes.Pattern,
+    marker: *classes.Marker,
+    clipPath: *classes.ClipPath,
+    mask: *classes.Mask,
+    view: *classes.View,
+    title: *classes.Title,
+    desc: *classes.Desc,
+    metadata: *classes.Metadata,
+    script: *classes.Script,
+    style: *classes.Style,
+    filter: *classes.Filter,
+    feBlend: *classes.FEBlend,
+    feColorMatrix: *classes.FEColorMatrix,
+    feComponentTransfer: *classes.FEComponentTransfer,
+    feFuncR: *classes.FEFuncR,
+    feFuncG: *classes.FEFuncG,
+    feFuncB: *classes.FEFuncB,
+    feFuncA: *classes.FEFuncA,
+    feComposite: *classes.FEComposite,
+    feConvolveMatrix: *classes.FEConvolveMatrix,
+    feDiffuseLighting: *classes.FEDiffuseLighting,
+    feSpecularLighting: *classes.FESpecularLighting,
+    feDisplacementMap: *classes.FEDisplacementMap,
+    feDistantLight: *classes.FEDistantLight,
+    fePointLight: *classes.FEPointLight,
+    feSpotLight: *classes.FESpotLight,
+    feDropShadow: *classes.FEDropShadow,
+    feGaussianBlur: *classes.FEGaussianBlur,
+    feFlood: *classes.FEFlood,
+    feImage: *classes.FEImage,
+    feMerge: *classes.FEMerge,
+    feMergeNode: *classes.FEMergeNode,
+    feMorphology: *classes.FEMorphology,
+    feOffset: *classes.FEOffset,
+    feTile: *classes.FETile,
+    feTurbulence: *classes.FETurbulence,
+    animate: *classes.Animate,
+    set: *classes.Set,
+    animateMotion: *classes.AnimateMotion,
+    animateTransform: *classes.AnimateTransform,
+    mpath: *classes.MPath,
+};
+
+/// Local names (case-sensitive) and the class each one creates.
+pub const tags = .{
+    .{ "svg", SvgRoot },
+    .{ "a", Anchor },
+    .{ "rect", Rect },
+    .{ "g", classes.G },
+    .{ "defs", classes.Defs },
+    .{ "switch", classes.Switch },
+    .{ "use", classes.Use },
+    .{ "image", classes.Image },
+    .{ "foreignObject", classes.ForeignObject },
+    .{ "symbol", classes.Symbol },
+    .{ "circle", classes.Circle },
+    .{ "ellipse", classes.Ellipse },
+    .{ "line", classes.Line },
+    .{ "path", classes.Path },
+    .{ "polygon", classes.Polygon },
+    .{ "polyline", classes.Polyline },
+    .{ "text", classes.Text },
+    .{ "tspan", classes.TSpan },
+    .{ "textPath", classes.TextPath },
+    .{ "linearGradient", classes.LinearGradient },
+    .{ "radialGradient", classes.RadialGradient },
+    .{ "stop", classes.Stop },
+    .{ "pattern", classes.Pattern },
+    .{ "marker", classes.Marker },
+    .{ "clipPath", classes.ClipPath },
+    .{ "mask", classes.Mask },
+    .{ "view", classes.View },
+    .{ "title", classes.Title },
+    .{ "desc", classes.Desc },
+    .{ "metadata", classes.Metadata },
+    .{ "script", classes.Script },
+    .{ "style", classes.Style },
+    .{ "filter", classes.Filter },
+    .{ "feBlend", classes.FEBlend },
+    .{ "feColorMatrix", classes.FEColorMatrix },
+    .{ "feComponentTransfer", classes.FEComponentTransfer },
+    .{ "feFuncR", classes.FEFuncR },
+    .{ "feFuncG", classes.FEFuncG },
+    .{ "feFuncB", classes.FEFuncB },
+    .{ "feFuncA", classes.FEFuncA },
+    .{ "feComposite", classes.FEComposite },
+    .{ "feConvolveMatrix", classes.FEConvolveMatrix },
+    .{ "feDiffuseLighting", classes.FEDiffuseLighting },
+    .{ "feSpecularLighting", classes.FESpecularLighting },
+    .{ "feDisplacementMap", classes.FEDisplacementMap },
+    .{ "feDistantLight", classes.FEDistantLight },
+    .{ "fePointLight", classes.FEPointLight },
+    .{ "feSpotLight", classes.FESpotLight },
+    .{ "feDropShadow", classes.FEDropShadow },
+    .{ "feGaussianBlur", classes.FEGaussianBlur },
+    .{ "feFlood", classes.FEFlood },
+    .{ "feImage", classes.FEImage },
+    .{ "feMerge", classes.FEMerge },
+    .{ "feMergeNode", classes.FEMergeNode },
+    .{ "feMorphology", classes.FEMorphology },
+    .{ "feOffset", classes.FEOffset },
+    .{ "feTile", classes.FETile },
+    .{ "feTurbulence", classes.FETurbulence },
+    .{ "animate", classes.Animate },
+    .{ "set", classes.Set },
+    .{ "animateMotion", classes.AnimateMotion },
+    .{ "animateTransform", classes.AnimateTransform },
+    .{ "mpath", classes.MPath },
 };
 
 pub fn is(self: *Svg, comptime T: type) ?*T {
-    const info = @typeInfo(Type).@"union";
-    inline for (info.field_names, info.field_types) |name, field_type| {
-        if (@field(Type, name) == self._type) {
-            if (field_type == T) {
-                return &@field(self._type, name);
-            }
-            if (field_type == *T) {
-                return @field(self._type, name);
-            }
-        }
+    switch (self._type) {
+        inline else => |leaf| return if (@TypeOf(leaf) == void) null else upcast(T, leaf),
     }
-    return null;
+}
+
+fn upcast(comptime T: type, node: anytype) ?*T {
+    const Current = @TypeOf(node.*);
+    if (Current == T) return node;
+    if (Current == Svg) return null;
+    return upcast(T, node._proto);
 }
 
 pub fn asElement(self: *Svg) *Element {
@@ -57,13 +193,6 @@ pub fn asNode(self: *Svg) *Node {
     return self.asElement().asNode();
 }
 
-// ---------------------------------------------------------------------------
-// SVGGraphicsElement / SVGTextContentElement geometry surface
-// ---------------------------------------------------------------------------
-//
-// SVG text geometry remains an approximation until a full SVG layout engine
-// exists. Derive it from document text and presentation attributes, never
-// from element IDs, CSS class names or recorded browser probe results.
 const default_font_size: f64 = 16;
 const estimated_glyph_width_ratio: f64 = 0.55;
 
@@ -75,7 +204,7 @@ fn numericAttribute(element: *const Element, comptime name: []const u8) ?f64 {
     return if (std.math.isFinite(value)) value else null;
 }
 
-fn estimateSvgFontSize(self: *Svg) f64 {
+pub fn fontSize(self: *Svg) f64 {
     const size = numericAttribute(self.asElement(), "font-size") orelse default_font_size;
     return @max(0, size);
 }
@@ -85,8 +214,8 @@ fn textLength(self: *Svg, frame: *Frame) usize {
     return std.unicode.utf8CountCodepoints(text) catch text.len;
 }
 
-fn estimateSvgTextWidth(self: *Svg, frame: *Frame) f64 {
-    return @as(f64, @floatFromInt(self.textLength(frame))) * self.estimateSvgFontSize() * estimated_glyph_width_ratio;
+pub fn textWidth(self: *Svg, frame: *Frame) f64 {
+    return @as(f64, @floatFromInt(self.textLength(frame))) * self.fontSize() * estimated_glyph_width_ratio;
 }
 
 fn svgFrame(self: *Svg, frame: *Frame) *Frame {
@@ -94,34 +223,8 @@ fn svgFrame(self: *Svg, frame: *Frame) *Frame {
 }
 
 /// https://svgwg.org/svg2-draft/coords.html#__svg__SVGGraphicsElement__getBBox
-pub fn getBBox(self: *Svg, frame: *Frame) !*SVGRect {
-    const owner = svgFrame(self, frame);
-    const element = self.asElement();
-    const tag = self._tag_name.str();
-    if (std.mem.eql(u8, tag, "rect") or std.mem.eql(u8, tag, "image")) {
-        return SVGRect.init(numericAttribute(element, "x") orelse 0, numericAttribute(element, "y") orelse 0, @max(0, numericAttribute(element, "width") orelse 0), @max(0, numericAttribute(element, "height") orelse 0), owner);
-    }
-    if (std.mem.eql(u8, tag, "circle") or std.mem.eql(u8, tag, "ellipse")) {
-        const r = @max(0, numericAttribute(element, "r") orelse 0);
-        const rx = @max(0, numericAttribute(element, "rx") orelse r);
-        const ry = @max(0, numericAttribute(element, "ry") orelse r);
-        return SVGRect.init((numericAttribute(element, "cx") orelse 0) - rx, (numericAttribute(element, "cy") orelse 0) - ry, rx * 2, ry * 2, owner);
-    }
-    if (std.mem.eql(u8, tag, "line")) {
-        const x1 = numericAttribute(element, "x1") orelse 0;
-        const y1 = numericAttribute(element, "y1") orelse 0;
-        const x2 = numericAttribute(element, "x2") orelse 0;
-        const y2 = numericAttribute(element, "y2") orelse 0;
-        return SVGRect.init(@min(x1, x2), @min(y1, y2), @abs(x2 - x1), @abs(y2 - y1), owner);
-    }
-    const width = self.estimateSvgTextWidth(owner);
-    const height = if (width > 0) self.estimateSvgFontSize() else 0;
-    return SVGRect.init(numericAttribute(element, "x") orelse 0, (numericAttribute(element, "y") orelse 0) - height, width, height, owner);
-}
-
-/// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getComputedTextLength
 pub fn getComputedTextLength(self: *Svg, frame: *Frame) f64 {
-    return self.estimateSvgTextWidth(svgFrame(self, frame));
+    return self.textWidth(svgFrame(self, frame));
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getSubStringLength
@@ -129,7 +232,7 @@ pub fn getSubStringLength(self: *Svg, char_num: u32, n_chars: u32, frame: *Frame
     const count = self.textLength(svgFrame(self, frame));
     const start = @min(@as(usize, char_num), count);
     const length = @min(@as(usize, n_chars), count - start);
-    return @as(f64, @floatFromInt(length)) * self.estimateSvgFontSize() * estimated_glyph_width_ratio;
+    return @as(f64, @floatFromInt(length)) * self.fontSize() * estimated_glyph_width_ratio;
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getNumberOfChars
@@ -142,7 +245,7 @@ pub fn getExtentOfChar(self: *Svg, char_num: u32, frame: *Frame) !*SVGRect {
     const owner = svgFrame(self, frame);
     if (char_num >= self.textLength(owner)) return SVGRect.init(0, 0, 0, 0, owner);
     const element = self.asElement();
-    const height = self.estimateSvgFontSize();
+    const height = self.fontSize();
     const width = height * estimated_glyph_width_ratio;
     const x = (numericAttribute(element, "x") orelse 0) + @as(f64, @floatFromInt(char_num)) * width;
     const y = (numericAttribute(element, "y") orelse 0) - height;
@@ -150,33 +253,22 @@ pub fn getExtentOfChar(self: *Svg, char_num: u32, frame: *Frame) !*SVGRect {
 }
 
 /// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getStartPositionOfChar
-pub fn getStartPositionOfChar(_: *Svg, _: u32, frame: *Frame) !*DOMRect {
-    // Spec returns SVGPoint; DOMRect with width=height=0 satisfies the
-    // x/y probe pattern used by tests/fingerprinting until we add SVGPoint.
-    return DOMRect.init(0, 0, 0, 0, frame);
-}
-
-/// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getEndPositionOfChar
-pub fn getEndPositionOfChar(_: *Svg, _: u32, frame: *Frame) !*DOMRect {
-    return DOMRect.init(0, 0, 0, 0, frame);
-}
-
-/// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getRotationOfChar
-pub fn getRotationOfChar(_: *Svg, _: u32) f64 {
-    return 0;
-}
-
-/// https://svgwg.org/svg2-draft/text.html#__svg__SVGTextContentElement__getCharNumAtPosition
-pub fn getCharNumAtPosition(_: *Svg, _: f64, _: f64) i32 {
-    return -1;
-}
-
-/// CSSOM `Element.style` — required for React/Next hydration of SVG icons
-/// (`host.style.fill = ...`). HTMLElement already exposes this; SVGElement
-/// must too because Element.prototype.style is not always visible on the
-/// SVG prototype chain in our bridge.
 pub fn getStyle(self: *Svg, frame: *Frame) !*@import("../css/CSSStyleProperties.zig") {
     return self.asElement().getOrCreateStyle(frame);
+}
+
+fn getClassName(self: *Svg, frame: *Frame) !*AnimatedString {
+    return AnimatedString.of(self._proto, "class", self.svgFrame(frame));
+}
+
+/// The nearest ancestor `<svg>`, null for the outermost one.
+fn getOwnerSVGElement(self: *Svg) ?*Element {
+    var current = self.asNode().parentElement();
+    while (current) |element| : (current = element.asNode().parentElement()) {
+        if (element._namespace != .svg) return null;
+        if (std.mem.eql(u8, element.getLocalName(), "svg")) return element;
+    }
+    return null;
 }
 
 pub const JsApi = struct {
@@ -193,16 +285,9 @@ pub const JsApi = struct {
         const style_props = try self.getStyle(frame);
         try style_props.asCSSStyleDeclaration().setCssText(text, frame);
     }
-    pub const getBBox = bridge.function(Svg.getBBox, .{});
-    pub const getComputedTextLength = bridge.function(Svg.getComputedTextLength, .{});
-    pub const getSubStringLength = bridge.function(Svg.getSubStringLength, .{});
-    pub const getNumberOfChars = bridge.function(Svg.getNumberOfChars, .{});
-    pub const getExtentOfChar = bridge.function(Svg.getExtentOfChar, .{});
-    pub const getStartPositionOfChar = bridge.function(Svg.getStartPositionOfChar, .{});
-    pub const getEndPositionOfChar = bridge.function(Svg.getEndPositionOfChar, .{});
-    pub const getRotationOfChar = bridge.function(Svg.getRotationOfChar, .{});
-    pub const getCharNumAtPosition = bridge.function(Svg.getCharNumAtPosition, .{});
-
+    pub const className = bridge.accessor(Svg.getClassName, null, .{});
+    pub const ownerSVGElement = bridge.accessor(Svg.getOwnerSVGElement, null, .{});
+    pub const viewportElement = bridge.accessor(Svg.getOwnerSVGElement, null, .{});
     // Generated by compatibility/bindings/fill.mjs from the pinned WebIDL.
     pub const autofocus = bridge.accessor(Reflection.Boolean(Svg, "autofocus").get, Reflection.Boolean(Svg, "autofocus").set, .{});
 };

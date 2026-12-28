@@ -37,6 +37,7 @@ const WorkerNavigator = @This();
 _pad: bool = false,
 _ua_data: NavigatorUAData = .{},
 _permissions: Permissions = .{},
+_locks: navigator_extras.LockManager = .{},
 _storage: StorageManager = .{},
 _gpu: navigator_extras.GPU = .{},
 
@@ -113,6 +114,10 @@ pub fn getGpu(self: *WorkerNavigator) *navigator_extras.GPU {
     return &self._gpu;
 }
 
+pub fn getLocks(self: *WorkerNavigator) *navigator_extras.LockManager {
+    return &self._locks;
+}
+
 pub fn getPermissions(self: *WorkerNavigator) *Permissions {
     return &self._permissions;
 }
@@ -154,6 +159,7 @@ pub const JsApi = struct {
     pub const cookieEnabled = bridge.attribute(true, .{});
     pub const pdfViewerEnabled = bridge.accessor(WorkerNavigator.getPdfViewerEnabled, null, .{});
     pub const permissions = bridge.accessor(WorkerNavigator.getPermissions, null, .{});
+    pub const locks = bridge.accessor(WorkerNavigator.getLocks, null, .{});
     pub const storage = bridge.accessor(WorkerNavigator.getStorage, null, .{});
 };
 

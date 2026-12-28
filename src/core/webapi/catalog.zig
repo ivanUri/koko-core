@@ -70,6 +70,9 @@ pub const PageTypes = &.{
     @import("./modules/dom/DOMMatrix.zig"),
     @import("./modules/dom/DOMPointReadOnly.zig"),
     @import("./modules/dom/DOMPoint.zig"),
+    @import("./modules/dom/DOMQuad.zig"),
+    @import("./modules/dom/DOMRectList.zig"),
+    @import("./modules/svg/registry.zig"),
     @import("./modules/dom/DOMParser.zig"),
     @import("./modules/dom/XMLSerializer.zig"),
     @import("./modules/dom/AbstractRange.zig"),
@@ -152,8 +155,6 @@ pub const PageTypes = &.{
     @import("./modules/element/html/ValidityState.zig"),
     @import("./modules/element/html/Marquee.zig"),
     @import("./modules/element/Svg.zig"),
-    @import("./modules/element/svg/Generic.zig"),
-    @import("./modules/element/svg/Anchor.zig"),
     @import("./modules/encoding/TextDecoder.zig"),
     @import("./modules/encoding/TextEncoder.zig"),
     @import("./modules/encoding/TextEncoderStream.zig"),
@@ -334,6 +335,9 @@ pub const PageTypes = &.{
     @import("./modules/element/ElementInternals.zig"),
     @import("./modules/element/html/Media.zig").TimeRanges,
     @import("./modules/html/navigator_extras.zig").PushSubscription,
+    @import("./modules/geolocation/Geolocation.zig"),
+    @import("./modules/web-locks/LockManager.zig").Lock,
+    @import("./modules/fs/FileSystem.zig"),
 };
 
 pub const WorkerTypes = &.{
@@ -405,6 +409,9 @@ pub const WorkerTypes = &.{
     @import("./modules/event/data/USBConnectionEvent.zig"),
     @import("./modules/event/data/WebGLContextEvent.zig"),
     // END generated events: dedicated_worker
+    @import("./modules/web-locks/LockManager.zig"),
+    @import("./modules/web-locks/LockManager.zig").Lock,
+    @import("./modules/fs/FileSystem.zig"),
 };
 
 pub const SharedWorkerTypes = &.{
@@ -470,4 +477,7 @@ pub const SharedWorkerTypes = &.{
     @import("./modules/event/data/USBConnectionEvent.zig"),
     @import("./modules/event/data/WebGLContextEvent.zig"),
     // END generated events: shared_worker
+    @import("./modules/web-locks/LockManager.zig"),
+    @import("./modules/web-locks/LockManager.zig").Lock,
+    @import("./modules/fs/FileSystem.zig"),
 };

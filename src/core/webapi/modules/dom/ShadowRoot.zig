@@ -46,6 +46,9 @@ _mode: Mode,
 _host: *Element,
 _owner_frame: *Frame,
 _delegates_focus: bool = false,
+_serializable: bool = false,
+/// Attached from markup; the first matching `attachShadow` call takes it over.
+_declarative: bool = false,
 _slot_assignment: SlotAssignment = .named,
 _elements_by_id: std.StringHashMapUnmanaged(*Element) = .{},
 _removed_ids: std.StringHashMapUnmanaged(void) = .{},
@@ -139,6 +142,18 @@ pub fn getInnerHTML(self: *ShadowRoot, frame: *Frame) ![]const u8 {
 
 pub fn setInnerHTML(self: *ShadowRoot, html: []const u8, frame: *Frame) !void {
     try self._proto.setInnerHTML(html, frame);
+}
+
+pub fn setHTMLUnsafe(self: *ShadowRoot, html: []const u8, frame: *Frame) !void {
+    return @import("html_unsafe.zig").setHTML(self.asNode(), html, frame);
+}
+
+pub fn getHTML(self: *ShadowRoot, options: ?@import("html_unsafe.zig").GetOptions, frame: *Frame) ![]const u8 {
+    return @import("html_unsafe.zig").getHTML(self.asNode(), options, frame);
+}
+
+pub fn getSerializable(self: *const ShadowRoot) bool {
+    return self._serializable;
 }
 
 pub fn getElementById(self: *ShadowRoot, id: []const u8, frame: *Frame) ?*Element {
@@ -316,6 +331,11 @@ pub const JsApi = struct {
     pub const delegatesFocus = bridge.accessor(ShadowRoot.getDelegatesFocus, null, .{});
     pub const slotAssignment = bridge.accessor(ShadowRoot.getSlotAssignment, null, .{});
     pub const innerHTML = bridge.accessor(ShadowRoot.getInnerHTML, ShadowRoot.setInnerHTML, .{});
+    pub const setHTMLUnsafe = bridge.function(ShadowRoot.setHTMLUnsafe, .{ .dom_exception = true });
+    pub const getHTML = bridge.function(ShadowRoot.getHTML, .{});
+    pub const fullscreenElement = bridge.attribute(null, .{});
+    pub const pointerLockElement = bridge.attribute(null, .{});
+    pub const serializable = bridge.accessor(ShadowRoot.getSerializable, null, .{});
     pub const activeElement = bridge.accessor(ShadowRoot.getActiveElement, null, .{});
     pub const styleSheets = bridge.accessor(ShadowRoot.getStyleSheets, null, .{});
     pub const getElementById = bridge.function(_getElementById, .{});

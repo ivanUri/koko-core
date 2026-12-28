@@ -1,64 +1,33 @@
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as
-// published by the Free Software Foundation, either version 3 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+// https://svgwg.org/svg2-draft/types.html#InterfaceSVGGraphicsElement
 
 const js = @import("../../../../js/js.zig");
-const Node = @import("../../dom/Node.zig");
-const Element = @import("../../dom/Element.zig");
-const SvgElement = @import("../Svg.zig");
-
-pub const Svg = @import("../Svg.zig");
-pub const G = @import("G.zig");
-pub const A = @import("Anchor.zig").Anchor;
-pub const Use = @import("Use.zig");
-pub const Image = @import("Image.zig");
-pub const Defs = @import("Defs.zig");
-pub const Geometry = @import("Geometry.zig");
+const Frame = @import("../../../../browser/Frame.zig");
+const DOMMatrix = @import("../../dom/DOMMatrix.zig");
+const SVGRect = @import("../../dom/SVGRect.zig");
+const values = @import("../../svg/values.zig");
+const Svg = @import("../Svg.zig");
+const reflect = @import("reflect.zig");
+const shapes = @import("shapes.zig");
 
 const Graphics = @This();
-_proto: *SvgElement,
-_type: Type,
+_proto: *Svg,
 
-pub const Type = union(enum) {
-    svg: *Svg,
-    g: *G,
-    a: *A,
-    use: *Use,
-    image: *Image,
-    defs: *Defs,
-    geometry: *Geometry,
-};
-
-pub fn is(self: *Graphics, comptime T: type) ?*T {
-    const info = @typeInfo(Type).@"union";
-    inline for (info.field_names, info.field_types) |name, field_type| {
-        if (@field(Type, name) == self._type) {
-            if (field_type == *T) {
-                return @field(self._type, name);
-            }
-        }
-    }
-    if (self._type == .geometry) {
-        return self._type.geometry.is(T);
-    }
-    return null;
+pub fn getBBox(self: *Graphics, frame: *Frame) !*SVGRect {
+    const owner = reflect.elementOf(self).asNode().ownerFrame(frame);
+    const box = try shapes.boundingBox(self._proto, owner);
+    return SVGRect.init(box.x, box.y, box.width, box.height, owner);
 }
 
-pub fn asElement(self: *Graphics) *Element {
-    return self._proto.asElement();
+fn getCTM(self: *Graphics, frame: *Frame) !?*DOMMatrix {
+    const matrix = shapes.matrixToViewport(reflect.elementOf(self), false, frame) orelse return null;
+    return try values.toDOMMatrix(matrix, frame);
 }
-pub fn asNode(self: *Graphics) *Node {
-    return self.asElement().asNode();
+
+fn getScreenCTM(self: *Graphics, frame: *Frame) !?*DOMMatrix {
+    const element = reflect.elementOf(self);
+    if (!element.asNode().isConnected()) return null;
+    const matrix = shapes.screenMatrix(element, frame) orelse return null;
+    return try values.toDOMMatrix(matrix, frame);
 }
 
 pub const JsApi = struct {
@@ -69,4 +38,11 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    pub const transform = bridge.accessor(reflect.transformList(Graphics, "transform"), null, .{});
+    pub const requiredExtensions = bridge.accessor(reflect.stringList(Graphics, "requiredExtensions", ' '), null, .{});
+    pub const systemLanguage = bridge.accessor(reflect.stringList(Graphics, "systemLanguage", ','), null, .{});
+    pub const getBBox = bridge.function(Graphics.getBBox, .{});
+    pub const getCTM = bridge.function(Graphics.getCTM, .{});
+    pub const getScreenCTM = bridge.function(Graphics.getScreenCTM, .{});
 };
