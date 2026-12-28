@@ -1,11 +1,9 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 686 generated definitions for page; WebRef inventory has 2876 total definitions.
+// Scope: 683 generated definitions for page; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
-const EventListener = @import("../modules/dom/generated/EventListener.zig");
-const XPathNSResolver = @import("../modules/dom/generated/XPathNSResolver.zig");
 const AbsoluteOrientationSensor = @import("../modules/orientation-sensor/generated/AbsoluteOrientationSensor.zig");
 const Accelerometer = @import("../modules/accelerometer/Accelerometer.zig");
 const Alarms = @import("../modules/webextensions/generated/Alarms.zig");
@@ -344,7 +342,6 @@ const NDEFMessage = @import("../modules/web-nfc/generated/NDEFMessage.zig");
 const NDEFReader = @import("../modules/web-nfc/generated/NDEFReader.zig");
 const NDEFReadingEvent = @import("../modules/web-nfc/generated/NDEFReadingEvent.zig");
 const NDEFRecord = @import("../modules/web-nfc/generated/NDEFRecord.zig");
-const NodeRange = @import("../modules/dom/generated/NodeRange.zig");
 const NotRestoredReasonDetails = @import("../modules/html/generated/NotRestoredReasonDetails.zig");
 const NotRestoredReasons = @import("../modules/html/generated/NotRestoredReasons.zig");
 const NV_shader_noperspective_interpolation = @import("../modules/nv_shader_noperspective_interpolation/generated/NV_shader_noperspective_interpolation.zig");
@@ -693,8 +690,6 @@ const TestUtils = @import("../modules/testutils/generated/TestUtils.zig");
 
 pub fn registerTypes() []const type {
     return &.{
-        EventListener,
-        XPathNSResolver,
         AbsoluteOrientationSensor,
         Accelerometer,
         Alarms,
@@ -1033,7 +1028,6 @@ pub fn registerTypes() []const type {
         NDEFReader,
         NDEFReadingEvent,
         NDEFRecord,
-        NodeRange,
         NotRestoredReasonDetails,
         NotRestoredReasons,
         NV_shader_noperspective_interpolation,

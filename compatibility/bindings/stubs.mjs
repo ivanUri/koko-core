@@ -462,10 +462,15 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
   const actualNames = await existingInterfaceNames(actual);
   const actualRecords = await existingInterfaces(actual);
   const actualByName = new Map(actualRecords.flatMap((item) => interfaceNames(item).map((name) => [name, item])));
-  const definitions = mergeDefinitions(expectedDefinitions.filter((definition) =>
-    ["interface", "callback-interface", "namespace"].includes(definition.kind) &&
+  // Callback interfaces are WebIDL conversion contracts, not constructible
+  // globals. Their runtime values are JavaScript functions/objects handled by
+  // the callback conversion layer, so generating a second empty class for
+  // them is both misleading and observable.
+  const runtimeDefinitions = expectedDefinitions.filter((definition) =>
+    ["interface", "namespace"].includes(definition.kind) &&
     definition.applicable !== false && !actualNames.has(definition.name)
-  ));
+  );
+  const definitions = mergeDefinitions(runtimeDefinitions);
   const destination = resolve(output);
   await mkdir(destination, { recursive: true });
   const imports = [];
@@ -478,10 +483,16 @@ export async function generateZigStubs({ inventory, actual = null, output, aggre
     imports.push({ definition, fileName });
   }
   for (const definition of expectedDefinitions.filter((item) =>
-    ["interface", "callback-interface", "namespace"].includes(item.kind) && item.applicable !== false && actualByName.has(item.name)
+    ["interface", "namespace"].includes(item.kind) && item.applicable !== false && actualByName.has(item.name)
   )) {
-    const owner = actualByName.get(definition.name)?.source?.file ?? "unknown owner";
-    const actualMembers = [...(actualByName.get(definition.name)?.members ?? []), ...(actualByName.get(definition.name)?.constructors ?? [])];
+    const ownerRecord = actualByName.get(definition.name);
+    // A legacy WebIDL identity mapped to a canonical owner (for example
+    // NodeRange -> AbstractRange) must not leave a second structural file
+    // behind. The canonical owner's supplement already carries the review
+    // state for the shared implementation.
+    if (ownerRecord.name !== definition.name) continue;
+    const owner = ownerRecord.source?.file ?? "unknown owner";
+    const actualMembers = [...(ownerRecord.members ?? []), ...(ownerRecord.constructors ?? [])];
     const missing = (definition.members ?? []).filter((member) => !actualMembers.some((candidate) => sameMemberIdentity(member, candidate)));
     const unverified = (definition.members ?? []).filter((member) => actualMembers.some((candidate) => sameMemberIdentity(member, candidate)) &&
       !actualMembers.some((candidate) => sameMemberIdentity(member, candidate) && actualMemberMatches(member, candidate)));

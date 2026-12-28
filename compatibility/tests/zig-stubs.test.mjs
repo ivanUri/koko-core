@@ -87,6 +87,43 @@ test("Zig WebIDL stubs match public bridge names, not internal owner names", asy
   }
 });
 
+test("Zig WebIDL stubs do not materialize callback interfaces as globals", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "koko-zig-stubs-callback-"));
+  try {
+    const output = path.join(root, "generated_stubs");
+    const aggregate = path.join(root, "generated_stubs.zig");
+    const inventory = {
+      definitions: [
+        {
+          id: "webref/callback-interface/EventListener",
+          kind: "callback-interface",
+          name: "EventListener",
+          source: { file: "dom.idl" },
+          members: [{ kind: "operation", name: "handleEvent", returnType: "undefined", arguments: [] }],
+        },
+        { id: "webref/interface/NodeRange", kind: "interface", name: "NodeRange", source: { file: "dom.idl" }, members: [] },
+        { id: "webref/interface/DOMThing", kind: "interface", name: "DOMThing", source: { file: "dom.idl" }, members: [] },
+      ],
+    };
+    const actual = {
+      interfaces: [{
+        name: "AbstractRange",
+        meta: { webidl_name: "NodeRange" },
+        source: { file: "src/core/webapi/modules/dom/AbstractRange.zig" },
+      }],
+    };
+
+    const result = await generateZigStubs({ inventory, actual, output, aggregate });
+    assert.equal(result.generated, 1);
+    assert.deepEqual(await readdir(path.join(output, "dom", "generated")), ["DOMThing.zig"]);
+    const aggregateSource = await readFile(aggregate, "utf8");
+    assert.doesNotMatch(aggregateSource, /EventListener/);
+    assert.match(aggregateSource, /DOMThing/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("Zig WebIDL stubs materialize members from the flat manifest table", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "koko-zig-stubs-flat-"));
   try {

@@ -1,11 +1,9 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 218 generated definitions for shared_worker; WebRef inventory has 2876 total definitions.
+// Scope: 216 generated definitions for shared_worker; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
-const EventListener = @import("../modules/dom/generated/EventListener.zig");
-const XPathNSResolver = @import("../modules/dom/generated/XPathNSResolver.zig");
 const Alarms = @import("../modules/webextensions/generated/Alarms.zig");
 const ANGLE_instanced_arrays = @import("../modules/angle_instanced_arrays/generated/ANGLE_instanced_arrays.zig");
 const BackgroundFetchManager = @import("../modules/background-fetch/generated/BackgroundFetchManager.zig");
@@ -225,8 +223,6 @@ const TestUtils = @import("../modules/testutils/generated/TestUtils.zig");
 
 pub fn registerTypes() []const type {
     return &.{
-        EventListener,
-        XPathNSResolver,
         Alarms,
         ANGLE_instanced_arrays,
         BackgroundFetchManager,

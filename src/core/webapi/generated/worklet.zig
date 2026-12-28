@@ -1,11 +1,9 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 36 generated definitions for worklet; WebRef inventory has 2876 total definitions.
+// Scope: 34 generated definitions for worklet; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
-const EventListener = @import("../modules/dom/generated/EventListener.zig");
-const XPathNSResolver = @import("../modules/dom/generated/XPathNSResolver.zig");
 const CSSColor = @import("../modules/css-typed-om-1/generated/CSSColor.zig");
 const CSSColorValue = @import("../modules/css-typed-om-1/generated/CSSColorValue.zig");
 const CSSHSL = @import("../modules/css-typed-om-1/generated/CSSHSL.zig");
@@ -43,8 +41,6 @@ const CSSVariableReferenceValue = @import("../modules/css-typed-om-1/generated/C
 
 pub fn registerTypes() []const type {
     return &.{
-        EventListener,
-        XPathNSResolver,
         CSSColor,
         CSSColorValue,
         CSSHSL,

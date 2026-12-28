@@ -331,6 +331,10 @@ pub const JsApi = struct {
 
     pub const Meta = struct {
         pub const name = "AbstractRange";
+        // WebRef currently carries the legacy NodeRange identity for this
+        // shared runtime base. Keep reconciliation on the canonical owner so
+        // the generator does not create a second empty NodeRange class.
+        pub const webidl_name = "NodeRange";
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
