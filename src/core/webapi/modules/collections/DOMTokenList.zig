@@ -335,6 +335,10 @@ pub const JsApi = struct {
     pub const replace = bridge.function(DOMTokenList.replace, .{ .dom_exception = true });
     pub const value = bridge.accessor(DOMTokenList.getValue, DOMTokenList.setValue, .{});
     pub const toString = bridge.function(DOMTokenList.getValue, .{});
+    pub const keys = bridge.function(DOMTokenList.keys, .{});
+    pub const values = bridge.function(DOMTokenList.values, .{});
+    pub const entries = bridge.function(DOMTokenList.entries, .{});
+    pub const forEach = bridge.function(DOMTokenList.forEach, .{});
     pub const symbol_iterator = bridge.iterator(DOMTokenList.values, .{});
     pub const @"[]" = bridge.indexed(DOMTokenList.item, null, .{ .null_as_undefined = true });
 };
@@ -342,4 +346,8 @@ pub const JsApi = struct {
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: DOMTokenList ASCII whitespace" {
     try testing.htmlRunner("regression/domtokenlist_ascii_whitespace.html", .{});
+}
+
+test "WebApi: DOMTokenList collection methods" {
+    try testing.htmlRunner("regression/domtokenlist_collection_methods.html", .{});
 }

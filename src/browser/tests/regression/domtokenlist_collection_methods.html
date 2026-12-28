@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const element = document.createElement("div");
+  element.className = "alpha beta";
+  const list = element.classList;
+  const seen = [];
+  list.forEach((token, index, receiver) => {
+    if (receiver !== list) throw Error("forEach receiver");
+    seen.push(`${index}:${token}`);
+  });
+
+  const keys = [...list.keys()];
+  const values = [...list.values()];
+  const entries = [...list.entries()];
+  if (JSON.stringify([...list]) !== JSON.stringify(values)) throw Error("iterator");
+  if (JSON.stringify(keys) !== JSON.stringify([0, 1])) throw Error("keys");
+  if (JSON.stringify(values) !== JSON.stringify(["alpha", "beta"])) throw Error("values");
+  if (JSON.stringify(entries) !== JSON.stringify([[0, "alpha"], [1, "beta"]])) throw Error("entries");
+  if (JSON.stringify(seen) !== JSON.stringify(["0:alpha", "1:beta"])) throw Error("forEach");
+  document.body.id = "pass";
+} catch (error) { document.body.textContent = String(error); document.body.id = "fail"; }
+</script>
