@@ -1336,6 +1336,9 @@ pub fn reportUncaughtException(
         .bubbles = false,
         .cancelable = true,
     }, self._page);
+    // The fields are read again after dispatch, so hold a reference across it.
+    error_event.asEvent().acquireRef();
+    defer error_event.asEvent().releaseRef(self._page);
 
     // Invoke onerror callback if set (per WHATWG spec, this is called
     // with 5 arguments: message, source, lineno, colno, error)

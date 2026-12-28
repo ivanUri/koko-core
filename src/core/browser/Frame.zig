@@ -93,6 +93,7 @@ const GlobalEventHandlers = @import("../webapi/modules/event/global_event_handle
 const GlobalEventHandlersLookup = GlobalEventHandlers.Lookup;
 
 const log = @import("../../support/log.zig");
+const activity = @import("../../support/activity.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
 const RealmState = @import("RealmState.zig");
 const String = @import("../../support/string.zig").String;
@@ -1419,10 +1420,27 @@ pub fn flushLayout(self: *Frame) bool {
     else
         true;
     if (!self._layout_dirty and !self._layout_projection_retry_pending and
-        !viewport_changed and self._layout_generation == self._layout_engine.generation) return true;
+        !viewport_changed and self._layout_generation == self._layout_engine.generation)
+    {
+        activity.layoutCacheHit();
+        return true;
+    }
     if (self._layout_building) return false;
     self._layout_building = true;
     defer self._layout_building = false;
+
+    var flush = activity.LayoutFlush.begin(.{
+        .dirty = self._layout_dirty,
+        .retry = self._layout_projection_retry_pending,
+        .viewport = viewport_changed,
+        .engine = self._layout_generation != self._layout_engine.generation,
+    });
+    defer {
+        flush.nodes = self._layout_node_handles.count();
+        flush.retry_nodes = self._layout_projection_retry_nodes.count();
+        flush.end();
+    }
+    flush.phase(.style);
 
     // This flag describes only the current build. A previous incomplete build
     // remains represented by the per-node retry map and the persistent
@@ -1449,6 +1467,7 @@ pub fn flushLayout(self: *Frame) bool {
     self._layout_geometry.clearRetainingCapacity();
 
     const root_element = self.document.getDocumentElement() orelse return false;
+    flush.phase(.build);
     var active_nodes: std.AutoHashMapUnmanaged(*Node, void) = .empty;
     defer active_nodes.deinit(self.call_arena);
     const root_handle = self.buildLayoutNode(root_element.asNode(), &active_nodes) orelse return false;
@@ -1474,7 +1493,9 @@ pub fn flushLayout(self: *Frame) bool {
     }
     const viewport_width: f32 = @floatFromInt(viewport.inner_width);
     const viewport_height: f32 = @floatFromInt(viewport.inner_height);
+    flush.phase(.compute);
     if (self._layout_engine.compute(root_handle, viewport_width, viewport_height) != .ok) return false;
+    flush.phase(.snapshot);
 
     var nodes: std.ArrayListUnmanaged(*Node) = .empty;
     var handles: std.ArrayListUnmanaged(u64) = .empty;
@@ -1512,6 +1533,7 @@ pub fn flushLayout(self: *Frame) bool {
             };
         } else null;
     }
+    flush.completed = true;
     return true;
 }
 
@@ -9745,6 +9767,10 @@ test "WebApi:Frame" {
 
 test "CSS: transition and animation events" {
     try testing.htmlRunner("css/motion_events.html", .{});
+}
+
+test "CSS: motion events nothing listens to are released" {
+    try testing.htmlRunner("regression/unheard_events_release.html", .{});
 }
 
 test "WebApi: Frames" {

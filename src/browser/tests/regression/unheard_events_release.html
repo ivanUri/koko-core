@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  .fade { opacity: 0; transition: opacity 10ms }
+  .fade.show { opacity: 1 }
+  @keyframes pop { from { opacity: 0 } to { opacity: 1 } }
+  .pop { animation: pop 10ms }
+</style>
+<body id="pending">
+<div id="fade" class="fade">fade</div>
+<div class="pop">animated, nothing listens</div>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+// No listener ever sees the motion events below, so no JavaScript wrapper owns
+// them. The arena leak check at teardown fails if dispatch does not free them.
+setTimeout(() => {
+  document.getElementById("fade").classList.add("show");
+  setTimeout(() => { document.body.id = "pass"; }, 100);
+}, 20);
+</script>

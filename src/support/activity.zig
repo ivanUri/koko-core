@@ -20,6 +20,7 @@ pub const Kind = enum {
     microtasks,
     event_listener,
     custom_element,
+    layout,
 };
 
 /// Activities at least this long are logged when they finish.
@@ -50,6 +51,132 @@ const Entry = struct {
         return self.label_buf[0..self.label_len];
     }
 };
+
+/// Layout flushes slower than this are logged one by one; all are counted.
+const slow_layout_ms = 20;
+
+/// Why the cached layout could not be reused. Several can hold at once.
+pub const LayoutReason = struct {
+    dirty: bool,
+    retry: bool,
+    viewport: bool,
+    engine: bool,
+};
+
+pub const LayoutPhase = enum { style, build, compute, snapshot };
+
+const LayoutTotals = struct {
+    cached: std.atomic.Value(u64) = .init(0),
+    flushes: std.atomic.Value(u64) = .init(0),
+    incomplete: std.atomic.Value(u64) = .init(0),
+    ms: std.atomic.Value(u64) = .init(0),
+    max_ms: std.atomic.Value(u64) = .init(0),
+    phase_ms: [4]std.atomic.Value(u64) = @splat(.init(0)),
+    dirty: std.atomic.Value(u64) = .init(0),
+    retry: std.atomic.Value(u64) = .init(0),
+    viewport: std.atomic.Value(u64) = .init(0),
+    engine: std.atomic.Value(u64) = .init(0),
+};
+
+var layout_totals: LayoutTotals = .{};
+
+/// A geometry read answered from the existing layout.
+pub fn layoutCacheHit() void {
+    if (!tracing) return;
+    _ = layout_totals.cached.fetchAdd(1, .monotonic);
+}
+
+/// Times one layout flush. The running phase is recorded as an activity, so a
+/// flush that never returns still shows where it is.
+pub const LayoutFlush = struct {
+    active: bool,
+    reason: LayoutReason,
+    started_ms: u64 = 0,
+    phase_started_ms: u64 = 0,
+    phase_ms: [4]u64 = @splat(0),
+    current: ?LayoutPhase = null,
+    scope: Scope = .{ .active = false },
+    /// Set by the caller on its successful return.
+    completed: bool = false,
+    nodes: usize = 0,
+    retry_nodes: usize = 0,
+
+    pub fn begin(reason: LayoutReason) LayoutFlush {
+        if (!tracing) return .{ .active = false, .reason = reason };
+        const at = now();
+        return .{ .active = true, .reason = reason, .started_ms = at, .phase_started_ms = at };
+    }
+
+    pub fn phase(self: *LayoutFlush, next: LayoutPhase) void {
+        if (!self.active) return;
+        self.closePhase();
+        self.current = next;
+        self.scope = enter(.layout, @tagName(next));
+    }
+
+    fn closePhase(self: *LayoutFlush) void {
+        const current = self.current orelse return;
+        const at = now();
+        self.phase_ms[@backingInt(current)] += at -| self.phase_started_ms;
+        self.phase_started_ms = at;
+        self.scope.leave();
+        self.current = null;
+    }
+
+    pub fn end(self: *LayoutFlush) void {
+        if (!self.active) return;
+        self.closePhase();
+        const elapsed = now() -| self.started_ms;
+        const totals = &layout_totals;
+        _ = totals.flushes.fetchAdd(1, .monotonic);
+        _ = totals.ms.fetchAdd(elapsed, .monotonic);
+        _ = totals.max_ms.fetchMax(elapsed, .monotonic);
+        for (&totals.phase_ms, self.phase_ms) |*total, ms| _ = total.fetchAdd(ms, .monotonic);
+        if (!self.completed) _ = totals.incomplete.fetchAdd(1, .monotonic);
+        if (self.reason.dirty) _ = totals.dirty.fetchAdd(1, .monotonic);
+        if (self.reason.retry) _ = totals.retry.fetchAdd(1, .monotonic);
+        if (self.reason.viewport) _ = totals.viewport.fetchAdd(1, .monotonic);
+        if (self.reason.engine) _ = totals.engine.fetchAdd(1, .monotonic);
+        if (elapsed < slow_layout_ms) return;
+        log.info(.app, "slow layout flush", .{
+            .ms = elapsed,
+            .style_ms = self.phase_ms[0],
+            .build_ms = self.phase_ms[1],
+            .compute_ms = self.phase_ms[2],
+            .snapshot_ms = self.phase_ms[3],
+            .nodes = self.nodes,
+            .retry_nodes = self.retry_nodes,
+            .completed = self.completed,
+            .dirty = self.reason.dirty,
+            .retry = self.reason.retry,
+            .viewport = self.reason.viewport,
+            .engine = self.reason.engine,
+        });
+    }
+};
+
+/// Totals since the monitor started.
+fn logLayoutTotals() void {
+    const totals = &layout_totals;
+    const flushes = totals.flushes.load(.monotonic);
+    const cached = totals.cached.load(.monotonic);
+    if (flushes == 0 and cached == 0) return;
+    log.info(.app, "layout totals", .{
+        .flushes = flushes,
+        .cache_hits = cached,
+        .ms = totals.ms.load(.monotonic),
+        .max_ms = totals.max_ms.load(.monotonic),
+        .style_ms = totals.phase_ms[0].load(.monotonic),
+        .build_ms = totals.phase_ms[1].load(.monotonic),
+        .compute_ms = totals.phase_ms[2].load(.monotonic),
+        .snapshot_ms = totals.phase_ms[3].load(.monotonic),
+        .incomplete = totals.incomplete.load(.monotonic),
+        .by_dirty = totals.dirty.load(.monotonic),
+        .by_retry = totals.retry.load(.monotonic),
+        .by_viewport = totals.viewport.load(.monotonic),
+        .by_engine = totals.engine.load(.monotonic),
+    });
+}
 
 threadlocal var tracing = false;
 
@@ -173,6 +300,7 @@ pub const Monitor = struct {
             self.thread = null;
         }
         logTop("api totals", false);
+        logLayoutTotals();
         log.info(.app, "activity summary", .{
             .elapsed_ms = now() -| self.started_ms,
             .api_calls = total_calls.load(.monotonic),
@@ -232,6 +360,7 @@ pub const Monitor = struct {
             });
         }
         if (delta > 0) logTop("api busiest", true);
+        logLayoutTotals();
         stack_requested.store(true, .release);
     }
 };
@@ -274,6 +403,21 @@ test "activity: nesting and api scopes are inert until tracing" {
     api.leave();
     scope.leave();
     try std.testing.expectEqual(@as(u64, 0), stat.calls.load(.monotonic));
+}
+
+test "activity: a layout flush records phases and why it ran" {
+    tracing = true;
+    defer tracing = false;
+
+    const before = layout_totals.flushes.load(.monotonic);
+    var flush = LayoutFlush.begin(.{ .dirty = true, .retry = false, .viewport = false, .engine = false });
+    flush.phase(.style);
+    flush.phase(.build);
+    try std.testing.expectEqual(@as(usize, 1), depth);
+    flush.completed = true;
+    flush.end();
+    try std.testing.expectEqual(@as(usize, 0), depth);
+    try std.testing.expectEqual(before + 1, layout_totals.flushes.load(.monotonic));
 }
 
 test "activity: api scopes count calls and restore the outer call" {

@@ -741,6 +741,8 @@ pub const RTCPeerConnectionJs = struct {
         const value = try (try local.zigValueToJs(channel, .{})).temp();
         const event = try RTCDataChannelEvent.init("datachannel", .{ .channel = value }, self._frame._page);
         event.asEvent()._is_trusted = true;
+        // Drop the creator reference held by the script constructor path.
+        defer event.asEvent().releaseRef(self._frame._page);
         try self._frame._event_manager.dispatchDirect(self._proto, event.asEvent(), self._on_data_channel, .{ .context = "RTCPeerConnection datachannel" });
     }
 

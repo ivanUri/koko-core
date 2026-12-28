@@ -280,6 +280,8 @@ fn fire(self: *Animation, task: *const Task, local: *const js.Local) !void {
         .timelineTime = if (task.timeline_time) |time| try (try local.zigValueToJs(time, .{})).temp() else null,
     }, frame._page);
     event.asEvent()._is_trusted = true;
+    // Drop the creator reference held by the script constructor path.
+    defer event.asEvent().releaseRef(frame._page);
     try frame._event_manager.dispatchDirect(target, event.asEvent(), handler, .{ .context = "Animation" });
 }
 

@@ -424,6 +424,9 @@ const Task = struct {
                 .elapsedTime = self.elapsed_seconds,
             }, frame)).asEvent();
         event._is_trusted = true;
+        // `init` is the script constructor: it leaves the creator holding a
+        // reference. Drop it, or an event nothing listens to is never freed.
+        defer event.releaseRef(frame._page);
         try frame._event_manager.dispatch(self.element.asNode().asEventTarget(), event);
     }
 

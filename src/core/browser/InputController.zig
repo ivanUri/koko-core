@@ -186,6 +186,8 @@ pub fn dispatchWheelAt(root_frame: *Frame, x: f64, y: f64, delta_y: f64) !void {
         .deltaY = delta_y,
         .deltaMode = WheelEvent.DOM_DELTA_PIXEL,
     }, hit.frame);
+    // Drop the creator reference held by the script constructor path.
+    defer wheel.asEvent().releaseRef(hit.frame._page);
     try hit.frame._event_manager.dispatch(hit.element.asEventTarget(), wheel.asEvent());
 }
 

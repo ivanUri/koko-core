@@ -437,10 +437,11 @@ pub fn dispatchDirect(
     // timers, network completion). Do not attempt any V8 access once the
     // owning realm is dead. Draining is allowed for bounded teardown events,
     // but the context must still be registered and enterable.
-    if (!ctx.execution.canEnterJs(.allow_draining)) return;
-
+    // The reference is taken first: a trusted event starts with none, so
+    // returning before this pair would strand one that is never dispatched.
     event.acquireRef();
     defer _ = event.releaseRef(page);
+    if (!ctx.execution.canEnterJs(.allow_draining)) return;
 
     if (comptime opts.inject_target) {
         event._target = target;
