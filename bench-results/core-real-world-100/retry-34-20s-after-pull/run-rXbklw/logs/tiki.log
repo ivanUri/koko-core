@@ -1,0 +1,1005 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-qxWCcr/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+89ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-qxWCcr/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+141ms]
+      url = https://tiki.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+236ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+236ms]
+      bytes = 16375
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+237ms]
+      bytes = 224115
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+238ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 254
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+238ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+246ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2569
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+247ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+247ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 463
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+247ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+247ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4170
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+248ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+392ms]
+      kind = task
+      label = css.motion
+      ms = 140
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+392ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 155
+      api_calls = 45
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+601ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/fa5f8105-443414f90607ce97.js
+      kind = javascript
+      cacheable = true
+      bytes = 7367
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+601ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/fa5f8105-443414f90607ce97.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+616ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/94960-901e256a733f5667.js
+      kind = javascript
+      cacheable = true
+      bytes = 11215
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+616ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/94960-901e256a733f5667.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+703ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/72401-6b7ef1f4790c6f1d.js
+      kind = javascript
+      cacheable = true
+      bytes = 14743
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+703ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/72401-6b7ef1f4790c6f1d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+703ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41956-7d25511d16e615f2.js
+      kind = javascript
+      cacheable = true
+      bytes = 10050
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+704ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41956-7d25511d16e615f2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+704ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.HeaderRevamp.84653c989d0167d0.js
+      kind = javascript
+      cacheable = true
+      bytes = 55752
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+704ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.HeaderRevamp.84653c989d0167d0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+704ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.UniversalFreeShipPlus.e8bbdbabe36252db.js
+      kind = javascript
+      cacheable = true
+      bytes = 4316
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+704ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.UniversalFreeShipPlus.e8bbdbabe36252db.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+704ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.BannersCarousel.ad2bebe30984bb06.js
+      kind = javascript
+      cacheable = true
+      bytes = 3720
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.BannersCarousel.ad2bebe30984bb06.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.QuickLinks.15c0c50bb9191840.js
+      kind = javascript
+      cacheable = true
+      bytes = 7102
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.QuickLinks.15c0c50bb9191840.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.PopularCategory.48070ef4dadec752.js
+      kind = javascript
+      cacheable = true
+      bytes = 3905
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.PopularCategory.48070ef4dadec752.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js
+      kind = javascript
+      cacheable = true
+      bytes = 16530
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10688-be1827939a45a544.js
+      kind = javascript
+      cacheable = true
+      bytes = 19345
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+705ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10688-be1827939a45a544.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+706ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.Footer.5b99130e731041a0.js
+      kind = javascript
+      cacheable = true
+      bytes = 372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+706ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.Footer.5b99130e731041a0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+706ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/webpack-08b5bccf617f9047.js
+      kind = javascript
+      cacheable = true
+      bytes = 23583
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+706ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/webpack-08b5bccf617f9047.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+706ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js
+      kind = javascript
+      cacheable = true
+      bytes = 140954
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+708ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+708ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js
+      kind = javascript
+      cacheable = true
+      bytes = 106762
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+722ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js
+      ms = 13
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+733ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js
+      kind = javascript
+      cacheable = true
+      bytes = 1524889
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+821ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js
+      ms = 88
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+823ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/e5908a55-b3ca732fa51a1559.js
+      kind = javascript
+      cacheable = true
+      bytes = 3432
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+823ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/e5908a55-b3ca732fa51a1559.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+823ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js
+      kind = javascript
+      cacheable = true
+      bytes = 6875
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/54870-cb7a24586964e62d.js
+      kind = javascript
+      cacheable = true
+      bytes = 10433
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/54870-cb7a24586964e62d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10086-5a322843f20a0921.js
+      kind = javascript
+      cacheable = true
+      bytes = 23068
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10086-5a322843f20a0921.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41905-98528449d453b5b4.js
+      kind = javascript
+      cacheable = true
+      bytes = 3315
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41905-98528449d453b5b4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+824ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/47643-7ffd2b8d9b04ec5e.js
+      kind = javascript
+      cacheable = true
+      bytes = 221970
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+826ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/47643-7ffd2b8d9b04ec5e.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+826ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js
+      kind = javascript
+      cacheable = true
+      bytes = 8606
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+826ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+826ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/64433-18fe8a62b354943d.js
+      kind = javascript
+      cacheable = true
+      bytes = 33541
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+826ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/64433-18fe8a62b354943d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+826ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/17212-caf6a2cf1c50e4e7.js
+      kind = javascript
+      cacheable = true
+      bytes = 8933
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+827ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/17212-caf6a2cf1c50e4e7.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+827ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/HomepageRevamp-f20dae272bc5da4e.js
+      kind = javascript
+      cacheable = true
+      bytes = 101418
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+840ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/HomepageRevamp-f20dae272bc5da4e.js
+      ms = 13
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2101ms]
+      elapsed_ms = 2002
+      depth = 3
+      api_calls_since_last = 8524
+      api_calls_total = 8524
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2101ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1261
+      api_calls = 7816
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2101ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1261
+      api_calls = 7816
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2101ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1261
+      api_calls = 7816
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 1
+      calls = 2639
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 2
+      calls = 1136
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 3
+      calls = 874
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 4
+      calls = 872
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 5
+      calls = 617
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 6
+      calls = 348
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 7
+      calls = 315
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 8
+      calls = 277
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2209ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      heap_used_mb = 17
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js>
+        <anonymous>:1
+        C:1
+        value:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3006ms]
+      0 = 
+  arg(1): Error (string)
+  arg(2): DMCA Badge update url failed (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3006ms]
+      0 = 
+  arg(1): FCI Footer mounted (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3022ms]
+      0 = 
+  arg(1): k8s-fci (string)
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4103ms]
+      elapsed_ms = 4004
+      depth = 3
+      api_calls_since_last = 2222
+      api_calls_total = 10746
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4103ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3263
+      api_calls = 10038
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4103ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3263
+      api_calls = 10038
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4103ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3263
+      api_calls = 10038
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 1
+      calls = 313
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 2
+      calls = 256
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 3
+      calls = 220
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 4
+      calls = 150
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 5
+      calls = 106
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 6
+      calls = 102
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 7
+      calls = 77
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4103ms]
+      rank = 8
+      calls = 77
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4151ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      heap_used_mb = 18
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js>
+        <anonymous>:1
+        C:1
+        value:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6105ms]
+      elapsed_ms = 6006
+      depth = 3
+      api_calls_since_last = 44
+      api_calls_total = 10790
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6105ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5265
+      api_calls = 10082
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6105ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 5265
+      api_calls = 10082
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6105ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 5265
+      api_calls = 10082
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 1
+      calls = 15
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 2
+      calls = 15
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 3
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6105ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6108ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 18
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8107ms]
+      elapsed_ms = 8008
+      depth = 3
+      api_calls_since_last = 32
+      api_calls_total = 10822
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8107ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7267
+      api_calls = 10114
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8107ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 7267
+      api_calls = 10114
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8107ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 7267
+      api_calls = 10114
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8107ms]
+      rank = 1
+      calls = 16
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8107ms]
+      rank = 2
+      calls = 16
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8202ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 18
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.109s]
+      elapsed_ms = 10010
+      depth = 3
+      api_calls_since_last = 26
+      api_calls_total = 10848
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.109s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9269
+      api_calls = 10140
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.109s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 9269
+      api_calls = 10140
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.109s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 9269
+      api_calls = 10140
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.109s]
+      rank = 1
+      calls = 7
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.109s]
+      rank = 2
+      calls = 7
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.109s]
+      rank = 3
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.109s]
+      rank = 4
+      calls = 4
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.109s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.109s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.117s]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      heap_used_mb = 18
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js>
+        <anonymous>:1
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.111s]
+      elapsed_ms = 12012
+      depth = 3
+      api_calls_since_last = 379
+      api_calls_total = 11227
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.111s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11271
+      api_calls = 10519
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.111s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 11271
+      api_calls = 10519
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.111s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 11271
+      api_calls = 10519
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.111s]
+      rank = 1
+      calls = 45
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 2
+      calls = 42
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 3
+      calls = 40
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 4
+      calls = 40
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 5
+      calls = 40
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 6
+      calls = 34
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 7
+      calls = 17
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.112s]
+      rank = 8
+      calls = 16
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.16s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 19
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.876s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 12036
+      api_calls = 10534
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.876s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 12036
+      api_calls = 10534
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.113s]
+      elapsed_ms = 14014
+      depth = 3
+      api_calls_since_last = 378
+      api_calls_total = 11605
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.113s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13273
+      api_calls = 10897
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.113s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 1133
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.113s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 1133
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 1
+      calls = 130
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 2
+      calls = 56
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 3
+      calls = 32
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 4
+      calls = 23
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 5
+      calls = 21
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 6
+      calls = 19
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 7
+      calls = 18
+      api = core.webapi.modules.css.CSSStyleSheet fn (*core.webapi.modules.css.CSSStyleSheet, []const u8, ?u32, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleSheet.insertRule)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.113s]
+      rank = 8
+      calls = 11
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.115s]
+      elapsed_ms = 16016
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 11605
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.115s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15275
+      api_calls = 10897
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.115s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 3135
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.115s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 3135
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.117s]
+      elapsed_ms = 18018
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 11605
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.117s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17277
+      api_calls = 10897
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.117s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 5137
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.117s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 5137
+      api_calls = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.104s]

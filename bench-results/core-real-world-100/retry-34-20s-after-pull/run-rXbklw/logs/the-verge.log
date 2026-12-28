@@ -1,0 +1,1547 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-UuMbqf/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-UuMbqf/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+134ms]
+      url = https://www.theverge.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+347ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+347ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+377ms]
+      bytes = 1009808
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+378ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+378ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+378ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 28
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+378ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+378ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 550
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+378ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 637
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2098ms]
+      elapsed_ms = 2002
+      depth = 2
+      api_calls_since_last = 24
+      api_calls_total = 24
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2099ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1721
+      api_calls = 24
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2099ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1683
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 1
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 2
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, *core.browser.Frame) *core.webapi.modules.navigation.History
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.setClassName)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2099ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2234ms]
+      kind = task
+      label = css.motion
+      ms = 1819
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2237ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1860
+      api_calls = 24
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3238ms]
+      src = https://www.theverge.com/_next/static/chunks/3m0u9c2xrn9g4.js
+      kind = javascript
+      cacheable = true
+      bytes = 788
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+3241ms]
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.theverge.com/_next/static/chunks/3m0u9c2xrn9g4.js>
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3241ms]
+      src = https://www.theverge.com/_next/static/chunks/3m0u9c2xrn9g4.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3242ms]
+      src = https://www.theverge.com/_next/static/chunks/3-zv_pfnie1v_.js
+      kind = javascript
+      cacheable = true
+      bytes = 15276
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3242ms]
+      src = https://www.theverge.com/_next/static/chunks/3-zv_pfnie1v_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3245ms]
+      src = https://www.theverge.com/_next/static/chunks/1cl4l876jaewa.js
+      kind = javascript
+      cacheable = true
+      bytes = 25465
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3245ms]
+      src = https://www.theverge.com/_next/static/chunks/1cl4l876jaewa.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3245ms]
+      src = https://www.theverge.com/_next/static/chunks/1pfwuj9qkbany.js
+      kind = javascript
+      cacheable = true
+      bytes = 74049
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3246ms]
+      src = https://www.theverge.com/_next/static/chunks/1pfwuj9qkbany.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3246ms]
+      src = https://www.theverge.com/_next/static/chunks/0ubqxvp9hpfx_.js
+      kind = javascript
+      cacheable = true
+      bytes = 22259
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3247ms]
+      src = https://www.theverge.com/_next/static/chunks/0ubqxvp9hpfx_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3247ms]
+      src = https://www.theverge.com/_next/static/chunks/2jxs0018vzm9f.js
+      kind = javascript
+      cacheable = true
+      bytes = 20319
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3247ms]
+      src = https://www.theverge.com/_next/static/chunks/2jxs0018vzm9f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3247ms]
+      src = https://www.theverge.com/_next/static/chunks/1bb5t5e5l_q8w.js
+      kind = javascript
+      cacheable = true
+      bytes = 89860
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3249ms]
+      src = https://www.theverge.com/_next/static/chunks/1bb5t5e5l_q8w.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3249ms]
+      src = https://www.theverge.com/_next/static/chunks/0b-2s5xmuebvu.js
+      kind = javascript
+      cacheable = true
+      bytes = 4577
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3249ms]
+      src = https://www.theverge.com/_next/static/chunks/0b-2s5xmuebvu.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3249ms]
+      src = https://www.theverge.com/_next/static/chunks/09hcujbzhyode.js
+      kind = javascript
+      cacheable = true
+      bytes = 33329
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3250ms]
+      src = https://www.theverge.com/_next/static/chunks/09hcujbzhyode.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3250ms]
+      src = https://www.theverge.com/_next/static/chunks/4335t4wnfur-a.js
+      kind = javascript
+      cacheable = true
+      bytes = 36634
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3251ms]
+      src = https://www.theverge.com/_next/static/chunks/4335t4wnfur-a.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3251ms]
+      src = https://www.theverge.com/_next/static/chunks/10l-7rxjwe2ih.js
+      kind = javascript
+      cacheable = true
+      bytes = 24665
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3251ms]
+      src = https://www.theverge.com/_next/static/chunks/10l-7rxjwe2ih.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3251ms]
+      src = https://www.theverge.com/_next/static/chunks/2_ndvlabk8pj_.js
+      kind = javascript
+      cacheable = true
+      bytes = 77159
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3252ms]
+      src = https://www.theverge.com/_next/static/chunks/2_ndvlabk8pj_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3252ms]
+      src = https://www.theverge.com/_next/static/chunks/1nlv518_1h9ej.js
+      kind = javascript
+      cacheable = true
+      bytes = 22473
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3253ms]
+      src = https://www.theverge.com/_next/static/chunks/1nlv518_1h9ej.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3262ms]
+      src = https://www.theverge.com/_next/static/chunks/0iiwxsdvw2xo4.js
+      kind = javascript
+      cacheable = true
+      bytes = 913929
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3279ms]
+      src = https://www.theverge.com/_next/static/chunks/0iiwxsdvw2xo4.js
+      ms = 17
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3279ms]
+      src = https://www.theverge.com/_next/static/chunks/0cey-pkls43t9.js
+      kind = javascript
+      cacheable = true
+      bytes = 65643
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3281ms]
+      src = https://www.theverge.com/_next/static/chunks/0cey-pkls43t9.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3281ms]
+      src = https://www.theverge.com/_next/static/chunks/14xnqq7u0aiet.js
+      kind = javascript
+      cacheable = true
+      bytes = 110128
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3284ms]
+      src = https://www.theverge.com/_next/static/chunks/14xnqq7u0aiet.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3284ms]
+      src = https://www.theverge.com/_next/static/chunks/0j--7_714j9oy.js
+      kind = javascript
+      cacheable = true
+      bytes = 974039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3291ms]
+      src = https://www.theverge.com/_next/static/chunks/0j--7_714j9oy.js
+      ms = 7
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3291ms]
+      src = https://www.theverge.com/_next/static/chunks/1gng8l2lxhg0y.js
+      kind = javascript
+      cacheable = true
+      bytes = 56644
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3292ms]
+      src = https://www.theverge.com/_next/static/chunks/1gng8l2lxhg0y.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3292ms]
+      src = https://www.theverge.com/_next/static/chunks/0o-xvr9mnw_z6.js
+      kind = javascript
+      cacheable = true
+      bytes = 27891
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3293ms]
+      src = https://www.theverge.com/_next/static/chunks/0o-xvr9mnw_z6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3293ms]
+      src = https://www.theverge.com/_next/static/chunks/1fuww9n7jnip1.js
+      kind = javascript
+      cacheable = true
+      bytes = 47723
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3294ms]
+      src = https://www.theverge.com/_next/static/chunks/1fuww9n7jnip1.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3294ms]
+      src = https://www.theverge.com/_next/static/chunks/2l1qycbapw_ba.js
+      kind = javascript
+      cacheable = true
+      bytes = 27216
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3295ms]
+      src = https://www.theverge.com/_next/static/chunks/2l1qycbapw_ba.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3295ms]
+      src = https://www.theverge.com/_next/static/chunks/36lkxokmmxtc-.js
+      kind = javascript
+      cacheable = true
+      bytes = 46997
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3296ms]
+      src = https://www.theverge.com/_next/static/chunks/36lkxokmmxtc-.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3296ms]
+      src = https://www.theverge.com/_next/static/chunks/1l0k720vk-kj6.js
+      kind = javascript
+      cacheable = true
+      bytes = 60553
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3297ms]
+      src = https://www.theverge.com/_next/static/chunks/1l0k720vk-kj6.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3297ms]
+      src = https://www.theverge.com/_next/static/chunks/31n3tjfptd-0m.js
+      kind = javascript
+      cacheable = true
+      bytes = 278654
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3303ms]
+      src = https://www.theverge.com/_next/static/chunks/31n3tjfptd-0m.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3303ms]
+      src = https://www.theverge.com/_next/static/chunks/0k0rx3u_tjzt0.js
+      kind = javascript
+      cacheable = true
+      bytes = 102158
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3304ms]
+      src = https://www.theverge.com/_next/static/chunks/0k0rx3u_tjzt0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3304ms]
+      src = https://www.theverge.com/_next/static/chunks/416zuk31uxmno.js
+      kind = javascript
+      cacheable = true
+      bytes = 95950
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3305ms]
+      src = https://www.theverge.com/_next/static/chunks/416zuk31uxmno.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3305ms]
+      src = https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js
+      kind = javascript
+      cacheable = true
+      bytes = 133119
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3308ms]
+      src = https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3309ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      kind = javascript
+      cacheable = true
+      bytes = 13653
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3350ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3410ms]
+      kind = script
+      label = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      ms = 101
+      api_calls = 417
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3410ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      ms = 101
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3410ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 101
+      api_calls = 417
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3418ms]
+      src = https://www.theverge.com/_next/static/chunks/1f2uxpgy0pssn.js
+      kind = javascript
+      cacheable = true
+      bytes = 15288
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3418ms]
+      src = https://www.theverge.com/_next/static/chunks/1f2uxpgy0pssn.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3662ms]
+      src = https://www.theverge.com/_next/static/chunks/1y-rdyjvx-77v.js
+      kind = javascript
+      cacheable = true
+      bytes = 26264
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3663ms]
+      src = https://www.theverge.com/_next/static/chunks/1y-rdyjvx-77v.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3663ms]
+      src = https://www.theverge.com/_next/static/chunks/09yy4finrzh9n.js
+      kind = javascript
+      cacheable = true
+      bytes = 31662
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3663ms]
+      src = https://www.theverge.com/_next/static/chunks/09yy4finrzh9n.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3663ms]
+      src = https://www.theverge.com/_next/static/chunks/02yaeczgacv3-.js
+      kind = javascript
+      cacheable = true
+      bytes = 58172
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3664ms]
+      src = https://www.theverge.com/_next/static/chunks/02yaeczgacv3-.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3665ms]
+      src = https://www.theverge.com/_next/static/chunks/2_qv1vycmmkvs.js
+      kind = javascript
+      cacheable = true
+      bytes = 33215
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3665ms]
+      src = https://www.theverge.com/_next/static/chunks/2_qv1vycmmkvs.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3665ms]
+      src = https://www.theverge.com/_next/static/chunks/2qvexx1nlhzpa.js
+      kind = javascript
+      cacheable = true
+      bytes = 341138
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3672ms]
+      src = https://www.theverge.com/_next/static/chunks/2qvexx1nlhzpa.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3672ms]
+      src = https://www.theverge.com/_next/static/chunks/0vicc86zhe8g7.js
+      kind = javascript
+      cacheable = true
+      bytes = 98704
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3673ms]
+      src = https://www.theverge.com/_next/static/chunks/0vicc86zhe8g7.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3673ms]
+      src = https://www.theverge.com/_next/static/chunks/37a9_777ny4bb.js
+      kind = javascript
+      cacheable = true
+      bytes = 83548
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3675ms]
+      src = https://www.theverge.com/_next/static/chunks/37a9_777ny4bb.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3676ms]
+      src = https://www.theverge.com/_next/static/chunks/0shhluopthud8.js
+      kind = javascript
+      cacheable = true
+      bytes = 90519
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3677ms]
+      src = https://www.theverge.com/_next/static/chunks/0shhluopthud8.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3677ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-0amlabtuhahr8.js
+      kind = javascript
+      cacheable = true
+      bytes = 13214
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3696ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3702ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-0amlabtuhahr8.js
+      ms = 25
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3702ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_buildManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 9147
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3703ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_buildManifest.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3703ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_ssgManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 76
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3704ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_ssgManifest.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3704ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_clientMiddlewareManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 525
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3706ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_clientMiddlewareManifest.js
+      ms = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4100ms]
+      elapsed_ms = 4004
+      depth = 3
+      api_calls_since_last = 21778
+      api_calls_total = 21802
+      in_api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4100ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 393
+      api_calls = 21107
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4100ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 393
+      api_calls = 21107
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4100ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 393
+      api_calls = 21107
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 1
+      calls = 4194
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 2
+      calls = 3491
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 3
+      calls = 2295
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 4
+      calls = 2244
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 5
+      calls = 2166
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 6
+      calls = 1945
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 7
+      calls = 1078
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      rank = 8
+      calls = 866
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4100ms]
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+      heap_used_mb = 31
+      heap_total_mb = 41
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js>
+        <anonymous>:2
+        oO:2
+        oD:2
+        oR:2
+        ox:2
+        oS:2
+        E:2
+        L:2
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4418ms]
+      message = Error: Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4419ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+4420ms]
+      message = Error: Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4918ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4921ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 1214
+      api_calls = 26839
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4921ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 1214
+      api_calls = 26839
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6102ms]
+      elapsed_ms = 6006
+      depth = 2
+      api_calls_since_last = 5732
+      api_calls_total = 27534
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2395
+      api_calls = 26839
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1181
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 1
+      calls = 1132
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 2
+      calls = 682
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 3
+      calls = 633
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 4
+      calls = 626
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 5
+      calls = 559
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 6
+      calls = 168
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 7
+      calls = 165
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 8
+      calls = 147
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7080ms]
+      kind = task
+      label = css.motion
+      ms = 2159
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+7080ms]
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+      heap_used_mb = 35
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js>
+        eE:2
+        nA:2
+        nU:2
+        n:10
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7452ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      kind = microtasks
+      label = event_handler
+      ms = 372
+      api_calls = 424
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7453ms]
+      kind = task
+      label = frame.dispatchLoad
+      ms = 373
+      api_calls = 434
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7893ms]
+      kind = task
+      label = ResizeObserver.delivery
+      ms = 440
+      api_calls = 7
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7896ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 4189
+      api_calls = 27305
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8033ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 137
+      api_calls = 2232
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8033ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 137
+      api_calls = 2232
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8104ms]
+      elapsed_ms = 8008
+      depth = 3
+      api_calls_since_last = 2745
+      api_calls_total = 30279
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8104ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 208
+      api_calls = 2247
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8104ms]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 71
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8104ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 71
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 1
+      calls = 1273
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 2
+      calls = 166
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 3
+      calls = 139
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 4
+      calls = 135
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 5
+      calls = 102
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 6
+      calls = 76
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 7
+      calls = 74
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) ?*core.webapi.modules.event.Event
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8104ms]
+      rank = 8
+      calls = 73
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) []const u8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8274ms]
+      kind = microtasks
+      label = event_handler
+      ms = 241
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8274ms]
+      kind = task
+      label = css.motion.event
+      ms = 241
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8274ms]
+      api = core.webapi.modules.indexeddb.idb.IDBOpenDBRequest fn (*const core.webapi.modules.indexeddb.idb.IDBOpenDBRequest) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.indexeddb.idb.IDBOpenDBRequest.getResult)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.indexeddb.idb.IDBDatabase
+      heap_used_mb = 29
+      heap_total_mb = 48
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.theverge.com/_next/static/chunks/0j--7_714j9oy.js>
+        <anonymous>:385
+        n:10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8546ms]
+      kind = task
+      label = window.setTimeout
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8622ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 726
+      api_calls = 2884
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8624ms]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      kind = javascript
+      cacheable = true
+      bytes = 369194
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8657ms]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      ms = 33
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8658ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      kind = javascript
+      cacheable = true
+      bytes = 34430
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8663ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8663ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 26819
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8666ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8666ms]
+      src = https://www.googletagservices.com/tag/js/gpt.js
+      kind = javascript
+      cacheable = true
+      bytes = 133031
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8680ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8923ms]
+      kind = script
+      label = https://www.googletagservices.com/tag/js/gpt.js
+      ms = 257
+      api_calls = 94
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8923ms]
+      src = https://www.googletagservices.com/tag/js/gpt.js
+      ms = 257
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8923ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 257
+      api_calls = 94
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8925ms]
+      src = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      kind = javascript
+      cacheable = true
+      bytes = 115272
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9267ms]
+      kind = script
+      label = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      ms = 342
+      api_calls = 219
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9267ms]
+      src = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      ms = 341
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9267ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 342
+      api_calls = 219
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9267ms]
+      src = https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js
+      kind = javascript
+      cacheable = true
+      bytes = 561538
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9332ms]
+      src = https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js
+      ms = 64
+
+[0;32mINFO[0m  http : request error . . . . . . . . . . . . . . . . .  [0m[+9332ms]
+      source = fetch
+      url = https://www.theverge.com/blaize/datalayer
+      status = 0
+      err = Abort
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+9332ms]
+      source = fetch aborted
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9597ms]
+      kind = task
+      label = window.setTimeout
+      ms = 263
+      api_calls = 71
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9598ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 266
+      api_calls = 102
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9598ms]
+      src = https://cdn.bullwhip.cloud/sonar/vox-verge.umd.js
+      kind = javascript
+      cacheable = true
+      bytes = 513882
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9631ms]
+      src = https://cdn.bullwhip.cloud/sonar/vox-verge.umd.js
+      ms = 32
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+9804ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+9804ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+9804ms]
+      status = provider_present
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+9804ms]
+      provider = recaptcha
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+9804ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+9981ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+9982ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+10.032s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+10.032s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+10.032s]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 1
+      calls = 4913
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 2
+      calls = 4825
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 3
+      calls = 3616
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 4
+      calls = 2966
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 5
+      calls = 2958
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 6
+      calls = 2556
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 7
+      calls = 1218
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      rank = 8
+      calls = 866
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+10.032s]
+      elapsed_ms = 9936
+      api_calls = 32020
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+10.032s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+10.067s]

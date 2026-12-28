@@ -1,0 +1,960 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-48QBfH/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+122ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-48QBfH/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+346ms]
+      url = https://www.notion.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+641ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+642ms]
+      bytes = 69
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+646ms]
+      bytes = 314691
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+650ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+      bytes = 95
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+650ms]
+      src = https://www.notion.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+650ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+652ms]
+      src = https://www.notion.com/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+653ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+      bytes = 51
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+653ms]
+      src = https://www.notion.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+653ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+      bytes = 721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+654ms]
+      src = https://www.notion.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+659ms]
+      src = https://www.notion.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3083
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+660ms]
+      src = https://www.notion.com/
+      ms = 0
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+721ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 192
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2137ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 25
+      api_calls_total = 25
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2137ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1416
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2137ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1416
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 1
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 2
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const u8, ?bool, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.toggle)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2137ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4138ms]
+      elapsed_ms = 4002
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 25
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4138ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3417
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4138ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 3417
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6139ms]
+      elapsed_ms = 6003
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 25
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6139ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5418
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6139ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 5418
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      kind = task
+      label = css.motion
+      ms = 7356
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 7356
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8140ms]
+      elapsed_ms = 8004
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 25
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8558ms]
+      src = https://www.notion.com/_next/static/chunks/2gs4xqm_ytk3k.js
+      kind = javascript
+      cacheable = true
+      bytes = 2544
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8567ms]
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.notion.com/_next/static/chunks/2gs4xqm_ytk3k.js>
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8567ms]
+      src = https://www.notion.com/_next/static/chunks/2gs4xqm_ytk3k.js
+      ms = 8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8567ms]
+      src = https://www.notion.com/_next/static/chunks/3kpotddlcynqr.js
+      kind = javascript
+      cacheable = true
+      bytes = 49711
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8568ms]
+      src = https://www.notion.com/_next/static/chunks/3kpotddlcynqr.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8568ms]
+      src = https://www.notion.com/_next/static/chunks/398xs5vgfrgf3.js
+      kind = javascript
+      cacheable = true
+      bytes = 36108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8569ms]
+      src = https://www.notion.com/_next/static/chunks/398xs5vgfrgf3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8569ms]
+      src = https://www.notion.com/_next/static/chunks/228aqmpe_a6rv.js
+      kind = javascript
+      cacheable = true
+      bytes = 49227
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8570ms]
+      src = https://www.notion.com/_next/static/chunks/228aqmpe_a6rv.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8570ms]
+      src = https://www.notion.com/_next/static/chunks/2rltebvoh9y-8.js
+      kind = javascript
+      cacheable = true
+      bytes = 17800
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8571ms]
+      src = https://www.notion.com/_next/static/chunks/2rltebvoh9y-8.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8571ms]
+      src = https://www.notion.com/_next/static/chunks/39r0b-ku86fhx.js
+      kind = javascript
+      cacheable = true
+      bytes = 62561
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8572ms]
+      src = https://www.notion.com/_next/static/chunks/39r0b-ku86fhx.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8572ms]
+      src = https://www.notion.com/_next/static/chunks/1-8oh3n-vzukz.js
+      kind = javascript
+      cacheable = true
+      bytes = 29483
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8573ms]
+      src = https://www.notion.com/_next/static/chunks/1-8oh3n-vzukz.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8573ms]
+      src = https://www.notion.com/_next/static/chunks/3gbf4507r6497.js
+      kind = javascript
+      cacheable = true
+      bytes = 41039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8574ms]
+      src = https://www.notion.com/_next/static/chunks/3gbf4507r6497.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8574ms]
+      src = https://www.notion.com/_next/static/chunks/3htz2og7mcaj3.js
+      kind = javascript
+      cacheable = true
+      bytes = 37588
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8574ms]
+      src = https://www.notion.com/_next/static/chunks/3htz2og7mcaj3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8574ms]
+      src = https://www.notion.com/_next/static/chunks/1h-4td5pn7ic4.js
+      kind = javascript
+      cacheable = true
+      bytes = 18292
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8575ms]
+      src = https://www.notion.com/_next/static/chunks/1h-4td5pn7ic4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8729ms]
+      src = https://www.notion.com/_next/static/chunks/3fvyx4xmgnl99.js
+      kind = javascript
+      cacheable = true
+      bytes = 17544
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8730ms]
+      src = https://www.notion.com/_next/static/chunks/3fvyx4xmgnl99.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8730ms]
+      src = https://www.notion.com/_next/static/chunks/03i09a792qx1z.js
+      kind = javascript
+      cacheable = true
+      bytes = 123047
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8733ms]
+      src = https://www.notion.com/_next/static/chunks/03i09a792qx1z.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8733ms]
+      src = https://www.notion.com/_next/static/chunks/1kdfz-bu9m9vt.js
+      kind = javascript
+      cacheable = true
+      bytes = 205355
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8737ms]
+      src = https://www.notion.com/_next/static/chunks/1kdfz-bu9m9vt.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8737ms]
+      src = https://www.notion.com/_next/static/chunks/02jbvqf7gukkj.js
+      kind = javascript
+      cacheable = true
+      bytes = 21198
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8738ms]
+      src = https://www.notion.com/_next/static/chunks/02jbvqf7gukkj.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8738ms]
+      src = https://www.notion.com/_next/static/chunks/303iy02yn-5mk.js
+      kind = javascript
+      cacheable = true
+      bytes = 45253
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8739ms]
+      src = https://www.notion.com/_next/static/chunks/303iy02yn-5mk.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8739ms]
+      src = https://www.notion.com/_next/static/chunks/00fh2nhud5v8r.js
+      kind = javascript
+      cacheable = true
+      bytes = 28462
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8739ms]
+      src = https://www.notion.com/_next/static/chunks/00fh2nhud5v8r.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8739ms]
+      src = https://www.notion.com/_next/static/chunks/3_hfq_4fnaww1.js
+      kind = javascript
+      cacheable = true
+      bytes = 53072
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8741ms]
+      src = https://www.notion.com/_next/static/chunks/3_hfq_4fnaww1.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8741ms]
+      src = https://www.notion.com/_next/static/chunks/0-n4h8v7dw09q.js
+      kind = javascript
+      cacheable = true
+      bytes = 94052
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8743ms]
+      src = https://www.notion.com/_next/static/chunks/0-n4h8v7dw09q.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8743ms]
+      src = https://www.notion.com/_next/static/chunks/2un92yg41rf5u.js
+      kind = javascript
+      cacheable = true
+      bytes = 29372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8743ms]
+      src = https://www.notion.com/_next/static/chunks/2un92yg41rf5u.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8743ms]
+      src = https://www.notion.com/_next/static/chunks/40vp51tu2sp-t.js
+      kind = javascript
+      cacheable = true
+      bytes = 35885
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8744ms]
+      src = https://www.notion.com/_next/static/chunks/40vp51tu2sp-t.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8744ms]
+      src = https://www.notion.com/_next/static/chunks/3oz59-76zng9v.js
+      kind = javascript
+      cacheable = true
+      bytes = 29920
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8745ms]
+      src = https://www.notion.com/_next/static/chunks/3oz59-76zng9v.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8745ms]
+      src = https://www.notion.com/_next/static/chunks/03iq-z9viz30t.js
+      kind = javascript
+      cacheable = true
+      bytes = 25700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8746ms]
+      src = https://www.notion.com/_next/static/chunks/03iq-z9viz30t.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8746ms]
+      src = https://www.notion.com/_next/static/chunks/1id9td7o434ul.js
+      kind = javascript
+      cacheable = true
+      bytes = 22801
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8746ms]
+      src = https://www.notion.com/_next/static/chunks/1id9td7o434ul.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8746ms]
+      src = https://www.notion.com/_next/static/chunks/turbopack-0rw29v8dsd-kr.js
+      kind = javascript
+      cacheable = true
+      bytes = 11576
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8803ms]
+      src = https://www.notion.com/_next/static/chunks/turbopack-0rw29v8dsd-kr.js
+      ms = 56
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8803ms]
+      src = https://www.notion.com/_next/static/chunks/34o7x0_org3p3.js
+      kind = javascript
+      cacheable = true
+      bytes = 1025
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8803ms]
+      src = https://www.notion.com/_next/static/chunks/34o7x0_org3p3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8803ms]
+      src = https://www.notion.com/_next/static/chunks/2-jorx3ax10wr.js
+      kind = javascript
+      cacheable = true
+      bytes = 23528
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8804ms]
+      src = https://www.notion.com/_next/static/chunks/2-jorx3ax10wr.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8804ms]
+      src = https://www.notion.com/_next/static/chunks/01bc6re8513ph.js
+      kind = javascript
+      cacheable = true
+      bytes = 22229
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8804ms]
+      src = https://www.notion.com/_next/static/chunks/01bc6re8513ph.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8804ms]
+      src = https://www.notion.com/_next/static/chunks/3ga4v3wxz_2k0.js
+      kind = javascript
+      cacheable = true
+      bytes = 27648
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8805ms]
+      src = https://www.notion.com/_next/static/chunks/3ga4v3wxz_2k0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8805ms]
+      src = https://www.notion.com/_next/static/chunks/3dvnqha-wmgxo.js
+      kind = javascript
+      cacheable = true
+      bytes = 25932
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8806ms]
+      src = https://www.notion.com/_next/static/chunks/3dvnqha-wmgxo.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8806ms]
+      src = https://www.notion.com/_next/static/chunks/0lwdjjytioflt.js
+      kind = javascript
+      cacheable = true
+      bytes = 27039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8806ms]
+      src = https://www.notion.com/_next/static/chunks/0lwdjjytioflt.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8806ms]
+      src = https://www.notion.com/_next/static/chunks/2t-41y5n70ub0.js
+      kind = javascript
+      cacheable = true
+      bytes = 52770
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8807ms]
+      src = https://www.notion.com/_next/static/chunks/2t-41y5n70ub0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8807ms]
+      src = https://www.notion.com/_next/static/chunks/29843tg0qb067.js
+      kind = javascript
+      cacheable = true
+      bytes = 32875
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8808ms]
+      src = https://www.notion.com/_next/static/chunks/29843tg0qb067.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8808ms]
+      src = https://www.notion.com/_next/static/chunks/1588kg1zovnhx.js
+      kind = javascript
+      cacheable = true
+      bytes = 36919
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8808ms]
+      src = https://www.notion.com/_next/static/chunks/1588kg1zovnhx.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8808ms]
+      src = https://www.notion.com/_next/static/chunks/3l1h10to6wnw_.js
+      kind = javascript
+      cacheable = true
+      bytes = 38437
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8809ms]
+      src = https://www.notion.com/_next/static/chunks/3l1h10to6wnw_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8809ms]
+      src = https://www.notion.com/_next/static/chunks/0bdp60b7erwbe.js
+      kind = javascript
+      cacheable = true
+      bytes = 131039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8812ms]
+      src = https://www.notion.com/_next/static/chunks/0bdp60b7erwbe.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8812ms]
+      src = https://www.notion.com/_next/static/chunks/1lgy1ke_5o9q1.js
+      kind = javascript
+      cacheable = true
+      bytes = 57446
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8813ms]
+      src = https://www.notion.com/_next/static/chunks/1lgy1ke_5o9q1.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8814ms]
+      src = https://www.notion.com/_next/static/chunks/1qzi4pxffbbva.js
+      kind = javascript
+      cacheable = true
+      bytes = 158214
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8814ms]
+      src = https://www.notion.com/_next/static/chunks/1qzi4pxffbbva.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8814ms]
+      src = https://www.notion.com/_next/static/chunks/2wck392bsqui-.js
+      kind = javascript
+      cacheable = true
+      bytes = 67221
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8815ms]
+      src = https://www.notion.com/_next/static/chunks/2wck392bsqui-.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8815ms]
+      src = https://www.notion.com/_next/static/chunks/3p7e6q2fc_pne.js
+      kind = javascript
+      cacheable = true
+      bytes = 98309
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8817ms]
+      src = https://www.notion.com/_next/static/chunks/3p7e6q2fc_pne.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8822ms]
+      src = https://www.notion.com/_next/static/chunks/40p-7lnmodisi.js
+      kind = javascript
+      cacheable = true
+      bytes = 170548
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8825ms]
+      src = https://www.notion.com/_next/static/chunks/40p-7lnmodisi.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8826ms]
+      src = https://www.notion.com/_next/static/chunks/0ylqldenzoowz.js
+      kind = javascript
+      cacheable = true
+      bytes = 42072
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8827ms]
+      src = https://www.notion.com/_next/static/chunks/0ylqldenzoowz.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8827ms]
+      src = https://www.notion.com/_next/static/chunks/2fyqk44a2wzkx.js
+      kind = javascript
+      cacheable = true
+      bytes = 79717
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8828ms]
+      src = https://www.notion.com/_next/static/chunks/2fyqk44a2wzkx.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8955ms]
+      src = https://www.notion.com/_next/static/chunks/1w7b_hj5e05-5.js
+      kind = javascript
+      cacheable = true
+      bytes = 27279
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8956ms]
+      src = https://www.notion.com/_next/static/chunks/1w7b_hj5e05-5.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8956ms]
+      src = https://www.notion.com/_next/static/chunks/06dfah2naiir6.js
+      kind = javascript
+      cacheable = true
+      bytes = 234607
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8959ms]
+      src = https://www.notion.com/_next/static/chunks/06dfah2naiir6.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8959ms]
+      src = https://www.notion.com/_next/static/chunks/2_5ajpc8mboxy.js
+      kind = javascript
+      cacheable = true
+      bytes = 101424
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9001ms]
+      src = https://www.notion.com/_next/static/chunks/2_5ajpc8mboxy.js
+      ms = 41
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9001ms]
+      src = https://www.notion.com/_next/static/fe4e09d529f63bead75fe273b77496ae5965399c/_buildManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 203941
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9002ms]
+      src = https://www.notion.com/_next/static/fe4e09d529f63bead75fe273b77496ae5965399c/_buildManifest.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9002ms]
+      src = https://www.notion.com/_next/static/fe4e09d529f63bead75fe273b77496ae5965399c/_ssgManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 259
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9003ms]
+      src = https://www.notion.com/_next/static/fe4e09d529f63bead75fe273b77496ae5965399c/_ssgManifest.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9003ms]
+      src = https://www.notion.com/_next/static/fe4e09d529f63bead75fe273b77496ae5965399c/_clientMiddlewareManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 1702
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9005ms]
+      src = https://www.notion.com/_next/static/fe4e09d529f63bead75fe273b77496ae5965399c/_clientMiddlewareManifest.js
+      ms = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.141s]
+      elapsed_ms = 10005
+      depth = 3
+      api_calls_since_last = 10972
+      api_calls_total = 10997
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.141s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1136
+      api_calls = 10487
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.141s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1136
+      api_calls = 10487
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.141s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1136
+      api_calls = 10487
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 1
+      calls = 3647
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 2
+      calls = 1700
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 3
+      calls = 1696
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 4
+      calls = 1688
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 5
+      calls = 720
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 6
+      calls = 380
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 7
+      calls = 255
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8, ?[]const u8) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.141s]
+      rank = 8
+      calls = 195
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.489s]
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+      heap_used_mb = 17
+      heap_total_mb = 20
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.notion.com/_next/static/chunks/2-jorx3ax10wr.js>
+        l:2
+        <anonymous>:2
+        oJ:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+        uv:2
+        uo:2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.141s]
+      elapsed_ms = 12005
+      depth = 3
+      api_calls_since_last = 5
+      api_calls_total = 11002
+      in_api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, f64, f64, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.elementsFromPoint)).@"fn".return_type.?).error_union.error_set![]const *core.webapi.modules.dom.Element
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.141s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3136
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.141s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3136
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.141s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3136
+      api_calls = 10492
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.141s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, f64, f64, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.elementsFromPoint)).@"fn".return_type.?).error_union.error_set![]const *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.141s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.141s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.141s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.141s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.142s]
+      elapsed_ms = 14006
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 11002
+      in_api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, f64, f64, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.elementsFromPoint)).@"fn".return_type.?).error_union.error_set![]const *core.webapi.modules.dom.Element
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.142s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5137
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.142s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 5137
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.142s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 5137
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.144s]
+      elapsed_ms = 16008
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 11002
+      in_api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, f64, f64, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.elementsFromPoint)).@"fn".return_type.?).error_union.error_set![]const *core.webapi.modules.dom.Element
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.144s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7139
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.144s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 7139
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.144s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 7139
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.145s]
+      elapsed_ms = 18009
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 11002
+      in_api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, f64, f64, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.elementsFromPoint)).@"fn".return_type.?).error_union.error_set![]const *core.webapi.modules.dom.Element
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.145s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9140
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.145s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 9140
+      api_calls = 10492
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.145s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 9140
+      api_calls = 10492

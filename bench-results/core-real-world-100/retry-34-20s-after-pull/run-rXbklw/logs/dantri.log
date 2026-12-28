@@ -1,0 +1,888 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IEK9IC/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+85ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IEK9IC/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+143ms]
+      url = https://dantri.com.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+304ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+304ms]
+      bytes = 11024
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+331ms]
+      bytes = 903458
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+332ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 363
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+333ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+333ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 385
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+333ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+333ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 11683
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+335ms]
+      src = https://dantri.com.vn/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+335ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 396
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+336ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+337ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1733
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+338ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+345ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4947
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+346ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+346ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2074
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+346ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+346ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 6755
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+347ms]
+      src = https://dantri.com.vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4989
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+365ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 3248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+365ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1095
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+365ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+365ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 131
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+365ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+734ms]
+      kind = task
+      label = css.motion
+      ms = 360
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+734ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 403
+      api_calls = 280
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1176ms]
+      source = xhr
+      url = https://logsbin.dantri.com.vn/rec/dantri_com_vn
+      status = 200
+      len = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1184ms]
+      src = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      kind = javascript
+      cacheable = true
+      bytes = 399037
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2098ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 561
+      api_calls_total = 561
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 914
+      api_calls = 275
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 1
+      kind = script
+      label = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      running_ms = 914
+      api_calls = 275
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 1
+      calls = 183
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 2
+      calls = 158
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 3
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 4
+      calls = 11
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 5
+      calls = 11
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 6
+      calls = 11
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 7
+      calls = 10
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 8
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2157ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js>
+        <anonymous>:2
+        <anonymous>:2
+        update:2
+        me:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        t.default.handler:2
+        r:2
+        <anonymous>:2
+        value:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        <anonymous>:2
+        t:2
+        <anonymous>:2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4099ms]
+      elapsed_ms = 4002
+      depth = 2
+      api_calls_since_last = 28
+      api_calls_total = 589
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4099ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2915
+      api_calls = 303
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4099ms]
+      level = 1
+      kind = script
+      label = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      running_ms = 2915
+      api_calls = 303
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4099ms]
+      rank = 1
+      calls = 28
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4118ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js>
+        <anonymous>:2
+        <anonymous>:2
+        update:2
+        me:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        t.default.handler:2
+        r:2
+        <anonymous>:2
+        value:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        <anonymous>:2
+        t:2
+        <anonymous>:2
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+4185ms]
+      ms = 3000
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4191ms]
+      url = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4191ms]
+      kind = script
+      label = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      ms = 3007
+      api_calls = 304
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4191ms]
+      src = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      ms = 3006
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4191ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 3007
+      api_calls = 304
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6100ms]
+      elapsed_ms = 6003
+      depth = 1
+      api_calls_since_last = 1
+      api_calls_total = 590
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6100ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1909
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6100ms]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6885ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) bool
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js>
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8101ms]
+      elapsed_ms = 8004
+      depth = 1
+      api_calls_since_last = 1039
+      api_calls_total = 1629
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8101ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3910
+      api_calls = 1039
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 1
+      calls = 280
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 2
+      calls = 160
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 3
+      calls = 159
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 4
+      calls = 120
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 5
+      calls = 80
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 6
+      calls = 80
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 7
+      calls = 40
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.remove)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 8
+      calls = 40
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9737ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 5546
+      api_calls = 1039
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9737ms]
+      src = https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js
+      kind = javascript
+      cacheable = true
+      bytes = 6313
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+9737ms]
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js>
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9748ms]
+      src = https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js
+      ms = 11
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.102s]
+      elapsed_ms = 10005
+      depth = 2
+      api_calls_since_last = 9
+      api_calls_total = 1638
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.102s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 354
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.102s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 354
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 1
+      calls = 2
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 2
+      calls = 2
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.values)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1])
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.804s]
+      kind = task
+      label = css.motion
+      ms = 1056
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.804s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1056
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+10.804s]
+      src = https://tracking.dantri.com.vn/matomo.js
+      kind = javascript
+      cacheable = true
+      bytes = 68294
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.806s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 6
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://tracking.dantri.com.vn/matomo.js>
+        <anonymous>:11
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+10.81s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+10.812s]
+      name = https://tracking.dantri.com.vn/matomo.js
+      exception = 
+      line = 34
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+10.812s]
+      url = https://tracking.dantri.com.vn/matomo.js
+      err = JsException
+      cacheable = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.103s]
+      elapsed_ms = 12006
+      depth = 3
+      api_calls_since_last = 74
+      api_calls_total = 1712
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1299
+      api_calls = 74
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 1
+      kind = script
+      label = https://tracking.dantri.com.vn/matomo.js
+      running_ms = 1299
+      api_calls = 74
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 2
+      kind = microtasks
+      label = after_evaluate
+      running_ms = 1291
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 1
+      calls = 12
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 2
+      calls = 9
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator, *core.browser.Frame) *core.webapi.modules.html.PluginArray.MimeTypeArray
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator, *core.browser.Frame) ?*core.webapi.modules.html.NavigatorUAData
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 4
+      calls = 5
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.screen.Screen fn (*const core.webapi.modules.screen.Screen, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.72s]
+      kind = microtasks
+      label = after_evaluate
+      ms = 2908
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.72s]
+      kind = script
+      label = https://tracking.dantri.com.vn/matomo.js
+      ms = 2916
+      api_calls = 74
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+13.72s]
+      src = https://tracking.dantri.com.vn/matomo.js
+      ms = 2916
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.72s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 2916
+      api_calls = 74
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.721s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      kind = javascript
+      cacheable = true
+      bytes = 397089
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+13.734s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 7
+      heap_total_mb = 9
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN>
+        <anonymous>:5
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+13.749s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.104s]
+      elapsed_ms = 14007
+      depth = 2
+      api_calls_since_last = 144
+      api_calls_total = 1856
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 383
+      api_calls = 144
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 1
+      kind = script
+      label = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      running_ms = 383
+      api_calls = 144
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 1
+      calls = 37
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 2
+      calls = 33
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 3
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._innerHTML)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 6
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, *core.browser.Frame) core.webapi.modules.html.Window.Access
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.105s]
+      elapsed_ms = 16008
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 1856
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.105s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2384
+      api_calls = 144
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.105s]
+      level = 1
+      kind = script
+      label = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      running_ms = 2384
+      api_calls = 144
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.667s]
+      kind = script
+      label = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      ms = 2946
+      api_calls = 144
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+16.667s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      ms = 2946
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.668s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 2947
+      api_calls = 144
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.669s]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+      heap_used_mb = 7
+      heap_total_mb = 11
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN>
+        SA:571
+        RA:569
+        IC:601
+        HC:599
+        AF:654
+        BF:655
+        DF:660
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.677s]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 281
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.106s]
+      elapsed_ms = 18009
+      depth = 3
+      api_calls_since_last = 160
+      api_calls_total = 2016
+      in_api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, ?*core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.insertBefore)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.106s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1438
+      api_calls = 160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.106s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 1438
+      api_calls = 160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.106s]
+      level = 2
+      kind = script
+      label = https://dantri.com.vn/
+      running_ms = 1429
+      api_calls = 7
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 1
+      calls = 25
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 2
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 3
+      calls = 12
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) [:0]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 4
+      calls = 10
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 5
+      calls = 7
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 7
+      calls = 6
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.095s]
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+19.178s]
+      ms = 2500

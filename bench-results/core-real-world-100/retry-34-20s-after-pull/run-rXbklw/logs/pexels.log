@@ -1,0 +1,965 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-T2DF4K/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+101ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-T2DF4K/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+150ms]
+      url = https://www.pexels.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+393ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+393ms]
+      bytes = 6190
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+428ms]
+      bytes = 561892
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+568ms]
+      src = https://cdn-au.onetrust.com/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 27863
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+569ms]
+      src = https://cdn-au.onetrust.com/scripttemplates/otSDKStub.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+569ms]
+      src = https://www.pexels.com/
+      kind = javascript
+      cacheable = false
+      bytes = 28
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+569ms]
+      src = https://www.pexels.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+593ms]
+      src = https://www.pexels.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+622ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 157
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+622ms]
+      src = https://www.pexels.com/
+      ms = 28
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+631ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 203
+      api_calls = 50
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+633ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 205
+      api_calls = 50
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2114ms]
+      elapsed_ms = 2002
+      depth = 2
+      api_calls_since_last = 50
+      api_calls_total = 50
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2114ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1320
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2114ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1320
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 1
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 2
+      calls = 8
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 3
+      calls = 5
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2114ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4116ms]
+      elapsed_ms = 4004
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 50
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3322
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4116ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 3322
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6118ms]
+      elapsed_ms = 6006
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 50
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6118ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5324
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6118ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 5324
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8120ms]
+      elapsed_ms = 8008
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 50
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8120ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7326
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8121ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 7326
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9122ms]
+      kind = task
+      label = css.motion
+      ms = 8328
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9122ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 8328
+      api_calls = 0
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+9275ms]
+      source = xhr
+      url = https://cdn-au.onetrust.com/consent/1c7f9d87-8981-473d-9c15-3d643360202d/1c7f9d87-8981-473d-9c15-3d643360202d.json
+      status = 200
+      len = 7087
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+9276ms]
+      api = core.webapi.modules.net.XMLHttpRequest fn (*const core.webapi.modules.net.XMLHttpRequest) []const u8
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdn-au.onetrust.com/scripttemplates/otSDKStub.js>
+        r.onload:1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9304ms]
+      src = https://static.pexels.com/1/_next/static/chunks/77656.77ee41fa5393258c.js
+      kind = javascript
+      cacheable = true
+      bytes = 4298
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9313ms]
+      src = https://static.pexels.com/1/_next/static/chunks/77656.77ee41fa5393258c.js
+      ms = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9314ms]
+      src = https://static.pexels.com/1/_next/static/chunks/10242.f876dd05257ea8b6.js
+      kind = javascript
+      cacheable = true
+      bytes = 14016
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9314ms]
+      src = https://static.pexels.com/1/_next/static/chunks/10242.f876dd05257ea8b6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9331ms]
+      src = https://static.pexels.com/1/_next/static/chunks/webpack-40e16b76a5e102dc.js
+      kind = javascript
+      cacheable = true
+      bytes = 33741
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9332ms]
+      src = https://static.pexels.com/1/_next/static/chunks/webpack-40e16b76a5e102dc.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9338ms]
+      src = https://static.pexels.com/1/_next/static/chunks/framework-dd5824941e7b43d6.js
+      kind = javascript
+      cacheable = true
+      bytes = 140154
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9342ms]
+      src = https://static.pexels.com/1/_next/static/chunks/framework-dd5824941e7b43d6.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9342ms]
+      src = https://static.pexels.com/1/_next/static/chunks/main-f364c0816f5908d0.js
+      kind = javascript
+      cacheable = true
+      bytes = 149327
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9362ms]
+      src = https://static.pexels.com/1/_next/static/chunks/main-f364c0816f5908d0.js
+      ms = 19
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9362ms]
+      src = https://static.pexels.com/1/_next/static/chunks/pages/_app-82ea396d9733c447.js
+      kind = javascript
+      cacheable = true
+      bytes = 1007790
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9433ms]
+      src = https://static.pexels.com/1/_next/static/chunks/pages/_app-82ea396d9733c447.js
+      ms = 71
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9682ms]
+      kind = task
+      label = css.motion
+      ms = 249
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9682ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 249
+      api_calls = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9682ms]
+      src = https://static.pexels.com/1/_next/static/chunks/57870-cf783c93465599ec.js
+      kind = javascript
+      cacheable = true
+      bytes = 25269
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9683ms]
+      src = https://static.pexels.com/1/_next/static/chunks/57870-cf783c93465599ec.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9683ms]
+      src = https://static.pexels.com/1/_next/static/chunks/33749-8a91824fc8fc3136.js
+      kind = javascript
+      cacheable = true
+      bytes = 28687
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9684ms]
+      src = https://static.pexels.com/1/_next/static/chunks/33749-8a91824fc8fc3136.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9684ms]
+      src = https://static.pexels.com/1/_next/static/chunks/56451-0dffddb2aefc5945.js
+      kind = javascript
+      cacheable = true
+      bytes = 7584
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9684ms]
+      src = https://static.pexels.com/1/_next/static/chunks/56451-0dffddb2aefc5945.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9684ms]
+      src = https://static.pexels.com/1/_next/static/chunks/13026-f5421caecaf9fc62.js
+      kind = javascript
+      cacheable = true
+      bytes = 21279
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9685ms]
+      src = https://static.pexels.com/1/_next/static/chunks/13026-f5421caecaf9fc62.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9685ms]
+      src = https://static.pexels.com/1/_next/static/chunks/47546-a3c09b2e9ac42a63.js
+      kind = javascript
+      cacheable = true
+      bytes = 5797
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9685ms]
+      src = https://static.pexels.com/1/_next/static/chunks/47546-a3c09b2e9ac42a63.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9685ms]
+      src = https://static.pexels.com/1/_next/static/chunks/22604-dfaf3dd87f2db10b.js
+      kind = javascript
+      cacheable = true
+      bytes = 12551
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9686ms]
+      src = https://static.pexels.com/1/_next/static/chunks/22604-dfaf3dd87f2db10b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9686ms]
+      src = https://static.pexels.com/1/_next/static/chunks/53850-9d3f24f1135279eb.js
+      kind = javascript
+      cacheable = true
+      bytes = 25081
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9686ms]
+      src = https://static.pexels.com/1/_next/static/chunks/53850-9d3f24f1135279eb.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9686ms]
+      src = https://static.pexels.com/1/_next/static/chunks/63002-74f70243a1e26749.js
+      kind = javascript
+      cacheable = true
+      bytes = 30330
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9687ms]
+      src = https://static.pexels.com/1/_next/static/chunks/63002-74f70243a1e26749.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9687ms]
+      src = https://static.pexels.com/1/_next/static/chunks/50880-3878d2e845373d74.js
+      kind = javascript
+      cacheable = true
+      bytes = 30936
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9687ms]
+      src = https://static.pexels.com/1/_next/static/chunks/50880-3878d2e845373d74.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9687ms]
+      src = https://static.pexels.com/1/_next/static/chunks/75494-9e06fff7a2cfdd9d.js
+      kind = javascript
+      cacheable = true
+      bytes = 10162
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9688ms]
+      src = https://static.pexels.com/1/_next/static/chunks/75494-9e06fff7a2cfdd9d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9688ms]
+      src = https://static.pexels.com/1/_next/static/chunks/42650-8cbb703abbc214e4.js
+      kind = javascript
+      cacheable = true
+      bytes = 76835
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9689ms]
+      src = https://static.pexels.com/1/_next/static/chunks/42650-8cbb703abbc214e4.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9689ms]
+      src = https://static.pexels.com/1/_next/static/chunks/9635-c342a4e71418493f.js
+      kind = javascript
+      cacheable = true
+      bytes = 79761
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9690ms]
+      src = https://static.pexels.com/1/_next/static/chunks/9635-c342a4e71418493f.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9691ms]
+      src = https://static.pexels.com/1/_next/static/chunks/63883-9fed449a5bb89a5c.js
+      kind = javascript
+      cacheable = true
+      bytes = 11996
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9691ms]
+      src = https://static.pexels.com/1/_next/static/chunks/63883-9fed449a5bb89a5c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9691ms]
+      src = https://static.pexels.com/1/_next/static/chunks/10069-4d8f5211691975fe.js
+      kind = javascript
+      cacheable = true
+      bytes = 5810
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9691ms]
+      src = https://static.pexels.com/1/_next/static/chunks/10069-4d8f5211691975fe.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9877ms]
+      src = https://static.pexels.com/1/_next/static/chunks/57149-b0200beb57002731.js
+      kind = javascript
+      cacheable = true
+      bytes = 15490
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9877ms]
+      src = https://static.pexels.com/1/_next/static/chunks/57149-b0200beb57002731.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9877ms]
+      src = https://static.pexels.com/1/_next/static/chunks/5155-7c567bc80e96196c.js
+      kind = javascript
+      cacheable = true
+      bytes = 21485
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9878ms]
+      src = https://static.pexels.com/1/_next/static/chunks/5155-7c567bc80e96196c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9878ms]
+      src = https://static.pexels.com/1/_next/static/chunks/53222-5b61510c90588575.js
+      kind = javascript
+      cacheable = true
+      bytes = 13030
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9878ms]
+      src = https://static.pexels.com/1/_next/static/chunks/53222-5b61510c90588575.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9878ms]
+      src = https://static.pexels.com/1/_next/static/chunks/pages/home-ae45f2de8229c986.js
+      kind = javascript
+      cacheable = true
+      bytes = 9444
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9895ms]
+      src = https://static.pexels.com/1/_next/static/chunks/pages/home-ae45f2de8229c986.js
+      ms = 16
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.123s]
+      elapsed_ms = 10011
+      depth = 3
+      api_calls_since_last = 12683
+      api_calls_total = 12733
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.123s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 228
+      api_calls = 10588
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.123s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 192
+      api_calls = 10588
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.123s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 192
+      api_calls = 10588
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 1
+      calls = 3429
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 2
+      calls = 1681
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 3
+      calls = 1433
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 4
+      calls = 1433
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 5
+      calls = 754
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 6
+      calls = 501
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 7
+      calls = 489
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnClick)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.123s]
+      rank = 8
+      calls = 306
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.getAll)).@"fn".return_type.?).error_union.error_set![]const []const u8
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.123s]
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.keys)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1])
+      heap_used_mb = 13
+      heap_total_mb = 20
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.pexels.com/1/_next/static/chunks/pages/_app-82ea396d9733c447.js>
+        i:3
+        s:3
+        <anonymous>:1
+        <anonymous>:1
+        et:1
+        ak:1
+        i:1
+        oD:1
+        oO:1
+        ox:1
+        x:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.125s]
+      elapsed_ms = 12013
+      depth = 3
+      api_calls_since_last = 10982
+      api_calls_total = 23715
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.125s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2230
+      api_calls = 21570
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.125s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 2194
+      api_calls = 21570
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.125s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 2194
+      api_calls = 21570
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 1
+      calls = 2596
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 2
+      calls = 1267
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 3
+      calls = 1264
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 4
+      calls = 1256
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 5
+      calls = 1208
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 6
+      calls = 714
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.getAll)).@"fn".return_type.?).error_union.error_set![]const []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 7
+      calls = 494
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.keys)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1])
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.125s]
+      rank = 8
+      calls = 406
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.146s]
+      api = core.webapi.modules.element.html.Image fn (*const core.webapi.modules.element.html.Image) bool
+      heap_used_mb = 16
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.pexels.com/1/_next/static/chunks/pages/_app-82ea396d9733c447.js>
+        <anonymous>:58
+        uU:1
+        oV:1
+        oP:1
+        r8:1
+        <anonymous>:1
+        oU:1
+        ox:1
+        x:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.127s]
+      elapsed_ms = 14015
+      depth = 3
+      api_calls_since_last = 208
+      api_calls_total = 23923
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 4232
+      api_calls = 21778
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 4196
+      api_calls = 21778
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 4196
+      api_calls = 21778
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 1
+      calls = 61
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 2
+      calls = 51
+      api = core.webapi.modules.element.html.Image fn (*const core.webapi.modules.element.html.Image) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 3
+      calls = 51
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 4
+      calls = 20
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 5
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 8
+      calls = 5
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.145s]
+      api = core.webapi.modules.element.html.Image fn (*const core.webapi.modules.element.html.Image) bool
+      heap_used_mb = 16
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.pexels.com/1/_next/static/chunks/pages/_app-82ea396d9733c447.js>
+        <anonymous>:58
+        uU:1
+        oV:1
+        oP:1
+        r8:1
+        <anonymous>:1
+        oU:1
+        ox:1
+        x:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.129s]
+      elapsed_ms = 16017
+      depth = 3
+      api_calls_since_last = 298
+      api_calls_total = 24221
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.129s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 6234
+      api_calls = 22076
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.129s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 6198
+      api_calls = 22076
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.129s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 6198
+      api_calls = 22076
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 1
+      calls = 110
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 2
+      calls = 76
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 3
+      calls = 71
+      api = core.webapi.modules.element.html.Image fn (*const core.webapi.modules.element.html.Image) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 4
+      calls = 17
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 5
+      calls = 5
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 7
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.129s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.153s]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 16
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.pexels.com/1/_next/static/chunks/9635-c342a4e71418493f.js>
+        <anonymous>:1
+        uU:1
+        oV:1
+        oP:1
+        r8:1
+        <anonymous>:1
+        oU:1
+        ox:1
+        x:1
+        T:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.131s]
+      elapsed_ms = 18019
+      depth = 3
+      api_calls_since_last = 4509
+      api_calls_total = 28730
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.131s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 8236
+      api_calls = 26585
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.131s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 8200
+      api_calls = 26585
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.131s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 8200
+      api_calls = 26585
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 1
+      calls = 1708
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 2
+      calls = 1020
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.getAll)).@"fn".return_type.?).error_union.error_set![]const []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 3
+      calls = 688
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.keys)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.dom.KeyValueList.Iterator,"0"[0..1])
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 4
+      calls = 292
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 5
+      calls = 184
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 6
+      calls = 172
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 7
+      calls = 55
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.131s]
+      rank = 8
+      calls = 51
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.16s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 21
+      heap_total_mb = 31
+      malloced_mb = 1
+      external_mb = 0
+      stack = 
+        <https://static.pexels.com/1/_next/static/chunks/pages/_app-82ea396d9733c447.js>
+        <anonymous>:1
+        uU:1
+        oV:1
+        <anonymous>:1
+        oU:1
+        oP:1
+        r8:1
+        <anonymous>:1
+        oU:1
+        ox:1
+        x:1
+        T:1
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.114s]
+
+[0;33mWARN[0m  js : callback exception . . . . . . . . . . . . . . . . [0m[+19.13s]
+      message = JsException
+      line = 0
+      stack = null
+      terminating = true
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+19.131s]
+      message = JsException
+      filename = https://www.pexels.com/
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.131s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 9200
+      api_calls = 26673
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.131s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 9200
+      api_calls = 26673
