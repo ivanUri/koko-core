@@ -70,6 +70,22 @@ pub fn eventTargetWithAllocator(_: *const Factory, allocator: Allocator, child: 
     return chain.get(1);
 }
 
+/// Allocate the shared EventTarget -> Sensor -> concrete sensor chain.
+pub fn sensor(self: *Factory, child: anytype) !*@TypeOf(child) {
+    const allocator = self._slab.allocator();
+    const Sensor = @import("../webapi/modules/generic-sensor/Sensor.zig");
+    const chain = try PrototypeChain(
+        &.{ EventTarget, Sensor, @TypeOf(child) },
+    ).allocate(allocator);
+
+    const event_ptr = chain.get(0);
+    const sensor_ptr = chain.get(1);
+    event_ptr.* = .{ ._type = .{ .sensor = sensor_ptr } };
+    sensor_ptr.* = .{ ._proto = event_ptr };
+    chain.setLeaf(2, child);
+    return chain.get(2);
+}
+
 pub fn standaloneEventTarget(self: *Factory, child: anytype) !*EventTarget {
     const allocator = self._slab.allocator();
     const et = try allocator.create(EventTarget);

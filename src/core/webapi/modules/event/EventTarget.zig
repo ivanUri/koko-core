@@ -61,6 +61,7 @@ pub const Type = union(enum) {
     idb_open_db_request: *@import("../indexeddb/idb.zig").IDBOpenDBRequest,
     idb_transaction: *@import("../indexeddb/idb.zig").IDBTransaction,
     cookie_store: *@import("../cookiestore/cookie_store.zig").CookieStore,
+    sensor: *@import("../generic-sensor/Sensor.zig"),
 };
 
 pub fn init(page: *Page) !*EventTarget {
@@ -228,6 +229,8 @@ pub fn format(self: *EventTarget, writer: *std.Io.Writer) !void {
         .idb_request => writer.writeAll("<IDBRequest>"),
         .idb_open_db_request => writer.writeAll("<IDBOpenDBRequest>"),
         .idb_transaction => writer.writeAll("<IDBTransaction>"),
+        .cookie_store => writer.writeAll("<CookieStore>"),
+        .sensor => writer.writeAll("<Sensor>"),
     };
 }
 
@@ -265,6 +268,7 @@ pub fn toString(self: *EventTarget) []const u8 {
         .idb_open_db_request => return "[object IDBOpenDBRequest]",
         .idb_transaction => return "[object IDBTransaction]",
         .cookie_store => return "[object CookieStore]",
+        .sensor => return "[object Sensor]",
     };
 }
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  check(typeof Sensor === "function", "Sensor exposure");
+  check(typeof Accelerometer === "function", "Accelerometer exposure");
+  check(Object.getPrototypeOf(Accelerometer.prototype) === Sensor.prototype, "Sensor prototype chain");
+
+  let sensorConstructorRejected = false;
+  try { new Sensor(); } catch (_) { sensorConstructorRejected = true; }
+  check(sensorConstructorRejected, "Sensor is not constructable");
+
+  const sensor = new Accelerometer({ frequency: 30 });
+  check(sensor instanceof Accelerometer, "Accelerometer instance");
+  check(sensor instanceof Sensor, "Sensor instance");
+  check(sensor instanceof EventTarget, "EventTarget instance");
+  check(sensor.activated === false && sensor.hasReading === false, "initial lifecycle");
+  check(sensor.timestamp === null, "initial timestamp");
+  check(sensor.x === null && sensor.y === null && sensor.z === null, "initial nullable reading");
+
+  const handler = () => {};
+  sensor.onactivate = handler;
+  check(sensor.onactivate === handler, "event handler storage");
+
+  sensor.start();
+  check(sensor.activated === true && sensor.hasReading === false, "start lifecycle");
+  sensor.stop();
+  check(sensor.activated === false && sensor.hasReading === false && sensor.timestamp === null, "stop lifecycle");
+
+  let rangeRejected = false;
+  try { new Accelerometer({ frequency: 0 }); } catch (error) { rangeRejected = error.name === "RangeError"; }
+  check(rangeRejected, "frequency range validation");
+
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>
