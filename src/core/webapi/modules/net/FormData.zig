@@ -261,10 +261,39 @@ fn multipartEncodeEntry(entry: *const Entry, boundary: []const u8, writer: *std.
             try writer.writeAll(s.str());
             try writer.writeAll("\r\n");
         },
-        // File entries need a real payload (filename + bytes + Content-Type) — not yet wired.
-        .file => log.warn(.not_implemented, "FormData.multipart.file", .{}),
-        .blob => log.warn(.not_implemented, "FormData.multipart.blob", .{}),
+        .file => |file| try writeMultipartFilePart(
+            writer,
+            entry.name.str(),
+            file.getName(),
+            file.getDataType(),
+            file.getDataSlice(),
+        ),
+        .blob => |blob| try writeMultipartFilePart(
+            writer,
+            entry.name.str(),
+            "blob",
+            blob.getType(),
+            blob.getSlice(),
+        ),
     }
+}
+
+fn writeMultipartFilePart(
+    writer: *std.Io.Writer,
+    name: []const u8,
+    filename: []const u8,
+    content_type: []const u8,
+    data: []const u8,
+) !void {
+    try writer.writeAll("Content-Disposition: form-data; name=\"");
+    try writeMultipartName(writer, name);
+    try writer.writeAll("\"; filename=\"");
+    try writeMultipartName(writer, filename);
+    try writer.writeAll("\"\r\nContent-Type: ");
+    try writer.writeAll(if (content_type.len == 0) "application/octet-stream" else content_type);
+    try writer.writeAll("\r\n\r\n");
+    try writer.writeAll(data);
+    try writer.writeAll("\r\n");
 }
 
 // Per RFC 7578 §4.2, Content-Disposition names are quoted-string form;
@@ -514,4 +543,17 @@ test "FormData: multipart empty body" {
     }, &buf.writer);
 
     try testing.expectString("--B--\r\n", buf.written());
+}
+
+test "FormData: multipart writes file payload and metadata" {
+    const allocator = testing.arena_allocator;
+
+    var buf = std.Io.Writer.Allocating.init(allocator);
+    try writeMultipartFilePart(&buf.writer, "upload", "a\"b.txt", "text/plain", "abc");
+
+    try testing.expectString(
+        "Content-Disposition: form-data; name=\"upload\"; filename=\"a%22b.txt\"\r\n" ++
+            "Content-Type: text/plain\r\n\r\nabc\r\n",
+        buf.written(),
+    );
 }
