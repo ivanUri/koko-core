@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+const failures = [];
+const check = (name, ok) => { if (!ok) failures.push(name); };
+try {
+  const button = document.createElement("button");
+  document.body.append(button);
+
+  window.eventHandlerMutationSeen = [];
+  button.setAttribute("onclick", "window.eventHandlerMutationSeen.push('first')");
+  check("initial content handler materializes", typeof button.onclick === "function");
+  button.dispatchEvent(new Event("click"));
+  check("initial content handler runs", eventHandlerMutationSeen.join() === "first");
+
+  button.setAttribute("onclick", "window.eventHandlerMutationSeen.push('second')");
+  check("updated content handler materializes", typeof button.onclick === "function");
+  button.dispatchEvent(new Event("click"));
+  check("updated content handler replaces cached function", eventHandlerMutationSeen.join() === "first,second");
+
+  button.removeAttribute("onclick");
+  check("removed content handler clears cached function", button.onclick === null);
+  button.dispatchEvent(new Event("click"));
+  check("removed content handler does not run", eventHandlerMutationSeen.join() === "first,second");
+} catch (error) {
+  failures.push("exception: " + error.name + ": " + error.message);
+}
+
+document.body.textContent = failures.join("\n");
+document.body.id = failures.length ? "fail" : "pass";
+</script>

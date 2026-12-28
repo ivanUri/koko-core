@@ -87,7 +87,8 @@ const milliTimestamp = @import("../../support/datetime.zig").milliTimestamp;
 const nanoTimestamp = @import("../../support/datetime.zig").nanoTimestamp;
 
 const WebApiURL = @import("../webapi/modules/url/URL.zig");
-const GlobalEventHandlersLookup = @import("../webapi/modules/event/global_event_handlers.zig").Lookup;
+const GlobalEventHandlers = @import("../webapi/modules/event/global_event_handlers.zig");
+const GlobalEventHandlersLookup = GlobalEventHandlers.Lookup;
 
 const log = @import("../../support/log.zig");
 const RealmLifecycleKernel = @import("../../runtime/RealmLifecycleKernel.zig");
@@ -8406,12 +8407,21 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
     }
 }
 
+fn invalidateInlineEventHandler(self: *Frame, element: *Element, name: String) void {
+    const handler = GlobalEventHandlers.fromAttributeName(name.str()) orelse return;
+    _ = self._event_target_attr_listeners.remove(.{
+        .target = element.asEventTarget(),
+        .handler = handler,
+    });
+}
+
 pub fn attributeChange(self: *Frame, element: *Element, name: String, value: String, old_value: ?String) void {
     const owner = element.asNode().ownerFrame(self);
     if (owner != self) {
         owner.attributeChange(element, name, value, old_value);
         return;
     }
+    self.invalidateInlineEventHandler(element, name);
     self.invalidateStyleEngine(.attribute, element.asNode());
     if (element.is(Element.Html.Style) != null or element.is(Element.Html.Link) != null) {
         self.styleSheetChanged(element.asNode());
@@ -8587,6 +8597,7 @@ pub fn attributeRemove(self: *Frame, element: *Element, name: String, old_value:
         owner.attributeRemove(element, name, old_value);
         return;
     }
+    self.invalidateInlineEventHandler(element, name);
     self.invalidateStyleEngine(.attribute, element.asNode());
     if (element.is(Element.Html.Style) != null or element.is(Element.Html.Link) != null) {
         self.styleSheetChanged(element.asNode());

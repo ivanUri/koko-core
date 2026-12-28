@@ -1645,6 +1645,9 @@ test "WebApi: fingerprint surface invariants" {
 test "WebApi: event handler attributes" {
     try testing.htmlRunner("event_handler_attributes.html", .{});
 }
+test "WebApi: event handler attribute mutation" {
+    try testing.htmlRunner("regression/event_handler_attribute_mutation.html", .{});
+}
 test "WebApi: element internals" {
     try testing.htmlRunner("element_internals.html", .{});
 }

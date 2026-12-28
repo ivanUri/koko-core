@@ -204,10 +204,19 @@ pub fn fromEventType(typ: []const u8) ?Handler {
     return typeToHandler.get(typ);
 }
 
+pub fn fromAttributeName(name: []const u8) ?Handler {
+    if (!std.mem.startsWith(u8, name, "on")) return null;
+    return typeToHandler.get(name[2..]);
+}
+
 const testing = @import("../../../../testing/testing.zig");
-test "GlobalEventHandlers: fromEventType" {
+test "GlobalEventHandlers: event type and attribute lookup" {
     try testing.expectEqual(.onabort, fromEventType("abort"));
     try testing.expectEqual(.onselect, fromEventType("select"));
     try testing.expectEqual(null, fromEventType(""));
     try testing.expectEqual(null, fromEventType("unknown"));
+    try testing.expectEqual(.onclick, fromAttributeName("onclick"));
+    try testing.expectEqual(.oninput, fromAttributeName("oninput"));
+    try testing.expectEqual(null, fromAttributeName("click"));
+    try testing.expectEqual(null, fromAttributeName("onunknown"));
 }
