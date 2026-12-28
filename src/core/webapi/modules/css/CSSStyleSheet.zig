@@ -40,6 +40,11 @@ _disabled: bool = false,
 _media: *CSSMediaList,
 _css_rules: ?*CSSRuleList = null,
 _stylo_source: ?[]const u8 = null,
+// CSSOM mutations invalidate the serialized source but do not need to rebuild
+// it until the next style/layout read.  This keeps repeated insertRule() calls
+// linear in the final rule list instead of serializing the growing list after
+// every mutation.
+_stylo_source_from_rules: bool = false,
 _owner_rule: ?*CSSRule = null,
 _parent_style_sheet: ?*CSSStyleSheet = null,
 _owner_node: ?*Element = null,
@@ -179,6 +184,7 @@ pub fn getCssRules(self: *CSSStyleSheet, frame: *Frame) !*CSSRuleList {
 pub fn sourceTextChanged(self: *CSSStyleSheet) void {
     self._css_rules = null;
     self._stylo_source = null;
+    self._stylo_source_from_rules = false;
 }
 
 pub fn getOwnerRule(self: *const CSSStyleSheet) ?*CSSRule {
@@ -207,6 +213,12 @@ fn attachParentStyleSheet(self: *CSSStyleSheet, rule: *CSSRule, frame: *Frame) !
 /// CSSOM sheets are serialized from their CSSRuleList.
 pub fn getTextForStyleEngine(self: *CSSStyleSheet, frame: *Frame) ![]const u8 {
     if (self._stylo_source) |source| return source;
+    if (self._stylo_source_from_rules) {
+        const source = try self.serializeRules(frame);
+        self._stylo_source = try frame.dupeString(source);
+        self._stylo_source_from_rules = false;
+        return self._stylo_source.?;
+    }
     if (self.getOwnerNode()) |owner| {
         if (owner.is(Element.Html.Style)) |_| {
             // Reading cssRules is not a stylesheet mutation. Keep the original
@@ -216,6 +228,10 @@ pub fn getTextForStyleEngine(self: *CSSStyleSheet, frame: *Frame) ![]const u8 {
             return try owner.asNode().getTextContentAlloc(frame.call_arena);
         }
     }
+    return self.serializeRules(frame);
+}
+
+fn serializeRules(self: *CSSStyleSheet, frame: *Frame) ![]const u8 {
     const rules = self._css_rules orelse return "";
     var output: std.ArrayList(u8) = .empty;
     for (0..rules.length()) |index| {
@@ -225,25 +241,13 @@ pub fn getTextForStyleEngine(self: *CSSStyleSheet, frame: *Frame) ![]const u8 {
     return try output.toOwnedSlice(frame.call_arena);
 }
 
-fn refreshStyloSource(self: *CSSStyleSheet, frame: *Frame) !void {
-    const rules = self._css_rules orelse {
-        self._stylo_source = null;
-        return;
-    };
-    var output: std.ArrayList(u8) = .empty;
-    for (0..rules.length()) |index| {
-        const rule = rules.item(index) orelse continue;
-        try output.appendSlice(frame.call_arena, try rule.getCssText(frame));
-    }
-    // The snapshot survives this JS binding and is consumed by the next
-    // getComputedStyle() call during prepareForLayout().  call_arena is reset
-    // when the top-level native binding returns, so storing a slice allocated
-    // there leaves a dangling CSS source after insertRule()/deleteRule().
-    self._stylo_source = try frame.dupeString(output.items);
+fn invalidateStyloSource(self: *CSSStyleSheet) void {
+    self._stylo_source = null;
+    self._stylo_source_from_rules = true;
 }
 
 pub fn notifyRuleMutation(self: *CSSStyleSheet, frame: *Frame) !void {
-    try self.refreshStyloSource(frame);
+    self.invalidateStyloSource();
     notifyStyleSheetMutation(self, "groupingRuleMutation", frame);
 }
 
@@ -258,7 +262,7 @@ fn insertAtRule(self: *CSSStyleSheet, rule: []const u8, requested_index: u32, fr
     const at_rule = try CSSRule.initAtRule(rule, frame);
     try rules.insert(index, at_rule, frame);
     try self.attachParentStyleSheet(at_rule, frame);
-    try self.refreshStyloSource(frame);
+    self.invalidateStyloSource();
     notifyStyleSheetMutation(self, "insertRule", frame);
     return index;
 }
@@ -289,7 +293,7 @@ pub fn insertRule(self: *CSSStyleSheet, rule: []const u8, maybe_index: ?u32, fra
     const index = try validateInsertIndex(requested_index, rules.length());
     try rules.insert(index, style_rule._proto, frame);
     try self.attachParentStyleSheet(style_rule._proto, frame);
-    try self.refreshStyloSource(frame);
+    self.invalidateStyloSource();
 
     notifyStyleSheetMutation(self, "insertRule", frame);
 
@@ -310,7 +314,7 @@ pub fn deleteRule(self: *CSSStyleSheet, index: u32, frame: *Frame) !void {
     rule._parent_style_sheet = null;
     rule._parent_rule = null;
     try rules.remove(index);
-    try self.refreshStyloSource(frame);
+    self.invalidateStyloSource();
 
     notifyStyleSheetMutation(self, "deleteRule", frame);
 }
@@ -348,7 +352,7 @@ pub fn addRule(
     try style_props.asCSSStyleDeclaration().setCssText(style_text, frame);
     try rules.insert(index, style_rule._proto, frame);
     try self.attachParentStyleSheet(style_rule._proto, frame);
-    try self.refreshStyloSource(frame);
+    self.invalidateStyloSource();
     notifyStyleSheetMutation(self, "addRule", frame);
     return -1;
 }
@@ -394,6 +398,7 @@ pub fn replaceSync(self: *CSSStyleSheet, text: []const u8, frame: *Frame) anyerr
     }
 
     self._stylo_source = try frame.dupeString(text);
+    self._stylo_source_from_rules = false;
     notifyStyleSheetMutation(self, "replaceSync", frame);
 }
 

@@ -36,6 +36,19 @@
       throw new Error("replaceSync serialization failed");
     }
 
+    // CSSOM mutations are batched before the next style read. The stylesheet
+    // source must still include every rule, without eagerly serializing the
+    // entire growing rule list after each insertRule().
+    for (let i = 0; i < 32; i++) {
+      sheet.insertRule(`#generated-${i} { color: rgb(${i}, ${i + 1}, ${i + 2}); }`);
+    }
+    const generated = document.createElement("div");
+    generated.id = "generated-31";
+    document.body.appendChild(generated);
+    if (getComputedStyle(generated).color !== "rgb(31, 32, 33)") {
+      throw new Error("batched CSSOM mutations did not reach Stylo");
+    }
+
     sheet.disabled = true;
     if (!sheet.disabled) throw new Error("disabled setter failed");
     sheet.disabled = false;
