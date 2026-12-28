@@ -1,16 +1,39 @@
+const std = @import("std");
+
 const js = @import("../../../js/js.zig");
+const File = @import("File.zig");
 
 const FileList = @This();
 
-/// Padding to avoid zero-size struct, which causes identity_map pointer collisions.
-_pad: bool = false,
+/// Files are owned by the page/session arena that created the File objects.
+/// The list only keeps the ordered references; its backing storage is also
+/// arena-owned and therefore has no independent release path.
+_files: std.ArrayListUnmanaged(*File) = .empty,
 
-pub fn getLength(_: *const FileList) u32 {
-    return 0;
+pub fn getLength(self: *const FileList) u32 {
+    return @intCast(self._files.items.len);
 }
 
-pub fn item(_: *const FileList, _: u32) ?*@import("File.zig") {
-    return null;
+pub fn item(self: *const FileList, index: u32) ?*File {
+    if (index >= self._files.items.len) return null;
+    return self._files.items[index];
+}
+
+pub fn append(self: *FileList, allocator: std.mem.Allocator, file: *File) !void {
+    try self._files.append(allocator, file);
+}
+
+pub fn remove(self: *FileList, file: *File) void {
+    for (self._files.items, 0..) |entry, index| {
+        if (entry == file) {
+            _ = self._files.orderedRemove(index);
+            return;
+        }
+    }
+}
+
+pub fn clear(self: *FileList) void {
+    self._files.clearRetainingCapacity();
 }
 
 pub const JsApi = struct {

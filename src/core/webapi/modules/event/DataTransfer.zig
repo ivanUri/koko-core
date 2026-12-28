@@ -1,7 +1,6 @@
 //
-// Adapted for Koko: FileList is a lightweight stub surface; DataTransfer
-// keeps the public JS API (items/files/types/getData/setData/clearData) without
-// depending on Koko-only FileList tracking.
+// Adapted for Koko: DataTransfer owns the item/file state while FileList keeps
+// the ordered file references exposed to the page.
 
 const std = @import("std");
 const RC = @import("../../../../support/rc.zig").RC;
@@ -63,7 +62,7 @@ pub fn releaseRef(self: *DataTransfer, page: *Page) void {
     self._rc.release(self, page);
 }
 
-fn normalizeFormat(arena: Allocator, format: []const u8) ![]const u8 {
+pub fn normalizeFormat(arena: Allocator, format: []const u8) ![]const u8 {
     if (std.ascii.eqlIgnoreCase(format, "text")) {
         return "text/plain";
     }
@@ -120,6 +119,7 @@ pub fn clearData(self: *DataTransfer, format_: ?[]const u8, frame: *Frame) !void
         return;
     }
     self._items.clearRetainingCapacity();
+    self._files.clear();
 }
 
 pub fn setDragImage(_: *DataTransfer, _: ?js.Value, _: i32, _: i32) void {}

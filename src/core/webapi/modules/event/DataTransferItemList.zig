@@ -1,6 +1,8 @@
 //
 // Adapted for Koko architecture.
 
+const std = @import("std");
+
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Page = @import("../../../browser/Page.zig");
@@ -30,22 +32,56 @@ pub fn add(
     type_: ?[]const u8,
     frame: *Frame,
 ) !?*DataTransferItem {
-    // Accept string + type, or File. Full Koko fidelity is deferred; presence of
-    // the method is what most feature-detects need.
-    _ = self;
-    _ = data;
-    _ = type_;
+    const transfer = self._data_transfer;
+
+    if (type_) |type_name| {
+        const normalized_type = try DataTransfer.normalizeFormat(transfer._arena, type_name);
+        for (transfer._items.items) |existing| {
+            if (existing._kind == .string and
+                std.ascii.eqlIgnoreCase(existing._type, normalized_type))
+            {
+                return error.NotSupportedError;
+            }
+        }
+
+        const value = try data.toStringSlice();
+        const item = try transfer._arena.create(DataTransferItem);
+        item.* = .{
+            ._kind = .string,
+            ._type = normalized_type,
+            ._payload = .{ .string = try transfer._arena.dupe(u8, value) },
+            ._data_transfer = transfer,
+        };
+        try transfer._items.append(transfer._arena, item);
+        _ = frame;
+        return item;
+    }
+
+    const file = data.toZig(*File) catch return error.TypeError;
+    const item = try transfer._arena.create(DataTransferItem);
+    item.* = .{
+        ._kind = .file,
+        ._type = file.getDataType(),
+        ._payload = .{ .file = file },
+        ._data_transfer = transfer,
+    };
+    try transfer._files.append(transfer._arena, file);
+    errdefer transfer._files.remove(file);
+    try transfer._items.append(transfer._arena, item);
     _ = frame;
-    return null;
+    return item;
 }
 
 pub fn remove(self: *DataTransferItemList, index: u32) void {
     if (index >= self._data_transfer._items.items.len) return;
+    const item = self._data_transfer._items.items[index];
     _ = self._data_transfer._items.orderedRemove(index);
+    if (item._kind == .file) self._data_transfer._files.remove(item._payload.file);
 }
 
 pub fn clear(self: *DataTransferItemList) void {
     self._data_transfer._items.clearRetainingCapacity();
+    self._data_transfer._files.clear();
 }
 
 pub const JsApi = struct {

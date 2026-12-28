@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const transfer = new DataTransfer();
+  const textItem = transfer.items.add("hello", "text/plain");
+  if (!textItem || transfer.items.length !== 1) {
+    throw new Error("string DataTransferItem was not created");
+  }
+  const file = new File(["payload"], "note.txt", { type: "text/plain" });
+  const fileItem = transfer.items.add(file);
+  if (!fileItem) {
+    throw new Error("file DataTransferItem was not created");
+  }
+  if (transfer.files.length !== 1 || transfer.files.item(0) !== file) {
+    throw new Error("FileList did not retain the file");
+  }
+
+  const input = document.createElement("input");
+  input.type = "file";
+  input.files = transfer.files;
+  if (input.files !== transfer.files || input.files.item(0) !== file) {
+    throw new Error("input.files did not preserve FileList identity");
+  }
+
+  transfer.items.remove(1);
+  if (transfer.files.length !== 0 || input.files.length !== 0) {
+    throw new Error("removing a file item did not update FileList");
+  }
+  transfer.items.clear();
+  if (transfer.items.length !== 0 || transfer.files.length !== 0) {
+    throw new Error("clearing DataTransfer items left stale state");
+  }
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+  document.body.id = "fail";
+}
+</script>

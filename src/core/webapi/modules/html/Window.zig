@@ -1648,6 +1648,9 @@ test "WebApi: event handler attributes" {
 test "WebApi: event handler attribute mutation" {
     try testing.htmlRunner("regression/event_handler_attribute_mutation.html", .{});
 }
+test "WebApi: data transfer items and files" {
+    try testing.htmlRunner("regression/data_transfer_items.html", .{});
+}
 test "WebApi: element internals" {
     try testing.htmlRunner("element_internals.html", .{});
 }
