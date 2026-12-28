@@ -605,6 +605,17 @@ fn abortNativeWebSocketsAttributed(self: *Client, frame: *anyopaque) void {
     }
 }
 
+/// A worker's sockets end with its global scope, not with the parent document.
+pub fn abortWebSocketsForExecution(self: *Client, exec: *const anyopaque) void {
+    var node = self.native_ws.first;
+    while (node) |n| {
+        const next = n.next;
+        const ws: *WebSocket = @fieldParentPtr("_poll_node", n);
+        if (@as(*const anyopaque, @ptrCast(ws._exec)) == exec) ws.kill();
+        node = next;
+    }
+}
+
 pub fn frameHasWebSocketPollInFlight(self: *const Client, frame: *anyopaque) bool {
     var node = self.native_ws.first;
     while (node) |n| {

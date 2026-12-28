@@ -17,6 +17,8 @@ const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const EventTarget = @import("../event/EventTarget.zig");
 
+const TextTrack = @import("text_tracks.zig").TextTrack;
+
 const TextTrackCue = @This();
 
 _type: Type,
@@ -27,6 +29,11 @@ _end_time: f64 = 0,
 _pause_on_exit: bool = false,
 _on_enter: ?js.Function.Global = null,
 _on_exit: ?js.Function.Global = null,
+_track: ?*TextTrack = null,
+
+pub fn getTrack(self: *const TextTrackCue) ?*TextTrack {
+    return self._track;
+}
 
 pub const Type = union(enum) {
     vtt: *@import("VTTCue.zig"),
@@ -96,6 +103,7 @@ pub const JsApi = struct {
 
     pub const Prototype = EventTarget;
 
+    pub const track = bridge.accessor(TextTrackCue.getTrack, null, .{});
     pub const id = bridge.accessor(TextTrackCue.getId, TextTrackCue.setId, .{});
     pub const startTime = bridge.accessor(TextTrackCue.getStartTime, TextTrackCue.setStartTime, .{});
     pub const endTime = bridge.accessor(TextTrackCue.getEndTime, TextTrackCue.setEndTime, .{});

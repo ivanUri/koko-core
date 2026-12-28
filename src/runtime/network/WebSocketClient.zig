@@ -24,11 +24,15 @@ const IpFilter = @import("IpFilter.zig");
 const WsConnection = @import("WsConnection.zig");
 const WebSocketProtocol = @import("WebSocketProtocol.zig");
 const TlsIo = @import("TlsIo.zig");
-const H2WsSession = @import("H2WsSession.zig");
+const datetime = @import("../../support/datetime.zig");
 
 const Allocator = std.mem.Allocator;
 const IS_DEBUG = builtin.optimize == .debug;
 const invalid_socket: posix.socket_t = -1;
+
+/// Bounds everything from DNS to the upgrade response.
+const connect_timeout_ms: u64 = 30 * std.time.ms_per_s;
+const max_response_headers = 64 * 1024;
 
 pub const FrameType = enum {
     text,
@@ -48,8 +52,51 @@ pub const State = enum {
 
 const Transport = enum {
     plain,
-    tls_h1,
-    h2,
+    tls,
+};
+
+/// What the client is waiting for while `state` is `.handshake`.
+const Stage = enum {
+    resolve_target,
+    resolve_proxy,
+    tcp,
+    proxy_tunnel,
+    tls,
+    upgrade,
+};
+
+/// getaddrinfo only blocks, so it runs on its own thread. The thread and the
+/// client each hold a reference; whichever lets go last frees the job.
+const Lookup = struct {
+    refs: std.atomic.Value(u8) = .init(2),
+    done: std.atomic.Value(bool) = .init(false),
+    host: []const u8,
+    port: u16,
+    address: ?net.Address = null,
+
+    fn start(host: []const u8, port: u16) !*Lookup {
+        const gpa = std.heap.c_allocator;
+        const self = try gpa.create(Lookup);
+        errdefer gpa.destroy(self);
+        self.* = .{ .host = try gpa.dupe(u8, host), .port = port };
+        errdefer gpa.free(self.host);
+        const thread = try std.Thread.spawn(.{}, run, .{self});
+        thread.detach();
+        return self;
+    }
+
+    fn run(self: *Lookup) void {
+        self.address = resolveAddress(std.heap.c_allocator, self.host, self.port) catch null;
+        self.done.store(true, .release);
+        self.release();
+    }
+
+    fn release(self: *Lookup) void {
+        if (self.refs.fetchSub(1, .acq_rel) != 1) return;
+        const gpa = std.heap.c_allocator;
+        gpa.free(self.host);
+        gpa.destroy(self);
+    }
 };
 
 pub const StartOpts = struct {
@@ -60,8 +107,10 @@ pub const StartOpts = struct {
     /// used for both ws:// and wss:// so the target never receives a direct
     /// socket from the browser process.
     proxy: ?[:0]const u8 = null,
-    /// Canonical BrowserPersona User-Agent used by both HTTP/1.1 and RFC 8441.
+    /// Canonical BrowserPersona User-Agent sent with the upgrade request.
     user_agent: []const u8 = "",
+    /// Trust store for wss://, as PEM.
+    ca_pem: ?[]const u8 = null,
 };
 
 pub const WebSocketClient = @This();
@@ -75,6 +124,8 @@ set_cookies: std.ArrayList([]const u8) = .empty,
 outbound: std.ArrayList(u8) = .empty,
 outbound_pos: usize = 0,
 negotiated_protocol: []const u8 = "",
+/// Sec-WebSocket-Accept value the server must answer with.
+accept_key: [28]u8 = undefined,
 origin: []const u8 = "",
 protocols: []const []const u8 = &.{},
 cookie_header: ?[]const u8 = null,
@@ -82,7 +133,19 @@ user_agent: []const u8 = "",
 state: State = .connecting,
 transport: Transport = .plain,
 tls: ?*TlsIo = null,
-h2: ?H2WsSession = null,
+
+// Connection setup.
+stage: Stage = .resolve_target,
+deadline_ms: u64 = 0,
+url: [:0]const u8 = "",
+proxy: ?[:0]const u8 = null,
+ip_filter: ?*const IpFilter = null,
+tls_verify: bool = true,
+ca_pem: ?[]const u8 = null,
+lookup: ?*Lookup = null,
+address: ?net.Address = null,
+/// ws://localhost may retry over IPv4 once.
+tried_loopback: bool = false,
 
 /// Validate scheme and allocate state. TCP connect is deferred to `start`.
 pub fn create(
@@ -106,114 +169,195 @@ pub fn create(
     };
 }
 
-/// Begin async TCP connect + HTTP upgrade (must not throw to caller).
+/// Starts connecting without blocking; poll() drives it to completion.
+/// `url` and the slices in `opts` other than the proxy and user agent must
+/// outlive the client.
 pub fn start(self: *WebSocketClient, url: [:0]const u8, opts: StartOpts) void {
     if (self.state != .connecting) return;
-    self.cookie_header = opts.cookie_header;
-    self.user_agent = opts.user_agent;
     self.startImpl(url, opts) catch {
         self.state = .closed;
     };
 }
 
 fn startImpl(self: *WebSocketClient, url: [:0]const u8, opts: StartOpts) !void {
-    const is_tls = std.mem.startsWith(u8, url, "wss:");
-    const hostname = URL.getHostname(url);
-    const port_str = URL.getPort(url);
-    const port: u16 = if (port_str.len > 0)
-        try std.fmt.parseInt(u16, port_str, 10)
-    else if (is_tls)
-        443
-    else
-        80;
-
-    const target_address = try resolveAddress(self.allocator, hostname, port);
-    if (opts.ip_filter) |filter| {
-        if (filter.isBlockedAddress(target_address)) return error.ConnectionRefused;
-    }
-
-    const connect_address = if (opts.proxy) |proxy| blk: {
-        if (!std.mem.startsWith(u8, proxy, "http://")) return error.UnsupportedProxyScheme;
-        const proxy_host = URL.getHostname(proxy);
-        const proxy_port_text = URL.getPort(proxy);
-        const proxy_port: u16 = if (proxy_port_text.len == 0)
-            80
-        else
-            try std.fmt.parseInt(u16, proxy_port_text, 10);
-        const proxy_address = try resolveAddress(self.allocator, proxy_host, proxy_port);
-        if (opts.ip_filter) |filter| {
-            if (filter.isBlockedAddress(proxy_address)) return error.ConnectionRefused;
-        }
-        break :blk proxy_address;
-    } else target_address;
-
-    const socket = connectTcp(connect_address) catch |err| fallback: {
-        // Never fall back to a direct target socket when a proxy route was
-        // requested. That would leak traffic outside the browser context.
-        if (opts.proxy != null or err != error.ConnectionRefused or !isLocalhostHostname(hostname)) return err;
-        const v4 = net.Address.parseIp("127.0.0.1", port) catch return err;
-        if (opts.ip_filter) |filter| {
-            if (filter.isBlockedAddress(v4)) return error.ConnectionRefused;
-        }
-        break :fallback try connectTcp(v4);
-    };
-    errdefer posix.close(socket);
-
-    const socket_flags = try posix.fcntl(socket, posix.F.GETFL, 0);
-    self.socket = socket;
-    self.socket_flags = socket_flags;
-
+    self.url = url;
+    self.cookie_header = opts.cookie_header;
+    // The browser context may change these while the connection is being made.
+    self.user_agent = try self.allocator.dupe(u8, opts.user_agent);
     if (opts.proxy) |proxy| {
-        try connectHttpProxyTunnel(self.allocator, socket, proxy, hostname, port);
+        if (!std.mem.startsWith(u8, proxy, "http://")) return error.UnsupportedProxyScheme;
+        self.proxy = try self.allocator.dupeSentinel(u8, proxy, 0);
     }
-
-    if (is_tls) {
-        try self.startTls(url, hostname, opts.tls_verify);
-        return;
-    }
-
-    self.transport = .plain;
+    self.ip_filter = opts.ip_filter;
+    self.tls_verify = opts.tls_verify;
+    self.ca_pem = opts.ca_pem;
+    self.deadline_ms = datetime.milliTimestamp(.monotonic) + connect_timeout_ms;
+    try self.resolve(URL.getHostname(url), try self.targetPort());
+    self.stage = .resolve_target;
     self.state = .handshake;
-    try self.sendHandshake(url, self.origin, self.protocols);
-    try self.finishHandshakeSync();
-
-    const nonblocking = @as(u32, @bitCast(posix.O{ .NONBLOCK = true }));
-    _ = try posix.fcntl(socket, posix.F.SETFL, socket_flags | nonblocking);
 }
 
-fn connectHttpProxyTunnel(
-    allocator: Allocator,
-    socket: posix.socket_t,
-    proxy: [:0]const u8,
-    target_host: []const u8,
-    target_port: u16,
-) !void {
-    const request = try buildProxyConnectRequest(allocator, proxy, target_host, target_port);
-    defer allocator.free(request);
+fn isSecure(self: *const WebSocketClient) bool {
+    return std.mem.startsWith(u8, self.url, "wss:");
+}
 
-    var written: usize = 0;
-    while (written < request.len) {
-        const n = try posix.write(socket, request[written..]);
-        if (n == 0) return error.ConnectionRefused;
-        written += n;
+fn targetPort(self: *const WebSocketClient) !u16 {
+    const port = URL.getPort(self.url);
+    if (port.len > 0) return std.fmt.parseInt(u16, port, 10);
+    return if (self.isSecure()) 443 else 80;
+}
+
+/// Sets `address` at once for an IP literal, otherwise starts a lookup.
+fn resolve(self: *WebSocketClient, host: []const u8, port: u16) !void {
+    if (net.Address.parseIp(hostWithoutBrackets(host), port)) |address| {
+        self.address = address;
+    } else |_| {
+        self.address = null;
+        self.lookup = try Lookup.start(host, port);
     }
+}
 
-    var response: [8192]u8 = undefined;
-    var used: usize = 0;
-    while (std.mem.indexOf(u8, response[0..used], "\r\n\r\n") == null) {
-        if (used == response.len) return error.ProxyResponseTooLarge;
-        const n = try posix.read(socket, response[used..]);
-        if (n == 0) return error.ConnectionRefused;
-        used += n;
+/// Null while the lookup is still running.
+fn resolved(self: *WebSocketClient) !?net.Address {
+    if (self.lookup) |lookup| {
+        if (!lookup.done.load(.acquire)) return null;
+        self.address = lookup.address;
+        lookup.release();
+        self.lookup = null;
+        if (self.address == null) return error.UnknownHost;
     }
+    const address = self.address.?;
+    if (self.ip_filter) |filter| {
+        if (filter.isBlockedAddress(address)) return error.ConnectionRefused;
+    }
+    return address;
+}
 
-    const first_line_end = std.mem.indexOf(u8, response[0..used], "\r\n") orelse return error.InvalidProxyResponse;
-    const first_line = response[0..first_line_end];
-    var fields = std.mem.splitScalar(u8, first_line, ' ');
-    _ = fields.next() orelse return error.InvalidProxyResponse;
-    const status_text = fields.next() orelse return error.InvalidProxyResponse;
-    const status = std.fmt.parseInt(u16, status_text, 10) catch return error.InvalidProxyResponse;
-    if (status != 200) return error.ProxyConnectRejected;
+/// Goes as far through connection setup as possible without blocking.
+fn advance(self: *WebSocketClient) !PollResult {
+    if (datetime.milliTimestamp(.monotonic) >= self.deadline_ms) return error.ConnectionTimedOut;
+
+    while (true) {
+        switch (self.stage) {
+            .resolve_target => {
+                const target = (try self.resolved()) orelse return .idle;
+                if (self.proxy) |proxy| {
+                    const port_text = URL.getPort(proxy);
+                    const port = if (port_text.len == 0) 80 else try std.fmt.parseInt(u16, port_text, 10);
+                    try self.resolve(URL.getHostname(proxy), port);
+                    self.stage = .resolve_proxy;
+                } else {
+                    try self.openSocket(target);
+                }
+            },
+            .resolve_proxy => {
+                const proxy = (try self.resolved()) orelse return .idle;
+                try self.openSocket(proxy);
+            },
+            .tcp => {
+                var fds = [_]posix.pollfd{.{ .fd = self.socket, .events = posix.POLL.OUT, .revents = 0 }};
+                if (try posix.poll(&fds, 0) == 0) return .idle;
+                posix.socketError(self.socket) catch |err| {
+                    try self.retryLoopback(err);
+                    continue;
+                };
+                if (self.proxy) |proxy| {
+                    const request = try buildProxyConnectRequest(
+                        self.allocator,
+                        proxy,
+                        URL.getHostname(self.url),
+                        try self.targetPort(),
+                    );
+                    defer self.allocator.free(request);
+                    try self.outbound.appendSlice(self.allocator, request);
+                    self.stage = .proxy_tunnel;
+                } else {
+                    try self.secureOrUpgrade();
+                }
+            },
+            .proxy_tunnel => {
+                if (!try self.readResponseHeaders()) return .idle;
+                const response = self.handshake_buf.items;
+                const status_line = response[0..std.mem.indexOf(u8, response, "\r\n").?];
+                var fields = std.mem.splitScalar(u8, status_line, ' ');
+                _ = fields.next();
+                if (!std.mem.eql(u8, fields.next() orelse "", "200")) return error.ProxyConnectRejected;
+                self.handshake_buf.clearRetainingCapacity();
+                try self.secureOrUpgrade();
+            },
+            .tls => {
+                if (!try self.tls.?.handshake()) return .idle;
+                self.transport = .tls;
+                try self.sendHandshake(self.url, self.origin, self.protocols);
+                self.stage = .upgrade;
+            },
+            .upgrade => {
+                if (!try self.readResponseHeaders()) return .idle;
+                return self.processHandshake();
+            },
+        }
+    }
+}
+
+fn openSocket(self: *WebSocketClient, address: net.Address) !void {
+    const socket = try posix.socket(address.any.family, posix.SOCK.STREAM | posix.SOCK.NONBLOCK, 0);
+    self.socket = socket;
+    self.stage = .tcp;
+    posix.connect(socket, &address.any, address.getOsSockLen()) catch |err| switch (err) {
+        error.WouldBlock => {},
+        else => try self.retryLoopback(err),
+    };
+}
+
+fn retryLoopback(self: *WebSocketClient, err: anyerror) anyerror!void {
+    // Never fall back to a direct target socket when a proxy route was
+    // requested. That would leak traffic outside the browser context.
+    const host = URL.getHostname(self.url);
+    if (self.tried_loopback or self.proxy != null or err != error.ConnectionRefused or !isLocalhostHostname(host)) {
+        return err;
+    }
+    self.tried_loopback = true;
+    const v4 = net.Address.parseIp("127.0.0.1", try self.targetPort()) catch return err;
+    if (self.ip_filter) |filter| {
+        if (filter.isBlockedAddress(v4)) return error.ConnectionRefused;
+    }
+    posix.close(self.socket);
+    self.socket = invalid_socket;
+    try self.openSocket(v4);
+}
+
+/// The TCP or tunnel connection is up: start TLS, or go straight to the upgrade.
+fn secureOrUpgrade(self: *WebSocketClient) !void {
+    if (!self.isSecure()) {
+        try self.sendHandshake(self.url, self.origin, self.protocols);
+        self.stage = .upgrade;
+        return;
+    }
+    const tls = try self.allocator.create(TlsIo);
+    errdefer self.allocator.destroy(tls);
+    tls.* = try TlsIo.init(URL.getHostname(self.url), self.socket, self.tls_verify, self.ca_pem);
+    self.tls = tls;
+    self.stage = .tls;
+}
+
+/// Sends what is queued, then collects a response up to its blank line.
+fn readResponseHeaders(self: *WebSocketClient) !bool {
+    try self.flushOutbound();
+    if (self.state == .closed) return error.ConnectionRefused;
+    if (self.outbound_pos < self.outbound.items.len) return false;
+
+    // The first frames may arrive in the same read as the response headers.
+    while (std.mem.indexOf(u8, self.handshake_buf.items, "\r\n\r\n") == null) {
+        if (self.handshake_buf.items.len >= max_response_headers) return error.ResponseTooLarge;
+        var chunk: [4096]u8 = undefined;
+        const n = self.transportRead(&chunk) catch |err| switch (err) {
+            error.WouldBlock => return false,
+            else => return err,
+        };
+        if (n == 0) return error.ConnectionRefused;
+        try self.handshake_buf.appendSlice(self.allocator, chunk[0..n]);
+    }
+    return true;
 }
 
 fn buildProxyConnectRequest(
@@ -270,6 +414,14 @@ fn percentDecode(allocator: Allocator, encoded: []const u8) ![]u8 {
     return out.toOwnedSlice(allocator);
 }
 
+test "WebSocket subprotocol must be one that was requested" {
+    try std.testing.expect(protocolAcceptable(&.{}, ""));
+    try std.testing.expect(protocolAcceptable(&.{ "chat", "json" }, "json"));
+    try std.testing.expect(!protocolAcceptable(&.{}, "chat"));
+    try std.testing.expect(!protocolAcceptable(&.{"chat"}, ""));
+    try std.testing.expect(!protocolAcceptable(&.{"chat"}, "Chat"));
+}
+
 test "WebSocket HTTP proxy CONNECT uses decoded Basic credentials" {
     const allocator = std.testing.allocator;
     const request = try buildProxyConnectRequest(
@@ -283,120 +435,22 @@ test "WebSocket HTTP proxy CONNECT uses decoded Basic credentials" {
     try std.testing.expect(std.mem.indexOf(u8, request, "Proxy-Authorization: Basic dXNlckBleGFtcGxlOnBAc3M=\r\n") != null);
 }
 
-fn startTls(self: *WebSocketClient, url: [:0]const u8, hostname: []const u8, tls_verify: bool) !void {
-    // TLS handshake/read must be driven as background browser work. Keeping
-    // this socket blocking lets a dev-server HMR endpoint hold the entire
-    // fetch worker in SSL_read forever when it never completes the upgrade.
-    const tls_nonblocking = @as(u32, @bitCast(posix.O{ .NONBLOCK = true }));
-    _ = try posix.fcntl(self.socket, posix.F.SETFL, self.socket_flags | tls_nonblocking);
-
-    const tls = try self.allocator.create(TlsIo);
-    errdefer self.allocator.destroy(tls);
-    tls.* = try TlsIo.init(hostname, self.socket, tls_verify);
-    errdefer {
-        if (self.tls == tls) self.tls = null;
-        tls.deinit();
-    }
-    try tls.connectBlocking();
-
-    const alpn = tls.alpnProtocol();
-    if (std.mem.eql(u8, alpn, "h2")) {
-        self.transport = .h2;
-        self.tls = tls;
-        const host = URL.getHost(url);
-        var pathname = URL.getPathname(url);
-        if (pathname.len == 0) pathname = "/";
-        const search = URL.getSearch(url);
-
-        self.h2 = H2WsSession.init(
-            self.allocator,
-            tls,
-            &(self.reader orelse return error.InvalidState),
-            host,
-            pathname,
-            search,
-            self.origin,
-            self.user_agent,
-            self.protocols,
-            &self.set_cookies,
-        ) catch |err| {
-            self.tls = null;
-            self.transport = .plain;
-            if (self.socket != invalid_socket) {
-                posix.close(self.socket);
-                self.socket = invalid_socket;
-            }
-            return err;
-        };
-        self.negotiated_protocol = self.h2.?.negotiated_protocol;
-        self.state = .open;
-
-        const nonblocking = @as(u32, @bitCast(posix.O{ .NONBLOCK = true }));
-        _ = try posix.fcntl(self.socket, posix.F.SETFL, self.socket_flags | nonblocking);
-        return;
-    }
-
-    self.tls = tls;
-    self.transport = .tls_h1;
-    self.state = .handshake;
-    try self.sendHandshake(url, self.origin, self.protocols);
-    try self.finishHandshakeSync();
-
-    const nonblocking = @as(u32, @bitCast(posix.O{ .NONBLOCK = true }));
-    _ = try posix.fcntl(self.socket, posix.F.SETFL, self.socket_flags | nonblocking);
-}
-
-/// Blocking send/receive for the HTTP 101 upgrade (reliable before event-loop poll).
-fn finishHandshakeSync(self: *WebSocketClient) !void {
-    errdefer self.setNonBlocking() catch {};
-
-    while (self.outbound_pos < self.outbound.items.len) {
-        const written = try self.transportWrite(self.outbound.items[self.outbound_pos..]);
-        if (written == 0) return error.ConnectionRefused;
-        self.outbound_pos += written;
-    }
-    self.outbound.clearRetainingCapacity();
-    self.outbound_pos = 0;
-
-    while (!std.mem.endsWith(u8, self.handshake_buf.items, "\r\n\r\n")) {
-        var chunk: [4096]u8 = undefined;
-        const n = try self.transportRead(&chunk);
-        if (n == 0) return error.ConnectionRefused;
-        try self.handshake_buf.appendSlice(self.allocator, chunk[0..n]);
-    }
-
-    try self.setNonBlocking();
-
-    switch (try self.processHandshake()) {
-        .open => {},
-        else => {
-            self.state = .closed;
-            return error.ConnectionRefused;
-        },
-    }
-}
-
-fn setNonBlocking(self: *WebSocketClient) !void {
-    const nonblocking = @as(u32, @bitCast(posix.O{ .NONBLOCK = true }));
-    _ = try posix.fcntl(self.socket, posix.F.SETFL, self.socket_flags | nonblocking);
-}
-
 fn transportRead(self: *WebSocketClient, buf: []u8) !usize {
     return switch (self.transport) {
         .plain => posix.read(self.socket, buf),
-        .tls_h1, .h2 => self.tls.?.read(buf),
+        .tls => self.tls.?.read(buf),
     };
 }
 
 fn transportWrite(self: *WebSocketClient, data: []const u8) !usize {
     return switch (self.transport) {
         .plain => posix.write(self.socket, data),
-        .tls_h1, .h2 => self.tls.?.write(data),
+        .tls => self.tls.?.write(data),
     };
 }
 
 pub fn deinit(self: *WebSocketClient) void {
-    if (self.h2) |*h2| h2.deinit();
+    if (self.lookup) |lookup| lookup.release();
     if (self.tls) |tls| {
         tls.deinit();
         self.allocator.destroy(tls);
@@ -414,22 +468,23 @@ pub fn deinit(self: *WebSocketClient) void {
 }
 
 pub fn poll(self: *WebSocketClient) !PollResult {
-    if (self.state == .closed or self.state == .connecting) return .closed;
+    switch (self.state) {
+        .connecting, .closed => return .closed,
+        .handshake => return self.advance() catch |err| {
+            log.warn(.websocket, "connect failed", .{ .err = err, .url = self.url });
+            self.state = .closed;
+            return .closed;
+        },
+        .open => {},
+    }
 
-    if (self.transport == .h2) {
-        if (self.h2) |*h2| {
-            h2.pump() catch |err| switch (err) {
-                error.ConnectionClosed => {
-                    self.state = .closed;
-                    return .closed;
-                },
-                else => return err,
-            };
+    // Deliver frames already buffered before reading again: the peer may have
+    // closed the connection right after sending them.
+    if (self.reader) |*r| {
+        if (r.len > 0) {
+            const buffered = try self.processFrames();
+            if (buffered != .idle) return buffered;
         }
-        if (self.outbound_pos < self.outbound.items.len) {
-            try self.flushOutbound();
-        }
-        return self.pollResultAfterRead(0);
     }
 
     if (self.outbound_pos < self.outbound.items.len) {
@@ -438,7 +493,7 @@ pub fn poll(self: *WebSocketClient) !PollResult {
 
     const reader = &(self.reader orelse return .closed);
     const n = self.transportRead(reader.readBuf()) catch |err| switch (err) {
-        error.WouldBlock => return self.pollResultAfterRead(0),
+        error.WouldBlock => return self.processFrames(),
         else => {
             self.state = .closed;
             return .closed;
@@ -451,7 +506,7 @@ pub fn poll(self: *WebSocketClient) !PollResult {
     }
     reader.len += n;
 
-    const result = try self.pollResultAfterRead(n);
+    const result = try self.processFrames();
 
     if (self.outbound_pos < self.outbound.items.len) {
         try self.flushOutbound();
@@ -460,16 +515,8 @@ pub fn poll(self: *WebSocketClient) !PollResult {
     return result;
 }
 
-fn pollResultAfterRead(self: *WebSocketClient, _: usize) !PollResult {
-    switch (self.state) {
-        .handshake => return self.processHandshake(),
-        .open => return self.processFrames(),
-        .connecting, .closed => return .closed,
-    }
-}
-
 pub fn queueFrame(self: *WebSocketClient, frame_type: FrameType, payload: []const u8) !void {
-    if (self.state != .open and self.state != .handshake) return error.InvalidState;
+    if (self.state != .open) return error.InvalidState;
 
     var mask_key: [4]u8 = undefined;
     runtime_io.get().random(&mask_key);
@@ -503,20 +550,6 @@ pub fn queueFrame(self: *WebSocketClient, frame_type: FrameType, payload: []cons
 
 fn flushOutbound(self: *WebSocketClient) !void {
     if (self.socket == invalid_socket) return;
-
-    if (self.transport == .h2) {
-        if (self.h2) |*h2| {
-            const data = self.outbound.items[self.outbound_pos..];
-            if (data.len == 0) return;
-            h2.submitBytes(data) catch |err| switch (err) {
-                error.H2Busy => return,
-                else => return err,
-            };
-            self.outbound.clearRetainingCapacity();
-            self.outbound_pos = 0;
-        }
-        return;
-    }
 
     while (self.outbound_pos < self.outbound.items.len) {
         const written = self.transportWrite(self.outbound.items[self.outbound_pos..]) catch |err| switch (err) {
@@ -552,23 +585,37 @@ pub fn takeSetCookies(self: *WebSocketClient) []const []const u8 {
     return items;
 }
 
+/// The server must choose one of the requested subprotocols, and none if none
+/// were requested.
+fn protocolAcceptable(requested: []const []const u8, chosen: []const u8) bool {
+    if (requested.len == 0) return chosen.len == 0;
+    for (requested) |protocol| {
+        if (std.mem.eql(u8, protocol, chosen)) return true;
+    }
+    return false;
+}
+
 fn processHandshake(self: *WebSocketClient) !PollResult {
     const reader = &(self.reader orelse return .closed);
     try self.handshake_buf.appendSlice(self.allocator, reader.buf[0..reader.len]);
     reader.len = 0;
 
     const buf = self.handshake_buf.items;
-    if (!std.mem.endsWith(u8, buf, "\r\n\r\n")) return .idle;
+    const headers_at = std.mem.indexOf(u8, buf, "\r\n\r\n") orelse return .idle;
+    const headers = buf[0 .. headers_at + 4];
 
-    if (std.mem.indexOf(u8, buf, " 101 ") == null) {
+    const status_line = headers[0..std.mem.indexOf(u8, headers, "\r\n").?];
+    if (std.mem.indexOf(u8, status_line, " 101") == null) {
         self.state = .closed;
         return .closed;
     }
 
     var got_upgrade = false;
+    var got_accept = false;
+    var got_extensions = false;
     var protocol: []const u8 = "";
 
-    var lines = std.mem.splitSequence(u8, buf, "\r\n");
+    var lines = std.mem.splitSequence(u8, headers, "\r\n");
     _ = lines.next();
 
     while (lines.next()) |line| {
@@ -579,6 +626,11 @@ fn processHandshake(self: *WebSocketClient) !PollResult {
 
         if (std.ascii.eqlIgnoreCase(name, "upgrade")) {
             if (std.ascii.eqlIgnoreCase(value, "websocket")) got_upgrade = true;
+        } else if (std.ascii.eqlIgnoreCase(name, "sec-websocket-accept")) {
+            got_accept = std.mem.eql(u8, value, &self.accept_key);
+        } else if (std.ascii.eqlIgnoreCase(name, "sec-websocket-extensions")) {
+            // None were offered, so the server may not select any.
+            got_extensions = true;
         } else if (std.ascii.eqlIgnoreCase(name, "sec-websocket-protocol")) {
             protocol = try self.allocator.dupe(u8, value);
         } else if (std.ascii.eqlIgnoreCase(name, "set-cookie")) {
@@ -586,7 +638,7 @@ fn processHandshake(self: *WebSocketClient) !PollResult {
         }
     }
 
-    if (!got_upgrade) {
+    if (!got_upgrade or !got_accept or got_extensions or !protocolAcceptable(self.protocols, protocol)) {
         self.state = .closed;
         return .closed;
     }
@@ -595,8 +647,7 @@ fn processHandshake(self: *WebSocketClient) !PollResult {
 
     // Bytes after the HTTP headers may already contain WebSocket frames (common
     // when the TLS read returns the 101 response plus the first server frame).
-    const header_end = (std.mem.indexOf(u8, buf, "\r\n\r\n") orelse return .idle) + 4;
-    const trailing = buf[header_end..];
+    const trailing = buf[headers.len..];
     if (trailing.len > 0) {
         if (reader.len + trailing.len > reader.buf.len) return error.BufferOverflow;
         @memcpy(reader.buf[reader.len .. reader.len + trailing.len], trailing);
@@ -661,6 +712,13 @@ fn sendHandshake(self: *WebSocketClient, url: [:0]const u8, origin: []const u8, 
     var req: std.Io.Writer.Allocating = .init(self.allocator);
     defer req.deinit();
     const writer = &req.writer;
+
+    var sha = std.crypto.hash.Sha1.init(.{});
+    sha.update(key_b64);
+    sha.update("258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
+    var digest: [20]u8 = undefined;
+    sha.final(&digest);
+    _ = std.base64.standard.Encoder.encode(&self.accept_key, &digest);
 
     const host = URL.getHost(url);
     try writer.print(

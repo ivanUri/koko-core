@@ -28,6 +28,8 @@ const CanvasIntelligent = @import("../../../../../runtime/profile/CanvasIntellig
 
 const Execution = js.Execution;
 
+const ImageBitmapRenderingContext = @import("../../canvas/ImageBitmapRenderingContext.zig");
+
 const Canvas = @This();
 _proto: *HtmlElement,
 _cached: ?DrawingContext = null,
@@ -94,6 +96,7 @@ const DrawingContext = union(enum) {
     @"2d": *CanvasRenderingContext2D,
     webgl: *WebGLRenderingContext,
     webgl2: *WebGL2RenderingContext,
+    bitmaprenderer: *ImageBitmapRenderingContext,
 };
 
 fn parseContext2dDesynchronized(options: ?js.Value) bool {
@@ -110,6 +113,7 @@ pub fn getContext(self: *Canvas, context_type: []const u8, options: ?js.Value, f
             .@"2d" => std.mem.eql(u8, context_type, "2d"),
             .webgl => std.mem.eql(u8, context_type, "webgl") or std.mem.eql(u8, context_type, "experimental-webgl"),
             .webgl2 => std.mem.eql(u8, context_type, "webgl2"),
+            .bitmaprenderer => std.mem.eql(u8, context_type, "bitmaprenderer"),
         };
         return if (matches) cached else null;
     }
@@ -121,6 +125,11 @@ pub fn getContext(self: *Canvas, context_type: []const u8, options: ?js.Value, f
                 ._desynchronized = parseContext2dDesynchronized(options),
             });
             break :blk .{ .@"2d" = ctx };
+        }
+
+        if (std.mem.eql(u8, context_type, "bitmaprenderer")) {
+            const ctx = try frame._factory.create(ImageBitmapRenderingContext{ ._canvas = self });
+            break :blk .{ .bitmaprenderer = ctx };
         }
 
         // Koko is a headless runtime without a compositor/GPU backing store.
@@ -207,6 +216,7 @@ pub fn toDataURL(
                     return url;
                 }
             },
+            .bitmaprenderer => {},
         }
     }
 

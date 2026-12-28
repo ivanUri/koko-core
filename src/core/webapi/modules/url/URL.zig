@@ -535,3 +535,7 @@ test "WebApi: Rust URL parser migration" {
 test "WebApi: Rust URL component setter conversion" {
     try testing.htmlRunner("regression/rust_url_setters.html", .{});
 }
+
+test "WebApi: URLPattern" {
+    try testing.htmlRunner("url/url_pattern.html", .{});
+}

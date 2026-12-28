@@ -23,6 +23,9 @@ const Event = @import("../../event/Event.zig");
 pub const Audio = @import("Audio.zig");
 pub const Video = @import("Video.zig");
 const MediaError = @import("../../media/MediaError.zig");
+const text_tracks = @import("../../media/text_tracks.zig");
+const playback = @import("../../media/playback.zig");
+const Reflection = @import("AttributeReflection.zig");
 
 const Media = @This();
 pub const _webapi_html_element = true;
@@ -110,6 +113,42 @@ _playback_rate: f64 = 1.0,
 _ready_state: ReadyState = .HAVE_NOTHING,
 _network_state: NetworkState = .NETWORK_EMPTY,
 _error: ?*MediaError = null,
+_text_tracks: ?*text_tracks.TextTrackList = null,
+_remote: ?*playback.RemotePlayback = null,
+_default_playback_rate: f64 = 1.0,
+_sink_id: []const u8 = "",
+
+pub fn getTextTracks(self: *Media, frame: *Frame) !*text_tracks.TextTrackList {
+    return text_tracks.TextTrackList.of(self, frame);
+}
+
+pub fn addTextTrack(self: *Media, kind: []const u8, label: ?[]const u8, language: ?[]const u8, frame: *Frame) !*text_tracks.TextTrack {
+    const list = try text_tracks.TextTrackList.of(self, frame);
+    return list.add(kind, label orelse "", language orelse "");
+}
+
+pub fn getRemote(self: *Media, frame: *Frame) !*playback.RemotePlayback {
+    if (self._remote) |remote| return remote;
+    const owner = self.asNode().ownerFrame(frame);
+    const remote = try owner._factory.eventTarget(playback.RemotePlayback{ ._proto = undefined });
+    self._remote = remote;
+    return remote;
+}
+
+pub fn getDefaultPlaybackRate(self: *const Media) f64 {
+    return self._default_playback_rate;
+}
+pub fn setDefaultPlaybackRate(self: *Media, value: f64) void {
+    self._default_playback_rate = value;
+}
+
+pub fn getSinkId(self: *const Media) []const u8 {
+    return self._sink_id;
+}
+pub fn setSinkId(self: *Media, sink_id: []const u8, frame: *Frame) !js.Promise {
+    self._sink_id = try frame.dupeString(sink_id);
+    return frame.js.local.?.resolvePromise(js.Undefined{});
+}
 
 pub fn asElement(self: *Media) *Element {
     return self._proto._proto;
@@ -444,6 +483,13 @@ pub const JsApi = struct {
     pub const networkState = bridge.accessor(Media.getNetworkState, null, .{});
     pub const @"error" = bridge.accessor(Media.getError, null, .{});
 
+    pub const textTracks = bridge.accessor(Media.getTextTracks, null, .{});
+    pub const addTextTrack = bridge.function(Media.addTextTrack, .{});
+    pub const remote = bridge.accessor(Media.getRemote, null, .{});
+    pub const disableRemotePlayback = bridge.accessor(Reflection.Boolean(Media, "disableremoteplayback").get, Reflection.Boolean(Media, "disableremoteplayback").set, .{});
+    pub const defaultPlaybackRate = bridge.accessor(Media.getDefaultPlaybackRate, Media.setDefaultPlaybackRate, .{});
+    pub const sinkId = bridge.accessor(Media.getSinkId, null, .{});
+    pub const setSinkId = bridge.function(Media.setSinkId, .{});
     pub const canPlayType = bridge.function(Media.canPlayType, .{});
     pub const play = bridge.function(Media.play, .{});
     pub const pause = bridge.function(Media.pause, .{});

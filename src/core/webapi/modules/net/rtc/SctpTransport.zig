@@ -1,153 +1,91 @@
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as
-// published by the Free Software Foundation, either version 3 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-//! SCTP transport over DTLS — RFC 8261 / draft-ietf-rtcweb-data-channel.
+//! SCTP transport over DTLS — RFC 8261 / RFC 8831, using usrsctp.
 //!
-//! Uses usrsctp as a userspace SCTP stack:
-//!   - All usrsctp API calls happen on the WebRTC network thread (serialized).
-//!   - No usrsctp calls are made from the JS thread.
-//!   - Incoming DTLS-decrypted data → usrsctp_conninput()
-//!   - usrsctp_sendv() → DTLS encrypt → UDP send
-//!
-//! DATA_CHANNEL_OPEN / DATA_CHANNEL_ACK (RFC 8832) are handled here.
-//! Events are posted to RtcEventQueue for JS thread consumption.
-//!
-//! Stream ID allocation:
-//!   - Offerer: even stream IDs (0, 2, 4, ...)
-//!   - Answerer: odd stream IDs (1, 3, 5, ...)
-//!
-//! PPID values (RFC 8832 §8.2.4):
-//!   51 = WebRTC String
-//!   52 = WebRTC Binary Partial (deprecated)
-//!   53 = WebRTC String Empty
-//!   56 = WebRTC Binary
-//!   57 = WebRTC Binary Empty
+//! usrsctp may invoke its callbacks from its own timer thread, so the
+//! callbacks never touch DTLS or the socket. They only append to two
+//! mutex-protected lists which the owning WebRtcThread drains:
+//!   - `takeOutbound`: SCTP packets to encrypt and send
+//!   - `takeInbound`: received messages and association notifications
 
 const std = @import("std");
-const posix = std.posix;
 const Allocator = std.mem.Allocator;
 
 const log = @import("../../../../../support/log.zig");
-const RtcEventQueue = @import("../../../../../runtime/network/RtcEventQueue.zig");
-const DtlsTransport = @import("DtlsTransport.zig");
+const sync = @import("../../../../../support/sync.zig");
 
 const usrsctp = @import("c_usrsctp");
 
 const SctpTransport = @This();
 
-pub const State = enum { new, connecting, connected, closed, failed };
+extern fn free(?*anyopaque) void;
 
-// PPID constants
+pub const PPID_CONTROL: u32 = 50;
 pub const PPID_STRING: u32 = 51;
-pub const PPID_STRING_EMPTY: u32 = 53;
-pub const PPID_BINARY: u32 = 56;
+pub const PPID_BINARY: u32 = 53;
+pub const PPID_STRING_EMPTY: u32 = 56;
 pub const PPID_BINARY_EMPTY: u32 = 57;
 
-// DATA_CHANNEL_OPEN message type
-const DC_OPEN_MSG_TYPE: u8 = 0x03;
-const DC_ACK_MSG_TYPE: u8 = 0x02;
-const DC_PPID_CONTROL: u32 = 50;
+/// Largest message this endpoint advertises and accepts.
+pub const MAX_MESSAGE_SIZE: usize = 262144;
 
-// ---------------------------------------------------------------------------
-// Fields
-// ---------------------------------------------------------------------------
+/// Keeps one SCTP packet, plus DTLS/UDP/IP overhead, under common path MTUs.
+const MAX_SEGMENT: u32 = 1150;
+
+pub const Inbound = union(enum) {
+    message: Message,
+    /// The association is established.
+    connected,
+    /// The association was lost or could not be established.
+    closed,
+    /// The peer reset its outgoing stream: the data channel is closing.
+    stream_reset: u16,
+
+    pub const Message = struct { stream_id: u16, ppid: u32, data: []u8 };
+
+    pub fn deinit(self: Inbound, alloc: Allocator) void {
+        if (self == .message) alloc.free(self.message.data);
+    }
+};
 
 _alloc: Allocator,
-_event_queue: *RtcEventQueue,
-_dtls: *DtlsTransport,
+_sock: ?*usrsctp.struct_socket = null,
+_mutex: sync.Mutex = .{},
+_inbound: std.ArrayList(Inbound) = .empty,
+_outbound: std.ArrayList([]u8) = .empty,
+/// Reassembly of a message delivered in several parts.
+_partial: std.ArrayList(u8) = .empty,
 
-_sock: ?*usrsctp.struct_socket,
-_state: State,
+const InitState = enum(u8) { uninitialized, initializing, ready };
+var init_state: std.atomic.Value(InitState) = .init(.uninitialized);
 
-// The send callback can be invoked after the call which fed SCTP has
-// returned. Keep the transport routing context in the stable SCTP owner;
-// never retain a pointer to WebRtcThread.drainUdp's stack frame.
-_send_ctx: ?SendCtx = null,
-
-/// Port numbers (same value used for local and remote per convention).
-_local_port: u16,
-_remote_port: u16,
-
-/// Opaque pointer passed to usrsctp callbacks — points to this struct.
-/// usrsctp requires a stable pointer; SctpTransport must not move.
-_self_ptr: *SctpTransport,
-
-// ---------------------------------------------------------------------------
-// usrsctp global init (call once per process)
-// ---------------------------------------------------------------------------
-
-var _global_refcount: std.atomic.Value(usize) = .init(0);
-
-pub fn globalInit() void {
-    if (_global_refcount.fetchAdd(1, .acq_rel) > 0) return;
-
-    usrsctp.usrsctp_init(0, sendCb, null);
-    _ = usrsctp.usrsctp_sysctl_set_sctp_blackhole(2);
-    _ = usrsctp.usrsctp_sysctl_set_sctp_no_csum_on_loopback(0);
+/// The usrsctp stack is process wide and stays alive for the process: tearing
+/// it down is unsafe while any other connection may still hold a socket.
+fn globalInit() void {
+    while (true) {
+        switch (init_state.load(.acquire)) {
+            .ready => return,
+            .initializing => std.atomic.spinLoopHint(),
+            .uninitialized => {
+                if (init_state.cmpxchgStrong(.uninitialized, .initializing, .acq_rel, .acquire) != null) continue;
+                usrsctp.usrsctp_init(0, sendCb, null);
+                _ = usrsctp.usrsctp_sysctl_set_sctp_blackhole(2);
+                _ = usrsctp.usrsctp_sysctl_set_sctp_no_csum_on_loopback(0);
+                init_state.store(.ready, .release);
+                return;
+            },
+        }
+    }
 }
 
-pub fn globalDeinit() void {
-    if (_global_refcount.fetchSub(1, .acq_rel) != 1) return;
-    _ = usrsctp.usrsctp_finish();
-}
+/// Creates the association and starts connecting. Both DTLS peers call this;
+/// SCTP resolves the simultaneous open (RFC 8831 §6.2).
+pub fn create(alloc: Allocator, local_port: u16, remote_port: u16) !*SctpTransport {
+    globalInit();
 
-// ---------------------------------------------------------------------------
-// Init / deinit
-// ---------------------------------------------------------------------------
-
-pub fn init(
-    alloc: Allocator,
-    event_queue: *RtcEventQueue,
-    dtls: *DtlsTransport,
-    local_port: u16,
-    remote_port: u16,
-) !*SctpTransport {
     const self = try alloc.create(SctpTransport);
-    errdefer alloc.destroy(self);
-
-    self.* = .{
-        ._alloc = alloc,
-        ._event_queue = event_queue,
-        ._dtls = dtls,
-        ._sock = null,
-        ._state = .new,
-        ._send_ctx = null,
-        ._local_port = local_port,
-        ._remote_port = remote_port,
-        ._self_ptr = self,
-    };
-
-    // Register this instance with usrsctp via addr_family trick
+    self.* = .{ ._alloc = alloc };
     usrsctp.usrsctp_register_address(self);
+    errdefer self.destroy();
 
-    return self;
-}
-
-pub fn deinit(self: *SctpTransport) void {
-    self.close();
-    usrsctp.usrsctp_deregister_address(self);
-    self._alloc.destroy(self);
-}
-
-// ---------------------------------------------------------------------------
-// Connection lifecycle
-// ---------------------------------------------------------------------------
-
-/// Connect the SCTP association. Call after DTLS handshake is complete.
-pub fn connect(self: *SctpTransport) !void {
-    if (self._state != .new) return;
-
-    // Create SCTP socket (one-to-one, SOCK_STREAM semantics over DTLS)
     const sock = usrsctp.usrsctp_socket(
         usrsctp.AF_CONN,
         usrsctp.SOCK_STREAM,
@@ -155,108 +93,106 @@ pub fn connect(self: *SctpTransport) !void {
         recvCb,
         null,
         0,
-        self._self_ptr,
+        self,
     ) orelse return error.SctpSocketFailed;
-
     self._sock = sock;
 
-    // Set non-blocking
-    _ = usrsctp.usrsctp_set_non_blocking(sock, 1);
+    if (usrsctp.usrsctp_set_non_blocking(sock, 1) < 0) return error.SctpSocketFailed;
 
-    // Enable SCTP_NODELAY
-    var nodelay: c_int = 1;
-    _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.IPPROTO_SCTP, usrsctp.SCTP_NODELAY, &nodelay, @sizeOf(c_int));
+    // Abort on close, so no retransmission timer can reach a destroyed owner.
+    var linger: usrsctp.struct_linger = .{ .l_onoff = 1, .l_linger = 0 };
+    _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.SOL_SOCKET, usrsctp.SO_LINGER, &linger, @sizeOf(usrsctp.struct_linger));
 
-    // Subscribe to SCTP events
-    var event: usrsctp.struct_sctp_event = std.mem.zeroes(usrsctp.struct_sctp_event);
-    event.se_assoc_id = usrsctp.SCTP_ALL_ASSOC;
-    event.se_on = 1;
+    var on: c_int = 1;
+    _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.IPPROTO_SCTP, usrsctp.SCTP_NODELAY, &on, @sizeOf(c_int));
 
-    const events = [_]u16{
-        usrsctp.SCTP_ASSOC_CHANGE,
-        usrsctp.SCTP_PEER_ADDR_CHANGE,
-        usrsctp.SCTP_SEND_FAILED_EVENT,
-        usrsctp.SCTP_STREAM_RESET_EVENT,
-        usrsctp.SCTP_STREAM_CHANGE_EVENT,
-    };
-    for (events) |ev_type| {
-        event.se_type = ev_type;
+    var send_buffer: c_int = 4 * 1024 * 1024;
+    _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.SOL_SOCKET, usrsctp.SO_SNDBUF, &send_buffer, @sizeOf(c_int));
+
+    var segment: usrsctp.struct_sctp_assoc_value = .{ .assoc_id = usrsctp.SCTP_FUTURE_ASSOC, .assoc_value = MAX_SEGMENT };
+    _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.IPPROTO_SCTP, usrsctp.SCTP_MAXSEG, &segment, @sizeOf(usrsctp.struct_sctp_assoc_value));
+
+    for ([_]u16{ usrsctp.SCTP_ASSOC_CHANGE, usrsctp.SCTP_STREAM_RESET_EVENT }) |kind| {
+        var event: usrsctp.struct_sctp_event = std.mem.zeroes(usrsctp.struct_sctp_event);
+        event.se_assoc_id = usrsctp.SCTP_ALL_ASSOC;
+        event.se_on = 1;
+        event.se_type = kind;
         _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.IPPROTO_SCTP, usrsctp.SCTP_EVENT, &event, @sizeOf(usrsctp.struct_sctp_event));
     }
 
-    // Configure stream reset (required for DataChannel close)
     var reset: usrsctp.struct_sctp_assoc_value = .{
         .assoc_id = usrsctp.SCTP_ALL_ASSOC,
-        .assoc_value = usrsctp.SCTP_ENABLE_RESET_STREAM_REQ | usrsctp.SCTP_ENABLE_RESET_ASSOC_REQ | usrsctp.SCTP_ENABLE_CHANGE_ASSOC_REQ,
+        .assoc_value = usrsctp.SCTP_ENABLE_RESET_STREAM_REQ,
     };
     _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.IPPROTO_SCTP, usrsctp.SCTP_ENABLE_STREAM_RESET, &reset, @sizeOf(usrsctp.struct_sctp_assoc_value));
 
-    // Bind to local port
-    var local_addr: usrsctp.struct_sockaddr_conn = std.mem.zeroes(usrsctp.struct_sockaddr_conn);
-    local_addr.sconn_family = usrsctp.AF_CONN;
-    local_addr.sconn_port = std.mem.nativeToBig(u16, self._local_port);
-    local_addr.sconn_addr = self._self_ptr;
-
-    _ = usrsctp.usrsctp_bind(sock, @ptrCast(&local_addr), @sizeOf(usrsctp.struct_sockaddr_conn));
-
-    // Connect to remote port
-    var remote_addr: usrsctp.struct_sockaddr_conn = std.mem.zeroes(usrsctp.struct_sockaddr_conn);
-    remote_addr.sconn_family = usrsctp.AF_CONN;
-    remote_addr.sconn_port = std.mem.nativeToBig(u16, self._remote_port);
-    remote_addr.sconn_addr = self._self_ptr;
-
-    const rc = usrsctp.usrsctp_connect(sock, @ptrCast(&remote_addr), @sizeOf(usrsctp.struct_sockaddr_conn));
-    if (rc < 0 and posix.errno(rc) != .INPROGRESS) {
-        return error.SctpConnectFailed;
+    var local = connAddr(self, local_port);
+    if (usrsctp.usrsctp_bind(sock, @ptrCast(&local), @sizeOf(usrsctp.struct_sockaddr_conn)) < 0) {
+        return error.SctpBindFailed;
     }
 
-    self._state = .connecting;
-    log.info(.webrtc, "SCTP connecting", .{ .local_port = self._local_port, .remote_port = self._remote_port });
+    var remote = connAddr(self, remote_port);
+    const rc = usrsctp.usrsctp_connect(sock, @ptrCast(&remote), @sizeOf(usrsctp.struct_sockaddr_conn));
+    if (rc < 0 and std.c.errno(rc) != .INPROGRESS) return error.SctpConnectFailed;
+
+    return self;
 }
 
+fn connAddr(self: *SctpTransport, port: u16) usrsctp.struct_sockaddr_conn {
+    var addr: usrsctp.struct_sockaddr_conn = std.mem.zeroes(usrsctp.struct_sockaddr_conn);
+    addr.sconn_family = usrsctp.AF_CONN;
+    addr.sconn_port = std.mem.nativeToBig(u16, port);
+    addr.sconn_addr = self;
+    return addr;
+}
+
+/// Closes the association. The abort packet it produces stays in the outbound
+/// list, so the caller can still send it before `destroy`.
 pub fn close(self: *SctpTransport) void {
-    if (self._state == .closed) return;
-    self._state = .closed;
-    // sendCb checks the state before touching DTLS or the routing context.
-    // Clear the context before usrsctp shutdown can synchronously emit more
-    // output callbacks.
-    self._send_ctx = null;
-    if (self._sock) |sock| {
-        _ = usrsctp.usrsctp_shutdown(sock, usrsctp.SHUT_RDWR);
-        usrsctp.usrsctp_close(sock);
-        self._sock = null;
-    }
+    const sock = self._sock orelse return;
+    self._sock = null;
+    usrsctp.usrsctp_close(sock);
 }
 
-// ---------------------------------------------------------------------------
-// Data I/O
-// ---------------------------------------------------------------------------
+pub fn destroy(self: *SctpTransport) void {
+    self.close();
+    usrsctp.usrsctp_deregister_address(self);
+    for (self._inbound.items) |item| item.deinit(self._alloc);
+    self._inbound.deinit(self._alloc);
+    for (self._outbound.items) |packet| self._alloc.free(packet);
+    self._outbound.deinit(self._alloc);
+    self._partial.deinit(self._alloc);
+    self._alloc.destroy(self);
+}
 
 /// Feed decrypted SCTP bytes (from DTLS) into usrsctp.
 pub fn injectIncoming(self: *SctpTransport, data: []const u8) void {
-    usrsctp.usrsctp_conninput(self._self_ptr, data.ptr, @intCast(data.len), 0);
+    usrsctp.usrsctp_conninput(self, data.ptr, @intCast(data.len), 0);
 }
 
-/// Send data on a specific stream.
-pub fn sendData(
-    self: *SctpTransport,
-    stream_id: u16,
-    ppid: u32,
-    ordered: bool,
-    max_retransmits: ?u16,
-    data: []const u8,
-) !void {
-    if (self._state != .connected) return error.SctpNotConnected;
+pub const Reliability = struct {
+    ordered: bool = true,
+    max_retransmits: ?u16 = null,
+    max_packet_life_time: ?u16 = null,
+};
+
+/// Returns error.WouldBlock when the send buffer is full; retry later.
+pub fn send(self: *SctpTransport, stream_id: u16, ppid: u32, reliability: Reliability, data: []const u8) !void {
     const sock = self._sock orelse return error.SctpNotConnected;
 
-    var sndinfo: usrsctp.struct_sctp_sndinfo = std.mem.zeroes(usrsctp.struct_sctp_sndinfo);
-    sndinfo.snd_sid = stream_id;
-    sndinfo.snd_ppid = std.mem.nativeToBig(u32, ppid);
-    sndinfo.snd_flags = if (!ordered) usrsctp.SCTP_UNORDERED else 0;
+    var spa: usrsctp.struct_sctp_sendv_spa = std.mem.zeroes(usrsctp.struct_sctp_sendv_spa);
+    spa.sendv_flags = usrsctp.SCTP_SEND_SNDINFO_VALID;
+    spa.sendv_sndinfo.snd_sid = stream_id;
+    spa.sendv_sndinfo.snd_ppid = std.mem.nativeToBig(u32, ppid);
+    spa.sendv_sndinfo.snd_flags = usrsctp.SCTP_EOR;
+    if (!reliability.ordered) spa.sendv_sndinfo.snd_flags |= usrsctp.SCTP_UNORDERED;
 
-    if (max_retransmits) |mr| {
-        sndinfo.snd_flags |= usrsctp.SCTP_SENDALL;
-        _ = mr; // usrsctp: set via SCTP_RTOINFO or per-send options
+    if (reliability.max_retransmits) |limit| {
+        spa.sendv_flags |= usrsctp.SCTP_SEND_PRINFO_VALID;
+        spa.sendv_prinfo = .{ .pr_policy = usrsctp.SCTP_PR_SCTP_RTX, .pr_value = limit };
+    } else if (reliability.max_packet_life_time) |limit| {
+        spa.sendv_flags |= usrsctp.SCTP_SEND_PRINFO_VALID;
+        spa.sendv_prinfo = .{ .pr_policy = usrsctp.SCTP_PR_SCTP_TTL, .pr_value = limit };
     }
 
     const rc = usrsctp.usrsctp_sendv(
@@ -265,74 +201,21 @@ pub fn sendData(
         @intCast(data.len),
         null,
         0,
-        &sndinfo,
-        @sizeOf(usrsctp.struct_sctp_sndinfo),
-        usrsctp.SCTP_SENDV_SNDINFO,
+        &spa,
+        @sizeOf(usrsctp.struct_sctp_sendv_spa),
+        usrsctp.SCTP_SENDV_SPA,
         0,
     );
-
     if (rc < 0) {
-        log.warn(.webrtc, "SCTP sendv failed", .{ .stream_id = stream_id, .errno = posix.errno(rc) });
-        return error.SctpSendFailed;
+        return switch (std.c.errno(rc)) {
+            .AGAIN => error.WouldBlock,
+            else => error.SctpSendFailed,
+        };
     }
 }
 
-/// Open a new outgoing data channel (sends DATA_CHANNEL_OPEN).
-pub fn openChannel(
-    self: *SctpTransport,
-    stream_id: u16,
-    label: []const u8,
-    protocol: []const u8,
-    ordered: bool,
-    max_retransmits: ?u16,
-) !void {
-    if (self._state != .connected) return error.SctpNotConnected;
-
-    // Build DATA_CHANNEL_OPEN message (RFC 8832 §5.1)
-    var buf: [512]u8 = undefined;
-    var pos: usize = 0;
-
-    buf[pos] = DC_OPEN_MSG_TYPE;
-    pos += 1;
-
-    // Channel type
-    const chan_type: u8 = if (ordered)
-        if (max_retransmits != null) 0x01 else 0x00 // reliable=0, partial_reliable_rexmit=1
-    else if (max_retransmits != null) 0x81 else 0x80; // unordered reliable=0x80
-    buf[pos] = chan_type;
-    pos += 1;
-
-    // Priority (0 = best-effort)
-    std.mem.writeInt(u16, buf[pos..][0..2], 0, .big);
-    pos += 2;
-
-    // Reliability param
-    std.mem.writeInt(u32, buf[pos..][0..4], max_retransmits orelse 0, .big);
-    pos += 4;
-
-    // Label length
-    const label_capped = label[0..@min(label.len, 255)];
-    std.mem.writeInt(u16, buf[pos..][0..2], @intCast(label_capped.len), .big);
-    pos += 2;
-
-    // Protocol length
-    const proto_capped = protocol[0..@min(protocol.len, 255)];
-    std.mem.writeInt(u16, buf[pos..][0..2], @intCast(proto_capped.len), .big);
-    pos += 2;
-
-    // Label
-    @memcpy(buf[pos..][0..label_capped.len], label_capped);
-    pos += label_capped.len;
-
-    // Protocol
-    @memcpy(buf[pos..][0..proto_capped.len], proto_capped);
-    pos += proto_capped.len;
-
-    try self.sendData(stream_id, DC_PPID_CONTROL, true, null, buf[0..pos]);
-}
-
-/// Close a specific stream (sends SCTP stream reset).
-pub fn closeChannel(self: *SctpTransport, stream_id: u16) void {
+/// Resets our outgoing stream, which closes the data channel (RFC 8831 §6.7).
+pub fn resetStream(self: *SctpTransport, stream_id: u16) void {
     const sock = self._sock orelse return;
     const ResetStreams = extern struct {
         srs_assoc_id: usrsctp.sctp_assoc_t,
@@ -346,49 +229,49 @@ pub fn closeChannel(self: *SctpTransport, stream_id: u16) void {
         .srs_number_streams = 1,
         .srs_stream_list = .{stream_id},
     };
-    _ = usrsctp.usrsctp_setsockopt(
-        sock,
-        usrsctp.IPPROTO_SCTP,
-        usrsctp.SCTP_RESET_STREAMS,
-        &reset,
-        @sizeOf(ResetStreams),
-    );
+    _ = usrsctp.usrsctp_setsockopt(sock, usrsctp.IPPROTO_SCTP, usrsctp.SCTP_RESET_STREAMS, &reset, @sizeOf(ResetStreams));
 }
 
-// ---------------------------------------------------------------------------
-// usrsctp callbacks (called on WebRTC network thread only)
-// ---------------------------------------------------------------------------
+/// The caller owns the returned list and every packet in it.
+pub fn takeOutbound(self: *SctpTransport) std.ArrayList([]u8) {
+    self._mutex.lock();
+    defer self._mutex.unlock();
+    const list = self._outbound;
+    self._outbound = .empty;
+    return list;
+}
 
-/// Called by usrsctp when it has data to send over the DTLS/UDP path.
-export fn sendCb(
-    addr: ?*anyopaque,
-    buf: ?*anyopaque,
-    length: usize,
-    _: u8,
-    _: u8,
-) callconv(.c) c_int {
+/// The caller owns the returned list and every item in it.
+pub fn takeInbound(self: *SctpTransport) std.ArrayList(Inbound) {
+    self._mutex.lock();
+    defer self._mutex.unlock();
+    const list = self._inbound;
+    self._inbound = .empty;
+    return list;
+}
+
+fn pushInbound(self: *SctpTransport, item: Inbound) void {
+    self._mutex.lock();
+    defer self._mutex.unlock();
+    self._inbound.append(self._alloc, item) catch item.deinit(self._alloc);
+}
+
+fn sendCb(addr: ?*anyopaque, buf: ?*anyopaque, length: usize, _: u8, _: u8) callconv(.c) c_int {
     const self: *SctpTransport = @ptrCast(@alignCast(addr orelse return -1));
     const data: [*]const u8 = @ptrCast(buf orelse return -1);
 
-    // usrsctp may emit output while an association is being closed. The
-    // lifecycle state is the gate; do not touch DTLS or routing storage after
-    // close has started.
-    // SCTP's association handshake emits packets while the transport is
-    // `.connecting`; only a closed transport must suppress output.
-    if (self._state == .closed) return 0;
-
-    if (self._dtls._state != .connected) return 0;
-    const ctx = self._send_ctx orelse return -1;
-    self._dtls.send(data[0..length], ctx.sock, @ptrCast(&ctx.peer), ctx.peer_len) catch |err| {
-        log.warn(.webrtc, "SCTP DTLS send failed", .{ .err = err });
+    const packet = self._alloc.dupe(u8, data[0..length]) catch return -1;
+    self._mutex.lock();
+    defer self._mutex.unlock();
+    self._outbound.append(self._alloc, packet) catch {
+        self._alloc.free(packet);
         return -1;
     };
     return 0;
 }
 
-/// Called by usrsctp when data arrives on a stream.
-export fn recvCb(
-    sock: ?*usrsctp.struct_socket,
+fn recvCb(
+    _: ?*usrsctp.struct_socket,
     _: usrsctp.union_sctp_sockstore,
     buf: ?*anyopaque,
     length: usize,
@@ -396,108 +279,54 @@ export fn recvCb(
     flags: c_int,
     ulp_info: ?*anyopaque,
 ) callconv(.c) c_int {
-    _ = sock;
-    _ = flags;
+    const self: *SctpTransport = @ptrCast(@alignCast(ulp_info orelse return 1));
+    const raw: [*]const u8 = @ptrCast(buf orelse return 1);
+    // usrsctp hands ownership of the buffer to the application.
+    defer free(buf);
+    const data = raw[0..length];
 
-    const self_ptr: *SctpTransport = @ptrCast(@alignCast(ulp_info orelse return -1));
-    const data: [*]const u8 = @ptrCast(buf orelse return -1);
-
-    const stream_id = rcvinfo.rcv_sid;
-    const ppid = std.mem.bigToNative(u32, rcvinfo.rcv_ppid);
-
-    self_ptr.handleIncomingData(stream_id, ppid, data[0..length]) catch |err| {
-        log.warn(.webrtc, "SCTP recv handler error", .{ .err = err });
-    };
-
-    return 0;
-}
-
-// Context copied into SctpTransport before entering usrsctp. The callback gets
-// the registered SctpTransport address, so this is per-association state and
-// remains valid for the entire callback lifetime.
-pub const SendCtx = struct {
-    sock: posix.socket_t,
-    peer: posix.sockaddr.storage,
-    peer_len: posix.socklen_t,
-};
-
-/// Set before calling usrsctp_conninput / usrsctp_sendv.
-pub fn setCallbackContext(self: *SctpTransport, send_ctx: ?*const SendCtx) void {
-    self._send_ctx = if (send_ctx) |ctx| ctx.* else null;
-}
-
-// ---------------------------------------------------------------------------
-// Private: incoming data handler
-// ---------------------------------------------------------------------------
-
-fn handleIncomingData(self: *SctpTransport, stream_id: u16, ppid: u32, data: []const u8) !void {
-    if (ppid == DC_PPID_CONTROL) {
-        try self.handleControlMessage(stream_id, data);
-        return;
+    if (flags & usrsctp.MSG_NOTIFICATION != 0) {
+        self.handleNotification(data);
+        return 1;
     }
 
-    // Regular data — post to JS event queue
-    // Allocate owned copy for the event (JS thread will free)
-    const owned = try self._alloc.dupe(u8, data);
-    const node = try self._alloc.create(RtcEventQueue.Node);
-    node.* = .{ .event = .{ .sctp_data = .{
-        .stream_id = stream_id,
-        .ppid = ppid,
+    if (self._partial.items.len + data.len > MAX_MESSAGE_SIZE) {
+        log.warn(.webrtc, "SCTP message too large", .{ .len = data.len });
+        self._partial.clearRetainingCapacity();
+        return 1;
+    }
+    self._partial.appendSlice(self._alloc, data) catch return 1;
+    if (flags & usrsctp.MSG_EOR == 0) return 1;
+
+    const owned = self._partial.toOwnedSlice(self._alloc) catch return 1;
+    self.pushInbound(.{ .message = .{
+        .stream_id = rcvinfo.rcv_sid,
+        .ppid = std.mem.bigToNative(u32, rcvinfo.rcv_ppid),
         .data = owned,
-    } } };
-    self._event_queue.push(node);
+    } });
+    return 1;
 }
 
-fn handleControlMessage(self: *SctpTransport, stream_id: u16, data: []const u8) !void {
-    if (data.len < 1) return;
+/// Notification layouts from RFC 6458 §6.1, read by offset.
+fn handleNotification(self: *SctpTransport, data: []const u8) void {
+    if (data.len < 8) return;
+    const native = @import("builtin").cpu.arch.endian();
+    const kind = std.mem.readInt(u16, data[0..2], native);
 
-    switch (data[0]) {
-        DC_OPEN_MSG_TYPE => {
-            // Remote opened a data channel — parse and emit event
-            if (data.len < 12) return;
-
-            const chan_type = data[1];
-            const label_len = std.mem.readInt(u16, data[8..10], .big);
-            const proto_len = std.mem.readInt(u16, data[10..12], .big);
-
-            var info: RtcEventQueue.RtcEvent.SctpChannelInfo = std.mem.zeroes(RtcEventQueue.RtcEvent.SctpChannelInfo);
-            info.stream_id = stream_id;
-            info.ordered = (chan_type & 0x80) == 0;
-
-            const label_start: usize = 12;
-            const label_end = @min(label_start + label_len, data.len);
-            const actual_label = data[label_start..label_end];
-            const ll = @min(actual_label.len, 255);
-            @memcpy(info.label[0..ll], actual_label[0..ll]);
-            info.label_len = @intCast(ll);
-
-            const proto_start = label_start + label_len;
-            const proto_end = @min(proto_start + proto_len, data.len);
-            const actual_proto = data[proto_start..proto_end];
-            const pl = @min(actual_proto.len, 255);
-            @memcpy(info.protocol[0..pl], actual_proto[0..pl]);
-            info.protocol_len = @intCast(pl);
-
-            // Send DATA_CHANNEL_ACK
-            var ack: [1]u8 = .{DC_ACK_MSG_TYPE};
-            self.sendData(stream_id, DC_PPID_CONTROL, true, null, &ack) catch |err| {
-                log.warn(.webrtc, "SCTP: failed to send DC_ACK", .{ .err = err });
-            };
-
-            const node = try self._alloc.create(RtcEventQueue.Node);
-            node.* = .{ .event = .{ .sctp_channel_open = info } };
-            self._event_queue.push(node);
-        },
-
-        DC_ACK_MSG_TYPE => {
-            // Remote acknowledged our DATA_CHANNEL_OPEN — channel is open
-            const node = try self._alloc.create(RtcEventQueue.Node);
-            node.* = .{ .event = .sctp_connected };
-            self._event_queue.push(node);
-        },
-
-        else => {
-            log.warn(.webrtc, "SCTP: unknown control msg", .{ .type = data[0] });
-        },
+    if (kind == usrsctp.SCTP_ASSOC_CHANGE) {
+        if (data.len < 10) return;
+        const state = std.mem.readInt(u16, data[8..10], native);
+        if (state == usrsctp.SCTP_COMM_UP) {
+            self.pushInbound(.connected);
+        } else if (state == usrsctp.SCTP_COMM_LOST or state == usrsctp.SCTP_SHUTDOWN_COMP or state == usrsctp.SCTP_CANT_STR_ASSOC) {
+            self.pushInbound(.closed);
+        }
+    } else if (kind == usrsctp.SCTP_STREAM_RESET_EVENT) {
+        const flags = std.mem.readInt(u16, data[2..4], native);
+        if (flags & usrsctp.SCTP_STREAM_RESET_INCOMING_SSN == 0) return;
+        var pos: usize = 12;
+        while (pos + 2 <= data.len) : (pos += 2) {
+            self.pushInbound(.{ .stream_reset = std.mem.readInt(u16, data[pos..][0..2], native) });
+        }
     }
 }

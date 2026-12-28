@@ -514,6 +514,7 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         installConstructThrowShim(context);
         installDomTokenListArrayPrototypeShim(context);
         installUrlHistoricalShim(context);
+        installUrlPattern(context);
     } else {
         installTrustedTypesEvalShim(context);
     }
@@ -571,6 +572,18 @@ fn installUrlHistoricalShim(context: *Context) void {
     const src = @embedFile("url_historical_shim.js");
     ls.local.eval(src, "url-historical-shim") catch |err| {
         log.warn(.js, "url historical shim", .{ .err = err });
+    };
+}
+
+/// URLPattern is implemented in JavaScript on top of RegExp and URL.
+fn installUrlPattern(context: *Context) void {
+    var ls: js.Local.Scope = undefined;
+    context.localScope(&ls);
+    defer ls.deinit();
+
+    const src = @embedFile("url_pattern.js");
+    ls.local.eval(src, "url-pattern") catch |err| {
+        log.warn(.js, "url pattern", .{ .err = err });
     };
 }
 
@@ -769,7 +782,7 @@ fn installWorkerPostMessageShim(context: *Context) void {
     defer ls.deinit();
 
     const src =
-        \\(function(){var n=null,p=Object.getPrototypeOf(globalThis);while(p){var d=Object.getOwnPropertyDescriptor(p,"postMessage");if(d&&d.value){n=d.value;break}p=Object.getPrototypeOf(p)}function normalizeTransfer(t){if(t==null||t===undefined)return null;var seq=(typeof t==="object"&&!Array.isArray(t)&&"transfer" in t)?t.transfer:t;if(seq==null||seq===undefined)return null;if(!Array.isArray(seq))throw new TypeError();for(var i=0;i<seq.length;i++){if(seq[i]===null)throw new TypeError()}return t}globalThis.postMessage=function(m,t){if(typeof FormData!=="undefined"&&m instanceof FormData)throw new DOMException("The object cannot be cloned.","DataCloneError");if(!n)throw new TypeError("postMessage is not a function");return n.call(globalThis,m,normalizeTransfer(t))}})();
+        \\(function(){var n=null,p=Object.getPrototypeOf(globalThis);while(p){var d=Object.getOwnPropertyDescriptor(p,"postMessage");if(d&&d.value){n=d.value;break}p=Object.getPrototypeOf(p)}if(!n)return;function normalizeTransfer(t){if(t==null||t===undefined)return null;var seq=(typeof t==="object"&&!Array.isArray(t)&&"transfer" in t)?t.transfer:t;if(seq==null||seq===undefined)return null;if(!Array.isArray(seq))throw new TypeError();for(var i=0;i<seq.length;i++){if(seq[i]===null)throw new TypeError()}return t}globalThis.postMessage=function(m,t){if(typeof FormData!=="undefined"&&m instanceof FormData)throw new DOMException("The object cannot be cloned.","DataCloneError");return n.call(globalThis,m,normalizeTransfer(t))}})();
     ;
     ls.local.eval(src, "worker-postmessage-shim") catch |err| {
         log.warn(.js, "worker postMessage shim", .{ .err = err });

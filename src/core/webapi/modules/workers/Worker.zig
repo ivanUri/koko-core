@@ -119,6 +119,7 @@ pub const WorkerCredentials = enum {
 pub const WorkerOptions = struct {
     type: ?WorkerType = null,
     credentials: ?WorkerCredentials = null,
+    name: ?[]const u8 = null,
 };
 
 pub fn shouldSendCookies(self: *const Worker, request_url: [:0]const u8) bool {
@@ -285,6 +286,7 @@ pub fn init(url: []const u8, options: ?WorkerOptions, exec: *Execution) !*Worker
     self._worker_scope = try WorkerGlobalScope.init(self, resolved_url, false);
     scope_initialized = true;
     errdefer if (scope_initialized and !self._terminated) self._worker_scope.deinit();
+    if (opts.name) |name| self._worker_scope._name = try arena.dupe(u8, name);
 
     var registered = false;
     errdefer if (registered) {

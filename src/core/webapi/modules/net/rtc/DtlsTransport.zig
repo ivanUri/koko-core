@@ -28,10 +28,8 @@
 
 const std = @import("std");
 const posix = @import("../../../../../support/posix.zig");
-const Allocator = std.mem.Allocator;
 
 const log = @import("../../../../../support/log.zig");
-const RtcEventQueue = @import("../../../../../runtime/network/RtcEventQueue.zig");
 
 const ssl_c = @import("c_openssl");
 
@@ -51,20 +49,24 @@ pub const State = enum {
 // Fields
 // ---------------------------------------------------------------------------
 
-_alloc: Allocator,
-_event_queue: *RtcEventQueue,
-
 _ctx: *ssl_c.SSL_CTX,
 _ssl: *ssl_c.SSL,
 _read_bio: *ssl_c.BIO, // network → SSL
 _write_bio: *ssl_c.BIO, // SSL → network
 
 _state: State,
-_role: Role,
+/// Chosen by SDP negotiation; null until the remote description is applied.
+_role: ?Role,
 
 /// SHA-256 fingerprint of our certificate (hex, "AA:BB:CC:..." format).
 _fingerprint: [95]u8, // 32 bytes × 3 chars (2 hex + colon) - 1 = 95
 _fingerprint_len: u8,
+
+/// The certificate fingerprint the remote description committed to.
+_remote_algorithm: [16]u8 = @splat(0),
+_remote_algorithm_len: u8 = 0,
+_remote_fingerprint: [191]u8 = @splat(0), // room for sha-512
+_remote_fingerprint_len: u8 = 0,
 
 /// Pending outgoing data from write_bio (to be sent over UDP).
 _out_buf: [65536]u8,
@@ -74,7 +76,7 @@ _out_buf: [65536]u8,
 // ---------------------------------------------------------------------------
 
 /// Initialize DTLS transport, generate ephemeral ECDSA certificate.
-pub fn init(alloc: Allocator, event_queue: *RtcEventQueue, role: Role) !DtlsTransport {
+pub fn init() !DtlsTransport {
     // Create SSL_CTX for DTLS 1.2
     const method = ssl_c.DTLS_method() orelse return error.SslInitFailed;
     const ctx = ssl_c.SSL_CTX_new(method) orelse return error.SslInitFailed;
@@ -123,8 +125,9 @@ pub fn init(alloc: Allocator, event_queue: *RtcEventQueue, role: Role) !DtlsTran
     // Verify key matches cert
     if (ssl_c.SSL_CTX_check_private_key(ctx) != 1) return error.CertGenFailed;
 
-    // Accept any remote certificate (fingerprint checked via SDP)
-    ssl_c.SSL_CTX_set_verify(ctx, ssl_c.SSL_VERIFY_NONE, null);
+    // Both peers present self-signed certificates. The chain is meaningless;
+    // identity is the SDP fingerprint, compared once the handshake finishes.
+    ssl_c.SSL_CTX_set_verify(ctx, ssl_c.SSL_VERIFY_PEER | ssl_c.SSL_VERIFY_FAIL_IF_NO_PEER_CERT, acceptAnyChain);
 
     // Cipher list: ECDHE-ECDSA preferred for DataChannel
     _ = ssl_c.SSL_CTX_set_cipher_list(ctx, "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256");
@@ -143,25 +146,18 @@ pub fn init(alloc: Allocator, event_queue: *RtcEventQueue, role: Role) !DtlsTran
     // SSL takes ownership of the BIOs
     ssl_c.SSL_set_bio(ssl, read_bio, write_bio);
 
-    switch (role) {
-        .client => ssl_c.SSL_set_connect_state(ssl),
-        .server => ssl_c.SSL_set_accept_state(ssl),
-    }
-
     // Compute fingerprint
     var fp_buf: [95]u8 = std.mem.zeroes([95]u8);
     var fp_len: u8 = 0;
     computeFingerprint(cert, &fp_buf, &fp_len);
 
     return DtlsTransport{
-        ._alloc = alloc,
-        ._event_queue = event_queue,
         ._ctx = ctx,
         ._ssl = ssl,
         ._read_bio = read_bio,
         ._write_bio = write_bio,
         ._state = .new,
-        ._role = role,
+        ._role = null,
         ._fingerprint = fp_buf,
         ._fingerprint_len = fp_len,
         ._out_buf = std.mem.zeroes([65536]u8),
@@ -182,11 +178,29 @@ pub fn fingerprint(self: *const DtlsTransport) []const u8 {
     return self._fingerprint[0..self._fingerprint_len];
 }
 
-/// Called by WebRtcThread when poll() indicates data on the UDP socket.
-/// `data` is a single incoming UDP datagram (possibly DTLS record).
+/// Fix the handshake role. Ignored once the handshake has started.
+pub fn setRole(self: *DtlsTransport, role: Role) void {
+    if (self._state != .new) return;
+    self._role = role;
+    switch (role) {
+        .client => ssl_c.SSL_set_connect_state(self._ssl),
+        .server => ssl_c.SSL_set_accept_state(self._ssl),
+    }
+}
+
+pub fn setRemoteFingerprint(self: *DtlsTransport, algorithm: []const u8, value: []const u8) void {
+    if (algorithm.len > self._remote_algorithm.len or value.len > self._remote_fingerprint.len) return;
+    @memcpy(self._remote_algorithm[0..algorithm.len], algorithm);
+    self._remote_algorithm_len = @intCast(algorithm.len);
+    @memcpy(self._remote_fingerprint[0..value.len], value);
+    self._remote_fingerprint_len = @intCast(value.len);
+}
+
+/// Called by WebRtcThread for each non-STUN datagram from the selected peer.
 /// Returns true if data was consumed by DTLS.
 pub fn injectIncoming(self: *DtlsTransport, data: []const u8, sock: posix.socket_t, peer: *const posix.sockaddr, peer_len: posix.socklen_t) !bool {
     if (self._state == .closed or self._state == .failed) return false;
+    if (self._role == null) return false;
 
     // DTLS records start with content_type (20–63), followed by version (0xFE...)
     if (data.len < 1) return false;
@@ -203,8 +217,7 @@ pub fn injectIncoming(self: *DtlsTransport, data: []const u8, sock: posix.socket
     return true;
 }
 
-/// Drive handshake or read application data after injecting incoming bytes.
-/// Sends any pending outgoing DTLS records over `sock`.
+/// Drive the handshake after injecting incoming bytes and send what it wrote.
 fn driveHandshake(self: *DtlsTransport, sock: posix.socket_t, peer: *const posix.sockaddr, peer_len: posix.socklen_t) !void {
     if (self._state == .new or self._state == .connecting) {
         self._state = .connecting;
@@ -213,31 +226,63 @@ fn driveHandshake(self: *DtlsTransport, sock: posix.socket_t, peer: *const posix
         const err = ssl_c.SSL_get_error(self._ssl, rc);
 
         if (rc == 1) {
-            // Handshake complete
-            self._state = .connected;
-            log.info(.webrtc, "DTLS handshake complete", .{ .role = self._role });
-            const node = try self._alloc.create(RtcEventQueue.Node);
-            node.* = .{ .event = .dtls_handshake_done };
-            self._event_queue.push(node);
+            if (self.remoteFingerprintMatches()) {
+                self._state = .connected;
+                log.info(.webrtc, "DTLS handshake complete", .{ .role = self._role });
+            } else {
+                self._state = .failed;
+                log.warn(.webrtc, "DTLS fingerprint mismatch", .{});
+            }
         } else if (err != ssl_c.SSL_ERROR_WANT_READ and err != ssl_c.SSL_ERROR_WANT_WRITE) {
-            // Fatal error
             self._state = .failed;
             log.warn(.webrtc, "DTLS handshake failed", .{ .ssl_err = err });
-            const node = try self._alloc.create(RtcEventQueue.Node);
-            node.* = .{ .event = .{ .dtls_failed = .internal } };
-            self._event_queue.push(node);
         }
     }
 
-    // Drain outgoing records and send over UDP
     try self.flushWriteBio(sock, peer, peer_len);
 }
 
-/// Initiate the DTLS handshake (client role: call once after ICE connected).
+/// Initiate the handshake (client role: call once after ICE connected).
 pub fn startHandshake(self: *DtlsTransport, sock: posix.socket_t, peer: *const posix.sockaddr, peer_len: posix.socklen_t) !void {
-    if (self._state != .new) return;
-    self._state = .connecting;
+    if (self._state != .new or self._role == null) return;
     try self.driveHandshake(sock, peer, peer_len);
+}
+
+/// Retransmit a lost handshake flight when its timer expires.
+pub fn handleTimeout(self: *DtlsTransport, sock: posix.socket_t, peer: *const posix.sockaddr, peer_len: posix.socklen_t) !void {
+    if (self._state != .connecting) return;
+    if (ssl_c.DTLSv1_handle_timeout(self._ssl) > 0) try self.flushWriteBio(sock, peer, peer_len);
+}
+
+fn remoteFingerprintMatches(self: *DtlsTransport) bool {
+    const algorithm = self._remote_algorithm[0..self._remote_algorithm_len];
+    const md = if (std.ascii.eqlIgnoreCase(algorithm, "sha-256"))
+        ssl_c.EVP_sha256()
+    else if (std.ascii.eqlIgnoreCase(algorithm, "sha-384"))
+        ssl_c.EVP_sha384()
+    else if (std.ascii.eqlIgnoreCase(algorithm, "sha-512"))
+        ssl_c.EVP_sha512()
+    else
+        return false;
+
+    const cert = ssl_c.SSL_get_peer_certificate(self._ssl) orelse return false;
+    defer ssl_c.X509_free(cert);
+
+    var digest: [64]u8 = undefined;
+    var digest_len: c_uint = 0;
+    if (ssl_c.X509_digest(cert, md, &digest, &digest_len) != 1) return false;
+
+    var text: [191]u8 = undefined;
+    var writer = std.Io.Writer.fixed(&text);
+    for (digest[0..digest_len], 0..) |byte, i| {
+        if (i > 0) writer.writeByte(':') catch return false;
+        writer.print("{X:0>2}", .{byte}) catch return false;
+    }
+    return std.ascii.eqlIgnoreCase(writer.buffered(), self._remote_fingerprint[0..self._remote_fingerprint_len]);
+}
+
+fn acceptAnyChain(_: c_int, _: ?*ssl_c.X509_STORE_CTX) callconv(.c) c_int {
+    return 1;
 }
 
 /// Encrypt and send application data (SCTP payload) over DTLS.
@@ -271,6 +316,11 @@ pub fn close(self: *DtlsTransport) void {
     if (self._state == .closed) return;
     self._state = .closed;
     _ = ssl_c.SSL_shutdown(self._ssl);
+}
+
+/// close_notify to the peer, after `close`.
+pub fn flush(self: *DtlsTransport, sock: posix.socket_t, peer: *const posix.sockaddr, peer_len: posix.socklen_t) void {
+    self.flushWriteBio(sock, peer, peer_len) catch {};
 }
 
 // ---------------------------------------------------------------------------

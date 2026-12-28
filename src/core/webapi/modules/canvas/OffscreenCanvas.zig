@@ -16,6 +16,7 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 
 const Blob = @import("../fileapi/Blob.zig");
+const ImageBitmap = @import("ImageBitmap.zig");
 const OffscreenCanvasRenderingContext2D = @import("OffscreenCanvasRenderingContext2D.zig");
 const WebGLRenderingContext = @import("WebGLRenderingContext.zig");
 const WebGL2RenderingContext = @import("WebGL2RenderingContext.zig").WebGL2RenderingContext;
@@ -104,10 +105,11 @@ pub fn convertToBlob(_: *OffscreenCanvas, exec: *Execution) !js.Promise {
     return exec.context.local.?.resolvePromise(blob);
 }
 
-/// Returns an ImageBitmap with the rendered content (stub).
-pub fn transferToImageBitmap(_: *OffscreenCanvas) ?void {
-    // ImageBitmap not implemented yet, return null
-    return null;
+/// Hands the rendered content to a new bitmap. The offscreen 2D context does
+/// not rasterize, so the bitmap is transparent.
+pub fn transferToImageBitmap(self: *OffscreenCanvas, exec: *Execution) !*ImageBitmap {
+    if (self._cached == null) return error.InvalidStateError;
+    return ImageBitmap.init(self._width, self._height, exec.context.page);
 }
 
 pub const JsApi = struct {
@@ -124,7 +126,7 @@ pub const JsApi = struct {
     pub const height = bridge.accessor(OffscreenCanvas.getHeight, OffscreenCanvas.setHeight, .{});
     pub const getContext = bridge.function(OffscreenCanvas.getContext, .{});
     pub const convertToBlob = bridge.function(OffscreenCanvas.convertToBlob, .{});
-    pub const transferToImageBitmap = bridge.function(OffscreenCanvas.transferToImageBitmap, .{});
+    pub const transferToImageBitmap = bridge.function(OffscreenCanvas.transferToImageBitmap, .{ .dom_exception = true });
 };
 
 const testing = @import("../../../../testing/testing.zig");

@@ -257,6 +257,10 @@ pub fn getStyle(self: *Svg, frame: *Frame) !*@import("../css/CSSStyleProperties.
     return self.asElement().getOrCreateStyle(frame);
 }
 
+pub fn getAttributeStyleMap(self: *Svg, frame: *Frame) !*@import("../css/TypedOM.zig").StylePropertyMap {
+    return self.asElement().getAttributeStyleMap(frame);
+}
+
 fn getClassName(self: *Svg, frame: *Frame) !*AnimatedString {
     return AnimatedString.of(self._proto, "class", self.svgFrame(frame));
 }
@@ -285,6 +289,7 @@ pub const JsApi = struct {
         const style_props = try self.getStyle(frame);
         try style_props.asCSSStyleDeclaration().setCssText(text, frame);
     }
+    pub const attributeStyleMap = bridge.accessor(Svg.getAttributeStyleMap, null, .{});
     pub const className = bridge.accessor(Svg.getClassName, null, .{});
     pub const ownerSVGElement = bridge.accessor(Svg.getOwnerSVGElement, null, .{});
     pub const viewportElement = bridge.accessor(Svg.getOwnerSVGElement, null, .{});

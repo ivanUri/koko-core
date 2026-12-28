@@ -15,40 +15,6 @@ const CanvasPattern = @import("../modules/html/generated/CanvasPattern.zig");
 const ContentIndex = @import("../modules/content-index/generated/ContentIndex.zig");
 const CropTarget = @import("../modules/mediacapture-region/generated/CropTarget.zig");
 const CrossOriginStorageManager = @import("../modules/cross-origin-storage/generated/CrossOriginStorageManager.zig");
-const CSSColor = @import("../modules/css-typed-om-1/generated/CSSColor.zig");
-const CSSColorValue = @import("../modules/css-typed-om-1/generated/CSSColorValue.zig");
-const CSSHSL = @import("../modules/css-typed-om-1/generated/CSSHSL.zig");
-const CSSHWB = @import("../modules/css-typed-om-1/generated/CSSHWB.zig");
-const CSSImageValue = @import("../modules/css-typed-om-1/generated/CSSImageValue.zig");
-const CSSKeywordValue = @import("../modules/css-typed-om-1/generated/CSSKeywordValue.zig");
-const CSSLab = @import("../modules/css-typed-om-1/generated/CSSLab.zig");
-const CSSLCH = @import("../modules/css-typed-om-1/generated/CSSLCH.zig");
-const CSSMathClamp = @import("../modules/css-typed-om-1/generated/CSSMathClamp.zig");
-const CSSMathInvert = @import("../modules/css-typed-om-1/generated/CSSMathInvert.zig");
-const CSSMathMax = @import("../modules/css-typed-om-1/generated/CSSMathMax.zig");
-const CSSMathMin = @import("../modules/css-typed-om-1/generated/CSSMathMin.zig");
-const CSSMathNegate = @import("../modules/css-typed-om-1/generated/CSSMathNegate.zig");
-const CSSMathProduct = @import("../modules/css-typed-om-1/generated/CSSMathProduct.zig");
-const CSSMathSum = @import("../modules/css-typed-om-1/generated/CSSMathSum.zig");
-const CSSMathValue = @import("../modules/css-typed-om-1/generated/CSSMathValue.zig");
-const CSSMatrixComponent = @import("../modules/css-typed-om-1/generated/CSSMatrixComponent.zig");
-const CSSNumericArray = @import("../modules/css-typed-om-1/generated/CSSNumericArray.zig");
-const CSSNumericValue = @import("../modules/css-typed-om-1/generated/CSSNumericValue.zig");
-const CSSOKLab = @import("../modules/css-typed-om-1/generated/CSSOKLab.zig");
-const CSSOKLCH = @import("../modules/css-typed-om-1/generated/CSSOKLCH.zig");
-const CSSPerspective = @import("../modules/css-typed-om-1/generated/CSSPerspective.zig");
-const CSSRGB = @import("../modules/css-typed-om-1/generated/CSSRGB.zig");
-const CSSRotate = @import("../modules/css-typed-om-1/generated/CSSRotate.zig");
-const CSSScale = @import("../modules/css-typed-om-1/generated/CSSScale.zig");
-const CSSSkew = @import("../modules/css-typed-om-1/generated/CSSSkew.zig");
-const CSSSkewX = @import("../modules/css-typed-om-1/generated/CSSSkewX.zig");
-const CSSSkewY = @import("../modules/css-typed-om-1/generated/CSSSkewY.zig");
-const CSSStyleValue = @import("../modules/css-typed-om-1/generated/CSSStyleValue.zig");
-const CSSTransformComponent = @import("../modules/css-typed-om-1/generated/CSSTransformComponent.zig");
-const CSSTransformValue = @import("../modules/css-typed-om-1/generated/CSSTransformValue.zig");
-const CSSTranslate = @import("../modules/css-typed-om-1/generated/CSSTranslate.zig");
-const CSSUnparsedValue = @import("../modules/css-typed-om-1/generated/CSSUnparsedValue.zig");
-const CSSVariableReferenceValue = @import("../modules/css-typed-om-1/generated/CSSVariableReferenceValue.zig");
 const EXT_blend_minmax = @import("../modules/ext_blend_minmax/generated/EXT_blend_minmax.zig");
 const EXT_clip_control = @import("../modules/ext_clip_control/generated/EXT_clip_control.zig");
 const EXT_color_buffer_float = @import("../modules/ext_color_buffer_float/generated/EXT_color_buffer_float.zig");
@@ -105,8 +71,6 @@ const GPUTextureView = @import("../modules/webgpu/generated/GPUTextureView.zig")
 const GPUValidationError = @import("../modules/webgpu/generated/GPUValidationError.zig");
 const IDBCursorWithValue = @import("../modules/indexeddb-3/generated/IDBCursorWithValue.zig");
 const IDBRecord = @import("../modules/indexeddb-3/generated/IDBRecord.zig");
-const ImageBitmap = @import("../modules/html/generated/ImageBitmap.zig");
-const ImageBitmapRenderingContext = @import("../modules/html/generated/ImageBitmapRenderingContext.zig");
 const KHR_parallel_shader_compile = @import("../modules/khr_parallel_shader_compile/generated/KHR_parallel_shader_compile.zig");
 const ML = @import("../modules/webnn/generated/ML.zig");
 const MLContext = @import("../modules/webnn/generated/MLContext.zig");
@@ -141,7 +105,6 @@ const StorageBucket = @import("../modules/storage-buckets/generated/StorageBucke
 const StorageBucketManager = @import("../modules/storage-buckets/generated/StorageBucketManager.zig");
 const SyncManager = @import("../modules/background-sync/generated/SyncManager.zig");
 const TextDetector = @import("../modules/text-detection-api/generated/TextDetector.zig");
-const URLPattern = @import("../modules/urlpattern/generated/URLPattern.zig");
 const WEBGL_blend_equation_advanced_coherent = @import("../modules/webgl_blend_equation_advanced_coherent/generated/WEBGL_blend_equation_advanced_coherent.zig");
 const WEBGL_blend_func_extended = @import("../modules/webgl_blend_func_extended/generated/WEBGL_blend_func_extended.zig");
 const WEBGL_clip_cull_distance = @import("../modules/webgl_clip_cull_distance/generated/WEBGL_clip_cull_distance.zig");
@@ -208,40 +171,6 @@ pub fn registerTypes() []const type {
         ContentIndex,
         CropTarget,
         CrossOriginStorageManager,
-        CSSColor,
-        CSSColorValue,
-        CSSHSL,
-        CSSHWB,
-        CSSImageValue,
-        CSSKeywordValue,
-        CSSLab,
-        CSSLCH,
-        CSSMathClamp,
-        CSSMathInvert,
-        CSSMathMax,
-        CSSMathMin,
-        CSSMathNegate,
-        CSSMathProduct,
-        CSSMathSum,
-        CSSMathValue,
-        CSSMatrixComponent,
-        CSSNumericArray,
-        CSSNumericValue,
-        CSSOKLab,
-        CSSOKLCH,
-        CSSPerspective,
-        CSSRGB,
-        CSSRotate,
-        CSSScale,
-        CSSSkew,
-        CSSSkewX,
-        CSSSkewY,
-        CSSStyleValue,
-        CSSTransformComponent,
-        CSSTransformValue,
-        CSSTranslate,
-        CSSUnparsedValue,
-        CSSVariableReferenceValue,
         EXT_blend_minmax,
         EXT_clip_control,
         EXT_color_buffer_float,
@@ -298,8 +227,6 @@ pub fn registerTypes() []const type {
         GPUValidationError,
         IDBCursorWithValue,
         IDBRecord,
-        ImageBitmap,
-        ImageBitmapRenderingContext,
         KHR_parallel_shader_compile,
         ML,
         MLContext,
@@ -334,7 +261,6 @@ pub fn registerTypes() []const type {
         StorageBucketManager,
         SyncManager,
         TextDetector,
-        URLPattern,
         WEBGL_blend_equation_advanced_coherent,
         WEBGL_blend_func_extended,
         WEBGL_clip_cull_distance,

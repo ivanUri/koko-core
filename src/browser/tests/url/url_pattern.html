@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+function throws(run){try{run();return false;}catch(e){return e instanceof TypeError;}}
+
+let p=new URLPattern("https://example.com/books/:id");
+check(p.protocol==="https"&&p.hostname==="example.com"&&p.port===""&&p.pathname==="/books/:id"&&p.search==="*","components");
+check(p.exec("https://example.com/books/12?x=1").pathname.groups.id==="12","named group");
+check(!p.test("https://example.com/books/1/2")&&!p.test("not a url"),"segment boundary");
+p=new URLPattern({pathname:"/files/*"});
+check(p.exec({pathname:"/files/a/b"}).pathname.groups["0"]==="a/b","wildcard");
+p=new URLPattern("/:lang(en|vi)?/about","https://example.com");
+check(p.test("https://example.com/about")&&p.test("https://example.com/vi/about")&&!p.test("https://example.com/fr/about"),"optional regexp group");
+check(p.hasRegExpGroups&&p.pathname==="/:lang(en|vi)?/about","pattern string");
+p=new URLPattern("https://{:sub.}?example.com/*");
+check(p.test("https://example.com/")&&p.exec("https://a.example.com/q").hostname.groups.sub==="a","hostname group");
+p=new URLPattern({pathname:"/A"},{ignoreCase:true});
+check(p.test({pathname:"/a"}),"ignoreCase");
+p=new URLPattern({pathname:"b",baseURL:"https://example.com/a/c"});
+check(p.pathname==="/a/b","relative pathname");
+check(Object.prototype.toString.call(p)==="[object URLPattern]","tag");
+check(throws(()=>new URLPattern("/x"))&&throws(()=>new URLPattern({pathname:"/:a/:a"}))&&throws(()=>new URLPattern({pathname:"/("})),"invalid patterns");
+document.body.id="pass";
+</script></body>

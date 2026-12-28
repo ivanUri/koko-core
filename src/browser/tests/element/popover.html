@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><body>
+<button id="button" popovertarget="menu">menu</button>
+<div id="menu" popover>menu<div id="sub" popover>sub</div></div>
+<div id="other" popover>other</div>
+<div id="manual" popover="manual">manual</div>
+<div id="plain">plain</div>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+const shown=element=>getComputedStyle(element).display!=="none";
+
+(async()=>{
+const menu=document.getElementById("menu"),sub=document.getElementById("sub"),
+  other=document.getElementById("other"),manual=document.getElementById("manual"),
+  button=document.getElementById("button");
+
+check(menu.popover==="auto"&&manual.popover==="manual"&&!shown(menu),"initially hidden");
+const toggled=new Promise(resolve=>menu.addEventListener("toggle",resolve,{once:true}));
+menu.showPopover();
+check(menu.matches(":popover-open")&&shown(menu),"shown");
+const event=await toggled;
+check(event instanceof ToggleEvent&&event.newState==="open"&&event.oldState==="closed","toggle event");
+
+sub.showPopover();
+manual.showPopover();
+check(menu.matches(":popover-open")&&sub.matches(":popover-open"),"nested stays open");
+other.showPopover();
+check(!menu.matches(":popover-open")&&!sub.matches(":popover-open")&&manual.matches(":popover-open"),"auto closes others");
+other.hidePopover();
+
+button.click();
+check(menu.matches(":popover-open"),"popovertarget opens");
+button.click();
+check(!menu.matches(":popover-open"),"popovertarget closes");
+
+check(menu.togglePopover()===true&&menu.togglePopover(true)===true&&menu.togglePopover()===false,"toggle");
+menu.addEventListener("beforetoggle",e=>e.preventDefault(),{once:true});
+menu.showPopover();
+check(!menu.matches(":popover-open"),"cancelled");
+
+let name="";
+try{document.getElementById("plain").showPopover();}catch(e){name=e.name;}
+check(name==="NotSupportedError","not a popover");
+
+manual.remove();
+document.body.appendChild(manual);
+check(!manual.matches(":popover-open"),"removal closes");
+
+document.body.id="pass";
+})();
+</script></body>

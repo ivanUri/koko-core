@@ -292,16 +292,35 @@ pub fn getEventCounts(self: *Performance) *EventCounts {
     return &self._event_counts;
 }
 
+/// Entries are allocated with the owning document (a worker shares its page's
+/// factory and arena); the timeline itself belongs to the calling realm.
+fn owningFrame(exec: *const js.Execution) *Frame {
+    return switch (exec.context.global) {
+        .frame => |frame| frame,
+        .worker => |wgs| wgs._worker._frame,
+    };
+}
+
+/// PerformanceObserver is only wired up for documents. A worker's entries must
+/// not be delivered to its page's observers.
+fn notifyObservers(entry: *Entry, exec: *const js.Execution) !void {
+    switch (exec.context.global) {
+        .frame => |frame| try frame.notifyPerformanceObservers(entry),
+        .worker => {},
+    }
+}
+
 pub fn mark(
     self: *Performance,
     name: []const u8,
     _options: ?Mark.Options,
-    frame: *Frame,
+    exec: *const js.Execution,
 ) !*Mark {
-    const m = try Mark.init(name, _options, frame);
+    const frame = owningFrame(exec);
+    const m = try Mark.init(name, _options, self.now(), frame);
     try self._entries.append(frame.arena, m._proto);
     // Notify about the change.
-    try frame.notifyPerformanceObservers(m._proto);
+    try notifyObservers(m._proto, exec);
     return m;
 }
 
@@ -315,8 +334,9 @@ pub fn measure(
     name: []const u8,
     maybe_options_or_start: ?MeasureOptionsOrStartMark,
     maybe_end_mark: ?[]const u8,
-    frame: *Frame,
+    exec: *const js.Execution,
 ) !*Measure {
+    const frame = owningFrame(exec);
     if (maybe_options_or_start) |options_or_start| switch (options_or_start) {
         .measure_options => |options| {
             // Get start timestamp.
@@ -353,7 +373,7 @@ pub fn measure(
             );
             try self._entries.append(frame.arena, m._proto);
             // Notify about the change.
-            try frame.notifyPerformanceObservers(m._proto);
+            try notifyObservers(m._proto, exec);
             return m;
         },
         .start_mark => |start_mark| {
@@ -378,7 +398,7 @@ pub fn measure(
             );
             try self._entries.append(frame.arena, m._proto);
             // Notify about the change.
-            try frame.notifyPerformanceObservers(m._proto);
+            try notifyObservers(m._proto, exec);
             return m;
         },
     };
@@ -386,7 +406,7 @@ pub fn measure(
     const m = try Measure.init(name, null, 0.0, self.now(), null, frame);
     try self._entries.append(frame.arena, m._proto);
     // Notify about the change.
-    try frame.notifyPerformanceObservers(m._proto);
+    try notifyObservers(m._proto, exec);
     return m;
 }
 
@@ -993,9 +1013,9 @@ pub const Mark = struct {
         startTime: ?f64 = null,
     };
 
-    pub fn init(name: []const u8, _opts: ?Options, frame: *Frame) !*Mark {
+    pub fn init(name: []const u8, _opts: ?Options, now_ms: f64, frame: *Frame) !*Mark {
         const opts = _opts orelse Options{};
-        const start_time = opts.startTime orelse frame.window._performance.now();
+        const start_time = opts.startTime orelse now_ms;
 
         const detail = if (opts.detail) |d| try d.persist() else null;
         const m = try frame._factory.create(Mark{

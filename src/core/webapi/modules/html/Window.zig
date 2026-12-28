@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const ImageBitmap = @import("../canvas/ImageBitmap.zig");
 const builtin = @import("builtin");
 
 const js = @import("../../../js/js.zig");
@@ -998,6 +999,11 @@ pub fn atob(_: *const Window, input: js.String.OneByte, frame: *Frame) !js.Strin
     return .{ .bytes = bytes };
 }
 
+/// https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#dom-createimagebitmap
+pub fn createImageBitmap(_: *const Window, source: js.Value, a: ?js.Value, sy: ?i32, sw: ?i32, sh: ?i32, options: ?js.Value, frame: *Frame) !js.Promise {
+    return ImageBitmap.create(source, a, sy, sw, sh, options, frame.js.local.?, frame._page);
+}
+
 pub fn structuredClone(_: *const Window, value: js.Value) !js.Value {
     return value.structuredClone();
 }
@@ -1493,6 +1499,7 @@ pub const JsApi = struct {
     pub const btoa = bridge.function(Window.btoa, .{ .dom_exception = true });
     pub const atob = bridge.function(Window.atob, .{ .dom_exception = true });
     pub const reportError = bridge.function(Window.reportError, .{});
+    pub const createImageBitmap = bridge.function(Window.createImageBitmap, .{ .length = 1 });
     pub const structuredClone = bridge.function(Window.structuredClone, .{ .dom_exception = true });
     pub const getComputedStyle = bridge.function(Window.getComputedStyle, .{});
     pub const __kokoStyleEngine = bridge.accessor(Window.getKokoStyleEngine, null, .{});

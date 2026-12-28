@@ -1630,6 +1630,23 @@ mod tests {
     }
 
     #[test]
+    fn computes_animation_and_transition_properties() {
+        assert_computed_properties(
+            "* { animation: spin 2s 1s 3; transition: opacity 250ms ease 50ms, width 1s }",
+            2,
+            &[
+                ("animation-name", "spin"),
+                ("animation-duration", "2s"),
+                ("animation-delay", "1s"),
+                ("animation-iteration-count", "3"),
+                ("transition-property", "opacity, width"),
+                ("transition-duration", "0.25s, 1s"),
+                ("transition-delay", "0.05s, 0s"),
+            ],
+        );
+    }
+
+    #[test]
     fn serializes_grid_tracks_and_placement() {
         assert_computed_properties(
             "",

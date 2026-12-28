@@ -41,7 +41,9 @@
     if (input.includes("#")) throw new DOMException("", "SyntaxError");
     let parsed;
     try {
-      parsed = new URL(input, document.baseURI);
+      // Workers have no document; their base is the script URL.
+      const base = typeof document !== "undefined" ? document.baseURI : self.location.href;
+      parsed = new URL(input, base);
     } catch (e) {
       throw new DOMException("", "SyntaxError");
     }
@@ -123,7 +125,7 @@
   }
 
   function sendWrapper(data) {
-    if (this.readyState !== Native.OPEN) {
+    if (this.readyState === Native.CONNECTING) {
       throw new DOMException("", "InvalidStateError");
     }
     return nativeSend.apply(this, arguments);

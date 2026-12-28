@@ -169,7 +169,8 @@ const koko_user_agent_css =
     "head, title, meta, link, style, script, template, base, area, col, " ++
     "embed, param, source, track, [hidden], input[type=hidden i] { display: none !important; }" ++
     "details:not([open]) > * { display: none !important; }" ++
-    "details:not([open]) > summary { display: block !important; }";
+    "details:not([open]) > summary { display: block !important; }" ++
+    "[popover]:not(:popover-open):not(dialog[open]) { display: none; }";
 const koko_user_agent_sheet_id = std.math.maxInt(u64);
 
 const StyloCStatus = i32;
@@ -385,6 +386,8 @@ pub var default_location: Location = Location{ ._url = &default_url };
 pub const BUF_SIZE = 1024;
 
 const Frame = @This();
+const css_motion = @import("css_motion.zig");
+const popover = @import("../webapi/modules/element/popover.zig");
 const Challenge = @import("../challenge/Detector.zig");
 const ChallengeEngine = @import("../challenge/Engine.zig");
 const ChallengeLifecycle = @import("../challenge/Lifecycle.zig");
@@ -485,6 +488,10 @@ _attribute_named_node_map_lookup: std.AutoHashMapUnmanaged(usize, *Element.Attri
 // Lazily-created style, classList, and dataset objects. Only stored for elements
 // that actually access these features via JavaScript, saving 24 bytes per element.
 _element_styles: Element.StyleLookup = .empty,
+/// Animations visible to getAnimations(), in the order they became relevant.
+_animations: std.ArrayListUnmanaged(*@import("../webapi/modules/animation/Animation.zig")) = .empty,
+_document_timeline: ?*@import("../webapi/modules/animation/timeline.zig").DocumentTimeline = null,
+_element_style_maps: std.AutoHashMapUnmanaged(*Element, *@import("../webapi/modules/css/TypedOM.zig").StylePropertyMap) = .empty,
 _element_datasets: Element.DatasetLookup = .empty,
 _element_class_lists: Element.ClassListLookup = .empty,
 _element_rel_lists: Element.RelListLookup = .empty,
@@ -655,12 +662,12 @@ _intersection_delivery_scheduled: bool = false,
 _slots_pending_slotchange: std.AutoHashMapUnmanaged(*Element.Html.Slot, void) = .{},
 _slotchange_delivery_scheduled: bool = false,
 
-// CSS class-driven animations: headless has no compositor timeline, so we
-// synthesize animationend/transitionend after class changes (Fluent SPA route
-// transitions commit the next location only in onAnimationEnd).
-_css_anim_pending: std.AutoHashMapUnmanaged(*Element, void) = .{},
-_css_anim_delivery_scheduled: bool = false,
-_css_anim_delivery_task_owner: RealmLifecycleKernel.TaskOwner = .{ .realm_id = 0, .epoch = 0, .document_id = null },
+// CSS transition and animation events; see css_motion.zig.
+_css_motion: css_motion.Motion = .{},
+
+// Showing popovers, bottom of the stack first; see element/popover.zig.
+_popovers: std.ArrayListUnmanaged(*Element) = .empty,
+_popover_toggles: std.AutoHashMapUnmanaged(*Element, *anyopaque) = .empty,
 
 /// `TaskOwner` captured when each single-flight microtask was scheduled (epoch / realm legality).
 _mutation_delivery_task_owner: RealmLifecycleKernel.TaskOwner = .{ .realm_id = 0, .epoch = 0, .document_id = null },
@@ -1565,6 +1572,7 @@ const StyloElementState = struct {
     const readonly: u64 = 1 << 23;
     const readwrite: u64 = 1 << 24;
     const focus_within: u64 = 1 << 31;
+    const popover_open: u64 = 1 << 47;
 };
 
 fn styloElementState(frame: *Frame, element: *Element) u64 {
@@ -1611,6 +1619,7 @@ fn styloElementState(frame: *Frame, element: *Element) u64 {
             }
         }
     }
+    if (popover.isOpen(element, frame)) state |= StyloElementState.popover_open;
     return state;
 }
 
@@ -1898,6 +1907,7 @@ fn appendStyloStylesheetInput(
     }
 
     const css = try sheet.getTextForStyleEngine(frame);
+    frame._css_motion.noteStylesheet(css);
     try inputs.append(frame.call_arena, .{
         .sheet_id = sheet_id,
         .scope_id = scope_id,
@@ -4176,6 +4186,7 @@ pub fn documentIsLoaded(self: *Frame) void {
     self.observeBrowserStage("html-parser", 0, "boundary", "Renderer", "Main");
     self.observeBrowserStage("dom", 0, "boundary", "Renderer", "Main");
     self.observeLifecycle("domcontentloaded");
+    if (self.document.getDocumentElement()) |root| self.cssMotionTouch(root, .{ .inserted = true });
 
     // Emit Page.domContentEventFired *before* running page DOMContentLoaded
     // handlers. Ad/GTM listeners regularly V8_Fatal (stack overflow) and would
@@ -7951,9 +7962,12 @@ pub fn unregisterRtcPeerConnection(self: *Frame, pc: *@import("../webapi/modules
 
 pub fn drainRtcEvents(self: *Frame) void {
     if (self._realm_state == .dead or self._realm_state == .draining) return;
-    for (self._rtc_peer_connections.items) |pc| {
-        pc.drainEvents();
+    // Handlers can create connections, so the list is read by index.
+    var i: usize = 0;
+    while (i < self._rtc_peer_connections.items.len) : (i += 1) {
+        self._rtc_peer_connections.items[i].drainEvents();
     }
+    for (self.child_frames.items) |child| child.drainRtcEvents();
 }
 
 pub fn closeRtcPeerConnections(self: *Frame) void {
@@ -7961,7 +7975,7 @@ pub fn closeRtcPeerConnections(self: *Frame) void {
     var i: usize = pcs.len;
     while (i > 0) {
         i -= 1;
-        pcs[i].close();
+        pcs[i].destroy();
     }
     self._rtc_peer_connections.clearRetainingCapacity();
 }
@@ -7991,6 +8005,7 @@ const RemoveNodeOpts = struct {
     will_be_reconnected: bool,
 };
 pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpts) void {
+    if (self._popovers.items.len > 0) popover.removedSubtree(child, self);
     // Capture siblings before removing
     const previous_sibling = child.previousSibling();
     const next_sibling = child.nextSibling();
@@ -8479,143 +8494,20 @@ pub fn attributeChange(
         if (element.is(Element.Html.Slot)) |slot| {
             self.signalSlotChange(slot);
         }
-    } else if (name.eql(comptime .wrap("class"))) {
-        // Class swaps often start CSS animations (Fluent route fade-out). Without a
-        // compositor we still must fire animationend so React onAnimationEnd runs.
-        if (old_value == null or !old_value.?.eql(value)) {
-            self.scheduleCssAnimationEnd(element) catch |err| {
-                log.debug(.frame, "scheduleCssAnimationEnd", .{ .err = err, .type = self._type, .url = self.url });
-            };
-        }
+    }
+
+    if (old_value == null or !old_value.?.eql(value)) {
+        // A changed popover state closes the popover.
+        if (name.eql(comptime .wrap("popover"))) popover.drop(element, self);
+        self.cssMotionTouch(element, .{ .mutated = true });
     }
 }
 
-/// Queue a synthetic CSS animationend/transitionend for `element` after class change.
-pub fn scheduleCssAnimationEnd(self: *Frame, element: *Element) !void {
-    const owner = self.js.execution.captureTaskOwner();
-    if (self._css_anim_delivery_scheduled and
-        RealmLifecycleKernel.taskOwnerIsStale(self._css_anim_delivery_task_owner, owner))
-    {
-        // The pending keys belong to a replaced document arena.
-        self._css_anim_pending.clearRetainingCapacity();
-        self._css_anim_delivery_scheduled = false;
-    }
-    try self._css_anim_pending.put(self.arena, element, {});
-    if (self._css_anim_delivery_scheduled) return;
-    self._css_anim_delivery_scheduled = true;
-    self._css_anim_delivery_task_owner = owner;
-    // Without a compositor we still schedule the terminal DOM events, but the
-    // deadline must come from the element's computed CSS rather than a
-    // site-shaped constant. Zero-duration animations remain a future task.
-    const delay_ms = self.cssAnimationTerminalDelayMs(element);
-    try self.js.scheduler.add(self, struct {
-        fn run(ctx: *anyopaque) !?u32 {
-            const frame: *Frame = @ptrCast(@alignCast(ctx));
-            frame.deliverCssAnimationEnds();
-            return null;
-        }
-    }.run, delay_ms, .{ .name = "css.animationend" });
-}
-
-fn cssAnimationTerminalDelayMs(self: *Frame, element: *Element) u32 {
-    const style = self.window.getComputedStyle(element, null, self) catch return 0;
-    const animation = cssTimelineDurationMs(
-        style.getPropertyValue("animation-duration", self),
-        style.getPropertyValue("animation-delay", self),
-    );
-    const transition = cssTimelineDurationMs(
-        style.getPropertyValue("transition-duration", self),
-        style.getPropertyValue("transition-delay", self),
-    );
-    return @max(animation, transition);
-}
-
-fn cssTimelineDurationMs(duration_list: []const u8, delay_list: []const u8) u32 {
-    var duration_ms: [32]i64 = undefined;
-    var delay_ms: [32]i64 = undefined;
-    const duration_count = parseCssTimeList(duration_list, &duration_ms);
-    const delay_count = parseCssTimeList(delay_list, &delay_ms);
-    if (duration_count == 0) return 0;
-
-    var max_ms: i64 = 0;
-    const item_count = @max(duration_count, delay_count);
-    for (0..item_count) |i| {
-        const duration = duration_ms[i % duration_count];
-        const delay = if (delay_count == 0) 0 else delay_ms[i % delay_count];
-        max_ms = @max(max_ms, duration +| delay);
-    }
-    return @intCast(@min(max_ms, std.math.maxInt(u32)));
-}
-
-fn parseCssTimeList(raw: []const u8, out: []i64) usize {
-    var count: usize = 0;
-    var values = std.mem.splitScalar(u8, raw, ',');
-    while (values.next()) |value| {
-        if (count == out.len) break;
-        out[count] = cssTimeMs(value);
-        count += 1;
-    }
-    return count;
-}
-
-fn cssTimeMs(raw: []const u8) i64 {
-    const value = std.mem.trim(u8, raw, &std.ascii.whitespace);
-    if (value.len == 0) return 0;
-    const multiplier: f64 = if (std.mem.endsWith(u8, value, "ms"))
-        1
-    else if (std.mem.endsWith(u8, value, "s"))
-        1000
-    else
-        return 0;
-    const unit_len: usize = if (multiplier == 1) 2 else 1;
-    const number = std.fmt.parseFloat(f64, value[0 .. value.len - unit_len]) catch return 0;
-    if (!std.math.isFinite(number)) return 0;
-    const millis = number * multiplier;
-    const limit = @as(f64, @floatFromInt(std.math.maxInt(i32)));
-    return @intFromFloat(std.math.clamp(millis, -limit, limit));
-}
-
-fn deliverCssAnimationEnds(self: *Frame) void {
-    self._css_anim_delivery_scheduled = false;
-    if (self._realm_state != .active or
-        self.js.execution.isTaskOwnerStale(self._css_anim_delivery_task_owner))
-    {
-        self._css_anim_pending.clearRetainingCapacity();
-        return;
-    }
-
-    const delivery_owner = self._css_anim_delivery_task_owner;
-    const session = self._session;
-    const delivery_arena = session.getArena(.tiny, "Frame.cssAnimationDelivery") catch {
-        self._css_anim_pending.clearRetainingCapacity();
-        return;
+pub fn cssMotionTouch(self: *Frame, element: *Element, change: css_motion.Change) void {
+    if (!css_motion.rendered(element)) return;
+    css_motion.touch(self, element, change) catch |err| {
+        log.debug(.frame, "css.motion.touch", .{ .err = err, .type = self._type, .url = self.url });
     };
-    defer session.releaseArena(delivery_arena);
-
-    // Event dispatch can execute arbitrary JS and reset Frame.call_arena.
-    // Keep the queue snapshot in an independent arena for the whole delivery.
-    var elements: std.ArrayList(*Element) = .empty;
-    var it = self._css_anim_pending.keyIterator();
-    while (it.next()) |key_ptr| {
-        elements.append(delivery_arena, key_ptr.*) catch continue;
-    }
-    self._css_anim_pending.clearRetainingCapacity();
-
-    for (elements.items) |element| {
-        // An earlier handler may navigate and invalidate the remaining
-        // document-owned Element pointers.
-        if (self.js.execution.isTaskOwnerStale(delivery_owner)) break;
-        // Fire both: Fluent uses CSS animation; some SPAs use transitions.
-        for ([_][]const u8{ "animationend", "transitionend" }) |typ| {
-            const event = Event.initTrusted(String.wrap(typ), .{ .bubbles = true }, self._page) catch |err| {
-                log.debug(.frame, "css.animEvent.init", .{ .err = err, .type = self._type });
-                continue;
-            };
-            self._event_manager.dispatch(element.asNode().asEventTarget(), event) catch |err| {
-                log.debug(.frame, "css.animEvent.dispatch", .{ .err = err, .type = self._type });
-            };
-        }
-    }
 }
 
 pub fn attributeRemove(
@@ -8632,6 +8524,8 @@ pub fn attributeRemove(
     }
     self.invalidateInlineEventHandler(element, name);
     self.invalidateStyleEngine(.attribute, element.asNode());
+    self.cssMotionTouch(element, .{ .mutated = true });
+    if (name.eql(comptime .wrap("popover"))) popover.drop(element, self);
     if (element.is(Element.Html.Style) != null or element.is(Element.Html.Link) != null) {
         self.styleSheetChanged(element.asNode());
     }
@@ -9000,6 +8894,11 @@ pub fn notifyDescendantsConnected(self: *Frame, subtree_root: *Node) !void {
 
 fn nodeIsReady(self: *Frame, comptime from_parser: bool, node: *Node) !void {
     if (node._is_template_content) return;
+    // Never on the parser path: parent chains can be inconsistent there.
+    // Parsed elements are picked up once by documentIsLoaded.
+    if (comptime !from_parser) {
+        if (node.is(Element)) |element| self.cssMotionTouch(element, .{ .inserted = true });
+    }
     if ((comptime from_parser) and self._parse_mode == .fragment) {
         // we don't execute scripts added via innerHTML = '<script...';
         return;
@@ -9518,14 +9417,18 @@ pub fn handleClick(self: *Frame, target: *Node) !void {
             // submitter's coordinate fields appended via FormData.collectForm
             // (see src/browser/webapi/net/FormData.zig).
             if (input._input_type == .submit or input._input_type == .image) {
-                return self.submitForm(element, input.getForm(self), .{});
+                if (input.getForm(self)) |form| return self.submitForm(element, form, .{});
+            }
+            if (input._input_type == .submit or input._input_type == .image or input._input_type == .button or input._input_type == .reset) {
+                try popover.activate(element, self);
             }
         },
         .button => |button| {
             try element.focus(self);
             if (std.mem.eql(u8, button.getType(), "submit")) {
-                return self.submitForm(element, button.getForm(self), .{});
+                if (button.getForm(self)) |form| return self.submitForm(element, form, .{});
             }
+            try popover.activate(element, self);
         },
         .select, .textarea => try element.focus(self),
         .label => |label| {
@@ -9579,6 +9482,11 @@ pub fn triggerKeyboard(self: *Frame, keyboard_event: *KeyboardEvent) !void {
 pub fn handleKeydown(self: *Frame, target: *Node, event: *Event) !void {
     const keyboard_event = event.is(KeyboardEvent) orelse return;
     const key = keyboard_event.getKey();
+
+    if (key == .Escape and event._is_trusted and self._popovers.items.len > 0) {
+        popover.closeTopmost(self);
+        return;
+    }
 
     if (key == .Dead) {
         return;
@@ -9822,6 +9730,10 @@ test "WebApi:Frame" {
     const filter: testing.LogFilter = .init(&.{.http});
     defer filter.deinit();
     try testing.htmlRunner("page", .{});
+}
+
+test "CSS: transition and animation events" {
+    try testing.htmlRunner("css/motion_events.html", .{});
 }
 
 test "WebApi: Frames" {
@@ -10287,13 +10199,6 @@ test "ParseState: deferred HTML transfers arena ownership" {
     try testing.expect(state == .deferred_html);
     try testing.expectEqualStrings("<html></html>", html.buffer.items);
     try testing.expect(html.arena.ptr == testing.allocator.ptr);
-}
-
-test "CSS animation terminal delay follows computed time lists" {
-    try testing.expectEqual(@as(u32, 250), cssTimelineDurationMs("0.2s", "50ms"));
-    try testing.expectEqual(@as(u32, 900), cssTimelineDurationMs("100ms, 1s", "50ms, -100ms"));
-    try testing.expectEqual(@as(u32, 1200), cssTimelineDurationMs("1s, 200ms", "200ms"));
-    try testing.expectEqual(@as(u32, 2000), cssTimelineDurationMs("0s", "2s"));
 }
 
 test "Frame: empty srcdoc takes precedence over src" {

@@ -56,6 +56,10 @@ pub fn fromError(err: anyerror) ?DOMException {
         error.InvalidAccessError => .{ ._code = .invalid_access_error },
         error.OperationError => .{ ._code = .operation_error },
         error.DataError => .{ ._code = .none, ._custom_name = "DataError" },
+        error.ConstraintError => .{ ._code = .none, ._custom_name = "ConstraintError" },
+        error.ReadOnlyError => .{ ._code = .none, ._custom_name = "ReadOnlyError" },
+        error.TransactionInactiveError => .{ ._code = .none, ._custom_name = "TransactionInactiveError" },
+        error.VersionError => .{ ._code = .none, ._custom_name = "VersionError" },
         error.NotAllowedError => .{ ._code = .none, ._custom_name = "NotAllowedError" },
         error.InvalidEventType => .{
             ._code = .not_supported,

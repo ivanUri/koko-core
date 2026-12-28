@@ -76,8 +76,8 @@ pub const WebGL2RenderingContext = struct {
     pub fn getSupportedExtensions(self: *const WebGL2RenderingContext, exec: *Execution) []const []const u8 {
         return WebGLRenderingContext.getSupportedExtensions(@constCast(self.asWebGL()), exec);
     }
-    pub fn getCanvas(self: *const WebGL2RenderingContext, frame: *Frame) js.Value {
-        return WebGLRenderingContext.getCanvas(@constCast(self.asWebGL()), frame);
+    pub fn getCanvas(self: *const WebGL2RenderingContext, exec: *const js.Execution) js.Value {
+        return WebGLRenderingContext.getCanvas(@constCast(self.asWebGL()), exec);
     }
     pub fn getDrawingBufferWidth(self: *const WebGL2RenderingContext) u32 {
         return WebGLRenderingContext.getDrawingBufferWidth(@constCast(self.asWebGL()));

@@ -3,15 +3,36 @@
 // published by the Free Software Foundation, either version 3 of the
 // License, or (at your option) any later version.
 
+//! RTCPeerConnection (W3C WebRTC §4): signaling state machine, descriptions
+//! and the objects script sees. Data channels work end to end; audio and video
+//! are negotiated in SDP only, as Koko has no RTP media stack.
+//!
+//! The wrapper lives as long as its frame. `close()` stops the transports but
+//! keeps the object usable; the frame teardown calls `destroy`, which frees
+//! the native side.
+
+const std = @import("std");
+
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const EventTarget = @import("../event/EventTarget.zig");
-const Event = @import("../event/Event.zig");
-const MessageEvent = @import("../event/MessageEvent.zig");
+const RTCDataChannelEvent = @import("../event/data/RTCDataChannelEvent.zig");
+const Transport = @import("../net/rtc/RTCPeerConnection.zig");
+const SdpBuilder = @import("../net/rtc/SdpBuilder.zig");
+const SdpParser = @import("../net/rtc/SdpParser.zig");
+const description = @import("description.zig");
+const transports = @import("transports.zig");
+const media = @import("media.zig");
 const String = @import("../../../../support/string.zig").String;
-const RTCPeerConnectionNative = @import("../net/rtc/RTCPeerConnection.zig");
-const RTCDataChannelNative = @import("../net/rtc/RTCDataChannel.zig");
-const std = @import("std");
+
+pub const RTCDataChannelJs = @import("data_channel.zig");
+pub const RTCSessionDescription = description.RTCSessionDescription;
+pub const RTCIceCandidate = description.RTCIceCandidate;
+pub const RTCPeerConnectionIceEvent = description.RTCPeerConnectionIceEvent;
+const RTCSctpTransport = transports.RTCSctpTransport;
+const RTCDtlsTransport = transports.RTCDtlsTransport;
+const RTCIceTransport = transports.RTCIceTransport;
+const SdpType = description.SdpType;
 
 pub fn registerTypes() []const type {
     return &.{
@@ -20,471 +41,901 @@ pub fn registerTypes() []const type {
         RTCSessionDescription,
         RTCIceCandidate,
         RTCPeerConnectionIceEvent,
+        RTCSctpTransport,
+        RTCDtlsTransport,
+        RTCIceTransport,
+        media.RTCRtpSender,
+        media.RTCRtpReceiver,
+        media.RTCStatsReport,
     };
 }
 
-pub const RTCSessionDescription = struct {
-    _type: []const u8 = "offer",
-    _sdp: []const u8 = "",
-
-    pub fn getType(self: *const RTCSessionDescription) []const u8 {
-        return self._type;
-    }
-
-    pub fn getSdp(self: *const RTCSessionDescription) []const u8 {
-        return self._sdp;
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(RTCSessionDescription);
-        pub const Meta = struct {
-            pub const name = "RTCSessionDescription";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-        pub const @"type" = bridge.accessor(RTCSessionDescription.getType, null, .{});
-        pub const sdp = bridge.accessor(RTCSessionDescription.getSdp, null, .{});
-    };
+const SignalingState = enum {
+    stable,
+    @"have-local-offer",
+    @"have-remote-offer",
+    @"have-local-pranswer",
+    @"have-remote-pranswer",
+    closed,
 };
 
-pub const RTCIceCandidate = struct {
-    _candidate: []const u8 = "",
-    _sdp_mid: ?[]const u8 = null,
-    _sdp_mline_index: ?u16 = null,
-    _foundation: []const u8 = "",
-    _type: []const u8 = "",
-    _address: []const u8 = "",
-    _port: u16 = 0,
-    _protocol: []const u8 = "udp",
+const ConnectionState = enum { new, connecting, connected, disconnected, failed, closed };
 
-    pub fn getCandidate(self: *const RTCIceCandidate) []const u8 {
-        return self._candidate;
-    }
-
-    pub fn getSdpMid(self: *const RTCIceCandidate) ?[]const u8 {
-        return self._sdp_mid;
-    }
-
-    pub fn getSdpMLineIndex(self: *const RTCIceCandidate) ?u16 {
-        return self._sdp_mline_index;
-    }
-
-    pub fn getFoundation(self: *const RTCIceCandidate) []const u8 {
-        return self._foundation;
-    }
-
-    pub fn getTyp(self: *const RTCIceCandidate) []const u8 {
-        return self._type;
-    }
-
-    pub fn getAddress(self: *const RTCIceCandidate) []const u8 {
-        return self._address;
-    }
-
-    pub fn getPort(self: *const RTCIceCandidate) u16 {
-        return self._port;
-    }
-
-    pub fn getProtocol(self: *const RTCIceCandidate) []const u8 {
-        return self._protocol;
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(RTCIceCandidate);
-        pub const Meta = struct {
-            pub const name = "RTCIceCandidate";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-        pub const candidate = bridge.accessor(RTCIceCandidate.getCandidate, null, .{});
-        pub const sdpMid = bridge.accessor(RTCIceCandidate.getSdpMid, null, .{ .null_as_undefined = true });
-        pub const sdpMLineIndex = bridge.accessor(RTCIceCandidate.getSdpMLineIndex, null, .{ .null_as_undefined = true });
-        pub const foundation = bridge.accessor(RTCIceCandidate.getFoundation, null, .{});
-        pub const @"type" = bridge.accessor(RTCIceCandidate.getTyp, null, .{});
-        pub const address = bridge.accessor(RTCIceCandidate.getAddress, null, .{});
-        pub const port = bridge.accessor(RTCIceCandidate.getPort, null, .{});
-        pub const protocol = bridge.accessor(RTCIceCandidate.getProtocol, null, .{});
-    };
+const DescriptionInit = struct {
+    type: ?[]const u8 = null,
+    sdp: ?[]const u8 = null,
 };
 
-pub const RTCPeerConnectionIceEvent = struct {
-    _proto: *Event,
-    _candidate: ?*RTCIceCandidate = null,
-
-    const IceEventOptions = struct {
-        candidate: ?*RTCIceCandidate = null,
-    };
-
-    const Options = Event.inheritOptions(RTCPeerConnectionIceEvent, IceEventOptions);
-
-    pub fn initTrusted(typ: String, opts_: ?Options, frame: *Frame) !*RTCPeerConnectionIceEvent {
-        const arena = try frame.getArena(.tiny, "RTCPeerConnectionIceEvent.trusted");
-        errdefer frame.releaseArena(arena);
-        const opts = opts_ orelse Options{};
-        const event = try frame._factory.event(
-            arena,
-            typ,
-            RTCPeerConnectionIceEvent{
-                ._proto = undefined,
-                ._candidate = opts.candidate,
-            },
-        );
-        Event.populatePrototypes(event, opts, true);
-        return event;
-    }
-
-    pub fn asEvent(self: *RTCPeerConnectionIceEvent) *Event {
-        return self._proto;
-    }
-
-    pub fn getCandidate(self: *const RTCPeerConnectionIceEvent) ?*RTCIceCandidate {
-        return self._candidate;
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(RTCPeerConnectionIceEvent);
-        pub const Meta = struct {
-            pub const name = "RTCPeerConnectionIceEvent";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-        pub const candidate = bridge.accessor(RTCPeerConnectionIceEvent.getCandidate, null, .{ .null_as_undefined = true });
-    };
+const DataChannelInit = struct {
+    ordered: bool = true,
+    maxPacketLifeTime: ?u16 = null,
+    maxRetransmits: ?u16 = null,
+    protocol: []const u8 = "",
+    negotiated: bool = false,
+    id: ?u16 = null,
 };
 
-pub const RTCDataChannelJs = struct {
-    _proto: *EventTarget,
-    _frame: *Frame,
-    _native: *RTCDataChannelNative,
-
-    pub fn getLabel(self: *const RTCDataChannelJs) []const u8 {
-        return self._native.label;
-    }
-
-    pub fn getReadyState(self: *const RTCDataChannelJs) []const u8 {
-        return switch (self._native.ready_state) {
-            .connecting => "connecting",
-            .open => "open",
-            .closing => "closing",
-            .closed => "closed",
-        };
-    }
-
-    pub fn send(self: *RTCDataChannelJs, data: js.Value) void {
-        if (data.isString()) |s| {
-            const text = s.toSlice() catch return;
-            self._native.sendText(text) catch return;
-            return;
-        }
-        if (data.isArrayBuffer() or data.isArrayBufferView()) {
-            const bytes = extractBytes(data) catch return;
-            self._native.sendBinary(bytes) catch return;
-        }
-    }
-
-    pub fn close(self: *RTCDataChannelJs) void {
-        self._native.close();
-    }
-
-    fn extractBytes(data: js.Value) ![]const u8 {
-        if (data.isArrayBuffer()) {
-            const ab: js.ArrayBuffer = try data.toZig(js.ArrayBuffer);
-            return ab.values;
-        }
-        const BinaryData = union(enum) {
-            uint8: []u8,
-            int8: []i8,
-        };
-        const binary = try data.toZig(BinaryData);
-        return switch (binary) {
-            .uint8 => |b| b,
-            .int8 => |b| @as([*]u8, @ptrCast(b.ptr))[0..b.len],
-        };
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(RTCDataChannelJs);
-        pub const Meta = struct {
-            pub const name = "RTCDataChannel";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-        pub const label = bridge.accessor(RTCDataChannelJs.getLabel, null, .{});
-        pub const readyState = bridge.accessor(RTCDataChannelJs.getReadyState, null, .{});
-        pub const send = bridge.function(RTCDataChannelJs.send, .{});
-        pub const close = bridge.function(RTCDataChannelJs.close, .{});
-    };
+const IceServer = struct {
+    urls: []const []const u8,
+    username: ?[]const u8,
+    credential: ?[]const u8,
 };
 
 pub const RTCPeerConnectionJs = struct {
     _proto: *EventTarget,
     _frame: *Frame,
-    _native: *RTCPeerConnectionNative,
-    _sdp_buf: std.ArrayList(u8),
-    _local_description: ?*RTCSessionDescription = null,
-    _remote_description: ?*RTCSessionDescription = null,
+    _native: ?*Transport,
+
+    _ice_servers: []const IceServer = &.{},
+    _ice_transport_policy: []const u8 = "all",
+    _bundle_policy: []const u8 = "balanced",
+
+    _signaling_state: SignalingState = .stable,
+    _ice_gathering_state: []const u8 = "new",
+    _ice_connection_state: []const u8 = "new",
+    _connection_state: ConnectionState = .new,
+    _dtls_connected: bool = false,
+    _dtls_failed: bool = false,
+
+    _pending_local: ?*RTCSessionDescription = null,
+    _current_local: ?*RTCSessionDescription = null,
+    _pending_remote: ?*RTCSessionDescription = null,
+    _current_remote: ?*RTCSessionDescription = null,
+    _last_offer: []const u8 = "",
+    _last_answer: []const u8 = "",
+    /// `a=candidate` lines gathered so far, added to the local description.
+    _local_candidates: std.ArrayList(u8) = .empty,
+    _local_address: []const u8 = "",
+
+    _session_id: u64 = 0,
+    _session_version: u64 = 1,
+    _offer_audio: bool = false,
+    _offer_video: bool = false,
+
+    _channels: std.ArrayList(*RTCDataChannelJs) = .empty,
+    _next_channel_id: u32 = 1,
+    _negotiation_needed: bool = false,
+    _sctp: ?*RTCSctpTransport = null,
+
+    _on_negotiation_needed: ?js.Function.Global = null,
     _on_ice_candidate: ?js.Function.Global = null,
-    _on_ice_gathering_state_change: ?js.Function.Global = null,
-    _on_ice_connection_state_change: ?js.Function.Global = null,
-    _on_connection_state_change: ?js.Function.Global = null,
+    _on_ice_candidate_error: ?js.Function.Global = null,
     _on_signaling_state_change: ?js.Function.Global = null,
+    _on_ice_connection_state_change: ?js.Function.Global = null,
+    _on_ice_gathering_state_change: ?js.Function.Global = null,
+    _on_connection_state_change: ?js.Function.Global = null,
     _on_data_channel: ?js.Function.Global = null,
-    _channels: std.AutoHashMap(u32, *RTCDataChannelJs),
-    _destroyed: bool = false,
+    _on_track: ?js.Function.Global = null,
 
     pub fn constructor(config: ?js.Value, frame: *Frame) !*RTCPeerConnectionJs {
-        var native_config = try parseConfig(frame.arena, config);
+        var self_value: RTCPeerConnectionJs = .{ ._proto = undefined, ._frame = frame, ._native = null };
+        try self_value.parseConfig(config);
+
+        var urls: std.ArrayList([]const u8) = .empty;
+        for (self_value._ice_servers) |server| try urls.appendSlice(frame.call_arena, server.urls);
+
         // RTCPeerConnection is part of the browser network context. An HTTP
         // proxy cannot relay its UDP/STUN traffic, therefore direct candidate
         // gathering must be disabled rather than bypassing that context.
-        const persona_policy = frame.loadedProfile().persona.webRtcPolicy(
+        const policy = frame.loadedProfile().persona.webRtcPolicy(
             frame._session.browser.http_client.currentProxy() != null,
         );
-        native_config.allow_non_proxied_udp = persona_policy.allow_non_proxied_udp;
-        const native = try RTCPeerConnectionNative.create(frame.arena, native_config);
-
-        const self = try frame._factory.eventTarget(RTCPeerConnectionJs{
-            ._proto = undefined,
-            ._frame = frame,
-            ._native = native,
-            ._sdp_buf = .empty,
-            ._channels = std.AutoHashMap(u32, *RTCDataChannelJs).init(frame.arena),
+        const native = try Transport.create(.{
+            .ice_server_urls = urls.items,
+            .allow_non_proxied_udp = policy.allow_non_proxied_udp,
         });
+        errdefer native.destroy();
 
-        native.handlers = .{
-            .ctx = self,
-            .on_ice_candidate = onNativeIceCandidate,
-            .on_ice_gathering_complete = onNativeIceGatheringComplete,
-            .on_ice_connection_state_change = onNativeIceConnectionStateChange,
-            .on_connection_state_change = onNativeConnectionStateChange,
-            .on_signaling_state_change = onNativeSignalingStateChange,
-            .on_data_channel = onNativeDataChannel,
-        };
+        self_value._native = native;
+        self_value._session_id = @import("../../../../support/datetime.zig").milliTimestamp(.monotonic);
+        const self = try frame._factory.eventTarget(self_value);
 
         try frame.registerRtcPeerConnection(self);
         frame._session.browser.http_client.trackRtcPeerConnection();
         return self;
     }
 
+    fn parseConfig(self: *RTCPeerConnectionJs, config: ?js.Value) !void {
+        const value = config orelse return;
+        if (value.isNullOrUndefined()) return;
+        if (!value.isObject()) return error.TypeError;
+        const arena = self._frame.arena;
+        const object = value.toObject();
+
+        const policy = try object.get("iceTransportPolicy");
+        if (!policy.isUndefined()) self._ice_transport_policy = try oneOf(policy, &.{ "all", "relay" });
+        const bundle = try object.get("bundlePolicy");
+        if (!bundle.isUndefined()) self._bundle_policy = try oneOf(bundle, &.{ "balanced", "max-compat", "max-bundle" });
+
+        const servers = try object.get("iceServers");
+        if (servers.isUndefined()) return;
+        if (!servers.isArray()) return error.TypeError;
+        var array = servers.toArray();
+        var list: std.ArrayList(IceServer) = .empty;
+        var i: u32 = 0;
+        while (i < array.len()) : (i += 1) {
+            const entry = try array.get(i);
+            if (!entry.isObject()) return error.TypeError;
+            const server = entry.toObject();
+            var urls_value = try server.get("urls");
+            if (urls_value.isUndefined()) urls_value = try server.get("url");
+
+            var urls: std.ArrayList([]const u8) = .empty;
+            if (urls_value.isArray()) {
+                var urls_array = urls_value.toArray();
+                var j: u32 = 0;
+                while (j < urls_array.len()) : (j += 1) {
+                    try urls.append(arena, try parseIceUrl(try urls_array.get(j), arena));
+                }
+            } else {
+                if (urls_value.isUndefined()) return error.TypeError;
+                try urls.append(arena, try parseIceUrl(urls_value, arena));
+            }
+
+            const username = try server.get("username");
+            const credential = try server.get("credential");
+            try list.append(arena, .{
+                .urls = urls.items,
+                .username = if (username.isUndefined()) null else try username.toStringSliceWithAlloc(arena),
+                .credential = if (credential.isUndefined()) null else try credential.toStringSliceWithAlloc(arena),
+            });
+        }
+        self._ice_servers = list.items;
+    }
+
+    fn parseIceUrl(value: js.Value, arena: std.mem.Allocator) ![]const u8 {
+        const url = try value.toStringSliceWithAlloc(arena);
+        for ([_][]const u8{ "stun:", "stuns:", "turn:", "turns:" }) |scheme| {
+            if (std.mem.startsWith(u8, url, scheme) and url.len > scheme.len) return url;
+        }
+        return error.SyntaxError;
+    }
+
+    fn oneOf(value: js.Value, comptime allowed: []const []const u8) ![]const u8 {
+        const text = try value.toStringSlice();
+        inline for (allowed) |item| {
+            if (std.mem.eql(u8, text, item)) return item;
+        }
+        return error.TypeError;
+    }
+
+    pub fn getConfiguration(self: *const RTCPeerConnectionJs) struct {
+        iceServers: []const IceServer,
+        iceTransportPolicy: []const u8,
+        bundlePolicy: []const u8,
+        rtcpMuxPolicy: []const u8,
+        iceCandidatePoolSize: u32,
+    } {
+        return .{
+            .iceServers = self._ice_servers,
+            .iceTransportPolicy = self._ice_transport_policy,
+            .bundlePolicy = self._bundle_policy,
+            .rtcpMuxPolicy = "require",
+            .iceCandidatePoolSize = 0,
+        };
+    }
+
+    /// The new servers apply to the next gathering; ours happens once, so only
+    /// the reported configuration changes afterwards.
+    pub fn setConfiguration(self: *RTCPeerConnectionJs, config: ?js.Value) !void {
+        if (self._signaling_state == .closed) return error.InvalidStateError;
+        try self.parseConfig(config);
+    }
+
     pub fn createOffer(self: *RTCPeerConnectionJs, options: ?js.Value, frame: *Frame) !js.Promise {
-        const local = frame.js.local orelse return error.NotHandled;
-        const opts = parseOfferOptions(options);
-        self._native.setOfferOptions(opts);
-
-        self._sdp_buf.clearRetainingCapacity();
-        const sdp = try self._native.createOffer(&self._sdp_buf);
-
-        const desc = try frame._factory.create(RTCSessionDescription{
-            ._type = "offer",
-            ._sdp = try frame.arena.dupe(u8, sdp),
-        });
-        self._local_description = desc;
-        return local.resolvePromise(desc);
+        const local = frame.js.local.?;
+        if (self._signaling_state == .closed) return local.rejectPromise(invalid_state);
+        if (options) |value| if (value.isObject()) {
+            const object = value.toObject();
+            const audio = try object.get("offerToReceiveAudio");
+            if (!audio.isUndefined()) self._offer_audio = audio.toBool();
+            const video = try object.get("offerToReceiveVideo");
+            if (!video.isUndefined()) self._offer_video = video.toBool();
+        };
+        const sdp = try self.buildSdp(.offer);
+        return local.resolvePromise(.{ .type = "offer", .sdp = sdp });
     }
 
     pub fn createAnswer(self: *RTCPeerConnectionJs, _: ?js.Value, frame: *Frame) !js.Promise {
-        const local = frame.js.local orelse return error.NotHandled;
-        self._sdp_buf.clearRetainingCapacity();
-        const sdp = try self._native.createAnswer(&self._sdp_buf);
+        const local = frame.js.local.?;
+        if (self._signaling_state != .@"have-remote-offer" and self._signaling_state != .@"have-local-pranswer") {
+            return local.rejectPromise(invalid_state);
+        }
+        const sdp = try self.buildSdp(.answer);
+        return local.resolvePromise(.{ .type = "answer", .sdp = sdp });
+    }
 
-        const desc = try frame._factory.create(RTCSessionDescription{
-            ._type = "answer",
-            ._sdp = try frame.arena.dupe(u8, sdp),
+    const invalid_state: js.PromiseResolver.RejectError = .{ .dom_exception = .{ .err = error.InvalidStateError } };
+
+    fn buildSdp(self: *RTCPeerConnectionJs, kind: enum { offer, answer }) ![]const u8 {
+        const native = self._native orelse return error.InvalidStateError;
+
+        var include_audio = self._offer_audio;
+        var include_video = self._offer_video;
+        var include_data = self._channels.items.len > 0 or self._sctp != null;
+        if (kind == .answer) {
+            // An answer carries the same media sections as the offer.
+            const offer = (self._pending_remote orelse return error.InvalidStateError)._sdp;
+            include_audio = std.mem.indexOf(u8, offer, "m=audio ") != null;
+            include_video = std.mem.indexOf(u8, offer, "m=video ") != null;
+            include_data = std.mem.indexOf(u8, offer, "m=application ") != null;
+        }
+
+        var out: std.ArrayList(u8) = .empty;
+        defer out.deinit(std.heap.page_allocator);
+        const sdp = try SdpBuilder.build(&out, .{
+            .local_ufrag = native.localUfrag(),
+            .local_pwd = native.localPwd(),
+            .fingerprint = native.fingerprint(),
+            .setup = if (kind == .offer) .actpass else self.answerSetup(),
+            .sctp_port = 5000,
+            .max_message_size = 262144,
+            .role = if (kind == .offer) .offerer else .answerer,
+            .candidates = &.{},
+            .session_id = self._session_id,
+            .session_version = self._session_version,
+            .include_audio = include_audio,
+            .include_video = include_video,
+            .include_datachannel = include_data,
         });
-        self._local_description = desc;
-        return local.resolvePromise(desc);
+        self._session_version += 1;
+
+        const owned = try self._frame.arena.dupe(u8, sdp);
+        switch (kind) {
+            .offer => self._last_offer = owned,
+            .answer => self._last_answer = owned,
+        }
+        return owned;
     }
 
-    fn implicitDescription(self: *RTCPeerConnectionJs, frame: *Frame) !*RTCSessionDescription {
-        const answer = switch (self._native.signaling_state) {
-            .have_remote_offer, .have_local_pranswer => true,
-            else => false,
+    fn answerSetup(self: *const RTCPeerConnectionJs) SdpBuilder.DtlsSetup {
+        const offer = self._pending_remote orelse return .active;
+        return if (std.mem.indexOf(u8, offer._sdp, "a=setup:active") != null) .passive else .active;
+    }
+
+    pub fn setLocalDescription(self: *RTCPeerConnectionJs, init_: ?js.Value, frame: *Frame) !js.Promise {
+        const local = frame.js.local.?;
+        const state = self._signaling_state;
+        if (state == .closed) return local.rejectPromise(invalid_state);
+
+        const init = descriptionInit(init_) catch return local.rejectPromise(.{ .type_error = "invalid RTCSessionDescription" });
+        const sdp_type: SdpType = if (init.type) |name|
+            SdpType.parse(name) orelse return local.rejectPromise(.{ .type_error = "invalid description type" })
+        else switch (state) {
+            .stable, .@"have-local-offer", .@"have-remote-pranswer" => .offer,
+            else => .answer,
         };
-        self._sdp_buf.clearRetainingCapacity();
-        const sdp = if (answer)
-            try self._native.createAnswer(&self._sdp_buf)
-        else
-            try self._native.createOffer(&self._sdp_buf);
-        return frame._factory.create(RTCSessionDescription{
-            ._type = if (answer) "answer" else "offer",
-            ._sdp = try frame.arena.dupe(u8, sdp),
-        });
-    }
 
-    pub fn setLocalDescription(self: *RTCPeerConnectionJs, desc_: ?*RTCSessionDescription, frame: *Frame) !js.Promise {
-        const desc = desc_ orelse try self.implicitDescription(frame);
-        self._local_description = desc;
-        try self._native.setLocalDescription(desc._sdp);
-        return frame.js.local.?.resolvePromise(js.Undefined{});
-    }
-
-    pub fn setRemoteDescription(self: *RTCPeerConnectionJs, desc: *RTCSessionDescription, frame: *Frame) !js.Promise {
-        self._remote_description = desc;
-        try self._native.setRemoteDescription(desc._sdp);
-        return frame.js.local.?.resolvePromise(js.Undefined{});
-    }
-
-    pub fn addIceCandidate(self: *RTCPeerConnectionJs, candidate_: ?js.Value, frame: *Frame) !js.Promise {
-        const local = frame.js.local orelse return error.NotHandled;
-        // Omitting the candidate signals end-of-candidates, like null.
-        if (candidate_) |candidate| if (!candidate.isNullOrUndefined()) {
-            const obj = candidate.toObject();
-            if (obj.get("candidate")) |cand_str| {
-                if (cand_str.isString()) |s| {
-                    const text = try s.toSliceWithAlloc(frame.arena);
-                    if (text.len > 0) try self._native.addIceCandidate(text);
-                }
-            } else |_| {}
+        const allowed = switch (sdp_type) {
+            .offer => state == .stable or state == .@"have-local-offer",
+            .answer, .pranswer => state == .@"have-remote-offer" or state == .@"have-local-pranswer",
+            .rollback => state == .@"have-local-offer" or state == .@"have-local-pranswer",
         };
+        if (!allowed) return local.rejectPromise(invalid_state);
+
+        if (sdp_type == .rollback) {
+            self._pending_local = null;
+            self._pending_remote = null;
+            try self.setSignalingState(.stable);
+            return local.resolvePromise(js.Undefined{});
+        }
+
+        var sdp = init.sdp orelse "";
+        if (sdp.len == 0) sdp = switch (sdp_type) {
+            .offer => try self.buildSdp(.offer),
+            else => try self.buildSdp(.answer),
+        };
+        const desc = try self.newDescription(sdp_type, sdp);
+
+        switch (sdp_type) {
+            .offer => {
+                self._pending_local = desc;
+                self._negotiation_needed = false;
+                try self.setSignalingState(.@"have-local-offer");
+            },
+            .pranswer => {
+                self._pending_local = desc;
+                try self.setSignalingState(.@"have-local-pranswer");
+            },
+            .answer => {
+                self._current_local = desc;
+                self._current_remote = self._pending_remote;
+                self._pending_local = null;
+                self._pending_remote = null;
+                try self.setSignalingState(.stable);
+            },
+            .rollback => unreachable,
+        }
+
+        // Without a media section there is no transport to gather for.
+        if (std.mem.indexOf(u8, desc._sdp, "\nm=") != null) {
+            try self.ensureSctp(desc._sdp);
+            if (self._native) |native| try native.startGathering();
+        }
         return local.resolvePromise(js.Undefined{});
     }
 
-    pub fn createDataChannel(self: *RTCPeerConnectionJs, label: []const u8, frame: *Frame) !*RTCDataChannelJs {
-        const native_ch = try self._native.createDataChannel(label, .{});
-        const js_ch = try wrapDataChannel(self, native_ch, frame);
-        try self._channels.put(native_ch.js_channel_id, js_ch);
-        return js_ch;
+    pub fn setRemoteDescription(self: *RTCPeerConnectionJs, init_: ?js.Value, frame: *Frame) !js.Promise {
+        const local = frame.js.local.?;
+        const state = self._signaling_state;
+        if (state == .closed) return local.rejectPromise(invalid_state);
+
+        const init = descriptionInit(init_) catch return local.rejectPromise(.{ .type_error = "invalid RTCSessionDescription" });
+        const sdp_type = SdpType.parse(init.type orelse "") orelse {
+            return local.rejectPromise(.{ .type_error = "description type is required" });
+        };
+
+        const allowed = switch (sdp_type) {
+            // An offer received over our own offer rolls ours back first.
+            .offer => state == .stable or state == .@"have-local-offer" or state == .@"have-remote-offer",
+            .answer, .pranswer => state == .@"have-local-offer" or state == .@"have-remote-pranswer",
+            .rollback => state == .@"have-remote-offer" or state == .@"have-remote-pranswer",
+        };
+        if (!allowed) return local.rejectPromise(invalid_state);
+
+        if (sdp_type == .rollback) {
+            self._pending_local = null;
+            self._pending_remote = null;
+            try self.setSignalingState(.stable);
+            return local.resolvePromise(js.Undefined{});
+        }
+
+        const sdp = init.sdp orelse "";
+        if (!std.mem.startsWith(u8, sdp, "v=0")) {
+            return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
+        }
+        const has_media = std.mem.indexOf(u8, sdp, "\nm=") != null;
+        if (has_media) {
+            _ = SdpParser.parse(sdp) catch return local.rejectPromise(.{ .dom_exception = .{ .err = error.InvalidAccessError } });
+        }
+        const desc = try self.newDescription(sdp_type, sdp);
+
+        if (sdp_type == .offer and state == .@"have-local-offer") {
+            self._pending_local = null;
+            try self.setSignalingState(.stable);
+        }
+
+        if (has_media) {
+            if (self._native) |native| try native.setRemoteDescription(desc._sdp, sdp_type == .offer);
+            try self.ensureSctp(desc._sdp);
+            if (self._sctp) |sctp| {
+                const ice = sctp._dtls._ice;
+                ice._controlled = sdp_type == .offer;
+            }
+        }
+
+        switch (sdp_type) {
+            .offer => {
+                self._pending_remote = desc;
+                try self.setSignalingState(.@"have-remote-offer");
+            },
+            .pranswer => {
+                self._pending_remote = desc;
+                try self.setSignalingState(.@"have-remote-pranswer");
+            },
+            .answer => {
+                self._current_remote = desc;
+                self._current_local = self._pending_local;
+                self._pending_local = null;
+                self._pending_remote = null;
+                try self.setSignalingState(.stable);
+            },
+            .rollback => unreachable,
+        }
+        return local.resolvePromise(js.Undefined{});
     }
 
+    /// Accepts an RTCSessionDescription or a plain `{type, sdp}` object.
+    fn descriptionInit(value_: ?js.Value) !DescriptionInit {
+        const value = value_ orelse return .{};
+        if (value.isNullOrUndefined()) return .{};
+        if (!value.isObject()) return error.TypeError;
+        const object = value.toObject();
+        const type_value = try object.get("type");
+        const sdp_value = try object.get("sdp");
+        const arena = value.local.call_arena;
+        return .{
+            .type = if (type_value.isUndefined()) null else try type_value.toStringSliceWithAlloc(arena),
+            .sdp = if (sdp_value.isUndefined()) null else try sdp_value.toStringSliceWithAlloc(arena),
+        };
+    }
+
+    fn newDescription(self: *RTCPeerConnectionJs, sdp_type: SdpType, sdp: []const u8) !*RTCSessionDescription {
+        return self._frame._factory.create(RTCSessionDescription{
+            ._type = sdp_type,
+            ._sdp = try self._frame.arena.dupe(u8, sdp),
+        });
+    }
+
+    fn ensureSctp(self: *RTCPeerConnectionJs, sdp: []const u8) !void {
+        if (self._sctp != null or std.mem.indexOf(u8, sdp, "m=application ") == null) return;
+        const factory = self._frame._factory;
+        const ice = try factory.eventTarget(RTCIceTransport{
+            ._proto = undefined,
+            ._gathering_state = self._ice_gathering_state,
+        });
+        const dtls = try factory.eventTarget(RTCDtlsTransport{ ._proto = undefined, ._ice = ice });
+        self._sctp = try factory.eventTarget(RTCSctpTransport{ ._proto = undefined, ._dtls = dtls });
+    }
+
+    pub fn addIceCandidate(self: *RTCPeerConnectionJs, candidate_: ?js.Value, frame: *Frame) !js.Promise {
+        const local = frame.js.local.?;
+        if (self._signaling_state == .closed) return local.rejectPromise(invalid_state);
+        // No candidate, or an empty one, signals end-of-candidates.
+        const value = candidate_ orelse return local.resolvePromise(js.Undefined{});
+        if (value.isNullOrUndefined()) return local.resolvePromise(js.Undefined{});
+        if (!value.isObject()) return local.rejectPromise(.{ .type_error = "invalid RTCIceCandidate" });
+
+        const object = value.toObject();
+        const text_value = try object.get("candidate");
+        const text = if (text_value.isUndefined()) "" else try text_value.toStringSliceWithAlloc(frame.call_arena);
+        if (text.len == 0) return local.resolvePromise(js.Undefined{});
+
+        const mid = try object.get("sdpMid");
+        const index = try object.get("sdpMLineIndex");
+        if (mid.isNullOrUndefined() and index.isNullOrUndefined()) {
+            return local.rejectPromise(.{ .type_error = "sdpMid and sdpMLineIndex are both null" });
+        }
+        if (self._pending_remote == null and self._current_remote == null) {
+            return local.rejectPromise(invalid_state);
+        }
+        if (!std.mem.startsWith(u8, text, "candidate:") and !std.mem.startsWith(u8, text, "a=candidate:")) {
+            return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
+        }
+        if (self._native) |native| try native.addIceCandidate(text);
+        return local.resolvePromise(js.Undefined{});
+    }
+
+    pub fn restartIce(_: *RTCPeerConnectionJs) void {
+        // ICE restart needs new credentials and a new gathering round, which
+        // the transport does not support yet.
+    }
+
+    pub fn createDataChannel(self: *RTCPeerConnectionJs, label: []const u8, options_: ?DataChannelInit) !*RTCDataChannelJs {
+        const native = self._native orelse return error.InvalidStateError;
+        if (self._signaling_state == .closed) return error.InvalidStateError;
+        const options = options_ orelse DataChannelInit{};
+        if (label.len > 65535 or options.protocol.len > 65535) return error.TypeError;
+        if (options.maxPacketLifeTime != null and options.maxRetransmits != null) return error.TypeError;
+        if (options.negotiated) {
+            const id = options.id orelse return error.TypeError;
+            if (id == 65535) return error.TypeError;
+            for (self._channels.items) |channel| {
+                if (channel._stream_id == id and channel._ready_state != .closed) return error.OperationError;
+            }
+        }
+
+        const first = self._channels.items.len == 0;
+        const channel = try self.newChannel(self._next_channel_id, label, options.protocol);
+        self._next_channel_id += 1;
+        channel._ordered = options.ordered;
+        channel._max_retransmits = options.maxRetransmits;
+        channel._max_packet_life_time = options.maxPacketLifeTime;
+        channel._negotiated = options.negotiated;
+        channel._stream_id = if (options.negotiated) options.id else null;
+
+        try native.createChannel(.{
+            .id = channel._channel_id,
+            .label = @constCast(channel._label),
+            .protocol = @constCast(channel._protocol),
+            .ordered = options.ordered,
+            .max_retransmits = options.maxRetransmits,
+            .max_packet_life_time = options.maxPacketLifeTime,
+            .negotiated_stream_id = channel._stream_id,
+        });
+        try self._channels.append(self._frame.arena, channel);
+        if (first and self._sctp == null) self._negotiation_needed = true;
+        return channel;
+    }
+
+    fn newChannel(self: *RTCPeerConnectionJs, id: u32, label: []const u8, protocol: []const u8) !*RTCDataChannelJs {
+        const arena = self._frame.arena;
+        return self._frame._factory.eventTarget(RTCDataChannelJs{
+            ._proto = undefined,
+            ._frame = self._frame,
+            ._transport = self._native.?,
+            ._channel_id = id,
+            ._label = try arena.dupe(u8, label),
+            ._protocol = try arena.dupe(u8, protocol),
+        });
+    }
+
+    fn findChannel(self: *const RTCPeerConnectionJs, id: u32) ?*RTCDataChannelJs {
+        for (self._channels.items) |channel| {
+            if (channel._channel_id == id) return channel;
+        }
+        return null;
+    }
+
+    pub fn getSenders(_: *const RTCPeerConnectionJs) []const u32 {
+        return &.{};
+    }
+    pub fn getReceivers(_: *const RTCPeerConnectionJs) []const u32 {
+        return &.{};
+    }
+    pub fn getTransceivers(_: *const RTCPeerConnectionJs) []const u32 {
+        return &.{};
+    }
+
+    /// Statistics Koko actually has: the connection and its data channels.
+    pub fn getStats(self: *RTCPeerConnectionJs, _: ?js.Value, frame: *Frame) !js.Promise {
+        const local = frame.js.local.?;
+        const arena = frame.arena;
+        const timestamp: f64 = @floatFromInt(@import("../../../../support/datetime.zig").milliTimestamp(.clock));
+
+        var ids: std.ArrayList([]const u8) = .empty;
+        var values: std.ArrayList(js.Value.Global) = .empty;
+
+        var opened: u32 = 0;
+        var closed: u32 = 0;
+        for (self._channels.items) |channel| {
+            if (channel._stream_id != null and channel._ready_state != .connecting) opened += 1;
+            if (channel._ready_state == .closed) closed += 1;
+            const id = try std.fmt.allocPrint(arena, "D{d}", .{channel._channel_id});
+            const value = try local.zigValueToJs(.{
+                .id = id,
+                .type = "data-channel",
+                .timestamp = timestamp,
+                .label = channel._label,
+                .protocol = channel._protocol,
+                .dataChannelIdentifier = channel._stream_id,
+                .state = channel.getReadyState(),
+            }, .{});
+            try ids.append(arena, id);
+            try values.append(arena, try value.persist());
+        }
+        const connection = try local.zigValueToJs(.{
+            .id = "P",
+            .type = "peer-connection",
+            .timestamp = timestamp,
+            .dataChannelsOpened = opened,
+            .dataChannelsClosed = closed,
+        }, .{});
+        try ids.append(arena, "P");
+        try values.append(arena, try connection.persist());
+
+        const report = try frame._factory.create(media.RTCStatsReport{ ._ids = ids.items, ._values = values.items });
+        return local.resolvePromise(report);
+    }
+
+    /// Closes the connection. The object stays usable for reading state.
     pub fn close(self: *RTCPeerConnectionJs) void {
-        self.teardown();
-    }
-
-    pub fn destroy(self: *RTCPeerConnectionJs) void {
-        self.teardown();
-    }
-
-    fn teardown(self: *RTCPeerConnectionJs) void {
-        if (self._destroyed) return;
-        self._destroyed = true;
-        self._native.destroy();
-        self._frame.unregisterRtcPeerConnection(self);
+        if (self._signaling_state == .closed) return;
+        self._signaling_state = .closed;
+        self._ice_connection_state = "closed";
+        self._connection_state = .closed;
+        for (self._channels.items) |channel| channel.abandon();
+        if (self._sctp) |sctp| {
+            sctp._state = "closed";
+            sctp._dtls._state = "closed";
+            sctp._dtls._ice._state = "closed";
+        }
+        if (self._native) |native| native.shutdown();
         self._frame._session.browser.http_client.untrackRtcPeerConnection();
     }
 
+    /// Frame teardown only.
+    pub fn destroy(self: *RTCPeerConnectionJs) void {
+        self.close();
+        const native = self._native orelse return;
+        self._native = null;
+        native.destroy();
+    }
+
     pub fn drainEvents(self: *RTCPeerConnectionJs) void {
-        if (self._destroyed) return;
-        self._native.drainEvents();
+        const native = self._native orelse return;
+        if (self._signaling_state == .closed) return;
+
+        if (self._negotiation_needed and self._signaling_state == .stable) {
+            self._negotiation_needed = false;
+            self.fire("negotiationneeded", self._on_negotiation_needed) catch {};
+        }
+
+        var node = native.takeEvents();
+        while (node) |current| {
+            node = current.next;
+            defer current.destroy(Transport.allocator);
+            // A handler may have closed the connection.
+            if (self._signaling_state == .closed) continue;
+            self.handleEvent(current.event) catch |err| {
+                @import("../../../../support/log.zig").warn(.webrtc, "event dispatch failed", .{ .err = err });
+            };
+        }
     }
 
-    pub fn getLocalDescription(self: *const RTCPeerConnectionJs) ?*RTCSessionDescription {
-        return self._local_description;
+    fn handleEvent(self: *RTCPeerConnectionJs, event: Transport.Event) !void {
+        const page = self._frame._page;
+        switch (event) {
+            .ice_candidate => |candidate| {
+                if (std.mem.eql(u8, self._ice_gathering_state, "new")) try self.setGatheringState("gathering");
+                try self.onLocalCandidate(candidate);
+            },
+            .ice_gathering_complete => {
+                if (std.mem.eql(u8, self._ice_gathering_state, "new")) try self.setGatheringState("gathering");
+                try self.setGatheringState("complete");
+                const end = try RTCPeerConnectionIceEvent.initTrusted(comptime .wrap("icecandidate"), .{ .candidate = null }, page);
+                try self._frame._event_manager.dispatchDirect(self._proto, end.asEvent(), self._on_ice_candidate, .{ .context = "RTCPeerConnection icecandidate end" });
+            },
+            .ice_connection_state => |state| {
+                const name = @tagName(state);
+                if (std.mem.eql(u8, self._ice_connection_state, name)) return;
+                // Spec order: checking always precedes a connected state.
+                if (state == .connected and std.mem.eql(u8, self._ice_connection_state, "new")) {
+                    try self.setIceConnectionState("checking");
+                }
+                try self.setIceConnectionState(name);
+                try self.updateConnectionState();
+            },
+            .dtls_state => |state| {
+                self._dtls_connected = state == .connected;
+                self._dtls_failed = state == .failed;
+                if (self._sctp) |sctp| {
+                    sctp._dtls._state = @tagName(state);
+                    try transports.fire(sctp._dtls._proto, self._frame, "statechange", sctp._dtls._on_state_change);
+                }
+                try self.updateConnectionState();
+            },
+            .sctp_state => |state| if (self._sctp) |sctp| {
+                if (std.mem.eql(u8, sctp._state, @tagName(state))) return;
+                sctp._state = @tagName(state);
+                try transports.fire(sctp._proto, self._frame, "statechange", sctp._on_state_change);
+            },
+            .channel_open => |open| if (self.findChannel(open.id)) |channel| {
+                try channel.onOpen(open.stream_id);
+            },
+            .channel_remote => |remote| {
+                const channel = try self.newChannel(remote.id, remote.label, remote.protocol);
+                channel._ordered = remote.ordered;
+                channel._max_retransmits = remote.max_retransmits;
+                channel._max_packet_life_time = remote.max_packet_life_time;
+                channel._stream_id = remote.stream_id;
+                channel._ready_state = .open;
+                try self._channels.append(self._frame.arena, channel);
+                try self.dispatchDataChannel(channel);
+                // The handler had its chance to add listeners.
+                try transports.fire(channel._proto, self._frame, "open", channel._on_open);
+            },
+            .channel_data => |data| if (self.findChannel(data.id)) |channel| {
+                try channel.onData(data.binary, data.data);
+            },
+            .channel_sent => |sent| if (self.findChannel(sent.id)) |channel| {
+                try channel.onSent(sent.len);
+            },
+            .channel_closed => |id| if (self.findChannel(id)) |channel| {
+                try channel.onClosed();
+            },
+        }
     }
 
+    fn dispatchDataChannel(self: *RTCPeerConnectionJs, channel: *RTCDataChannelJs) !void {
+        const local = self._frame.js.local orelse {
+            var scope: js.Local.Scope = undefined;
+            self._frame.js.localScope(&scope);
+            defer scope.deinit();
+            return self.dispatchDataChannelIn(&scope.local, channel);
+        };
+        return self.dispatchDataChannelIn(local, channel);
+    }
+
+    fn dispatchDataChannelIn(self: *RTCPeerConnectionJs, local: *const js.Local, channel: *RTCDataChannelJs) !void {
+        const value = try (try local.zigValueToJs(channel, .{})).temp();
+        const event = try RTCDataChannelEvent.init("datachannel", .{ .channel = value }, self._frame._page);
+        event.asEvent()._is_trusted = true;
+        try self._frame._event_manager.dispatchDirect(self._proto, event.asEvent(), self._on_data_channel, .{ .context = "RTCPeerConnection datachannel" });
+    }
+
+    fn onLocalCandidate(self: *RTCPeerConnectionJs, candidate: anytype) !void {
+        const arena = self._frame.arena;
+        const has_related = candidate.related_address_len > 0;
+        const address = candidate.address[0..candidate.address_len];
+
+        var buf: [512]u8 = undefined;
+        const line = try SdpBuilder.formatCandidateLine(&buf, .{
+            .foundation = candidate.foundation[0..candidate.foundation_len],
+            .component = candidate.component,
+            .transport = @tagName(candidate.protocol),
+            .priority = candidate.priority,
+            .address = address,
+            .port = candidate.port,
+            .typ = @tagName(candidate.typ),
+            .related_address = if (has_related) candidate.related_address[0..candidate.related_address_len] else null,
+            .related_port = if (has_related) candidate.related_port else null,
+        });
+        try self._local_candidates.appendSlice(arena, line);
+        if (self._local_address.len == 0) self._local_address = try arena.dupe(u8, address);
+
+        const value = try RTCIceCandidate.create(.{
+            .candidate = std.mem.trim(u8, line["a=".len..], "\r\n"),
+            .sdpMid = "0",
+            .sdpMLineIndex = 0,
+            .usernameFragment = if (self._native) |native| native.localUfrag() else null,
+        }, self._frame);
+        const event = try RTCPeerConnectionIceEvent.initTrusted(comptime .wrap("icecandidate"), .{ .candidate = value }, self._frame._page);
+        try self._frame._event_manager.dispatchDirect(self._proto, event.asEvent(), self._on_ice_candidate, .{ .context = "RTCPeerConnection icecandidate" });
+    }
+
+    /// The description with the candidates gathered so far.
+    fn withCandidates(self: *RTCPeerConnectionJs, desc: *RTCSessionDescription) !*RTCSessionDescription {
+        if (self._local_candidates.items.len == 0) return desc;
+        const marker = "c=IN IP4 0.0.0.0\r\n";
+        const at = std.mem.indexOf(u8, desc._sdp, marker) orelse return desc;
+        const arena = self._frame.call_arena;
+        const connection = if (std.mem.indexOfScalar(u8, self._local_address, ':') == null)
+            try std.fmt.allocPrint(arena, "c=IN IP4 {s}\r\n", .{self._local_address})
+        else
+            try std.fmt.allocPrint(arena, "c=IN IP6 {s}\r\n", .{self._local_address});
+        const sdp = try std.mem.concat(arena, u8, &.{
+            desc._sdp[0..at],
+            connection,
+            self._local_candidates.items,
+            desc._sdp[at + marker.len ..],
+        });
+        return self.newDescription(desc._type, sdp);
+    }
+
+    fn updateConnectionState(self: *RTCPeerConnectionJs) !void {
+        const ice = self._ice_connection_state;
+        const ice_up = std.mem.eql(u8, ice, "connected") or std.mem.eql(u8, ice, "completed");
+        const next: ConnectionState = if (self._dtls_failed or std.mem.eql(u8, ice, "failed"))
+            .failed
+        else if (std.mem.eql(u8, ice, "disconnected"))
+            .disconnected
+        else if (ice_up and self._dtls_connected)
+            .connected
+        else if (ice_up or std.mem.eql(u8, ice, "checking"))
+            .connecting
+        else
+            .new;
+        if (next == self._connection_state) return;
+        self._connection_state = next;
+        try self.fire("connectionstatechange", self._on_connection_state_change);
+    }
+
+    fn setSignalingState(self: *RTCPeerConnectionJs, state: SignalingState) !void {
+        if (self._signaling_state == state) return;
+        self._signaling_state = state;
+        try self.fire("signalingstatechange", self._on_signaling_state_change);
+    }
+
+    fn setIceConnectionState(self: *RTCPeerConnectionJs, state: []const u8) !void {
+        self._ice_connection_state = state;
+        if (self._sctp) |sctp| {
+            const ice = sctp._dtls._ice;
+            ice._state = state;
+            try transports.fire(ice._proto, self._frame, "statechange", ice._on_state_change);
+        }
+        try self.fire("iceconnectionstatechange", self._on_ice_connection_state_change);
+    }
+
+    fn setGatheringState(self: *RTCPeerConnectionJs, state: []const u8) !void {
+        if (std.mem.eql(u8, self._ice_gathering_state, state)) return;
+        self._ice_gathering_state = state;
+        if (self._sctp) |sctp| {
+            const ice = sctp._dtls._ice;
+            ice._gathering_state = state;
+            try transports.fire(ice._proto, self._frame, "gatheringstatechange", ice._on_gathering_state_change);
+        }
+        try self.fire("icegatheringstatechange", self._on_ice_gathering_state_change);
+    }
+
+    fn fire(self: *RTCPeerConnectionJs, name: []const u8, handler: ?js.Function.Global) !void {
+        try transports.fire(self._proto, self._frame, name, handler);
+    }
+
+    pub fn getLocalDescription(self: *RTCPeerConnectionJs) !?*RTCSessionDescription {
+        return self.optionalWithCandidates(self._pending_local orelse self._current_local);
+    }
+    pub fn getCurrentLocalDescription(self: *RTCPeerConnectionJs) !?*RTCSessionDescription {
+        return self.optionalWithCandidates(self._current_local);
+    }
+    pub fn getPendingLocalDescription(self: *RTCPeerConnectionJs) !?*RTCSessionDescription {
+        return self.optionalWithCandidates(self._pending_local);
+    }
+    fn optionalWithCandidates(self: *RTCPeerConnectionJs, desc: ?*RTCSessionDescription) !?*RTCSessionDescription {
+        return try self.withCandidates(desc orelse return null);
+    }
     pub fn getRemoteDescription(self: *const RTCPeerConnectionJs) ?*RTCSessionDescription {
-        return self._remote_description;
+        return self._pending_remote orelse self._current_remote;
     }
-
+    pub fn getCurrentRemoteDescription(self: *const RTCPeerConnectionJs) ?*RTCSessionDescription {
+        return self._current_remote;
+    }
+    pub fn getPendingRemoteDescription(self: *const RTCPeerConnectionJs) ?*RTCSessionDescription {
+        return self._pending_remote;
+    }
     pub fn getSignalingState(self: *const RTCPeerConnectionJs) []const u8 {
-        return signalingStateStr(self._native.signaling_state);
+        return @tagName(self._signaling_state);
     }
-
-    pub fn getIceConnectionState(self: *const RTCPeerConnectionJs) []const u8 {
-        return iceConnectionStateStr(self._native.ice_connection_state);
-    }
-
-    pub fn getConnectionState(self: *const RTCPeerConnectionJs) []const u8 {
-        return connectionStateStr(self._native.connection_state);
-    }
-
     pub fn getIceGatheringState(self: *const RTCPeerConnectionJs) []const u8 {
-        return iceGatheringStateStr(self._native.ice_gathering_state);
+        return self._ice_gathering_state;
+    }
+    pub fn getIceConnectionState(self: *const RTCPeerConnectionJs) []const u8 {
+        return self._ice_connection_state;
+    }
+    pub fn getConnectionState(self: *const RTCPeerConnectionJs) []const u8 {
+        return @tagName(self._connection_state);
+    }
+    pub fn getCanTrickleIceCandidates(self: *const RTCPeerConnectionJs) ?bool {
+        const desc = self.getRemoteDescription() orelse return null;
+        return std.mem.indexOf(u8, desc._sdp, "trickle") != null;
+    }
+    pub fn getSctp(self: *const RTCPeerConnectionJs) ?*RTCSctpTransport {
+        return self._sctp;
     }
 
+    pub fn getOnNegotiationNeeded(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_negotiation_needed;
+    }
+    pub fn setOnNegotiationNeeded(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_negotiation_needed = cb;
+    }
+    pub fn getOnIceCandidate(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_ice_candidate;
+    }
     pub fn setOnIceCandidate(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
         self._on_ice_candidate = cb;
     }
-
-    pub fn getOnIceCandidate(self: *RTCPeerConnectionJs) ?js.Function.Global {
-        return self._on_ice_candidate;
+    pub fn getOnIceCandidateError(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_ice_candidate_error;
     }
-
+    pub fn setOnIceCandidateError(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_ice_candidate_error = cb;
+    }
+    pub fn getOnSignalingStateChange(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_signaling_state_change;
+    }
+    pub fn setOnSignalingStateChange(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_signaling_state_change = cb;
+    }
+    pub fn getOnIceConnectionStateChange(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_ice_connection_state_change;
+    }
+    pub fn setOnIceConnectionStateChange(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_ice_connection_state_change = cb;
+    }
+    pub fn getOnIceGatheringStateChange(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_ice_gathering_state_change;
+    }
     pub fn setOnIceGatheringStateChange(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
         self._on_ice_gathering_state_change = cb;
     }
-
-    pub fn getOnIceGatheringStateChange(self: *RTCPeerConnectionJs) ?js.Function.Global {
-        return self._on_ice_gathering_state_change;
+    pub fn getOnConnectionStateChange(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_connection_state_change;
     }
-
-    fn wrapDataChannel(pc: *RTCPeerConnectionJs, native_ch: *RTCDataChannelNative, frame: *Frame) !*RTCDataChannelJs {
-        const js_ch = try frame._factory.eventTarget(RTCDataChannelJs{
-            ._proto = undefined,
-            ._frame = frame,
-            ._native = native_ch,
-        });
-        _ = native_ch.ref();
-        native_ch.handlers = .{
-            .ctx = js_ch,
-            .on_open = onDataChannelOpen,
-            .on_message = onDataChannelMessage,
-            .on_close = onDataChannelClose,
-        };
-        _ = pc;
-        return js_ch;
+    pub fn setOnConnectionStateChange(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_connection_state_change = cb;
     }
-
-    fn dispatchIceCandidate(self: *RTCPeerConnectionJs, candidate_line: []const u8, sdp_mid: []const u8) !void {
-        const frame = self._frame;
-        const cand = try makeIceCandidate(frame, candidate_line, sdp_mid);
-        const event = try RTCPeerConnectionIceEvent.initTrusted(comptime .wrap("icecandidate"), .{
-            .candidate = cand,
-        }, frame);
-        const target = self._proto;
-        try frame._event_manager.dispatchDirect(target, event.asEvent(), self._on_ice_candidate, .{ .context = "RTCPeerConnection icecandidate" });
-        patchLocalSdpWithCandidate(self, candidate_line, cand.getAddress()) catch {};
+    pub fn getOnDataChannel(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_data_channel;
     }
-
-    fn patchLocalSdpWithCandidate(self: *RTCPeerConnectionJs, candidate_line: []const u8, address: []const u8) !void {
-        const desc = self._local_description orelse return;
-        if (address.len == 0) return;
-
-        const old = desc._sdp;
-        var out: std.ArrayList(u8) = .empty;
-        errdefer out.deinit(self._frame.arena);
-
-        const conn_marker = "c=IN IP4 0.0.0.0";
-        const replacement = try std.fmt.allocPrint(self._frame.arena, "c=IN IP4 {s}", .{address});
-        var cursor: usize = 0;
-        while (cursor < old.len) {
-            const tail = old[cursor..];
-            if (std.mem.indexOf(u8, tail, conn_marker)) |rel| {
-                const pos = cursor + rel;
-                try out.appendSlice(self._frame.arena, old[cursor..pos]);
-                try out.appendSlice(self._frame.arena, replacement);
-                cursor = pos + conn_marker.len;
-            } else {
-                try out.appendSlice(self._frame.arena, tail);
-                break;
-            }
-        }
-        if (out.items.len == 0) try out.appendSlice(self._frame.arena, old);
-
-        var line = std.mem.trim(u8, candidate_line, " \t\r\n");
-        if (std.mem.startsWith(u8, line, "a=")) line = line[2..];
-        line = std.mem.trim(u8, line, " \t\r\n");
-        const cand_attr = if (std.mem.startsWith(u8, line, "candidate:"))
-            try std.fmt.allocPrint(self._frame.arena, "\r\na={s}", .{line})
-        else
-            try std.fmt.allocPrint(self._frame.arena, "\r\na=candidate:{s}", .{line});
-        try out.appendSlice(self._frame.arena, cand_attr);
-
-        desc._sdp = try out.toOwnedSlice(self._frame.arena);
+    pub fn setOnDataChannel(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_data_channel = cb;
     }
-
-    fn dispatchGatheringComplete(self: *RTCPeerConnectionJs) !void {
-        const frame = self._frame;
-        const event = try RTCPeerConnectionIceEvent.initTrusted(comptime .wrap("icecandidate"), .{
-            .candidate = null,
-        }, frame);
-        try frame._event_manager.dispatchDirect(self._proto, event.asEvent(), self._on_ice_candidate, .{ .context = "RTCPeerConnection icecandidate end" });
-        const state_event = try Event.initTrusted(String.wrap("icegatheringstatechange"), .{}, frame._page);
-        try frame._event_manager.dispatchDirect(self._proto, state_event, self._on_ice_gathering_state_change, .{ .context = "rtc gather" });
+    pub fn getOnTrack(self: *const RTCPeerConnectionJs) ?js.Function.Global {
+        return self._on_track;
     }
-
-    fn dispatchStateEvent(self: *RTCPeerConnectionJs, name: []const u8, handler: ?js.Function.Global) !void {
-        const event = try Event.initTrusted(String.wrap(name), .{}, self._frame._page);
-        try self._frame._event_manager.dispatchDirect(self._proto, event, handler, .{ .context = "rtc state" });
+    pub fn setOnTrack(self: *RTCPeerConnectionJs, cb: ?js.Function.Global) void {
+        self._on_track = cb;
     }
 
     pub const JsApi = struct {
@@ -494,233 +945,47 @@ pub const RTCPeerConnectionJs = struct {
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
         };
-        pub const constructor = bridge.constructor(RTCPeerConnectionJs.constructor, .{});
+        pub const constructor = bridge.constructor(RTCPeerConnectionJs.constructor, .{ .dom_exception = true });
         pub const createOffer = bridge.function(RTCPeerConnectionJs.createOffer, .{});
         pub const createAnswer = bridge.function(RTCPeerConnectionJs.createAnswer, .{});
         pub const setLocalDescription = bridge.function(RTCPeerConnectionJs.setLocalDescription, .{});
         pub const setRemoteDescription = bridge.function(RTCPeerConnectionJs.setRemoteDescription, .{});
         pub const addIceCandidate = bridge.function(RTCPeerConnectionJs.addIceCandidate, .{});
-        pub const createDataChannel = bridge.function(RTCPeerConnectionJs.createDataChannel, .{});
+        pub const restartIce = bridge.function(RTCPeerConnectionJs.restartIce, .{});
+        pub const getConfiguration = bridge.function(RTCPeerConnectionJs.getConfiguration, .{});
+        pub const setConfiguration = bridge.function(RTCPeerConnectionJs.setConfiguration, .{ .dom_exception = true });
+        pub const createDataChannel = bridge.function(RTCPeerConnectionJs.createDataChannel, .{ .dom_exception = true });
+        pub const getSenders = bridge.function(RTCPeerConnectionJs.getSenders, .{});
+        pub const getReceivers = bridge.function(RTCPeerConnectionJs.getReceivers, .{});
+        pub const getTransceivers = bridge.function(RTCPeerConnectionJs.getTransceivers, .{});
+        pub const getStats = bridge.function(RTCPeerConnectionJs.getStats, .{});
         pub const close = bridge.function(RTCPeerConnectionJs.close, .{});
-        pub const localDescription = bridge.accessor(RTCPeerConnectionJs.getLocalDescription, null, .{ .null_as_undefined = true });
-        pub const remoteDescription = bridge.accessor(RTCPeerConnectionJs.getRemoteDescription, null, .{ .null_as_undefined = true });
+        pub const localDescription = bridge.accessor(RTCPeerConnectionJs.getLocalDescription, null, .{});
+        pub const currentLocalDescription = bridge.accessor(RTCPeerConnectionJs.getCurrentLocalDescription, null, .{});
+        pub const pendingLocalDescription = bridge.accessor(RTCPeerConnectionJs.getPendingLocalDescription, null, .{});
+        pub const remoteDescription = bridge.accessor(RTCPeerConnectionJs.getRemoteDescription, null, .{});
+        pub const currentRemoteDescription = bridge.accessor(RTCPeerConnectionJs.getCurrentRemoteDescription, null, .{});
+        pub const pendingRemoteDescription = bridge.accessor(RTCPeerConnectionJs.getPendingRemoteDescription, null, .{});
         pub const signalingState = bridge.accessor(RTCPeerConnectionJs.getSignalingState, null, .{});
+        pub const iceGatheringState = bridge.accessor(RTCPeerConnectionJs.getIceGatheringState, null, .{});
         pub const iceConnectionState = bridge.accessor(RTCPeerConnectionJs.getIceConnectionState, null, .{});
         pub const connectionState = bridge.accessor(RTCPeerConnectionJs.getConnectionState, null, .{});
-        pub const iceGatheringState = bridge.accessor(RTCPeerConnectionJs.getIceGatheringState, null, .{});
+        pub const canTrickleIceCandidates = bridge.accessor(RTCPeerConnectionJs.getCanTrickleIceCandidates, null, .{});
+        pub const sctp = bridge.accessor(RTCPeerConnectionJs.getSctp, null, .{});
+        pub const onnegotiationneeded = bridge.accessor(RTCPeerConnectionJs.getOnNegotiationNeeded, RTCPeerConnectionJs.setOnNegotiationNeeded, .{});
         pub const onicecandidate = bridge.accessor(RTCPeerConnectionJs.getOnIceCandidate, RTCPeerConnectionJs.setOnIceCandidate, .{});
+        pub const onicecandidateerror = bridge.accessor(RTCPeerConnectionJs.getOnIceCandidateError, RTCPeerConnectionJs.setOnIceCandidateError, .{});
+        pub const onsignalingstatechange = bridge.accessor(RTCPeerConnectionJs.getOnSignalingStateChange, RTCPeerConnectionJs.setOnSignalingStateChange, .{});
+        pub const oniceconnectionstatechange = bridge.accessor(RTCPeerConnectionJs.getOnIceConnectionStateChange, RTCPeerConnectionJs.setOnIceConnectionStateChange, .{});
         pub const onicegatheringstatechange = bridge.accessor(RTCPeerConnectionJs.getOnIceGatheringStateChange, RTCPeerConnectionJs.setOnIceGatheringStateChange, .{});
+        pub const onconnectionstatechange = bridge.accessor(RTCPeerConnectionJs.getOnConnectionStateChange, RTCPeerConnectionJs.setOnConnectionStateChange, .{});
+        pub const ondatachannel = bridge.accessor(RTCPeerConnectionJs.getOnDataChannel, RTCPeerConnectionJs.setOnDataChannel, .{});
+        pub const ontrack = bridge.accessor(RTCPeerConnectionJs.getOnTrack, RTCPeerConnectionJs.setOnTrack, .{});
     };
 };
 
-fn onNativeIceCandidate(ctx: ?*anyopaque, candidate_line: []const u8, sdp_mid: []const u8) void {
-    const self: *RTCPeerConnectionJs = @ptrCast(@alignCast(ctx.?));
-    self.dispatchIceCandidate(candidate_line, sdp_mid) catch {};
-}
+const testing = @import("../../../../testing/testing.zig");
 
-fn onNativeIceGatheringComplete(ctx: ?*anyopaque) void {
-    const self: *RTCPeerConnectionJs = @ptrCast(@alignCast(ctx.?));
-    self.dispatchGatheringComplete() catch {};
-}
-
-fn onNativeIceConnectionStateChange(ctx: ?*anyopaque, state: RTCPeerConnectionNative.IceConnectionState) void {
-    const self: *RTCPeerConnectionJs = @ptrCast(@alignCast(ctx.?));
-    _ = state;
-    self.dispatchStateEvent("iceconnectionstatechange", self._on_ice_connection_state_change) catch {};
-}
-
-fn onNativeConnectionStateChange(ctx: ?*anyopaque, state: RTCPeerConnectionNative.PeerConnectionState) void {
-    const self: *RTCPeerConnectionJs = @ptrCast(@alignCast(ctx.?));
-    _ = state;
-    self.dispatchStateEvent("connectionstatechange", self._on_connection_state_change) catch {};
-}
-
-fn onNativeSignalingStateChange(ctx: ?*anyopaque, state: RTCPeerConnectionNative.SignalingState) void {
-    const self: *RTCPeerConnectionJs = @ptrCast(@alignCast(ctx.?));
-    _ = state;
-    self.dispatchStateEvent("signalingstatechange", self._on_signaling_state_change) catch {};
-}
-
-fn onNativeDataChannel(ctx: ?*anyopaque, channel: *RTCDataChannelNative) void {
-    const self: *RTCPeerConnectionJs = @ptrCast(@alignCast(ctx.?));
-    const js_ch = self.wrapDataChannel(channel, self._frame) catch return;
-    const event = Event.initTrusted(comptime .wrap("datachannel"), .{}, self._frame._page) catch return;
-    // datachannel event would need RTCDataChannelEvent - skip for now, CreepJS doesn't use it
-    _ = js_ch;
-    _ = event;
-}
-
-fn onDataChannelOpen(ctx: ?*anyopaque) void {
-    const js_ch: *RTCDataChannelJs = @ptrCast(@alignCast(ctx.?));
-    const event = Event.initTrusted(comptime .wrap("open"), .{}, js_ch._frame._page) catch return;
-    js_ch._frame._event_manager.dispatch(js_ch._proto, event) catch {};
-}
-
-fn onDataChannelMessage(ctx: ?*anyopaque, data: []const u8, is_binary: bool) void {
-    const js_ch: *RTCDataChannelJs = @ptrCast(@alignCast(ctx.?));
-    const msg_data: MessageEvent.Data = if (is_binary)
-        .{ .arraybuffer = .{ .values = data } }
-    else
-        .{ .string = data };
-    const event = MessageEvent.initTrusted(comptime .wrap("message"), .{ .data = msg_data }, js_ch._frame._page) catch return;
-    js_ch._frame._event_manager.dispatch(js_ch._proto, event.asEvent()) catch {};
-}
-
-fn onDataChannelClose(ctx: ?*anyopaque) void {
-    const js_ch: *RTCDataChannelJs = @ptrCast(@alignCast(ctx.?));
-    const event = Event.initTrusted(comptime .wrap("close"), .{}, js_ch._frame._page) catch return;
-    js_ch._frame._event_manager.dispatch(js_ch._proto, event) catch {};
-}
-
-fn makeIceCandidate(frame: *Frame, candidate_line: []const u8, sdp_mid: []const u8) !*RTCIceCandidate {
-    var foundation: []const u8 = "";
-    var typ: []const u8 = "";
-    var address: []const u8 = "";
-    var port: u16 = 0;
-    var protocol: []const u8 = "udp";
-
-    var line = std.mem.trim(u8, candidate_line, " \t\r\n");
-    if (std.mem.startsWith(u8, line, "a=")) line = line[2..];
-    if (std.mem.startsWith(u8, line, "candidate:")) line = line[10..];
-    line = std.mem.trim(u8, line, " \t\r\n");
-
-    var it = std.mem.splitScalar(u8, line, ' ');
-    foundation = it.next() orelse "";
-    _ = it.next(); // component
-    if (it.next()) |proto| {
-        var proto_buf: [8]u8 = undefined;
-        protocol = std.ascii.lowerString(&proto_buf, proto);
-    }
-    _ = it.next(); // priority
-    address = it.next() orelse "";
-    if (it.next()) |port_str| port = std.fmt.parseInt(u16, port_str, 10) catch 0;
-    while (it.next()) |tok| {
-        if (std.mem.eql(u8, tok, "typ")) {
-            typ = std.mem.trim(u8, it.next() orelse "", " \t\r\n");
-            break;
-        }
-    }
-
-    const full_line = try std.fmt.allocPrint(frame.arena, "candidate:{s}", .{line});
-
-    return try frame._factory.create(RTCIceCandidate{
-        ._candidate = full_line,
-        ._sdp_mid = try frame.arena.dupe(u8, sdp_mid),
-        ._sdp_mline_index = 0,
-        ._foundation = try frame.arena.dupe(u8, foundation),
-        ._type = try frame.arena.dupe(u8, typ),
-        ._address = try frame.arena.dupe(u8, address),
-        ._port = port,
-        ._protocol = try frame.arena.dupe(u8, protocol),
-    });
-}
-
-fn jsTruthy(v: js.Value) bool {
-    if (v.toBool()) return true;
-    if (v.isNumber() or v.isNumberObject()) {
-        return (v.toF64() catch 0) != 0;
-    }
-    return false;
-}
-
-fn parseConfig(alloc: std.mem.Allocator, config_val: ?js.Value) !RTCPeerConnectionNative.Config {
-    var servers: std.ArrayList(RTCPeerConnectionNative.IceServer) = .empty;
-    errdefer {
-        for (servers.items) |s| alloc.free(s.url);
-        servers.deinit(alloc);
-    }
-
-    if (config_val) |cv| {
-        const config_obj = cv.toObject();
-        if (config_obj.get("iceServers")) |ice_servers| {
-            if (ice_servers.isArray()) {
-                var arr = ice_servers.toArray();
-                const len = arr.len();
-                var i: u32 = 0;
-                while (i < len) : (i += 1) {
-                    const server = arr.get(i) catch continue;
-                    const server_obj = server.toObject();
-                    // Chrome: `urls` (string|array). Legacy: singular `url`.
-                    const urls_val = server_obj.get("urls") catch server_obj.get("url") catch continue;
-                    if (urls_val.isArray()) {
-                        var urls_arr = urls_val.toArray();
-                        const urls_len = urls_arr.len();
-                        var j: u32 = 0;
-                        while (j < urls_len) : (j += 1) {
-                            const url_val = urls_arr.get(j) catch continue;
-                            if (url_val.isString()) |s| {
-                                const url = try s.toSliceWithAlloc(alloc);
-                                try servers.append(alloc, .{ .url = try alloc.dupe(u8, url) });
-                            }
-                        }
-                    } else if (urls_val.isString()) |s| {
-                        const url = try s.toSliceWithAlloc(alloc);
-                        try servers.append(alloc, .{ .url = try alloc.dupe(u8, url) });
-                    }
-                }
-            }
-        } else |_| {}
-    }
-
-    const owned = try servers.toOwnedSlice(alloc);
-    return .{ .ice_servers = owned };
-}
-
-fn parseOfferOptions(options: ?js.Value) RTCPeerConnectionNative.OfferOptions {
-    var opts: RTCPeerConnectionNative.OfferOptions = .{
-        .include_datachannel = true,
-    };
-    const val = options orelse return opts;
-    if (!val.isObject()) return opts;
-
-    const obj = val.toObject();
-    if (obj.get("offerToReceiveAudio")) |v| {
-        opts.offer_to_receive_audio = jsTruthy(v);
-    } else |_| {}
-    if (obj.get("offerToReceiveVideo")) |v| {
-        opts.offer_to_receive_video = jsTruthy(v);
-    } else |_| {}
-    return opts;
-}
-
-fn signalingStateStr(state: RTCPeerConnectionNative.SignalingState) []const u8 {
-    return switch (state) {
-        .stable => "stable",
-        .have_local_offer => "have-local-offer",
-        .have_remote_offer => "have-remote-offer",
-        .have_local_pranswer => "have-local-pranswer",
-        .have_remote_pranswer => "have-remote-pranswer",
-        .closed => "closed",
-    };
-}
-
-fn iceConnectionStateStr(state: RTCPeerConnectionNative.IceConnectionState) []const u8 {
-    return switch (state) {
-        .new => "new",
-        .checking => "checking",
-        .connected => "connected",
-        .completed => "completed",
-        .failed => "failed",
-        .disconnected => "disconnected",
-        .closed => "closed",
-    };
-}
-
-fn connectionStateStr(state: RTCPeerConnectionNative.PeerConnectionState) []const u8 {
-    return switch (state) {
-        .new => "new",
-        .connecting => "connecting",
-        .connected => "connected",
-        .failed => "failed",
-        .disconnected => "disconnected",
-        .closed => "closed",
-    };
-}
-
-fn iceGatheringStateStr(state: RTCPeerConnectionNative.IceGatheringState) []const u8 {
-    return switch (state) {
-        .new => "new",
-        .gathering => "gathering",
-        .complete => "complete",
-    };
+test "WebApi: RTCPeerConnection" {
+    try testing.htmlRunner("webrtc/peer_connection.html", .{});
 }

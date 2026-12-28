@@ -60,6 +60,9 @@ navigation: Navigation,
 storage_shed: storage.Shed,
 /// Origin private file systems, in memory. Owned by the app allocator.
 opfs: @import("../webapi/modules/fs/Store.zig").Shed = .{},
+/// IndexedDB databases, in memory, shared by every realm of an origin. Owned by
+/// the app allocator.
+idb: @import("../webapi/modules/indexeddb/Store.zig").Shed = .{},
 // Borrowed event registry. Its owner must keep it alive until this Session
 // has been closed because deinit emits frame_remove while Page is valid.
 notification: *Notification,
@@ -235,6 +238,7 @@ pub fn deinit(self: *Session) void {
     // app allocator would mix allocator ownership.
     self.storage_shed = .{};
     self.opfs.deinit(self.browser.app.allocator);
+    self.idb.deinit(self.browser.app.allocator);
     self.arena_pool.release(self.arena);
 }
 
@@ -352,9 +356,12 @@ pub fn emitApplicationStorageSnapshot(self: *Session, frame: *Frame) void {
         }
     }
 
-    var indexed_databases: std.ArrayListUnmanaged(@import("../webapi/modules/indexeddb/idb.zig").IDBFactory.Snapshot) = .empty;
+    const IDBFactory = @import("../webapi/modules/indexeddb/idb.zig").IDBFactory;
+    var indexed_databases: std.ArrayList(IDBFactory.Snapshot) = .empty;
     defer indexed_databases.deinit(self.arena);
-    frame.window.getIndexedDB().appendSnapshot(&indexed_databases, self.arena) catch return;
+    if (self.idb.get(inspected_origin)) |origin_databases| {
+        IDBFactory.appendSnapshot(origin_databases, &indexed_databases, self.arena) catch return;
+    }
     for (indexed_databases.items) |database| {
         indexed_db_count += 1;
         indexed_db_records += database.record_count;

@@ -45,7 +45,13 @@ pub fn permissionState(name: []const u8, frame: *Frame) []const u8 {
     };
 }
 
-pub fn query(_: *const Permissions, qd: QueryDescriptor, frame: *Frame) !js.Promise {
+pub fn query(_: *const Permissions, qd: QueryDescriptor, exec: *const js.Execution) !js.Promise {
+    // A worker shares its owning document's permission state, but the promise
+    // must be created in the calling realm.
+    const frame = switch (exec.context.global) {
+        .frame => |f| f,
+        .worker => |wgs| wgs._worker._frame,
+    };
     const arena = try frame.getArena(.tiny, "PermissionStatus");
     errdefer frame.releaseArena(arena);
 
@@ -55,7 +61,7 @@ pub fn query(_: *const Permissions, qd: QueryDescriptor, frame: *Frame) !js.Prom
         ._state = permissionState(qd.name, frame),
         ._name = try arena.dupe(u8, qd.name),
     };
-    return frame.js.local.?.resolvePromise(status);
+    return exec.context.local.?.resolvePromise(status);
 }
 
 const PermissionStatus = struct {

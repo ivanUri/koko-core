@@ -603,6 +603,7 @@ fn pseudoClass(self: *Parser, arena: Allocator) !Selector.PseudoClass {
             if (fastEql(name, "first-child")) return .first_child;
         },
         12 => {
+            if (fastEql(name, "popover-open")) return .popover_open;
             if (fastEql(name, "only-of-type")) return .only_of_type;
             if (fastEql(name, "last-of-type")) return .last_of_type;
             if (fastEql(name, "focus-within")) return .focus_within;

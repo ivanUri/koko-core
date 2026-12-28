@@ -339,18 +339,12 @@ pub const Extension = union(enum) {
 /// Returns the canvas element (or OffscreenCanvas) that created this context.
 /// Returns null if the context was not created from a canvas.
 /// https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/canvas
-pub fn getCanvas(self: *const WebGLRenderingContext, frame: *Frame) js.Value {
-    if (self._canvas) |canvas| {
-        return frame.js.local.?.zigValueToJs(canvas, .{}) catch {
-            return .{ .local = frame.js.local.?, .handle = frame.js.local.?.isolate.initUndefined() };
-        };
-    }
-    if (self._offscreen_canvas) |offscreen| {
-        return frame.js.local.?.zigValueToJs(offscreen, .{}) catch {
-            return .{ .local = frame.js.local.?, .handle = frame.js.local.?.isolate.initUndefined() };
-        };
-    }
-    return .{ .local = frame.js.local.?, .handle = frame.js.local.?.isolate.initUndefined() };
+pub fn getCanvas(self: *const WebGLRenderingContext, exec: *const js.Execution) js.Value {
+    const local = exec.context.local.?;
+    const undef: js.Value = .{ .local = local, .handle = local.isolate.initUndefined() };
+    if (self._canvas) |canvas| return local.zigValueToJs(canvas, .{}) catch undef;
+    if (self._offscreen_canvas) |offscreen| return local.zigValueToJs(offscreen, .{}) catch undef;
+    return undef;
 }
 
 /// Returns the drawing buffer width (matches the canvas width attribute, default 300 or OffscreenCanvas width).

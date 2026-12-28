@@ -27,6 +27,7 @@ const BatteryManager = @import("../battery-status/BatteryManager.zig");
 const NetworkInformation = @import("../netinfo/NetworkInformation.zig");
 const MediaCapabilities = @import("../media-capabilities/MediaCapabilities.zig");
 const Geolocation = @import("../geolocation/Geolocation.zig");
+const MediaSession = @import("../media/media_session.zig").MediaSession;
 const navigator_extras = @import("navigator_extras.zig");
 const devices = @import("../hardware/entry_points.zig");
 const Scheduling = @import("../scheduling-apis/scheduler_api.zig").Scheduling;
@@ -46,6 +47,7 @@ _storage: StorageManager = .{},
 _ua_data: NavigatorUAData = .{},
 _media_devices: navigator_extras.MediaDevices = .{},
 _clipboard: navigator_extras.Clipboard = .{},
+_media_session: MediaSession = .{},
 _credentials: navigator_extras.CredentialsContainer = .{},
 // The device entry points are EventTargets, created on first access.
 _bluetooth: ?*devices.Bluetooth = null,
@@ -182,6 +184,10 @@ pub fn getConnection(_: *const Navigator) NetworkInformation {
 
 pub fn getMediaCapabilities(_: *const Navigator) MediaCapabilities {
     return .{};
+}
+
+pub fn getMediaSession(self: *Navigator) *MediaSession {
+    return &self._media_session;
 }
 
 pub fn getMediaDevices(self: *Navigator) *navigator_extras.MediaDevices {
@@ -499,6 +505,7 @@ pub const JsApi = struct {
     pub const mediaCapabilities = bridge.accessor(Navigator.getMediaCapabilities, null, .{});
     pub const mediaDevices = bridge.accessor(Navigator.getMediaDevices, null, .{});
     pub const clipboard = bridge.accessor(Navigator.getClipboard, null, .{});
+    pub const mediaSession = bridge.accessor(Navigator.getMediaSession, null, .{});
     pub const credentials = bridge.accessor(Navigator.getCredentials, null, .{});
     pub const bluetooth = bridge.accessor(Navigator.getBluetooth, null, .{});
     pub const gpu = bridge.accessor(Navigator.getGpu, null, .{});

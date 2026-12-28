@@ -29,4 +29,12 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+
+    // Global object TAO is *WorkerGlobalScope; members must use that receiver type.
+    pub const name = WorkerGlobalScope.JsApi.bridge.accessor(WorkerGlobalScope.getName, WorkerGlobalScope.setName, .{});
+    pub const postMessage = WorkerGlobalScope.JsApi.bridge.function(WorkerGlobalScope.postMessage, .{ .dom_exception = true });
+    pub const onmessage = WorkerGlobalScope.JsApi.bridge.accessor(WorkerGlobalScope.getOnMessage, WorkerGlobalScope.setOnMessage, .{});
+    pub const onmessageerror = WorkerGlobalScope.JsApi.bridge.accessor(WorkerGlobalScope.getOnMessageError, WorkerGlobalScope.setOnMessageError, .{});
+    pub const requestAnimationFrame = WorkerGlobalScope.JsApi.bridge.function(WorkerGlobalScope.requestAnimationFrame, .{});
+    pub const cancelAnimationFrame = WorkerGlobalScope.JsApi.bridge.function(WorkerGlobalScope.cancelAnimationFrame, .{});
 };

@@ -140,6 +140,7 @@ pub const AttributeMatcher = union(enum) {
 pub const PseudoClass = union(enum) {
     // State pseudo-classes
     modal,
+    popover_open,
     checked,
     disabled,
     enabled,
@@ -293,6 +294,7 @@ pub const Compound = struct {
 fn formatPseudoClass(pc: PseudoClass, writer: *std.Io.Writer) error{WriteFailed}!void {
     switch (pc) {
         .modal => try writer.writeAll("modal"),
+        .popover_open => try writer.writeAll("popover-open"),
         .checked => try writer.writeAll("checked"),
         .disabled => try writer.writeAll("disabled"),
         .enabled => try writer.writeAll("enabled"),

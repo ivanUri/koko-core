@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+
+(async()=>{
+  const canvas = document.createElement('canvas');
+  canvas.width = 4;
+  canvas.height = 2;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ff0000';
+  ctx.fillRect(0, 0, 2, 2);
+
+  const bitmap = await createImageBitmap(canvas);
+  check(bitmap.toString() === '[object ImageBitmap]', "bitmap.toString()");
+  check(bitmap.width === 4, "bitmap.width");
+  check(bitmap.height === 2, "bitmap.height");
+
+  const target = document.createElement('canvas');
+  const targetCtx = target.getContext('2d');
+  targetCtx.drawImage(bitmap, 0, 0);
+  check(targetCtx.getImageData(1, 1, 1, 1).data[0] === 255, "targetCtx.getImageData(1, 1, 1, 1).data[0]");
+  check(targetCtx.getImageData(3, 1, 1, 1).data[3] === 0, "targetCtx.getImageData(3, 1, 1, 1).data[3]");
+
+  const cropped = await createImageBitmap(canvas, 0, 0, 2, 2, { resizeWidth: 6 });
+  check(cropped.width === 6, "cropped.width");
+  check(cropped.height === 6, "cropped.height");
+
+  bitmap.close();
+  check(bitmap.width === 0, "bitmap.width");
+
+  const failed = async (promise) => promise.then(() => 'resolved', (e) => e.name);
+  check(await failed(createImageBitmap(bitmap)) === 'InvalidStateError', "await failed(createImageBitmap(bitmap))");
+  check(await failed(createImageBitmap(new Blob(['nope']))) === 'InvalidStateError', "await failed(createImageBitmap(new Blob(['nope'])))");
+  check(await failed(createImageBitmap(canvas, 0, 0, 0, 1)) === 'RangeError', "await failed(createImageBitmap(canvas, 0, 0, 0, 1))");
+
+  const renderer = document.createElement('canvas');
+  const bitmapContext = renderer.getContext('bitmaprenderer');
+  bitmapContext.transferFromImageBitmap(cropped);
+  check(renderer.width === 6, "renderer.width");
+  check(cropped.width === 0, "cropped.width");
+
+  const offscreen = new OffscreenCanvas(3, 5);
+  offscreen.getContext('2d');
+  check(offscreen.transferToImageBitmap().height === 5, "offscreen.transferToImageBitmap().height");
+  document.body.id="pass";
+})().catch((e)=>{document.body.textContent=String(e&&e.stack||e);});
+</script>

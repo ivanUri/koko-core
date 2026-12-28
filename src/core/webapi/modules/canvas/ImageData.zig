@@ -91,6 +91,18 @@ pub fn init(
     });
 }
 
+/// The backing bytes, or null if the buffer was detached or resized.
+pub fn bytes(self: *const ImageData, local: *const js.Local) ?[]u8 {
+    const view: *const js.v8.ArrayBufferView = @ptrCast(self._data.local(local).handle);
+    const array_buffer = js.v8.v8__ArrayBufferView__Buffer(view) orelse return null;
+    const store_ptr = js.v8.v8__ArrayBuffer__GetBackingStore(array_buffer);
+    const store = js.v8.std__shared_ptr__v8__BackingStore__get(&store_ptr) orelse return null;
+    const data = js.v8.v8__BackingStore__Data(store) orelse return null;
+    const needed = @as(usize, self._width) * self._height * 4;
+    if (js.v8.v8__ArrayBufferView__ByteLength(view) < needed) return null;
+    return @as([*]u8, @ptrCast(data))[0..needed];
+}
+
 pub fn getWidth(self: *const ImageData) u32 {
     return self._width;
 }

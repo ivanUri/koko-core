@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><body>
+<video id="video"><track id="en" kind="captions" label="English" srclang="en" default></video>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+
+(async()=>{
+const video=document.getElementById("video");
+const tracks=video.textTracks;
+check(tracks===video.textTracks&&tracks.length===1,"track element listed");
+check(tracks[0]===document.getElementById("en").track&&tracks.getTrackById("en")===tracks[0],"identity");
+check(tracks[0].kind==="captions"&&tracks[0].language==="en"&&tracks[0].mode==="showing","metadata");
+
+const added=new Promise(resolve=>tracks.onaddtrack=resolve);
+const track=video.addTextTrack("subtitles","Tieng Viet","vi");
+check(track.mode==="hidden"&&tracks.length===2,"added track");
+const event=await added;
+check(event instanceof TrackEvent&&event.track===track,"addtrack event");
+
+const late=new VTTCue(5,6,"later"),cue=new VTTCue(0,2,"<b>now</b>");
+track.addCue(late);
+track.addCue(cue);
+check(track.cues.length===2&&track.cues[0]===cue&&cue.track===track,"cue order");
+check(track.activeCues.length===1&&track.activeCues[0]===cue,"active cues");
+check(cue.getCueAsHTML().textContent==="now","cue fragment");
+video.currentTime=5.5;
+check(track.activeCues[0]===late,"active follows time");
+track.removeCue(late);
+check(track.cues.length===1&&late.track===null,"removed");
+
+const changed=new Promise(resolve=>tracks.onchange=resolve);
+track.mode="disabled";
+check(track.cues===null,"disabled has no cues");
+await changed;
+
+navigator.mediaSession.metadata=new MediaMetadata({title:"Song",artwork:[{src:"a.png"}]});
+check(navigator.mediaSession.metadata.title==="Song","metadata stored");
+check(navigator.mediaSession.metadata.artwork[0].src.endsWith("/media/a.png"),"artwork url");
+navigator.mediaSession.setActionHandler("play",()=>{});
+navigator.mediaSession.playbackState="playing";
+check(navigator.mediaSession.playbackState==="playing","playback state");
+
+check(video.remote===video.remote&&video.remote.state==="disconnected","remote");
+check(await video.requestPictureInPicture().then(()=>false,e=>e.name==="NotSupportedError"),"pip refused");
+check(video.getVideoPlaybackQuality() instanceof VideoPlaybackQuality,"quality");
+
+document.body.id="pass";
+})();
+</script></body>

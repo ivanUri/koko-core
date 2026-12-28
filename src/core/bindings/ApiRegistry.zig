@@ -64,4 +64,6 @@ pub const JsApis = PageJsApis ++ [_]type{
     @import("../webapi/modules/workers/WorkerGlobalScope.zig").JsApi,
     @import("../webapi/modules/workers/WorkerLocation.zig").JsApi,
     @import("../webapi/modules/workers/WorkerNavigator.zig").JsApi,
+    // Worker-only: not part of the Window surface.
+    @import("../webapi/modules/fileapi/FileReaderSync.zig").JsApi,
 };

@@ -14,6 +14,8 @@
 
 const std = @import("std");
 
+const Frame = @import("../../../../browser/Frame.zig");
+const TextTrack = @import("../../media/text_tracks.zig").TextTrack;
 const Reflection = @import("AttributeReflection.zig");
 const js = @import("../../../../js/js.zig");
 
@@ -28,6 +30,15 @@ const Track = @This();
 _proto: *HtmlElement,
 _kind: String,
 _ready_state: ReadyState,
+_track: ?*TextTrack = null,
+
+pub fn getTrack(self: *Track, frame: *Frame) !*TextTrack {
+    return TextTrack.ofElement(self, self.asNode().ownerFrame(frame));
+}
+
+pub fn getReadyState(self: *const Track) u16 {
+    return @backingInt(self._ready_state);
+}
 
 const ReadyState = enum(u8) { none, loading, loaded, @"error" };
 
@@ -79,6 +90,8 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
+    pub const track = bridge.accessor(Track.getTrack, null, .{});
+    pub const readyState = bridge.accessor(Track.getReadyState, null, .{});
     pub const kind = bridge.accessor(Track.getKind, Track.setKind, .{});
 
     pub const NONE = bridge.property(@as(u16, @backingInt(ReadyState.none)), .{ .template = true });

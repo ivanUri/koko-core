@@ -16,6 +16,7 @@ const js = @import("../../../js/js.zig");
 
 const Frame = @import("../../../browser/Frame.zig");
 const TextTrackCue = @import("TextTrackCue.zig");
+const Node = @import("../dom/Node.zig");
 
 const VTTCue = @This();
 
@@ -135,11 +136,21 @@ pub fn setAlign(self: *VTTCue, value: []const u8, frame: *Frame) !void {
     self._align = try frame.dupeString(value);
 }
 
-pub fn getCueAsHTML(self: *const VTTCue) !js.Object {
-    // Minimal implementation: return a document fragment
-    // In a full implementation, this would parse the VTT text into HTML nodes
-    _ = self;
-    return error.NotImplemented;
+/// The cue text without its markup, as one text node in a fragment.
+pub fn getCueAsHTML(self: *const VTTCue, frame: *Frame) !*Node.DocumentFragment {
+    var text: std.ArrayList(u8) = .empty;
+    var in_tag = false;
+    for (self._text) |c| {
+        if (c == '<') {
+            in_tag = true;
+        } else if (c == '>' and in_tag) {
+            in_tag = false;
+        } else if (!in_tag) try text.append(frame.call_arena, c);
+    }
+    const fragment = try frame.document.createDocumentFragment(frame);
+    const node = try frame.document.createTextNode(text.items, frame);
+    _ = try fragment.asNode().appendChild(node, frame);
+    return fragment;
 }
 
 pub const JsApi = struct {

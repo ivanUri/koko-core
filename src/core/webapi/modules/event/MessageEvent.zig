@@ -140,14 +140,15 @@ pub fn getLastEventId(self: *const MessageEvent) []const u8 {
     return self._last_event_id;
 }
 
-pub fn getSource(self: *const MessageEvent, frame: *Frame) ?js.Value {
-    if (self._source_value) |value| {
-        const local = frame.js.local orelse return null;
-        return value.local(local);
-    }
+pub fn getSource(self: *const MessageEvent, exec: *const js.Execution) ?js.Value {
+    const local = exec.context.local orelse return null;
+    if (self._source_value) |value| return value.local(local);
     const source = self._source orelse return null;
-    const receiver = self._source_context orelse frame.window;
-    const local = frame.js.local orelse return null;
+    // A window source is only ever set on events delivered to a window.
+    const receiver = self._source_context orelse switch (exec.context.global) {
+        .frame => |frame| frame.window,
+        .worker => |wgs| wgs._worker._frame.window,
+    };
     return local.zigValueToJs(Window.Access.init(receiver, source), .{}) catch null;
 }
 

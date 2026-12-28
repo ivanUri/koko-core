@@ -1,59 +1,27 @@
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Affero General Public License as
-// published by the Free Software Foundation, either version 3 of the
-// License, or (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Affero General Public License for more details.
-//
-// You should have received a copy of the GNU Affero General Public License
-// along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-//! Lock-free MPSC (multi-producer, single-consumer) event queue.
+//! Network thread -> JS thread events for one RTCPeerConnection.
 //!
-//! The WebRTC network thread is the producer; the JS thread is the sole consumer.
-//! Producers push() under their own thread without holding any lock.
-//! The consumer drains via drainAll() from the JS scheduler tick.
-//!
-//! Ownership:
-//!   - The network thread allocates Node objects from the arena it controls.
-//!   - After drainAll() the JS thread owns each Node and must free it.
-//!   - The queue does NOT free nodes; the consumer is responsible.
+//! Lock-free multi-producer / single-consumer list. `takeAll` returns the
+//! pending nodes oldest-first. A node owns the slices in its payload.
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
-/// Events flowing from the WebRTC network thread to the JS thread.
 pub const RtcEvent = union(enum) {
     /// A local ICE candidate was gathered.
     ice_candidate: IceCandidateEvent,
     /// ICE gathering finished (end-of-candidates).
     ice_gathering_complete,
-    /// ICE connection state changed.
     ice_connection_state: IceConnectionState,
-    /// DTLS handshake completed successfully.
-    dtls_handshake_done,
-    /// DTLS encountered a fatal error.
-    dtls_failed: DtlsError,
-    /// An SCTP DATA_CHANNEL_OPEN message arrived for a new channel.
-    sctp_channel_open: SctpChannelInfo,
-    /// An SCTP data message arrived for an existing channel.
-    sctp_data: SctpDataEvent,
-    /// SCTP association is established; all pending channels can open.
-    sctp_connected,
-    /// Local createDataChannel command completed; stream_id is now known.
-    channel_created: struct {
-        stream_id: u16,
-        js_channel_id: u32,
-    },
-    /// A data channel was closed by the remote peer.
-    sctp_channel_closed: u16, // stream_id
-    /// The peer connection was shut down cleanly by the network thread.
-    shutdown_ack,
-    /// Overall connection state change.
-    connection_state: ConnectionState,
+    dtls_state: DtlsState,
+    sctp_state: SctpState,
+    /// A locally created channel finished its DCEP handshake (or is negotiated).
+    channel_open: struct { id: u32, stream_id: u16 },
+    /// The remote peer opened a channel.
+    channel_remote: RemoteChannel,
+    channel_data: struct { id: u32, binary: bool, data: []u8 },
+    /// `len` bytes of user data left the send queue.
+    channel_sent: struct { id: u32, len: u32 },
+    channel_closed: u32,
 
     pub const IceCandidateEvent = struct {
         foundation: [32]u8,
@@ -74,132 +42,74 @@ pub const RtcEvent = union(enum) {
         pub const CandidateType = enum { host, srflx, prflx, relay };
     };
 
-    pub const IceConnectionState = enum {
-        new,
-        checking,
-        connected,
-        completed,
-        failed,
-        disconnected,
-        closed,
-    };
-
-    pub const DtlsError = enum {
-        handshake_timeout,
-        certificate_rejected,
-        internal,
-    };
-
-    pub const SctpChannelInfo = struct {
+    pub const RemoteChannel = struct {
+        id: u32,
         stream_id: u16,
-        label: [256]u8,
-        label_len: u16,
-        protocol: [256]u8,
-        protocol_len: u16,
+        label: []u8,
+        protocol: []u8,
         ordered: bool,
         max_retransmits: ?u16,
         max_packet_life_time: ?u16,
     };
 
-    pub const SctpDataEvent = struct {
-        stream_id: u16,
-        ppid: u32,
-        /// Owned by the node's arena; consumer must free.
-        data: []u8,
-    };
+    pub const IceConnectionState = enum { new, checking, connected, completed, failed, disconnected, closed };
+    pub const DtlsState = enum { new, connecting, connected, closed, failed };
+    pub const SctpState = enum { connecting, connected, closed };
 
-    pub const ConnectionState = enum {
-        new,
-        connecting,
-        connected,
-        disconnected,
-        failed,
-        closed,
-    };
+    pub fn deinit(self: RtcEvent, alloc: Allocator) void {
+        switch (self) {
+            .channel_remote => |c| {
+                alloc.free(c.label);
+                alloc.free(c.protocol);
+            },
+            .channel_data => |d| alloc.free(d.data),
+            else => {},
+        }
+    }
 };
 
 pub const Node = struct {
-    /// Intrusive linked-list pointer; managed by the queue.
-    next: std.atomic.Value(?*Node) = .init(null),
+    next: ?*Node = null,
     event: RtcEvent,
+
+    pub fn destroy(self: *Node, alloc: Allocator) void {
+        self.event.deinit(alloc);
+        alloc.destroy(self);
+    }
 };
 
 const RtcEventQueue = @This();
 
-/// Atomic stack head. null = empty.
-/// The network thread prepends; the JS thread reverses on drain.
 _head: std.atomic.Value(?*Node) = .init(null),
 
 pub fn init() RtcEventQueue {
     return .{};
 }
 
-/// Push an event from the network thread (or any producer thread).
-/// `node` must outlive the drain() call on the JS thread.
 pub fn push(self: *RtcEventQueue, node: *Node) void {
-    // CAS loop: swap head with node, set node.next = old head.
     var old = self._head.load(.monotonic);
     while (true) {
-        node.next.store(old, .monotonic);
-        if (self._head.cmpxchgWeak(old, node, .release, .monotonic)) |actual| {
-            old = actual;
-        } else {
-            break;
-        }
+        node.next = old;
+        old = self._head.cmpxchgWeak(old, node, .release, .monotonic) orelse return;
     }
 }
 
-/// Drain all pending nodes into `out` (JS thread only).
-/// Returns nodes in FIFO order (oldest first).
-/// Caller is responsible for freeing each Node.
-pub fn drainAll(self: *RtcEventQueue, out: *std.ArrayList(*Node)) !void {
-    // Atomically take the whole stack.
-    var node = self._head.swap(null, .acquire);
-
-    // The stack is in LIFO order; reverse it into `out`.
-    // We collect into a temporary slice first for reversal.
-    var tmp: [256]*Node = undefined;
-    var count: usize = 0;
-
-    while (node) |n| {
-        if (count < tmp.len) {
-            tmp[count] = n;
-            count += 1;
-        }
-        node = n.next.load(.monotonic);
-    }
-
-    // Append in reverse (oldest-first).
-    var i: usize = count;
-    while (i > 0) {
-        i -= 1;
-        try out.append(tmp[i]);
-    }
-}
-
-/// Atomically detach the whole stack (LIFO link order). Caller must reverse
-/// for FIFO processing and free each node. Preferred over repeated `pop()`.
+/// Takes every pending node, oldest first.
 pub fn takeAll(self: *RtcEventQueue) ?*Node {
-    return self._head.swap(null, .acquire);
-}
-
-/// Pop one event (JS thread). Returns nodes in **LIFO** order — prefer
-/// `takeAll` + reverse for ordered ICE dispatch.
-pub fn pop(self: *RtcEventQueue) ?*Node {
-    var head = self._head.load(.acquire);
-    while (head) |node| {
-        const next = node.next.load(.monotonic);
-        if (self._head.cmpxchgWeak(head, next, .acquire, .monotonic)) |_| {
-            head = self._head.load(.acquire);
-        } else {
-            return node;
-        }
+    var node = self._head.swap(null, .acquire);
+    var reversed: ?*Node = null;
+    while (node) |n| {
+        node = n.next;
+        n.next = reversed;
+        reversed = n;
     }
-    return null;
+    return reversed;
 }
 
-/// Returns true if the queue is non-empty.
-/// Approximate (no acquire fence); use only for scheduler hints.
-pub fn hasEvents(self: *const RtcEventQueue) bool {
-    return self._head.load(.monotonic) != null;
+pub fn deinit(self: *RtcEventQueue, alloc: Allocator) void {
+    var node = self.takeAll();
+    while (node) |n| {
+        node = n.next;
+        n.destroy(alloc);
+    }
 }

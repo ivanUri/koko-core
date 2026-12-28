@@ -175,24 +175,24 @@ pub fn exportKey(
     _: *const SubtleCrypto,
     format: []const u8,
     key: *CryptoKey,
-    frame: *Frame,
+    exec: *const Execution,
 ) !js.Promise {
     if (!key.canExportKey()) {
-        return frame.js.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.InvalidAccessError } });
+        return exec.context.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.InvalidAccessError } });
     }
 
     if (std.mem.eql(u8, format, "raw")) {
-        return frame.js.local.?.resolvePromise(js.ArrayBuffer{ .values = key._key });
+        return exec.context.local.?.resolvePromise(js.ArrayBuffer{ .values = key._key });
     }
 
     const is_unsupported = std.mem.eql(u8, format, "pkcs8") or
         std.mem.eql(u8, format, "spki") or std.mem.eql(u8, format, "jwk");
 
     if (is_unsupported) {
-        return frame.js.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+        return exec.context.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
     }
 
-    return frame.js.local.?.rejectPromise(.{ .type_error = "invalid format" });
+    return exec.context.local.?.rejectPromise(.{ .type_error = "invalid format" });
 }
 
 fn deriveRaw(algo: algorithm.Derive, base_key: *const CryptoKey, length: ?u32, usage_ok: bool, exec: *const Execution) ![]const u8 {

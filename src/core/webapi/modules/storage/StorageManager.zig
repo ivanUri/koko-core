@@ -24,12 +24,16 @@ const StorageManager = @This();
 
 _pad: bool = false,
 
-pub fn estimate(_: *const StorageManager, frame: *Frame) !js.Promise {
+pub fn estimate(_: *const StorageManager, exec: *const js.Execution) !js.Promise {
+    const frame = switch (exec.context.global) {
+        .frame => |f| f,
+        .worker => |wgs| wgs._worker._frame,
+    };
     const est = try frame._factory.create(StorageEstimate{
         ._usage = if (frame.origin) |origin| if (frame._session.opfs.origins.get(origin)) |store| store.usage else 0 else 0,
         ._quota = FileSystem.Store.quota,
     });
-    return frame.js.local.?.resolvePromise(est);
+    return exec.context.local.?.resolvePromise(est);
 }
 
 pub fn getDirectory(_: *const StorageManager, exec: *const js.Execution) !js.Promise {

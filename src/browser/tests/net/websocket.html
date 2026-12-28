@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8"><body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+
+// Served by src/testing/TestWSServer.zig.
+const URL_="ws://127.0.0.1:9584/";
+const next=(socket,type)=>new Promise(resolve=>socket.addEventListener(type,resolve,{once:true}));
+function error(run){try{run();return "";}catch(e){return e.name;}}
+
+(async()=>{
+const socket=new WebSocket(URL_);
+check(socket.readyState===WebSocket.CONNECTING,"connecting");
+check(error(()=>socket.send("early"))==="InvalidStateError","send while connecting");
+check(error(()=>socket.close(1001))==="InvalidAccessError","close code");
+await next(socket,"open");
+
+socket.send("hi");
+let message=await next(socket,"message");
+check(message.data==="echo-hi"&&message.origin==="ws://127.0.0.1:9584","echo");
+socket.send(42);
+check((await next(socket,"message")).data==="echo-42","stringified");
+socket.binaryType="arraybuffer";
+socket.send(new Uint8Array([1,2]));
+const bytes=new Uint8Array((await next(socket,"message")).data);
+check(bytes.length===3&&bytes[0]===0xee&&bytes[2]===2,"binary");
+
+socket.send("close:3001:bye");
+let closed=await next(socket,"close");
+check(closed.code===3001&&closed.reason==="bye"&&closed.wasClean,"server close");
+check(socket.readyState===WebSocket.CLOSED,"closed");
+check(error(()=>socket.send("late"))===""&&socket.bufferedAmount===4,"send after close");
+
+const local=new WebSocket(URL_);
+await next(local,"open");
+local.close(3002,"done");
+closed=await next(local,"close");
+check(closed.wasClean&&closed.code===3002,"client close");
+
+const dropped=new WebSocket(URL_);
+await next(dropped,"open");
+let errored=false;
+dropped.onerror=()=>{errored=true;};
+dropped.send("force-close");
+closed=await next(dropped,"close");
+check(errored&&closed.code===1006&&!closed.wasClean,"abnormal close");
+
+const aborted=new WebSocket(URL_);
+let synchronous=true;
+const failure=next(aborted,"close").then(event=>{check(!synchronous,"asynchronous close");return event;});
+aborted.close();
+check(aborted.readyState===WebSocket.CLOSING,"closing");
+synchronous=false;
+check((await failure).code===1006,"close while connecting");
+
+// Connecting never blocks the constructor, and failures arrive as events.
+const refused=new WebSocket("ws://127.0.0.1:1/");
+check(refused.readyState===WebSocket.CONNECTING,"refused is pending");
+check((await next(refused,"close")).code===1006,"connection refused");
+const loopback=new WebSocket("ws://localhost:9584/");
+await next(loopback,"open");
+loopback.close();
+
+// The server never selects a subprotocol, so requesting one fails.
+const rejected=new WebSocket(URL_,"chat");
+check((await next(rejected,"close")).code===1006,"subprotocol");
+
+const source=`
+  const socket=new WebSocket("${URL_}");
+  socket.onopen=()=>socket.send("worker");
+  socket.onmessage=(event)=>socket.close(1000);
+  socket.onclose=(event)=>postMessage([event instanceof CloseEvent,event.code,event.wasClean]);
+`;
+const worker=new Worker(URL.createObjectURL(new Blob([source])));
+const result=await new Promise(resolve=>worker.onmessage=event=>resolve(event.data));
+check(result[0]===true&&result[1]===1000&&result[2]===true,"worker");
+
+document.body.id="pass";
+})().catch(e=>{document.body.textContent=String(e&&e.stack||e);});
+</script></body>

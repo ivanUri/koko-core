@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<body></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+function check(value, message) {
+  if (!value) throw new Error(message);
+}
+async function rejects(promise, name) {
+  try { await promise; } catch (e) { check(e.name === name, `expected ${name}, got ${e.name}`); return; }
+  throw new Error(`expected ${name}`);
+}
+
+(async () => {
+  const a = new RTCPeerConnection({ iceServers: [] });
+  const b = new RTCPeerConnection();
+  check(a.signalingState === "stable" && a.localDescription === null, "initial state");
+  check(a.connectionState === "new" && a.sctp === null, "initial transports");
+
+  const states = [];
+  a.onsignalingstatechange = () => states.push(a.signalingState);
+  let negotiation;
+  const negotiated = new Promise(resolve => negotiation = resolve);
+  a.onnegotiationneeded = () => negotiation();
+
+  const channel = a.createDataChannel("chat", { ordered: false, maxRetransmits: 3, protocol: "p" });
+  check(channel.label === "chat" && channel.protocol === "p", "channel names");
+  check(channel.ordered === false && channel.maxRetransmits === 3 && channel.maxPacketLifeTime === null, "reliability");
+  check(channel.readyState === "connecting" && channel.id === null && channel.binaryType === "arraybuffer", "channel state");
+  try { channel.send("early"); check(false, "send before open"); } catch (e) { check(e.name === "InvalidStateError", e.name); }
+  try { a.createDataChannel("x", { maxRetransmits: 1, maxPacketLifeTime: 1 }); check(false, "both limits"); } catch (e) { check(e.name === "TypeError", e.name); }
+  await negotiated;
+
+  await rejects(a.createAnswer(), "InvalidStateError");
+  const offer = await a.createOffer();
+  check(offer.type === "offer" && offer.sdp.includes("m=application ") && offer.sdp.includes("a=setup:actpass"), "offer sdp");
+  check(a.signalingState === "stable" && a.localDescription === null, "createOffer changes nothing");
+
+  const done = new Promise(resolve => a.onicecandidate = e => { if (e.candidate === null) resolve(); });
+  await a.setLocalDescription(offer);
+  check(a.signalingState === "have-local-offer", "local offer");
+  check(a.localDescription.type === "offer" && a.pendingLocalDescription !== null && a.currentLocalDescription === null, "pending");
+  check(a.sctp && a.sctp.transport.iceTransport.role === "controlling", "transports");
+
+  // Signaling usually arrives as parsed JSON.
+  await b.setRemoteDescription(JSON.parse(JSON.stringify(a.localDescription)));
+  check(b.signalingState === "have-remote-offer" && b.canTrickleIceCandidates === true, "remote offer");
+  const answer = await b.createAnswer();
+  check(answer.sdp.includes("a=setup:active"), "answer takes the active role");
+  await b.setLocalDescription();
+  check(b.signalingState === "stable" && b.currentLocalDescription.type === "answer", "answer applied");
+  await a.setRemoteDescription(new RTCSessionDescription(answer));
+  check(a.signalingState === "stable" && a.currentRemoteDescription.type === "answer", "stable");
+  check(states.join() === "have-local-offer,stable", "signaling events: " + states);
+
+  await done;
+  check(a.iceGatheringState === "complete", "gathering");
+
+  await rejects(a.setRemoteDescription({ type: "answer", sdp: answer.sdp }), "InvalidStateError");
+  await rejects(a.setRemoteDescription({ sdp: answer.sdp }), "TypeError");
+  await rejects(a.addIceCandidate({ candidate: "candidate:1 1 udp 1 192.0.2.1 9 typ host" }), "TypeError");
+  await a.addIceCandidate(new RTCIceCandidate({ candidate: "candidate:1 1 udp 1 192.0.2.1 9 typ host", sdpMid: "0" }));
+  await a.addIceCandidate();
+
+  const candidate = new RTCIceCandidate({ candidate: "candidate:7 1 UDP 2122 198.51.100.4 5000 typ srflx raddr 10.0.0.1 rport 6", sdpMLineIndex: 0 });
+  check(candidate.foundation === "7" && candidate.protocol === "udp" && candidate.port === 5000, "candidate fields");
+  check(candidate.type === "srflx" && candidate.relatedPort === 6 && candidate.component === "rtp", "candidate type");
+  check(candidate.toJSON().sdpMLineIndex === 0, "toJSON");
+
+  const report = await a.getStats();
+  check(report.size === 2 && report.get("P").type === "peer-connection", "stats");
+  check([...report.values()].some(s => s.label === "chat"), "channel stats");
+
+  check(RTCRtpSender.getCapabilities("audio").codecs[0].mimeType === "audio/opus", "audio capabilities");
+  check(RTCRtpReceiver.getCapabilities("video").codecs.length > 0, "video capabilities");
+  check(RTCRtpSender.getCapabilities("data") === null, "unknown kind");
+
+  a.close();
+  b.close();
+  check(a.signalingState === "closed" && channel.readyState === "closed", "closed");
+  await rejects(a.createOffer(), "InvalidStateError");
+  try { a.createDataChannel("late"); check(false, "create after close"); } catch (e) { check(e.name === "InvalidStateError", e.name); }
+
+  document.body.id = "pass";
+})().catch(e => { document.body.textContent = e.stack || String(e); });
+</script>

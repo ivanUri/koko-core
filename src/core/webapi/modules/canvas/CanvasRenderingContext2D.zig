@@ -24,6 +24,7 @@ const Element = @import("../dom/Element.zig");
 const Path2D = @import("Path2D.zig");
 const CanvasGradient = @import("CanvasGradient.zig");
 const ImageData = @import("ImageData.zig");
+const ImageBitmap = @import("ImageBitmap.zig");
 const TextMetrics = @import("TextMetrics.zig");
 const LineDash = @import("LineDash.zig");
 const FingerprintSeed = @import("../../../../runtime/profile/FingerprintSeed.zig");
@@ -121,15 +122,7 @@ pub fn createImageData(
 /// The bytes behind an ImageData, or null once its buffer is unavailable.
 fn imageBytes(image: *ImageData, frame: *Frame) ?[*]u8 {
     const local = frame.js.local orelse return null;
-    const view: *const js.v8.ArrayBufferView = @ptrCast(image._data.local(local).handle);
-    const array_buffer = js.v8.v8__ArrayBufferView__Buffer(view) orelse return null;
-    const store_ptr = js.v8.v8__ArrayBuffer__GetBackingStore(array_buffer);
-    const store = js.v8.std__shared_ptr__v8__BackingStore__get(&store_ptr) orelse return null;
-    const data = js.v8.v8__BackingStore__Data(store) orelse return null;
-    // A detached or resized buffer must never be read past its end.
-    const needed = @as(usize, image._width) * image._height * 4;
-    if (js.v8.v8__ArrayBufferView__ByteLength(view) < needed) return null;
-    return @ptrCast(data);
+    return (image.bytes(local) orelse return null).ptr;
 }
 
 fn pixelOffset(value: f64) i64 {
@@ -165,15 +158,23 @@ pub fn putImageData(self: *CanvasRenderingContext2D, image: *ImageData, dx: f64,
     }
 }
 
-/// drawImage(). Only canvas sources have pixels: image and video decoding is not
-/// implemented, so those sources draw nothing.
+/// drawImage(). Only canvas and ImageBitmap sources have pixels: image and video
+/// decoding is not implemented, so those sources draw nothing.
 pub fn drawImage(self: *CanvasRenderingContext2D, source: js.Value, a: f64, b: f64, c: ?f64, d: ?f64, e: ?f64, f: ?f64, g: ?f64, h: ?f64, frame: *Frame) !void {
-    const element = source.toZig(*Element) catch {
-        if (!source.isObject()) return error.TypeError;
-        return;
+    const Pixels = struct { width: u32, height: u32, pixels: []const u8 };
+    const pixels: Pixels = blk: {
+        if (source.toZig(*ImageBitmap)) |bitmap| {
+            if (bitmap._closed) return error.InvalidStateError;
+            break :blk .{ .width = bitmap._width, .height = bitmap._height, .pixels = bitmap._pixels orelse return };
+        } else |_| {}
+        const element = source.toZig(*Element) catch {
+            if (!source.isObject()) return error.TypeError;
+            return;
+        };
+        const canvas = element.is(Canvas) orelse return;
+        const found = canvas._pixel_buffer orelse return;
+        break :blk .{ .width = found.width, .height = found.height, .pixels = found.pixels };
     };
-    const canvas = element.is(Canvas) orelse return;
-    const pixels = canvas._pixel_buffer orelse return;
 
     const full_width: f64 = @floatFromInt(pixels.width);
     const full_height: f64 = @floatFromInt(pixels.height);
@@ -191,7 +192,7 @@ pub fn drawImage(self: *CanvasRenderingContext2D, source: js.Value, a: f64, b: f
     const buffer = try self._canvas.getOrCreatePixelBuffer(frame);
     // Drawing a canvas onto itself must read the pixels from before the draw;
     // any other source is not modified, so it is read in place.
-    const copy = if (pixels == buffer) try frame.call_arena.dupe(u8, pixels.pixels) else pixels.pixels;
+    const copy = if (pixels.pixels.ptr == buffer.pixels.ptr) try frame.call_arena.dupe(u8, pixels.pixels) else pixels.pixels;
     const alpha = self._state.global_alpha;
 
     const max_x: f64 = @floatFromInt(buffer.width);
@@ -683,7 +684,7 @@ pub const JsApi = struct {
     pub const createImageData = bridge.function(CanvasRenderingContext2D.createImageData, .{ .dom_exception = true });
 
     pub const putImageData = bridge.function(CanvasRenderingContext2D.putImageData, .{});
-    pub const drawImage = bridge.function(CanvasRenderingContext2D.drawImage, .{ .length = 3 });
+    pub const drawImage = bridge.function(CanvasRenderingContext2D.drawImage, .{ .length = 3, .dom_exception = true });
     pub const getImageData = bridge.function(CanvasRenderingContext2D.getImageData, .{ .dom_exception = true });
     pub const save = bridge.function(CanvasRenderingContext2D.save, .{ .noop = true });
     pub const restore = bridge.function(CanvasRenderingContext2D.restore, .{ .noop = true });

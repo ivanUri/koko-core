@@ -99,6 +99,7 @@ pub const Marquee = @import("html/Marquee.zig");
 const log = @import("../../../../support/log.zig");
 const IS_DEBUG = @import("builtin").optimize == .debug;
 
+const popover_api = @import("popover.zig");
 const HtmlElement = @This();
 pub const _webapi_html_element = true;
 
@@ -500,6 +501,51 @@ pub fn setInert(self: *HtmlElement, value: bool, frame: *Frame) !void {
     } else {
         try self.asElement().removeAttribute(comptime .wrap("inert"), frame);
     }
+}
+
+pub fn getPopover(self: *HtmlElement) ?[]const u8 {
+    const kind = popover_api.kindOf(self.asElement()) orelse return null;
+    return @tagName(kind);
+}
+
+pub fn setPopover(self: *HtmlElement, value: ?[]const u8, frame: *Frame) !void {
+    if (value) |v| {
+        try self.asElement().setAttributeSafe(comptime .wrap("popover"), .wrap(v), frame);
+    } else {
+        try self.asElement().removeAttribute(comptime .wrap("popover"), frame);
+    }
+}
+
+const ShowPopoverOptions = struct {
+    source: ?*HtmlElement = null,
+};
+
+pub fn showPopover(self: *HtmlElement, options: ?ShowPopoverOptions, frame: *Frame) !void {
+    const source = if (options) |o| o.source else null;
+    return popover_api.show(self.asElement(), source, self.asNode().ownerFrame(frame));
+}
+
+pub fn hidePopover(self: *HtmlElement, frame: *Frame) !void {
+    return popover_api.hide(self.asElement(), self.asNode().ownerFrame(frame));
+}
+
+/// togglePopover(force) or togglePopover({ force, source })
+pub fn togglePopover(self: *HtmlElement, argument: ?js.Value, frame: *Frame) !bool {
+    var force: ?bool = null;
+    var source: ?*HtmlElement = null;
+    if (argument) |value| {
+        const local = frame.js.local orelse return error.NotHandled;
+        if (value.isObject()) {
+            const object = value.toObject();
+            const forced = try object.get("force");
+            if (!forced.isUndefined()) force = try local.jsValueToZig(bool, forced);
+            const invoker = try object.get("source");
+            if (!invoker.isNullOrUndefined()) source = try local.jsValueToZig(*HtmlElement, invoker);
+        } else if (!value.isUndefined()) {
+            force = try local.jsValueToZig(bool, value);
+        }
+    }
+    return popover_api.toggle(self.asElement(), force, source, self.asNode().ownerFrame(frame));
 }
 
 pub fn getDraggable(self: *HtmlElement) bool {
@@ -1496,6 +1542,10 @@ pub fn getStyle(self: *HtmlElement, frame: *Frame) !*CSSStyleProperties {
     return self.asElement().getOrCreateStyle(frame);
 }
 
+pub fn getAttributeStyleMap(self: *HtmlElement, frame: *Frame) !*@import("../css/TypedOM.zig").StylePropertyMap {
+    return self.asElement().getAttributeStyleMap(frame);
+}
+
 pub fn getDataset(self: *HtmlElement, frame: *Frame) !*DOMStringMap {
     return self.asElement().getDataset(frame);
 }
@@ -1549,6 +1599,10 @@ pub const JsApi = struct {
     pub const isContentEditable = bridge.accessor(HtmlElement.getIsContentEditable, null, .{});
     pub const contentEditable = bridge.accessor(HtmlElement.getContentEditable, HtmlElement.setContentEditable, .{ .dom_exception = true });
     pub const inert = bridge.accessor(HtmlElement.getInert, HtmlElement.setInert, .{});
+    pub const popover = bridge.accessor(HtmlElement.getPopover, HtmlElement.setPopover, .{});
+    pub const showPopover = bridge.function(HtmlElement.showPopover, .{ .dom_exception = true });
+    pub const hidePopover = bridge.function(HtmlElement.hidePopover, .{ .dom_exception = true });
+    pub const togglePopover = bridge.function(HtmlElement.togglePopover, .{ .dom_exception = true });
     pub const draggable = bridge.accessor(HtmlElement.getDraggable, HtmlElement.setDraggable, .{});
     pub const spellcheck = bridge.accessor(HtmlElement.getSpellcheck, HtmlElement.setSpellcheck, .{});
     pub const translate = bridge.accessor(HtmlElement.getTranslate, HtmlElement.setTranslate, .{});
@@ -1566,6 +1620,7 @@ pub const JsApi = struct {
         const style_props = try self.getStyle(frame);
         try style_props.asCSSStyleDeclaration().setCssText(text, frame);
     }
+    pub const attributeStyleMap = bridge.accessor(HtmlElement.getAttributeStyleMap, null, .{});
     pub const dataset = bridge.accessor(HtmlElement.getDataset, null, .{});
     pub const offsetTop = bridge.accessor(HtmlElement.getOffsetTop, null, .{});
     pub const offsetLeft = bridge.accessor(HtmlElement.getOffsetLeft, null, .{});

@@ -725,6 +725,19 @@ pub fn getActiveElement(self: *Document) ?*Element {
     return self.getDocumentElement();
 }
 
+/// Nothing can be in picture-in-picture.
+pub fn exitPictureInPicture(_: *Document, frame: *Frame) !js.Promise {
+    return frame.js.local.?.rejectPromise(.{ .dom_exception = .{ .err = error.InvalidStateError } });
+}
+
+pub fn getTimeline(self: *Document, frame: *Frame) !*@import("../animation/timeline.zig").DocumentTimeline {
+    return @import("../animation/timeline.zig").DocumentTimeline.of(self._frame orelse frame);
+}
+
+pub fn getAnimations(self: *Document, frame: *Frame) ![]const *@import("../animation/Animation.zig") {
+    return @import("../animation/Animation.zig").relevant(null, true, self._frame orelse frame);
+}
+
 pub fn getStyleSheets(self: *Document, frame: *Frame) !*StyleSheetList {
     if (self._style_sheets) |sheets| {
         return sheets;
@@ -1569,6 +1582,8 @@ pub const JsApi = struct {
     pub const implementation = bridge.accessor(Document.getImplementation, null, .{});
     pub const activeElement = bridge.accessor(Document.getActiveElement, null, .{});
     pub const styleSheets = bridge.accessor(Document.getStyleSheets, null, .{});
+    pub const timeline = bridge.accessor(Document.getTimeline, null, .{});
+    pub const getAnimations = bridge.function(Document.getAnimations, .{});
     pub const fonts = bridge.accessor(Document.getFonts, null, .{});
     pub const contentType = bridge.accessor(Document.getContentType, null, .{});
     fn EventHandler(comptime handler: global_event_handlers.Handler) type {
@@ -1749,6 +1764,8 @@ pub const JsApi = struct {
     pub const onpointerlockchange = bridge.accessor(EventHandler(.onpointerlockchange).get, EventHandler(.onpointerlockchange).set, .{});
     pub const onpointerlockerror = bridge.accessor(EventHandler(.onpointerlockerror).get, EventHandler(.onpointerlockerror).set, .{});
     pub const pictureInPictureEnabled = bridge.attribute(false, .{});
+    pub const pictureInPictureElement = bridge.property(null, .{ .template = false });
+    pub const exitPictureInPicture = bridge.function(Document.exitPictureInPicture, .{});
     pub const wasDiscarded = bridge.attribute(false, .{});
 
     pub const bgColor = bridge.accessor(legacy.BodyColor("bgcolor").get, legacy.BodyColor("bgcolor").set, .{});

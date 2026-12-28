@@ -57,7 +57,9 @@ fn scheduleDeferredFlush(exec: *const js.Execution, port: *MessagePort) void {
         .arena = arena,
         .attempts = 0,
     };
-    frame.js.scheduler.add(callback, DeferFlushCallback.run, 0, .{
+    // Queue on the owning realm: that scheduler is reset when the realm goes
+    // away, so a terminated worker's `exec` is never touched afterwards.
+    exec.context.scheduler.add(callback, DeferFlushCallback.run, 0, .{
         .name = "MessagePort.deferFlush",
         .low_priority = false,
         .finalizer = DeferFlushCallback.cancelled,
@@ -120,7 +122,7 @@ fn scheduleDeferredMessageDelivery(exec: *const js.Execution) !void {
         .arena = arena,
     };
 
-    try frame.js.scheduler.add(callback, DeferMessageDeliveryCallback.run, 0, .{
+    try exec.context.scheduler.add(callback, DeferMessageDeliveryCallback.run, 0, .{
         .name = "MessagePort.deferDelivery",
         .low_priority = false,
         .finalizer = DeferMessageDeliveryCallback.cancelled,

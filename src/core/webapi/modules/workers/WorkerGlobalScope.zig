@@ -17,6 +17,7 @@
 // what's what...e.g what is a WebAPI call and what it called internally.
 
 const std = @import("std");
+const ImageBitmap = @import("../canvas/ImageBitmap.zig");
 
 const JS = @import("../../../js/js.zig");
 const URL = @import("../../../browser/URL.zig");
@@ -44,6 +45,7 @@ const Performance = @import("../performance-timeline/Performance.zig");
 const WorkerNavigator = @import("WorkerNavigator.zig");
 const WorkerLocation = @import("WorkerLocation.zig");
 const DOMException = @import("../dom/DOMException.zig");
+const IDBFactory = @import("../indexeddb/idb.zig").IDBFactory;
 
 const v8 = JS.v8;
 
@@ -68,7 +70,7 @@ _identity: JS.Identity = .{},
 arena: Allocator,
 call_arena: Allocator,
 url: [:0]const u8,
-/// SharedWorkerGlobalScope name (empty for dedicated workers).
+/// The `name` option of the Worker/SharedWorker that created this scope.
 _name: []const u8 = "",
 // Same-origin constraint: a worker's origin is inherited from its parent frame.
 origin: ?[]const u8 = null,
@@ -106,6 +108,7 @@ _proto: *EventTarget,
 _console: Console = .init,
 _crypto: Crypto = .init,
 _navigator: WorkerNavigator = .init,
+_indexed_db: IDBFactory = .{},
 _location: *WorkerLocation,
 _performance: Performance,
 _on_error: ?JS.Function.Global = null,
@@ -258,6 +261,7 @@ pub fn deinitForSession(self: *WorkerGlobalScope, session: *Session) void {
     while (it.next()) |blob| {
         blob.*.releaseRef(page);
     }
+    session.browser.http_client.abortWebSocketsForExecution(&self.js.execution);
     self.enterRealmDead();
     session.browser.env.destroyContext(self.js);
     page.shutdownIdentity(&self._identity);
@@ -353,6 +357,10 @@ pub fn getNavigator(self: *WorkerGlobalScope) *WorkerNavigator {
     return &self._navigator;
 }
 
+pub fn getIndexedDB(self: *WorkerGlobalScope) *IDBFactory {
+    return &self._indexed_db;
+}
+
 pub fn getLocation(self: *WorkerGlobalScope) *WorkerLocation {
     return self._location;
 }
@@ -364,6 +372,25 @@ pub fn getName(self: *const WorkerGlobalScope) []const u8 {
 /// Sloppy worker scripts may assign `name = …` to shadow the readonly IDL
 /// attribute (WPT `setting.js`). Define an own data property on the global.
 pub fn setName(self: *WorkerGlobalScope, value: JS.Value) void {
+    self.shadowGlobal("name", value);
+}
+
+pub fn getOrigin(self: *const WorkerGlobalScope) []const u8 {
+    return self.origin orelse "null";
+}
+
+pub fn setOrigin(self: *WorkerGlobalScope, value: JS.Value) void {
+    self.shadowGlobal("origin", value);
+}
+
+/// A worker is a secure context exactly when its owning document is. A data:
+/// worker has an opaque origin but still inherits this from its owner.
+pub fn getIsSecureContext(self: *const WorkerGlobalScope) bool {
+    return self._worker._frame.isSecureContext();
+}
+
+/// `[Replaceable]` attributes: assignment defines an own data property.
+fn shadowGlobal(self: *WorkerGlobalScope, comptime property: []const u8, value: JS.Value) void {
     const scope = activeLocal(self);
     var owned_scope = scope.owned;
     defer if (owned_scope) |*s| s.deinit();
@@ -371,7 +398,7 @@ pub fn setName(self: *WorkerGlobalScope, value: JS.Value) void {
     const global_handle = v8.v8__Context__Global(scope.local.handle).?;
     const global = JS.Object{ .local = scope.local, .handle = global_handle };
     // DefineOwnProperty — Object::Set would re-enter this setter.
-    _ = global.defineOwnProperty("name", value, v8.None);
+    _ = global.defineOwnProperty(property, value, v8.None);
 }
 
 pub fn getOnError(self: *const WorkerGlobalScope) ?JS.Function.Global {
@@ -862,6 +889,11 @@ pub fn btoa(_: *const WorkerGlobalScope, input: JS.String.OneByte, exec: *JS.Exe
 pub fn atob(_: *const WorkerGlobalScope, input: JS.String.OneByte, exec: *JS.Execution) !JS.String.OneByte {
     const bytes = try @import("../encoding/base64.zig").decode(exec.call_arena, input.bytes);
     return .{ .bytes = bytes };
+}
+
+/// https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#dom-createimagebitmap
+pub fn createImageBitmap(_: *const WorkerGlobalScope, source: JS.Value, a: ?JS.Value, sy: ?i32, sw: ?i32, sh: ?i32, options: ?JS.Value, exec: *JS.Execution) !JS.Promise {
+    return ImageBitmap.create(source, a, sy, sw, sh, options, exec.context.local.?, exec.context.page);
 }
 
 pub fn structuredClone(_: *const WorkerGlobalScope, value: JS.Value) !JS.Value {
@@ -1380,6 +1412,21 @@ pub fn clearInterval(self: *WorkerGlobalScope, id: ?u32) void {
     self._timers.clear(id orelse return);
 }
 
+/// Dedicated workers only. There is no rendering step to align with, so frames
+/// are paced by a timer at a 60Hz interval.
+pub fn requestAnimationFrame(self: *WorkerGlobalScope, cb: JS.Function.Temp, exec: *JS.Execution) !u32 {
+    return self._timers.schedule(exec, cb, 16, .{
+        .repeat = false,
+        .params = &.{},
+        .mode = .animation_frame,
+        .name = "worker.requestAnimationFrame",
+    });
+}
+
+pub fn cancelAnimationFrame(self: *WorkerGlobalScope, id: u32) void {
+    self._timers.clear(id);
+}
+
 pub const FunctionSetter = union(enum) {
     func: JS.Function.Global,
     anything: JS.Value,
@@ -1523,6 +1570,7 @@ pub const JsApi = struct {
     pub const crypto = bridge.accessor(WorkerGlobalScope.getCrypto, null, .{});
     pub const performance = bridge.accessor(WorkerGlobalScope.getPerformance, null, .{});
     pub const navigator = bridge.accessor(WorkerGlobalScope.getNavigator, null, .{});
+    pub const indexedDB = bridge.accessor(WorkerGlobalScope.getIndexedDB, null, .{});
     pub const location = bridge.accessor(WorkerGlobalScope.getLocation, null, .{ .deletable = false });
 
     pub const onerror = bridge.accessor(WorkerGlobalScope.getOnError, WorkerGlobalScope.setOnError, .{});
@@ -1531,8 +1579,8 @@ pub const JsApi = struct {
 
     pub const btoa = bridge.function(WorkerGlobalScope.btoa, .{ .dom_exception = true });
     pub const atob = bridge.function(WorkerGlobalScope.atob, .{ .dom_exception = true });
+    pub const createImageBitmap = bridge.function(WorkerGlobalScope.createImageBitmap, .{ .length = 1 });
     pub const structuredClone = bridge.function(WorkerGlobalScope.structuredClone, .{ .dom_exception = true });
-    pub const postMessage = bridge.function(WorkerGlobalScope.postMessage, .{ .dom_exception = true });
     pub const reportError = bridge.function(WorkerGlobalScope.reportError, .{});
     pub const close = bridge.function(WorkerGlobalScope.close, .{});
     pub const fetch = bridge.function(WorkerGlobalScope.fetch, .{});
@@ -1543,9 +1591,6 @@ pub const JsApi = struct {
     pub const setInterval = bridge.function(WorkerGlobalScope.setInterval, .{});
     pub const clearInterval = bridge.function(WorkerGlobalScope.clearInterval, .{});
 
-    pub const onmessage = bridge.accessor(WorkerGlobalScope.getOnMessage, WorkerGlobalScope.setOnMessage, .{});
-    pub const onmessageerror = bridge.accessor(WorkerGlobalScope.getOnMessageError, WorkerGlobalScope.setOnMessageError, .{});
-
-    // Return false since workers don't have secure-context-only APIs
-    pub const isSecureContext = bridge.property(false, .{ .template = false });
+    pub const origin = bridge.accessor(WorkerGlobalScope.getOrigin, WorkerGlobalScope.setOrigin, .{});
+    pub const isSecureContext = bridge.accessor(WorkerGlobalScope.getIsSecureContext, null, .{});
 };

@@ -290,8 +290,6 @@ const ScheduleCallback = struct {
                 invokeTimerCallback(&ls.local, self.exec, self.cb, .{IdleDeadline.init(did_timeout)});
             },
             .animation_frame => {
-                // requestAnimationFrame is window-only; if a worker ever
-                // schedules with this mode it's a programming error.
                 switch (self.exec.context.global) {
                     .frame => |frame| {
                         const started = nanoTimestamp(.monotonic);
@@ -299,7 +297,7 @@ const ScheduleCallback = struct {
                         const elapsed = nanoTimestamp(.monotonic) - started;
                         frame.observeAnimationFrame(if (elapsed <= 0) 0 else @intCast(@divTrunc(elapsed, std.time.ns_per_us)));
                     },
-                    .worker => unreachable,
+                    .worker => |wgs| invokeTimerCallback(&ls.local, self.exec, self.cb, .{wgs._performance.now()}),
                 }
             },
             .normal => invokeTimerCallback(&ls.local, self.exec, self.cb, self.params),

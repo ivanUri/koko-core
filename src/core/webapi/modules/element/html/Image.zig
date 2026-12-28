@@ -218,7 +218,7 @@ fn validDimensions(w: u32, h: u32) ?ImageDimensions {
 
 /// Read dimensions from encoded image headers without decoding pixels.
 /// Supports the formats commonly delivered to browsers by image CDNs.
-fn encodedImageDimensions(bytes: []const u8) ?ImageDimensions {
+pub fn encodedImageDimensions(bytes: []const u8) ?ImageDimensions {
     // PNG: signature + IHDR width/height.
     const png_signature = "\x89PNG\r\n\x1a\n";
     if (bytes.len >= 24 and std.mem.eql(u8, bytes[0..8], png_signature)) {

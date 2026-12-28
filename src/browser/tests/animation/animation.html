@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="box" style="opacity: 1">box</div><script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+function throwsName(fn,name){try{fn();}catch(e){return e.name===name;}return false;}
+
+(async()=>{
+const box=document.getElementById("box");
+
+const animation=box.animate([{opacity:0},{opacity:0.5}],{duration:20,fill:"forwards",id:"fade"});
+check(animation instanceof Animation&&animation instanceof EventTarget,"interfaces");
+check(animation.effect instanceof KeyframeEffect&&animation.effect.target===box,"effect");
+check(animation.timeline===document.timeline,"timeline");
+check(animation.id==="fade"&&animation.playState==="running"&&animation.pending,"initial state");
+check(document.getAnimations()[0]===animation&&box.getAnimations().length===1,"listed");
+const timing=animation.effect.getComputedTiming();
+check(timing.duration===20&&timing.endTime===20&&timing.iterations===1,"computed timing");
+check(animation.effect.getKeyframes()[1].computedOffset===1,"keyframe offsets");
+
+await animation.ready;
+check(!animation.pending&&typeof animation.startTime==="number","ready");
+const event=new Promise(resolve=>animation.onfinish=resolve);
+check(await animation.finished===animation,"finished promise");
+check((await event).type==="finish"&&animation.playState==="finished"&&animation.currentTime===20,"finish");
+animation.commitStyles();
+check(box.style.opacity==="0.5","commit final keyframe");
+animation.cancel();
+check(animation.playState==="idle"&&box.getAnimations().length===0,"cancel");
+
+const half=box.animate({width:["0px","100px"]},{duration:1000,fill:"both",easing:"linear"});
+half.pause();
+half.currentTime=500;
+check(half.playState==="paused"&&half.effect.getComputedTiming().progress===0.5,"seek");
+half.commitStyles();
+check(box.style.width==="50px","interpolation");
+
+const pending=half.finished;
+half.cancel();
+check(await pending.then(()=>false,e=>e.name==="AbortError"),"cancel rejects");
+
+const endless=box.animate(null,{duration:10,iterations:Infinity});
+check(throwsName(()=>endless.finish(),"InvalidStateError"),"infinite finish");
+endless.cancel();
+
+const manual=new Animation(new KeyframeEffect(box,[],50));
+check(manual.playState==="idle","constructed idle");
+manual.finish();
+check(manual.playState==="finished"&&manual.currentTime===50,"manual finish");
+
+let rejected=false;
+try{box.animate([{opacity:0,offset:2}],10);}catch(e){rejected=e instanceof TypeError;}
+check(rejected,"invalid offset");
+
+document.body.id="pass";
+})();
+</script></body>

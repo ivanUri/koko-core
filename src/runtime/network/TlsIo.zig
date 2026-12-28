@@ -16,39 +16,33 @@
 
 const std = @import("std");
 const posix = std.posix;
-const Timer = @import("../../support/timer.zig");
 
 const ssl_c = @import("c_openssl");
 
 const TlsIo = @This();
 
-// WebSocket handshakes are background browser work. They must not hold the
-// fetch worker on a blocking SSL_read when a dev-server endpoint never replies.
-const handshake_timeout_ns: u64 = 5 * std.time.ns_per_s;
-const retry_sleep_ns: u64 = std.time.ns_per_ms;
-
 ctx: *ssl_c.SSL_CTX,
 ssl: *ssl_c.SSL,
 handshake_complete: bool = false,
 
-/// ALPN offering h2 + http/1.1 (Chrome-like) for WPT wss and h2 echo ports.
-const alpn_protos = [_]u8{
-    0x02, 'h', '2',
-    0x08, 'h', 't',
-    't',  'p', '/',
-    '1',  '.', '1',
-};
+/// Chrome offers only http/1.1 when it opens a connection for a WebSocket.
+const alpn_protos = "\x08http/1.1";
 
-pub fn init(hostname: []const u8, socket: posix.socket_t, verify_peer: bool) !TlsIo {
+/// `ca_pem` is the trust store used to verify the peer.
+pub fn init(hostname: []const u8, socket: posix.socket_t, verify_peer: bool, ca_pem: ?[]const u8) !TlsIo {
     const method = ssl_c.TLS_client_method() orelse return error.SslInitFailed;
     const ctx = ssl_c.SSL_CTX_new(method) orelse return error.SslInitFailed;
     errdefer ssl_c.SSL_CTX_free(ctx);
 
-    if (ssl_c.SSL_CTX_set_alpn_protos(ctx, &alpn_protos, @intCast(alpn_protos.len)) != 0) {
+    if (ssl_c.SSL_CTX_set_alpn_protos(ctx, alpn_protos, alpn_protos.len) != 0) {
         return error.SslInitFailed;
     }
 
-    if (!verify_peer) {
+    if (verify_peer) {
+        // Without a trust store every certificate fails, which is the safe side.
+        if (ca_pem) |pem| try addTrustedCerts(ctx, pem);
+        _ = ssl_c.SSL_CTX_set_verify(ctx, ssl_c.SSL_VERIFY_PEER, null);
+    } else {
         _ = ssl_c.SSL_CTX_set_verify(ctx, ssl_c.SSL_VERIFY_NONE, null);
     }
 
@@ -59,11 +53,32 @@ pub fn init(hostname: []const u8, socket: posix.socket_t, verify_peer: bool) !Tl
 
     if (ssl_c.SSL_set_fd(ssl, @intCast(socket)) != 1) return error.SslInitFailed;
 
-    const host_z = try std.fmt.allocPrintSentinel(std.heap.c_allocator, "{s}", .{hostname}, 0);
+    const bare = std.mem.trim(u8, hostname, "[]");
+    const host_z = try std.fmt.allocPrintSentinel(std.heap.c_allocator, "{s}", .{bare}, 0);
     defer std.heap.c_allocator.free(host_z);
-    _ = ssl_c.SSL_set_tlsext_host_name(ssl, host_z.ptr);
+
+    // An IP address is matched against the certificate's IP entries and is
+    // never sent as SNI.
+    const param = ssl_c.SSL_get0_param(ssl);
+    if (ssl_c.X509_VERIFY_PARAM_set1_ip_asc(param, host_z.ptr) != 1) {
+        _ = ssl_c.SSL_set_tlsext_host_name(ssl, host_z.ptr);
+        if (verify_peer and ssl_c.SSL_set1_host(ssl, host_z.ptr) != 1) return error.SslInitFailed;
+    }
 
     return .{ .ctx = ctx, .ssl = ssl };
+}
+
+fn addTrustedCerts(ctx: *ssl_c.SSL_CTX, pem: []const u8) !void {
+    const bio = ssl_c.BIO_new_mem_buf(pem.ptr, @intCast(pem.len)) orelse return error.SslInitFailed;
+    defer _ = ssl_c.BIO_free(bio);
+
+    const store = ssl_c.SSL_CTX_get_cert_store(ctx);
+    while (ssl_c.PEM_read_bio_X509(bio, null, null, null)) |cert| {
+        defer ssl_c.X509_free(cert);
+        _ = ssl_c.X509_STORE_add_cert(store, cert);
+    }
+    // Reaching the end of the bundle leaves an error on the queue.
+    ssl_c.ERR_clear_error();
 }
 
 pub fn deinit(self: *TlsIo) void {
@@ -75,72 +90,18 @@ pub fn deinit(self: *TlsIo) void {
     ssl_c.SSL_CTX_free(self.ctx);
 }
 
-pub fn connectBlocking(self: *TlsIo) !void {
-    var timer = Timer.start() catch return error.TlsHandshakeFailed;
-    while (true) {
-        if (timer.read() >= handshake_timeout_ns) return error.TlsHandshakeTimeout;
-        const rc = ssl_c.SSL_connect(self.ssl);
-        if (rc == 1) {
-            self.handshake_complete = true;
-            return;
-        }
-        const err = ssl_c.SSL_get_error(self.ssl, rc);
-        switch (err) {
-            ssl_c.SSL_ERROR_WANT_READ, ssl_c.SSL_ERROR_WANT_WRITE => {
-                if (ssl_c.SSL_pending(self.ssl) > 0) continue;
-                Timer.sleepNanoseconds(retry_sleep_ns);
-                continue;
-            },
-            ssl_c.SSL_ERROR_SSL => return error.SslProtocolError,
-            else => return error.TlsHandshakeFailed,
-        }
+/// Advances the handshake without blocking. True once it has completed.
+pub fn handshake(self: *TlsIo) !bool {
+    const rc = ssl_c.SSL_connect(self.ssl);
+    if (rc == 1) {
+        self.handshake_complete = true;
+        return true;
     }
-}
-
-/// Blocking read for handshake/bootstrap (e.g. nghttp2 session init). Returns >0 bytes,
-/// 0 on clean EOF, or an error.
-pub fn readBlocking(self: *TlsIo, buf: []u8) !usize {
-    var timer = Timer.start() catch return error.TlsHandshakeFailed;
-    while (true) {
-        if (timer.read() >= handshake_timeout_ns) return error.TlsHandshakeTimeout;
-        const n = ssl_c.SSL_read(self.ssl, buf.ptr, @intCast(buf.len));
-        if (n > 0) return @intCast(n);
-        const err = ssl_c.SSL_get_error(self.ssl, n);
-        switch (err) {
-            ssl_c.SSL_ERROR_ZERO_RETURN => return 0,
-            ssl_c.SSL_ERROR_WANT_READ, ssl_c.SSL_ERROR_WANT_WRITE => {
-                if (ssl_c.SSL_pending(self.ssl) > 0) continue;
-                Timer.sleepNanoseconds(retry_sleep_ns);
-                continue;
-            },
-            ssl_c.SSL_ERROR_SSL => return error.SslProtocolError,
-            else => return error.TlsIoError,
-        }
-    }
-}
-
-/// Blocking write of the full buffer (used during TLS/H2 handshake on a blocking socket).
-pub fn writeBlocking(self: *TlsIo, data: []const u8) !void {
-    var timer = Timer.start() catch return error.TlsHandshakeFailed;
-    var pos: usize = 0;
-    while (pos < data.len) {
-        if (timer.read() >= handshake_timeout_ns) return error.TlsHandshakeTimeout;
-        const n = ssl_c.SSL_write(self.ssl, data[pos..].ptr, @intCast(data.len - pos));
-        if (n > 0) {
-            pos += @intCast(n);
-            continue;
-        }
-        const err = ssl_c.SSL_get_error(self.ssl, n);
-        switch (err) {
-            ssl_c.SSL_ERROR_WANT_READ, ssl_c.SSL_ERROR_WANT_WRITE => {
-                if (ssl_c.SSL_pending(self.ssl) > 0) continue;
-                Timer.sleepNanoseconds(retry_sleep_ns);
-                continue;
-            },
-            ssl_c.SSL_ERROR_SSL => return error.SslProtocolError,
-            else => return error.TlsIoError,
-        }
-    }
+    return switch (ssl_c.SSL_get_error(self.ssl, rc)) {
+        ssl_c.SSL_ERROR_WANT_READ, ssl_c.SSL_ERROR_WANT_WRITE => false,
+        ssl_c.SSL_ERROR_SSL => error.SslProtocolError,
+        else => error.TlsHandshakeFailed,
+    };
 }
 
 pub fn read(self: *TlsIo, buf: []u8) !usize {
@@ -153,15 +114,6 @@ pub fn write(self: *TlsIo, data: []const u8) !usize {
     const n = ssl_c.SSL_write(self.ssl, data.ptr, @intCast(data.len));
     if (n > 0) return @intCast(n);
     return try mapSslError(self.ssl, n);
-}
-
-/// Negotiated ALPN protocol after `connectBlocking` (e.g. `"h2"` or `"http/1.1"`).
-pub fn alpnProtocol(self: *const TlsIo) []const u8 {
-    var data: ?[*]const u8 = null;
-    var len: c_uint = 0;
-    ssl_c.SSL_get0_alpn_selected(self.ssl, &data, &len);
-    if (data == null or len == 0) return "";
-    return data.?[0..len];
 }
 
 fn mapSslError(ssl: *ssl_c.SSL, rc: c_int) !usize {

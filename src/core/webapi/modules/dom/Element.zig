@@ -25,6 +25,8 @@ const EventTarget = @import("../event/EventTarget.zig");
 const collections = @import("../collections/collections.zig");
 const Selector = @import("../selector/Selector.zig");
 const Animation = @import("../animation/Animation.zig");
+const KeyframeEffect = @import("../animation/effect.zig").KeyframeEffect;
+const DocumentTimeline = @import("../animation/timeline.zig").DocumentTimeline;
 const DOMStringMap = @import("../element/DOMStringMap.zig");
 const CSSStyleProperties = @import("../css/CSSStyleProperties.zig");
 const TypedOM = @import("../css/TypedOM.zig");
@@ -118,10 +120,6 @@ _type: Type,
 _proto: *Node,
 _namespace: Namespace = .html,
 _attributes: ?*Attribute.List = null,
-/// Web Animations created for this element. The DOM element remains
-/// authoritative; animation objects are document-arena owned and are exposed
-/// through getAnimations() until the element's document is torn down.
-_animations: std.ArrayListUnmanaged(*Animation) = .empty,
 
 pub const Type = union(enum) {
     html: *Html,
@@ -1206,8 +1204,18 @@ pub fn getOrCreateStyle(self: *Element, frame: *Frame) !*CSSStyleProperties {
     }
     return gop.value_ptr.*;
 }
-pub fn computedStyleMap(self: *Element, frame: *Frame) !*TypedOM {
-    return TypedOM.init(self, self.asNode().ownerFrame(frame));
+pub fn computedStyleMap(self: *Element, frame: *Frame) !*TypedOM.StylePropertyMapReadOnly {
+    return TypedOM.computed(self, self.asNode().ownerFrame(frame));
+}
+
+pub fn getAttributeStyleMap(self: *Element, frame: *Frame) !*TypedOM.StylePropertyMap {
+    const owner_frame = self.asNode().ownerFrame(frame);
+    const gop = try owner_frame._element_style_maps.getOrPut(owner_frame.arena, self);
+    if (!gop.found_existing) {
+        errdefer _ = owner_frame._element_style_maps.remove(self);
+        gop.value_ptr.* = try TypedOM.StylePropertyMap.create(self, owner_frame);
+    }
+    return gop.value_ptr.*;
 }
 
 fn getStyle(self: *Element, frame: *Frame) ?*CSSStyleProperties {
@@ -1540,18 +1548,31 @@ pub fn querySelectorAll(self: *Element, input: []const u8, frame: *Frame) !*Sele
     return Selector.querySelectorAll(self.asNode(), input, frame);
 }
 
-pub fn getAnimations(self: *const Element) []*Animation {
-    return self._animations.items;
+const GetAnimationsOptions = struct {
+    subtree: bool = false,
+};
+
+pub fn getAnimations(self: *Element, options: ?GetAnimationsOptions, frame: *Frame) ![]const *Animation {
+    const subtree = if (options) |o| o.subtree else false;
+    return Animation.relevant(self, subtree, self.asNode().ownerFrame(frame));
 }
 
-pub fn animate(self: *Element, _: ?js.Object, _: ?js.Object, frame: *Frame) !*Animation {
-    const animation = try Animation.init(frame);
-    errdefer animation.deinit(frame._page);
-    try self._animations.append(frame.arena, animation);
-    errdefer _ = self._animations.pop();
-    // Element.animate() starts the animation immediately. The animation
-    // object is retained by the element so getAnimations() observes it.
-    try animation.play(frame);
+/// Element.animate(): create a KeyframeEffect for this element and play it.
+pub fn animate(self: *Element, keyframes: ?js.Value, options: ?js.Value, frame: *Frame) !*Animation {
+    const owner = self.asNode().ownerFrame(frame);
+    const effect = try KeyframeEffect.create(self, keyframes, options, frame);
+    const timeline = try DocumentTimeline.of(owner);
+    const animation = try Animation.create(effect._proto, timeline._proto, owner);
+    if (options) |value| {
+        if (value.isObject()) {
+            const id = try value.toObject().get("id");
+            if (!id.isUndefined()) {
+                const local = frame.js.local orelse return error.NotHandled;
+                try animation.setId(try local.jsValueToZig([]const u8, id), owner);
+            }
+        }
+    }
+    try animation.play(owner);
     return animation;
 }
 

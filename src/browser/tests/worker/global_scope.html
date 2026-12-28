@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+const source = `
+  onmessage = async function () {
+    const result = {};
+    const check = async (label, probe) => {
+      try {
+        result[label] = (await probe()) === true;
+      } catch (error) {
+        result[label] = String(error);
+      }
+    };
+
+    await check("name", () => name === "probe");
+    await check("origin", () => typeof origin === "string" && origin.length > 0);
+    await check("secureContext", () => typeof isSecureContext === "boolean");
+
+    // APIs that build promises or wrappers must use the worker's own realm.
+    await check("exportKey", async () => {
+      const key = await crypto.subtle.importKey(
+        "raw", new Uint8Array([1, 2, 3, 4]), { name: "HMAC", hash: "SHA-256" }, true, ["sign"]);
+      const promise = crypto.subtle.exportKey("raw", key);
+      if (!(promise instanceof Promise)) return false;
+      return (await promise).byteLength === 4;
+    });
+    await check("permissions", async () => {
+      const status = await navigator.permissions.query({ name: "geolocation" });
+      return typeof status.state === "string";
+    });
+    await check("storageEstimate", async () => (await navigator.storage.estimate()).quota > 0);
+
+    await check("fileReaderSync", () => {
+      const reader = new FileReaderSync();
+      const blob = new Blob(["hi"], { type: "text/plain" });
+      return reader.readAsText(blob) === "hi" &&
+        reader.readAsBinaryString(blob) === "hi" &&
+        reader.readAsArrayBuffer(blob).byteLength === 2 &&
+        reader.readAsDataURL(blob) === "data:text/plain;base64,aGk=";
+    });
+
+    await check("constructors", () =>
+      new CustomEvent("x", { detail: 1 }).detail === 1 &&
+      new DOMMatrix().translate(1, 2).e === 1 &&
+      new DOMPoint(3).x === 3 &&
+      new DOMRect(0, 0, 4, 5).bottom === 5 &&
+      typeof Path2D === "function" &&
+      typeof EventSource === "function" &&
+      typeof TaskController === "function");
+
+    await check("performanceMarks", () => {
+      performance.mark("start");
+      performance.measure("span", "start");
+      return performance.getEntriesByName("span").length === 1;
+    });
+
+    await check("animationFrame", () => new Promise(resolve => {
+      const cancelled = requestAnimationFrame(() => resolve(false));
+      cancelAnimationFrame(cancelled);
+      requestAnimationFrame(time => resolve(typeof time === "number"));
+    }));
+
+    postMessage(result);
+  };
+`;
+
+const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+const worker = new Worker(url, { name: "probe" });
+
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+function finish(passed, message) {
+  worker.terminate();
+  URL.revokeObjectURL(url);
+  document.body.id = passed ? "pass" : "fail";
+  document.body.textContent = message;
+}
+
+worker.onerror = event => finish(false, `worker error: ${event.message || "unknown"}`);
+worker.onmessage = event => {
+  const failures = Object.entries(event.data).filter(([, value]) => value !== true);
+  finish(failures.length === 0, failures.length ? JSON.stringify(failures) : "pass");
+};
+worker.postMessage("check");
+</script>

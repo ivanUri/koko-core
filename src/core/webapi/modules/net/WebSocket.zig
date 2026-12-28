@@ -32,12 +32,19 @@ const CloseEvent = @import("../event/CloseEvent.zig");
 const MessageEvent = @import("../event/MessageEvent.zig");
 
 const log = @import("../../../../support/log.zig");
+const datetime = @import("../../../../support/datetime.zig");
+const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
 const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const WebSocket = @This();
 
+const close_timeout_ms = 30 * std.time.ms_per_s;
+
 _rc: RC(u8) = .{},
+/// The window or worker that created the socket; events are dispatched there.
+_exec: *const Execution,
+/// The document that owns the connection (a worker's parent document).
 _frame: *Frame,
 _page: *Page,
 _proto: *EventTarget,
@@ -59,9 +66,21 @@ _kill_pending: bool = false,
 _send_queue: std.ArrayList(Message) = .empty,
 _send_offset: usize = 0,
 
-// close info for event dispatch
-_close_code: u16 = 1000,
+// What this side puts in its close frame.
+_close_code: u16 = 1005,
 _close_reason: []const u8 = "",
+
+// What the peer's close frame said; drives the close event.
+_close_received: bool = false,
+_received_code: u16 = 1005,
+_received_reason: []const u8 = "",
+
+/// Set while CLOSING so that a silent peer cannot keep the socket forever.
+_close_deadline_ms: u64 = 0,
+/// close() during CONNECTING fails the connection on the next poll.
+_abandoned: bool = false,
+/// Bytes passed to send() after closing started; they stay in bufferedAmount.
+_discarded_bytes: u64 = 0,
 
 // negotiated protocol
 _protocol: []const u8 = "",
@@ -105,36 +124,29 @@ fn normalizeWebSocketUrl(allocator: Allocator, base: [:0]const u8, url: []const 
     return error.SyntaxError;
 }
 
-pub fn init(url: []const u8, protocols: [][]const u8, frame: *Frame) !*WebSocket {
-    for (protocols) |protocol| {
-        if (!isValidProtocol(protocol)) {
-            return error.SyntaxError;
-        }
-    }
-    for (protocols, 0..) |a, i| {
-        for (protocols[i + 1 ..]) |b| {
-            if (std.ascii.eqlIgnoreCase(a, b)) return error.SyntaxError;
-        }
-    }
+pub fn init(url: []const u8, protocols_: ?js.Value, exec: *const Execution) !*WebSocket {
+    const arena = try exec.getArena(.medium, "WebSocket");
+    errdefer exec.releaseArena(arena);
 
-    const arena = try frame.getArena(.medium, "WebSocket");
-    errdefer frame.releaseArena(arena);
+    const protocols = try parseProtocols(arena, protocols_);
+    const resolved_url = try normalizeWebSocketUrl(arena, exec.base(), url);
 
-    const resolved_url = try normalizeWebSocketUrl(arena, frame.base(), url);
-
-    const http_client = &frame._session.browser.http_client;
+    const frame: *Frame = switch (exec.context.global) {
+        .frame => |f| f,
+        .worker => |w| w._worker._frame,
+    };
+    const page = exec.context.page;
+    const http_client = &page.session.browser.http_client;
     const origin = try frame.requestOrigin();
+    // Mixed content: a secure document may only open wss: (loopback excepted).
+    if (std.mem.startsWith(u8, origin, "https://") and isInsecureRemote(resolved_url)) return error.SecurityError;
 
-    const protocols_copy = try arena.alloc([]const u8, protocols.len);
-    for (protocols, 0..) |protocol, i| {
-        protocols_copy[i] = try arena.dupe(u8, protocol);
-    }
+    const client = try WebSocketClient.create(arena, resolved_url, origin, protocols);
 
-    const client = try WebSocketClient.create(arena, resolved_url, origin, protocols_copy);
-
-    const self = try frame._factory.eventTargetWithAllocator(arena, WebSocket{
+    const self = try exec._factory.eventTargetWithAllocator(arena, WebSocket{
+        ._exec = exec,
         ._frame = frame,
-        ._page = frame._page,
+        ._page = page,
         ._client = client,
         ._arena = arena,
         ._proto = undefined,
@@ -150,6 +162,53 @@ pub fn init(url: []const u8, protocols: [][]const u8, frame: *Frame) !*WebSocket
 
     self.acquireRef();
     return self;
+}
+
+fn isInsecureRemote(url: []const u8) bool {
+    if (!std.mem.startsWith(u8, url, "ws://")) return false;
+    const rest = url["ws://".len..];
+    var authority = rest[0 .. std.mem.indexOfAny(u8, rest, "/?#") orelse rest.len];
+    if (std.mem.lastIndexOfScalar(u8, authority, '@')) |at| authority = authority[at + 1 ..];
+    if (std.mem.startsWith(u8, authority, "[::1]")) return false;
+    const host = authority[0 .. std.mem.indexOfScalar(u8, authority, ':') orelse authority.len];
+    if (std.mem.eql(u8, host, "localhost") or std.mem.endsWith(u8, host, ".localhost")) return false;
+    const loopback_v4 = std.mem.startsWith(u8, host, "127.") and
+        std.mem.indexOfNone(u8, host, "0123456789.") == null;
+    return !loopback_v4;
+}
+
+test "mixed content applies only to remote ws: targets" {
+    try std.testing.expect(isInsecureRemote("ws://example.test/a"));
+    try std.testing.expect(isInsecureRemote("ws://127.example.test/"));
+    try std.testing.expect(!isInsecureRemote("wss://example.test/"));
+    try std.testing.expect(!isInsecureRemote("ws://localhost:9/"));
+    try std.testing.expect(!isInsecureRemote("ws://127.0.0.1:9584/"));
+    try std.testing.expect(!isInsecureRemote("ws://[::1]/"));
+}
+
+/// The argument is a string or a sequence of strings.
+fn parseProtocols(arena: Allocator, value_: ?js.Value) ![]const []const u8 {
+    const value = value_ orelse return &.{};
+    if (value.isUndefined()) return &.{};
+
+    var list: std.ArrayList([]const u8) = .empty;
+    if (value.isArray()) {
+        const array = value.toArray();
+        for (0..array.len()) |i| {
+            const entry = try array.get(@intCast(i));
+            try list.append(arena, try entry.toStringSliceWithAlloc(arena));
+        }
+    } else {
+        try list.append(arena, try value.toStringSliceWithAlloc(arena));
+    }
+
+    for (list.items, 0..) |protocol, i| {
+        if (!isValidProtocol(protocol)) return error.SyntaxError;
+        for (list.items[i + 1 ..]) |other| {
+            if (std.ascii.eqlIgnoreCase(protocol, other)) return error.SyntaxError;
+        }
+    }
+    return list.items;
 }
 
 pub fn deinit(self: *WebSocket, page: *Page) void {
@@ -168,9 +227,7 @@ pub fn deinit(self: *WebSocket, page: *Page) void {
         func.release();
     }
 
-    for (self._send_queue.items) |msg| {
-        msg.deinit(page);
-    }
+    self.releaseQueued();
 
     page.releaseArena(self._arena);
 }
@@ -206,9 +263,10 @@ fn finishDeferredCleanup(self: *WebSocket) void {
 }
 
 pub fn disconnected(self: *WebSocket, err_: ?anyerror) void {
-    // H2/wss may surface EOF as ConnectionClosed after a completed close handshake.
-    const was_clean = self._ready_state == .closing and
-        (err_ == null or err_.? == error.ConnectionClosed);
+    if (self._ready_state == .closed) return self.finishDeferredCleanup();
+
+    // Clean means the peer completed the closing handshake.
+    const was_clean = self._close_received;
     self._ready_state = .closed;
 
     if (err_) |err| {
@@ -220,10 +278,10 @@ pub fn disconnected(self: *WebSocket, err_: ?anyerror) void {
     defer self.finishDeferredCleanup();
 
     // Teardown / navigated-away: update state only — no DOM events (XHR pattern).
-    if (!self._frame.js.execution.canEnterJs(.allow_draining)) return;
+    if (!self._exec.canEnterJs(.allow_draining)) return;
 
-    const code = if (was_clean) self._close_code else 1006;
-    const reason = if (was_clean) self._close_reason else "";
+    const code = if (was_clean) self._received_code else 1006;
+    const reason = if (was_clean) self._received_reason else "";
 
     if (!was_clean) {
         self.dispatchErrorEvent() catch |err| {
@@ -241,13 +299,18 @@ fn cleanup(self: *WebSocket) void {
         self._http_client.untrackNativeWebSocket(self);
         client.deinit();
         self._client = null;
+        self.releaseQueued();
         self.releaseRef(self._page);
-        self._send_queue.clearRetainingCapacity();
     }
 }
 
+fn releaseQueued(self: *WebSocket) void {
+    for (self._send_queue.items) |msg| msg.deinit(self._page);
+    self._send_queue.clearRetainingCapacity();
+}
+
 fn applyHandshakeSetCookies(self: *WebSocket, set_cookies: []const []const u8) void {
-    const jar = &self._frame._session.cookie_jar;
+    const jar = &self._page.session.cookie_jar;
     for (set_cookies) |set_cookie| {
         jar.populateFromResponse(self._url, set_cookie, self._frame.topLevelUrl()) catch |err| {
             log.warn(.websocket, "handshake Set-Cookie ignored", .{ .raw = set_cookie, .err = err });
@@ -257,7 +320,7 @@ fn applyHandshakeSetCookies(self: *WebSocket, set_cookies: []const []const u8) v
 
 fn getHandshakeCookieHeader(self: *WebSocket) !?[]const u8 {
     var buf = std.Io.Writer.Allocating.init(self._arena);
-    try self._frame._session.cookie_jar.forRequest(self._url, &buf.writer, .{
+    try self._page.session.cookie_jar.forRequest(self._url, &buf.writer, .{
         .is_http = true,
         .origin_url = self._frame.url,
         .top_level_url = self._frame.topLevelUrl(),
@@ -267,8 +330,7 @@ fn getHandshakeCookieHeader(self: *WebSocket) !?[]const u8 {
     return try self._arena.dupe(u8, buf.written());
 }
 
-/// Promote to OPEN and fire the open event when the native client is ready but
-/// WebSocket._ready_state is still CONNECTING (sync h2/wss connect or race).
+/// Promotes to OPEN and fires the open event.
 fn dispatchOpenIfReady(
     self: *WebSocket,
     client: *const WebSocketClient,
@@ -282,7 +344,7 @@ fn dispatchOpenIfReady(
     self._ready_state = .open;
     self._protocol = protocol orelse client.negotiated_protocol;
     log.info(.websocket, "connected", .{ .url = self._url });
-    if (self._frame.js.execution.canEnterJs(.allow_draining)) {
+    if (self._exec.canEnterJs(.allow_draining)) {
         self.dispatchOpenEvent() catch |err| {
             log.err(.websocket, "open event fail", .{ .err = err });
         };
@@ -300,38 +362,44 @@ pub fn pollNative(self: *WebSocket) !bool {
         if (self._poll_depth == 0 and self._kill_pending) self.finishDeferredCleanup();
     }
 
-    if (self._frame._realm_state == .dead or self._frame._realm_state == .draining or self._frame.isGoingAway()) {
+    if (self.ownerGone()) {
         self.kill();
         return true;
     }
     if (self._ready_state == .closed) return false;
 
+    if (self._abandoned) {
+        self.disconnected(error.ConnectionAborted);
+        return true;
+    }
+    if (self._ready_state == .closing and self._close_deadline_ms != 0 and
+        datetime.milliTimestamp(.monotonic) >= self._close_deadline_ms)
+    {
+        self.disconnected(null);
+        return true;
+    }
+
     const client = &(self._client orelse return false);
 
     if (client.state == .connecting) {
         const cookie_header = try self.getHandshakeCookieHeader();
+        const ca_pem: ?[]const u8 = if (self._http_client.network.ca_blob) |ca|
+            @as([*]const u8, @ptrCast(ca.data))[0..ca.len]
+        else
+            null;
         client.start(self._url, .{
             .ip_filter = self._http_client.network.ip_filter,
             .tls_verify = self._http_client.tls_verify,
             .cookie_header = cookie_header,
             .proxy = self._http_client.currentProxy(),
             .user_agent = self._http_client.getUserAgent(),
+            .ca_pem = ca_pem,
         });
         if (client.state == .closed) {
             self.disconnected(error.ConnectionRefused);
             return true;
         }
-        if (client.state == .open and self._ready_state == .connecting) {
-            if (try self.dispatchOpenIfReady(client, null, client.takeSetCookies())) return true;
-            if (self._client == null or self._kill_pending) return true;
-        }
         return false;
-    }
-
-    // start() may have completed synchronously (h2/wss) before this poll tick.
-    if (client.state == .open and self._ready_state == .connecting) {
-        if (try self.dispatchOpenIfReady(client, null, client.takeSetCookies())) return true;
-        if (self._client == null or self._kill_pending) return true;
     }
 
     const result = client.poll() catch |err| {
@@ -366,29 +434,46 @@ pub fn pollNative(self: *WebSocket) !bool {
     }
 }
 
+fn ownerGone(self: *const WebSocket) bool {
+    const frame = self._frame;
+    if (frame._realm_state == .dead or frame._realm_state == .draining or frame.isGoingAway()) return true;
+    return switch (self._exec.context.global) {
+        .frame => false,
+        .worker => |w| w._closed or w._worker._terminated,
+    };
+}
+
+fn startClosing(self: *WebSocket) !void {
+    self._ready_state = .closing;
+    self._close_deadline_ms = datetime.milliTimestamp(.monotonic) + close_timeout_ms;
+    try self.queueMessage(.close);
+}
+
 fn handleIncomingFrame(self: *WebSocket, frame_type: WebSocketClient.FrameType, data: []const u8) !void {
     switch (frame_type) {
         .text, .binary => {
+            // Data that arrives after close() is not delivered.
+            if (self._ready_state != .open) return;
+            if (frame_type == .text and !std.unicode.utf8ValidateSlice(data)) {
+                return self.disconnected(error.InvalidUtf8);
+            }
             const ws_type: http.WsFrameType = if (frame_type == .text) .text else .binary;
             try self.dispatchMessageEvent(data, ws_type);
         },
         .close => {
-            const received_code = if (data.len >= 2)
-                @as(u16, data[0]) << 8 | data[1]
-            else
-                1005;
+            self._close_received = true;
+            self._received_code = if (data.len >= 2) @as(u16, data[0]) << 8 | data[1] else 1005;
+            self._received_reason = if (data.len > 2) try self._arena.dupe(u8, data[2..]) else "";
 
             if (self._ready_state == .closing) {
+                // Our close frame must be on the wire before the socket goes.
+                try self.flushSendQueue();
                 self.disconnected(null);
             } else {
-                self._close_code = received_code;
-                if (data.len > 2) {
-                    self._close_reason = try self._arena.dupe(u8, data[2..]);
-                } else {
-                    self._close_reason = "";
-                }
-                self._ready_state = .closing;
-                try self.queueMessage(.close);
+                // Echo, then wait for the server to drop the connection.
+                self._close_code = self._received_code;
+                self._close_reason = self._received_reason;
+                try self.startClosing();
             }
         },
         .ping => {
@@ -427,13 +512,13 @@ fn flushSendQueue(self: *WebSocket) !void {
             .text => |content| {
                 try client.queueFrame(.text, content.data);
                 const removed = self._send_queue.orderedRemove(0);
-                removed.deinit(self._frame._page);
+                removed.deinit(self._page);
                 self._send_offset = 0;
             },
             .binary => |content| {
                 try client.queueFrame(.binary, content.data);
                 const removed = self._send_queue.orderedRemove(0);
-                removed.deinit(self._frame._page);
+                removed.deinit(self._page);
                 self._send_offset = 0;
             },
         }
@@ -456,118 +541,60 @@ fn isValidProtocol(protocol: []const u8) bool {
     return true;
 }
 
-const SendData = union(enum) {
-    blob: *Blob,
-    js_val: js.Value,
-};
-
-const BinaryData = union(enum) {
-    int8: []i8,
-    uint8: []u8,
-    int16: []i16,
-    uint16: []u16,
-    int32: []i32,
-    uint32: []u32,
-    int64: []i64,
-    uint64: []u64,
-    float32: []f32,
-    float64: []f64,
-
-    fn asBuffer(self: BinaryData) []u8 {
-        return switch (self) {
-            .int8 => |b| @as([*]u8, @ptrCast(b.ptr))[0..b.len],
-            .uint8 => |b| b,
-            inline .int16, .uint16 => |b| @as([*]u8, @ptrCast(b.ptr))[0 .. b.len * 2],
-            inline .int32, .uint32, .float32 => |b| @as([*]u8, @ptrCast(b.ptr))[0 .. b.len * 4],
-            inline .int64, .uint64, .float64 => |b| @as([*]u8, @ptrCast(b.ptr))[0 .. b.len * 8],
-        };
-    }
-};
-
-pub fn send(self: *WebSocket, data: SendData) !void {
-    if (self._ready_state != .open) {
+/// Accepts a Blob, a BufferSource, or anything else converted to a string.
+pub fn send(self: *WebSocket, data: js.Value) !void {
+    if (self._ready_state == .connecting) {
         return error.InvalidStateError;
     }
 
-    switch (data) {
-        .blob => |blob| {
-            const arena = try self._frame.getArena(blob._slice.len, "WebSocket.message");
-            errdefer self._frame.releaseArena(arena);
-            try self.queueMessage(.{ .binary = .{
-                .arena = arena,
-                .data = try arena.dupe(u8, blob._slice),
-            } });
-        },
-        .js_val => |js_val| {
-            if (js_val.isNullOrUndefined()) {
-                const arena = try self._frame.getArena(4, "WebSocket.message");
-                errdefer self._frame.releaseArena(arena);
-                try self.queueMessage(.{ .text = .{
-                    .arena = arena,
-                    .data = try arena.dupe(u8, "null"),
-                } });
-            } else if (js_val.isString()) |str| {
-                const arena = try self._frame.getArena(str.len(), "WebSocket.message");
-                errdefer self._frame.releaseArena(arena);
-                try self.queueMessage(.{ .text = .{
-                    .arena = arena,
-                    .data = try str.toSliceWithAlloc(arena),
-                } });
-            } else if (js_val.isArrayBuffer() or js_val.isArrayBufferView() or js_val.isTypedArray()) {
-                const view_bytes = try js_val.toStringSmart();
-                const arena = try self._frame.getArena(view_bytes.len, "WebSocket.message");
-                errdefer self._frame.releaseArena(arena);
-                try self.queueMessage(.{ .binary = .{
-                    .arena = arena,
-                    .data = try arena.dupe(u8, view_bytes),
-                } });
-            } else {
-                const binary = try js_val.toZig(BinaryData);
-                const buffer = binary.asBuffer();
+    var binary = true;
+    const bytes: []const u8 = blk: {
+        if (data.isObject()) {
+            if (data.toZig(*Blob)) |blob| break :blk blob._slice else |_| {}
+        }
+        if (data.isArrayBuffer() or data.isArrayBufferView() or data.isTypedArray()) {
+            break :blk try data.toStringSmart();
+        }
+        binary = false;
+        break :blk try data.toStringSliceWithAlloc(self._exec.call_arena);
+    };
 
-                const arena = try self._frame.getArena(buffer.len, "WebSocket.message");
-                errdefer self._frame.releaseArena(arena);
-                try self.queueMessage(.{ .binary = .{
-                    .arena = arena,
-                    .data = try arena.dupe(u8, buffer),
-                } });
-            }
-        },
-    }
-}
-
-pub fn close(self: *WebSocket, code_: ?u16, reason_: ?[]const u8) !void {
-    if (self._ready_state == .closing or self._ready_state == .closed) {
+    if (self._ready_state != .open) {
+        self._discarded_bytes +|= bytes.len;
         return;
     }
 
+    const arena = try self._exec.getArena(@as(usize, @max(bytes.len, 1)), "WebSocket.message");
+    errdefer self._exec.releaseArena(arena);
+    const content = Message.Content{ .arena = arena, .data = try arena.dupe(u8, bytes) };
+    try self.queueMessage(if (binary) .{ .binary = content } else .{ .text = content });
+}
+
+pub fn close(self: *WebSocket, code_: ?u16, reason_: ?[]const u8) !void {
     if (code_) |code| {
         if (code != 1000 and (code < 3000 or code > 4999)) {
             return error.InvalidAccessError;
         }
     }
 
-    if (reason_) |reason| {
-        if (reason.len > 123) return error.SyntaxError;
-    }
-
-    // 1005 = no status code in the close frame (close() without a code argument).
-    const code = code_ orelse 1005;
     const reason = reason_ orelse "";
+    if (reason.len > 123) return error.SyntaxError;
 
-    if (self._ready_state == .connecting) {
-        self._ready_state = .closed;
-        self.cleanup();
-        if (self._frame.js.execution.canEnterJs(.allow_draining)) {
-            try self.dispatchCloseEvent(code, reason, false);
-        }
+    if (self._ready_state == .closing or self._ready_state == .closed) {
         return;
     }
 
-    self._ready_state = .closing;
-    self._close_code = code;
+    if (self._ready_state == .connecting) {
+        // The error and close events are delivered asynchronously.
+        self._ready_state = .closing;
+        self._abandoned = true;
+        return;
+    }
+
+    // 1005 = no status code in the close frame. A reason needs a code.
+    self._close_code = code_ orelse if (reason.len > 0) 1000 else 1005;
     self._close_reason = try self._arena.dupe(u8, reason);
-    try self.queueMessage(.close);
+    try self.startClosing();
 }
 
 pub fn getUrl(self: *const WebSocket) []const u8 {
@@ -579,14 +606,14 @@ pub fn getReadyState(self: *const WebSocket) u16 {
 }
 
 pub fn getBufferedAmount(self: *const WebSocket) u32 {
-    var buffered: u32 = 0;
+    var buffered = self._discarded_bytes;
     for (self._send_queue.items) |msg| {
         switch (msg) {
-            .text, .binary => |byte_msg| buffered += @intCast(byte_msg.data.len),
-            .close => buffered += @intCast(2 + self._close_reason.len),
+            .text, .binary => |byte_msg| buffered +|= byte_msg.data.len,
+            .close => {},
         }
     }
-    return buffered;
+    return std.math.cast(u32, buffered) orelse std.math.maxInt(u32);
 }
 
 pub fn getBinaryType(self: *const WebSocket) []const u8 {
@@ -656,27 +683,27 @@ pub fn setOnClose(self: *WebSocket, cb_: ?js.Function) !void {
 }
 
 fn dispatchOpenEvent(self: *WebSocket) !void {
-    const frame = self._frame;
+    const exec = self._exec;
     const target = self.asEventTarget();
 
-    if (frame._event_manager.hasDirectListeners(target, "open", self._on_open)) {
-        const event = try Event.initTrusted(comptime .wrap("open"), .{}, frame._page);
-        try frame._event_manager.dispatchDirect(target, event, self._on_open, .{ .context = "WebSocket open" });
+    if (exec.hasDirectListeners(target, "open", self._on_open)) {
+        const event = try Event.initTrusted(comptime .wrap("open"), .{}, self._page);
+        try exec.dispatch(target, event, self._on_open, .{ .context = "WebSocket open" });
     }
 }
 
 fn dispatchMessageEvent(self: *WebSocket, data: []const u8, frame_type: http.WsFrameType) !void {
-    const frame = self._frame;
-    if (!frame.js.execution.canEnterJs(.allow_draining)) return;
+    const exec = self._exec;
+    if (!exec.canEnterJs(.allow_draining)) return;
 
     const target = self.asEventTarget();
 
-    if (frame._event_manager.hasDirectListeners(target, "message", self._on_message)) {
+    if (exec.hasDirectListeners(target, "message", self._on_message)) {
         const msg_data: MessageEvent.Data = if (frame_type == .binary)
             switch (self._binary_type) {
                 .arraybuffer => .{ .arraybuffer = .{ .values = data } },
                 .blob => blk: {
-                    const blob = try Blob.initFromBytes(data, "", false, frame._page);
+                    const blob = try Blob.initFromBytes(data, "", false, self._page);
                     blob.acquireRef();
                     break :blk .{ .blob = blob };
                 },
@@ -684,35 +711,39 @@ fn dispatchMessageEvent(self: *WebSocket, data: []const u8, frame_type: http.WsF
         else
             .{ .string = data };
 
+        const origin = try std.fmt.allocPrint(exec.call_arena, "{s}//{s}", .{
+            URL.getProtocol(self._url),
+            URL.getHost(self._url),
+        });
         const event = try MessageEvent.initTrusted(comptime .wrap("message"), .{
             .data = msg_data,
-            .origin = "",
-        }, frame._page);
-        try frame._event_manager.dispatchDirect(target, event.asEvent(), self._on_message, .{ .context = "WebSocket message" });
+            .origin = origin,
+        }, self._page);
+        try exec.dispatch(target, event.asEvent(), self._on_message, .{ .context = "WebSocket message" });
     }
 }
 
 fn dispatchErrorEvent(self: *WebSocket) !void {
-    const frame = self._frame;
+    const exec = self._exec;
     const target = self.asEventTarget();
 
-    if (frame._event_manager.hasDirectListeners(target, "error", self._on_error)) {
-        const event = try Event.initTrusted(comptime .wrap("error"), .{}, frame._page);
-        try frame._event_manager.dispatchDirect(target, event, self._on_error, .{ .context = "WebSocket error" });
+    if (exec.hasDirectListeners(target, "error", self._on_error)) {
+        const event = try Event.initTrusted(comptime .wrap("error"), .{}, self._page);
+        try exec.dispatch(target, event, self._on_error, .{ .context = "WebSocket error" });
     }
 }
 
 fn dispatchCloseEvent(self: *WebSocket, code: u16, reason: []const u8, was_clean: bool) !void {
-    const frame = self._frame;
+    const exec = self._exec;
     const target = self.asEventTarget();
 
-    if (frame._event_manager.hasDirectListeners(target, "close", self._on_close)) {
+    if (exec.hasDirectListeners(target, "close", self._on_close)) {
         const event = try CloseEvent.initTrusted(comptime .wrap("close"), .{
             .code = code,
             .reason = reason,
             .wasClean = was_clean,
-        }, frame);
-        try frame._event_manager.dispatchDirect(target, event.asEvent(), self._on_close, .{ .context = "WebSocket close" });
+        }, self._page);
+        try exec.dispatch(target, event.asEvent(), self._on_close, .{ .context = "WebSocket close" });
     }
 }
 

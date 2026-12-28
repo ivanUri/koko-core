@@ -88,8 +88,20 @@ pub fn bind(fd: socket_t, address: *const sockaddr, address_len: socklen_t) Erro
     _ = try result(c.bind(fd, address, address_len));
 }
 
+/// A non-blocking socket reports a connect in progress as WouldBlock.
 pub fn connect(fd: socket_t, address: *const sockaddr, address_len: socklen_t) Error!void {
-    _ = try result(c.connect(fd, address, address_len));
+    const rc = c.connect(fd, address, address_len);
+    if (c.errno(rc) == .INPROGRESS) return error.WouldBlock;
+    _ = try result(rc);
+}
+
+/// The pending error of a socket, which is how an asynchronous connect fails.
+pub fn socketError(fd: socket_t) Error!void {
+    var value: c_int = 0;
+    var len: socklen_t = @sizeOf(c_int);
+    _ = try result(c.getsockopt(fd, SOL.SOCKET, SO.ERROR, &value, &len));
+    if (value == 0) return;
+    return if (value == @backingInt(c.E.CONNREFUSED)) error.ConnectionRefused else error.Unexpected;
 }
 
 pub fn listen(fd: socket_t, backlog: u31) Error!void {

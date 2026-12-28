@@ -126,7 +126,8 @@
         "src/core/webapi/modules/fileapi/Blob.zig",
         "src/core/webapi/modules/fileapi/File.zig",
         "src/core/webapi/modules/fileapi/FileList.zig",
-        "src/core/webapi/modules/fileapi/FileReader.zig"
+        "src/core/webapi/modules/fileapi/FileReader.zig",
+        "src/core/webapi/modules/fileapi/FileReaderSync.zig"
       ]
     },
     {

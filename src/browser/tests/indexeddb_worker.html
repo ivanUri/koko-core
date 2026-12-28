@@ -1,0 +1,118 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+const done = request => new Promise((resolve, reject) => {
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = event => { event.preventDefault(); reject(request.error); };
+});
+const finished = transaction => new Promise((resolve, reject) => {
+  transaction.oncomplete = () => resolve("complete");
+  transaction.onabort = () => resolve("abort");
+});
+function check(condition, label) {
+  if (!condition) throw new Error(label);
+}
+
+// Runs in the worker: reads what the page wrote, writes back, then holds the
+// connection until the page asks for a newer version.
+const source = `
+  const done = ${done};
+  onmessage = async () => {
+    try {
+      const db = await done(indexedDB.open("shared", 1));
+      db.onversionchange = () => { db.close(); postMessage({ closed: true }); };
+      const read = db.transaction("items").objectStore("items");
+      const fromPage = await done(read.get(1));
+      const blobText = await fromPage.blob.text();
+      const write = db.transaction("items", "readwrite");
+      write.objectStore("items").put({ id: 2, tag: "worker", when: new Date(0) });
+      write.oncomplete = () => postMessage({ fromPage: fromPage.tag, blobText });
+    } catch (error) {
+      postMessage({ error: String(error) });
+    }
+  };
+`;
+
+async function run() {
+  await done(indexedDB.deleteDatabase("shared"));
+
+  const open = indexedDB.open("shared", 1);
+  open.onupgradeneeded = () => {
+    const store = open.result.createObjectStore("items", { keyPath: "id", autoIncrement: true });
+    store.createIndex("byTag", "tag", { unique: true });
+  };
+  const db = await done(open);
+
+  const first = db.transaction("items", "readwrite");
+  const key = await done(first.objectStore("items").add({ tag: "page", blob: new Blob(["bytes"]) }));
+  check(key === 1, "generated key");
+  check(await finished(first) === "complete", "first commit");
+
+  // A failed request aborts the transaction and undoes its earlier writes.
+  const aborted = db.transaction("items", "readwrite");
+  const outcome = finished(aborted);
+  aborted.objectStore("items").put({ id: 9, tag: "temporary" });
+  const duplicate = aborted.objectStore("items").add({ id: 10, tag: "page" });
+  let errorName = "";
+  duplicate.onerror = () => { errorName = duplicate.error.name; };
+  check(await outcome === "abort", "constraint abort");
+  check(errorName === "ConstraintError", "constraint error name: " + errorName);
+  check(await done(db.transaction("items").objectStore("items").count()) === 1, "rollback");
+
+  const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+  const worker = new Worker(url);
+  const messages = [];
+  let waiting = null;
+  worker.onmessage = event => {
+    if (waiting) { const resolve = waiting; waiting = null; resolve(event.data); }
+    else messages.push(event.data);
+  };
+  const next = () => messages.length ? Promise.resolve(messages.shift()) : new Promise(r => { waiting = r; });
+
+  worker.postMessage("go");
+  const reply = await next();
+  check(!reply.error, "worker: " + reply.error);
+  check(reply.fromPage === "page" && reply.blobText === "bytes", "worker read " + JSON.stringify(reply));
+
+  const tags = [];
+  const index = db.transaction("items").objectStore("items").index("byTag");
+  await new Promise(resolve => {
+    const request = index.openCursor(null, "prev");
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) return resolve();
+      tags.push(cursor.key);
+      cursor.continue();
+    };
+  });
+  check(tags.join() === "worker,page", "cursor order: " + tags.join());
+  const written = await done(db.transaction("items").objectStore("items").get(2));
+  check(written.when instanceof Date && written.when.getTime() === 0, "date round trip");
+
+  // The upgrade waits until the worker closes its connection.
+  db.close();
+  const upgrade = indexedDB.open("shared", 2);
+  let oldVersion = 0;
+  upgrade.onupgradeneeded = event => { oldVersion = event.oldVersion; };
+  const upgraded = await done(upgrade);
+  check(oldVersion === 1 && upgraded.version === 2, "upgrade");
+  check((await next()).closed === true, "versionchange in worker");
+
+  check(indexedDB.cmp([1, "a"], [1, "b"]) === -1, "cmp");
+  check(IDBKeyRange.bound(1, 3).includes(2), "range");
+
+  upgraded.close();
+  worker.terminate();
+  URL.revokeObjectURL(url);
+}
+
+run().then(
+  () => { document.body.id = "pass"; document.body.textContent = "pass"; },
+  error => { document.body.id = "fail"; document.body.textContent = String(error && error.stack || error); });
+</script>

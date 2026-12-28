@@ -126,6 +126,9 @@ const STUN_TIMEOUT_MS: u64 = 5000;
 /// ICE connectivity check interval (ms)
 const CHECK_INTERVAL_MS: u64 = 20;
 
+/// Give up when no pair succeeds within this time.
+const CHECK_TIMEOUT_MS: u64 = 30_000;
+
 /// Maximum local candidates to gather
 const MAX_LOCAL_CANDIDATES: usize = 8;
 
@@ -145,9 +148,12 @@ _event_queue: *RtcEventQueue,
 // Credentials (set by RTCPeerConnection)
 _local_ufrag: [8]u8,
 _local_pwd: [24]u8,
-_remote_ufrag: [8]u8,
-_remote_pwd: [24]u8,
+_remote_ufrag: [256]u8,
+_remote_ufrag_len: u16 = 0,
+_remote_pwd: [256]u8,
+_remote_pwd_len: u16 = 0,
 _have_remote_creds: bool,
+_checking_since_ms: u64 = 0,
 
 // Browser network policy. False means the configured proxy cannot carry UDP,
 // so host enumeration, STUN, and ICE connectivity checks must remain inert.
@@ -218,8 +224,8 @@ pub fn init(
         ._event_queue = event_queue,
         ._local_ufrag = local_ufrag,
         ._local_pwd = local_pwd,
-        ._remote_ufrag = std.mem.zeroes([8]u8),
-        ._remote_pwd = std.mem.zeroes([24]u8),
+        ._remote_ufrag = std.mem.zeroes([256]u8),
+        ._remote_pwd = std.mem.zeroes([256]u8),
         ._have_remote_creds = false,
         ._allow_non_proxied_udp = allow_non_proxied_udp,
         ._sock = sock,
@@ -258,14 +264,25 @@ pub fn fd(self: *const IceAgent) posix.socket_t {
 // Credential management
 // ---------------------------------------------------------------------------
 
-pub fn setRemoteCredentials(
-    self: *IceAgent,
-    ufrag: [8]u8,
-    pwd: [24]u8,
-) void {
-    self._remote_ufrag = ufrag;
-    self._remote_pwd = pwd;
+/// RFC 8445 allows up to 256 characters for both.
+pub fn setRemoteCredentials(self: *IceAgent, ufrag: []const u8, pwd: []const u8) void {
+    if (ufrag.len == 0 or pwd.len == 0 or ufrag.len > 256 or pwd.len > 256) return;
+    @memcpy(self._remote_ufrag[0..ufrag.len], ufrag);
+    self._remote_ufrag_len = @intCast(ufrag.len);
+    @memcpy(self._remote_pwd[0..pwd.len], pwd);
+    self._remote_pwd_len = @intCast(pwd.len);
     self._have_remote_creds = true;
+    if (self._connection == .new and self._pairs.len > 0) self._connection = .checking;
+}
+
+pub fn setRole(self: *IceAgent, role: Role) void {
+    self._role = role;
+}
+
+/// The address of the selected pair, once connected.
+pub fn selectedRemote(self: *const IceAgent) ?net.Address {
+    const pair = self._nominated orelse return null;
+    return pair.remote.addr;
 }
 
 // ---------------------------------------------------------------------------
@@ -351,6 +368,12 @@ pub fn tick(self: *IceAgent, now_ms: u64) !void {
 
     // Connectivity checks
     if (self._connection == .checking) {
+        if (self._checking_since_ms == 0) self._checking_since_ms = now_ms;
+        if (now_ms -| self._checking_since_ms > CHECK_TIMEOUT_MS) {
+            self._connection = .failed;
+            try self.emitConnectionState(.failed);
+            return;
+        }
         try self.runConnectivityChecks(now_ms);
     }
 }
@@ -639,9 +662,9 @@ fn sendConnectivityCheck(self: *IceAgent, pair_idx: usize, now_ms: u64) !void {
     const pair = &self._pairs.sliceMut()[pair_idx];
 
     // Build USERNAME: remote_ufrag:local_ufrag
-    var username_buf: [64]u8 = undefined;
+    var username_buf: [265]u8 = undefined;
     const username = std.fmt.bufPrint(&username_buf, "{s}:{s}", .{
-        self._remote_ufrag[0..ufragLen(self._remote_ufrag)],
+        self._remote_ufrag[0..self._remote_ufrag_len],
         self._local_ufrag[0..ufragLen(self._local_ufrag)],
     }) catch return;
 
@@ -651,7 +674,7 @@ fn sendConnectivityCheck(self: *IceAgent, pair_idx: usize, now_ms: u64) !void {
     pair.state = .in_progress;
 
     const is_nominating = self._role == .controlling and pair.state == .in_progress;
-    const pwd = self._remote_pwd[0..pwdLen(self._remote_pwd)];
+    const pwd = self._remote_pwd[0..self._remote_pwd_len];
 
     var buf: [1024]u8 = undefined;
     const len = StunClient.buildBindingRequest(
@@ -741,6 +764,7 @@ fn handleCheckResponse(self: *IceAgent, data: []const u8, now_ms: u64) !void {
 
 fn handleInboundCheck(self: *IceAgent, data: []const u8, from: net.Address, now_ms: u64) !void {
     _ = now_ms;
+    if (data.len < 20) return;
 
     // Verify MESSAGE-INTEGRITY with our local password
     if (!StunClient.verifyMessageIntegrity(data, self._local_pwd[0..pwdLen(self._local_pwd)])) {
@@ -758,6 +782,37 @@ fn handleInboundCheck(self: *IceAgent, data: []const u8, from: net.Address, now_
     _ = posix.sendto(self._sock, resp_buf[0..resp_len], 0, &from.any, from.getOsSockLen()) catch |err| {
         log.warn(.webrtc, "ICE response send", .{ .err = err });
     };
+
+    try self.learnPeerReflexive(from);
+}
+
+/// An authenticated check from an unsignalled address is a peer-reflexive
+/// candidate (RFC 8445 §7.3.1.3). This is how a peer that hides its host
+/// addresses behind mDNS names becomes reachable.
+fn learnPeerReflexive(self: *IceAgent, from: net.Address) !void {
+    if (!self._have_remote_creds or !self._allow_non_proxied_udp) return;
+    for (self._remote.slice()) |known| {
+        if (sameEndpoint(known.addr, from)) return;
+    }
+    var foundation: [32]u8 = std.mem.zeroes([32]u8);
+    @memcpy(foundation[0..5], "prflx");
+    try self.addRemoteCandidate(.{
+        .foundation = foundation,
+        .foundation_len = 5,
+        .component = 1,
+        .priority = computePriority(TYPE_PREF_PRFLX, 65535, 1),
+        .addr = from,
+        .typ = .prflx,
+        .related_addr = null,
+    });
+}
+
+fn sameEndpoint(a: net.Address, b: net.Address) bool {
+    var a_buf: [96]u8 = undefined;
+    var b_buf: [96]u8 = undefined;
+    const a_text = std.fmt.bufPrint(&a_buf, "{f}", .{a}) catch return false;
+    const b_text = std.fmt.bufPrint(&b_buf, "{f}", .{b}) catch return false;
+    return std.mem.eql(u8, a_text, b_text);
 }
 
 fn buildBindingSuccessResponse(buf: []u8, tid: *const [12]u8, mapped: net.Address, pwd: []const u8) !usize {
@@ -992,10 +1047,10 @@ test "proxy network policy completes ICE without direct candidates" {
     try std.testing.expectEqual(GatheringState.complete, agent._gathering);
     try std.testing.expectEqual(StunState.idle, agent._stun_state);
 
-    const node = events.pop() orelse return error.MissingGatheringComplete;
+    const node = events.takeAll() orelse return error.MissingGatheringComplete;
     defer alloc.destroy(node);
     try std.testing.expect(node.event == .ice_gathering_complete);
-    try std.testing.expect(events.pop() == null);
+    try std.testing.expect(node.next == null);
 }
 
 test "proxy policy never emits a synthetic candidate" {
@@ -1015,10 +1070,10 @@ test "proxy policy never emits a synthetic candidate" {
     try std.testing.expectEqual(@as(usize, 0), agent._local.len);
     try std.testing.expectEqual(StunState.idle, agent._stun_state);
 
-    const complete = events.pop() orelse return error.MissingGatheringComplete;
+    const complete = events.takeAll() orelse return error.MissingGatheringComplete;
     defer alloc.destroy(complete);
     try std.testing.expect(complete.event == .ice_gathering_complete);
-    try std.testing.expect(events.pop() == null);
+    try std.testing.expect(complete.next == null);
 }
 
 test "ICE exposure canonicalizes IPv6 and classifies local addresses" {

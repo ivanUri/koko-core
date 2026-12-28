@@ -224,7 +224,7 @@ fn readInternal(self: *FileReader, blob: *Blob, read_type: ReadType, encoding_: 
     try self.dispatch(.load_end, .{ .loaded = size, .total = size }, exec);
 }
 
-fn decodeText(arena: Allocator, encoding_: ?[]const u8, data: []const u8) ![]const u8 {
+pub fn decodeText(arena: Allocator, encoding_: ?[]const u8, data: []const u8) ![]const u8 {
     // FileReader uses UTF-8 when the supplied label is absent or unknown.
     // TextDecoder itself correctly reports an invalid label, so resolve the
     // File API's fallback here and keep the shared decoder strict.
@@ -294,7 +294,7 @@ const Progress = struct {
 
 /// Encodes binary data as a data URL with base64 encoding.
 /// Format: data:[<mediatype>][;base64],<data>
-fn encodeDataURL(arena: Allocator, mime: []const u8, data: []const u8) ![]const u8 {
+pub fn encodeDataURL(arena: Allocator, mime: []const u8, data: []const u8) ![]const u8 {
     const base64 = std.base64.standard.Encoder;
 
     // Calculate size needed for base64 encoding

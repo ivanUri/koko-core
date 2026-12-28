@@ -98,6 +98,7 @@ pub const Type = union(enum) {
     offline_audio_completion_event: *@import("OfflineAudioCompletionEvent.zig"),
     animation_event: *@import("AnimationEvent.zig"),
     cookie_change_event: *@import("CookieChangeEvent.zig"),
+    track_event: *@import("TrackEvent.zig"),
     // BEGIN generated events: types
     animation_playback_event: *@import("data/AnimationPlaybackEvent.zig"),
     audio_processing_event: *@import("data/AudioProcessingEvent.zig"),
@@ -273,6 +274,7 @@ pub fn is(self: *Event, comptime T: type) ?*T {
         .form_data_event => |e| return if (T == @import("FormDataEvent.zig")) e else null,
         .close_event => |e| return if (T == @import("CloseEvent.zig")) e else null,
         .cookie_change_event => |e| return if (T == @import("CookieChangeEvent.zig")) e else null,
+        .track_event => |e| return if (T == @import("TrackEvent.zig")) e else null,
         .hash_change_event => |e| return if (T == @import("HashChangeEvent.zig")) e else null,
         .storage_event => |e| return if (T == @import("StorageEvent.zig")) e else null,
         .toggle_event => |e| return if (T == @import("ToggleEvent.zig")) e else null,

@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><style>
+.fade{opacity:0;transition:opacity 20ms}
+.fade.show{opacity:1}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.pop{animation:pop 20ms}
+.wrap.open .child{animation:pop 10ms}
+</style><body>
+<div id="fade" class="fade">fade</div>
+<div id="plain">plain</div>
+<div id="wrap" class="wrap"><span id="child" class="child">child</span></div>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+const next=(target,type)=>new Promise(resolve=>target.addEventListener(type,resolve,{once:true}));
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+(async()=>{
+const fade=document.getElementById("fade"),plain=document.getElementById("plain");
+let stray=0;
+for(const type of ["transitionend","animationend"])plain.addEventListener(type,()=>stray++);
+await wait(10);
+
+const ended=next(fade,"transitionend");
+fade.classList.add("show");
+const transition=await ended;
+check(transition instanceof TransitionEvent&&transition.propertyName==="opacity","transition property");
+check(transition.elapsedTime===0.02&&transition.target===fade&&transition.isTrusted,"transition details");
+
+const mounted=document.createElement("div");
+mounted.className="pop";
+const animated=next(mounted,"animationend");
+document.body.appendChild(mounted);
+const animation=await animated;
+check(animation instanceof AnimationEvent&&animation.animationName==="pop","animation on insert");
+
+const child=next(document.getElementById("child"),"animationend");
+document.getElementById("wrap").classList.add("open");
+check((await child).animationName==="pop","animation through an ancestor class");
+
+plain.className="unstyled";
+await wait(40);
+check(stray===0,"no events without motion");
+
+document.body.id="pass";
+})();
+</script></body>
