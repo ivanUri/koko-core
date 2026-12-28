@@ -38,6 +38,18 @@ try {
   try { new Accelerometer({ frequency: 0 }); } catch (error) { rangeRejected = error.name === "RangeError"; }
   check(rangeRejected, "frequency range validation");
 
+  for (const SensorType of [Gyroscope, Magnetometer, UncalibratedMagnetometer]) {
+    const instance = new SensorType({ frequency: 25 });
+    check(instance instanceof Sensor && instance.activated === false, `${SensorType.name} shared base`);
+    instance.start();
+    check(instance.activated === true && instance.hasReading === false, `${SensorType.name} lifecycle`);
+    instance.stop();
+  }
+  const uncalibrated = new UncalibratedMagnetometer();
+  check(uncalibrated.x === null && uncalibrated.xBias === null &&
+    uncalibrated.y === null && uncalibrated.yBias === null &&
+    uncalibrated.z === null && uncalibrated.zBias === null, "uncalibrated nullable readings");
+
   document.body.id = "pass";
 } catch (error) {
   document.body.textContent = String(error.stack || error);

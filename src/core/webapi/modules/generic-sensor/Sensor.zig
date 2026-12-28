@@ -16,6 +16,7 @@ _has_reading: bool = false,
 _timestamp: ?f64 = null,
 _frequency: f64 = 60.0,
 _values: [3]?f64 = .{ null, null, null },
+_biases: [3]?f64 = .{ null, null, null },
 _on_activate: ?js.Function.Global = null,
 _on_error: ?js.Function.Global = null,
 _on_reading: ?js.Function.Global = null,
@@ -89,18 +90,31 @@ pub fn stop(self: *Sensor) void {
 /// creates a synthetic reading.
 pub fn publishReading(self: *Sensor, values: [3]f64, timestamp: f64) void {
     self._values = .{ values[0], values[1], values[2] };
+    self._biases = .{ null, null, null };
+    self._timestamp = timestamp;
+    self._has_reading = true;
+}
+
+pub fn publishUncalibratedReading(self: *Sensor, values: [3]f64, biases: [3]f64, timestamp: f64) void {
+    self._values = .{ values[0], values[1], values[2] };
+    self._biases = .{ biases[0], biases[1], biases[2] };
     self._timestamp = timestamp;
     self._has_reading = true;
 }
 
 pub fn clearReading(self: *Sensor) void {
     self._values = .{ null, null, null };
+    self._biases = .{ null, null, null };
     self._timestamp = null;
     self._has_reading = false;
 }
 
 pub fn getAxis(self: *const Sensor, index: usize) ?f64 {
     return self._values[index];
+}
+
+pub fn getBias(self: *const Sensor, index: usize) ?f64 {
+    return self._biases[index];
 }
 
 pub const JsApi = struct {
