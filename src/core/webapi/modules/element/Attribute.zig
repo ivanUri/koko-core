@@ -30,6 +30,8 @@ pub fn registerTypes() []const type {
         Attribute,
         NamedNodeMap,
         NamedNodeMap.Iterator,
+        NamedNodeMap.KeyIterator,
+        NamedNodeMap.EntryIterator,
     };
 }
 
@@ -524,20 +526,24 @@ pub const NamedNodeMap = struct {
         return attr;
     }
 
-    pub fn iterator(self: *const NamedNodeMap, frame: *Frame) !*Iterator {
-        return .init(.{ .list = self }, frame);
-    }
-
-    pub const Iterator = GenericIterator(struct {
+    const NamedNodeMapInnerIterator = struct {
         index: usize = 0,
         list: *const NamedNodeMap,
 
-        pub fn next(self: *@This(), frame: *Frame) !?*Attribute {
+        const Entry = struct { usize, *Attribute };
+
+        pub fn next(self: *@This(), frame: *Frame) !?Entry {
             const index = self.index;
+            const attribute = try self.list.getAtIndex(index, frame) orelse return null;
             self.index = index + 1;
-            return self.list.getAtIndex(index, frame);
+            return .{ index, attribute };
         }
-    }, null);
+    };
+
+    pub const Iterator = GenericIterator(NamedNodeMapInnerIterator, "1");
+    pub const KeyIterator = GenericIterator(NamedNodeMapInnerIterator, "0");
+    pub const ValueIterator = Iterator;
+    pub const EntryIterator = GenericIterator(NamedNodeMapInnerIterator, null);
 
     pub const JsApi = struct {
         pub const bridge = js.Bridge(NamedNodeMap);
@@ -558,6 +564,10 @@ pub const NamedNodeMap = struct {
         pub const removeNamedItem = bridge.function(NamedNodeMap.removeByName, .{});
         pub const removeNamedItemNS = bridge.function(NamedNodeMap.removeByNameNS, .{ .length = 2 });
         pub const item = bridge.function(_item, .{});
+        pub const keys = bridge.function(NamedNodeMap.keys, .{});
+        pub const values = bridge.function(NamedNodeMap.values, .{});
+        pub const entries = bridge.function(NamedNodeMap.entries, .{});
+        pub const forEach = bridge.function(NamedNodeMap.forEach, .{});
         fn _item(self: *const NamedNodeMap, index: i32, frame: *Frame) !?*Attribute {
             // the bridge.indexed handles this, so if we want
             //   list.item(-2) to return the same as list[-2] we need to
@@ -570,6 +580,35 @@ pub const NamedNodeMap = struct {
         }
         pub const symbol_iterator = bridge.iterator(NamedNodeMap.iterator, .{});
     };
+
+    fn innerIterator(self: *const NamedNodeMap) NamedNodeMapInnerIterator {
+        return .{ .list = self };
+    }
+
+    pub fn iterator(self: *const NamedNodeMap, frame: *Frame) !*Iterator {
+        return .init(self.innerIterator(), frame);
+    }
+
+    pub fn keys(self: *const NamedNodeMap, frame: *Frame) !*KeyIterator {
+        return .init(self.innerIterator(), frame);
+    }
+
+    pub fn values(self: *const NamedNodeMap, frame: *Frame) !*ValueIterator {
+        return .init(self.innerIterator(), frame);
+    }
+
+    pub fn entries(self: *const NamedNodeMap, frame: *Frame) !*EntryIterator {
+        return .init(self.innerIterator(), frame);
+    }
+
+    pub fn forEach(self: *NamedNodeMap, cb: js.Function, this_arg: ?js.Value, frame: *Frame) !void {
+        const receiver = this_arg orelse js.Value{ .local = cb.local, .handle = cb.local.isolate.initUndefined() };
+        const len = self.length();
+        for (0..len) |i| {
+            const attribute = try self.getAtIndex(i, frame) orelse continue;
+            try cb.callWithThisRethrow(void, receiver, .{ attribute, i, self });
+        }
+    }
 
     pub fn getByNameNS(self: *const NamedNodeMap, _: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
         return self.getByName(.wrap(local_name), frame);
@@ -684,4 +723,9 @@ fn writeEscapedAttributeValue(value: []const u8, first_offset: usize, writer: *s
     if (remaining.len > 0) {
         try writer.writeAll(remaining);
     }
+}
+
+const testing = @import("../../../../testing/testing.zig");
+test "WebApi: NamedNodeMap collection methods" {
+    try testing.htmlRunner("regression/namednodemap_collection_methods.html", .{});
 }

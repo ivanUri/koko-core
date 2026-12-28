@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const element = document.createElement("div");
+  element.setAttribute("data-first", "one");
+  element.setAttribute("title", "two");
+  const attributes = element.attributes;
+  const names = [];
+  attributes.forEach((attribute, index, receiver) => {
+    if (receiver !== attributes) throw Error("forEach receiver");
+    names.push(`${index}:${attribute.name}=${attribute.value}`);
+  });
+
+  const keys = [...attributes.keys()];
+  const values = [...attributes.values()].map(attribute => attribute.name);
+  const entries = [...attributes.entries()].map(([index, attribute]) => `${index}:${attribute.name}`);
+  const iteratorValues = [...attributes].map(attribute => attribute.name);
+  if (JSON.stringify(keys) !== JSON.stringify([0, 1])) throw Error("keys");
+  if (JSON.stringify(values) !== JSON.stringify(["data-first", "title"])) throw Error("values");
+  if (JSON.stringify(entries) !== JSON.stringify(["0:data-first", "1:title"])) throw Error("entries");
+  if (JSON.stringify(iteratorValues) !== JSON.stringify(values)) throw Error("iterator");
+  if (JSON.stringify(names) !== JSON.stringify(["0:data-first=one", "1:title=two"])) throw Error("forEach");
+  document.body.id = "pass";
+} catch (error) { document.body.textContent = String(error); document.body.id = "fail"; }
+</script>
