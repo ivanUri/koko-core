@@ -1,0 +1,112 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-hdIBfi/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+85ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-hdIBfi/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://huggingface.co/models
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+560ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+560ms]
+      bytes = 7669
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+686ms]
+      bytes = 407920
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+687ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+687ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+688ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+688ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+688ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+710ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+711ms]
+      src = https://huggingface.co/models
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+935ms]
+      src = https://huggingface.co/js/script.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+3936ms]
+      ms = 3000
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+12.51s]
+      url = https://huggingface.co/js/script.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+12.793s]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+12.793s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+12.793s]
+      status = provider_present
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+12.793s]
+      provider = aws_waf
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+12.793s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+12.973s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+12.973s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+13.033s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+13.033s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+13.033s]
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+13.033s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+13.049s]

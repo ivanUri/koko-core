@@ -1,0 +1,150 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-DKDTF9/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+82ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-DKDTF9/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+127ms]
+      url = https://dev.to/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+314ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+314ms]
+      bytes = 3569
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+368ms]
+      bytes = 321169
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+370ms]
+      src = https://dev.to/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+380ms]
+      src = https://dev.to/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://dev.to/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+397ms]
+      src = https://dev.to/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+399ms]
+      src = https://dev.to/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1046ms]
+      src = https://assets.dev.to/assets/base-a90359a87ef2c8c5327f9e1a47862295f161c35f4445f810b7a022b001fae180.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+4047ms]
+      ms = 3000
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+16.528s]
+      url = https://assets.dev.to/assets/base-a90359a87ef2c8c5327f9e1a47862295f161c35f4445f810b7a022b001fae180.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.528s]
+      src = https://assets.dev.to/assets/application-5607264f174b9cbb2fc7fd65867a58dc6127bc71e75b4c6520e915b8338b27fd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.55s]
+      src = https://assets.dev.to/assets/baseInitializers-4a2730f38a1827704556679238695f4d799648e9f276388d77b3b38b427aed43.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.582s]
+      src = https://assets.dev.to/assets/baseTracking-ed6c19866695aa491422b2e4af14ccba17f2393b20c8c70129faaa35e4e9625f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.585s]
+      src = https://assets.dev.to/assets/followButtons-56a11c575311334dd2a7e7881b3ab8c155b1c82cca7e06eee9dd1f5def08e705.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.592s]
+      src = https://assets.dev.to/assets/billboard-c0a264e7a11fcd3c5376a18a535209d133effd6277463dea877fb9c47be76967.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.304s]
+      src = https://assets.dev.to/assets/homePageFeedShortcuts-bdede63bc8633d9b885dcb18c02ec8c255fae59fb78e77f9d441a9245d929836.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.306s]
+      src = https://assets.dev.to/assets/feedPreviewCards-06fc9d56db35996a9200d9cdc0a6f6954030830e197e0fdac4134006cda31577.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.308s]
+      src = https://assets.dev.to/assets/storiesList-56533b637386308c7577b1f27a9d61aba78a89fc0963fa9a9081928138f72d32.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.308s]
+      src = https://assets.dev.to/assets/heroBannerClose-060a9fc82f12bba4d632e4b385504a75da592429a2aa38111e4ae2dcff27403f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.308s]
+      src = https://assets.dev.to/assets/localizeArticleDates-ae9de0a2788a22884a206d2884c5caa8f6c344a28ce597574b4b78d1dd64f9d8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.31s]
+      src = https://assets.dev.to/assets/signupModalShortcuts-af07e708ef5be2ee5d19d0fc2b8cfafabf235b5282136480e15f4f9f1c15ad3a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+18.314s]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+18.314s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+18.314s]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+18.314s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+18.421s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+18.421s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+18.452s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+18.452s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+18.453s]
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+18.453s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+18.471s]

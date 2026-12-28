@@ -1,0 +1,100 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jdRatk/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+85ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jdRatk/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+140ms]
+      url = https://trello.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+212ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+212ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+225ms]
+      bytes = 494729
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+226ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+226ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+235ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+423ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/view.cf75f450.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+432ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.runtime.6f1318cf.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+573ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+741ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 5.8.0 was loading. (string)
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+922ms]
+      url = https://xxid.atlassian.com/?t=1798482230556
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 20
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+925ms]
+      0 = 
+  arg(1): (3/3)
+msg: An error has occurred checking the feature gate. Only the first occurrence of this error is logged. (string)
+gateName: use_frontend_feature_encoding_sdk_platform (string)
+error: Error: Client must be initialized before using this method
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+925ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+926ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 0.0.0-development was loading. (string)
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4018ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7604ms]
+      src = https://atl-onetrust-wrapper.atlassian.com/assets/atl-onetrust-wrapper.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.094s]

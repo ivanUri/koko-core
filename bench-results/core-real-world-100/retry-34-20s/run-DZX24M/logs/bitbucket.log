@@ -1,0 +1,578 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-aJOn6F/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+87ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-aJOn6F/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+143ms]
+      url = https://bitbucket.org/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+674ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+674ms]
+      bytes = 16378
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1075ms]
+      bytes = 1166236
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1078ms]
+      src = https://bitbucket.org/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1079ms]
+      src = https://bitbucket.org/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1091ms]
+      src = https://bitbucket.org/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1222ms]
+      src = https://atl-onetrust-wrapper.atlassian.com/assets/atl-onetrust-wrapper.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1470ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.ce30b2bf.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1478ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.0b61bff0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1478ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.f5678c18.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1493ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.19596eba.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1525ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.a6c1a7e6.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1542ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.runtime.f3a99781.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1543ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.41f9a7d4.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1544ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.8c725126.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1545ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/custom-theme.61b6f093.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1546ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.7c47e8bc.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1550ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.0bdad0d2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1550ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.80cc9211.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1552ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.66c3b43f.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1552ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.5cf63f2c.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1553ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.f03d500a.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1554ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.c544a0df.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1554ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/language-selector.f4ec3e21.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1556ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.4274920c.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1557ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/language-selector.bb4d1967.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1557ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.d4e0ef7e.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1559ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-site-setup-container.00367957.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1560ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.8e37d576.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1565ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.1ea06688.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1565ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.a570dc14.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1566ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.b2215db6.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1567ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.8f9fa8f1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1569ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.73bfd266.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1569ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.8a2676c3.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1569ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.f76a6089.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1570ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.58c262b4.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1570ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.cf2f5202.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1571ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/animation-illustration.aba9f682.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1578ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-switcher.aa99de4c.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1579ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-switcher.runtime.63418189.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1579ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.b38413c5.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1582ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.1282b249.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1583ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.69328807.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1590ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.da753871.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1590ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.26ea2120.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1722ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.48845ba2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1723ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/sign-up-layout-container.1fde3a3c.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1726ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/sign-up-layout-container.runtime.916ed81b.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1726ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.07483ce7.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1726ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.fff45d57.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1728ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.runtime.d89c254b.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1728ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.206471a2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1729ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.376f1d91.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1729ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.7bbb34f0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1730ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.832a12a0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1730ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/modal.cc9f3dc0.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1731ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.c33ea30b.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1732ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.9210dbb1.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1732ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.103ef699.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1732ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.2cf04aae.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1735ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.runtime.c34397d6.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1736ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/provider.f0e140e5.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1736ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.ffafd0b2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1737ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.820eb007.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1737ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.04537b33.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1751ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.dc07e65d.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1756ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.runtime.4e942032.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1756ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.eeb562b6.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1757ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.f0d2b417.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1757ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.6d2cec52.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1760ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.fb2b439e.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1764ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.32a6ffff.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1764ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.0b957aaa.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1766ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.d3a37368.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1766ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-details-page.5dd2503a.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1767ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-details-page.fc2a29ed.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1767ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/customers-landing-page.78fc6e87.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1768ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/enterprise-contact-sales-page.45512a6e.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1771ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/chat-widget-omni-channel-ui.a845ceac.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1772ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/emoji.a4b0979f.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1773ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.ca1b333f.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1774ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.c2a3ffc9.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1774ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/modal.1b876fab.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1775ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.bf7882dc.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1776ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.50d8cd7d.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1799ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.6d193ac2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1852ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.runtime.bc746907.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1853ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.4229abda.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1854ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.ecddaec2.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1855ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-landing-page.70cd9d4e.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1855ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.ad8f5795.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1856ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-service-management-pricing-page.703e30e5.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1856ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.bf060f56.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1856ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.4fd30971.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1857ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/uniform-entry-page.9de86912.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2067ms]
+      url = https://xxid.atlassian.com/?t=1798482251080
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 124
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+2082ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 5.8.0 when module version 4.26.5 was loading. (string)
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2088ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2088ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2089ms]
+      source = sink operation complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2089ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2089ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2093ms]
+      source = sink operation complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2093ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2120ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+2128ms]
+      0 = 
+  arg(1):   WARN  (string)
+  arg(2): [Statsig] (string)
+  arg(3): The user does not have the required id_type "atlassianAccountId" for Gate "sales_widget_bxp_web_platform_dev" (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+2269ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 5.8.0 when module version 0.0.0-development was loading. (string)
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.733s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+17.483s]
+      0 = 
+  arg(1): Unexpected error from ResilienceDb, switching to MemoryDb (string)
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.099s]
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+19.283s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true

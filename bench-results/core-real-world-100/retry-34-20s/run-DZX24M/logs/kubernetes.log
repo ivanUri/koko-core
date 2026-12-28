@@ -1,0 +1,101 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-7j7yhv/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+83ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-7j7yhv/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+128ms]
+      url = https://kubernetes.io/docs/home/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+372ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+372ms]
+      bytes = 12944
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+442ms]
+      bytes = 509551
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+775ms]
+      src = https://code.jquery.com/jquery-3.7.1.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+840ms]
+      src = https://kubernetes.io/js/legacy-script.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+841ms]
+      src = https://kubernetes.io/docs/home/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+843ms]
+      src = https://kubernetes.io/docs/home/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+936ms]
+      src = https://kubernetes.io/js/main.min.e9282dfda597601de0c44edcf9f9436a1617b759dfd9bce3b9741a68600ef528.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+998ms]
+      src = https://kubernetes.io/js/tabpane-persist.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1047ms]
+      src = https://kubernetes.io/js/theme-image-swap.min.88f931f9bc2b0a9831f03c73f97e158e30850b7a3a294b79e9d61475bb504d10.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1064ms]
+      src = https://kubernetes.io/js/banner-dismiss.min.d63c13bb21e46f5f758aba46e2ec7ebe4a40d2cbb3941f72a9fb20938c41292e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1539ms]
+      src = https://kubernetes.io/js/detect-js.min.01b26bef8719aa29fb17d861978451b8fbee4b6d1576627b1e1c94dba3084ecc.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2477ms]
+      src = https://www.googletagmanager.com/gtag/js?id=G-JPP6RFM2BP
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2513ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  http : request error . . . . . . . . . . . . . . . . .  [0m[+7626ms]
+      source = fetch
+      url = https://www.google.com/favicon.ico
+      status = 0
+      err = Abort
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+7626ms]
+      source = fetch aborted
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.094s]
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+19.103s]
+      message = null
+      filename = https://kubernetes.io/docs/home/
+      line_number = 0
+      column_number = 0

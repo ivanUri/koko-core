@@ -1,0 +1,192 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-A5myRv/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+82ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-A5myRv/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+127ms]
+      url = https://tiki.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+229ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+229ms]
+      bytes = 16375
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+230ms]
+      bytes = 224833
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+231ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+244ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+245ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+246ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+608ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/fa5f8105-443414f90607ce97.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+609ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/94960-901e256a733f5667.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+609ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/72401-6b7ef1f4790c6f1d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+619ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41956-7d25511d16e615f2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+619ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.HeaderRevamp.84653c989d0167d0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+620ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.UniversalFreeShipPlus.e8bbdbabe36252db.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+620ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.BannersCarousel.ad2bebe30984bb06.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+620ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.QuickLinks.15c0c50bb9191840.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+620ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.PopularCategory.48070ef4dadec752.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+623ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+624ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10688-be1827939a45a544.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+624ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.Footer.5b99130e731041a0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+624ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/webpack-08b5bccf617f9047.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+626ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+669ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+754ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/e5908a55-b3ca732fa51a1559.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+754ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+755ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/54870-cb7a24586964e62d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+755ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10086-5a322843f20a0921.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+755ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41905-98528449d453b5b4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+763ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/47643-7ffd2b8d9b04ec5e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+765ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+765ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/64433-18fe8a62b354943d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+765ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/17212-caf6a2cf1c50e4e7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+765ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/HomepageRevamp-f20dae272bc5da4e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2893ms]
+      0 = 
+  arg(1): Error (string)
+  arg(2): DMCA Badge update url failed (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2893ms]
+      0 = 
+  arg(1): FCI Footer mounted (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2909ms]
+      0 = 
+  arg(1): k8s-fci (string)
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.094s]

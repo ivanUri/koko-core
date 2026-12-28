@@ -1,0 +1,788 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-sb3BSe/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+82ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-sb3BSe/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+127ms]
+      url = https://www.theverge.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+345ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+345ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+398ms]
+      bytes = 1009773
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+399ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+400ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+400ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+411ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1192ms]
+      src = https://www.theverge.com/_next/static/chunks/3m0u9c2xrn9g4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1393ms]
+      src = https://www.theverge.com/_next/static/chunks/3-zv_pfnie1v_.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1460ms]
+      src = https://www.theverge.com/_next/static/chunks/1cl4l876jaewa.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1461ms]
+      src = https://www.theverge.com/_next/static/chunks/1pfwuj9qkbany.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1461ms]
+      src = https://www.theverge.com/_next/static/chunks/0ubqxvp9hpfx_.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1462ms]
+      src = https://www.theverge.com/_next/static/chunks/2jxs0018vzm9f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1462ms]
+      src = https://www.theverge.com/_next/static/chunks/1bb5t5e5l_q8w.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1464ms]
+      src = https://www.theverge.com/_next/static/chunks/0b-2s5xmuebvu.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1464ms]
+      src = https://www.theverge.com/_next/static/chunks/09hcujbzhyode.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1465ms]
+      src = https://www.theverge.com/_next/static/chunks/4335t4wnfur-a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1466ms]
+      src = https://www.theverge.com/_next/static/chunks/10l-7rxjwe2ih.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1467ms]
+      src = https://www.theverge.com/_next/static/chunks/2_ndvlabk8pj_.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1467ms]
+      src = https://www.theverge.com/_next/static/chunks/1nlv518_1h9ej.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1468ms]
+      src = https://www.theverge.com/_next/static/chunks/0iiwxsdvw2xo4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1485ms]
+      src = https://www.theverge.com/_next/static/chunks/0cey-pkls43t9.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1486ms]
+      src = https://www.theverge.com/_next/static/chunks/14xnqq7u0aiet.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1489ms]
+      src = https://www.theverge.com/_next/static/chunks/0j--7_714j9oy.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1496ms]
+      src = https://www.theverge.com/_next/static/chunks/1gng8l2lxhg0y.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1498ms]
+      src = https://www.theverge.com/_next/static/chunks/0o-xvr9mnw_z6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1498ms]
+      src = https://www.theverge.com/_next/static/chunks/1fuww9n7jnip1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1500ms]
+      src = https://www.theverge.com/_next/static/chunks/2l1qycbapw_ba.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1500ms]
+      src = https://www.theverge.com/_next/static/chunks/36lkxokmmxtc-.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1501ms]
+      src = https://www.theverge.com/_next/static/chunks/1l0k720vk-kj6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1503ms]
+      src = https://www.theverge.com/_next/static/chunks/31n3tjfptd-0m.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1509ms]
+      src = https://www.theverge.com/_next/static/chunks/0k0rx3u_tjzt0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1510ms]
+      src = https://www.theverge.com/_next/static/chunks/416zuk31uxmno.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1512ms]
+      src = https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1736ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1782ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1845ms]
+      src = https://www.theverge.com/_next/static/chunks/1f2uxpgy0pssn.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2089ms]
+      src = https://www.theverge.com/_next/static/chunks/1y-rdyjvx-77v.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2090ms]
+      src = https://www.theverge.com/_next/static/chunks/09yy4finrzh9n.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2091ms]
+      src = https://www.theverge.com/_next/static/chunks/02yaeczgacv3-.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2092ms]
+      src = https://www.theverge.com/_next/static/chunks/2_qv1vycmmkvs.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2093ms]
+      src = https://www.theverge.com/_next/static/chunks/2qvexx1nlhzpa.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2099ms]
+      src = https://www.theverge.com/_next/static/chunks/0vicc86zhe8g7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2101ms]
+      src = https://www.theverge.com/_next/static/chunks/37a9_777ny4bb.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2102ms]
+      src = https://www.theverge.com/_next/static/chunks/0shhluopthud8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2103ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-0amlabtuhahr8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2122ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2128ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_buildManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2129ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_ssgManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2129ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_clientMiddlewareManifest.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2895ms]
+      message = Error: Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2895ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2895ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2895ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2896ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2897ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2897ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2897ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2897ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+2897ms]
+      message = Error: Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3380ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3764ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+3765ms]
+      0 = 
+  arg(1): IndexedDB failed, falling back to localStorage: (string)
+  arg(2): TypeError: r.then is not a function
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5139ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5143ms]
+      src = https://cdn.concert.io/lib/concert-concierge.2.10.1.min.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5153ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5158ms]
+      src = https://www.googletagservices.com/tag/js/gpt.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5171ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5406ms]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5438ms]
+      src = https://cdn.concert.io/lib/concert-ads/v2-latest/concert_ads.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5735ms]
+      src = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  http : request error . . . . . . . . . . . . . . . . .  [0m[+6063ms]
+      source = fetch
+      url = https://www.theverge.com/blaize/datalayer
+      status = 0
+      err = Abort
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+6063ms]
+      source = fetch aborted
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+6233ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+6233ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+6233ms]
+      status = provider_present
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+6233ms]
+      provider = recaptcha
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+6233ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+6406ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+6407ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+6454ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+6454ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+6455ms]
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+6455ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+6482ms]

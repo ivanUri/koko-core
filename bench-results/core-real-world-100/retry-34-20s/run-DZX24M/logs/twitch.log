@@ -1,0 +1,690 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-SvrYI9/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+83ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-SvrYI9/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://www.twitch.tv/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+403ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+403ms]
+      bytes = 1361
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+467ms]
+      bytes = 226522
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+468ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+470ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+471ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+471ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+474ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+686ms]
+      src = https://assets.twitch.tv/config/settings.6f791157284efb328a6e2a0d4bd52823.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+687ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+792ms]
+      src = https://assets.twitch.tv/eppo/api/flag-config/v1/config?sdkName=js-sdk-client&sdkVersion=3.1.2&apiKey=3mv-BKCSZJDyZrwfqK86har6u13NgxRh.ZWg9bTRsZHJnLmUuZXBwby5jbG91ZCZjcz1tNGxkcmc&callback=__setEppoConfig
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+798ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+798ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+798ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+798ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+799ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+875ms]
+      src = https://assets.twitch.tv/assets/polyfills-59a738c19bc31e79c29f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+941ms]
+      src = https://assets.twitch.tv/assets/flags-b2e89051bdd09747bf5c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+998ms]
+      src = https://assets.twitch.tv/assets/52361-097bd02758e61713f079.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1049ms]
+      src = https://assets.twitch.tv/assets/26136-68d656cde16a7ac57a2e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1102ms]
+      src = https://assets.twitch.tv/assets/89570-87c2abdc67b6f3e13a57.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1154ms]
+      src = https://assets.twitch.tv/assets/3166-4d992d393ee7994d6dc5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1214ms]
+      src = https://assets.twitch.tv/assets/87690-1c82b476866a5078360c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1273ms]
+      src = https://assets.twitch.tv/assets/39247-23fb058042f830cb97af.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1323ms]
+      src = https://assets.twitch.tv/assets/23277-80e317c8fd2b50832bf4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1385ms]
+      src = https://assets.twitch.tv/assets/73409-c091f415d98ab33a9250.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1397ms]
+      source = xhr
+      url = https://spade.twitch.tv/track
+      status = 204
+      len = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1445ms]
+      src = https://assets.twitch.tv/assets/59388-7407dc313f1cf44fd693.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1495ms]
+      src = https://assets.twitch.tv/assets/92536-2ee57b7dc21d6653b338.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1546ms]
+      src = https://assets.twitch.tv/assets/62260-ddbe49a86cef90a516a3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1596ms]
+      src = https://assets.twitch.tv/assets/21927-2c608f08f776c09f19e7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1646ms]
+      src = https://assets.twitch.tv/assets/78377-be8c20b4b098f9679e2a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1696ms]
+      src = https://assets.twitch.tv/assets/43087-c5c4d27ed8d98e461e77.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1747ms]
+      src = https://assets.twitch.tv/assets/41291-dbed5c6effe204a1ce20.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1807ms]
+      src = https://assets.twitch.tv/assets/9216-1732b3b1906c041d13e8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1858ms]
+      src = https://assets.twitch.tv/assets/37910-5533cf9b9d67ac54de6b.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1907ms]
+      src = https://assets.twitch.tv/assets/11786-44a61afbe774c26c9228.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1957ms]
+      src = https://assets.twitch.tv/assets/21131-b382ab69ba9187ef977a.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2009ms]
+      src = https://assets.twitch.tv/assets/5445-9fe20d032c950fb88335.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2060ms]
+      src = https://assets.twitch.tv/assets/80998-95b4be52fdcc67a049b7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2178ms]
+      src = https://assets.twitch.tv/assets/34609-73cf0617536ebdb9dacd.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2251ms]
+      src = https://assets.twitch.tv/assets/20953-772ed71f272853ea1c52.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2304ms]
+      src = https://assets.twitch.tv/assets/34039-f8582a4a6700f4700b76.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2355ms]
+      src = https://assets.twitch.tv/assets/81270-0e701ec04193e4059b34.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2403ms]
+      src = https://assets.twitch.tv/assets/66903-17a69fd07f58fa6bafff.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2453ms]
+      src = https://assets.twitch.tv/assets/49019-dbb2ca62ee8c6a2c7848.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2504ms]
+      src = https://assets.twitch.tv/assets/89120-149ea775887a3792eacf.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2556ms]
+      src = https://assets.twitch.tv/assets/52962-bd2cc88536dead8b901c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2608ms]
+      src = https://assets.twitch.tv/assets/34401-52faa5a7ca6dd042919d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2657ms]
+      src = https://assets.twitch.tv/assets/62640-f6dae25e390b6650c698.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2707ms]
+      src = https://assets.twitch.tv/assets/17952-2bb95febb9638435d7f3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://assets.twitch.tv/assets/28597-8505098c96edc6f955ae.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2806ms]
+      src = https://assets.twitch.tv/assets/20859-07338a1e3e35ad0dd92f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2858ms]
+      src = https://assets.twitch.tv/assets/25390-d480c37832c04b10501b.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2907ms]
+      src = https://assets.twitch.tv/assets/29069-cc4f842366562f4a0c81.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2956ms]
+      src = https://assets.twitch.tv/assets/70205-920280f64c5bb7c69458.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3007ms]
+      src = https://assets.twitch.tv/assets/60504-171b96d7379a062e3a97.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3058ms]
+      src = https://assets.twitch.tv/assets/47210-ed40a107c8e12af175b2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3108ms]
+      src = https://assets.twitch.tv/assets/4855-aed524dae2acb7bdc84b.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3158ms]
+      src = https://assets.twitch.tv/assets/57195-2cba30ae167ee0b319db.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3208ms]
+      src = https://assets.twitch.tv/assets/90364-032a78060ef55860bcc3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3256ms]
+      src = https://assets.twitch.tv/assets/4503-a0ef1a34247057b67f10.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3305ms]
+      src = https://assets.twitch.tv/assets/76965-5b47f0c81a11f6750b67.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3354ms]
+      src = https://assets.twitch.tv/assets/44513-52d604e5ecf95661b641.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3404ms]
+      src = https://assets.twitch.tv/assets/56208-6fbd222f670b7bd56903.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3453ms]
+      src = https://assets.twitch.tv/assets/30892-382682f75c6727c3a0f0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3504ms]
+      src = https://assets.twitch.tv/assets/84268-4ac64f57642b512af0e3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3554ms]
+      src = https://assets.twitch.tv/assets/58216-1b7f79dc8112e2e88f1f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3603ms]
+      src = https://assets.twitch.tv/assets/35757-ef00dd3731ed018cb687.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3654ms]
+      src = https://assets.twitch.tv/assets/74104-11c82e8cef7077aca2eb.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3702ms]
+      src = https://assets.twitch.tv/assets/14287-fbaec3b53bd9566613f8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3753ms]
+      src = https://assets.twitch.tv/assets/48696-50bdb597bb20d06700e5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3801ms]
+      src = https://assets.twitch.tv/assets/81989-292ce8f429dff95e38c6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3851ms]
+      src = https://assets.twitch.tv/assets/78585-32585e37380cc1ad0061.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3900ms]
+      src = https://assets.twitch.tv/assets/995-661e577c41f033c7fa62.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3949ms]
+      src = https://assets.twitch.tv/assets/80821-9bb94c44a2903be471c0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4002ms]
+      src = https://assets.twitch.tv/assets/9006-556993eacdad86403135.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4055ms]
+      src = https://assets.twitch.tv/assets/93051-682ee7eafde2318f2384.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4104ms]
+      src = https://assets.twitch.tv/assets/92280-ade9236b210e770b07f7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4164ms]
+      src = https://assets.twitch.tv/assets/67807-ee05ea906232e0f545b5.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4225ms]
+      src = https://assets.twitch.tv/assets/73899-e6b6f22a70f802dec9e2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4277ms]
+      src = https://assets.twitch.tv/assets/33267-e1b91427ebad0e9a2cde.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4329ms]
+      src = https://assets.twitch.tv/assets/48705-466143181779a89a54d4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4390ms]
+      src = https://assets.twitch.tv/assets/10747-819cd8d01b8ff0ae0d22.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4443ms]
+      src = https://assets.twitch.tv/assets/34849-59fd6f10b6777ffbfbe8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4493ms]
+      src = https://assets.twitch.tv/assets/91849-8c2e06ddb45579a9afe6.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4543ms]
+      src = https://assets.twitch.tv/assets/13883-3911a1eb369da6e5828d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4594ms]
+      src = https://assets.twitch.tv/assets/12664-2e8ff6d603d1fd79120c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4645ms]
+      src = https://assets.twitch.tv/assets/76743-5fa27f127a4e6f40443c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4697ms]
+      src = https://assets.twitch.tv/assets/79989-6964db031723d166c9a4.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4756ms]
+      src = https://assets.twitch.tv/assets/44625-0cc580b822913adcf463.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4813ms]
+      src = https://assets.twitch.tv/assets/91492-47171d6141ae585e3217.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4863ms]
+      src = https://assets.twitch.tv/assets/15971-0946b94f385590320987.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4914ms]
+      src = https://assets.twitch.tv/assets/12356-603e48202b801e71ab30.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4963ms]
+      src = https://assets.twitch.tv/assets/29739-8c6f8358cffa7ac11cb1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5011ms]
+      src = https://assets.twitch.tv/assets/50971-76c769b87b4e06104393.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5061ms]
+      src = https://assets.twitch.tv/assets/43325-0ef6b6a63507b74934f1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5109ms]
+      src = https://assets.twitch.tv/assets/40748-8f40df54313950a84091.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5159ms]
+      src = https://assets.twitch.tv/assets/91869-5bcebc2dc7d1279935e7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5210ms]
+      src = https://assets.twitch.tv/assets/11845-3421e0d55adf4ed7fbe7.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5261ms]
+      src = https://assets.twitch.tv/assets/65261-19046137eeabd50759b0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5311ms]
+      src = https://assets.twitch.tv/assets/8679-40e9208d3474603490e0.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5362ms]
+      src = https://assets.twitch.tv/assets/59124-f00fc9ee688a3e65074c.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5416ms]
+      src = https://assets.twitch.tv/assets/69522-31a0f1f41d2230904a39.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5467ms]
+      src = https://assets.twitch.tv/assets/21252-d110261c060d0630263e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5517ms]
+      src = https://assets.twitch.tv/assets/8698-5dcd63e0f5318da7be3e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5566ms]
+      src = https://assets.twitch.tv/assets/10759-fe950ecd432312bcfbf3.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5617ms]
+      src = https://assets.twitch.tv/assets/90220-90305b64e248e910380d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5669ms]
+      src = https://assets.twitch.tv/assets/94054-3d9b9a70229ff1bb3b65.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5720ms]
+      src = https://assets.twitch.tv/assets/8252-f5dffe4efa4d407966e1.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5769ms]
+      src = https://assets.twitch.tv/assets/16129-d72b57f11087fc5d004e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5818ms]
+      src = https://assets.twitch.tv/assets/77725-4bd0f36b2ed11c7b88a2.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5868ms]
+      src = https://assets.twitch.tv/assets/77742-46c06a50460ed2d274eb.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5920ms]
+      src = https://assets.twitch.tv/assets/84592-c7d35597507f317c9033.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5972ms]
+      src = https://assets.twitch.tv/assets/52321-b5bf4c186d4923c4e28d.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6022ms]
+      src = https://assets.twitch.tv/assets/features.clips-viewer-exports.viewer-exports-modal.components.hook-component-0989af162e819f715c6e.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6072ms]
+      src = https://assets.twitch.tv/assets/24591-2b503f599d850d99eeac.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6124ms]
+      src = https://assets.twitch.tv/assets/57054-6685e6be3fded454acf8.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6176ms]
+      src = https://assets.twitch.tv/assets/70208-976f73c05eebf5517c25.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6227ms]
+      src = https://assets.twitch.tv/assets/31586-ec4bcc3555e1cc258321.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6277ms]
+      src = https://assets.twitch.tv/assets/90563-1e6817c0a9e6adee7962.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6327ms]
+      src = https://assets.twitch.tv/assets/27803-e20104501ec401aab981.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6377ms]
+      src = https://assets.twitch.tv/assets/58289-b21b4d6e5769292b0b23.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6433ms]
+      src = https://assets.twitch.tv/assets/core-eab11cfdf134030ccc8f.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6468ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6486ms]
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6487ms]
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6487ms]
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6487ms]
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6487ms]
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6487ms]
+
+[0;33mWARN[0m  js : Illegal constructor call . . . . . . . . . . . . . [0m[+6487ms]
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6602ms]
+      src = https://www.twitch.tv/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  websocket : connecting . . . . . . . . . . . . . . . .  [0m[+6748ms]
+      url = wss://irc-ws.chat.twitch.tv:443
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+7137ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+7137ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+7137ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+7137ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+7157ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+7157ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+7162ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+7162ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+7162ms]
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+7162ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+7172ms]

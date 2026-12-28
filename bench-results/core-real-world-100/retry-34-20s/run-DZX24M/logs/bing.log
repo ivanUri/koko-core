@@ -1,0 +1,160 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-K4h5FV/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+83ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-K4h5FV/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+138ms]
+      url = https://www.bing.com/search?q=web+standards
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+421ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+421ms]
+      bytes = 10760
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+478ms]
+      bytes = 120351
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+479ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+480ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+489ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+668ms]
+      src = https://www.bing.com/rp/2VmHFioGUnE5ruu37rFXL9h9muU.br.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+673ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+690ms]
+      src = https://r.bing.com/rp/s8ZU1MEe7U8FbDrqIJSB7aDTHHU.br.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+692ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+693ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+693ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+693ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+694ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+694ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+698ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+698ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+734ms]
+      src = https://r.bing.com/rp/_pUpiJ08JJEQVj00bxwoXS85nq8.br.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+735ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+749ms]
+      src = https://r.bing.com/rp/hbqKa4AG8nOQjylftntfs6dCwBk.br.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+758ms]
+      src = https://r.bing.com/rp/DWUrtSaXhUPPH9VgToIAM39rN0Y.br.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+768ms]
+      src = https://r.bing.com/rp/mnlyhZL4Gt-KCWmiZqI7X_xP9Fg.br.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+768ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+769ms]
+      src = https://www.bing.com/search?q=web+standards
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.095s]
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+19.15s]
+      message = null
+      filename = https://www.bing.com/search?q=web+standards
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+19.151s]
+      outcome = terminated
+      until = domcontentloaded
+
+[0;33mWARN[0m  app : fetch stage failed . . . . . . . . . . . . . . .  [0m[+19.151s]
+      stage = document_wait
+      elapsed_ms = 19013
+      wait_ms = 18500
+
+[0;35mFATAL app : fetch error . . . . . . . . . . . . . . . . . . . [0m[+19.151s]
+      err = HostTerminationRequested
+      url = https://www.bing.com/search?q=web+standards
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+19.151s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+19.185s]
+
+[0;35mFATAL app : exit . . . . . . . . . . . . . . . . . . . . . .  [0m[+19.187s]
+      err = HostTerminationRequested

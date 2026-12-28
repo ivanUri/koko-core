@@ -1,0 +1,122 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-UOgQgp/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+88ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-UOgQgp/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+136ms]
+      url = https://github.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+484ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+485ms]
+      bytes = 15804
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+590ms]
+      bytes = 531819
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+590ms]
+      src = https://github.com/
+      kind = importmap
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1045ms]
+      src = https://github.githubassets.com/assets/high-contrast-cookie-9da5ef4cac650208.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1349ms]
+      src = https://github.githubassets.com/assets/core-fd2d5e6207800fa9.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1493ms]
+      name = tool-tip
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+1495ms]
+      name = relative-time
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1564ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1564ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1595ms]
+      source = whenDefined
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1725ms]
+      src = https://github.githubassets.com/assets/marketing-essentials-e1354ffcc81435e5.js
+      kind = module
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2022ms]
+      src = https://github.githubassets.com/assets/landing-pages-dc15610f1219112b.js
+      kind = module
+      cacheable = true
+
+[0;33mWARN[0m  js : custom element upgrade deferred: V8 on stack . . . [0m[+2127ms]
+      name = react-app
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+13.663s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.097s]
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+19.211s]
+      message = JsException
+      filename = https://github.com/
+      line_number = 0
+      column_number = 0

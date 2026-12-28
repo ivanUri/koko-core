@@ -1,0 +1,152 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-igWvU2/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+83ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-igWvU2/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+138ms]
+      url = https://dantri.com.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+281ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+281ms]
+      bytes = 11024
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+306ms]
+      bytes = 903459
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+307ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+308ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+308ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+310ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+312ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+320ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+320ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+320ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+347ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+347ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+347ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+348ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+569ms]
+      source = xhr
+      url = https://logsbin.dantri.com.vn/rec/dantri_com_vn
+      status = 200
+      len = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+841ms]
+      src = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      kind = javascript
+      cacheable = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+3842ms]
+      ms = 3000
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+3874ms]
+      url = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.403s]
+      src = https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.417s]
+      src = https://tracking.dantri.com.vn/matomo.js
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+12.423s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+12.425s]
+      name = https://tracking.dantri.com.vn/matomo.js
+      exception = 
+      line = 34
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+12.425s]
+      url = https://tracking.dantri.com.vn/matomo.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+15.336s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      kind = javascript
+      cacheable = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.363s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.316s]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.107s]

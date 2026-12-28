@@ -1,0 +1,27 @@
+[
+  {
+    "id": "react",
+    "url": "https://react.dev/",
+    "category": "frontend-framework"
+  },
+  {
+    "id": "our-world-in-data",
+    "url": "https://ourworldindata.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "excalidraw",
+    "url": "https://excalidraw.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "bandcamp",
+    "url": "https://bandcamp.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "jsfiddle",
+    "url": "https://jsfiddle.net/",
+    "category": "developer-platform"
+  }
+]
