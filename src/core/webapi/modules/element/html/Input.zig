@@ -496,8 +496,7 @@ pub fn suffersValueMissing(self: *const Input, frame: *Frame) bool {
     return switch (self._input_type) {
         .checkbox => !self._checked,
         .radio => !self.radioGroupHasChecked(frame),
-        // TODO: file inputs aren't supported yet (#2175); treat as always-empty when required.
-        .file => true,
+        .file => self._files == null or self._files.?.getLength() == 0,
         .text, .password, .email, .url, .tel, .search, .number, .date, .time, .@"datetime-local", .month, .week, .color => blk: {
             const v = self._value orelse self._default_value orelse "";
             break :blk v.len == 0;
@@ -1964,6 +1963,10 @@ test "WebApi: HTML.Input temporal range validation" {
 
 test "WebApi: HTML.Input step mismatch validation" {
     try testing.htmlRunner("regression/input_step_mismatch.html", .{});
+}
+
+test "WebApi: HTML.Input required file validation" {
+    try testing.htmlRunner("regression/input_required_file.html", .{});
 }
 
 test "WebApi: HTML.Input valueAsDate" {

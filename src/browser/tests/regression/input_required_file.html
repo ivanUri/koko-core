@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.required = true;
+  document.body.appendChild(input);
+
+  if (!input.validity.valueMissing || input.checkValidity()) {
+    throw new Error("empty required file input was considered valid");
+  }
+
+  const transfer = new DataTransfer();
+  const file = new File(["payload"], "note.txt", { type: "text/plain" });
+  transfer.items.add(file);
+  input.files = transfer.files;
+
+  if (input.validity.valueMissing || !input.checkValidity()) {
+    throw new Error("required file input stayed invalid after a file was selected");
+  }
+
+  transfer.items.clear();
+  if (!input.validity.valueMissing || input.checkValidity()) {
+    throw new Error("clearing the selected file did not restore valueMissing");
+  }
+
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+  document.body.id = "fail";
+}
+</script>
