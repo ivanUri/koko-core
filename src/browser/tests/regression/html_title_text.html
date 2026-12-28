@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const title = document.createElement("title");
+  const child = document.createElement("span");
+  child.textContent = "old";
+  title.append(child);
+  title.text = "new <title> text";
+  check(title.text === "new <title> text", "title text getter");
+  check(title.textContent === "new <title> text" && title.childNodes.length === 1, "title text content replacement");
+  check(title.firstChild.nodeType === Node.TEXT_NODE, "title text node replacement");
+
+  title.text = "";
+  check(title.text === "" && title.childNodes.length === 0, "title text clear");
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>
