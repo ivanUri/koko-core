@@ -62,6 +62,11 @@ pub const Type = union(enum) {
     idb_transaction: *@import("../indexeddb/idb.zig").IDBTransaction,
     cookie_store: *@import("../cookiestore/cookie_store.zig").CookieStore,
     sensor: *@import("../generic-sensor/Sensor.zig"),
+    usb: *@import("../hardware/entry_points.zig").USB,
+    serial: *@import("../hardware/entry_points.zig").Serial,
+    hid: *@import("../hardware/entry_points.zig").HID,
+    bluetooth: *@import("../hardware/entry_points.zig").Bluetooth,
+    xr_system: *@import("../hardware/entry_points.zig").XRSystem,
 };
 
 pub fn init(page: *Page) !*EventTarget {
@@ -230,6 +235,11 @@ pub fn format(self: *EventTarget, writer: *std.Io.Writer) !void {
         .idb_open_db_request => writer.writeAll("<IDBOpenDBRequest>"),
         .idb_transaction => writer.writeAll("<IDBTransaction>"),
         .cookie_store => writer.writeAll("<CookieStore>"),
+        .usb => writer.writeAll("<USB>"),
+        .serial => writer.writeAll("<Serial>"),
+        .hid => writer.writeAll("<HID>"),
+        .bluetooth => writer.writeAll("<Bluetooth>"),
+        .xr_system => writer.writeAll("<XRSystem>"),
         .sensor => writer.writeAll("<Sensor>"),
     };
 }
@@ -268,6 +278,11 @@ pub fn toString(self: *EventTarget) []const u8 {
         .idb_open_db_request => return "[object IDBOpenDBRequest]",
         .idb_transaction => return "[object IDBTransaction]",
         .cookie_store => return "[object CookieStore]",
+        .usb => return "[object USB]",
+        .serial => return "[object Serial]",
+        .hid => return "[object HID]",
+        .bluetooth => return "[object Bluetooth]",
+        .xr_system => return "[object XRSystem]",
         .sensor => return "[object Sensor]",
     };
 }

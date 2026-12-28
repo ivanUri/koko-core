@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script>
+let done = false, failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const rejects = (promise, name) => promise.then(() => check(false, 'resolved, expected ' + name), (e) => check(e.name === name, name + ' got ' + e.name));
+const throwsType = (run, label) => { try { run(); check(false, label + ' did not throw'); } catch (e) { check(e instanceof TypeError, label + ' got ' + e.name); } };
+
+(async () => {
+  check(navigator.usb instanceof USB && navigator.usb instanceof EventTarget && navigator.usb === navigator.usb, 'usb');
+  check(navigator.serial instanceof Serial && navigator.hid instanceof HID, 'serial and hid');
+  check(navigator.bluetooth instanceof Bluetooth && navigator.xr instanceof XRSystem, 'bluetooth and xr');
+  navigator.usb.addEventListener('connect', () => {});
+
+  check((await navigator.usb.getDevices()).length === 0, 'usb devices');
+  check((await navigator.serial.getPorts()).length === 0, 'serial ports');
+  check((await navigator.hid.getDevices()).length === 0, 'hid devices');
+  check((await navigator.hid.requestDevice({ filters: [] })).length === 0, 'hid chooser');
+  await rejects(navigator.usb.requestDevice({ filters: [] }), 'NotFoundError');
+  await rejects(navigator.serial.requestPort(), 'NotFoundError');
+  await rejects(navigator.bluetooth.requestDevice({ acceptAllDevices: true }), 'NotFoundError');
+  check(await navigator.xr.isSessionSupported('immersive-vr') === false, 'xr support');
+  await rejects(navigator.xr.requestSession('immersive-ar'), 'NotSupportedError');
+  await rejects(navigator.requestMIDIAccess(), 'NotAllowedError');
+  check(navigator.getGamepads().length === 4 && navigator.getGamepads().every((pad) => pad === null), 'gamepads');
+
+  check(BluetoothUUID.getService('heart_rate') === '0000180d-0000-1000-8000-00805f9b34fb', 'uuid by name');
+  check(BluetoothUUID.canonicalUUID(0x2a19) === '00002a19-0000-1000-8000-00805f9b34fb', 'uuid by alias');
+  throwsType(() => BluetoothUUID.getService('nope'), 'unknown name');
+
+  // Surface for feature detection, never constructible or usable.
+  check('transferIn' in USBDevice.prototype && 'requestSession' in XRSystem.prototype, 'members');
+  throwsType(() => new USBDevice(), 'construct');
+  throwsType(() => USBDevice.prototype.open.call({}), 'foreign receiver');
+  done = true;
+})().catch((e) => { failure = failure || String(e); done = true; });
+
+window.testing = {
+  assertOk: () => done && !failure,
+  printTimeoutState: () => console.log('no_devices', done, failure),
+};
+</script>

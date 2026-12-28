@@ -891,6 +891,7 @@ pub fn init(self: *Frame, frame_id: u32, page: *Page, parent: ?*Frame) !void {
 
     const cookie_store = try factory.eventTarget(@import("../webapi/modules/cookiestore/cookie_store.zig").CookieStore{
         ._proto = undefined,
+        ._frame = self,
     });
 
     self.window = try factory.eventTarget(Window{
@@ -2603,6 +2604,8 @@ pub fn deinit(self: *Frame) void {
     // scheduler queue); it must observe `.draining` before it can attempt any
     // further entry into this frame's V8 context.
     self.enterRealmDraining();
+    // The session cookie jar outlives this frame.
+    self.window._cookie_store.stopObserving();
     self.endStyleDocumentLifecycle();
     self._style_engine.deinit();
     self._layout_engine.deinit();
@@ -4924,6 +4927,9 @@ pub fn documentIsComplete(self: *Frame) void {
 
     self._load_state = .complete;
     self.window._performance.recordDocumentComplete();
+    self.window._performance.queueNavigationEntry(self) catch |err| {
+        log.warn(.frame, "performance navigation", .{ .err = err, .url = self.url });
+    };
     self.window._performance.recordLargestContentfulPaint(self) catch |err| {
         log.warn(.frame, "performance LCP", .{ .err = err, .url = self.url });
     };

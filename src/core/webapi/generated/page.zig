@@ -38,23 +38,6 @@ const BaseAudioContext = @import("../modules/webaudio-1.1/generated/BaseAudioCon
 const Baseline = @import("../modules/font-metrics-api-1/generated/Baseline.zig");
 const BeforeInstallPromptEvent = @import("../modules/manifest-incubations/generated/BeforeInstallPromptEvent.zig");
 const BeforeUnloadEvent = @import("../modules/html/generated/BeforeUnloadEvent.zig");
-const BluetoothAdvertisingEvent = @import("../modules/bluetooth/generated/BluetoothAdvertisingEvent.zig");
-const BluetoothCharacteristicProperties = @import("../modules/bluetooth/generated/BluetoothCharacteristicProperties.zig");
-const BluetoothDataFilter = @import("../modules/bluetooth-scanning/generated/BluetoothDataFilter.zig");
-const BluetoothDevice = @import("../modules/bluetooth/generated/BluetoothDevice.zig");
-const BluetoothLEScan = @import("../modules/bluetooth-scanning/generated/BluetoothLEScan.zig");
-const BluetoothLEScanFilter = @import("../modules/bluetooth-scanning/generated/BluetoothLEScanFilter.zig");
-const BluetoothLEScanPermissionResult = @import("../modules/bluetooth-scanning/generated/BluetoothLEScanPermissionResult.zig");
-const BluetoothManufacturerDataFilter = @import("../modules/bluetooth-scanning/generated/BluetoothManufacturerDataFilter.zig");
-const BluetoothManufacturerDataMap = @import("../modules/bluetooth/generated/BluetoothManufacturerDataMap.zig");
-const BluetoothPermissionResult = @import("../modules/bluetooth/generated/BluetoothPermissionResult.zig");
-const BluetoothRemoteGATTCharacteristic = @import("../modules/bluetooth/generated/BluetoothRemoteGATTCharacteristic.zig");
-const BluetoothRemoteGATTDescriptor = @import("../modules/bluetooth/generated/BluetoothRemoteGATTDescriptor.zig");
-const BluetoothRemoteGATTServer = @import("../modules/bluetooth/generated/BluetoothRemoteGATTServer.zig");
-const BluetoothRemoteGATTService = @import("../modules/bluetooth/generated/BluetoothRemoteGATTService.zig");
-const BluetoothServiceDataFilter = @import("../modules/bluetooth-scanning/generated/BluetoothServiceDataFilter.zig");
-const BluetoothServiceDataMap = @import("../modules/bluetooth/generated/BluetoothServiceDataMap.zig");
-const BluetoothUUID = @import("../modules/bluetooth/generated/BluetoothUUID.zig");
 const Browser = @import("../modules/webextensions-browser-global/generated/Browser.zig");
 const BrowserCaptureMediaStreamTrack = @import("../modules/mediacapture-region/generated/BrowserCaptureMediaStreamTrack.zig");
 const BufferedChangeEvent = @import("../modules/media-source-2/generated/BufferedChangeEvent.zig");
@@ -74,7 +57,6 @@ const ContainerQueryList = @import("../modules/css-conditional-5/generated/Conta
 const ContentfulPaint = @import("../modules/container-timing/generated/ContentfulPaint.zig");
 const ContentIndex = @import("../modules/content-index/generated/ContentIndex.zig");
 const ConvolverNode = @import("../modules/webaudio-1.1/generated/ConvolverNode.zig");
-const CookieStoreManager = @import("../modules/cookiestore/generated/CookieStoreManager.zig");
 const CrashReportContext = @import("../modules/crash-reporting/generated/CrashReportContext.zig");
 const CreateMonitor = @import("../modules/writing-assistance-apis/generated/CreateMonitor.zig");
 const CropTarget = @import("../modules/mediacapture-region/generated/CropTarget.zig");
@@ -200,9 +182,6 @@ const FontFaceVariationAxis = @import("../modules/css-font-loading-3/generated/F
 const FontFaceVariations = @import("../modules/css-font-loading-3/generated/FontFaceVariations.zig");
 const FontMetrics = @import("../modules/font-metrics-api-1/generated/FontMetrics.zig");
 const FragmentDirective = @import("../modules/scroll-to-text-fragment/generated/FragmentDirective.zig");
-const Gamepad = @import("../modules/gamepad/generated/Gamepad.zig");
-const GamepadButton = @import("../modules/gamepad/generated/GamepadButton.zig");
-const GamepadHapticActuator = @import("../modules/gamepad/generated/GamepadHapticActuator.zig");
 const GPUAdapterInfo = @import("../modules/webgpu/generated/GPUAdapterInfo.zig");
 const GPUBindGroup = @import("../modules/webgpu/generated/GPUBindGroup.zig");
 const GPUBindGroupLayout = @import("../modules/webgpu/generated/GPUBindGroupLayout.zig");
@@ -239,8 +218,6 @@ const Gyroscope = @import("../modules/gyroscope/Gyroscope.zig");
 const HandwritingDrawing = @import("../modules/handwriting-recognition/generated/HandwritingDrawing.zig");
 const HandwritingRecognizer = @import("../modules/handwriting-recognition/generated/HandwritingRecognizer.zig");
 const HandwritingStroke = @import("../modules/handwriting-recognition/generated/HandwritingStroke.zig");
-const HID = @import("../modules/hid/generated/HID.zig");
-const HIDDevice = @import("../modules/hid/generated/HIDDevice.zig");
 const Highlight = @import("../modules/css-highlight-api-1/generated/Highlight.zig");
 const HighlightRegistry = @import("../modules/css-highlight-api-1/generated/HighlightRegistry.zig");
 const HTMLCameraElement = @import("../modules/mediacapture-extensions/generated/HTMLCameraElement.zig");
@@ -306,12 +283,6 @@ const MediaStreamTrackAudioSourceNode = @import("../modules/webaudio-1.1/generat
 const MediaStreamTrackAudioStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackAudioStats.zig");
 const MediaStreamTrackHandle = @import("../modules/mediacapture-transform/generated/MediaStreamTrackHandle.zig");
 const MediaStreamTrackVideoStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackVideoStats.zig");
-const MIDIAccess = @import("../modules/webmidi/generated/MIDIAccess.zig");
-const MIDIInput = @import("../modules/webmidi/generated/MIDIInput.zig");
-const MIDIInputMap = @import("../modules/webmidi/generated/MIDIInputMap.zig");
-const MIDIOutput = @import("../modules/webmidi/generated/MIDIOutput.zig");
-const MIDIOutputMap = @import("../modules/webmidi/generated/MIDIOutputMap.zig");
-const MIDIPort = @import("../modules/webmidi/generated/MIDIPort.zig");
 const ML = @import("../modules/webnn/generated/ML.zig");
 const MLContext = @import("../modules/webnn/generated/MLContext.zig");
 const MLGraph = @import("../modules/webnn/generated/MLGraph.zig");
@@ -327,10 +298,6 @@ const NavigationPrecommitController = @import("../modules/html/generated/Navigat
 const NavigationPreloadManager = @import("../modules/service-workers/generated/NavigationPreloadManager.zig");
 const NavigationTransition = @import("../modules/html/generated/NavigationTransition.zig");
 const NavigatorManagedData = @import("../modules/managed-configuration/generated/NavigatorManagedData.zig");
-const NDEFMessage = @import("../modules/web-nfc/generated/NDEFMessage.zig");
-const NDEFReader = @import("../modules/web-nfc/generated/NDEFReader.zig");
-const NDEFReadingEvent = @import("../modules/web-nfc/generated/NDEFReadingEvent.zig");
-const NDEFRecord = @import("../modules/web-nfc/generated/NDEFRecord.zig");
 const NotRestoredReasonDetails = @import("../modules/html/generated/NotRestoredReasonDetails.zig");
 const NotRestoredReasons = @import("../modules/html/generated/NotRestoredReasons.zig");
 const NV_shader_noperspective_interpolation = @import("../modules/nv_shader_noperspective_interpolation/generated/NV_shader_noperspective_interpolation.zig");
@@ -361,7 +328,6 @@ const PerformanceElementTiming = @import("../modules/element-timing/generated/Pe
 const PerformanceLongAnimationFrameTiming = @import("../modules/long-animation-frames/generated/PerformanceLongAnimationFrameTiming.zig");
 const PerformanceLongTaskTiming = @import("../modules/longtasks/generated/PerformanceLongTaskTiming.zig");
 const PerformancePaintTiming = @import("../modules/paint-timing/generated/PerformancePaintTiming.zig");
-const PerformanceResourceTiming = @import("../modules/resource-timing/generated/PerformanceResourceTiming.zig");
 const PerformanceScriptTiming = @import("../modules/long-animation-frames/generated/PerformanceScriptTiming.zig");
 const PerformanceServerTiming = @import("../modules/server-timing/generated/PerformanceServerTiming.zig");
 const PerformanceSoftNavigation = @import("../modules/soft-navigations/generated/PerformanceSoftNavigation.zig");
@@ -417,8 +383,6 @@ const ScriptProcessorNode = @import("../modules/webaudio-1.1/generated/ScriptPro
 const ScrollTimeline = @import("../modules/scroll-animations-1/generated/ScrollTimeline.zig");
 const Sensor = @import("../modules/generic-sensor/generated/Sensor.zig");
 const SequenceEffect = @import("../modules/web-animations-2/generated/SequenceEffect.zig");
-const Serial = @import("../modules/serial/generated/Serial.zig");
-const SerialPort = @import("../modules/serial/generated/SerialPort.zig");
 const SFrameDecryptorStream = @import("../modules/webrtc-encoded-transform/generated/SFrameDecryptorStream.zig");
 const SFrameEncryptorStream = @import("../modules/webrtc-encoded-transform/generated/SFrameEncryptorStream.zig");
 const SFrameTransformErrorEvent = @import("../modules/webrtc-encoded-transform/generated/SFrameTransformErrorEvent.zig");
@@ -459,21 +423,7 @@ const Translator = @import("../modules/translation-api/generated/Translator.zig"
 const TrustedHTMLParserOptions = @import("../modules/trusted-types/generated/TrustedHTMLParserOptions.zig");
 const UncalibratedMagnetometer = @import("../modules/magnetometer/UncalibratedMagnetometer.zig");
 const URLPattern = @import("../modules/urlpattern/generated/URLPattern.zig");
-const USB = @import("../modules/usb/generated/USB.zig");
-const USBAlternateInterface = @import("../modules/usb/generated/USBAlternateInterface.zig");
-const USBConfiguration = @import("../modules/usb/generated/USBConfiguration.zig");
-const USBDevice = @import("../modules/usb/generated/USBDevice.zig");
-const USBEndpoint = @import("../modules/usb/generated/USBEndpoint.zig");
-const USBInterface = @import("../modules/usb/generated/USBInterface.zig");
-const USBInTransferResult = @import("../modules/usb/generated/USBInTransferResult.zig");
-const USBIsochronousInTransferPacket = @import("../modules/usb/generated/USBIsochronousInTransferPacket.zig");
-const USBIsochronousInTransferResult = @import("../modules/usb/generated/USBIsochronousInTransferResult.zig");
-const USBIsochronousOutTransferPacket = @import("../modules/usb/generated/USBIsochronousOutTransferPacket.zig");
-const USBIsochronousOutTransferResult = @import("../modules/usb/generated/USBIsochronousOutTransferResult.zig");
-const USBOutTransferResult = @import("../modules/usb/generated/USBOutTransferResult.zig");
-const USBPermissionResult = @import("../modules/usb/generated/USBPermissionResult.zig");
 const UserActivation = @import("../modules/html/generated/UserActivation.zig");
-const ValueEvent = @import("../modules/bluetooth/generated/ValueEvent.zig");
 const VideoColorSpace = @import("../modules/webcodecs/generated/VideoColorSpace.zig");
 const VideoDecoder = @import("../modules/webcodecs/generated/VideoDecoder.zig");
 const VideoEncoder = @import("../modules/webcodecs/generated/VideoEncoder.zig");
@@ -539,60 +489,6 @@ const WindowControlsOverlay = @import("../modules/window-controls-overlay/genera
 const Worklet = @import("../modules/html/generated/Worklet.zig");
 const WorkletAnimation = @import("../modules/css-animation-worklet-1/generated/WorkletAnimation.zig");
 const Writer = @import("../modules/writing-assistance-apis/generated/Writer.zig");
-const XRAnchor = @import("../modules/anchors/generated/XRAnchor.zig");
-const XRAnchorSet = @import("../modules/anchors/generated/XRAnchorSet.zig");
-const XRBody = @import("../modules/body-tracking/generated/XRBody.zig");
-const XRBodySpace = @import("../modules/body-tracking/generated/XRBodySpace.zig");
-const XRBoundedReferenceSpace = @import("../modules/webxr/generated/XRBoundedReferenceSpace.zig");
-const XRCamera = @import("../modules/raw-camera-access/generated/XRCamera.zig");
-const XRCompositionLayer = @import("../modules/webxrlayers-1/generated/XRCompositionLayer.zig");
-const XRCPUDepthInformation = @import("../modules/webxr-depth-sensing-1/generated/XRCPUDepthInformation.zig");
-const XRCubeLayer = @import("../modules/webxrlayers-1/generated/XRCubeLayer.zig");
-const XRCylinderLayer = @import("../modules/webxrlayers-1/generated/XRCylinderLayer.zig");
-const XRDepthInformation = @import("../modules/webxr-depth-sensing-1/generated/XRDepthInformation.zig");
-const XREquirectLayer = @import("../modules/webxrlayers-1/generated/XREquirectLayer.zig");
-const XRFisheyeLayer = @import("../modules/webxrlayers-1/generated/XRFisheyeLayer.zig");
-const XRFrame = @import("../modules/webxr/generated/XRFrame.zig");
-const XRGPUBinding = @import("../modules/webxr-webgpu-binding/generated/XRGPUBinding.zig");
-const XRGPUDepthInformation = @import("../modules/webxr-depth-sensing-1/generated/XRGPUDepthInformation.zig");
-const XRGPUSubImage = @import("../modules/webxr-webgpu-binding/generated/XRGPUSubImage.zig");
-const XRHand = @import("../modules/webxr-hand-input-1/generated/XRHand.zig");
-const XRHitTestResult = @import("../modules/webxr-hit-test-1/generated/XRHitTestResult.zig");
-const XRHitTestSource = @import("../modules/webxr-hit-test-1/generated/XRHitTestSource.zig");
-const XRInputSource = @import("../modules/webxr/generated/XRInputSource.zig");
-const XRInputSourceArray = @import("../modules/webxr/generated/XRInputSourceArray.zig");
-const XRJointPose = @import("../modules/webxr-hand-input-1/generated/XRJointPose.zig");
-const XRJointSpace = @import("../modules/webxr-hand-input-1/generated/XRJointSpace.zig");
-const XRLayer = @import("../modules/webxr/generated/XRLayer.zig");
-const XRLightEstimate = @import("../modules/webxr-lighting-estimation-1/generated/XRLightEstimate.zig");
-const XRLightProbe = @import("../modules/webxr-lighting-estimation-1/generated/XRLightProbe.zig");
-const XRMediaBinding = @import("../modules/webxrlayers-1/generated/XRMediaBinding.zig");
-const XRMesh = @import("../modules/real-world-meshing/generated/XRMesh.zig");
-const XRMeshSet = @import("../modules/real-world-meshing/generated/XRMeshSet.zig");
-const XRPermissionStatus = @import("../modules/webxr/generated/XRPermissionStatus.zig");
-const XRPlane = @import("../modules/webxr-plane-detection/generated/XRPlane.zig");
-const XRPlaneSet = @import("../modules/webxr-plane-detection/generated/XRPlaneSet.zig");
-const XRPose = @import("../modules/webxr/generated/XRPose.zig");
-const XRProjectionLayer = @import("../modules/webxrlayers-1/generated/XRProjectionLayer.zig");
-const XRQuadLayer = @import("../modules/webxrlayers-1/generated/XRQuadLayer.zig");
-const XRRay = @import("../modules/webxr-hit-test-1/generated/XRRay.zig");
-const XRReferenceSpace = @import("../modules/webxr/generated/XRReferenceSpace.zig");
-const XRRenderState = @import("../modules/webxr/generated/XRRenderState.zig");
-const XRRigidTransform = @import("../modules/webxr/generated/XRRigidTransform.zig");
-const XRSession = @import("../modules/webxr/generated/XRSession.zig");
-const XRSpace = @import("../modules/webxr/generated/XRSpace.zig");
-const XRSubImage = @import("../modules/webxrlayers-1/generated/XRSubImage.zig");
-const XRSystem = @import("../modules/webxr/generated/XRSystem.zig");
-const XRTransientInputHitTestResult = @import("../modules/webxr-hit-test-1/generated/XRTransientInputHitTestResult.zig");
-const XRTransientInputHitTestSource = @import("../modules/webxr-hit-test-1/generated/XRTransientInputHitTestSource.zig");
-const XRView = @import("../modules/webxr/generated/XRView.zig");
-const XRViewerPose = @import("../modules/webxr/generated/XRViewerPose.zig");
-const XRViewport = @import("../modules/webxr/generated/XRViewport.zig");
-const XRVisibilityMaskChangeEvent = @import("../modules/webxr/generated/XRVisibilityMaskChangeEvent.zig");
-const XRWebGLBinding = @import("../modules/webxrlayers-1/generated/XRWebGLBinding.zig");
-const XRWebGLDepthInformation = @import("../modules/webxr-depth-sensing-1/generated/XRWebGLDepthInformation.zig");
-const XRWebGLLayer = @import("../modules/webxr/generated/XRWebGLLayer.zig");
-const XRWebGLSubImage = @import("../modules/webxrlayers-1/generated/XRWebGLSubImage.zig");
 const XSLTProcessor = @import("../modules/dom/generated/XSLTProcessor.zig");
 const GPUBufferUsage = @import("../modules/webgpu/generated/GPUBufferUsage.zig");
 const GPUColorWrite = @import("../modules/webgpu/generated/GPUColorWrite.zig");
@@ -637,23 +533,6 @@ pub fn registerTypes() []const type {
         Baseline,
         BeforeInstallPromptEvent,
         BeforeUnloadEvent,
-        BluetoothAdvertisingEvent,
-        BluetoothCharacteristicProperties,
-        BluetoothDataFilter,
-        BluetoothDevice,
-        BluetoothLEScan,
-        BluetoothLEScanFilter,
-        BluetoothLEScanPermissionResult,
-        BluetoothManufacturerDataFilter,
-        BluetoothManufacturerDataMap,
-        BluetoothPermissionResult,
-        BluetoothRemoteGATTCharacteristic,
-        BluetoothRemoteGATTDescriptor,
-        BluetoothRemoteGATTServer,
-        BluetoothRemoteGATTService,
-        BluetoothServiceDataFilter,
-        BluetoothServiceDataMap,
-        BluetoothUUID,
         Browser,
         BrowserCaptureMediaStreamTrack,
         BufferedChangeEvent,
@@ -673,7 +552,6 @@ pub fn registerTypes() []const type {
         ContentfulPaint,
         ContentIndex,
         ConvolverNode,
-        CookieStoreManager,
         CrashReportContext,
         CreateMonitor,
         CropTarget,
@@ -799,9 +677,6 @@ pub fn registerTypes() []const type {
         FontFaceVariations,
         FontMetrics,
         FragmentDirective,
-        Gamepad,
-        GamepadButton,
-        GamepadHapticActuator,
         GPUAdapterInfo,
         GPUBindGroup,
         GPUBindGroupLayout,
@@ -838,8 +713,6 @@ pub fn registerTypes() []const type {
         HandwritingDrawing,
         HandwritingRecognizer,
         HandwritingStroke,
-        HID,
-        HIDDevice,
         Highlight,
         HighlightRegistry,
         HTMLCameraElement,
@@ -905,12 +778,6 @@ pub fn registerTypes() []const type {
         MediaStreamTrackAudioStats,
         MediaStreamTrackHandle,
         MediaStreamTrackVideoStats,
-        MIDIAccess,
-        MIDIInput,
-        MIDIInputMap,
-        MIDIOutput,
-        MIDIOutputMap,
-        MIDIPort,
         ML,
         MLContext,
         MLGraph,
@@ -926,10 +793,6 @@ pub fn registerTypes() []const type {
         NavigationPreloadManager,
         NavigationTransition,
         NavigatorManagedData,
-        NDEFMessage,
-        NDEFReader,
-        NDEFReadingEvent,
-        NDEFRecord,
         NotRestoredReasonDetails,
         NotRestoredReasons,
         NV_shader_noperspective_interpolation,
@@ -960,7 +823,6 @@ pub fn registerTypes() []const type {
         PerformanceLongAnimationFrameTiming,
         PerformanceLongTaskTiming,
         PerformancePaintTiming,
-        PerformanceResourceTiming,
         PerformanceScriptTiming,
         PerformanceServerTiming,
         PerformanceSoftNavigation,
@@ -1016,8 +878,6 @@ pub fn registerTypes() []const type {
         ScrollTimeline,
         Sensor,
         SequenceEffect,
-        Serial,
-        SerialPort,
         SFrameDecryptorStream,
         SFrameEncryptorStream,
         SFrameTransformErrorEvent,
@@ -1058,21 +918,7 @@ pub fn registerTypes() []const type {
         TrustedHTMLParserOptions,
         UncalibratedMagnetometer,
         URLPattern,
-        USB,
-        USBAlternateInterface,
-        USBConfiguration,
-        USBDevice,
-        USBEndpoint,
-        USBInterface,
-        USBInTransferResult,
-        USBIsochronousInTransferPacket,
-        USBIsochronousInTransferResult,
-        USBIsochronousOutTransferPacket,
-        USBIsochronousOutTransferResult,
-        USBOutTransferResult,
-        USBPermissionResult,
         UserActivation,
-        ValueEvent,
         VideoColorSpace,
         VideoDecoder,
         VideoEncoder,
@@ -1138,60 +984,6 @@ pub fn registerTypes() []const type {
         Worklet,
         WorkletAnimation,
         Writer,
-        XRAnchor,
-        XRAnchorSet,
-        XRBody,
-        XRBodySpace,
-        XRBoundedReferenceSpace,
-        XRCamera,
-        XRCompositionLayer,
-        XRCPUDepthInformation,
-        XRCubeLayer,
-        XRCylinderLayer,
-        XRDepthInformation,
-        XREquirectLayer,
-        XRFisheyeLayer,
-        XRFrame,
-        XRGPUBinding,
-        XRGPUDepthInformation,
-        XRGPUSubImage,
-        XRHand,
-        XRHitTestResult,
-        XRHitTestSource,
-        XRInputSource,
-        XRInputSourceArray,
-        XRJointPose,
-        XRJointSpace,
-        XRLayer,
-        XRLightEstimate,
-        XRLightProbe,
-        XRMediaBinding,
-        XRMesh,
-        XRMeshSet,
-        XRPermissionStatus,
-        XRPlane,
-        XRPlaneSet,
-        XRPose,
-        XRProjectionLayer,
-        XRQuadLayer,
-        XRRay,
-        XRReferenceSpace,
-        XRRenderState,
-        XRRigidTransform,
-        XRSession,
-        XRSpace,
-        XRSubImage,
-        XRSystem,
-        XRTransientInputHitTestResult,
-        XRTransientInputHitTestSource,
-        XRView,
-        XRViewerPose,
-        XRViewport,
-        XRVisibilityMaskChangeEvent,
-        XRWebGLBinding,
-        XRWebGLDepthInformation,
-        XRWebGLLayer,
-        XRWebGLSubImage,
         XSLTProcessor,
         GPUBufferUsage,
         GPUColorWrite,

@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script src="timed_resource.js"></script>
+<script>
+let done = false, failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const byName = (suffix) => performance.getEntriesByType('resource').find((e) => e.name.endsWith(suffix));
+
+(async () => {
+  const observed = [];
+  new PerformanceObserver((list) => observed.push(...list.getEntries())).observe({ type: 'resource', buffered: true });
+
+  // A finished script is already on the timeline when later scripts run.
+  const script = byName('/timed_resource.js');
+  check(script instanceof PerformanceResourceTiming && script instanceof PerformanceEntry, 'script entry');
+  check(script.initiatorType === 'script' && script.entryType === 'resource', 'initiator ' + script.initiatorType);
+  check(script.responseEnd >= script.responseStart && script.responseStart >= script.startTime, 'order');
+  check(script.decodedBodySize > 0 && script.transferSize > script.encodedBodySize, 'sizes');
+  check(script.responseStatus === 200 && script.toJSON().initiatorType === 'script', 'status and json');
+
+  await (await fetch('timed_resource.js?fetch')).text();
+  check(byName('?fetch').initiatorType === 'fetch', 'fetch entry');
+
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  check(observed.some((e) => e.name.endsWith('?fetch')), 'observer');
+
+  if (document.readyState !== 'complete') await new Promise((resolve) => addEventListener('load', resolve));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const [navigation] = performance.getEntriesByType('navigation');
+  check(navigation instanceof PerformanceNavigationTiming && navigation instanceof PerformanceResourceTiming, 'navigation type');
+  check(navigation.initiatorType === 'navigation' && navigation.type === 'navigate' && navigation.startTime === 0, 'navigation fields');
+  check(navigation.responseStatus === 200 && navigation.decodedBodySize > 0, 'document transfer');
+  check(navigation.domInteractive > 0 && navigation.loadEventEnd >= navigation.domContentLoadedEventEnd, 'milestones');
+  check(navigation.duration === navigation.loadEventEnd && navigation.toJSON().loadEventEnd === navigation.loadEventEnd, 'duration');
+
+  performance.clearResourceTimings();
+  check(performance.getEntriesByType('resource').length === 0, 'clear');
+  performance.setResourceTimingBufferSize(0);
+  await (await fetch('timed_resource.js?full')).text();
+  check(byName('?full') === undefined, 'buffer limit');
+  done = true;
+})().catch((e) => { failure = failure || String(e); done = true; });
+
+window.testing = {
+  assertOk: () => done && !failure,
+  printTimeoutState: () => console.log('resource_timing', done, failure),
+};
+</script>

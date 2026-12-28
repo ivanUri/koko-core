@@ -1,4 +1,3 @@
-const String = @import("../../../../support/string.zig").String;
 
 //
 // This program is free software: you can redistribute it and/or modify
@@ -14,105 +13,79 @@ const String = @import("../../../../support/string.zig").String;
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+// https://cookiestore.spec.whatwg.org/#CookieChangeEvent
+const std = @import("std");
+
 const js = @import("../../../js/js.zig");
+const Frame = @import("../../../browser/Frame.zig");
+const String = @import("../../../../support/string.zig").String;
 
 const Event = @import("Event.zig");
-const cookie_store = @import("../cookiestore/cookie_store.zig");
-const CookieStore = cookie_store.CookieStore;
+const CookieListItem = @import("../cookiestore/cookie_store.zig").CookieListItem;
 
-const Execution = js.Execution;
+const Allocator = std.mem.Allocator;
 
-// https://developer.mozilla.org/en-US/docs/Web/API/CookieChangeEvent
 const CookieChangeEvent = @This();
 
 _proto: *Event,
-_changed: []CookieStore.CookieListItem,
-_deleted: []CookieStore.CookieListItem,
+/// Both lists and their strings live on the event's arena.
+_changed: []const CookieListItem,
+_deleted: []const CookieListItem,
 
 const CookieChangeEventOptions = struct {
-    changed: ?[]CookieStore.CookieListItem = null,
-    deleted: ?[]CookieStore.CookieListItem = null,
+    changed: ?[]const CookieListItem = null,
+    deleted: ?[]const CookieListItem = null,
 };
 
 const Options = Event.inheritOptions(CookieChangeEvent, CookieChangeEventOptions);
 
-pub fn init(typ: []const u8, _opts: ?Options, exec: *const Execution) !*CookieChangeEvent {
-    const arena = try exec.getArena(.tiny, "CookieChangeEvent");
-    errdefer exec.releaseArena(arena);
+pub fn init(typ: []const u8, _opts: ?Options, frame: *Frame) !*CookieChangeEvent {
+    const arena = try frame.getArena(.tiny, "CookieChangeEvent");
+    errdefer frame.releaseArena(arena);
     const type_string = try String.init(arena, typ, .{});
-
     const opts = _opts orelse Options{};
+    return create(arena, type_string, opts, false, frame);
+}
 
-    const event = try exec._factory.event(
+/// The user-agent "change" event for one jar mutation.
+pub fn initTrusted(changed: []const CookieListItem, deleted: []const CookieListItem, frame: *Frame) !*CookieChangeEvent {
+    const arena = try frame.getArena(.tiny, "CookieChangeEvent.trusted");
+    errdefer frame.releaseArena(arena);
+    return create(arena, .wrap("change"), Options{ .changed = changed, .deleted = deleted }, true, frame);
+}
+
+fn create(arena: Allocator, typ: String, opts: Options, trusted: bool, frame: *Frame) !*CookieChangeEvent {
+    const event = try frame._factory.event(
         arena,
-        type_string,
+        typ,
         CookieChangeEvent{
             ._proto = undefined,
-            ._changed = opts.changed orelse &.{},
-            ._deleted = opts.deleted orelse &.{},
+            ._changed = try dupeList(arena, opts.changed orelse &.{}),
+            ._deleted = try dupeList(arena, opts.deleted orelse &.{}),
         },
     );
 
-    Event.populatePrototypes(event, opts, false);
+    Event.populatePrototypes(event, opts, trusted);
     return event;
 }
 
-/// Internal constructor used by the change-notification dispatcher to
-/// build a trusted "change" event from a single-cookie mutation snapshot.
-/// The CookieListItem is materialised on the event's own arena.
-pub fn initSingle(
-    kind: Notification.CookieChanged.Kind,
-    snapshot: Notification.CookieChanged,
-    exec: *const Execution,
-) !*CookieChangeEvent {
-    const arena = try exec.getArena(.tiny, "CookieChangeEvent");
-    errdefer exec.releaseArena(arena);
-    const type_string = try String.init(arena, "change", .{});
-
-    const item = try arena.create(CookieStore.CookieListItem);
-    item.* = .{
-        .name = try String.init(arena, snapshot.name, .{}),
-        // Deletions report no value (the `deleted` accessor serializes the
-        // resulting null as undefined); changes carry the new value.
-        .value = if (kind == .deleted) null else try String.init(arena, snapshot.value, .{}),
-        .domain = if (snapshot.domain.len > 0 and snapshot.domain[0] == '.')
-            try String.init(arena, snapshot.domain[1..], .{})
-        else
-            null,
-        .path = try String.init(arena, snapshot.path, .{}),
-        .expires = null,
-        .secure = snapshot.secure,
-        .sameSite = switch (snapshot.same_site) {
-            .strict => "strict",
-            .lax => "lax",
-            .none => "none",
-        },
-        .partitioned = false,
-    };
-
-    const event = try exec._factory.event(
-        arena,
-        type_string,
-        CookieChangeEvent{
-            ._proto = undefined,
-            ._changed = if (kind == .changed) item[0..1] else &.{},
-            ._deleted = if (kind == .deleted) item[0..1] else &.{},
-        },
-    );
-
-    Event.populatePrototypes(event, Options{}, true);
-    return event;
+fn dupeList(arena: Allocator, list: []const CookieListItem) ![]const CookieListItem {
+    const copy = try arena.alloc(CookieListItem, list.len);
+    for (copy, list) |*to, from| {
+        to.* = try from.dupe(arena);
+    }
+    return copy;
 }
 
 pub fn asEvent(self: *CookieChangeEvent) *Event {
     return self._proto;
 }
 
-pub fn getChanged(self: *const CookieChangeEvent) []CookieStore.CookieListItem {
+pub fn getChanged(self: *const CookieChangeEvent) []const CookieListItem {
     return self._changed;
 }
 
-pub fn getDeleted(self: *const CookieChangeEvent) []CookieStore.CookieListItem {
+pub fn getDeleted(self: *const CookieChangeEvent) []const CookieListItem {
     return self._deleted;
 }
 
@@ -127,6 +100,6 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(CookieChangeEvent.init, .{});
     pub const changed = bridge.accessor(CookieChangeEvent.getChanged, null, .{});
-    // null_as_undefined trickles down to the serialization of the CookieListItem fields
+    // A deleted item has no value: serialize its null fields as undefined.
     pub const deleted = bridge.accessor(CookieChangeEvent.getDeleted, null, .{ .null_as_undefined = true });
 };

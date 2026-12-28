@@ -385,7 +385,7 @@ fn createSnapshotContext(
 }
 
 fn countExternalReferences() comptime_int {
-    @setEvalBranchQuota(100_000);
+    @setEvalBranchQuota(1_000_000);
 
     var count: comptime_int = 0;
 
@@ -617,7 +617,7 @@ fn hasNamedIndexedGetter(comptime JsApi: type) bool {
 
 // Generic prototype index lookup for a given API list
 fn protoIndexLookup(comptime JsApi: type) ?u16 {
-    @setEvalBranchQuota(100_000);
+    @setEvalBranchQuota(1_000_000);
     comptime {
         const T = JsApi.bridge.type;
         if (!@hasField(T, "_proto")) {

@@ -26,6 +26,7 @@ const History = @import("../webapi/modules/navigation/History.zig");
 
 const Frame = @import("Frame.zig");
 const Page = @import("Page.zig");
+const resource_timing = @import("resource_timing.zig");
 const IFrame = @import("../webapi/modules/element/html/IFrame.zig");
 const URL = @import("../webapi/modules/url/URL.zig");
 const BrowserURL = @import("URL.zig");
@@ -151,6 +152,7 @@ pub fn init(self: *Session, browser: *Browser, notification: *Notification) !voi
         ),
     };
     self.enableProfilePersistence();
+    try notification.register(.http_request_done, self, resource_timing.onRequestDone);
 }
 
 /// Record `Accept-CH` from a response so subsequent requests to the same origin
@@ -168,6 +170,7 @@ pub fn clientHintsEnabledForUrl(self: *const Session, allocator: Allocator, url:
 }
 
 pub fn deinit(self: *Session) void {
+    self.notification.unregister(.http_request_done, self);
     // A page can be deferred as a zombie while a native WebSocket poll still
     // aliases its Frame. Session teardown is the final owner boundary, so
     // cancel those frame-attributed transports and drain their abort callbacks

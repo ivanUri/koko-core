@@ -213,6 +213,22 @@ pub const ResponseHeaderDone = struct {
 pub const RequestDone = struct {
     request: *Request,
     content_length: usize,
+    /// Borrowed for the duration of the dispatch. Null when the transport
+    /// cannot report timing.
+    timing: ?*const TransferTiming = null,
+};
+
+/// What Resource Timing needs to know about one completed request. Strings
+/// live on the request's arena; timestamps are monotonic microseconds.
+pub const TransferTiming = struct {
+    start_us: u64,
+    response_start_us: u64 = 0,
+    status: u16 = 0,
+    decoded_size: usize = 0,
+    content_type: []const u8 = "",
+    content_encoding: []const u8 = "",
+    protocol: []const u8 = "",
+    timing_allow_origin: []const u8 = "",
 };
 
 pub const RequestFail = struct {

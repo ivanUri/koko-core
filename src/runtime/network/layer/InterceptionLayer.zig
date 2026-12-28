@@ -13,6 +13,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const datetime = @import("../../../support/datetime.zig");
+const Notification = @import("../../Notification.zig");
 const builtin = @import("builtin");
 const assert = @import("../../../support/assert.zig").assert;
 const log = @import("../../../support/log.zig");
@@ -56,6 +58,7 @@ fn request(ptr: *anyopaque, client: *Client, in_req: Request) anyerror!void {
         .forward = Forward.fromRequest(in_req),
         .layer = self,
         .request = in_req,
+        .timing = .{ .start_us = datetime.microTimestamp(.monotonic) },
     };
 
     var req = intercept_ctx.forward.wrapRequest(
@@ -101,6 +104,24 @@ pub const InterceptContext = struct {
     layer: *InterceptionLayer,
     request: Request,
     content_length: usize = 0,
+    timing: Notification.TransferTiming,
+
+    fn recordResponse(self: *InterceptContext, response: Response) !void {
+        const arena = self.request.params.arena;
+        self.timing.response_start_us = datetime.microTimestamp(.monotonic);
+        self.timing.status = response.status() orelse 0;
+        if (response.contentType()) |value| self.timing.content_type = try arena.dupe(u8, value);
+        if (response.protocol()) |value| self.timing.protocol = try arena.dupe(u8, value);
+
+        var headers = response.headerIterator();
+        while (headers.next()) |header| {
+            if (std.ascii.eqlIgnoreCase(header.name, "content-encoding")) {
+                self.timing.content_encoding = try arena.dupe(u8, header.value);
+            } else if (std.ascii.eqlIgnoreCase(header.name, "timing-allow-origin")) {
+                self.timing.timing_allow_origin = try arena.dupe(u8, header.value);
+            }
+        }
+    }
 
     fn startCallback(response: Response) anyerror!void {
         const self: *InterceptContext = @ptrCast(@alignCast(response.ctx));
@@ -117,6 +138,7 @@ pub const InterceptContext = struct {
         });
 
         self.content_length = response.contentLength() orelse 0;
+        try self.recordResponse(response);
 
         self.request.params.notification.dispatch(.http_response_header_done, &.{
             .request = &self.request,
@@ -133,6 +155,7 @@ pub const InterceptContext = struct {
             .len = chunk.len,
         });
 
+        self.timing.decoded_size += chunk.len;
         self.request.params.notification.dispatch(.http_response_data, &.{
             .data = chunk,
             .request = &self.request,
@@ -152,6 +175,7 @@ pub const InterceptContext = struct {
         self.request.params.notification.dispatch(.http_request_done, &.{
             .request = &self.request,
             .content_length = self.content_length,
+            .timing = &self.timing,
         });
         return self.forward.forwardDone();
     }

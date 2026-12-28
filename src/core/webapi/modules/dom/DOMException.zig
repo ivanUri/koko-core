@@ -56,6 +56,7 @@ pub fn fromError(err: anyerror) ?DOMException {
         error.InvalidAccessError => .{ ._code = .invalid_access_error },
         error.OperationError => .{ ._code = .operation_error },
         error.DataError => .{ ._code = .none, ._custom_name = "DataError" },
+        error.NotAllowedError => .{ ._code = .none, ._custom_name = "NotAllowedError" },
         error.InvalidEventType => .{
             ._code = .not_supported,
             ._custom_message = "Failed to execute 'createEvent' on 'Document': The provided event type ('TouchEvent') is invalid.",

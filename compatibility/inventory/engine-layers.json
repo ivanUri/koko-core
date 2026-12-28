@@ -101,6 +101,7 @@
         "src/core/webapi/modules/credential-management/credentials_api.zig",
         "src/core/webapi/modules/notifications/dom_notification.zig",
         "src/core/webapi/modules/html/navigator_extras.zig",
+        "src/core/webapi/modules/hardware/",
         "src/core/webapi/modules/host/ModelContext.zig",
         "src/core/webapi/modules/host/Chrome.zig",
         "src/core/webapi/modules/html/PluginArray.zig",

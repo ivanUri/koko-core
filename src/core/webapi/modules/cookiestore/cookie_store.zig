@@ -1,16 +1,20 @@
 // Cookie Store API — window.cookieStore backed by Session.cookie_jar.
-// https://developer.mozilla.org/en-US/docs/Web/API/CookieStore
+// https://cookiestore.spec.whatwg.org/
 //
-// Architecture: single jar (document.cookie / HTTP / CDP / this API). No second store.
+// Architecture: single jar (document.cookie / HTTP / CDP / this API). No second
+// store. Change events are derived from jar mutations, so every writer is
+// observed. CookieStoreManager (service worker subscriptions) is not provided.
 
 const std = @import("std");
 const datetime = @import("../../../../support/datetime.zig");
 const js = @import("../../../js/js.zig");
+const URL = @import("../../../browser/URL.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Cookie = @import("../storage/Cookie.zig");
 const EventTarget = @import("../event/EventTarget.zig");
 
 const Allocator = std.mem.Allocator;
+const log = @import("../../../../support/log.zig");
 
 pub fn registerTypes() []const type {
     return &.{CookieStore};
@@ -18,173 +22,301 @@ pub fn registerTypes() []const type {
 
 /// Dictionary returned by cookieStore.get / getAll (CookieListItem).
 pub const CookieListItem = struct {
-    name: []const u8,
-    value: []const u8,
+    name: []const u8 = "",
+    /// Null only for deletions reported by CookieChangeEvent.
+    value: ?[]const u8 = null,
+    /// Null for host-only cookies.
     domain: ?[]const u8 = null,
     path: []const u8 = "/",
+    /// Milliseconds since the epoch; null for session cookies.
     expires: ?f64 = null,
     secure: bool = false,
-    sameSite: []const u8 = "lax",
+    sameSite: []const u8 = "strict",
     partitioned: bool = false,
+
+    /// Copy every borrowed string into `arena`.
+    pub fn dupe(self: CookieListItem, arena: Allocator) !CookieListItem {
+        var copy = self;
+        copy.name = try arena.dupe(u8, self.name);
+        copy.value = if (self.value) |v| try arena.dupe(u8, v) else null;
+        copy.domain = if (self.domain) |d| try arena.dupe(u8, d) else null;
+        copy.path = try arena.dupe(u8, self.path);
+        copy.sameSite = try arena.dupe(u8, self.sameSite);
+        return copy;
+    }
+
+    pub fn fromCookie(c: *const Cookie) CookieListItem {
+        return .{
+            .name = c.name,
+            .value = c.value,
+            .domain = if (c.domain.len > 0 and c.domain[0] == '.') c.domain[1..] else null,
+            .path = c.path,
+            .expires = if (c.expires) |seconds| seconds * std.time.ms_per_s else null,
+            .secure = c.secure,
+            .sameSite = @tagName(c.same_site),
+            .partitioned = c.partitioned,
+        };
+    }
 };
 
-/// Options for cookieStore.set (CookieInit-like).
-const CookieSetOpts = struct {
-    name: []const u8 = "",
-    value: []const u8 = "",
+const CookieInit = struct {
+    name: ?[]const u8 = null,
+    value: ?[]const u8 = null,
     domain: ?[]const u8 = null,
     path: ?[]const u8 = null,
+    /// Milliseconds since the epoch.
     expires: ?f64 = null,
-    /// Max-age seconds (takes precedence over expires when both present).
+    /// Seconds; mutually exclusive with `expires`.
     maxAge: ?i64 = null,
-    secure: ?bool = null,
     sameSite: ?[]const u8 = null,
     partitioned: ?bool = null,
 };
 
-/// Options for get / delete / getAll name query.
-const CookieQueryOpts = struct {
+/// CookieStoreGetOptions
+const QueryOptions = struct {
     name: ?[]const u8 = null,
+    url: ?[]const u8 = null,
 };
+
+const DeleteOptions = struct {
+    name: ?[]const u8 = null,
+    domain: ?[]const u8 = null,
+    path: ?[]const u8 = null,
+    partitioned: ?bool = null,
+};
+
+const max_name_value_size = 4096;
+const max_attribute_size = 1024;
 
 pub const CookieStore = struct {
     _proto: *EventTarget,
+    _frame: *Frame,
+    _on_change: ?js.Function.Global = null,
+    /// Set while registered as a jar observer.
+    _jar: ?*Cookie.Jar = null,
 
     pub fn asEventTarget(self: *CookieStore) *EventTarget {
         return self._proto;
     }
 
-    /// cookieStore.get(name) or cookieStore.get({ name })
-    pub fn get(self: *const CookieStore, name_or_opts: ?js.Value, frame: *Frame) !js.Promise {
-        _ = self;
+    pub fn startObserving(self: *CookieStore) !void {
+        if (self._jar != null) return;
+        const jar = &self._frame._session.cookie_jar;
+        try jar.addObserver(.{ .ctx = self, .notify = onCookieMutation });
+        self._jar = jar;
+    }
+
+    pub fn stopObserving(self: *CookieStore) void {
+        const jar = self._jar orelse return;
+        jar.removeObserver(self);
+        self._jar = null;
+    }
+
+    /// get(name) or get({ name, url })
+    pub fn get(_: *CookieStore, name_or_options: ?js.Value, frame: *Frame) !js.Promise {
         const local = frame.js.local orelse return error.NotHandled;
-        const name = (if (name_or_opts) |value| try resolveNameArg(value, local) else null) orelse {
-            return local.resolvePromise(null);
-        };
+        const query = try parseQuery(local, name_or_options);
+        if (query.name == null and query.url == null) {
+            return local.rejectPromise(.{ .type_error = "CookieStore.get: a name or url is required" });
+        }
+        if (query.url) |url| {
+            if (!isDocumentUrl(local, frame, url)) {
+                return local.rejectPromise(.{ .type_error = "CookieStore.get: url must be the document URL" });
+            }
+        }
 
-        const cookie_url = frame.cookieURL();
-        const jar = &frame._session.cookie_jar;
-        jar.removeExpired(null);
-
-        if (findMatchingCookie(jar, name, cookie_url, frame)) |c| {
-            return local.resolvePromise(toListItem(c));
+        var matching: std.ArrayList(*const Cookie) = .empty;
+        try collect(frame, local.call_arena, &matching);
+        for (matching.items) |cookie| {
+            if (query.name) |name| {
+                if (!std.mem.eql(u8, cookie.name, trimName(name))) continue;
+            }
+            return local.resolvePromise(CookieListItem.fromCookie(cookie));
         }
         return local.resolvePromise(null);
     }
 
-    /// cookieStore.set(name, value) or cookieStore.set({ name, value, ... })
-    pub fn set(self: *const CookieStore, arg0: js.Value, arg1: ?js.Value, frame: *Frame) !js.Promise {
-        _ = self;
+    /// getAll(), getAll(name) or getAll({ name, url })
+    pub fn getAll(_: *CookieStore, name_or_options: ?js.Value, frame: *Frame) !js.Promise {
         const local = frame.js.local orelse return error.NotHandled;
-        const cookie_url = frame.cookieURL();
-        const jar = &frame._session.cookie_jar;
+        const query = try parseQuery(local, name_or_options);
+        if (query.url) |url| {
+            if (!isDocumentUrl(local, frame, url)) {
+                return local.rejectPromise(.{ .type_error = "CookieStore.getAll: url must be the document URL" });
+            }
+        }
 
-        if (Cookie.isThirdPartyContext(frame.topLevelUrl(), cookie_url)) {
+        var matching: std.ArrayList(*const Cookie) = .empty;
+        try collect(frame, local.call_arena, &matching);
+
+        var items: std.ArrayList(CookieListItem) = .empty;
+        for (matching.items) |cookie| {
+            if (query.name) |name| {
+                if (!std.mem.eql(u8, cookie.name, trimName(name))) continue;
+            }
+            try items.append(local.call_arena, CookieListItem.fromCookie(cookie));
+        }
+        return local.resolvePromise(items.items);
+    }
+
+    /// set(name, value) or set({ name, value, ... })
+    pub fn set(_: *CookieStore, name_or_init: js.Value, value_arg: ?js.Value, frame: *Frame) !js.Promise {
+        const local = frame.js.local orelse return error.NotHandled;
+
+        var init = CookieInit{};
+        // The one-argument form takes a dictionary, the two-argument form strings.
+        if (value_arg) |value| {
+            init.name = try local.jsValueToZig([]const u8, name_or_init);
+            init.value = try local.jsValueToZig([]const u8, value);
+        } else if (name_or_init.isObject()) {
+            init = try local.jsValueToZig(CookieInit, name_or_init);
+        }
+
+        const raw_name = init.name orelse return local.rejectPromise(.{ .type_error = "CookieStore.set: name and value are required" });
+        const raw_value = init.value orelse return local.rejectPromise(.{ .type_error = "CookieStore.set: name and value are required" });
+        const name = trimName(raw_name);
+        const value = trimName(raw_value);
+
+        if (validateNameValue(name, value)) |message| {
+            return local.rejectPromise(.{ .type_error = message });
+        }
+
+        if (init.domain) |domain| {
+            if (!isValidAttribute(domain)) return local.rejectPromise(.{ .type_error = "CookieStore.set: invalid domain" });
+            if (domain.len > 0 and domain[0] == '.') return local.rejectPromise(.{ .type_error = "CookieStore.set: domain must not start with a dot" });
+        }
+
+        var path: []const u8 = init.path orelse "/";
+        if (path.len == 0) path = "/";
+        if (!isValidAttribute(path) or path[0] != '/') {
+            return local.rejectPromise(.{ .type_error = "CookieStore.set: path must start with /" });
+        }
+
+        if (init.expires) |expires| {
+            if (!std.math.isFinite(expires)) return local.rejectPromise(.{ .type_error = "CookieStore.set: invalid expires" });
+            if (init.maxAge != null) return local.rejectPromise(.{ .type_error = "CookieStore.set: expires and maxAge are mutually exclusive" });
+        }
+
+        const same_site = if (init.sameSite) |s|
+            std.meta.stringToEnum(Cookie.SameSite, s) orelse return local.rejectPromise(.{ .type_error = "CookieStore.set: invalid sameSite" })
+        else
+            Cookie.SameSite.strict;
+        const partitioned = init.partitioned orelse false;
+
+        const cookie_url = frame.cookieURL();
+        const top_level_url = frame.topLevelUrl();
+        if (Cookie.isThirdPartyContext(top_level_url, cookie_url) and !partitioned) {
             return local.rejectPromise(.{ .dom_exception = .{ .err = error.SecurityError } });
         }
 
-        var opts = CookieSetOpts{};
-        if (arg0.isObject()) {
-            opts = try local.jsValueToZig(CookieSetOpts, arg0);
+        // Every input is delimiter-free here, so the jar's own parser applies
+        // the domain, prefix and secure-origin rules without injection risk.
+        var line = std.Io.Writer.Allocating.init(local.call_arena);
+        const w = &line.writer;
+        try w.print("{s}={s}; Path={s}; SameSite={s}", .{ name, value, path, @tagName(same_site) });
+        // Cookie Store cookies are Secure. The interface is also exposed to
+        // insecure documents here (the spec hides it), which cannot create
+        // Secure cookies; theirs are written without the attribute.
+        if (URL.isSecureOrigin(cookie_url)) try w.writeAll("; Secure");
+        if (init.domain) |domain| try w.print("; Domain={s}", .{domain});
+        if (init.maxAge) |max_age| try w.print("; Max-Age={d}", .{max_age});
+        if (partitioned) try w.writeAll("; Partitioned");
+
+        const jar = &frame._session.cookie_jar;
+        var cookie = Cookie.parse(jar.allocator, cookie_url, line.written()) catch |err| switch (err) {
+            error.OutOfMemory => return err,
+            else => return local.rejectPromise(.{ .type_error = @errorName(err) }),
+        };
+        if (init.expires) |expires| {
+            cookie.expires = expires / std.time.ms_per_s;
+        }
+
+        jar.addWithTopLevel(cookie, @intCast(datetime.timestamp(.clock)), false, top_level_url) catch |err| {
+            cookie.deinit();
+            return local.rejectPromise(.{ .type_error = @errorName(err) });
+        };
+        return local.resolvePromise(js.Undefined{});
+    }
+
+    /// delete(name) or delete({ name, domain, path, partitioned })
+    pub fn delete(_: *CookieStore, name_or_options: js.Value, frame: *Frame) !js.Promise {
+        const local = frame.js.local orelse return error.NotHandled;
+
+        var options = DeleteOptions{};
+        if (name_or_options.isObject()) {
+            options = try local.jsValueToZig(DeleteOptions, name_or_options);
         } else {
-            opts.name = try local.jsValueToZig([]const u8, arg0);
-            if (arg1) |v| {
-                opts.value = try local.jsValueToZig([]const u8, v);
-            }
+            options.name = try local.jsValueToZig([]const u8, name_or_options);
         }
-        if (opts.name.len == 0) {
-            return local.rejectPromise(.{ .type_error = "CookieStore.set: name required" });
+        const name = trimName(options.name orelse return local.rejectPromise(.{ .type_error = "CookieStore.delete: name is required" }));
+
+        if (options.domain) |domain| {
+            if (domain.len > 0 and domain[0] == '.') return local.rejectPromise(.{ .type_error = "CookieStore.delete: domain must not start with a dot" });
+        }
+        var path: []const u8 = options.path orelse "/";
+        if (path.len == 0) path = "/";
+        if (path[0] != '/') {
+            return local.rejectPromise(.{ .type_error = "CookieStore.delete: path must start with /" });
         }
 
-        // Build a Set-Cookie-like string and reuse Cookie.parse for attribute rules.
-        var list = std.Io.Writer.Allocating.init(local.call_arena);
-        const w = &list.writer;
-        try w.print("{s}={s}", .{ opts.name, opts.value });
-        if (opts.domain) |d| try w.print("; Domain={s}", .{d});
-        if (opts.path) |p| try w.print("; Path={s}", .{p});
-        if (opts.maxAge) |ma| try w.print("; Max-Age={d}", .{ma});
-        if (opts.expires) |ex| {
-            // Cookie Store expires is DOMTimeStamp (ms); Cookie.parse expects RFC date or we set expires field after.
-            _ = ex;
-        }
-        if (opts.secure == true) try w.writeAll("; Secure");
-        if (opts.sameSite) |ss| try w.print("; SameSite={s}", .{ss});
-        if (opts.partitioned == true) try w.writeAll("; Partitioned");
-
-        var c = Cookie.parse(jar.allocator, cookie_url, list.written()) catch |err| {
-            return local.rejectPromise(.{ .type_error = @errorName(err) });
+        const cookie_url = frame.cookieURL();
+        const domain = Cookie.parseDomain(local.call_arena, cookie_url, options.domain) catch |err| switch (err) {
+            error.OutOfMemory => return err,
+            else => return local.rejectPromise(.{ .type_error = @errorName(err) }),
         };
-        // Cookie Store cannot set HttpOnly (JS surface).
-        if (c.http_only) {
-            c.deinit();
-            return local.rejectPromise(.{ .type_error = "HttpOnly cookies cannot be set via cookieStore" });
-        }
-        // expires from CookieInit is Unix ms in the spec; convert to seconds if provided.
-        if (opts.expires) |ex_ms| {
-            c.expires = ex_ms / 1000.0;
-        }
-
-        jar.addWithTopLevel(c, @intCast(datetime.timestamp(.clock)), false, frame.topLevelUrl()) catch |err| {
-            c.deinit();
-            return local.rejectPromise(.{ .type_error = @errorName(err) });
-        };
+        frame._session.cookie_jar.deleteScriptCookies(
+            name,
+            domain,
+            path,
+            options.partitioned orelse false,
+            cookie_url,
+            frame.topLevelUrl(),
+        );
         return local.resolvePromise(js.Undefined{});
     }
 
-    /// cookieStore.delete(name) or cookieStore.delete({ name, ... })
-    pub fn delete(self: *const CookieStore, name_or_opts: js.Value, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        const name = try resolveNameArg(name_or_opts, local) orelse {
-            return local.resolvePromise(js.Undefined{});
-        };
-
-        const cookie_url = frame.cookieURL();
-        if (Cookie.isThirdPartyContext(frame.topLevelUrl(), cookie_url)) {
-            return local.resolvePromise(js.Undefined{});
-        }
-
-        const jar = &frame._session.cookie_jar;
-        var path_opt: ?[]const u8 = null;
-        var domain_opt: ?[]const u8 = null;
-        if (name_or_opts.isObject()) {
-            const q = try local.jsValueToZig(CookieSetOpts, name_or_opts);
-            path_opt = q.path;
-            domain_opt = q.domain;
-        }
-
-        removeMatching(jar, name, cookie_url, path_opt, domain_opt, frame);
-        return local.resolvePromise(js.Undefined{});
+    pub fn getOnChange(self: *const CookieStore) ?js.Function.Global {
+        return self._on_change;
     }
 
-    /// cookieStore.getAll() or cookieStore.getAll(name) or cookieStore.getAll({ name })
-    pub fn getAll(self: *const CookieStore, name_or_opts: ?js.Value, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        const filter_name: ?[]const u8 = if (name_or_opts) |v|
-            try resolveNameArg(v, local)
-        else
-            null;
+    pub fn setOnChange(self: *CookieStore, callback: ?js.Function.Global) void {
+        self._on_change = callback;
+    }
 
-        const cookie_url = frame.cookieURL();
-        const jar = &frame._session.cookie_jar;
-        jar.removeExpired(null);
+    // Runs inside a jar mutation: copy what is needed and queue a task. No
+    // script may run and the jar must not be touched from here.
+    fn onCookieMutation(ctx: *anyopaque, mutation: Cookie.Jar.Mutation) void {
+        const self: *CookieStore = @ptrCast(@alignCast(ctx));
+        const cookie, const deleted = switch (mutation) {
+            .upsert => |c| .{ c, false },
+            .delete => |c| .{ c, true },
+            .clear => return,
+        };
 
-        var items: std.ArrayList(CookieListItem) = .empty;
-        defer items.deinit(local.call_arena);
+        const frame = self._frame;
+        if (!frame.canRunOwnedScheduler()) return;
+        const jar = self._jar orelse return;
+        if (!jar.isScriptVisible(cookie, frame.cookieURL(), frame.topLevelUrl())) return;
 
-        // Collect cookies that would appear in document.cookie for this URL
-        // (is_http=false filters HttpOnly).
-        for (jar.cookies.items) |*c| {
-            if (c.http_only) continue;
-            if (filter_name) |n| {
-                if (!std.mem.eql(u8, c.name, n)) continue;
-            }
-            if (!cookieVisibleToDocument(c, cookie_url, frame)) continue;
-            try items.append(local.call_arena, toListItem(c));
-        }
+        self.queueChange(cookie, deleted) catch |err| {
+            log.warn(.frame, "cookie change dropped", .{ .err = err });
+        };
+    }
 
-        return local.resolvePromise(items.items);
+    fn queueChange(self: *CookieStore, cookie: *const Cookie, deleted: bool) !void {
+        const frame = self._frame;
+        const arena = try frame.getArena(.tiny, "CookieStore.change");
+        errdefer frame.releaseArena(arena);
+
+        var item = CookieListItem.fromCookie(cookie);
+        if (deleted) item.value = null;
+
+        const task = try arena.create(ChangeTask);
+        task.* = .{ .store = self, .arena = arena, .item = try item.dupe(arena), .deleted = deleted };
+        try frame.js.scheduler.add(task, ChangeTask.run, 0, .{
+            .name = "CookieStore.change",
+            .finalizer = ChangeTask.finalize,
+        });
     }
 
     pub const JsApi = struct {
@@ -199,123 +331,106 @@ pub const CookieStore = struct {
         pub const set = bridge.function(CookieStore.set, .{});
         pub const delete = bridge.function(CookieStore.delete, .{});
         pub const getAll = bridge.function(CookieStore.getAll, .{});
+        pub const onchange = bridge.accessor(CookieStore.getOnChange, CookieStore.setOnChange, .{});
     };
 };
 
-fn toListItem(c: *const Cookie) CookieListItem {
-    const domain: ?[]const u8 = if (c.domain.len > 0 and c.domain[0] == '.')
-        c.domain[1..]
-    else if (c.domain.len > 0)
-        c.domain
-    else
-        null;
-    return .{
-        .name = c.name,
-        .value = c.value,
-        .domain = domain,
-        .path = c.path,
-        .expires = c.expires,
-        .secure = c.secure,
-        .sameSite = switch (c.same_site) {
-            .strict => "strict",
-            .lax => "lax",
-            .none => "none",
-        },
-        .partitioned = c.partitioned,
-    };
+/// One queued "change" event. Owns its arena until it runs or is cancelled.
+const ChangeTask = struct {
+    store: *CookieStore,
+    arena: Allocator,
+    item: CookieListItem,
+    deleted: bool,
+
+    fn run(ctx: *anyopaque) !?u32 {
+        const self: *ChangeTask = @ptrCast(@alignCast(ctx));
+        const store = self.store;
+        const frame = store._frame;
+        defer frame.releaseArena(self.arena);
+
+        const target = store.asEventTarget();
+        if (!frame._event_manager.hasDirectListeners(target, "change", store._on_change)) {
+            return null;
+        }
+
+        const items: []const CookieListItem = (&self.item)[0..1];
+        const event = try CookieChangeEvent.initTrusted(
+            if (self.deleted) &.{} else items,
+            if (self.deleted) items else &.{},
+            frame,
+        );
+        try frame._event_manager.dispatchDirect(target, event.asEvent(), store._on_change, .{ .context = "CookieStore change" });
+        return null;
+    }
+
+    fn finalize(ctx: *anyopaque) void {
+        const self: *ChangeTask = @ptrCast(@alignCast(ctx));
+        self.store._frame.releaseArena(self.arena);
+    }
+};
+
+const CookieChangeEvent = @import("../event/CookieChangeEvent.zig");
+
+fn parseQuery(local: *const js.Local, name_or_options: ?js.Value) !QueryOptions {
+    const value = name_or_options orelse return .{};
+    if (value.isNullOrUndefined()) return .{};
+    if (value.isObject()) return local.jsValueToZig(QueryOptions, value);
+    return .{ .name = try local.jsValueToZig([]const u8, value) };
 }
 
-fn resolveNameArg(value: js.Value, local: *const js.Local) !?[]const u8 {
-    if (value.isObject()) {
-        const q = try local.jsValueToZig(CookieQueryOpts, value);
-        return q.name;
-    }
-    if (value.isNullOrUndefined()) return null;
-    return try local.jsValueToZig([]const u8, value);
+/// In a window, the `url` option may only name the document itself.
+fn isDocumentUrl(local: *const js.Local, frame: *Frame, url: []const u8) bool {
+    const resolved = URL.resolve(local.call_arena, frame.url, url, .{}) catch return false;
+    return std.mem.eql(u8, withoutFragment(resolved), withoutFragment(frame.url));
 }
 
-fn cookieVisibleToDocument(c: *const Cookie, cookie_url: [:0]const u8, frame: *Frame) bool {
-    // Reuse forRequest matching by building a one-cookie filter via appliesTo path.
-    // Third-party: document.cookie hides non-partitioned; same here.
-    if (Cookie.isThirdPartyContext(frame.topLevelUrl(), cookie_url) and !c.partitioned) {
-        return false;
-    }
-    // Match via forRequest semantics: collect names that appear.
-    var buf = std.Io.Writer.Allocating.init(frame.call_arena);
-    frame._session.cookie_jar.forRequest(cookie_url, &buf.writer, .{
+fn withoutFragment(url: []const u8) []const u8 {
+    return url[0 .. std.mem.indexOfScalar(u8, url, '#') orelse url.len];
+}
+
+fn collect(frame: *Frame, arena: Allocator, out: *std.ArrayList(*const Cookie)) !void {
+    const cookie_url = frame.cookieURL();
+    try frame._session.cookie_jar.collectMatching(arena, cookie_url, .{
         .is_http = false,
-        .is_navigation = true,
         .origin_url = cookie_url,
         .top_level_url = frame.topLevelUrl(),
-    }) catch return false;
-    // forRequest joins all; check name= substring carefully
-    return cookieNameInCookieHeader(buf.written(), c.name);
+    }, out);
 }
 
-fn cookieNameInCookieHeader(header: []const u8, name: []const u8) bool {
-    var it = std.mem.splitSequence(u8, header, "; ");
-    while (it.next()) |pair| {
-        const eq = std.mem.indexOfScalar(u8, pair, '=') orelse continue;
-        if (std.mem.eql(u8, pair[0..eq], name)) return true;
-    }
-    // also check first pair without "; " prefix when only one cookie
-    if (header.len > 0) {
-        const eq = std.mem.indexOfScalar(u8, header, '=') orelse return false;
-        const end = std.mem.indexOfScalar(u8, header, ';') orelse header.len;
-        if (eq < end and std.mem.eql(u8, header[0..eq], name)) return true;
-    }
-    return false;
+fn trimName(str: []const u8) []const u8 {
+    return std.mem.trim(u8, str, " \t");
 }
 
-fn findMatchingCookie(jar: *Cookie.Jar, name: []const u8, cookie_url: [:0]const u8, frame: *Frame) ?*const Cookie {
-    for (jar.cookies.items) |*c| {
-        if (!std.mem.eql(u8, c.name, name)) continue;
-        if (c.http_only) continue;
-        if (!cookieVisibleToDocument(c, cookie_url, frame)) continue;
-        return c;
+/// No delimiter or control byte that could change the meaning of a cookie line.
+fn isValidAttribute(str: []const u8) bool {
+    if (str.len > max_attribute_size) return false;
+    for (str) |c| {
+        if (c == ';' or c == 0x7f or (c < 0x20 and c != '\t')) return false;
+    }
+    return true;
+}
+
+/// Returns the TypeError message for a name/value pair the spec rejects.
+fn validateNameValue(name: []const u8, value: []const u8) ?[]const u8 {
+    if (name.len + value.len > max_name_value_size) return "CookieStore.set: cookie too large";
+    for ([_][]const u8{ name, value }) |part| {
+        for (part) |c| {
+            if (c == ';' or c == 0x7f or (c < 0x20 and c != '\t')) return "CookieStore.set: invalid character";
+        }
+    }
+    if (std.mem.indexOfScalar(u8, name, '=') != null) return "CookieStore.set: name must not contain =";
+    if (name.len == 0) {
+        if (value.len == 0) return "CookieStore.set: name and value are both empty";
+        if (std.mem.indexOfScalar(u8, value, '=') != null) return "CookieStore.set: a nameless value must not contain =";
     }
     return null;
-}
-
-fn removeMatching(
-    jar: *Cookie.Jar,
-    name: []const u8,
-    cookie_url: [:0]const u8,
-    path_opt: ?[]const u8,
-    domain_opt: ?[]const u8,
-    frame: *Frame,
-) void {
-    _ = frame;
-    var i = jar.cookies.items.len;
-    while (i > 0) {
-        i -= 1;
-        const c = &jar.cookies.items[i];
-        if (!std.mem.eql(u8, c.name, name)) continue;
-        if (c.http_only) continue; // JS cannot delete HttpOnly
-        if (path_opt) |p| {
-            if (!std.mem.eql(u8, c.path, p)) continue;
-        }
-        if (domain_opt) |d| {
-            const c_dom = if (c.domain.len > 0 and c.domain[0] == '.') c.domain[1..] else c.domain;
-            const d_dom = if (d.len > 0 and d[0] == '.') d[1..] else d;
-            if (!std.mem.eql(u8, c_dom, d_dom)) continue;
-        }
-        // Default: only delete cookies that apply to this document URL.
-        if (path_opt == null and domain_opt == null) {
-            if (!Cookie.pathMatches(c.path, @import("../../../browser/URL.zig").getPathname(cookie_url))) continue;
-            // Domain host match loosely: host-only or domain-cookie for host
-            const host = @import("../../../browser/URL.zig").getHostname(cookie_url);
-            if (c.domain.len > 0 and c.domain[0] == '.') {
-                if (!std.mem.endsWith(u8, host, c.domain) and !std.mem.eql(u8, host, c.domain[1..])) continue;
-            } else if (c.domain.len > 0) {
-                if (!std.mem.eql(u8, host, c.domain)) continue;
-            }
-        }
-        jar.cookies.swapRemove(i).deinit();
-    }
 }
 
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: CookieStore EventTarget" {
     try testing.htmlRunner("cookie_store_event_target.html", .{});
+}
+
+test "WebApi: CookieStore" {
+    try testing.htmlRunner("cookie_store/cookie_store.html", .{});
 }

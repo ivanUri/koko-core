@@ -152,6 +152,8 @@ pub fn getSupportedEntryTypes() []const []const u8 {
         "layout-shift",
         "event",
         "first-input",
+        "navigation",
+        "resource",
     };
 }
 

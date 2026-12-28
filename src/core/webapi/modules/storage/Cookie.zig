@@ -550,6 +550,10 @@ pub const Jar = struct {
     /// Incremented at the start of each document navigation (see `beginDocumentNavigation`).
     document_nav_generation: u64 = 0,
     mutation_sink: ?MutationSink = null,
+    /// Live document-facing listeners (CookieStore). Separate from the single
+    /// persistence sink. Each observer is owned by whoever added it and must be
+    /// removed before its `ctx` dies. Observers must not mutate the jar.
+    observers: std.ArrayList(MutationSink) = .empty,
 
     pub fn init(allocator: Allocator) Jar {
         return .{
@@ -563,10 +567,15 @@ pub const Jar = struct {
             c.deinit();
         }
         self.cookies.deinit(self.allocator);
+        self.observers.deinit(self.allocator);
     }
 
     pub fn clearRetainingCapacity(self: *Jar) void {
-        self.notifyMutation(.clear);
+        // The sink clears in bulk; observers need to know which cookies went.
+        for (self.cookies.items) |*cookie| {
+            self.notifyObservers(.{ .delete = cookie });
+        }
+        if (self.mutation_sink) |sink| sink.notify(sink.ctx, .clear);
         for (self.cookies.items) |c| {
             c.deinit();
         }
@@ -577,9 +586,28 @@ pub const Jar = struct {
         self.mutation_sink = sink;
     }
 
+    pub fn addObserver(self: *Jar, observer: MutationSink) !void {
+        try self.observers.append(self.allocator, observer);
+    }
+
+    pub fn removeObserver(self: *Jar, ctx: *anyopaque) void {
+        for (self.observers.items, 0..) |observer, i| {
+            if (observer.ctx == ctx) {
+                _ = self.observers.orderedRemove(i);
+                return;
+            }
+        }
+    }
+
     fn notifyMutation(self: *Jar, mutation: Mutation) void {
-        const sink = self.mutation_sink orelse return;
-        sink.notify(sink.ctx, mutation);
+        if (self.mutation_sink) |sink| sink.notify(sink.ctx, mutation);
+        self.notifyObservers(mutation);
+    }
+
+    fn notifyObservers(self: *Jar, mutation: Mutation) void {
+        for (self.observers.items) |observer| {
+            observer.notify(observer.ctx, mutation);
+        }
     }
 
     /// Call when a document navigation begins, before the HTTP request is issued.
@@ -686,57 +714,12 @@ pub const Jar = struct {
         nav_generation: ?u64 = null,
     };
     pub fn forRequest(self: *Jar, target_url: [:0]const u8, writer: anytype, opts: LookupOpts) !void {
-        const nav_generation = opts.nav_generation orelse self.document_nav_generation;
-        const target = PreparedUri{
-            .host = URL.getHostname(target_url),
-            .path = URL.getPathname(target_url),
-            .secure = URL.isSecureOrigin(target_url),
-        };
-        const same_site = areSameSite(opts.origin_url, target_url);
-        const top_level = opts.top_level_url orelse opts.origin_url;
-        const third_party = if (opts.origin_url) |origin|
-            isThirdPartyContext(top_level orelse origin, target_url)
-        else
-            false;
-
-        removeExpired(self, opts.request_time);
-
-        var matching: std.ArrayList(usize) = .empty;
+        var matching: std.ArrayList(*const Cookie) = .empty;
         defer matching.deinit(self.allocator);
-
-        for (self.cookies.items, 0..) |*cookie, i| {
-            if (!originBindingMatches(cookie, target_url)) {
-                continue;
-            }
-            if (!opts.is_http and third_party and !cookie.partitioned) {
-                continue;
-            }
-            if (!partitionSiteMatches(cookie, top_level)) {
-                continue;
-            }
-            if (!cookie.appliesTo(&target, same_site, opts.is_navigation, opts.is_http)) {
-                continue;
-            }
-            if (opts.is_http and nav_generation < cookie.available_from_nav) {
-                continue;
-            }
-            try matching.append(self.allocator, i);
-        }
-
-        // WPT path.html: longer matching paths appear first in document.cookie.
-        const items = self.cookies.items;
-        std.mem.sort(usize, matching.items, items, struct {
-            fn lessThan(ctx: []Cookie, a: usize, b: usize) bool {
-                if (ctx[a].path.len != ctx[b].path.len) {
-                    return ctx[a].path.len > ctx[b].path.len;
-                }
-                return a < b;
-            }
-        }.lessThan);
+        try self.collectMatching(self.allocator, target_url, opts, &matching);
 
         var first = true;
-        for (matching.items) |i| {
-            const cookie = &items[i];
+        for (matching.items) |cookie| {
             if (first) {
                 if (opts.prefix) |prefix| {
                     try writer.writeAll(prefix);
@@ -748,6 +731,116 @@ pub const Jar = struct {
             try writeCookie(cookie, writer);
         }
     }
+
+    /// Cookies that apply to `target_url`, longest path first. The pointers are
+    /// valid only until the next jar mutation.
+    pub fn collectMatching(
+        self: *Jar,
+        allocator: Allocator,
+        target_url: [:0]const u8,
+        opts: LookupOpts,
+        out: *std.ArrayList(*const Cookie),
+    ) !void {
+        removeExpired(self, opts.request_time);
+
+        const context = LookupContext.init(self, target_url, opts);
+        for (self.cookies.items) |*cookie| {
+            if (context.matches(cookie)) {
+                try out.append(allocator, cookie);
+            }
+        }
+
+        // WPT path.html: longer matching paths appear first in document.cookie.
+        std.mem.sort(*const Cookie, out.items, {}, struct {
+            fn lessThan(_: void, a: *const Cookie, b: *const Cookie) bool {
+                if (a.path.len != b.path.len) {
+                    return a.path.len > b.path.len;
+                }
+                return @intFromPtr(a) < @intFromPtr(b);
+            }
+        }.lessThan);
+    }
+
+    /// Whether script running in a document at `url` can observe `cookie`.
+    pub fn isScriptVisible(self: *const Jar, cookie: *const Cookie, url: [:0]const u8, top_level_url: []const u8) bool {
+        const context = LookupContext.init(self, url, .{
+            .is_http = false,
+            .origin_url = url,
+            .top_level_url = top_level_url,
+        });
+        return context.matches(cookie);
+    }
+
+    /// Delete the script-visible cookies with exactly this identity. `domain` is
+    /// in stored form (see `parseDomain`). HttpOnly cookies are never touched.
+    pub fn deleteScriptCookies(
+        self: *Jar,
+        name: []const u8,
+        domain: []const u8,
+        path: []const u8,
+        partitioned: bool,
+        url: [:0]const u8,
+        top_level_url: []const u8,
+    ) void {
+        removeExpired(self, null);
+
+        var i: usize = self.cookies.items.len;
+        while (i > 0) {
+            i -= 1;
+            const cookie = &self.cookies.items[i];
+            if (cookie.http_only or cookie.partitioned != partitioned) continue;
+            if (!std.mem.eql(u8, cookie.name, name)) continue;
+            if (!std.mem.eql(u8, cookie.domain, domain)) continue;
+            if (!std.mem.eql(u8, cookie.path, path)) continue;
+            if (!originBindingMatches(cookie, url)) continue;
+            if (!partitionSiteMatches(cookie, top_level_url)) continue;
+            if (isThirdPartyContext(top_level_url, url) and !cookie.partitioned) continue;
+
+            self.notifyMutation(.{ .delete = cookie });
+            self.cookies.swapRemove(i).deinit();
+        }
+    }
+
+    const LookupContext = struct {
+        url: [:0]const u8,
+        target: PreparedUri,
+        same_site: bool,
+        third_party: bool,
+        top_level: ?[]const u8,
+        is_http: bool,
+        is_navigation: bool,
+        nav_generation: u64,
+
+        fn init(jar: *const Jar, target_url: [:0]const u8, opts: LookupOpts) LookupContext {
+            const top_level = opts.top_level_url orelse opts.origin_url;
+            return .{
+                .url = target_url,
+                .target = .{
+                    .host = URL.getHostname(target_url),
+                    .path = URL.getPathname(target_url),
+                    .secure = URL.isSecureOrigin(target_url),
+                },
+                .same_site = areSameSite(opts.origin_url, target_url),
+                .third_party = if (opts.origin_url) |origin|
+                    isThirdPartyContext(top_level orelse origin, target_url)
+                else
+                    false,
+                .top_level = top_level,
+                .is_http = opts.is_http,
+                .is_navigation = opts.is_navigation,
+                .nav_generation = opts.nav_generation orelse jar.document_nav_generation,
+            };
+        }
+
+        fn matches(self: *const LookupContext, cookie: *const Cookie) bool {
+            if (!originBindingMatches(cookie, self.url)) return false;
+            if (!self.is_http and self.third_party and !cookie.partitioned) return false;
+            if (!partitionSiteMatches(cookie, self.top_level)) return false;
+            if (!cookie.appliesTo(&self.target, self.same_site, self.is_navigation, self.is_http)) return false;
+            if (self.is_http and self.nav_generation < cookie.available_from_nav) return false;
+            return true;
+        }
+    };
 
     pub fn populateFromResponse(self: *Jar, url: [:0]const u8, set_cookie: []const u8, top_level_url: ?[:0]const u8) !void {
         const tl = top_level_url orelse url;

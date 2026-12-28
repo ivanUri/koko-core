@@ -189,7 +189,7 @@ pub const PageTypes = &.{
     @import("./modules/event/StorageEvent.zig"),
     @import("./modules/event/ToggleEvent.zig"),
     @import("./modules/event/AnimationEvent.zig"),
-    // CookieChangeEvent waits on CookieStore CookieListItem surface (Koko parity).
+    @import("./modules/event/CookieChangeEvent.zig"),
     // BEGIN generated events: page
     @import("./modules/event/data/AnimationPlaybackEvent.zig"),
     @import("./modules/event/data/AudioProcessingEvent.zig"),
@@ -256,6 +256,8 @@ pub const PageTypes = &.{
     @import("./modules/trusted-types/trusted_types.zig"),
     @import("./modules/notifications/dom_notification.zig"),
     @import("./modules/html/navigator_extras.zig"),
+    @import("./modules/hardware/entry_points.zig"),
+    @import("./modules/hardware/interfaces.zig"),
     @import("./modules/webrtc/rtc_bindings.zig"),
     @import("./modules/workers/shared_worker.zig"),
     @import("./modules/workers/Worker.zig"),

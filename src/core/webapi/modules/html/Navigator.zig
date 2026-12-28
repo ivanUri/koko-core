@@ -28,6 +28,7 @@ const NetworkInformation = @import("../netinfo/NetworkInformation.zig");
 const MediaCapabilities = @import("../media-capabilities/MediaCapabilities.zig");
 const Geolocation = @import("../geolocation/Geolocation.zig");
 const navigator_extras = @import("navigator_extras.zig");
+const devices = @import("../hardware/entry_points.zig");
 const Scheduling = @import("../scheduling-apis/scheduler_api.zig").Scheduling;
 const NavigatorLogin = @import("../credential-management/credentials_api.zig").NavigatorLogin;
 
@@ -46,11 +47,13 @@ _ua_data: NavigatorUAData = .{},
 _media_devices: navigator_extras.MediaDevices = .{},
 _clipboard: navigator_extras.Clipboard = .{},
 _credentials: navigator_extras.CredentialsContainer = .{},
-_bluetooth: navigator_extras.Bluetooth = .{},
+// The device entry points are EventTargets, created on first access.
+_bluetooth: ?*devices.Bluetooth = null,
+_xr: ?*devices.XRSystem = null,
 _gpu: navigator_extras.GPU = .{},
-_usb: navigator_extras.USB = .{},
-_serial: navigator_extras.Serial = .{},
-_hid: navigator_extras.HID = .{},
+_usb: ?*devices.USB = null,
+_serial: ?*devices.Serial = null,
+_hid: ?*devices.HID = null,
 _keyboard: navigator_extras.Keyboard = .{},
 _locks: navigator_extras.LockManager = .{},
 _wake_lock: navigator_extras.WakeLock = .{},
@@ -193,8 +196,30 @@ pub fn getCredentials(self: *Navigator) *navigator_extras.CredentialsContainer {
     return &self._credentials;
 }
 
-pub fn getBluetooth(self: *Navigator) *navigator_extras.Bluetooth {
-    return &self._bluetooth;
+pub fn getBluetooth(self: *Navigator, frame: *Frame) !*devices.Bluetooth {
+    return lazyDevice(devices.Bluetooth, &self._bluetooth, frame);
+}
+
+pub fn getXr(self: *Navigator, frame: *Frame) !*devices.XRSystem {
+    return lazyDevice(devices.XRSystem, &self._xr, frame);
+}
+
+fn lazyDevice(comptime T: type, slot: *?*T, frame: *Frame) !*T {
+    if (slot.*) |existing| return existing;
+    const created = try frame._factory.eventTarget(T{ ._proto = undefined });
+    slot.* = created;
+    return created;
+}
+
+/// Always four empty slots: no gamepad is ever connected.
+pub fn getGamepads(_: *const Navigator) []const ?bool {
+    return &.{ null, null, null, null };
+}
+
+/// MIDI needs a permission that cannot be granted without a prompt.
+pub fn requestMIDIAccess(_: *const Navigator, _: ?js.Value, frame: *Frame) !js.Promise {
+    const local = frame.js.local orelse return error.NotHandled;
+    return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotAllowedError } });
 }
 
 pub fn getGpu(self: *Navigator, frame: *Frame) ?*navigator_extras.GPU {
@@ -205,16 +230,16 @@ pub fn getGpu(self: *Navigator, frame: *Frame) ?*navigator_extras.GPU {
     return &self._gpu;
 }
 
-pub fn getUsb(self: *Navigator) *navigator_extras.USB {
-    return &self._usb;
+pub fn getUsb(self: *Navigator, frame: *Frame) !*devices.USB {
+    return lazyDevice(devices.USB, &self._usb, frame);
 }
 
-pub fn getSerial(self: *Navigator) *navigator_extras.Serial {
-    return &self._serial;
+pub fn getSerial(self: *Navigator, frame: *Frame) !*devices.Serial {
+    return lazyDevice(devices.Serial, &self._serial, frame);
 }
 
-pub fn getHid(self: *Navigator) *navigator_extras.HID {
-    return &self._hid;
+pub fn getHid(self: *Navigator, frame: *Frame) !*devices.HID {
+    return lazyDevice(devices.HID, &self._hid, frame);
 }
 
 pub fn getKeyboard(self: *Navigator) *navigator_extras.Keyboard {
@@ -480,6 +505,9 @@ pub const JsApi = struct {
     pub const usb = bridge.accessor(Navigator.getUsb, null, .{});
     pub const serial = bridge.accessor(Navigator.getSerial, null, .{});
     pub const hid = bridge.accessor(Navigator.getHid, null, .{});
+    pub const xr = bridge.accessor(Navigator.getXr, null, .{});
+    pub const getGamepads = bridge.function(Navigator.getGamepads, .{});
+    pub const requestMIDIAccess = bridge.function(Navigator.requestMIDIAccess, .{});
     pub const keyboard = bridge.accessor(Navigator.getKeyboard, null, .{});
     pub const locks = bridge.accessor(Navigator.getLocks, null, .{});
     pub const wakeLock = bridge.accessor(Navigator.getWakeLock, null, .{});

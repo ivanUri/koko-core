@@ -15,14 +15,10 @@ pub fn registerTypes() []const type {
         MediaDeviceInfo,
         Clipboard,
         CredentialsContainer,
-        Bluetooth,
         GPU,
         GPUAdapter,
         GPUQueue,
         GPUDevice,
-        USB,
-        Serial,
-        HID,
         Keyboard,
         LockManager,
         WakeLock,
@@ -55,26 +51,6 @@ fn emptyInterface(comptime interface_name: []const u8) type {
     };
 }
 
-pub const Bluetooth = struct {
-    _pad: bool = false,
-
-    pub fn getAvailability(self: *const Bluetooth, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        return local.resolvePromise(@as(bool, true));
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(Bluetooth);
-        pub const Meta = struct {
-            pub const name = "Bluetooth";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-            pub const empty_with_no_proto = true;
-        };
-        pub const getAvailability = bridge.function(Bluetooth.getAvailability, .{});
-    };
-};
 pub const GPU = struct {
     _pad: bool = false,
 
@@ -255,9 +231,6 @@ pub const GPUDevice = struct {
     };
 };
 
-pub const USB = emptyInterface("USB");
-pub const Serial = emptyInterface("Serial");
-pub const HID = emptyInterface("HID");
 pub const Keyboard = emptyInterface("Keyboard");
 
 /// Chrome-like MediaDeviceInfo (BrowserLeaks Media Devices section).

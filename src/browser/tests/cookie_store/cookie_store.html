@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><body>pending</body>
+<script>
+let done = false, failure = '';
+const check = (value, label) => { if (!value && !failure) failure = label; };
+const rejects = (promise, label) => promise.then(() => check(false, label + ' resolved'), (e) => check(e.name === 'TypeError', label + ' got ' + e.name));
+
+(async () => {
+  const seen = [];
+  let notify;
+  const changes = new Promise((resolve) => { notify = resolve; });
+  cookieStore.onchange = (event) => {
+    check(event instanceof CookieChangeEvent && event.isTrusted, 'event shape');
+    for (const c of event.changed) if (c.name === 'cs_event') seen.push('changed:' + c.value);
+    for (const c of event.deleted) if (c.name === 'cs_event') seen.push('deleted:' + c.value);
+    if (seen.length === 2) notify();
+  };
+  // document.cookie writes are observed too.
+  document.cookie = 'cs_event=2; path=/';
+  document.cookie = 'cs_event=2; path=/; max-age=0';
+  await changes;
+  check(seen.join() === 'changed:2,deleted:undefined', 'events ' + seen.join());
+  cookieStore.onchange = null;
+
+  await cookieStore.set('cs_a', '1');
+  const got = await cookieStore.get('cs_a');
+  check(got.value === '1' && got.domain === null && got.path === '/', 'item');
+  check(got.sameSite === 'strict' && got.expires === null, 'defaults');
+  check(got.secure === (location.protocol === 'https:'), 'secure');
+  check((await cookieStore.getAll({ name: 'cs_a' })).length === 1, 'getAll');
+  check(document.cookie.includes('cs_a=1'), 'shared jar');
+  await cookieStore.delete('cs_a');
+  check(await cookieStore.get('cs_a') === null, 'delete');
+
+  const expires = Date.now() + 60000;
+  await cookieStore.set({ name: 'cs_exp', value: 'x', expires });
+  const stored = await cookieStore.get('cs_exp');
+  check(Math.abs(stored.expires - expires) < 1, 'expires in milliseconds');
+  await cookieStore.set({ name: 'cs_exp', value: 'x', expires: Date.now() - 1000 });
+  check(await cookieStore.get('cs_exp') === null, 'past expires deletes');
+
+  // delete() addresses one exact name, domain and path.
+  document.cookie = 'cs_path=deep; path=/src';
+  await cookieStore.delete('cs_path');
+  check(await cookieStore.get('cs_path') !== null, 'delete ignores other paths');
+  await cookieStore.delete({ name: 'cs_path', path: '/src' });
+  check(await cookieStore.get('cs_path') === null, 'delete by path');
+
+  await rejects(cookieStore.set('cs_bad', 'x; Path=/other'), 'injected attribute');
+  await rejects(cookieStore.set('cs=bad', 'x'), 'equals in name');
+  await rejects(cookieStore.set('', ''), 'empty');
+  await rejects(cookieStore.set({ name: 'cs_bad', value: 'x', path: 'relative' }), 'relative path');
+  await rejects(cookieStore.set({ name: 'cs_bad', value: 'x', domain: '.localhost' }), 'leading dot');
+  await rejects(cookieStore.get(), 'get without name');
+  await rejects(cookieStore.get({ url: 'http://elsewhere.invalid/' }), 'foreign url');
+  check(!document.cookie.includes('cs_bad'), 'nothing stored');
+
+  const built = new CookieChangeEvent('change', { changed: [{ name: 'n', value: 'v' }] });
+  check(built.changed[0].name === 'n' && built.deleted.length === 0 && !built.isTrusted, 'constructor');
+  done = true;
+})().catch((e) => { failure = failure || String(e); done = true; });
+
+window.testing = {
+  assertOk: () => done && !failure,
+  printTimeoutState: () => console.log('cookie_store', done, failure),
+};
+</script>

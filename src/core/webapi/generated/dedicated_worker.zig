@@ -109,8 +109,6 @@ const GPUSupportedLimits = @import("../modules/webgpu/generated/GPUSupportedLimi
 const GPUTexture = @import("../modules/webgpu/generated/GPUTexture.zig");
 const GPUTextureView = @import("../modules/webgpu/generated/GPUTextureView.zig");
 const GPUValidationError = @import("../modules/webgpu/generated/GPUValidationError.zig");
-const HID = @import("../modules/hid/generated/HID.zig");
-const HIDDevice = @import("../modules/hid/generated/HIDDevice.zig");
 const IDBCursorWithValue = @import("../modules/indexeddb-3/generated/IDBCursorWithValue.zig");
 const IDBRecord = @import("../modules/indexeddb-3/generated/IDBRecord.zig");
 const IdleDetector = @import("../modules/idle-detection/generated/IdleDetector.zig");
@@ -127,12 +125,6 @@ const MediaStreamTrack = @import("../modules/mediacapture-streams/generated/Medi
 const MediaStreamTrackAudioStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackAudioStats.zig");
 const MediaStreamTrackHandle = @import("../modules/mediacapture-transform/generated/MediaStreamTrackHandle.zig");
 const MediaStreamTrackVideoStats = @import("../modules/mediacapture-extensions/generated/MediaStreamTrackVideoStats.zig");
-const MIDIAccess = @import("../modules/webmidi/generated/MIDIAccess.zig");
-const MIDIInput = @import("../modules/webmidi/generated/MIDIInput.zig");
-const MIDIInputMap = @import("../modules/webmidi/generated/MIDIInputMap.zig");
-const MIDIOutput = @import("../modules/webmidi/generated/MIDIOutput.zig");
-const MIDIOutputMap = @import("../modules/webmidi/generated/MIDIOutputMap.zig");
-const MIDIPort = @import("../modules/webmidi/generated/MIDIPort.zig");
 const ML = @import("../modules/webnn/generated/ML.zig");
 const MLContext = @import("../modules/webnn/generated/MLContext.zig");
 const MLGraph = @import("../modules/webnn/generated/MLGraph.zig");
@@ -155,7 +147,6 @@ const OES_vertex_array_object = @import("../modules/oes_vertex_array_object/gene
 const OnAlarmEvent = @import("../modules/webextensions/generated/OnAlarmEvent.zig");
 const OverconstrainedError = @import("../modules/mediacapture-streams/generated/OverconstrainedError.zig");
 const OVR_multiview2 = @import("../modules/ovr_multiview2/generated/OVR_multiview2.zig");
-const PerformanceResourceTiming = @import("../modules/resource-timing/generated/PerformanceResourceTiming.zig");
 const PerformanceServerTiming = @import("../modules/server-timing/generated/PerformanceServerTiming.zig");
 const PeriodicSyncManager = @import("../modules/periodic-background-sync/generated/PeriodicSyncManager.zig");
 const PressureObserver = @import("../modules/compute-pressure/generated/PressureObserver.zig");
@@ -167,8 +158,6 @@ const RestrictionTarget = @import("../modules/element-capture/generated/Restrict
 const RTCEncodedAudioFrame = @import("../modules/webrtc-encoded-transform/generated/RTCEncodedAudioFrame.zig");
 const RTCEncodedVideoFrame = @import("../modules/webrtc-encoded-transform/generated/RTCEncodedVideoFrame.zig");
 const Sensor = @import("../modules/generic-sensor/generated/Sensor.zig");
-const Serial = @import("../modules/serial/generated/Serial.zig");
-const SerialPort = @import("../modules/serial/generated/SerialPort.zig");
 const SFrameDecryptorStream = @import("../modules/webrtc-encoded-transform/generated/SFrameDecryptorStream.zig");
 const SFrameEncryptorStream = @import("../modules/webrtc-encoded-transform/generated/SFrameEncryptorStream.zig");
 const SFrameTransformErrorEvent = @import("../modules/webrtc-encoded-transform/generated/SFrameTransformErrorEvent.zig");
@@ -178,19 +167,6 @@ const StorageBucketManager = @import("../modules/storage-buckets/generated/Stora
 const SyncManager = @import("../modules/background-sync/generated/SyncManager.zig");
 const TextDetector = @import("../modules/text-detection-api/generated/TextDetector.zig");
 const URLPattern = @import("../modules/urlpattern/generated/URLPattern.zig");
-const USB = @import("../modules/usb/generated/USB.zig");
-const USBAlternateInterface = @import("../modules/usb/generated/USBAlternateInterface.zig");
-const USBConfiguration = @import("../modules/usb/generated/USBConfiguration.zig");
-const USBDevice = @import("../modules/usb/generated/USBDevice.zig");
-const USBEndpoint = @import("../modules/usb/generated/USBEndpoint.zig");
-const USBInterface = @import("../modules/usb/generated/USBInterface.zig");
-const USBInTransferResult = @import("../modules/usb/generated/USBInTransferResult.zig");
-const USBIsochronousInTransferPacket = @import("../modules/usb/generated/USBIsochronousInTransferPacket.zig");
-const USBIsochronousInTransferResult = @import("../modules/usb/generated/USBIsochronousInTransferResult.zig");
-const USBIsochronousOutTransferPacket = @import("../modules/usb/generated/USBIsochronousOutTransferPacket.zig");
-const USBIsochronousOutTransferResult = @import("../modules/usb/generated/USBIsochronousOutTransferResult.zig");
-const USBOutTransferResult = @import("../modules/usb/generated/USBOutTransferResult.zig");
-const USBPermissionResult = @import("../modules/usb/generated/USBPermissionResult.zig");
 const VideoColorSpace = @import("../modules/webcodecs/generated/VideoColorSpace.zig");
 const VideoDecoder = @import("../modules/webcodecs/generated/VideoDecoder.zig");
 const VideoEncoder = @import("../modules/webcodecs/generated/VideoEncoder.zig");
@@ -355,8 +331,6 @@ pub fn registerTypes() []const type {
         GPUTexture,
         GPUTextureView,
         GPUValidationError,
-        HID,
-        HIDDevice,
         IDBCursorWithValue,
         IDBRecord,
         IdleDetector,
@@ -373,12 +347,6 @@ pub fn registerTypes() []const type {
         MediaStreamTrackAudioStats,
         MediaStreamTrackHandle,
         MediaStreamTrackVideoStats,
-        MIDIAccess,
-        MIDIInput,
-        MIDIInputMap,
-        MIDIOutput,
-        MIDIOutputMap,
-        MIDIPort,
         ML,
         MLContext,
         MLGraph,
@@ -401,7 +369,6 @@ pub fn registerTypes() []const type {
         OnAlarmEvent,
         OverconstrainedError,
         OVR_multiview2,
-        PerformanceResourceTiming,
         PerformanceServerTiming,
         PeriodicSyncManager,
         PressureObserver,
@@ -413,8 +380,6 @@ pub fn registerTypes() []const type {
         RTCEncodedAudioFrame,
         RTCEncodedVideoFrame,
         Sensor,
-        Serial,
-        SerialPort,
         SFrameDecryptorStream,
         SFrameEncryptorStream,
         SFrameTransformErrorEvent,
@@ -424,19 +389,6 @@ pub fn registerTypes() []const type {
         SyncManager,
         TextDetector,
         URLPattern,
-        USB,
-        USBAlternateInterface,
-        USBConfiguration,
-        USBDevice,
-        USBEndpoint,
-        USBInterface,
-        USBInTransferResult,
-        USBIsochronousInTransferPacket,
-        USBIsochronousInTransferResult,
-        USBIsochronousOutTransferPacket,
-        USBIsochronousOutTransferResult,
-        USBOutTransferResult,
-        USBPermissionResult,
         VideoColorSpace,
         VideoDecoder,
         VideoEncoder,

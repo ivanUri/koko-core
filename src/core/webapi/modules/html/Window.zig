@@ -336,7 +336,9 @@ pub fn getTrustedTypes(self: *Window) *TrustedTypePolicyFactory {
     return &self._trusted_types;
 }
 
-pub fn getCookieStore(self: *Window) *CookieStore {
+pub fn getCookieStore(self: *Window) !*CookieStore {
+    // Change delivery starts on first access: no listener can exist before it.
+    try self._cookie_store.startObserving();
     return self._cookie_store;
 }
 
