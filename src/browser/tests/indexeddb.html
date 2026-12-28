@@ -16,14 +16,18 @@
     if (!event.isTrusted) throw new Error("upgradeneeded was not user-agent generated");
     order.push("upgrade");
     const store = openRequest.result.createObjectStore("records");
-    if (!openRequest.result.objectStoreNames.contains("records")) {
+    if (!openRequest.result.objectStoreNames.contains("records") ||
+        openRequest.result.objectStoreNames[0] !== "records" ||
+        openRequest.result.objectStoreNames.item(0) !== "records") {
       throw new Error("objectStoreNames is not a live DOMStringList");
     }
     if (store.indexNames.length !== 0 || store.indexNames.contains("byValue")) {
       throw new Error("new object store has unexpected indexes");
     }
     store.createIndex("byValue", "value");
-    if (!store.indexNames.contains("byValue")) {
+    if (!store.indexNames.contains("byValue") ||
+        store.indexNames[0] !== "byValue" ||
+        store.indexNames.item(0) !== "byValue") {
       throw new Error("indexNames is not a live DOMStringList");
     }
     store.put({ value: 42 }, "key");

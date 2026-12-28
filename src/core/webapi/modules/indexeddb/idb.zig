@@ -494,6 +494,12 @@ pub const DOMStringList = struct {
         return null;
     }
 
+    pub fn indexedGet(self: *DOMStringList, index: usize, frame: *Frame) ![]const u8 {
+        _ = frame;
+        if (index > std.math.maxInt(u32)) return error.NotHandled;
+        return self.item(@intCast(index)) orelse return error.NotHandled;
+    }
+
     pub const JsApi = struct {
         pub const bridge = js.Bridge(DOMStringList);
         pub const Meta = struct {
@@ -502,6 +508,7 @@ pub const DOMStringList = struct {
             pub var class_id: bridge.ClassId = undefined;
         };
         pub const length = bridge.accessor(DOMStringList.getLength, null, .{});
+        pub const @"[]" = bridge.indexed(DOMStringList.indexedGet, null, .{});
         pub const contains = bridge.function(DOMStringList.contains, .{});
         pub const item = bridge.function(DOMStringList.item, .{});
     };
