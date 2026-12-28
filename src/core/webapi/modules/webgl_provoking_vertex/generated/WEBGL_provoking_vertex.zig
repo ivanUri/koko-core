@@ -71,8 +71,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const FIRST_VERTEX_CONVENTION_WEBGL = bridge.property(null, .{ .template = true });
-    pub const LAST_VERTEX_CONVENTION_WEBGL = bridge.property(null, .{ .template = true });
-    pub const PROVOKING_VERTEX_WEBGL = bridge.property(null, .{ .template = true });
+    pub const FIRST_VERTEX_CONVENTION_WEBGL = bridge.property(0x8E4D, .{ .template = true });
+    pub const LAST_VERTEX_CONVENTION_WEBGL = bridge.property(0x8E4E, .{ .template = true });
+    pub const PROVOKING_VERTEX_WEBGL = bridge.property(0x8E4F, .{ .template = true });
     pub const member_3 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "provokingVertexWEBGL" });
 };

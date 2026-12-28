@@ -71,5 +71,5 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const MIRROR_CLAMP_TO_EDGE_EXT = bridge.property(null, .{ .template = true });
+    pub const MIRROR_CLAMP_TO_EDGE_EXT = bridge.property(0x8743, .{ .template = true });
 };

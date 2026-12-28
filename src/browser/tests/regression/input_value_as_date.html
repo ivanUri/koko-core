@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const date = document.createElement("input");
+  date.type = "date";
+  date.value = "2024-02-29";
+  check(date.valueAsDate instanceof Date, "date object");
+  check(date.valueAsDate.toISOString() === "2024-02-29T00:00:00.000Z", "date getter UTC");
+  date.valueAsDate = new Date("2025-03-04T00:00:00.000Z");
+  check(date.value === "2025-03-04", "date setter: " + date.value);
+  date.valueAsDate = null;
+  check(date.value === "", "date null clears");
+
+  const time = document.createElement("input");
+  time.type = "time";
+  time.valueAsDate = new Date("1970-01-01T12:34:56.789Z");
+  check(time.value === "12:34:56.789", "time setter");
+  check(time.valueAsDate.toISOString() === "1970-01-01T12:34:56.789Z", "time getter UTC");
+
+  const local = document.createElement("input");
+  local.type = "datetime-local";
+  let localError;
+  try { local.valueAsDate = new Date(); } catch (e) { localError = e.name; }
+  check(localError === "InvalidStateError" && local.valueAsDate === null, "datetime-local unsupported");
+
+  const file = document.createElement("input");
+  check(Array.isArray(file.webkitEntries) && Object.isFrozen(file.webkitEntries), "webkitEntries frozen");
+
+  document.body.id = "pass";
+} catch (e) {
+  document.body.textContent = String(e?.stack || e);
+  document.body.id = "fail";
+}
+</script>

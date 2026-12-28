@@ -9,7 +9,6 @@ pub const definition_id = "webref/interface/HTMLLabelElement";
 pub const owner = "src/core/webapi/modules/element/html/Label.zig";
 pub const missing_members = &.{
     structural.Member{ .id = "HTMLLabelElement/attribute/form/8ea9e76a6b8f37834a226a9e", .name = "form", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"form\",\"static\":false,\"special\":[],\"type\":\"HTMLFormElement?\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/HTMLFormElement", .kind = .interface, .native_kind = .reference, .idl = "HTMLFormElement", .name = "HTMLFormElement", .nullable = true }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/html.json", .source_line = 0, .structural_status = .typed },
-    structural.Member{ .id = "HTMLLabelElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/html.json", .source_line = 0, .structural_status = .typed },
 };
 
 pub const unverified_members = &.{

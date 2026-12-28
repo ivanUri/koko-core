@@ -71,8 +71,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE_EXT = bridge.property(null, .{ .template = true });
-    pub const RGB16F_EXT = bridge.property(null, .{ .template = true });
-    pub const RGBA16F_EXT = bridge.property(null, .{ .template = true });
-    pub const UNSIGNED_NORMALIZED_EXT = bridge.property(null, .{ .template = true });
+    pub const FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE_EXT = bridge.property(0x8211, .{ .template = true });
+    pub const RGB16F_EXT = bridge.property(0x881B, .{ .template = true });
+    pub const RGBA16F_EXT = bridge.property(0x881A, .{ .template = true });
+    pub const UNSIGNED_NORMALIZED_EXT = bridge.property(0x8C17, .{ .template = true });
 };

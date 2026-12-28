@@ -27,13 +27,14 @@ fn closeAfterFailure(iterator: js.Value) void {
     _ = callNoArgs(method, iterator) catch return;
 }
 
-fn convertElement(comptime T: type, value: js.Value, iterator: js.Value) !T {
+fn convertElement(comptime T: type, value: js.Value, iterator: js.Value, iterator_closed: *bool) !T {
     var caught: js.TryCatch = undefined;
     caught.init(value.local);
     const converted = value.toZig(T) catch |err| {
         const exception = caught.exceptionValue();
         caught.deinit();
         closeAfterFailure(iterator);
+        iterator_closed.* = true;
         if (exception) |ex| {
             value.local.ctx.pending_callback_exception = true;
             js.Caller.throwViaJsRethrowHelper(value.local, ex);
@@ -53,18 +54,21 @@ pub fn fromMethod(comptime T: type, input: js.Value, method: js.Value) ![]const 
     const allocator = input.local.call_arena;
     var items: std.ArrayList(T) = .empty;
     errdefer items.deinit(allocator);
+    var completed = false;
+    var iterator_closed = false;
+    defer {
+        if (!completed and !iterator_closed) closeAfterFailure(iterator);
+    }
     while (true) {
         const step = try callNoArgs(next, iterator);
         if (!step.isObject()) return error.TypeError;
         const obj = step.toObject();
         if ((try obj.get("done")).toBool()) break;
         const value = try obj.get("value");
-        const element = try convertElement(T, value, iterator);
-        items.append(allocator, element) catch |err| {
-            closeAfterFailure(iterator);
-            return err;
-        };
+        const element = try convertElement(T, value, iterator, &iterator_closed);
+        try items.append(allocator, element);
     }
+    completed = true;
     return items.toOwnedSlice(allocator);
 }
 

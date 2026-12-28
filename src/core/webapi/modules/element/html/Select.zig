@@ -203,12 +203,34 @@ pub fn setRequired(self: *Select, required: bool, frame: *Frame) !void {
     }
 }
 
-pub fn item(self: *Select, index: u32, frame: *Frame) !?*Element {
-    return (try self.getOptions(frame)).getAtIndex(index, frame);
+pub fn item(self: *Select, index: u32, frame: *Frame) !?*Option {
+    const element = (try self.getOptions(frame)).getAtIndex(index, frame) orelse return null;
+    return element.is(Option);
 }
 
-pub fn namedItem(self: *Select, name: []const u8, frame: *Frame) !?*Element {
-    return (try self.getOptions(frame)).getByName(name, frame);
+pub fn namedItem(self: *Select, name: []const u8, frame: *Frame) !?*Option {
+    const element = (try self.getOptions(frame)).getByName(name, frame) orelse return null;
+    return element.is(Option);
+}
+
+/// HTMLSelectElement's indexed setter is the same option-list replacement
+/// algorithm exposed by HTMLOptionsCollection: replace an existing option,
+/// append at length, remove for null, and ignore indexes beyond length.
+pub fn setItem(self: *Select, index: u32, option: ?*Option, frame: *Frame) !void {
+    const length = self.getLength();
+    if (index > length) return;
+
+    const current = try self.item(index, frame);
+    if (option) |new_option| {
+        if (current) |old_option| {
+            if (old_option == new_option) return;
+            _ = try self.asNode().replaceChild(new_option.asNode(), old_option.asNode(), frame);
+        } else {
+            _ = try self.asNode().appendChild(new_option.asNode(), frame);
+        }
+    } else if (current) |old_option| {
+        _ = try self.asNode().removeChild(old_option.asNode(), frame);
+    }
 }
 
 const OptionBefore = union(enum) {
@@ -238,7 +260,10 @@ pub fn add(self: *Select, element: *Element, before: ?OptionBefore, frame: *Fram
     if (element.is(Option) == null and element.is(HtmlElement.OptGroup) == null) return error.TypeError;
     const reference: ?*Element = if (before) |b| switch (b) {
         .element => |el| el,
-        .index => |index| if (index >= 0) try self.item(@intCast(index), frame) else null,
+        .index => |index| if (index >= 0) blk: {
+            const option = try self.item(@intCast(index), frame) orelse break :blk null;
+            break :blk option.asElement();
+        } else null,
     } else null;
     const parent = if (reference) |el| blk: {
         var ancestor = el.asNode().parentNode();
@@ -253,7 +278,7 @@ pub fn add(self: *Select, element: *Element, before: ?OptionBefore, frame: *Fram
 pub fn remove(self: *Select, index: ?i32, frame: *Frame) !void {
     if (index) |i| {
         if (i < 0) return;
-        if (try self.item(@intCast(i), frame)) |el| el.remove(frame);
+        if (try self.item(@intCast(i), frame)) |option| option.asElement().remove(frame);
     } else self.asElement().remove(frame);
 }
 
@@ -262,7 +287,7 @@ pub fn setLength(self: *Select, length: u32, frame: *Frame) !void {
     var current = self.getLength();
     while (current > length) : (current -= 1) {
         const last = try self.item(current - 1, frame) orelse return;
-        last.remove(frame);
+        last.asElement().remove(frame);
     }
     // HTML ignores requests to grow past 100,000 options.
     if (length > 100_000) return;
@@ -432,6 +457,7 @@ pub const JsApi = struct {
     pub const options = bridge.accessor(Select.getOptions, null, .{ .cache = .{ .private = "options" } });
     pub const item = bridge.function(Select.item, .{});
     pub const namedItem = bridge.function(Select.namedItem, .{});
+    pub const @"[int]" = bridge.indexedWithSetterDeleter(Select.item, null, Select.setItem, null, .{ .null_as_undefined = true });
     pub const add = bridge.function(Select.addWebIDL, .{ .dom_exception = true });
     pub const remove = bridge.function(Select.removeWebIDL, .{ .length = 0, .dom_exception = true });
     pub const selectedOptions = bridge.accessor(Select.getSelectedOptions, null, .{});
@@ -462,4 +488,7 @@ test "WebApi: HTML.Select" {
 }
 test "WebApi: HTML.Select option selectedness" {
     try testing.htmlRunner("regression/select_option_selectedness.html", .{});
+}
+test "WebApi: HTML.Select indexed setter" {
+    try testing.htmlRunner("regression/html_form_indexed_properties.html", .{});
 }

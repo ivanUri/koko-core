@@ -81,9 +81,9 @@ pub const JsApi = struct {
     pub const member_7 = bridge.accessor(Stub.getNull, null, .{ .js_name = "xChannelSelector" });
     pub const member_8 = bridge.accessor(Stub.getNull, null, .{ .js_name = "y" });
     pub const member_9 = bridge.accessor(Stub.getNull, null, .{ .js_name = "yChannelSelector" });
-    pub const SVG_CHANNEL_A = bridge.property(null, .{ .template = true });
-    pub const SVG_CHANNEL_B = bridge.property(null, .{ .template = true });
-    pub const SVG_CHANNEL_G = bridge.property(null, .{ .template = true });
-    pub const SVG_CHANNEL_R = bridge.property(null, .{ .template = true });
-    pub const SVG_CHANNEL_UNKNOWN = bridge.property(null, .{ .template = true });
+    pub const SVG_CHANNEL_A = bridge.property(4, .{ .template = true });
+    pub const SVG_CHANNEL_B = bridge.property(3, .{ .template = true });
+    pub const SVG_CHANNEL_G = bridge.property(2, .{ .template = true });
+    pub const SVG_CHANNEL_R = bridge.property(1, .{ .template = true });
+    pub const SVG_CHANNEL_UNKNOWN = bridge.property(0, .{ .template = true });
 };

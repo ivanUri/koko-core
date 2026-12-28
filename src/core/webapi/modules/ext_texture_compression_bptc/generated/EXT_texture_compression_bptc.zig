@@ -71,8 +71,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const COMPRESSED_RGB_BPTC_SIGNED_FLOAT_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGBA_BPTC_UNORM_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT = bridge.property(null, .{ .template = true });
+    pub const COMPRESSED_RGB_BPTC_SIGNED_FLOAT_EXT = bridge.property(0x8E8E, .{ .template = true });
+    pub const COMPRESSED_RGB_BPTC_UNSIGNED_FLOAT_EXT = bridge.property(0x8E8F, .{ .template = true });
+    pub const COMPRESSED_RGBA_BPTC_UNORM_EXT = bridge.property(0x8E8C, .{ .template = true });
+    pub const COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT = bridge.property(0x8E8D, .{ .template = true });
 };

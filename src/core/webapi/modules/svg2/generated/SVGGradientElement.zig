@@ -75,8 +75,8 @@ pub const JsApi = struct {
     pub const member_1 = bridge.accessor(Stub.getNull, null, .{ .js_name = "gradientUnits" });
     pub const member_2 = bridge.accessor(Stub.getNull, null, .{ .js_name = "href" });
     pub const member_3 = bridge.accessor(Stub.getNull, null, .{ .js_name = "spreadMethod" });
-    pub const SVG_SPREADMETHOD_PAD = bridge.property(null, .{ .template = true });
-    pub const SVG_SPREADMETHOD_REFLECT = bridge.property(null, .{ .template = true });
-    pub const SVG_SPREADMETHOD_REPEAT = bridge.property(null, .{ .template = true });
-    pub const SVG_SPREADMETHOD_UNKNOWN = bridge.property(null, .{ .template = true });
+    pub const SVG_SPREADMETHOD_PAD = bridge.property(1, .{ .template = true });
+    pub const SVG_SPREADMETHOD_REFLECT = bridge.property(2, .{ .template = true });
+    pub const SVG_SPREADMETHOD_REPEAT = bridge.property(3, .{ .template = true });
+    pub const SVG_SPREADMETHOD_UNKNOWN = bridge.property(0, .{ .template = true });
 };

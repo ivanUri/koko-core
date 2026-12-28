@@ -70,6 +70,6 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
         pub const enumerable = false;
     };
-    pub const READ = bridge.property(null, .{ .template = true });
-    pub const WRITE = bridge.property(null, .{ .template = true });
+    pub const READ = bridge.property(0x0001, .{ .template = true });
+    pub const WRITE = bridge.property(0x0002, .{ .template = true });
 };

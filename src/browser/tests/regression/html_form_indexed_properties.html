@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const form = document.createElement("form");
+  const first = document.createElement("input");
+  first.name = "first";
+  const second = document.createElement("input");
+  second.id = "second";
+  form.append(first, second);
+  document.body.append(form);
+
+  check(form[0] === first && form[1] === second, "form indexed lookup");
+  check(form.first === first && form.second === second, "form named lookup");
+  check(form.elements[0] === first && form.elements.second === second, "collection lookup");
+
+  const select = document.createElement("select");
+  const a = document.createElement("option");
+  const b = document.createElement("option");
+  a.value = "a"; b.value = "b";
+  select.append(a, b);
+  form.append(select);
+  const replacement = document.createElement("option");
+  replacement.value = "replacement";
+  select[1] = replacement;
+  check(select.item(1) === replacement && select.value === "a", "select indexed replace");
+  select[0] = null;
+  check(select.length === 1 && select.item(0) === replacement, "select indexed remove");
+  select[2] = document.createElement("option");
+  check(select.length === 1, "select indexed out of range");
+  select.options[0] = null;
+  check(select.length === 0, "options indexed remove");
+
+  document.body.id = "pass";
+} catch (e) {
+  document.body.textContent = String(e?.stack || e);
+  document.body.id = "fail";
+}
+</script>

@@ -19,6 +19,7 @@ const Node = @import("Node.zig");
 const DocumentFragment = @import("DocumentFragment.zig");
 const Element = @import("Element.zig");
 const CSSStyleSheet = @import("../css/CSSStyleSheet.zig");
+const StyleSheetList = @import("../css/StyleSheetList.zig");
 
 const ShadowRoot = @This();
 
@@ -31,22 +32,36 @@ pub const Mode = enum {
     }
 };
 
+pub const SlotAssignment = enum {
+    named,
+    manual,
+
+    pub fn fromString(str: []const u8) !SlotAssignment {
+        return std.meta.stringToEnum(SlotAssignment, str) orelse error.InvalidSlotAssignment;
+    }
+};
+
 _proto: *DocumentFragment,
 _mode: Mode,
 _host: *Element,
 _owner_frame: *Frame,
+_delegates_focus: bool = false,
+_slot_assignment: SlotAssignment = .named,
 _elements_by_id: std.StringHashMapUnmanaged(*Element) = .{},
 _removed_ids: std.StringHashMapUnmanaged(void) = .{},
 _adopted_style_sheets: ?js.Object.Global = null,
 _adopted_style_sheet_items: std.ArrayListUnmanaged(*CSSStyleSheet) = .empty,
 _scoped_style_sheets: std.ArrayListUnmanaged(*CSSStyleSheet) = .empty,
+_style_sheets: ?*StyleSheetList = null,
 
-pub fn init(host: *Element, mode: Mode, frame: *Frame) !*ShadowRoot {
+pub fn init(host: *Element, mode: Mode, frame: *Frame, delegates_focus: bool, slot_assignment: SlotAssignment) !*ShadowRoot {
     return frame._factory.documentFragment(ShadowRoot{
         ._proto = undefined,
         ._mode = mode,
         ._host = host,
         ._owner_frame = frame,
+        ._delegates_focus = delegates_focus,
+        ._slot_assignment = slot_assignment,
     });
 }
 
@@ -90,6 +105,18 @@ pub fn getMode(self: *const ShadowRoot) []const u8 {
 
 pub fn getHost(self: *const ShadowRoot) *Element {
     return self._host;
+}
+
+pub fn getDelegatesFocus(self: *const ShadowRoot) bool {
+    return self._delegates_focus;
+}
+
+pub fn getSlotAssignment(self: *const ShadowRoot) []const u8 {
+    return @tagName(self._slot_assignment);
+}
+
+pub fn usesManualSlotAssignment(self: *const ShadowRoot) bool {
+    return self._slot_assignment == .manual;
 }
 
 pub fn getActiveElement(self: *ShadowRoot) ?*Element {
@@ -146,6 +173,7 @@ pub fn registerScopedStyleSheet(self: *ShadowRoot, sheet: *CSSStyleSheet) !void 
     try sheet.registerStyleScopeOwner(self._owner_frame);
     errdefer sheet.unregisterStyleScopeOwner(self._owner_frame);
     try self._scoped_style_sheets.append(self._owner_frame.arena, sheet);
+    if (self._style_sheets) |list| list.reset();
 }
 
 pub fn unregisterScopedStyleSheet(self: *ShadowRoot, sheet: *CSSStyleSheet) void {
@@ -153,6 +181,7 @@ pub fn unregisterScopedStyleSheet(self: *ShadowRoot, sheet: *CSSStyleSheet) void
         if (existing != sheet) continue;
         _ = self._scoped_style_sheets.swapRemove(index);
         sheet.unregisterStyleScopeOwner(self._owner_frame);
+        if (self._style_sheets) |list| list.reset();
         return;
     }
 }
@@ -163,6 +192,23 @@ pub fn scopedStyleSheets(self: *const ShadowRoot) []const *CSSStyleSheet {
 
 pub fn adoptedStyleSheetsNative(self: *const ShadowRoot) []const *CSSStyleSheet {
     return self._adopted_style_sheet_items.items;
+}
+
+pub fn getStyleSheets(self: *ShadowRoot, frame: *Frame) !*StyleSheetList {
+    const list = self._style_sheets orelse blk: {
+        const created = try StyleSheetList.init(self._owner_frame);
+        self._style_sheets = created;
+        break :blk created;
+    };
+    list.reset();
+    for (self._scoped_style_sheets.items) |sheet| {
+        try list.add(sheet, self._owner_frame);
+    }
+    for (self._adopted_style_sheet_items.items) |sheet| {
+        try list.add(sheet, self._owner_frame);
+    }
+    _ = frame;
+    return list;
 }
 
 fn sameStyleSheetList(left: []const *CSSStyleSheet, right: []const *CSSStyleSheet) bool {
@@ -248,6 +294,8 @@ pub fn setAdoptedStyleSheets(self: *ShadowRoot, sheets: js.Object) !void {
     self._adopted_style_sheet_items.appendSliceAssumeCapacity(next.items);
     self._adopted_style_sheets = persisted;
 
+    if (self._style_sheets) |list| list.reset();
+
     if (!self._owner_frame.isGoingAway()) {
         self._owner_frame.adoptedStyleSheetsChanged();
     }
@@ -265,8 +313,11 @@ pub const JsApi = struct {
     pub const mode = bridge.accessor(ShadowRoot.getMode, null, .{});
     pub const onslotchange = bridge.accessor(ShadowRoot.getOnSlotChange, ShadowRoot.setOnSlotChange, .{});
     pub const host = bridge.accessor(ShadowRoot.getHost, null, .{});
+    pub const delegatesFocus = bridge.accessor(ShadowRoot.getDelegatesFocus, null, .{});
+    pub const slotAssignment = bridge.accessor(ShadowRoot.getSlotAssignment, null, .{});
     pub const innerHTML = bridge.accessor(ShadowRoot.getInnerHTML, ShadowRoot.setInnerHTML, .{});
     pub const activeElement = bridge.accessor(ShadowRoot.getActiveElement, null, .{});
+    pub const styleSheets = bridge.accessor(ShadowRoot.getStyleSheets, null, .{});
     pub const getElementById = bridge.function(_getElementById, .{});
     fn _getElementById(self: *ShadowRoot, value_: ?js.Value, frame: *Frame) !?*Element {
         const value = value_ orelse return null;

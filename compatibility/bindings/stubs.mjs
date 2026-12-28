@@ -99,6 +99,20 @@ function actualMemberMatches(expected, actual) {
 }
 
 function sameMemberIdentity(expected, actual) {
+  if (expected.kind === "special-operation") {
+    const targetIndex = { getter: 0, setter: 1, deleter: 2 }[expected.special ?? expected.name];
+    const factory = actual.binding?.factory;
+    const targets = actual.binding?.targets ?? [];
+    const target = factory === "bridge.indexedWithSetterDeleter"
+      ? targets[{ 0: 0, 1: 2, 2: 3 }[targetIndex]]
+      : factory === "bridge.namedIndexed"
+        ? targets[targetIndex]
+        : factory === "bridge.indexed"
+          ? targetIndex === 0 ? targets[0] : null
+          : null;
+    return ["indexed", "indexedWithSetterDeleter", "namedIndexed"].includes(actual.kind) &&
+      target != null && target !== "null";
+  }
   return expected.kind === actual.kind &&
     (expected.name ?? expected.kind) === (actual.name ?? actual.declaredName ?? actual.kind) &&
     Boolean(expected.static) === Boolean(actual.static ?? actual.binding?.static);

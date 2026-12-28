@@ -54,30 +54,30 @@ fn CollectionType(comptime elements: bool) type {
 
 fn collectAssignedNodes(self: *Slot, comptime elements: bool, coll: CollectionType(elements), opts: AssignedNodesOptions, frame: *Frame) !void {
     const allocator = frame.call_arena;
+    const shadow_root = self.findShadowRoot() orelse return;
 
-    if (frame.getManualSlotAssignment(self)) |manual| {
-        for (manual) |child| {
-            if (opts.flatten) {
-                if (child.is(Slot)) |child_slot| {
-                    if (child_slot.findShadowRoot()) |_| {
-                        try child_slot.collectAssignedNodes(elements, coll, opts, frame);
-                        continue;
+    if (shadow_root.usesManualSlotAssignment()) {
+        if (frame.getManualSlotAssignment(self)) |manual| {
+            for (manual) |child| {
+                if (opts.flatten) {
+                    if (child.is(Slot)) |child_slot| {
+                        if (child_slot.findShadowRoot()) |_| {
+                            try child_slot.collectAssignedNodes(elements, coll, opts, frame);
+                            continue;
+                        }
                     }
                 }
-            }
-            if (comptime elements) {
-                if (child.is(Element)) |el| {
-                    try coll.append(allocator, el);
+                if (comptime elements) {
+                    if (child.is(Element)) |el| {
+                        try coll.append(allocator, el);
+                    }
+                } else {
+                    try coll.append(allocator, child);
                 }
-            } else {
-                try coll.append(allocator, child);
             }
+            return;
         }
-        return;
     }
-
-    // Find the shadow root this slot belongs to
-    const shadow_root = self.findShadowRoot() orelse return;
 
     const slot_name = self.getName();
 
@@ -125,6 +125,9 @@ fn collectAssignedNodes(self: *Slot, comptime elements: bool, coll: CollectionTy
 }
 
 pub fn assign(self: *Slot, nodes: []const *Node, frame: *Frame) !void {
+    const shadow_root = self.findShadowRoot() orelse return error.NotSupported;
+    if (!shadow_root.usesManualSlotAssignment()) return error.NotSupported;
+
     var affected: std.AutoHashMapUnmanaged(*Slot, void) = .{};
     defer affected.deinit(frame.call_arena);
 

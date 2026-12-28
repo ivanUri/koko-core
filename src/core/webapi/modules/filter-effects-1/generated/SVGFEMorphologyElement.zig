@@ -80,7 +80,7 @@ pub const JsApi = struct {
     pub const member_6 = bridge.accessor(Stub.getNull, null, .{ .js_name = "width" });
     pub const member_7 = bridge.accessor(Stub.getNull, null, .{ .js_name = "x" });
     pub const member_8 = bridge.accessor(Stub.getNull, null, .{ .js_name = "y" });
-    pub const SVG_MORPHOLOGY_OPERATOR_DILATE = bridge.property(null, .{ .template = true });
-    pub const SVG_MORPHOLOGY_OPERATOR_ERODE = bridge.property(null, .{ .template = true });
-    pub const SVG_MORPHOLOGY_OPERATOR_UNKNOWN = bridge.property(null, .{ .template = true });
+    pub const SVG_MORPHOLOGY_OPERATOR_DILATE = bridge.property(2, .{ .template = true });
+    pub const SVG_MORPHOLOGY_OPERATOR_ERODE = bridge.property(1, .{ .template = true });
+    pub const SVG_MORPHOLOGY_OPERATOR_UNKNOWN = bridge.property(0, .{ .template = true });
 };

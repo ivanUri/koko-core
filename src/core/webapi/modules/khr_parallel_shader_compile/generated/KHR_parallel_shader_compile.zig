@@ -71,5 +71,5 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const COMPLETION_STATUS_KHR = bridge.property(null, .{ .template = true });
+    pub const COMPLETION_STATUS_KHR = bridge.property(0x91B1, .{ .template = true });
 };

@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 265 generated definitions for dedicated_worker; WebRef inventory has 2876 total definitions.
+// Scope: 251 generated definitions for dedicated_worker; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
 const EventListener = @import("../modules/dom/generated/EventListener.zig");
@@ -163,14 +163,12 @@ const OES_vertex_array_object = @import("../modules/oes_vertex_array_object/gene
 const OnAlarmEvent = @import("../modules/webextensions/generated/OnAlarmEvent.zig");
 const OverconstrainedError = @import("../modules/mediacapture-streams/generated/OverconstrainedError.zig");
 const OVR_multiview2 = @import("../modules/ovr_multiview2/generated/OVR_multiview2.zig");
-const Path2D = @import("../modules/html/generated/Path2D.zig");
 const PerformanceResourceTiming = @import("../modules/resource-timing/generated/PerformanceResourceTiming.zig");
 const PerformanceServerTiming = @import("../modules/server-timing/generated/PerformanceServerTiming.zig");
 const PeriodicSyncManager = @import("../modules/periodic-background-sync/generated/PeriodicSyncManager.zig");
 const PressureObserver = @import("../modules/compute-pressure/generated/PressureObserver.zig");
 const PressureRecord = @import("../modules/compute-pressure/generated/PressureRecord.zig");
 const Profiler = @import("../modules/js-self-profiling/generated/Profiler.zig");
-const PushSubscription = @import("../modules/push-api/generated/PushSubscription.zig");
 const PushSubscriptionOptions = @import("../modules/push-api/generated/PushSubscriptionOptions.zig");
 const ReportingObserver = @import("../modules/reporting-1/generated/ReportingObserver.zig");
 const RestrictionTarget = @import("../modules/element-capture/generated/RestrictionTarget.zig");
@@ -419,14 +417,12 @@ pub fn registerTypes() []const type {
         OnAlarmEvent,
         OverconstrainedError,
         OVR_multiview2,
-        Path2D,
         PerformanceResourceTiming,
         PerformanceServerTiming,
         PeriodicSyncManager,
         PressureObserver,
         PressureRecord,
         Profiler,
-        PushSubscription,
         PushSubscriptionOptions,
         ReportingObserver,
         RestrictionTarget,

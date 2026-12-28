@@ -71,8 +71,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const COMPRESSED_RED_GREEN_RGTC2_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RED_RGTC1_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_SIGNED_RED_GREEN_RGTC2_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_SIGNED_RED_RGTC1_EXT = bridge.property(null, .{ .template = true });
+    pub const COMPRESSED_RED_GREEN_RGTC2_EXT = bridge.property(0x8DBD, .{ .template = true });
+    pub const COMPRESSED_RED_RGTC1_EXT = bridge.property(0x8DBB, .{ .template = true });
+    pub const COMPRESSED_SIGNED_RED_GREEN_RGTC2_EXT = bridge.property(0x8DBE, .{ .template = true });
+    pub const COMPRESSED_SIGNED_RED_RGTC1_EXT = bridge.property(0x8DBC, .{ .template = true });
 };

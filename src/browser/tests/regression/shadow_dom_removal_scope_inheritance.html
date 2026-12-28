@@ -20,7 +20,9 @@ window.testing = {
 try {
   const host = document.getElementById("host");
   const slotted = document.getElementById("slotted");
-  const shadow = host.attachShadow({ mode: "open" });
+  const shadow = host.attachShadow({ mode: "open", delegatesFocus: true });
+  if (shadow.delegatesFocus !== true) throw new Error("delegatesFocus was not preserved");
+  if (shadow.slotAssignment !== "named") throw new Error("slotAssignment default mismatch");
   shadow.innerHTML = `
     <style>
       :host { display: block; }
@@ -33,6 +35,7 @@ try {
 
   const inside = shadow.querySelector(".inside");
   const slot = shadow.querySelector("slot");
+  if (shadow.styleSheets.length < 1) throw new Error("shadow styleSheets was not populated");
   const initialHostColor = getComputedStyle(host).color;
   if (getComputedStyle(inside).color !== initialHostColor) {
     throw new Error("shadow descendant did not inherit from its host");
@@ -66,6 +69,18 @@ try {
   }
   if (slot.assignedNodes().length !== 1 || slot.assignedNodes()[0] !== slotted) {
     throw new Error("slot assignment changed after host removal and reattach");
+  }
+
+  const manualHost = document.createElement("div");
+  document.body.appendChild(manualHost);
+  const manualRoot = manualHost.attachShadow({ mode: "open", slotAssignment: "manual" });
+  manualRoot.innerHTML = "<slot></slot>";
+  const manualSlot = manualRoot.querySelector("slot");
+  const manuallyAssigned = document.createElement("span");
+  manualSlot.assign(manuallyAssigned);
+  if (manualRoot.slotAssignment !== "manual") throw new Error("manual slotAssignment mismatch");
+  if (manualSlot.assignedNodes()[0] !== manuallyAssigned) {
+    throw new Error("manual slot assignment was not preserved");
   }
 
   slotted.remove();

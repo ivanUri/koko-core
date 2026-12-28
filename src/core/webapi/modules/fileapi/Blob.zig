@@ -60,7 +60,7 @@ const InitOptions = struct {
 
 /// Creates a new Blob from JS values with optional MIME validation.
 /// This is the JS Constructor
-pub fn init(parts_: ?[]const js.Value, opts_: ?InitOptions, page: *Page) !*Blob {
+pub fn init(parts_: ?js.WebIDLSequence.Argument(js.Value), opts_: ?InitOptions, page: *Page) !*Blob {
     const session = page.session;
     const arena = try session.getArena(.large, "Blob");
     errdefer session.releaseArena(arena);
@@ -72,7 +72,7 @@ pub fn init(parts_: ?[]const js.Value, opts_: ?InitOptions, page: *Page) !*Blob 
         if (parts_) |blob_parts| {
             const use_native_endings = std.mem.eql(u8, opts.endings, "native");
             var w: Writer.Allocating = .init(arena);
-            for (blob_parts) |js_val| {
+            for (blob_parts.values) |js_val| {
                 const part = try js_val.toStringSmart();
                 try writePartWithEndings(part, use_native_endings, &w.writer);
             }

@@ -1,7 +1,7 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 // Generated from pinned WebRef inventory. Registration is appended after handwritten APIs.
-// Scope: 740 generated definitions for page; WebRef inventory has 2876 total definitions.
+// Scope: 686 generated definitions for page; WebRef inventory has 2876 total definitions.
 // Files are co-located under their WebRef specification owner folder.
 
 const EventListener = @import("../modules/dom/generated/EventListener.zig");
@@ -12,7 +12,6 @@ const Alarms = @import("../modules/webextensions/generated/Alarms.zig");
 const AmbientLightSensor = @import("../modules/ambient-light/generated/AmbientLightSensor.zig");
 const ANGLE_instanced_arrays = @import("../modules/angle_instanced_arrays/generated/ANGLE_instanced_arrays.zig");
 const AnimationEffect = @import("../modules/web-animations-1/generated/AnimationEffect.zig");
-const AnimationEvent = @import("../modules/css-animations-1/generated/AnimationEvent.zig");
 const AnimationNodeList = @import("../modules/web-animations-2/generated/AnimationNodeList.zig");
 const AnimationTimeline = @import("../modules/web-animations-1/generated/AnimationTimeline.zig");
 const AnimationTrigger = @import("../modules/animation-triggers-1/generated/AnimationTrigger.zig");
@@ -165,7 +164,6 @@ const DocumentTimeline = @import("../modules/web-animations-1/generated/Document
 const DOMQuad = @import("../modules/geometry-1/generated/DOMQuad.zig");
 const DOMRectList = @import("../modules/geometry-1/generated/DOMRectList.zig");
 const EditContext = @import("../modules/edit-context/generated/EditContext.zig");
-const ElementInternals = @import("../modules/html/generated/ElementInternals.zig");
 const EncodedAudioChunk = @import("../modules/webcodecs/generated/EncodedAudioChunk.zig");
 const EncodedVideoChunk = @import("../modules/webcodecs/generated/EncodedVideoChunk.zig");
 const EpubReadingSystem = @import("../modules/epub-rs-34/generated/EpubReadingSystem.zig");
@@ -367,7 +365,6 @@ const OverconstrainedError = @import("../modules/mediacapture-streams/generated/
 const OverscrollEvent = @import("../modules/css-overscroll-2/generated/OverscrollEvent.zig");
 const OVR_multiview2 = @import("../modules/ovr_multiview2/generated/OVR_multiview2.zig");
 const PannerNode = @import("../modules/webaudio-1.1/generated/PannerNode.zig");
-const Path2D = @import("../modules/html/generated/Path2D.zig");
 const PaymentManager = @import("../modules/web-based-payment-handler/generated/PaymentManager.zig");
 const PaymentMethodChangeEvent = @import("../modules/payment-request/generated/PaymentMethodChangeEvent.zig");
 const PaymentRequest = @import("../modules/payment-request/generated/PaymentRequest.zig");
@@ -403,7 +400,6 @@ const PressureRecord = @import("../modules/compute-pressure/generated/PressureRe
 const Profiler = @import("../modules/js-self-profiling/generated/Profiler.zig");
 const Proofreader = @import("../modules/proofreader-api/generated/Proofreader.zig");
 const ProximitySensor = @import("../modules/proximity/generated/ProximitySensor.zig");
-const PushSubscription = @import("../modules/push-api/generated/PushSubscription.zig");
 const PushSubscriptionOptions = @import("../modules/push-api/generated/PushSubscriptionOptions.zig");
 const RelativeOrientationSensor = @import("../modules/orientation-sensor/generated/RelativeOrientationSensor.zig");
 const RemotePlayback = @import("../modules/remote-playback/generated/RemotePlayback.zig");
@@ -544,7 +540,6 @@ const TextTrackCueList = @import("../modules/html/generated/TextTrackCueList.zig
 const TextTrackList = @import("../modules/html/generated/TextTrackList.zig");
 const TimeEvent = @import("../modules/svg-animations/generated/TimeEvent.zig");
 const TimelineTriggerRange = @import("../modules/animation-triggers-1/generated/TimelineTriggerRange.zig");
-const TimeRanges = @import("../modules/html/generated/TimeRanges.zig");
 const Tool = @import("../modules/webmcp/generated/Tool.zig");
 const ToolExecutionError = @import("../modules/webmcp/generated/ToolExecutionError.zig");
 const ToolManager = @import("../modules/webmcp/generated/ToolManager.zig");
@@ -706,7 +701,6 @@ pub fn registerTypes() []const type {
         AmbientLightSensor,
         ANGLE_instanced_arrays,
         AnimationEffect,
-        AnimationEvent,
         AnimationNodeList,
         AnimationTimeline,
         AnimationTrigger,
@@ -859,7 +853,6 @@ pub fn registerTypes() []const type {
         DOMQuad,
         DOMRectList,
         EditContext,
-        ElementInternals,
         EncodedAudioChunk,
         EncodedVideoChunk,
         EpubReadingSystem,
@@ -1061,7 +1054,6 @@ pub fn registerTypes() []const type {
         OverscrollEvent,
         OVR_multiview2,
         PannerNode,
-        Path2D,
         PaymentManager,
         PaymentMethodChangeEvent,
         PaymentRequest,
@@ -1097,7 +1089,6 @@ pub fn registerTypes() []const type {
         Profiler,
         Proofreader,
         ProximitySensor,
-        PushSubscription,
         PushSubscriptionOptions,
         RelativeOrientationSensor,
         RemotePlayback,
@@ -1238,7 +1229,6 @@ pub fn registerTypes() []const type {
         TextTrackList,
         TimeEvent,
         TimelineTriggerRange,
-        TimeRanges,
         Tool,
         ToolExecutionError,
         ToolManager,

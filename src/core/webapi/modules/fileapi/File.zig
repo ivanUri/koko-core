@@ -35,7 +35,7 @@ pub const InitOptions = struct {
 };
 
 pub fn init(
-    parts_: ?[]const js.Value,
+    parts_: ?js.WebIDLSequence.Argument(js.Value),
     file_name: []const u8,
     opts_: ?InitOptions,
     page: *Page,
@@ -50,7 +50,7 @@ pub fn init(
     const data = blk: {
         if (parts_) |blob_parts| {
             var w: std.Io.Writer.Allocating = .init(arena);
-            for (blob_parts) |js_val| {
+            for (blob_parts.values) |js_val| {
                 const part = try js_val.toStringSmart();
                 try w.writer.writeAll(part);
             }

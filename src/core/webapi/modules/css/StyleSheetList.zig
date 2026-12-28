@@ -34,6 +34,10 @@ pub fn add(self: *StyleSheetList, sheet: *CSSStyleSheet, frame: *Frame) !void {
     try self._sheets.append(frame.arena, sheet);
 }
 
+pub fn reset(self: *StyleSheetList) void {
+    self._sheets.clearRetainingCapacity();
+}
+
 pub fn remove(self: *StyleSheetList, sheet: *CSSStyleSheet) void {
     for (self._sheets.items, 0..) |s, i| {
         if (s == sheet) {
@@ -53,5 +57,6 @@ pub const JsApi = struct {
     };
 
     pub const length = bridge.accessor(StyleSheetList.length, null, .{});
+    pub const item = bridge.function(StyleSheetList.item, .{ .length = 1 });
     pub const @"[]" = bridge.indexed(StyleSheetList.item, null, .{ .null_as_undefined = true });
 };

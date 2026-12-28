@@ -981,7 +981,18 @@ pub fn getAssignedSlot(self: *Element, frame: *Frame) ?*Html.Slot {
 }
 
 pub fn attachShadow(self: *Element, mode_str: []const u8, frame: *Frame) !*ShadowRoot {
+    return self.attachShadowWithOptions(mode_str, false, "named", frame);
+}
+
+pub fn attachShadowWithOptions(
+    self: *Element,
+    mode_str: []const u8,
+    delegates_focus: bool,
+    slot_assignment_str: []const u8,
+    frame: *Frame,
+) !*ShadowRoot {
     const mode = try ShadowRoot.Mode.fromString(mode_str);
+    const slot_assignment = try ShadowRoot.SlotAssignment.fromString(slot_assignment_str);
     if (frame._element_shadow_roots.get(self)) |existing| {
         // React Strict Mode / SDK re-init may call attachShadow twice on the same
         // element. Return the existing root when the mode matches (open roots are
@@ -989,7 +1000,7 @@ pub fn attachShadow(self: *Element, mode_str: []const u8, frame: *Frame) !*Shado
         if (existing._mode == mode) return existing;
         return error.AlreadyHasShadowRoot;
     }
-    const shadow_root = try ShadowRoot.init(self, mode, frame);
+    const shadow_root = try ShadowRoot.init(self, mode, frame, delegates_focus, slot_assignment);
     try frame._element_shadow_roots.put(frame.arena, self, shadow_root);
     return shadow_root;
 }
@@ -3737,9 +3748,11 @@ pub const JsApi = struct {
 
     const ShadowRootInit = struct {
         mode: []const u8,
+        delegatesFocus: bool = false,
+        slotAssignment: []const u8 = "named",
     };
     fn _attachShadow(self: *Element, init: ShadowRootInit, frame: *Frame) !*ShadowRoot {
-        return self.attachShadow(init.mode, frame);
+        return self.attachShadowWithOptions(init.mode, init.delegatesFocus, init.slotAssignment, frame);
     }
     fn _moveBefore(self: *Element, node: *Node, child: ?*Node, frame: *Frame) !void {
         return self.asNode().moveBefore(node, child, frame);

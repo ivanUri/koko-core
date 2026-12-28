@@ -61,6 +61,19 @@ pub const JsApi = struct {
   assert.deepEqual(members.encode.binding.arity, { value: 1, source: "binding-option" });
 });
 
+test("records the shared illegal constructor for JsApi without a native constructor", () => {
+  const source = `
+const Example = @This();
+pub const JsApi = struct {
+  pub const Meta = struct { pub const name = "Example"; };
+};
+`;
+  const api = scanZigSource(source, "constructorless.zig").interfaces[0];
+  assert.equal(api.constructors.length, 1);
+  assert.equal(api.constructors[0].binding.factory, "snapshot.illegalConstructor");
+  assert.equal(api.constructors[0].binding.arity.source, "shared-runtime");
+});
+
 test("output ordering is deterministic", () => {
   const source = `
 const Zed = @This();

@@ -73,9 +73,9 @@ pub const JsApi = struct {
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
     pub const member_0 = bridge.accessor(Stub.getNull, null, .{ .js_name = "lengthAdjust" });
     pub const member_1 = bridge.accessor(Stub.getNull, null, .{ .js_name = "textLength" });
-    pub const LENGTHADJUST_SPACING = bridge.property(null, .{ .template = true });
-    pub const LENGTHADJUST_SPACINGANDGLYPHS = bridge.property(null, .{ .template = true });
-    pub const LENGTHADJUST_UNKNOWN = bridge.property(null, .{ .template = true });
+    pub const LENGTHADJUST_SPACING = bridge.property(1, .{ .template = true });
+    pub const LENGTHADJUST_SPACINGANDGLYPHS = bridge.property(2, .{ .template = true });
+    pub const LENGTHADJUST_UNKNOWN = bridge.property(0, .{ .template = true });
     pub const member_5 = bridge.function(Stub.returnZero, .{ .length = 0, .js_name = "getCharNumAtPosition" });
     pub const member_6 = bridge.function(Stub.returnZero, .{ .length = 0, .js_name = "getComputedTextLength" });
     pub const member_7 = bridge.function(Stub.returnUndefined, .{ .length = 1, .js_name = "getEndPositionOfChar" });

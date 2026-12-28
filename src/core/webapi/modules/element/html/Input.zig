@@ -206,6 +206,128 @@ pub fn setValueAsNumber(self: *Input, value: f64, frame: *Frame) !void {
     return self.setValue(try formatFloat(frame.call_arena, value), frame);
 }
 
+fn supportsValueAsDate(input_type: Type) bool {
+    return switch (input_type) {
+        .date, .month, .week, .time => true,
+        else => false,
+    };
+}
+
+fn newDateValue(milliseconds: f64, frame: *Frame) !js.Value {
+    const local = frame.js.local orelse return error.NotHandled;
+    const source = try std.fmt.allocPrint(frame.call_arena, "new Date({d})", .{milliseconds});
+    return local.exec(source, "HTMLInputElement.valueAsDate");
+}
+
+fn valueAsDateMilliseconds(input_type: Type, value: []const u8) ?i128 {
+    const epoch_day = dateToDayNumber(1970, 1, 1);
+    return switch (input_type) {
+        .date => blk: {
+            const year_len = value.len -| 6;
+            if (!isValidDate(value) or year_len < 4) return null;
+            const year = parseAllDigits(value[0..year_len]) orelse return null;
+            const month = parseAllDigits(value[year_len + 1 .. year_len + 3]) orelse return null;
+            const day = parseAllDigits(value[year_len + 4 .. year_len + 6]) orelse return null;
+            break :blk (dateToDayNumber(year, month, day) - epoch_day) * 86_400_000;
+        },
+        .month => blk: {
+            const year_len = value.len -| 3;
+            if (!isValidMonth(value) or year_len < 4) return null;
+            const year = parseAllDigits(value[0..year_len]) orelse return null;
+            const month = parseAllDigits(value[year_len + 1 .. year_len + 3]) orelse return null;
+            break :blk (dateToDayNumber(year, month, 1) - epoch_day) * 86_400_000;
+        },
+        .week => blk: {
+            const year_len = value.len -| 4;
+            if (!isValidWeek(value) or year_len < 4) return null;
+            const year = parseAllDigits(value[0..year_len]) orelse return null;
+            const week = parseAllDigits(value[year_len + 2 .. year_len + 4]) orelse return null;
+            const jan_fourth = dateToDayNumber(year, 1, 4);
+            const jan_fourth_weekday = @as(i128, @intCast(@mod(jan_fourth - epoch_day + 3, 7))) + 1;
+            break :blk (jan_fourth - (jan_fourth_weekday - 1) + (@as(i128, week) - 1) * 7 - epoch_day) * 86_400_000;
+        },
+        .time => timeToMilliseconds(value),
+        else => null,
+    };
+}
+
+fn datePart(date: js.Object, method: []const u8) !i32 {
+    const value = try date.callMethod(f64, method, .{});
+    if (!std.math.isFinite(value)) return error.TypeError;
+    return @intFromFloat(value);
+}
+
+fn isoWeekParts(year: i32, month: i32, day: i32) struct { year: i32, week: i32 } {
+    const day_number = dateToDayNumber(@intCast(year), @intCast(month), @intCast(day));
+    const epoch_day = dateToDayNumber(1970, 1, 1);
+    const weekday = @as(i32, @intCast(@mod(day_number - epoch_day + 3, 7))) + 1;
+    const day_of_year = @as(i32, @intCast(day_number - dateToDayNumber(@intCast(year), 1, 1) + 1));
+    var week_year = year;
+    var week = @divFloor(day_of_year - weekday + 10, 7);
+    if (week < 1) {
+        week_year -= 1;
+        week = if (isLeapYear(@intCast(week_year))) 53 else 52;
+    } else if (week == 53 and weekday < 4) {
+        week_year += 1;
+        week = 1;
+    }
+    return .{ .year = week_year, .week = week };
+}
+
+fn valueAsDateString(self: *const Input, milliseconds: f64, frame: *Frame) ![]const u8 {
+    const date = (try newDateValue(milliseconds, frame)).toObject();
+    const iso = try date.callMethod(js.String, "toISOString", .{});
+    const iso_slice = try iso.toSlice();
+
+    // ISO output is UTC and already uses the normalized date/time grammar.
+    // Keep the direct slices for the states whose value is a prefix or time
+    // component; only week needs the ISO-week calculation below.
+    switch (self._input_type) {
+        .date => return iso_slice[0..10],
+        .month => return iso_slice[0..7],
+        .time => return iso_slice[11..23],
+        else => {},
+    }
+
+    const year = try datePart(date, "getUTCFullYear");
+    const month = try datePart(date, "getUTCMonth") + 1;
+    const day = try datePart(date, "getUTCDate");
+
+    return switch (self._input_type) {
+        .week => blk: {
+            const parts = isoWeekParts(year, month, day);
+            break :blk std.fmt.allocPrint(frame.call_arena, "{d:0>4}-W{d:0>2}", .{ parts.year, parts.week });
+        },
+        else => unreachable,
+    };
+}
+
+pub fn getValueAsDate(self: *const Input, frame: *Frame) !js.Value {
+    const local = frame.js.local orelse return error.NotHandled;
+    if (!supportsValueAsDate(self._input_type)) return .{ .local = local, .handle = local.isolate.initNull() };
+    const value = self.getValue();
+    const milliseconds = valueAsDateMilliseconds(self._input_type, value) orelse return .{ .local = local, .handle = local.isolate.initNull() };
+    return newDateValue(@floatFromInt(milliseconds), frame);
+}
+
+pub fn setValueAsDate(self: *Input, value: js.Value, frame: *Frame) !void {
+    if (!supportsValueAsDate(self._input_type)) return error.InvalidStateError;
+    if (value.isNull()) return self.setValue("", frame);
+    if (!value.isObject()) return error.TypeError;
+
+    const local = frame.js.local orelse return error.NotHandled;
+    const get_time_value = try local.exec("Date.prototype.getTime", "HTMLInputElement.valueAsDate.getTime");
+    const get_time = js.Function{ .local = local, .handle = @ptrCast(get_time_value.handle) };
+    const milliseconds = try get_time.callWithThis(f64, value.toObject(), .{});
+    if (std.math.isNan(milliseconds)) return self.setValue("", frame);
+    return self.setValue(try valueAsDateString(self, milliseconds, frame), frame);
+}
+
+pub fn getWebkitEntries(_: *const Input, frame: *Frame) !js.Value {
+    const local = frame.js.local orelse return error.NotHandled;
+    return local.exec("Object.freeze([])", "HTMLInputElement.webkitEntries");
+}
+
 fn stepNumeric(self: *Input, count: i64, frame: *Frame) !void {
     if (!self.supportsNumericValue()) return error.InvalidStateError;
     if (std.mem.eql(u8, self.getStep(), "any")) return error.InvalidStateError;
@@ -1716,6 +1838,8 @@ pub const JsApi = struct {
     pub const @"type" = bridge.accessor(Input.getType, Input.setType, .{});
     pub const value = bridge.accessor(Input.getValue, setValueFromJS, .{ .dom_exception = true });
     pub const valueAsNumber = bridge.accessor(Input.getValueAsNumber, Input.setValueAsNumber, .{ .dom_exception = true });
+    pub const valueAsDate = bridge.accessor(Input.getValueAsDate, Input.setValueAsDate, .{ .dom_exception = true });
+    pub const webkitEntries = bridge.accessor(Input.getWebkitEntries, null, .{});
     pub const stepUp = bridge.function(Input.stepUp, .{ .dom_exception = true });
     pub const stepDown = bridge.function(Input.stepDown, .{ .dom_exception = true });
     pub const defaultValue = bridge.accessor(Input.getDefaultValue, Input.setDefaultValue, .{});
@@ -1864,6 +1988,10 @@ test "WebApi: HTML.Input temporal range validation" {
 
 test "WebApi: HTML.Input step mismatch validation" {
     try testing.htmlRunner("regression/input_step_mismatch.html", .{});
+}
+
+test "WebApi: HTML.Input valueAsDate" {
+    try testing.htmlRunner("regression/input_value_as_date.html", .{});
 }
 
 test "isValidFloatingPoint" {

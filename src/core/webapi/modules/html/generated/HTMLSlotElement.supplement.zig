@@ -8,7 +8,6 @@ pub const interface_name = "HTMLSlotElement";
 pub const definition_id = "webref/interface/HTMLSlotElement";
 pub const owner = "src/core/webapi/modules/element/html/Slot.zig";
 pub const missing_members = &.{
-    structural.Member{ .id = "HTMLSlotElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/html.json", .source_line = 0, .structural_status = .typed },
 };
 
 pub const unverified_members = &.{

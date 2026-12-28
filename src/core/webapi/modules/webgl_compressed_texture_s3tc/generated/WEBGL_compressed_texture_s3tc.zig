@@ -71,8 +71,8 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const COMPRESSED_RGB_S3TC_DXT1_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGBA_S3TC_DXT1_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGBA_S3TC_DXT3_EXT = bridge.property(null, .{ .template = true });
-    pub const COMPRESSED_RGBA_S3TC_DXT5_EXT = bridge.property(null, .{ .template = true });
+    pub const COMPRESSED_RGB_S3TC_DXT1_EXT = bridge.property(0x83F0, .{ .template = true });
+    pub const COMPRESSED_RGBA_S3TC_DXT1_EXT = bridge.property(0x83F1, .{ .template = true });
+    pub const COMPRESSED_RGBA_S3TC_DXT3_EXT = bridge.property(0x83F2, .{ .template = true });
+    pub const COMPRESSED_RGBA_S3TC_DXT5_EXT = bridge.property(0x83F3, .{ .template = true });
 };

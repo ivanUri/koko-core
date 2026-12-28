@@ -9,7 +9,6 @@ pub const definition_id = "webref/interface/HTMLDialogElement";
 pub const owner = "src/core/webapi/modules/element/html/Dialog.zig";
 pub const missing_members = &.{
     structural.Member{ .id = "HTMLDialogElement/attribute/closedBy/40cd8068f554c7946c771f75", .name = "closedBy", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"closedBy\",\"static\":false,\"special\":[],\"type\":\"DOMString\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/html.json", .source_line = 0, .structural_status = .typed },
-    structural.Member{ .id = "HTMLDialogElement/constructor/constructor/c673147d718f8052da3d52a5", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/html.json", .source_line = 0, .structural_status = .typed },
 };
 
 pub const unverified_members = &.{

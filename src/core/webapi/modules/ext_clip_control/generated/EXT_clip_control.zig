@@ -71,11 +71,11 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const CLIP_DEPTH_MODE_EXT = bridge.property(null, .{ .template = true });
-    pub const CLIP_ORIGIN_EXT = bridge.property(null, .{ .template = true });
-    pub const LOWER_LEFT_EXT = bridge.property(null, .{ .template = true });
-    pub const NEGATIVE_ONE_TO_ONE_EXT = bridge.property(null, .{ .template = true });
-    pub const UPPER_LEFT_EXT = bridge.property(null, .{ .template = true });
-    pub const ZERO_TO_ONE_EXT = bridge.property(null, .{ .template = true });
+    pub const CLIP_DEPTH_MODE_EXT = bridge.property(0x935D, .{ .template = true });
+    pub const CLIP_ORIGIN_EXT = bridge.property(0x935C, .{ .template = true });
+    pub const LOWER_LEFT_EXT = bridge.property(0x8CA1, .{ .template = true });
+    pub const NEGATIVE_ONE_TO_ONE_EXT = bridge.property(0x935E, .{ .template = true });
+    pub const UPPER_LEFT_EXT = bridge.property(0x8CA2, .{ .template = true });
+    pub const ZERO_TO_ONE_EXT = bridge.property(0x935F, .{ .template = true });
     pub const member_6 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "clipControlEXT" });
 };

@@ -47,6 +47,10 @@ pub fn setSelectedIndex(self: *HTMLOptionsCollection, index: i32) !void {
     return self._select.setSelectedIndex(index);
 }
 
+pub fn setAtIndex(self: *HTMLOptionsCollection, index: u32, option: ?*Option, frame: *Frame) !void {
+    return self._select.setItem(index, option, frame);
+}
+
 const Option = @import("../element/html/Option.zig");
 
 const AddBeforeOption = union(enum) {
@@ -97,7 +101,7 @@ pub const JsApi = struct {
     pub const length = bridge.accessor(HTMLOptionsCollection.length, null, .{});
 
     // Indexed access
-    pub const @"[int]" = bridge.indexed(HTMLOptionsCollection.getAtIndex, null, .{ .null_as_undefined = true });
+    pub const @"[int]" = bridge.indexedWithSetterDeleter(HTMLOptionsCollection.getAtIndex, null, HTMLOptionsCollection.setAtIndex, null, .{ .null_as_undefined = true });
     pub const @"[str]" = bridge.namedIndexed(HTMLOptionsCollection.getByName, null, null, null, .{ .null_as_undefined = true });
 
     pub const selectedIndex = bridge.accessor(HTMLOptionsCollection.getSelectedIndex, HTMLOptionsCollection.setSelectedIndex, .{});

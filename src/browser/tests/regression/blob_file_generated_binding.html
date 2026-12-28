@@ -13,10 +13,14 @@ window.testing = {
   if (blob.size !== 3) throw new Error("generated Blob.size mismatch");
   if (blob.type !== "text/plain") throw new Error("generated Blob.type mismatch");
 
-  const file = new File(["abc"], "note.txt", { type: "text/plain", lastModified: 123456789 });
+  const mixedBlob = new Blob(["a", new Uint8Array([98, 99]), new Blob(["d"])]);
+  if (await mixedBlob.text() !== "abcd") throw new Error("Blob sequence parts mismatch");
+
+  const file = new File(["a", new Uint8Array([98, 99])], "note.txt", { type: "text/plain", lastModified: 123456789 });
   if (file.name !== "note.txt") throw new Error("generated File.name mismatch");
   if (file.lastModified !== 123456789) throw new Error("generated File.lastModified mismatch");
   if (file.webkitRelativePath !== "") throw new Error("generated File.webkitRelativePath mismatch");
+  if (await file.text() !== "abc") throw new Error("File sequence parts mismatch");
 
   const fileName = Object.getOwnPropertyDescriptor(File.prototype, "name").get;
   try {

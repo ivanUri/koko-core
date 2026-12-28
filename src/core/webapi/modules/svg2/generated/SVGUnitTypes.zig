@@ -71,7 +71,7 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const SVG_UNIT_TYPE_OBJECTBOUNDINGBOX = bridge.property(null, .{ .template = true });
-    pub const SVG_UNIT_TYPE_UNKNOWN = bridge.property(null, .{ .template = true });
-    pub const SVG_UNIT_TYPE_USERSPACEONUSE = bridge.property(null, .{ .template = true });
+    pub const SVG_UNIT_TYPE_OBJECTBOUNDINGBOX = bridge.property(2, .{ .template = true });
+    pub const SVG_UNIT_TYPE_UNKNOWN = bridge.property(0, .{ .template = true });
+    pub const SVG_UNIT_TYPE_USERSPACEONUSE = bridge.property(1, .{ .template = true });
 };

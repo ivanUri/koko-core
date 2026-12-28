@@ -22,8 +22,19 @@ function actualMember(actual, member) {
     }
     if (member.kind === "special-operation") {
       const index = { getter: 0, setter: 1, deleter: 2 }[member.special];
-      const target = candidate.binding?.targets?.[index];
-      return candidate.kind === "namedIndexed" && !!target && target !== "null";
+      const factory = candidate.binding?.factory;
+      const targets = candidate.binding?.targets ?? [];
+      const target = factory === "bridge.indexedWithSetterDeleter"
+        ? targets[{ 0: 0, 1: 2, 2: 3 }[index]]
+        : factory === "bridge.namedIndexed"
+          ? targets[index]
+          : candidate.kind === "namedIndexed"
+            ? targets[index]
+            : factory === "bridge.indexed"
+              ? index === 0 ? targets[0] : null
+              : null;
+      return ["indexed", "indexedWithSetterDeleter", "namedIndexed"].includes(candidate.kind) &&
+        !!target && target !== "null";
     }
     if(candidate.kind&&candidate.kind!==member.kind) return false;
     if(member.kind==="constructor") return candidate.kind==="constructor"||candidate.name==="constructor";

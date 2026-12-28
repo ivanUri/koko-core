@@ -71,7 +71,7 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const FRAGMENT_INTERPOLATION_OFFSET_BITS_OES = bridge.property(null, .{ .template = true });
-    pub const MAX_FRAGMENT_INTERPOLATION_OFFSET_OES = bridge.property(null, .{ .template = true });
-    pub const MIN_FRAGMENT_INTERPOLATION_OFFSET_OES = bridge.property(null, .{ .template = true });
+    pub const FRAGMENT_INTERPOLATION_OFFSET_BITS_OES = bridge.property(0x8E5D, .{ .template = true });
+    pub const MAX_FRAGMENT_INTERPOLATION_OFFSET_OES = bridge.property(0x8E5C, .{ .template = true });
+    pub const MIN_FRAGMENT_INTERPOLATION_OFFSET_OES = bridge.property(0x8E5B, .{ .template = true });
 };

@@ -78,10 +78,10 @@ pub const JsApi = struct {
     pub const member_4 = bridge.accessor(Stub.getNull, null, .{ .js_name = "slope" });
     pub const member_5 = bridge.accessor(Stub.getNull, null, .{ .js_name = "tableValues" });
     pub const member_6 = bridge.accessor(Stub.getNull, null, .{ .js_name = "type" });
-    pub const SVG_FECOMPONENTTRANSFER_TYPE_DISCRETE = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPONENTTRANSFER_TYPE_GAMMA = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPONENTTRANSFER_TYPE_IDENTITY = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPONENTTRANSFER_TYPE_LINEAR = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPONENTTRANSFER_TYPE_TABLE = bridge.property(null, .{ .template = true });
-    pub const SVG_FECOMPONENTTRANSFER_TYPE_UNKNOWN = bridge.property(null, .{ .template = true });
+    pub const SVG_FECOMPONENTTRANSFER_TYPE_DISCRETE = bridge.property(3, .{ .template = true });
+    pub const SVG_FECOMPONENTTRANSFER_TYPE_GAMMA = bridge.property(5, .{ .template = true });
+    pub const SVG_FECOMPONENTTRANSFER_TYPE_IDENTITY = bridge.property(1, .{ .template = true });
+    pub const SVG_FECOMPONENTTRANSFER_TYPE_LINEAR = bridge.property(4, .{ .template = true });
+    pub const SVG_FECOMPONENTTRANSFER_TYPE_TABLE = bridge.property(2, .{ .template = true });
+    pub const SVG_FECOMPONENTTRANSFER_TYPE_UNKNOWN = bridge.property(0, .{ .template = true });
 };

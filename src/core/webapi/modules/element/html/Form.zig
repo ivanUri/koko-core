@@ -121,6 +121,17 @@ pub fn getLength(self: *Form, frame: *Frame) !u32 {
     return elements.length(frame);
 }
 
+/// HTMLFormElement exposes the same indexed and named lookup surface as its
+/// HTMLFormControlsCollection. Keep the lookup owned by the live collection so
+/// both views observe the same form-owner rules.
+pub fn getAtIndex(self: *Form, index: u32, frame: *Frame) !?*Element {
+    return (try self.getElements(frame)).getAtIndex(index, frame);
+}
+
+pub fn namedItem(self: *Form, name: []const u8, frame: *Frame) !?collections.HTMLFormControlsCollection.NamedItemResult {
+    return (try self.getElements(frame)).namedItem(name, frame);
+}
+
 pub fn reset(self: *Form, frame: *Frame) !void {
     if (self._resetting) return;
     self._resetting = true;
@@ -257,6 +268,8 @@ pub const JsApi = struct {
     pub const acceptCharset = bridge.accessor(Form.getAcceptCharset, Form.setAcceptCharset, .{});
     pub const elements = bridge.accessor(Form.getElements, null, .{});
     pub const length = bridge.accessor(Form.getLength, null, .{});
+    pub const @"[int]" = bridge.indexed(Form.getAtIndex, null, .{ .null_as_undefined = true });
+    pub const @"[str]" = bridge.namedIndexed(Form.namedItem, null, null, null, .{ .null_as_undefined = true });
     pub const submit = bridge.function(Form.submit, .{});
     pub const reset = bridge.function(Form.reset, .{});
     pub const requestSubmit = bridge.function(Form.requestSubmit, .{ .dom_exception = true });
@@ -272,4 +285,8 @@ test "WebApi: HTML.Form" {
 
 test "WebApi: SPA form control contracts" {
     try testing.htmlRunner("regression/spa_form_controls.html", .{});
+}
+
+test "WebApi: HTML.Form indexed properties" {
+    try testing.htmlRunner("regression/html_form_indexed_properties.html", .{});
 }

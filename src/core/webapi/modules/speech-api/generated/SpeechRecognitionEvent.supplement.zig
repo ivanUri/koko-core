@@ -1,0 +1,17 @@
+// Koko generated Web API stub; status: STUB; do not hand-edit.
+
+// Structural member supplement; it is not a second runtime owner and is not registered globally.
+// Owner: src/core/webapi/modules/event/data/SpeechRecognitionEvent.zig
+const structural = @import("../../../types/Structural.zig");
+
+pub const interface_name = "SpeechRecognitionEvent";
+pub const definition_id = "webref/interface/SpeechRecognitionEvent";
+pub const owner = "src/core/webapi/modules/event/data/SpeechRecognitionEvent.zig";
+pub const missing_members = &.{
+};
+
+pub const unverified_members = &.{
+    structural.Member{ .id = "SpeechRecognitionEvent/attribute/resultIndex/7c2d36058804794885b2ea49", .name = "resultIndex", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"resultIndex\",\"static\":false,\"special\":[],\"type\":\"unsigned long\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "builtin/unsigned long", .kind = .builtin, .native_kind = .u32, .idl = "unsigned long", .name = "unsigned long", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/speech-api.json", .source_line = 0, .structural_status = .typed },
+    structural.Member{ .id = "SpeechRecognitionEvent/attribute/results/cefbc19d4d5c97567cf75a69", .name = "results", .kind = .attribute, .signature = "{\"kind\":\"attribute\",\"name\":\"results\",\"static\":false,\"special\":[],\"type\":\"SpeechRecognitionResultList\",\"returnType\":null,\"arguments\":[]}", .static = false, .readonly = true, .required = false, .variadic = false, .type = .{ .id = "webref/interface/SpeechRecognitionResultList", .kind = .interface, .native_kind = .reference, .idl = "SpeechRecognitionResultList", .name = "SpeechRecognitionResultList", .nullable = false }, .return_type = .{ .kind = .none }, .arguments = &.{}, .default_value = "", .source_file = "idlparsed/speech-api.json", .source_line = 0, .structural_status = .typed },
+    structural.Member{ .id = "SpeechRecognitionEvent/constructor/constructor/9c3d329ae3673f0e4db7bcf0", .name = "constructor", .kind = .constructor, .signature = "{\"kind\":\"constructor\",\"name\":\"constructor\",\"static\":false,\"special\":[],\"type\":null,\"returnType\":null,\"arguments\":[{\"type\":\"DOMString\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]},{\"type\":\"SpeechRecognitionEventInit\",\"optional\":false,\"variadic\":false,\"default\":null,\"extendedAttributes\":[]}]}", .static = false, .readonly = false, .required = false, .variadic = false, .type = .{ .kind = .none }, .return_type = .{ .kind = .none }, .arguments = &.{ .{ .name = "type", .type = .{ .id = "builtin/DOMString", .kind = .builtin, .native_kind = .string, .idl = "DOMString", .name = "DOMString", .nullable = false }, .optional = false, .variadic = false, .default_value = "", .extended_attributes_json = "[]" }, .{ .name = "eventInitDict", .type = .{ .id = "webref/dictionary/SpeechRecognitionEventInit", .kind = .dictionary, .native_kind = .dictionary, .idl = "SpeechRecognitionEventInit", .name = "SpeechRecognitionEventInit", .nullable = false }, .optional = false, .variadic = false, .default_value = "", .extended_attributes_json = "[]" } }, .default_value = "", .source_file = "idlparsed/speech-api.json", .source_line = 0, .structural_status = .typed },
+};

@@ -71,9 +71,9 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const MAX_DUAL_SOURCE_DRAW_BUFFERS_WEBGL = bridge.property(null, .{ .template = true });
-    pub const ONE_MINUS_SRC1_ALPHA_WEBGL = bridge.property(null, .{ .template = true });
-    pub const ONE_MINUS_SRC1_COLOR_WEBGL = bridge.property(null, .{ .template = true });
-    pub const SRC1_ALPHA_WEBGL = bridge.property(null, .{ .template = true });
-    pub const SRC1_COLOR_WEBGL = bridge.property(null, .{ .template = true });
+    pub const MAX_DUAL_SOURCE_DRAW_BUFFERS_WEBGL = bridge.property(0x88FC, .{ .template = true });
+    pub const ONE_MINUS_SRC1_ALPHA_WEBGL = bridge.property(0x88FB, .{ .template = true });
+    pub const ONE_MINUS_SRC1_COLOR_WEBGL = bridge.property(0x88FA, .{ .template = true });
+    pub const SRC1_ALPHA_WEBGL = bridge.property(0x8589, .{ .template = true });
+    pub const SRC1_COLOR_WEBGL = bridge.property(0x88F9, .{ .template = true });
 };

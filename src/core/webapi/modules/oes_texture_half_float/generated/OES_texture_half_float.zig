@@ -71,5 +71,5 @@ pub const JsApi = struct {
         pub const enumerable = false;
     };
     pub const constructor = bridge.constructor(Stub.init, .{ .length = 0 });
-    pub const HALF_FLOAT_OES = bridge.property(null, .{ .template = true });
+    pub const HALF_FLOAT_OES = bridge.property(0x8D61, .{ .template = true });
 };

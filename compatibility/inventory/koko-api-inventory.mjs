@@ -608,6 +608,31 @@ function buildInterfaceRecord(declaration, parsed, exposure) {
     if (record.kind === "constructor") constructors.push(record);
     else members.push(record);
   }
+  // Snapshot.generateConstructor installs the shared illegal-constructor
+  // callback for every registered JsApi that does not declare a native
+  // constructor. Record that runtime surface explicitly so WebIDL
+  // reconciliation does not report every such interface as missing a
+  // constructor merely because the callback is centralized in Snapshot.zig.
+  if (constructors.length === 0) {
+    constructors.push({
+      id: `koko:constructor:${declaration.source.file}:${qualifiedName}`,
+      name: "constructor",
+      declaredName: "constructor",
+      kind: "constructor",
+      source: { file: "src/core/js/Snapshot.zig", start: { line: 639, column: 1 }, end: { line: 666, column: 1 } },
+      binding: { factory: "snapshot.illegalConstructor", arity: { value: 0, source: "shared-runtime" } },
+      webidlSignature: JSON.stringify({
+        kind: "constructor",
+        name: "constructor",
+        static: false,
+        special: [],
+        type: null,
+        returnType: null,
+        arguments: [],
+      }),
+      signals: {},
+    });
+  }
   const contextExposure = exposure.map((context) => ({
     PageJsApis: "Window",
     WorkerJsApis: "DedicatedWorker",

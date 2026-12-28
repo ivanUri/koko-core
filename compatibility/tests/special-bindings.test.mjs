@@ -28,6 +28,13 @@ test("composite native binding evidence is partial, not verified or missing",()=
   assert.equal(report.apis.find(a=>a.name==="X.toString").status,"IMPLEMENTED_UNVERIFIED");
   assert.equal(report.metrics.api.behaviorVerified,0);
 });
+test("indexed bridge bindings satisfy WebIDL special getter and setter identities",()=>{
+  const expected={source:"fixture",...resolveDefinitions({definitions:parseWebIDL("interface X { getter DOMString (unsigned long index); setter undefined (unsigned long index, DOMString value); };"),includes:[],source:"fixture",context:"Window"})};
+  const actual={interfaces:[{name:"X",members:[{name:"[int]",kind:"indexedWithSetterDeleter",binding:{factory:"bridge.indexedWithSetterDeleter",targets:["X.get", "null", "X.set", "null"]}}]}]};
+  const report=validateReport(buildReport({expected,actual}));
+  assert.equal(report.apis.find(a=>a.name==="X.getter").presence,true);
+  assert.equal(report.apis.find(a=>a.name==="X.setter").presence,true);
+});
 test("task grouping does not split one interface across categories",()=>{
   const tasks=generateTasks({apis:[{id:"a",name:"X.a",interface:"X",category:"DOM",status:"MISSING"},{id:"b",name:"X.b",interface:"X",category:"OTHER",status:"STUB"}]});
   assert.equal(tasks.length,1);

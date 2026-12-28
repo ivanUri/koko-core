@@ -75,11 +75,11 @@ pub const JsApi = struct {
     pub const member_1 = bridge.accessor(Stub.getZero, Stub.setNull, .{ .js_name = "value" });
     pub const member_2 = bridge.accessor(Stub.getEmptyString, Stub.setNull, .{ .js_name = "valueAsString" });
     pub const member_3 = bridge.accessor(Stub.getZero, Stub.setNull, .{ .js_name = "valueInSpecifiedUnits" });
-    pub const SVG_ANGLETYPE_DEG = bridge.property(null, .{ .template = true });
-    pub const SVG_ANGLETYPE_GRAD = bridge.property(null, .{ .template = true });
-    pub const SVG_ANGLETYPE_RAD = bridge.property(null, .{ .template = true });
-    pub const SVG_ANGLETYPE_UNKNOWN = bridge.property(null, .{ .template = true });
-    pub const SVG_ANGLETYPE_UNSPECIFIED = bridge.property(null, .{ .template = true });
+    pub const SVG_ANGLETYPE_DEG = bridge.property(2, .{ .template = true });
+    pub const SVG_ANGLETYPE_GRAD = bridge.property(4, .{ .template = true });
+    pub const SVG_ANGLETYPE_RAD = bridge.property(3, .{ .template = true });
+    pub const SVG_ANGLETYPE_UNKNOWN = bridge.property(0, .{ .template = true });
+    pub const SVG_ANGLETYPE_UNSPECIFIED = bridge.property(1, .{ .template = true });
     pub const member_9 = bridge.function(Stub.noop, .{ .length = 1, .js_name = "convertToSpecifiedUnits" });
     pub const member_10 = bridge.function(Stub.noop, .{ .length = 2, .js_name = "newValueSpecifiedUnits" });
 };

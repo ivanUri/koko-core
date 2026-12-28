@@ -70,9 +70,9 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
         pub const enumerable = false;
     };
-    pub const ALL = bridge.property(null, .{ .template = true });
-    pub const ALPHA = bridge.property(null, .{ .template = true });
-    pub const BLUE = bridge.property(null, .{ .template = true });
-    pub const GREEN = bridge.property(null, .{ .template = true });
-    pub const RED = bridge.property(null, .{ .template = true });
+    pub const ALL = bridge.property(0xF, .{ .template = true });
+    pub const ALPHA = bridge.property(0x8, .{ .template = true });
+    pub const BLUE = bridge.property(0x4, .{ .template = true });
+    pub const GREEN = bridge.property(0x2, .{ .template = true });
+    pub const RED = bridge.property(0x1, .{ .template = true });
 };

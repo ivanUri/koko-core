@@ -88,8 +88,8 @@ pub const JsApi = struct {
     pub const member_14 = bridge.accessor(Stub.getNull, null, .{ .js_name = "width" });
     pub const member_15 = bridge.accessor(Stub.getNull, null, .{ .js_name = "x" });
     pub const member_16 = bridge.accessor(Stub.getNull, null, .{ .js_name = "y" });
-    pub const SVG_EDGEMODE_DUPLICATE = bridge.property(null, .{ .template = true });
-    pub const SVG_EDGEMODE_NONE = bridge.property(null, .{ .template = true });
-    pub const SVG_EDGEMODE_UNKNOWN = bridge.property(null, .{ .template = true });
-    pub const SVG_EDGEMODE_WRAP = bridge.property(null, .{ .template = true });
+    pub const SVG_EDGEMODE_DUPLICATE = bridge.property(1, .{ .template = true });
+    pub const SVG_EDGEMODE_NONE = bridge.property(3, .{ .template = true });
+    pub const SVG_EDGEMODE_UNKNOWN = bridge.property(0, .{ .template = true });
+    pub const SVG_EDGEMODE_WRAP = bridge.property(2, .{ .template = true });
 };

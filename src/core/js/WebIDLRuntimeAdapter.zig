@@ -362,6 +362,17 @@ fn dictionaryValue(userdata: *anyopaque, value: binding.Value, parameter: *const
         return error.TypeError;
     const context = self.runtime.context;
     const fields = self.runtime.allocator.alloc(binding.DictionaryField, parameter.type_descriptor.fields.len) catch |err| return failure(err);
+    for (fields) |*field| {
+        field.* = .{
+            .name = "",
+            .value = .{ .kind = .null, .value = .null },
+            .present = false,
+        };
+    }
+    errdefer {
+        for (fields) |*field| binding.releaseNativeValue(userdata, &field.value);
+        self.runtime.allocator.free(fields);
+    }
     for (fields, parameter.type_descriptor.fields) |*out, descriptor| {
         out.* = .{ .name = descriptor.name, .value = .{ .kind = descriptor.type_descriptor.kind, .value = .null }, .present = false };
         // One Get per member and no HasProperty; undefined means absent.
@@ -391,7 +402,7 @@ fn dictionaryValue(userdata: *anyopaque, value: binding.Value, parameter: *const
             return error.TypeError;
         }
     }
-    return .{ .kind = .dictionary, .value = .{ .dictionary = .{ .fields = fields, .allocator = null } } };
+    return .{ .kind = .dictionary, .value = .{ .dictionary = .{ .fields = fields, .allocator = self.runtime.allocator } } };
 }
 
 /// Upper bound on one converted iterable, so an endless iterator fails
@@ -480,6 +491,7 @@ fn sequenceFromMethod(userdata: *anyopaque, value: *const v8.Value, method: *con
     if (!v8.v8__Value__IsFunction(next)) return error.TypeError;
 
     var elements: std.ArrayList(binding.NativeValue) = .empty;
+    errdefer elements.deinit(self.runtime.allocator);
     while (true) {
         const step = try callNoArgs(self.runtime.context, next, iterator);
         if (!v8.v8__Value__IsObject(step)) return error.TypeError;
@@ -489,7 +501,10 @@ fn sequenceFromMethod(userdata: *anyopaque, value: *const v8.Value, method: *con
         const converted = try convertNested(userdata, item, descriptor.arguments[0]);
         elements.append(self.runtime.allocator, converted) catch |err| return failure(err);
     }
-    const sequence = binding.SequenceValue{ .elements = elements.items };
+    const sequence = binding.SequenceValue{
+        .elements = elements.items,
+        .allocator = self.runtime.allocator,
+    };
     completed = true;
     return .{ .kind = kind, .value = switch (kind) {
         .frozen_array => .{ .frozen_array = sequence },
@@ -514,13 +529,22 @@ fn recordValue(userdata: *anyopaque, value: *const v8.Value, descriptor: *const 
     const names = v8.v8__Object__GetOwnPropertyNames(@ptrCast(value), context) orelse return error.JsException;
     const len = v8.v8__Array__Length(names);
     const entries = self.runtime.allocator.alloc(binding.RecordEntry, len) catch |err| return failure(err);
+    const empty: binding.NativeValue = .{ .kind = .null, .value = .null };
+    for (entries) |*entry| entry.* = .{ .key = empty, .value = empty };
+    errdefer {
+        for (entries) |*entry| {
+            binding.releaseNativeValue(userdata, &entry.key);
+            binding.releaseNativeValue(userdata, &entry.value);
+        }
+        self.runtime.allocator.free(entries);
+    }
     for (entries, 0..) |*entry, index| {
         const name = v8.v8__Object__GetIndex(@ptrCast(names), context, @intCast(index)) orelse return error.JsException;
         const key: *const v8.Value = @ptrCast(try strictString(self, name));
         entry.key = try convertNested(userdata, key, descriptor.arguments[0]);
         entry.value = try convertNested(userdata, try getProperty(self, value, key), descriptor.arguments[1]);
     }
-    return .{ .kind = .record, .value = .{ .record = .{ .entries = entries } } };
+    return .{ .kind = .record, .value = .{ .record = .{ .entries = entries, .allocator = self.runtime.allocator } } };
 }
 
 fn enumerationValue(self: *const Adapter, value: *const v8.Value, descriptor: *const binding.TypeDescriptor) binding.Error!binding.NativeValue {
