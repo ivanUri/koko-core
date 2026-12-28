@@ -1,0 +1,702 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-30Qm3Y/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+99ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-30Qm3Y/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+158ms]
+      url = https://www.thegioididong.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+500ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+500ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+593ms]
+      bytes = 933545
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+601ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1576
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+602ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+602ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 398
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+602ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+626ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 43
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 246
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1406
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1310
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1309
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1301
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 152
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1411
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1423
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1401
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1403
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1410
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1398
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1408
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1407
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+627ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1409
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+627ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 122
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1405
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1403
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1404
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1413
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1403
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1405
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1407
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1402
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 808
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1444
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 257
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 858
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 33
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1666
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2443
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 35
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7476
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 138
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1488
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 58024
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 714
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3147
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+628ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+628ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1590
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+629ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+629ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3376
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+629ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+629ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+629ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+629ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5505
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+629ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+629ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1105
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+629ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+629ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 96988
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+630ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+630ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 131
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+630ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+630ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 91921
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+630ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+630ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 35930
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+630ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+630ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 128
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+630ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+630ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 199734
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+631ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+631ms]
+      src = https://www.thegioididong.com/
+      kind = javascript
+      cacheable = false
+      bytes = 10850
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+631ms]
+      src = https://www.thegioididong.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1272ms]
+      kind = task
+      label = css.motion
+      ms = 630
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2112ms]
+      elapsed_ms = 2002
+      depth = 2
+      api_calls_since_last = 70
+      api_calls_total = 70
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2112ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1515
+      api_calls = 70
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2112ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 834
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 1
+      calls = 56
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 2
+      calls = 8
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2112ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2465ms]
+      kind = task
+      label = css.motion
+      ms = 1187
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2465ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1868
+      api_calls = 70
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+2628ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+2628ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+2628ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+2628ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+2809ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+2810ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+2853ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+2853ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+2853ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 1
+      calls = 56
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 2
+      calls = 8
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+2853ms]
+      elapsed_ms = 2743
+      api_calls = 70
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+2853ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+2861ms]

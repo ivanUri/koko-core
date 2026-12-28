@@ -1,0 +1,194 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-LTnGpw/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+98ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-LTnGpw/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+183ms]
+      url = https://bsky.app/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1534ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1534ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1536ms]
+      bytes = 32499
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1536ms]
+      src = https://bsky.app/
+      kind = javascript
+      cacheable = false
+      bytes = 142
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1537ms]
+      src = https://bsky.app/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1764ms]
+      src = https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js
+      kind = javascript
+      cacheable = true
+      bytes = 4651
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1764ms]
+      src = https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1764ms]
+      src = https://web-cdn.bsky.app/static/_expo/static/js/web/__common-f937e6a9076875e5ed4eb7910601730f.js
+      kind = javascript
+      cacheable = true
+      bytes = 23846
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1765ms]
+      src = https://web-cdn.bsky.app/static/_expo/static/js/web/__common-f937e6a9076875e5ed4eb7910601730f.js
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2113ms]
+      elapsed_ms = 2002
+      depth = 0
+      api_calls_since_last = 2
+      api_calls_total = 2
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2113ms]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2113ms]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2147ms]
+      src = https://web-cdn.bsky.app/static/_expo/static/js/web/index-8986b9ea88e6a10d7f7b62eb418e7908.js
+      kind = javascript
+      cacheable = true
+      bytes = 10219391
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2370ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 15
+      heap_total_mb = 17
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://web-cdn.bsky.app/static/_expo/static/js/web/index-8986b9ea88e6a10d7f7b62eb418e7908.js>
+        <anonymous>:282
+        f:4
+        a:4
+        i:4
+        <anonymous>:281
+        f:4
+        a:4
+        i:4
+        <anonymous>:280
+        f:4
+        a:4
+        i:4
+        <anonymous>:5030
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2566ms]
+      kind = script
+      label = https://web-cdn.bsky.app/static/_expo/static/js/web/index-8986b9ea88e6a10d7f7b62eb418e7908.js
+      ms = 419
+      api_calls = 1697
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2566ms]
+      src = https://web-cdn.bsky.app/static/_expo/static/js/web/index-8986b9ea88e6a10d7f7b62eb418e7908.js
+      ms = 419
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2566ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 419
+      api_calls = 1697
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+2592ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+2592ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+2592ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+2592ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+2594ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+2594ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+2595ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+2595ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+2596ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 1
+      calls = 487
+      api = core.webapi.modules.css.CSSStyleSheet fn (*core.webapi.modules.css.CSSStyleSheet, []const u8, ?u32, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleSheet.insertRule)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 2
+      calls = 321
+      api = core.webapi.modules.css.CSSRuleList fn (*const core.webapi.modules.css.CSSRuleList) u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 3
+      calls = 321
+      api = core.webapi.modules.css.CSSStyleSheet fn (*core.webapi.modules.css.CSSStyleSheet, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleSheet.getCssRules)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSRuleList
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 4
+      calls = 172
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.js.String.OneByte, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.atob)).@"fn".return_type.?).error_union.error_set!core.js.String.OneByte
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 5
+      calls = 166
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 6
+      calls = 125
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 7
+      calls = 80
+      api = core.webapi.modules.element.html.Style fn (*core.webapi.modules.element.html.Style, *core.browser.Frame) anyerror!?*core.webapi.modules.css.CSSStyleSheet
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      rank = 8
+      calls = 31
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+2596ms]
+      elapsed_ms = 2485
+      api_calls = 1944
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+2596ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+2606ms]

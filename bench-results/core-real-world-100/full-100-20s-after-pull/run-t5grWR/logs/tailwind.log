@@ -1,0 +1,1821 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IccUG1/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IccUG1/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+131ms]
+      url = https://tailwindcss.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+314ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+314ms]
+      bytes = 3988
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+358ms]
+      bytes = 878001
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+362ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1497
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+363ms]
+      src = https://tailwindcss.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+381ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 43
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2308
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2767
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1032
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1584
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 33
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2050
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1957
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4087
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2456
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2458
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 694
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4315
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1729
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4526
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4557
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4116
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 379
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5293
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 977
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3051
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1898
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 966
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3138
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1557
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+382ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+382ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2805
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 625
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5026
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 655
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3735
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 641
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1396
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2262
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2073
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1581
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3389
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 627
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2129
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1206
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3609
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3233
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 656
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3475
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 631
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3808
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 873
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2959
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 631
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1997
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 637
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2515
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 651
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3027
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 629
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+383ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+383ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1442
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 621
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7468
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2051
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2117
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1101
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 35
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4841
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 648
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2415
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 684
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2707
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3534
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 691
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4762
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 639
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2782
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 631
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3326
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 624
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3556
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2157
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+384ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+384ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2572
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1019
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2596
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4287
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4302
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4243
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3760
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4378
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 503
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4518
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1212
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2695
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 940
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3888
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3843
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4142
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 36
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7830
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4520
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+385ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3755
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3600
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1670
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5129
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2436
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1552
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4440
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4122
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4549
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4602
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 324
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4434
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4184
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4210
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1917
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4477
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3397
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1414
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4693
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1724
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4413
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4406
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3985
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4515
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 474
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3363
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2862
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3719
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4189
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4496
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2447
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3132
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4971
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2546
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4480
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1073
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4306
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4334
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4330
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4334
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4330
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4328
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4330
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4334
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4328
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4336
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4321
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2290
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4402
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4392
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4444
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4439
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4450
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4438
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4439
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4452
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4436
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3514
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 177
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 231
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2031
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 450
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5586
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2163
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2209
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2456
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2254
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://tailwindcss.com/
+      kind = javascript
+      cacheable = false
+      bytes = 437
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://tailwindcss.com/
+      ms = 0
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+515ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+515ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+515ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+515ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+635ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+636ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+674ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+674ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+674ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 1
+      calls = 174
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 2
+      calls = 2
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.element.html.Meta fn (*core.webapi.modules.element.html.Meta, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Meta.setMedia)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.element.html.Meta fn (*core.webapi.modules.element.html.Meta, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Meta.setContent)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.element.html.Meta fn (*core.webapi.modules.element.html.Meta, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Meta.setName)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+674ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+674ms]
+      elapsed_ms = 578
+      api_calls = 199
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+674ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+676ms]

@@ -1,0 +1,631 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Z0HcpQ/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+98ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Z0HcpQ/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+158ms]
+      url = https://www.bestbuy.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+789ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+789ms]
+      bytes = 7047
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+790ms]
+      bytes = 7047
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+790ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 33
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+790ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+887ms]
+      src = https://www.bestbuy.com/~assets/bby/_intl/landing_page/js/zepto.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 26386
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+890ms]
+      src = https://www.bestbuy.com/~assets/bby/_intl/landing_page/js/zepto.min.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+922ms]
+      src = https://www.bestbuy.com/~assets/bby/_intl/landing_page/js/app.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 1649
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+922ms]
+      src = https://www.bestbuy.com/~assets/bby/_intl/landing_page/js/app.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+922ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 166
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+922ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+985ms]
+      src = https://www.bestbuy.com/~assets/bby/_com/cacheable-gvp-66138ea0147dd17ecdc9dc0ac1b86344.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 513663
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1045ms]
+      src = https://www.bestbuy.com/~assets/bby/_com/cacheable-gvp-66138ea0147dd17ecdc9dc0ac1b86344.min.js
+      ms = 60
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1076ms]
+      src = https://www.bestbuy.com/~assets/bby/_com/legacy-66138ea0147dd17ecdc9dc0ac1b86344.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 20000
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1078ms]
+      src = https://www.bestbuy.com/~assets/bby/_com/legacy-66138ea0147dd17ecdc9dc0ac1b86344.min.js
+      ms = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2110ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 132
+      api_calls_total = 132
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2110ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1320
+      api_calls = 132
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2110ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1320
+      api_calls = 132
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 1
+      calls = 75
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 2
+      calls = 8
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.dom.MutationObserver fn (*core.webapi.modules.dom.MutationObserver, *core.webapi.modules.dom.Node, ?core.js.WebIDLDictionary.Argument(core.webapi.modules.dom.MutationObserver.InitFields,&.{&.{ ... }[0..(...)]}[0..1]), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.MutationObserver.observeWebIDL)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 6
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createTextNode)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.event.MessagePort fn (*core.webapi.modules.event.MessagePort, ?core.js.Function.G(.global)) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.MessagePort.setOnMessage)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2472ms]
+      src = https://www.bestbuy.com/tq8u/Vzex/DMe1M/W51/Gg/XEa5zNahYiaYkG/EEchPA/PgoHAD/0YdTs
+      kind = javascript
+      cacheable = true
+      bytes = 680921
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2513ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 8
+      heap_total_mb = 10
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.bestbuy.com/tq8u/Vzex/DMe1M/W51/Gg/XEa5zNahYiaYkG/EEchPA/PgoHAD/0YdTs>
+        TN:1
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2555ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2556ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2577ms]
+      kind = script
+      label = https://www.bestbuy.com/tq8u/Vzex/DMe1M/W51/Gg/XEa5zNahYiaYkG/EEchPA/PgoHAD/0YdTs
+      ms = 105
+      api_calls = 890
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2577ms]
+      src = https://www.bestbuy.com/tq8u/Vzex/DMe1M/W51/Gg/XEa5zNahYiaYkG/EEchPA/PgoHAD/0YdTs
+      ms = 104
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2578ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1788
+      api_calls = 1022
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2578ms]
+      src = https://www.bestbuy.com/akam/13/5cc2c8b5
+      kind = javascript
+      cacheable = true
+      bytes = 26694
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2697ms]
+      kind = layout
+      label = build
+      ms = 117
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2704ms]
+      ms = 124
+      style_ms = 0
+      build_ms = 117
+      compute_ms = 7
+      snapshot_ms = 0
+      nodes = 211
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2756ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2756ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2757ms]
+      src = https://www.bestbuy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2758ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2758ms]
+      kind = script
+      label = https://www.bestbuy.com/akam/13/5cc2c8b5
+      ms = 180
+      api_calls = 372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2758ms]
+      src = https://www.bestbuy.com/akam/13/5cc2c8b5
+      ms = 180
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2758ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 180
+      api_calls = 372
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2759ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1969
+      api_calls = 1397
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2810ms]
+      src = https://www.bestbuy.com/tq8u/Vzex/DMe1M/W51/Gg/kQa5zNah/TnwlPA/ZQI3US/gkZCEAAg?v=73214122-1c19-4231-6867-23d892627645
+      kind = javascript
+      cacheable = true
+      bytes = 489342
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2902ms]
+      src = https://www.bestbuy.com/tq8u/Vzex/DMe1M/W51/Gg/kQa5zNah/TnwlPA/ZQI3US/gkZCEAAg?v=73214122-1c19-4231-6867-23d892627645
+      ms = 91
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2902ms]
+      src = https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js
+      kind = javascript
+      cacheable = true
+      bytes = 349206
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2955ms]
+      url = https://www.bestbuy.com/~assets/bby/_com/analytics-dotcom/sandbox-index-21.42.20.html?parentOrigin=https%3A%2F%2Fwww.bestbuy.com&env=prod
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 24
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+2960ms]
+      0 = 
+  arg(1): TypeError: Cannot set properties of undefined (setting 'oo_onSingleClick')
+ stack: 
+        <https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js>
+        <anonymous>:4
+        l:4
+        <anonymous>:4
+        <anonymous>:4
+        o:4
+        c:4
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+2960ms]
+      text = arg(1): 
+  name: TypeError (string)
+  message: Cannot set properties of undefined (setting 'oo_onSingleClick') (string)
+  stack:
+    TypeError: Cannot set properties of undefined (setting 'oo_onSingleClick')
+        at https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:292323
+        at https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:294504
+        at Array.forEach (<anonymous>)
+        at t.value (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:294452)
+        at t.<anonymous> (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:288225)
+        at l (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:216405)
+        at Generator._invoke (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:216158)
+        at Generator.next (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:216764)
+        at o (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:22129)
+        at c (https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js:4:22328)
+
+  json: {}
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2964ms]
+      src = https://assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js
+      ms = 62
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+2965ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+2965ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+2965ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+2965ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+2968ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+2968ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+2969ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+2969ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+2970ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 1
+      calls = 624
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 2
+      calls = 209
+      api = core.webapi.modules.speech.SpeechSynthesis.SpeechSynthesisVoice fn (*const core.webapi.modules.speech.SpeechSynthesis.SpeechSynthesisVoice) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 3
+      calls = 209
+      api = core.webapi.modules.speech.SpeechSynthesis.SpeechSynthesisVoice fn (*const core.webapi.modules.speech.SpeechSynthesis.SpeechSynthesisVoice) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 4
+      calls = 164
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 5
+      calls = 160
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 6
+      calls = 95
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 7
+      calls = 48
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      rank = 8
+      calls = 46
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2970ms]
+      flushes = 1
+      cache_hits = 3
+      ms = 124
+      max_ms = 124
+      style_ms = 0
+      build_ms = 117
+      compute_ms = 7
+      snapshot_ms = 0
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+2970ms]
+      elapsed_ms = 2861
+      api_calls = 2543
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+2970ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+2979ms]

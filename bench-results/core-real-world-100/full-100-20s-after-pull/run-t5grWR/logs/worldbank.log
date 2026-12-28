@@ -1,0 +1,292 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-tVO3YS/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-tVO3YS/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+132ms]
+      url = https://data.worldbank.org/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+262ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+262ms]
+      bytes = 4272
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+267ms]
+      bytes = 212478
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+267ms]
+      src = https://data.worldbank.org/
+      kind = javascript
+      cacheable = false
+      bytes = 924
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+267ms]
+      src = https://data.worldbank.org/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+272ms]
+      src = https://data.worldbank.org/
+      kind = javascript
+      cacheable = false
+      bytes = 179027
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+274ms]
+      src = https://data.worldbank.org/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+358ms]
+      src = https://data.worldbank.org/config/WebStatsUtil.js
+      kind = javascript
+      cacheable = true
+      bytes = 1435
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+358ms]
+      src = https://data.worldbank.org/config/WebStatsUtil.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+656ms]
+      src = https://widget.uservoice.com/XzQsWhTqmnE8dYDOJ0HjJQ.js
+      kind = javascript
+      cacheable = true
+      bytes = 73017
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+667ms]
+      src = https://widget.uservoice.com/XzQsWhTqmnE8dYDOJ0HjJQ.js
+      ms = 10
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+707ms]
+      src = https://data.worldbank.org/dist/vendor-653625146b1509f8413a.js
+      kind = javascript
+      cacheable = true
+      bytes = 589613
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+760ms]
+      src = https://data.worldbank.org/dist/vendor-653625146b1509f8413a.js
+      ms = 53
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+804ms]
+      src = https://data.worldbank.org/dist/main-653625146b1509f8413a.js
+      kind = javascript
+      cacheable = true
+      bytes = 1715480
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+914ms]
+      kind = script
+      label = https://data.worldbank.org/dist/main-653625146b1509f8413a.js
+      ms = 110
+      api_calls = 248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+914ms]
+      src = https://data.worldbank.org/dist/main-653625146b1509f8413a.js
+      ms = 109
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+916ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 649
+      api_calls = 4962
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+971ms]
+      src = https://assets.adobedtm.com/223f6e2cf7c9/3eb6c9b72a93/launch-7bc0cdc67098.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 432966
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1137ms]
+      kind = layout
+      label = build
+      ms = 133
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1137ms]
+      ms = 133
+      style_ms = 0
+      build_ms = 133
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 116
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1238ms]
+      kind = layout
+      label = build
+      ms = 101
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1238ms]
+      ms = 101
+      style_ms = 0
+      build_ms = 101
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 116
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1239ms]
+      kind = script
+      label = https://assets.adobedtm.com/223f6e2cf7c9/3eb6c9b72a93/launch-7bc0cdc67098.min.js
+      ms = 268
+      api_calls = 381
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1239ms]
+      src = https://assets.adobedtm.com/223f6e2cf7c9/3eb6c9b72a93/launch-7bc0cdc67098.min.js
+      ms = 268
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1248ms]
+      src = https://data.worldbank.org/
+      kind = javascript
+      cacheable = false
+      bytes = 372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1248ms]
+      src = https://data.worldbank.org/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1249ms]
+      src = https://data.worldbank.org/
+      kind = javascript
+      cacheable = false
+      bytes = 1749
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1249ms]
+      src = https://data.worldbank.org/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1250ms]
+      src = https://data.worldbank.org/
+      kind = javascript
+      cacheable = false
+      bytes = 3246
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1250ms]
+      src = https://data.worldbank.org/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1251ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 280
+      api_calls = 5418
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1589ms]
+      kind = task
+      label = css.motion
+      ms = 337
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1589ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1322
+      api_calls = 10382
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+1610ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+1610ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+1610ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+1610ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+1632ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+1632ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+1638ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+1638ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+1638ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 1
+      calls = 4279
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 2
+      calls = 4265
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 3
+      calls = 858
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 4
+      calls = 184
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 5
+      calls = 103
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 6
+      calls = 66
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 7
+      calls = 52
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      rank = 8
+      calls = 44
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+1638ms]
+      flushes = 2
+      cache_hits = 0
+      ms = 234
+      max_ms = 133
+      style_ms = 0
+      build_ms = 234
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 2
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+1638ms]
+      elapsed_ms = 1542
+      api_calls = 10384
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+1638ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+1643ms]

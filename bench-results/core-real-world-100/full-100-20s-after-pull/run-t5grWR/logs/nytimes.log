@@ -1,0 +1,2136 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-0na1OZ/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-0na1OZ/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://www.nytimes.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+625ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+626ms]
+      bytes = 4672
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+737ms]
+      bytes = 1573225
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+738ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 394
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+738ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+738ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3818
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+739ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+739ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7421
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+740ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+740ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 345
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+740ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+742ms]
+      src = https://www.nytimes.com/
+      kind = importmap
+      cacheable = false
+      bytes = 968
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+742ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+742ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11322
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+743ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+743ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 54177
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+753ms]
+      src = https://www.nytimes.com/
+      ms = 10
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+753ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3418
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+754ms]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+755ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+755ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+755ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 38300
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+759ms]
+      0 = 
+  arg(1): limitedAds is not set, defaulting to false (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+760ms]
+      src = https://www.nytimes.com/
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+760ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1119
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+760ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+760ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 832
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+760ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+784ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1693
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+785ms]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+800ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 944341
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+808ms]
+      src = https://www.nytimes.com/
+      ms = 7
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+808ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2689
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+808ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+808ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 144
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+808ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2097ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 632
+      api_calls_total = 632
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2097ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1360
+      api_calls = 632
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2097ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1271
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 1
+      calls = 400
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 2
+      calls = 27
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 3
+      calls = 17
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 4
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 5
+      calls = 10
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 6
+      calls = 9
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 7
+      calls = 9
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      rank = 8
+      calls = 8
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3313ms]
+      kind = task
+      label = css.motion
+      ms = 2487
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3315ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2578
+      api_calls = 632
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4098ms]
+      elapsed_ms = 4002
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 632
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5172ms]
+      src = https://launchpad-wrapper.privacymanager.io/9fab0bf6-df63-42ca-acc5-caf4de668f40/launchpad-liveramp.js
+      kind = javascript
+      cacheable = true
+      bytes = 2319
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+5172ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://launchpad-wrapper.privacymanager.io/9fab0bf6-df63-42ca-acc5-caf4de668f40/launchpad-liveramp.js>
+        <anonymous>:1
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+5216ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 135
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5217ms]
+      src = https://launchpad-wrapper.privacymanager.io/9fab0bf6-df63-42ca-acc5-caf4de668f40/launchpad-liveramp.js
+      ms = 44
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5376ms]
+      ms = 94
+      style_ms = 0
+      build_ms = 94
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 200
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5377ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 160
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6099ms]
+      elapsed_ms = 6003
+      depth = 0
+      api_calls_since_last = 22
+      api_calls_total = 654
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 1
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 2
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.element.html.IFrame fn (*core.webapi.modules.element.html.IFrame, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.IFrame.setName)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setCssText)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, bool, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setDefer)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnLoad)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      flushes = 1
+      cache_hits = 0
+      ms = 94
+      max_ms = 94
+      style_ms = 0
+      build_ms = 94
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 1
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6420ms]
+      api = core.webapi.modules.net.XMLHttpRequest fn (*const core.webapi.modules.net.XMLHttpRequest) u32
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nytimes.com/>
+        d.onreadystatechange:1
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+6425ms]
+      source = xhr
+      url = https://als-svc.nytimes.com/als?uri=https%3A%2F%2Fwww.nytimes.com%2Fpages%2Findex.html&typ=hp&prop=nyt&plat=web
+      status = 200
+      len = 2599
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6669ms]
+      src = https://www.nytimes.com/vi-assets/static-assets/main-D-ZvRutB.js
+      kind = module
+      cacheable = true
+      bytes = 56871
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+7099ms]
+      0 = 
+  arg(1): <!--
+         0000000                         000        0000000
+       111111111      11111111100          000      111111111
+       00000        111111111111111111      00000      000000
+       000        1111111111111111111111111100000         000
+       000        1111       1111111111111111100          000
+       000         11       0     1111111100              000
+       000          1      00             1               000
+       000               00      00       1               000
+       000             000    00000       1               000
+    00000            0000  00000000       1                00000
+  11111            000 00    000000      000                 11111
+    00000          0000      000000     00000              00000
+       000        10000      000000      000              0000
+       000        00000      000000       1               000
+       000        000000     10000        1     0         000
+       000        1000000 00              1    00         000
+       000         1111111                1 0000          000
+       000          1111111100           000000           000
+       0000          111111111111111110000000            0000
+       111111111        111111111111100000          111111111
+         0000000              00000000              0000000
+
+      NYTimes.com: All the code that's fit to window.print()!
+      We're hiring: https://boards.greenhouse.io/thenewyorktimes
+   --> (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+7100ms]
+      0 = 
+  arg(1): (1/1)
+dd_context: (1/1)
+ rendering_error: true
+  arg(2): (1/1)
+rendering_error: true
+ stack: 
+        <https://www.nytimes.com/vi-assets/static-assets/chunks/captureError-DF956B6P.js>
+        e:1
+        <anonymous>:27
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+7100ms]
+      text = arg(1): 
+  name: TypeError (string)
+  message: [react-rendering-error]  (string)
+  stack:
+    TypeError
+        at https://www.nytimes.com/vi-assets/static-assets/main-D-ZvRutB.js:27:654
+
+  json: {"dd_context":{"rendering_error":true}}
+arg(2): {"rendering_error":true}
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7100ms]
+      kind = module
+      label = https://www.nytimes.com/vi-assets/static-assets/main-D-ZvRutB.js
+      ms = 431
+      api_calls = 321
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+7100ms]
+      src = https://www.nytimes.com/vi-assets/static-assets/main-D-ZvRutB.js
+      ms = 431
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7100ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 431
+      api_calls = 321
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7115ms]
+      src = https://www.nytimes.com/vi-assets/static-assets/adslot-mMcIMmhc.js
+      kind = module
+      cacheable = true
+      bytes = 24818
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+7181ms]
+      src = https://www.nytimes.com/vi-assets/static-assets/adslot-mMcIMmhc.js
+      ms = 66
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7181ms]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-P528B3&gtm_auth=tfAzqo1rYDLgYhmTnSjPqw&gtm_preview=env-130&gtm_cookies_win=x
+      kind = javascript
+      cacheable = true
+      bytes = 740705
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+7221ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+7248ms]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-P528B3&gtm_auth=tfAzqo1rYDLgYhmTnSjPqw&gtm_preview=env-130&gtm_cookies_win=x
+      ms = 66
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8100ms]
+      elapsed_ms = 8004
+      depth = 2
+      api_calls_since_last = 700
+      api_calls_total = 1354
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8100ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 852
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8100ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 852
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 1
+      calls = 199
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 2
+      calls = 53
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._innerHTML)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 3
+      calls = 45
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 4
+      calls = 39
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 5
+      calls = 37
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 6
+      calls = 32
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 7
+      calls = 30
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      rank = 8
+      calls = 23
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8100ms]
+      flushes = 1
+      cache_hits = 0
+      ms = 94
+      max_ms = 94
+      style_ms = 0
+      build_ms = 94
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 1
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.101s]
+      elapsed_ms = 10005
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 1354
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.101s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2853
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.101s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 2853
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.101s]
+      flushes = 1
+      cache_hits = 0
+      ms = 94
+      max_ms = 94
+      style_ms = 0
+      build_ms = 94
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 1
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.491s]
+      kind = task
+      label = css.motion
+      ms = 4243
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+11.492s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+      heap_used_mb = 16
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-P528B3&gtm_auth=tfAzqo1rYDLgYhmTnSjPqw&gtm_preview=env-130&gtm_cookies_win=x>
+        xd:352
+        oF:861
+        AF:865
+        BF:866
+        DF:871
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.508s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 17953
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+11.508s]
+      0 = 
+  arg(1): et2 snippet should only load once per page (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.508s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.509s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1021
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.51s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.513s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 8520
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.513s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.514s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1305
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.517s]
+      src = https://www.nytimes.com/
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.521s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 218
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.521s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.521s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 740
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.522s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.522s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 289
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.524s]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.524s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 362
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.524s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.524s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 64
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.524s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.525s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 291
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.525s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.587s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 335
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.588s]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.639s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 4391
+      api_calls = 856
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.639s]
+      src = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      kind = javascript
+      cacheable = true
+      bytes = 19216
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+11.701s]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 192
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+11.702s]
+      name = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      exception = invalid argument
+      line = 1
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+11.702s]
+      url = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.702s]
+      src = https://rumcdn.geoedge.be/b3960cc6-bfd2-4adc-910c-6e917e8a6a0e/grumi-ip.js
+      ms = 62
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.755s]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 166
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.756s]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.905s]
+      kind = layout
+      label = build
+      ms = 148
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.905s]
+      ms = 148
+      style_ms = 0
+      build_ms = 148
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 206
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.905s]
+      kind = task
+      label = css.motion
+      ms = 148
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.905s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 203
+      api_calls = 169
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.905s]
+      src = https://securepubads.g.doubleclick.net/tag/js/gpt.js
+      kind = javascript
+      cacheable = true
+      bytes = 132872
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.922s]
+      src = https://securepubads.g.doubleclick.net/tag/js/gpt.js
+      ms = 17
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.102s]
+      elapsed_ms = 12006
+      depth = 2
+      api_calls_since_last = 1161
+      api_calls_total = 2515
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.102s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 180
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.102s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 180
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 1
+      calls = 102
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 2
+      calls = 96
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 3
+      calls = 58
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 4
+      calls = 49
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 5
+      calls = 49
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) [:0]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 6
+      calls = 46
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 7
+      calls = 39
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      rank = 8
+      calls = 37
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.102s]
+      flushes = 2
+      cache_hits = 0
+      ms = 242
+      max_ms = 148
+      style_ms = 0
+      build_ms = 242
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.103s]
+      elapsed_ms = 14007
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 2515
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.103s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2181
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.103s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 2181
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.103s]
+      flushes = 2
+      cache_hits = 0
+      ms = 242
+      max_ms = 148
+      style_ms = 0
+      build_ms = 242
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.883s]
+      kind = task
+      label = css.motion
+      ms = 3961
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.883s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3961
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+15.883s]
+      src = https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js
+      kind = javascript
+      cacheable = true
+      bytes = 186501
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+15.896s]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+      heap_used_mb = 16
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        a:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.903s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.904s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.904s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.906s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+15.906s]
+      src = https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js
+      ms = 22
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.906s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.907s]
+      source = web lock callback
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.907s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.907s]
+      source = web lock released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+15.925s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.026s]
+      kind = layout
+      label = build
+      ms = 101
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.026s]
+      ms = 101
+      style_ms = 0
+      build_ms = 101
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 212
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.027s]
+      kind = task
+      label = ResizeObserver.delivery
+      ms = 102
+      api_calls = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.028s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 122
+      api_calls = 187
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.029s]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      kind = javascript
+      cacheable = true
+      bytes = 369194
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+16.063s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.104s]
+      elapsed_ms = 16008
+      depth = 2
+      api_calls_since_last = 3706
+      api_calls_total = 6221
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.104s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 75
+      api_calls = 2523
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.104s]
+      level = 1
+      kind = script
+      label = https://c.amazon-adsystem.com/aax2/apstag.js
+      running_ms = 75
+      api_calls = 2523
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 1
+      calls = 1441
+      api = core.webapi.modules.event.CustomEvent fn (*const core.webapi.modules.event.CustomEvent) ?core.js.Value.G(.temp)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 2
+      calls = 369
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 3
+      calls = 257
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 4
+      calls = 236
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 5
+      calls = 186
+      api = core.webapi.modules.performance-timeline.Performance.Entry fn (*const core.webapi.modules.performance-timeline.Performance.Entry) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 6
+      calls = 186
+      api = core.webapi.modules.performance-timeline.Performance.Entry fn (*const core.webapi.modules.performance-timeline.Performance.Entry) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 7
+      calls = 185
+      api = core.webapi.modules.performance-timeline.Performance.Entry fn (*const core.webapi.modules.performance-timeline.Performance.Entry) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      rank = 8
+      calls = 125
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.js.Value) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.structuredClone)).@"fn".return_type.?).error_union.error_set!core.js.Value
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.104s]
+      flushes = 3
+      cache_hits = 0
+      ms = 343
+      max_ms = 148
+      style_ms = 0
+      build_ms = 343
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 3
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.238s]
+      kind = layout
+      label = build
+      ms = 101
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.238s]
+      ms = 101
+      style_ms = 0
+      build_ms = 101
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.245s]
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+      heap_used_mb = 19
+      heap_total_mb = 27
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://c.amazon-adsystem.com/aax2/apstag.js>
+        <anonymous>:3
+        handler:3
+        <anonymous>:3
+        L:3
+        U:3
+        K:3
+        <anonymous>:3
+        Y:3
+        <anonymous>:3
+        t:3
+        e.queue.push:3
+        <anonymous>:3
+        recordListener:3
+        recordListenerNonBlocking:3
+        handler:3
+        <anonymous>:3
+        L:3
+        U:3
+        K:3
+        <anonymous>:3
+        Y:3
+        <anonymous>:3
+        t:3
+        e.queue.push:3
+        <anonymous>:3
+        recordListener:3
+        handler:3
+        <anonymous>:3
+        L:3
+        U:3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.285s]
+      kind = script
+      label = https://c.amazon-adsystem.com/aax2/apstag.js
+      ms = 256
+      api_calls = 58661
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+16.285s]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      ms = 255
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.285s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 256
+      api_calls = 58661
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.298s]
+      src = https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1
+      kind = javascript
+      cacheable = true
+      bytes = 601569
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+16.362s]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 199
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+16.374s]
+      src = https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1
+      ms = 76
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.595s]
+      kind = layout
+      label = build
+      ms = 100
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.595s]
+      ms = 100
+      style_ms = 0
+      build_ms = 100
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.672s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+16.694s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.694s]
+      kind = event_listener
+      label = inline handler
+      ms = 264
+      api_calls = 205
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.695s]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 265
+      api_calls = 271
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.695s]
+      kind = task
+      label = Frame.deferIframeLoad
+      ms = 265
+      api_calls = 283
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.858s]
+      kind = layout
+      label = build
+      ms = 150
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.858s]
+      ms = 162
+      style_ms = 12
+      build_ms = 150
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.858s]
+      kind = task
+      label = css.motion
+      ms = 162
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.858s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 483
+      api_calls = 317
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.858s]
+      src = https://static01.nyt.com/video-static/betamax-releases/player-Blf4F5S6.js
+      kind = module
+      cacheable = true
+      bytes = 50373
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+16.872s]
+      source = xhr
+      url = https://c.amazon-adsystem.com/bao-csm/aps-comm/aps_csm.js
+      status = 200
+      len = 6482
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.043s]
+      kind = module
+      label = https://static01.nyt.com/video-static/betamax-releases/player-Blf4F5S6.js
+      ms = 185
+      api_calls = 480
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.043s]
+      src = https://static01.nyt.com/video-static/betamax-releases/player-Blf4F5S6.js
+      ms = 185
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.043s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 185
+      api_calls = 480
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.043s]
+      src = https://static01.nyt.com/video-static/betamax-releases/cover-0.5.4-CnvgNpJ5.js
+      kind = module
+      cacheable = true
+      bytes = 1358
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.123s]
+      src = https://static01.nyt.com/video-static/betamax-releases/cover-0.5.4-CnvgNpJ5.js
+      ms = 80
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.123s]
+      src = https://static01.nyt.com/video-static/betamax-releases/poster-0.5.4-iwH4Y78z.js
+      kind = module
+      cacheable = true
+      bytes = 2314
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.205s]
+      src = https://static01.nyt.com/video-static/betamax-releases/poster-0.5.4-iwH4Y78z.js
+      ms = 81
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.205s]
+      src = https://static01.nyt.com/video-static/betamax-releases/overlay-small-media-0.5.4-pvgbS3kz.js
+      kind = module
+      cacheable = true
+      bytes = 6970
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.29s]
+      src = https://static01.nyt.com/video-static/betamax-releases/overlay-small-media-0.5.4-pvgbS3kz.js
+      ms = 85
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.29s]
+      src = https://static01.nyt.com/video-static/betamax-releases/video-feed-0.5.4-C65ruzVK.js
+      kind = module
+      cacheable = true
+      bytes = 56856
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+17.365s]
+      0 = 
+  arg(1): Unhandled Promise Rejection (unhandledrejection): (string)
+  arg(2): TypeError: Cannot set properties of undefined (setting 'clickfalse')
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:27
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+17.365s]
+      text = arg(1): Unhandled Promise Rejection (unhandledrejection): (string)
+arg(2): 
+  name: TypeError (string)
+  message: Cannot set properties of undefined (setting 'clickfalse') (string)
+  stack:
+    TypeError: Cannot set properties of undefined (setting 'clickfalse')
+        at we (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:4545)
+        at Mr (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:8772)
+        at rt (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:7462)
+        at er (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:2345)
+        at rt (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:7075)
+        at er (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:2345)
+        at Mr (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:8905)
+        at rt (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:7462)
+        at er (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:2345)
+        at Mr (https://static01.nyt.com/video-static/betamax-releases/shared-BoGvhZRR.js:1:8905)
+
+  json: {}
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.366s]
+      src = https://static01.nyt.com/video-static/betamax-releases/video-feed-0.5.4-C65ruzVK.js
+      ms = 75
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.367s]
+      src = https://static01.nyt.com/video-static/betamax-releases/pool-0.5.4-CSgkzaNl.js
+      kind = module
+      cacheable = true
+      bytes = 4108
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+17.367s]
+      source = resolve module
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.367s]
+      src = https://static01.nyt.com/video-static/betamax-releases/pool-0.5.4-CSgkzaNl.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.367s]
+      src = https://launchpad.privacymanager.io/latest/launchpad.bundle.js
+      kind = javascript
+      cacheable = true
+      bytes = 200888
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.372s]
+      src = https://launchpad.privacymanager.io/latest/launchpad.bundle.js
+      ms = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.535s]
+      kind = layout
+      label = build
+      ms = 148
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.535s]
+      ms = 148
+      style_ms = 0
+      build_ms = 148
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.537s]
+      kind = task
+      label = window.setTimeout
+      ms = 163
+      api_calls = 14
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.613s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.681s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.746s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.807s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.876s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.955s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.025s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.087s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.09s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.105s]
+      elapsed_ms = 18009
+      depth = 2
+      api_calls_since_last = 75224
+      api_calls_total = 81445
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.105s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 731
+      api_calls = 16719
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.105s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 568
+      api_calls = 16669
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 1
+      calls = 45379
+      api = core.webapi.modules.event.CustomEvent fn (*const core.webapi.modules.event.CustomEvent) ?core.js.Value.G(.temp)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 2
+      calls = 10303
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 3
+      calls = 5867
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.webcrypto.Crypto
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 4
+      calls = 5152
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 5
+      calls = 1953
+      api = core.webapi.modules.webcrypto.Crypto fn (*const core.webapi.modules.webcrypto.Crypto, core.js.Object) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.webcrypto.Crypto.getRandomValues)).@"fn".return_type.?).error_union.error_set!core.js.Object
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 6
+      calls = 927
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.js.Value) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.structuredClone)).@"fn".return_type.?).error_union.error_set!core.js.Value
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 7
+      calls = 807
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, *core.browser.Frame) core.webapi.modules.html.Window.Access
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      rank = 8
+      calls = 775
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      flushes = 16
+      cache_hits = 0
+      ms = 1403
+      max_ms = 162
+      style_ms = 12
+      build_ms = 1391
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 16
+      by_dirty = 16
+      by_retry = 0
+      by_viewport = 16
+      by_engine = 16
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.105s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 27
+      heap_total_mb = 36
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1>
+        Ce:36
+        <anonymous>:36
+        emit:36
+        onRequest:36
+        <anonymous>:36
+        <anonymous>:36
+        callBids:36
+        w:36
+        <anonymous>:36
+        callBids:36
+        run:36
+        i:36
+        ce:36
+        <anonymous>:36
+        callBids:36
+        <anonymous>:36
+        c.<computed>:12
+        s:12
+        <anonymous>:43
+        s:12
+        <anonymous>:36
+        <anonymous>:23
+        i:5
+        <anonymous>:5
+        window.pbjs.Promise:5
+        then:5
+        <anonymous>:23
+        <anonymous>:36
+        measureHookTime:36
+        <anonymous>:36
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.108s]
+      source = stream enqueue
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.108s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.275s]
+      kind = layout
+      label = build
+      ms = 100
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.275s]
+      ms = 100
+      style_ms = 0
+      build_ms = 100
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.35s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.371s]
+      source = sink operation complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.372s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.372s]
+      source = stream enqueue
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.372s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.372s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.372s]
+      source = sink operation complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.372s]
+      source = blob complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.373s]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.374s]
+      kind = task
+      label = window.setTimeout
+      ms = 837
+      api_calls = 16743
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+18.375s]
+      0 = 
+  arg(1): Unhandled Promise Rejection (unhandledrejection): (string)
+  arg(2): RangeError: Maximum call stack size exceeded
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:27
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+18.375s]
+      text = arg(1): Unhandled Promise Rejection (unhandledrejection): (string)
+arg(2): 
+  name: RangeError (string)
+  message: Maximum call stack size exceeded (string)
+  stack:
+    RangeError: Maximum call stack size exceeded
+        at https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:46:1572
+        at i (https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:495)
+        at https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:540
+        at new window.pbjs.Promise (https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:314)
+        at window.pbjs.Promise.then (https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:386)
+        at i (https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:46:1567)
+        at https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:46:1576
+        at i (https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:495)
+        at https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:540
+        at new window.pbjs.Promise (https://warp.media.net/js/tags/clientag.js?cid=8CU26C87G&dn=www.nytimes.com&ysection=home&version=1:5:314)
+
+  json: {}
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+18.376s]
+      source = Local.rejectPromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.563s]
+      kind = layout
+      label = build
+      ms = 100
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.563s]
+      ms = 100
+      style_ms = 0
+      build_ms = 100
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.625s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.692s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.753s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.814s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.914s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.975s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.019s]
+      0 = 
+  arg(1): [nyt-betamax-poster] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.019s]
+      text = arg(1): [nyt-betamax-poster] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.02s]
+      0 = 
+  arg(1): [nyt-betamax-poster] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.02s]
+      text = arg(1): [nyt-betamax-poster] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.021s]
+      0 = 
+  arg(1): [nyt-betamax-cover] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.021s]
+      text = arg(1): [nyt-betamax-cover] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.021s]
+      0 = 
+  arg(1): [nyt-betamax-cover] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.021s]
+      text = arg(1): [nyt-betamax-cover] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.022s]
+      0 = 
+  arg(1): [nyt-betamax-overlay-controls] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.022s]
+      text = arg(1): [nyt-betamax-overlay-controls] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.023s]
+      0 = 
+  arg(1): [nyt-betamax-overlay-controls] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.023s]
+      text = arg(1): [nyt-betamax-overlay-controls] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.023s]
+      0 = 
+  arg(1): [nyt-betamax] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.023s]
+      text = arg(1): [nyt-betamax] target element doesn't exist when it should (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+19.024s]
+      0 = 
+  arg(1): [nyt-betamax] target element doesn't exist when it should (string)
+ stack: 
+        <https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js>
+        <anonymous>:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        Ze:1
+        <anonymous>:1
+        <anonymous>:1
+        j.__c:1
+        rr:1
+        Re:1
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+19.024s]
+      text = arg(1): [nyt-betamax] target element doesn't exist when it should (string)
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.096s]
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.205s]
+      kind = layout
+      label = build
+      ms = 100
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.205s]
+      ms = 100
+      style_ms = 0
+      build_ms = 100
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 213
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;31mERROR frame : IntsctObserver.deliverEntries . . . . . . . . . [0m[+19.206s]
+      err = JsException
+      caught = 
+        exception: JsException
+        stack: null
+        line: null
+        caught: false
+
+[0;31mERROR frame : frame.deliverIntersections . . . . . . . . . .  [0m[+19.206s]
+      err = JsException
+      type = root
+      url = https://www.nytimes.com/

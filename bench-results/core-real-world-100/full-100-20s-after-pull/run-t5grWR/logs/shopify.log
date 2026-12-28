@@ -1,0 +1,229 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IsH8i6/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IsH8i6/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+132ms]
+      url = https://www.shopify.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+367ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+367ms]
+      bytes = 2666
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+380ms]
+      bytes = 667377
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+380ms]
+      src = https://www.shopify.com/vn
+      kind = javascript
+      cacheable = false
+      bytes = 3725
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+381ms]
+      src = https://www.shopify.com/vn
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+385ms]
+      src = https://www.shopify.com/vn
+      kind = javascript
+      cacheable = false
+      bytes = 73
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://www.shopify.com/vn
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+512ms]
+      kind = task
+      label = css.motion
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+513ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 133
+      api_calls = 15
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+853ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/entry.client-PIzPyZr6.js
+      kind = module
+      cacheable = true
+      bytes = 82213
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+885ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/entry.client-PIzPyZr6.js
+      ms = 32
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+899ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/dux/dux-portal-8.9.0.min.js
+      kind = module
+      cacheable = true
+      bytes = 96367
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+904ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/dux/dux-portal-8.9.0.min.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+904ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/analytics.client-B5Z8W_iQ.js
+      kind = module
+      cacheable = true
+      bytes = 4523
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+937ms]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+938ms]
+      src = https://shopify-assets.shopifycdn.com/shopifycloud/world/brochure/shopify-dotcom-production/assets/remix3/analytics.client-B5Z8W_iQ.js
+      ms = 33
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1916ms]
+      kind = task
+      label = css.motion
+      ms = 978
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1917ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 979
+      api_calls = 17
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+1999ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+1999ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+1999ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+1999ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+2076ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      dump_mode = html
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2098ms]
+      elapsed_ms = 2001
+      depth = 0
+      api_calls_since_last = 21161
+      api_calls_total = 21161
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 1
+      calls = 7189
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 2
+      calls = 5863
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 3
+      calls = 2099
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.values)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1])
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 4
+      calls = 1801
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 5
+      calls = 1798
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.childNodes)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.ChildNodes
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 6
+      calls = 1794
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 7
+      calls = 172
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 8
+      calls = 171
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) void
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+2099ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+2099ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+2100ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 1
+      calls = 7189
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 2
+      calls = 5863
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 3
+      calls = 2099
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.values)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1])
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 4
+      calls = 1801
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 5
+      calls = 1798
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.childNodes)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.ChildNodes
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 6
+      calls = 1794
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 7
+      calls = 172
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      rank = 8
+      calls = 171
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) void
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      elapsed_ms = 2003
+      api_calls = 21161
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+2100ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+2161ms]

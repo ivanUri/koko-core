@@ -1,0 +1,159 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jugkGY/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jugkGY/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+132ms]
+      url = https://news.ycombinator.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2097ms]
+      elapsed_ms = 2001
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4098ms]
+      elapsed_ms = 4002
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6099ms]
+      elapsed_ms = 6003
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8100ms]
+      elapsed_ms = 8004
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.101s]
+      elapsed_ms = 10005
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+10.186s]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+10.186s]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+10.187s]
+      bytes = 32451
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.7s]
+      src = https://news.ycombinator.com/hn.js?VkUQE0XTkPoMv1wmNxaO
+      kind = javascript
+      cacheable = true
+      bytes = 5358
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+11.702s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://news.ycombinator.com/hn.js?VkUQE0XTkPoMv1wmNxaO>
+        allof:4
+        <anonymous>:100
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.703s]
+      src = https://news.ycombinator.com/hn.js?VkUQE0XTkPoMv1wmNxaO
+      ms = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.705s]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1518
+      api_calls = 4
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.706s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1519
+      api_calls = 4
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+11.736s]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+11.736s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+11.736s]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+11.736s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+11.765s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+11.765s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+11.773s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+11.773s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+11.773s]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+11.773s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+11.773s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._innerHTML)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+11.773s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByClassName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.collections.node_live.NodeLive(.class_name)
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+11.773s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+11.773s]
+      elapsed_ms = 11677
+      api_calls = 4
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+11.773s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+11.777s]

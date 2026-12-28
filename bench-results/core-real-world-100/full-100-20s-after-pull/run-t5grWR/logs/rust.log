@@ -1,0 +1,583 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jkBGI1/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+98ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-jkBGI1/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+161ms]
+      url = https://doc.rust-lang.org/book/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+334ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+334ms]
+      bytes = 5712
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+335ms]
+      bytes = 22496
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+336ms]
+      src = https://doc.rust-lang.org/book/
+      kind = javascript
+      cacheable = false
+      bytes = 213
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+336ms]
+      src = https://doc.rust-lang.org/book/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+389ms]
+      src = https://doc.rust-lang.org/book/toc-0e4ce700.js
+      kind = javascript
+      cacheable = true
+      bytes = 41494
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+390ms]
+      src = https://doc.rust-lang.org/book/toc-0e4ce700.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+390ms]
+      src = https://doc.rust-lang.org/book/
+      kind = javascript
+      cacheable = false
+      bytes = 559
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+390ms]
+      src = https://doc.rust-lang.org/book/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+390ms]
+      src = https://doc.rust-lang.org/book/
+      kind = javascript
+      cacheable = false
+      bytes = 500
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+390ms]
+      src = https://doc.rust-lang.org/book/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+390ms]
+      src = https://doc.rust-lang.org/book/
+      kind = javascript
+      cacheable = false
+      bytes = 621
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+435ms]
+      ms = 44
+      style_ms = 0
+      build_ms = 36
+      compute_ms = 8
+      snapshot_ms = 0
+      nodes = 124
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+435ms]
+      src = https://doc.rust-lang.org/book/
+      ms = 44
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1550ms]
+      kind = layout
+      label = build
+      ms = 1106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1552ms]
+      ms = 1108
+      style_ms = 0
+      build_ms = 1106
+      compute_ms = 2
+      snapshot_ms = 0
+      nodes = 812
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1558ms]
+      src = https://doc.rust-lang.org/book/
+      kind = javascript
+      cacheable = false
+      bytes = 469
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1561ms]
+      src = https://doc.rust-lang.org/book/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1561ms]
+      src = https://doc.rust-lang.org/book/
+      kind = javascript
+      cacheable = false
+      bytes = 56
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1561ms]
+      src = https://doc.rust-lang.org/book/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1586ms]
+      src = https://doc.rust-lang.org/book/elasticlunr-ef4e11c1.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 18051
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1587ms]
+      src = https://doc.rust-lang.org/book/elasticlunr-ef4e11c1.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1601ms]
+      src = https://doc.rust-lang.org/book/mark-09e88c2c.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 17320
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1602ms]
+      src = https://doc.rust-lang.org/book/mark-09e88c2c.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1656ms]
+      src = https://doc.rust-lang.org/book/searcher-09f2665d.js
+      kind = javascript
+      cacheable = true
+      bytes = 20294
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1657ms]
+      src = https://doc.rust-lang.org/book/searcher-09f2665d.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1685ms]
+      src = https://doc.rust-lang.org/book/clipboard-1626706a.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 10754
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1686ms]
+      src = https://doc.rust-lang.org/book/clipboard-1626706a.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1744ms]
+      src = https://doc.rust-lang.org/book/highlight-abc7f01d.js
+      kind = javascript
+      cacheable = true
+      bytes = 137537
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1748ms]
+      src = https://doc.rust-lang.org/book/highlight-abc7f01d.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1761ms]
+      src = https://doc.rust-lang.org/book/book-609e4cb8.js
+      kind = javascript
+      cacheable = true
+      bytes = 30932
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1771ms]
+      src = https://doc.rust-lang.org/book/book-609e4cb8.js
+      ms = 10
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1782ms]
+      src = https://doc.rust-lang.org/book/ferris-2317480c.js
+      kind = javascript
+      cacheable = true
+      bytes = 2653
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1783ms]
+      src = https://doc.rust-lang.org/book/ferris-2317480c.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1785ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1450
+      api_calls = 835
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      kind = task
+      label = css.motion
+      ms = 316
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2110ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 848
+      api_calls_total = 848
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2110ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1775
+      api_calls = 848
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2110ms]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 9
+      api_calls = 13
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2110ms]
+      level = 2
+      kind = event_listener
+      label = listener
+      running_ms = 9
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2110ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 8
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 1
+      calls = 129
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 2
+      calls = 114
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 3
+      calls = 112
+      api = core.webapi.modules.element.html.Anchor fn (*core.webapi.modules.element.html.Anchor, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Anchor.setHref)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 4
+      calls = 111
+      api = core.webapi.modules.element.html.Anchor fn (*core.webapi.modules.element.html.Anchor, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Anchor.getHref)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 5
+      calls = 111
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 6
+      calls = 25
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 7
+      calls = 20
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      rank = 8
+      calls = 19
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2110ms]
+      flushes = 2
+      cache_hits = 1
+      ms = 1152
+      max_ms = 1108
+      style_ms = 0
+      build_ms = 1142
+      compute_ms = 10
+      snapshot_ms = 0
+      incomplete = 0
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3140ms]
+      kind = layout
+      label = build
+      ms = 1038
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3140ms]
+      ms = 1038
+      style_ms = 0
+      build_ms = 1038
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 853
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3140ms]
+      kind = event_listener
+      label = listener
+      ms = 1039
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+3140ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByClassName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.collections.node_live.NodeLive(.class_name)
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://doc.rust-lang.org/book/ferris-2317480c.js>
+        attachFerrises:33
+        <anonymous>:25
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3141ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 1040
+      api_calls = 22
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3463ms]
+      kind = task
+      label = css.motion
+      ms = 322
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4111ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 17
+      api_calls_total = 865
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4111ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3776
+      api_calls = 865
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4111ms]
+      level = 1
+      kind = task
+      label = 
+      running_ms = 648
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4111ms]
+      level = 2
+      kind = event_listener
+      label = listener
+      running_ms = 648
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4111ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 647
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4111ms]
+      rank = 1
+      calls = 3
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4111ms]
+      rank = 2
+      calls = 3
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.HTMLCollection.iterator)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4111ms]
+      rank = 3
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByClassName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.collections.node_live.NodeLive(.class_name)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4111ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4112ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4112ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4112ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4112ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4112ms]
+      flushes = 3
+      cache_hits = 1
+      ms = 2190
+      max_ms = 1108
+      style_ms = 0
+      build_ms = 2180
+      compute_ms = 10
+      snapshot_ms = 0
+      incomplete = 1
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4516ms]
+      kind = layout
+      label = build
+      ms = 1052
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4516ms]
+      ms = 1052
+      style_ms = 0
+      build_ms = 1052
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 853
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4516ms]
+      kind = event_listener
+      label = listener
+      ms = 1053
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4516ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://doc.rust-lang.org/book/book-609e4cb8.js>
+        document.addEventListener.passive:827
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4516ms]
+      kind = task
+      label = 
+      ms = 1053
+      api_calls = 13
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4516ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 4181
+      api_calls = 870
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+4553ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+4553ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+4553ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+4553ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+4577ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+4577ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+4583ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+4583ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+4583ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 1
+      calls = 129
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 2
+      calls = 114
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 3
+      calls = 112
+      api = core.webapi.modules.element.html.Anchor fn (*core.webapi.modules.element.html.Anchor, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Anchor.setHref)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 4
+      calls = 111
+      api = core.webapi.modules.element.html.Anchor fn (*core.webapi.modules.element.html.Anchor, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Anchor.getHref)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 5
+      calls = 111
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 6
+      calls = 25
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 7
+      calls = 22
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      rank = 8
+      calls = 20
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4583ms]
+      flushes = 4
+      cache_hits = 1
+      ms = 3242
+      max_ms = 1108
+      style_ms = 0
+      build_ms = 3232
+      compute_ms = 10
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 4
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 4
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+4583ms]
+      elapsed_ms = 4474
+      api_calls = 873
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+4583ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+4591ms]

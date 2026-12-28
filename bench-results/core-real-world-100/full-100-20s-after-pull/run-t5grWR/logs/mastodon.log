@@ -1,0 +1,158 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-qimvKs/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+87ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-qimvKs/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://mastodon.social/explore
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1293ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1293ms]
+      bytes = 3393
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1294ms]
+      bytes = 37332
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1294ms]
+      src = https://mastodon.social/explore
+      kind = javascript
+      cacheable = false
+      bytes = 877
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1294ms]
+      src = https://mastodon.social/explore
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1426ms]
+      src = https://mastodon.social/packs/polyfills-D4wufmFf.js
+      kind = module
+      cacheable = true
+      bytes = 61054
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1437ms]
+      src = https://mastodon.social/packs/polyfills-D4wufmFf.js
+      ms = 10
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1437ms]
+      src = https://mastodon.social/packs/common-CChX-kiD.js
+      kind = module
+      cacheable = true
+      bytes = 105
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1438ms]
+      src = https://mastodon.social/packs/common-CChX-kiD.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1565ms]
+      src = https://mastodon.social/packs/application-D4ADxV-B.js
+      kind = module
+      cacheable = true
+      bytes = 155070
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1738ms]
+      source = ReadableStream.cancel
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1803ms]
+      kind = module
+      label = https://mastodon.social/packs/application-D4ADxV-B.js
+      ms = 238
+      api_calls = 682
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1803ms]
+      src = https://mastodon.social/packs/application-D4ADxV-B.js
+      ms = 237
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1804ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 239
+      api_calls = 692
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+1856ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+1856ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+1856ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+1856ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+1869ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+1869ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+1873ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+1873ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+1873ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 1
+      calls = 173
+      api = core.webapi.modules.element.html.Link fn (*core.webapi.modules.element.html.Link, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Link.getHref)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 2
+      calls = 146
+      api = core.webapi.modules.element.html.Link fn (*core.webapi.modules.element.html.Link) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 3
+      calls = 143
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 4
+      calls = 40
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 5
+      calls = 30
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 6
+      calls = 21
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 7
+      calls = 18
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      rank = 8
+      calls = 18
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+1873ms]
+      elapsed_ms = 1776
+      api_calls = 724
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+1873ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+1878ms]

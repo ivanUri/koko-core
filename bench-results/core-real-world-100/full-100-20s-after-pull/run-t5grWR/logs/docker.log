@@ -1,0 +1,223 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-CApzsw/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+95ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-CApzsw/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+143ms]
+      url = https://docs.docker.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+344ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+344ms]
+      bytes = 10217
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+346ms]
+      bytes = 76490
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+453ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 26819
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+454ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+455ms]
+      src = https://docs.docker.com/
+      kind = javascript
+      cacheable = false
+      bytes = 27
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+455ms]
+      src = https://docs.docker.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+455ms]
+      src = https://docs.docker.com/
+      kind = javascript
+      cacheable = false
+      bytes = 331
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+455ms]
+      src = https://docs.docker.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+455ms]
+      src = https://docs.docker.com/
+      kind = javascript
+      cacheable = false
+      bytes = 323
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+456ms]
+      src = https://docs.docker.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+456ms]
+      src = https://docs.docker.com/
+      kind = javascript
+      cacheable = false
+      bytes = 127
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+456ms]
+      src = https://docs.docker.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+456ms]
+      src = https://docs.docker.com/
+      kind = javascript
+      cacheable = false
+      bytes = 743
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+456ms]
+      src = https://docs.docker.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+457ms]
+      src = https://docs.docker.com/
+      kind = javascript
+      cacheable = false
+      bytes = 424
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+457ms]
+      src = https://docs.docker.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+461ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 115
+      api_calls = 73
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+462ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 116
+      api_calls = 73
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+527ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/65425fb0-7b36-4317-9f10-7b3e08039af0/65425fb0-7b36-4317-9f10-7b3e08039af0.json
+      status = 200
+      len = 5611
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+599ms]
+      src = https://docs.docker.com/scripts.js
+      kind = javascript
+      cacheable = true
+      bytes = 664902
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+710ms]
+      kind = script
+      label = https://docs.docker.com/scripts.js
+      ms = 111
+      api_calls = 4197
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+710ms]
+      src = https://docs.docker.com/scripts.js
+      ms = 111
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+711ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 112
+      api_calls = 4223
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+951ms]
+      kind = task
+      label = css.motion
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+951ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 240
+      api_calls = 3
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+975ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+975ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+975ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+975ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+999ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+999ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+1037ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+1037ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+1038ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 1
+      calls = 696
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.element.Attribute.NamedNodeMap.NamedNodeMapInnerIterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.element.Attribute.NamedNodeMap.NamedNodeMapInnerIterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.element.Attribute.NamedNodeMap.NamedNodeMapInnerIterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 2
+      calls = 615
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 3
+      calls = 487
+      api = core.webapi.modules.element.Attribute fn (*const core.webapi.modules.element.Attribute) support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 4
+      calls = 487
+      api = core.webapi.modules.element.Attribute fn (*const core.webapi.modules.element.Attribute) support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 5
+      calls = 209
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 6
+      calls = 209
+      api = core.webapi.modules.element.Attribute.NamedNodeMap fn (*const core.webapi.modules.element.Attribute.NamedNodeMap, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Attribute.NamedNodeMap.iterator)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.element.Attribute.NamedNodeMap.NamedNodeMapInnerIterator,"1"[0..1])
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 7
+      calls = 209
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttributeNamedNodeMap)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.Attribute.NamedNodeMap
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      rank = 8
+      calls = 200
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+1038ms]
+      elapsed_ms = 932
+      api_calls = 4325
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+1038ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+1043ms]

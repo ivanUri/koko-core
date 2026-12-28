@@ -1,0 +1,149 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-K7SIiU/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+103ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-K7SIiU/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+152ms]
+      url = https://www.dropbox.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2116ms]
+      elapsed_ms = 2001
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4117ms]
+      elapsed_ms = 4003
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6117ms]
+      elapsed_ms = 6003
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8118ms]
+      elapsed_ms = 8004
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.119s]
+      elapsed_ms = 10005
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.121s]
+      elapsed_ms = 12007
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+12.139s]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+12.139s]
+      bytes = 100
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.123s]
+      elapsed_ms = 14009
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.125s]
+      elapsed_ms = 16011
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.126s]
+      elapsed_ms = 18012
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;32mINFO[0m  app : fetch lifecycle budget exhausted . . . . . . . .  [0m[+18.655s]
+      until = domcontentloaded
+      elapsed_ms = 18502
+      parse_state = html
+      load_state = parsing
+      pending_loads = 1
+      script_pending = false
+      http_activity = 1
+      ready_host_work = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+18.655s]
+      outcome = budget_exhausted
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+18.655s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+18.655s]
+      status = unobserved
+      http_status = 200
+      recommendation = inspect
+      document_loaded = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+18.655s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+18.655s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+18.655s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+18.655s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+18.655s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+18.655s]
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+18.655s]
+      elapsed_ms = 18541
+      api_calls = 0
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+18.655s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+18.658s]

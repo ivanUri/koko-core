@@ -1,0 +1,886 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-110N1T/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+88ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-110N1T/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+137ms]
+      url = https://www.aliexpress.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1069ms]
+      status = 200
+      content_type = text/html;charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1069ms]
+      bytes = 3040
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1195ms]
+      bytes = 434760
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 684
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 500
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 227
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1197ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 7645
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1199ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1199ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 1389
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1199ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1199ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 331
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1199ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1203ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 125174
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1204ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1204ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 111
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1204ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1204ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 119
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1204ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1349ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/global/0.0.3/index.js
+      kind = javascript
+      cacheable = true
+      bytes = 157289
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1362ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/global/0.0.3/index.js
+      ms = 12
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1393ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/index.js
+      kind = javascript
+      cacheable = true
+      bytes = 114499
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1438ms]
+      0 = 
+  arg(1): [pixel-tracker]: init (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1444ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/index.js
+      ms = 51
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1523ms]
+      src = https://assets.alicdn.com/g/lzd_sec/LWSC-G/index.js
+      kind = javascript
+      cacheable = true
+      bytes = 15023
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+1525ms]
+      0 = 
+  arg(1): Setting secure=true because sameSite=None requires secure cookies (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1527ms]
+      src = https://assets.alicdn.com/g/lzd_sec/LWSC-G/index.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1527ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 1025
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1527ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1570ms]
+      src = https://assets.aliexpress-media.com/g/code/npm/@alife/nano-cross-page-loader/0.0.54/_cross_page_loader_.js
+      kind = javascript
+      cacheable = true
+      bytes = 11418
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1573ms]
+      src = https://assets.aliexpress-media.com/g/code/npm/@alife/nano-cross-page-loader/0.0.54/_cross_page_loader_.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1575ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 444
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1575ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1575ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 922
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1576ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1576ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      kind = javascript
+      cacheable = false
+      bytes = 4482
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1576ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1576ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1576ms]
+      src = https://vi.aliexpress.com/?gatewayAdapt=glo2vnm
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1584ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 388
+      api_calls = 533
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1735ms]
+      kind = task
+      label = css.motion
+      ms = 150
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1735ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 539
+      api_calls = 533
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1771ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/page-header-ui/0.0.100/js/index.js
+      kind = javascript
+      cacheable = true
+      bytes = 388555
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1801ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/page-header-ui/0.0.100/js/index.js
+      ms = 29
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2100ms]
+      elapsed_ms = 2001
+      depth = 3
+      api_calls_since_last = 1359
+      api_calls_total = 1359
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2101ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 299
+      api_calls = 133
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2101ms]
+      level = 1
+      kind = task
+      label = ResizeObserver.delivery
+      running_ms = 190
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2101ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 189
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 1
+      calls = 299
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 2
+      calls = 144
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 3
+      calls = 122
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 4
+      calls = 94
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 5
+      calls = 74
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 6
+      calls = 70
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 7
+      calls = 55
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2101ms]
+      rank = 8
+      calls = 46
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2224ms]
+      kind = layout
+      label = build
+      ms = 313
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2224ms]
+      ms = 313
+      style_ms = 0
+      build_ms = 313
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 279
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2226ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 6
+      heap_total_mb = 9
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.aliexpress-media.com/g/ae-fe/page-header-ui/0.0.100/js/index.js>
+        e:30
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2226ms]
+      kind = task
+      label = ResizeObserver.delivery
+      ms = 316
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2226ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 425
+      api_calls = 149
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2267ms]
+      src = https://assets.aliexpress-media.com/g/ae-dida/home-pc/0.0.167/index.js
+      kind = javascript
+      cacheable = true
+      bytes = 714351
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2651ms]
+      kind = layout
+      label = build
+      ms = 315
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2651ms]
+      ms = 315
+      style_ms = 0
+      build_ms = 315
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2939ms]
+      kind = layout
+      label = build
+      ms = 248
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2939ms]
+      ms = 248
+      style_ms = 0
+      build_ms = 248
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3236ms]
+      kind = layout
+      label = build
+      ms = 253
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3236ms]
+      ms = 253
+      style_ms = 0
+      build_ms = 253
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3642ms]
+      kind = layout
+      label = build
+      ms = 369
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3642ms]
+      ms = 369
+      style_ms = 0
+      build_ms = 369
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3932ms]
+      kind = layout
+      label = build
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3932ms]
+      ms = 244
+      style_ms = 0
+      build_ms = 244
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4102ms]
+      elapsed_ms = 4003
+      depth = 3
+      api_calls_since_last = 2889
+      api_calls_total = 4248
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4102ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1835
+      api_calls = 2868
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4102ms]
+      level = 1
+      kind = script
+      label = https://assets.aliexpress-media.com/g/ae-dida/home-pc/0.0.167/index.js
+      running_ms = 1835
+      api_calls = 2868
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4102ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 131
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 1
+      calls = 941
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 2
+      calls = 404
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 3
+      calls = 391
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 4
+      calls = 348
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 5
+      calls = 128
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 6
+      calls = 85
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 7
+      calls = 71
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      rank = 8
+      calls = 70
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4102ms]
+      flushes = 6
+      cache_hits = 0
+      ms = 1742
+      max_ms = 369
+      style_ms = 0
+      build_ms = 1742
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 6
+      by_dirty = 6
+      by_retry = 0
+      by_viewport = 6
+      by_engine = 6
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4217ms]
+      kind = layout
+      label = build
+      ms = 246
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4217ms]
+      ms = 246
+      style_ms = 0
+      build_ms = 246
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4260ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 8
+      heap_total_mb = 12
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.aliexpress-media.com/g/ae-dida/home-pc/0.0.167/index.js>
+        e:39
+        <anonymous>:39
+        iu:22
+        va:22
+        t.unstable_runWithPriority:30
+        Wi:22
+        ma:22
+        Ju:22
+        <anonymous>:22
+        t.unstable_runWithPriority:30
+        Wi:22
+        Bi:22
+        $i:22
+        ta:22
+        Wa:22
+        t.hydrate:22
+        <anonymous>:8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4580ms]
+      kind = layout
+      label = build
+      ms = 315
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4580ms]
+      ms = 315
+      style_ms = 0
+      build_ms = 315
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4866ms]
+      kind = layout
+      label = build
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4866ms]
+      ms = 244
+      style_ms = 0
+      build_ms = 244
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5167ms]
+      kind = layout
+      label = build
+      ms = 251
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5167ms]
+      ms = 251
+      style_ms = 0
+      build_ms = 251
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+5268ms]
+      ms = 3000
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5458ms]
+      kind = layout
+      label = build
+      ms = 247
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5458ms]
+      ms = 247
+      style_ms = 0
+      build_ms = 247
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 285
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5506ms]
+      kind = script
+      label = https://assets.aliexpress-media.com/g/ae-dida/home-pc/0.0.167/index.js
+      ms = 3239
+      api_calls = 2872
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5506ms]
+      src = https://assets.aliexpress-media.com/g/ae-dida/home-pc/0.0.167/index.js
+      ms = 3238
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5506ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 3239
+      api_calls = 2899
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6037ms]
+      kind = task
+      label = css.motion
+      ms = 531
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6039ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 533
+      api_calls = 27
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6039ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/login-channel-update.js
+      kind = javascript
+      cacheable = true
+      bytes = 7210
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+6040ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/login-channel-update.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6041ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/login-join-verify-check.js
+      kind = javascript
+      cacheable = true
+      bytes = 6203
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+6041ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/login-join-verify-check.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6041ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/mtop.js
+      kind = javascript
+      cacheable = true
+      bytes = 25697
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+6045ms]
+      src = https://assets.aliexpress-media.com/g/ae-fe/cosmos/0.0.457/pc/mtop.js
+      ms = 3
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+6082ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+6082ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+6082ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+6082ms]
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6103ms]
+      elapsed_ms = 6004
+      depth = 0
+      api_calls_since_last = 190
+      api_calls_total = 4438
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 1
+      calls = 76
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 2
+      calls = 10
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 3
+      calls = 10
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 4
+      calls = 10
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 5
+      calls = 7
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnError)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnLoad)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      rank = 8
+      calls = 5
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6103ms]
+      flushes = 11
+      cache_hits = 0
+      ms = 3045
+      max_ms = 369
+      style_ms = 0
+      build_ms = 3045
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 11
+      by_dirty = 11
+      by_retry = 0
+      by_viewport = 11
+      by_engine = 11
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+6118ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+6118ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+6132ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+6132ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+6132ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 1
+      calls = 1063
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 2
+      calls = 503
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 3
+      calls = 404
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 4
+      calls = 397
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 5
+      calls = 352
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 6
+      calls = 159
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 7
+      calls = 143
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      rank = 8
+      calls = 140
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6132ms]
+      flushes = 11
+      cache_hits = 0
+      ms = 3045
+      max_ms = 369
+      style_ms = 0
+      build_ms = 3045
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 11
+      by_dirty = 11
+      by_retry = 0
+      by_viewport = 11
+      by_engine = 11
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+6132ms]
+      elapsed_ms = 6033
+      api_calls = 4438
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+6132ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+6141ms]

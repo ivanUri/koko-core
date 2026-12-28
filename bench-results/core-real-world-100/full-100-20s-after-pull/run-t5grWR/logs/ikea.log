@@ -1,0 +1,1522 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-792fhn/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-792fhn/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://www.ikea.com/us/en/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+520ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+520ms]
+      bytes = 1408
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2097ms]
+      elapsed_ms = 2000
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+3039ms]
+      bytes = 1829773
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3041ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+      bytes = 1897
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+3042ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.ikea.com/us/en/>
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3042ms]
+      src = https://www.ikea.com/us/en/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3170ms]
+      src = https://www.ikea.com/us/en/experiment-fragment/scripts/kickstart-L4ZW5VIT.js
+      kind = javascript
+      cacheable = true
+      bytes = 322
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3170ms]
+      src = https://www.ikea.com/us/en/experiment-fragment/scripts/kickstart-L4ZW5VIT.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3215ms]
+      src = https://www.ikea.com/us/en/cookieconsent/scripts/cookieconsent-onetrust-js.js?v=mxehu26b
+      kind = javascript
+      cacheable = true
+      bytes = 6626
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3218ms]
+      src = https://www.ikea.com/us/en/cookieconsent/scripts/cookieconsent-onetrust-js.js?v=mxehu26b
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3220ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+      bytes = 240
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3221ms]
+      src = https://www.ikea.com/us/en/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3221ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+      bytes = 192
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3221ms]
+      src = https://www.ikea.com/us/en/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3227ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+      bytes = 109
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3227ms]
+      src = https://www.ikea.com/us/en/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3482ms]
+      src = https://accounts.ikea.com/resources/cie-utils/cie-utils-fragment.js
+      kind = javascript
+      cacheable = true
+      bytes = 20960
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3483ms]
+      src = https://accounts.ikea.com/resources/cie-utils/cie-utils-fragment.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3537ms]
+      src = https://www.ikea.com/us/en/token-service/token-service-CwX7bUCk.js
+      kind = javascript
+      cacheable = true
+      bytes = 23925
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3538ms]
+      src = https://www.ikea.com/us/en/token-service/token-service-CwX7bUCk.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3538ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+      bytes = 264
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3538ms]
+      src = https://www.ikea.com/us/en/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3538ms]
+      src = https://www.ikea.com/us/en/
+      kind = javascript
+      cacheable = false
+      bytes = 891
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3540ms]
+      src = https://www.ikea.com/us/en/
+      ms = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3554ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 514
+      api_calls = 82
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4098ms]
+      elapsed_ms = 4001
+      depth = 2
+      api_calls_since_last = 82
+      api_calls_total = 82
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4098ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1058
+      api_calls = 82
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4098ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 544
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 1
+      calls = 39
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 2
+      calls = 5
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 3
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4098ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4395ms]
+      kind = task
+      label = css.motion
+      ms = 841
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4395ms]
+      src = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.d2ac7bfa.bundle.js
+      kind = module
+      cacheable = true
+      bytes = 258264
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4413ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.d2ac7bfa.bundle.js>
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4533ms]
+      ms = 96
+      style_ms = 0
+      build_ms = 96
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 149
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4638ms]
+      ms = 96
+      style_ms = 0
+      build_ms = 96
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 149
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4662ms]
+      kind = module
+      label = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.d2ac7bfa.bundle.js
+      ms = 267
+      api_calls = 87
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4662ms]
+      src = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.d2ac7bfa.bundle.js
+      ms = 266
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4662ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 267
+      api_calls = 87
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4662ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-4fbc8821.js
+      kind = module
+      cacheable = true
+      bytes = 687900
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5434ms]
+      kind = module
+      label = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-4fbc8821.js
+      ms = 772
+      api_calls = 136
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5434ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-4fbc8821.js
+      ms = 771
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5434ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 772
+      api_calls = 136
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5434ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2394
+      api_calls = 305
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5667ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/report-review/fragments/rr-report-review.bundle-4fbc8821.js
+      kind = module
+      cacheable = true
+      bytes = 117995
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5709ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/report-review/fragments/rr-report-review.bundle-4fbc8821.js
+      ms = 41
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5710ms]
+      src = https://www.ikea.com/global/assets/dwf/in-clude/in-clude.min.js
+      kind = module
+      cacheable = true
+      bytes = 8116
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5710ms]
+      src = https://www.ikea.com/global/assets/dwf/in-clude/in-clude.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5710ms]
+      src = https://www.ikea.com/global/assets/dwf/lower-funnel-fragments/root-8FSZM-l8.js
+      kind = module
+      cacheable = true
+      bytes = 14592
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5784ms]
+      src = https://www.ikea.com/global/assets/dwf/lower-funnel-fragments/root-8FSZM-l8.js
+      ms = 73
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5784ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      kind = module
+      cacheable = true
+      bytes = 10190
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5958ms]
+      kind = task
+      label = css.motion
+      ms = 168
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5958ms]
+      kind = module
+      label = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      ms = 174
+      api_calls = 79
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5958ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      ms = 174
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5958ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 174
+      api_calls = 79
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5958ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      kind = module
+      cacheable = true
+      bytes = 10190
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5958ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5958ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6099ms]
+      elapsed_ms = 6002
+      depth = 3
+      api_calls_since_last = 2779
+      api_calls_total = 2861
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6099ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 141
+      api_calls = 2258
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6099ms]
+      level = 1
+      kind = module
+      label = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      running_ms = 141
+      api_calls = 2258
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6099ms]
+      level = 2
+      kind = task
+      label = css.motion
+      running_ms = 81
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 1
+      calls = 1082
+      api = core.webapi.modules.element.html.Link fn (*core.webapi.modules.element.html.Link, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Link.getHref)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 2
+      calls = 1000
+      api = core.webapi.modules.element.html.Link fn (*core.webapi.modules.element.html.Link) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 3
+      calls = 84
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 4
+      calls = 80
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 5
+      calls = 65
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 6
+      calls = 49
+      api = core.webapi.modules.dom.CData fn (*const core.webapi.modules.dom.CData, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.CData.getDomData)).@"fn".return_type.?).error_union.error_set![]const u16
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 7
+      calls = 49
+      api = core.webapi.modules.dom.DOMTreeWalker fn (*core.webapi.modules.dom.DOMTreeWalker, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.DOMTreeWalker.nextNode)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      rank = 8
+      calls = 48
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6099ms]
+      flushes = 2
+      cache_hits = 0
+      ms = 192
+      max_ms = 96
+      style_ms = 0
+      build_ms = 192
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8101ms]
+      elapsed_ms = 8004
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 2861
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8101ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2143
+      api_calls = 2258
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8101ms]
+      level = 1
+      kind = module
+      label = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      running_ms = 2143
+      api_calls = 2258
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8101ms]
+      level = 2
+      kind = task
+      label = css.motion
+      running_ms = 2083
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      flushes = 2
+      cache_hits = 0
+      ms = 192
+      max_ms = 96
+      style_ms = 0
+      build_ms = 192
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8461ms]
+      kind = task
+      label = css.motion
+      ms = 2443
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8461ms]
+      kind = module
+      label = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 2503
+      api_calls = 2258
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8461ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 2503
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8461ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 2503
+      api_calls = 2258
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8462ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8462ms]
+      src = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.d2ac7bfa.bundle.js
+      kind = module
+      cacheable = true
+      bytes = 258264
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8462ms]
+      src = https://www.ikea.com/us/en/user-generated-content/rr-pip/app/rr-pip.d2ac7bfa.bundle.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8463ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-4fbc8821.js
+      kind = module
+      cacheable = true
+      bytes = 687900
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8463ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/leave-review/fragments/rr-leave-review.bundle-4fbc8821.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8463ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/report-review/fragments/rr-report-review.bundle-4fbc8821.js
+      kind = module
+      cacheable = true
+      bytes = 117995
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8463ms]
+      src = https://www.ikea.com/us/en/ugc/ratings-reviews/report-review/fragments/rr-report-review.bundle-4fbc8821.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8463ms]
+      src = https://www.ikea.com/global/assets/dwf/listing/client-B5MYQtEB.js
+      kind = module
+      cacheable = true
+      bytes = 14302
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8464ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+      heap_used_mb = 8
+      heap_total_mb = 10
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.ikea.com/global/assets/dwf/listing/client-B5MYQtEB.js>
+        y:2
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/listing/client-B5MYQtEB.js
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8475ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8476ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8477ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      kind = module
+      cacheable = true
+      bytes = 27813
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8477ms]
+      src = https://www.ikea.com/global/assets/dwf/hri/root-DGzYp_FF.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8477ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      kind = module
+      cacheable = true
+      bytes = 10190
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8477ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/root-Bi1aG64V.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8477ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/main-ByCXmkGO.js
+      kind = module
+      cacheable = true
+      bytes = 402605
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8641ms]
+      ms = 96
+      style_ms = 0
+      build_ms = 96
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 152
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8719ms]
+      ms = 67
+      style_ms = 0
+      build_ms = 67
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 152
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8804ms]
+      ms = 69
+      style_ms = 0
+      build_ms = 69
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 152
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8819ms]
+      kind = module
+      label = https://www.ikea.com/global/assets/dwf/nav/main-ByCXmkGO.js
+      ms = 342
+      api_calls = 56
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8819ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/main-ByCXmkGO.js
+      ms = 342
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8819ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 342
+      api_calls = 56
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8820ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/instantpage-CyzbhCwV.js
+      kind = module
+      cacheable = true
+      bytes = 993
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8820ms]
+      src = https://www.ikea.com/global/assets/dwf/nav/instantpage-CyzbhCwV.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8820ms]
+      src = https://www.ikea.com/us/en/experiment-fragment/scripts/index-SPEL7CBO.js
+      kind = module
+      cacheable = true
+      bytes = 147956
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8831ms]
+      src = https://www.ikea.com/us/en/experiment-fragment/scripts/index-SPEL7CBO.js
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8832ms]
+      src = https://www.ikea.com/us/en/search/v2/box.B8R4DbzP.js
+      kind = module
+      cacheable = true
+      bytes = 81422
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8923ms]
+      src = https://www.ikea.com/us/en/search/v2/box.B8R4DbzP.js
+      ms = 91
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8923ms]
+      src = https://www.ikea.com/us/en/nudge/main.DolB5khJ.js
+      kind = module
+      cacheable = true
+      bytes = 40177
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8962ms]
+      src = https://www.ikea.com/us/en/nudge/main.DolB5khJ.js
+      ms = 39
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8963ms]
+      src = https://www.ikea.com/us/en/loyalty/wlo-modal/assets/index-VnjSP32Y.js
+      kind = module
+      cacheable = true
+      bytes = 52927
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8966ms]
+      src = https://www.ikea.com/us/en/loyalty/wlo-modal/assets/index-VnjSP32Y.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8966ms]
+      src = https://www.ikea.com/us/en/shoppingcart/agent/agent-3-3-0.BPkoPD0z.js
+      kind = module
+      cacheable = true
+      bytes = 38758
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+8967ms]
+      src = https://www.ikea.com/us/en/shoppingcart/agent/agent-3-3-0.BPkoPD0z.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+8967ms]
+      src = https://www.ikea.com/us/en/ingka-isx-billie-widget/assets/index-E6S6tkWM.js
+      kind = module
+      cacheable = true
+      bytes = 183117
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9074ms]
+      kind = module
+      label = https://www.ikea.com/us/en/ingka-isx-billie-widget/assets/index-E6S6tkWM.js
+      ms = 107
+      api_calls = 92
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9074ms]
+      src = https://www.ikea.com/us/en/ingka-isx-billie-widget/assets/index-E6S6tkWM.js
+      ms = 106
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9074ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 107
+      api_calls = 92
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9075ms]
+      src = https://www.ikea.com/us/en/marketing-tags/scripts/mt-script-loader.36b91e6a.js
+      kind = module
+      cacheable = true
+      bytes = 12526
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9076ms]
+      src = https://www.ikea.com/us/en/marketing-tags/scripts/mt-script-loader.36b91e6a.js
+      ms = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.102s]
+      elapsed_ms = 10005
+      depth = 2
+      api_calls_since_last = 703
+      api_calls_total = 3564
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.102s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1025
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.102s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1025
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 1
+      calls = 153
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 2
+      calls = 76
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 3
+      calls = 68
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 4
+      calls = 28
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 5
+      calls = 25
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 6
+      calls = 25
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, ?*core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.insertBefore)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 7
+      calls = 23
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, ?[]const u8, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElementNS)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      rank = 8
+      calls = 16
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.setClassName)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      flushes = 5
+      cache_hits = 0
+      ms = 424
+      max_ms = 96
+      style_ms = 0
+      build_ms = 424
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 5
+      by_dirty = 5
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.354s]
+      kind = task
+      label = css.motion
+      ms = 2277
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+11.354s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, ?u32) void
+      heap_used_mb = 11
+      heap_total_mb = 15
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.ikea.com/us/en/loyalty/wlo-modal/assets/index-VnjSP32Y.js>
+        n:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.355s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2278
+      api_calls = 15
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.355s]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 26819
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.359s]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.359s]
+      src = https://www.ikea.com/us/en/content-rec/fragments/static/initer.baa4ef2e.js
+      kind = module
+      cacheable = true
+      bytes = 3795
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.36s]
+      src = https://www.ikea.com/us/en/content-rec/fragments/static/initer.baa4ef2e.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.36s]
+      src = https://www.ikea.com/us/en/analytics/scripts/incognito.52532597.js
+      kind = javascript
+      cacheable = true
+      bytes = 22984
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.364s]
+      src = https://www.ikea.com/us/en/analytics/scripts/incognito.52532597.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.364s]
+      src = https://www.ikea.com/us/en/favs-agent/agent/agent-list-agent-v1-84-6.DJjwSaOz.js
+      kind = module
+      cacheable = true
+      bytes = 107
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.366s]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+11.378s]
+      source = fetch
+      url = https://www.ikea.com/us/en/shoppingcart/data/phrase/en-US.json
+      status = 200
+      len = 80638
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+11.428s]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/4244663a-4a15-47ea-a1da-49d65bf37f90/4244663a-4a15-47ea-a1da-49d65bf37f90.json
+      status = 200
+      len = 4569
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.432s]
+      src = https://www.ikea.com/us/en/favs-agent/agent/agent-list-agent-v1-84-6.DJjwSaOz.js
+      ms = 67
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.432s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+11.433s]
+      url = https://www.ikea.com/us/en/shoppingcart/data/phrase/en-US.json
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+11.433s]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.433s]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.103s]
+      elapsed_ms = 12006
+      depth = 2
+      api_calls_since_last = 223
+      api_calls_total = 3787
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 671
+      api_calls = 32
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 669
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 1
+      calls = 58
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 2
+      calls = 24
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 3
+      calls = 17
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 4
+      calls = 10
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 5
+      calls = 8
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 6
+      calls = 8
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 7
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      flushes = 5
+      cache_hits = 0
+      ms = 424
+      max_ms = 96
+      style_ms = 0
+      build_ms = 424
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 5
+      by_dirty = 5
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.826s]
+      kind = task
+      label = css.motion
+      ms = 2392
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+13.826s]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+      heap_used_mb = 12
+      heap_total_mb = 16
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.ikea.com/us/en/ingka-isx-billie-widget/assets/index-E6S6tkWM.js>
+        <anonymous>:6
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.826s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2394
+      api_calls = 34
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+13.841s]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.072s]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.072s]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.104s]
+      elapsed_ms = 14007
+      depth = 2
+      api_calls_since_last = 3198
+      api_calls_total = 6985
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 278
+      api_calls = 3196
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 1
+      kind = microtasks
+      label = module_resolution
+      running_ms = 263
+      api_calls = 3188
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 1
+      calls = 722
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 2
+      calls = 575
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.childNodes)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.ChildNodes
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 3
+      calls = 575
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 4
+      calls = 574
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 5
+      calls = 420
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 6
+      calls = 104
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 7
+      calls = 101
+      api = core.webapi.modules.dom.CData fn (*const core.webapi.modules.dom.CData, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.CData.getDomData)).@"fn".return_type.?).error_union.error_set![]const u16
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      rank = 8
+      calls = 47
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createTextNode)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.104s]
+      flushes = 6
+      cache_hits = 0
+      ms = 534
+      max_ms = 110
+      style_ms = 0
+      build_ms = 534
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 6
+      by_dirty = 6
+      by_retry = 0
+      by_viewport = 6
+      by_engine = 6
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.433s]
+      ms = 71
+      style_ms = 0
+      build_ms = 71
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.105s]
+      elapsed_ms = 16008
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 6985
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.105s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2279
+      api_calls = 3196
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.105s]
+      level = 1
+      kind = microtasks
+      label = module_resolution
+      running_ms = 2264
+      api_calls = 3188
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.105s]
+      flushes = 7
+      cache_hits = 0
+      ms = 605
+      max_ms = 110
+      style_ms = 0
+      build_ms = 605
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 7
+      by_dirty = 7
+      by_retry = 0
+      by_viewport = 7
+      by_engine = 7
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.106s]
+      elapsed_ms = 18009
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 6985
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.106s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 4280
+      api_calls = 3196
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.106s]
+      level = 1
+      kind = microtasks
+      label = module_resolution
+      running_ms = 4265
+      api_calls = 3188
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.106s]
+      flushes = 7
+      cache_hits = 0
+      ms = 605
+      max_ms = 110
+      style_ms = 0
+      build_ms = 605
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 7
+      by_dirty = 7
+      by_retry = 0
+      by_viewport = 7
+      by_engine = 7
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.095s]

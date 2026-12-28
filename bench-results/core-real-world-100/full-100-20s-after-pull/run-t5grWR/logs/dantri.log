@@ -1,0 +1,4159 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-83yHAx/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+87ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-83yHAx/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://dantri.com.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+194ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+194ms]
+      bytes = 11024
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+224ms]
+      bytes = 903459
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+225ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 363
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+226ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+226ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 385
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+226ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+226ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 11683
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+228ms]
+      src = https://dantri.com.vn/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+228ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 396
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+228ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+230ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1733
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+230ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+238ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4947
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+238ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+238ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2074
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+238ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+238ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 6755
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+240ms]
+      src = https://dantri.com.vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+256ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4988
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+256ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+256ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 3248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+257ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+257ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1095
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+257ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+257ms]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 131
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+257ms]
+      src = https://dantri.com.vn/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+625ms]
+      kind = task
+      label = css.motion
+      ms = 359
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+625ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 401
+      api_calls = 280
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+909ms]
+      source = xhr
+      url = https://logsbin.dantri.com.vn/rec/dantri_com_vn
+      status = 200
+      len = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1080ms]
+      src = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      kind = javascript
+      cacheable = true
+      bytes = 399037
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1214ms]
+      ms = 85
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1275ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1340ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1410ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1483ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1561ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1640ms]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1740ms]
+      ms = 80
+      style_ms = 0
+      build_ms = 80
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1809ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1876ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1950ms]
+      ms = 67
+      style_ms = 0
+      build_ms = 67
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2020ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2088ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2098ms]
+      elapsed_ms = 2001
+      depth = 3
+      api_calls_since_last = 562
+      api_calls_total = 562
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1018
+      api_calls = 276
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 1
+      kind = script
+      label = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      running_ms = 1018
+      api_calls = 276
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 3
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 1
+      calls = 183
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 2
+      calls = 158
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 3
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 4
+      calls = 12
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 5
+      calls = 11
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 6
+      calls = 11
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 7
+      calls = 10
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 8
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      flushes = 13
+      cache_hits = 0
+      ms = 838
+      max_ms = 85
+      style_ms = 0
+      build_ms = 838
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 13
+      by_dirty = 13
+      by_retry = 0
+      by_viewport = 13
+      by_engine = 13
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2155ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2160ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js>
+        <anonymous>:2
+        <anonymous>:2
+        update:2
+        me:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        t.default.handler:2
+        r:2
+        <anonymous>:2
+        value:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        l:2
+        i:2
+        <anonymous>:2
+        <anonymous>:2
+        t:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2222ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2289ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2360ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2436ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2513ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2590ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2661ms]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2735ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2824ms]
+      ms = 77
+      style_ms = 0
+      build_ms = 77
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2893ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2963ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3033ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3104ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3174ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3245ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3317ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3387ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3458ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3533ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3606ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3678ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3750ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3824ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3899ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3971ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4044ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+4081ms]
+      ms = 3000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4099ms]
+      elapsed_ms = 4002
+      depth = 3
+      api_calls_since_last = 27
+      api_calls_total = 589
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4099ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 3019
+      api_calls = 303
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4099ms]
+      level = 1
+      kind = script
+      label = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      running_ms = 3019
+      api_calls = 303
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4099ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 43
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4099ms]
+      rank = 1
+      calls = 27
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4099ms]
+      flushes = 40
+      cache_hits = 0
+      ms = 2508
+      max_ms = 85
+      style_ms = 0
+      build_ms = 2508
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 40
+      by_dirty = 40
+      by_retry = 0
+      by_viewport = 40
+      by_engine = 40
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4116ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4127ms]
+      url = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4127ms]
+      kind = script
+      label = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      ms = 3047
+      api_calls = 303
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4127ms]
+      src = https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js
+      ms = 3047
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4127ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 3047
+      api_calls = 303
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4224ms]
+      ms = 84
+      style_ms = 0
+      build_ms = 84
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4292ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4360ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4431ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4505ms]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4579ms]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4652ms]
+      ms = 68
+      style_ms = 0
+      build_ms = 68
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4842ms]
+      kind = layout
+      label = build
+      ms = 186
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4842ms]
+      ms = 186
+      style_ms = 0
+      build_ms = 186
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4923ms]
+      ms = 76
+      style_ms = 0
+      build_ms = 76
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4994ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5065ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5140ms]
+      ms = 70
+      style_ms = 0
+      build_ms = 70
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5211ms]
+      ms = 68
+      style_ms = 0
+      build_ms = 68
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5279ms]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5350ms]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5424ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5498ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5572ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5640ms]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5710ms]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5780ms]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5849ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5919ms]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5988ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6057ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6100ms]
+      elapsed_ms = 6003
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 589
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6100ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1973
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6100ms]
+      level = 1
+      kind = layout
+      label = build
+      running_ms = 36
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6100ms]
+      flushes = 66
+      cache_hits = 0
+      ms = 4340
+      max_ms = 186
+      style_ms = 0
+      build_ms = 4340
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 66
+      by_dirty = 66
+      by_retry = 0
+      by_viewport = 66
+      by_engine = 66
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6126ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6196ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6270ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6351ms]
+      ms = 73
+      style_ms = 0
+      build_ms = 73
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6425ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6500ms]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6583ms]
+      ms = 73
+      style_ms = 0
+      build_ms = 73
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6660ms]
+      ms = 68
+      style_ms = 0
+      build_ms = 68
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6736ms]
+      ms = 67
+      style_ms = 0
+      build_ms = 67
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6900ms]
+      kind = layout
+      label = build
+      ms = 150
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6900ms]
+      ms = 150
+      style_ms = 0
+      build_ms = 150
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6983ms]
+      ms = 69
+      style_ms = 0
+      build_ms = 69
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7059ms]
+      ms = 69
+      style_ms = 0
+      build_ms = 69
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7130ms]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7200ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+7206ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) bool
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/common-1-0-1.047a78cce54a3af40f68.js>
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7326ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7326ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7483ms]
+      kind = layout
+      label = build
+      ms = 145
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7483ms]
+      ms = 145
+      style_ms = 0
+      build_ms = 145
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7566ms]
+      ms = 68
+      style_ms = 0
+      build_ms = 68
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7648ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7729ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7810ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7877ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7943ms]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8010ms]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8079ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8101ms]
+      elapsed_ms = 8004
+      depth = 2
+      api_calls_since_last = 1013
+      api_calls_total = 1602
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8101ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3974
+      api_calls = 1013
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8101ms]
+      level = 1
+      kind = layout
+      label = build
+      running_ms = 14
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 1
+      calls = 273
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 2
+      calls = 156
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 3
+      calls = 155
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 4
+      calls = 117
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 5
+      calls = 78
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 6
+      calls = 78
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 7
+      calls = 39
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.remove)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      rank = 8
+      calls = 39
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8101ms]
+      flushes = 90
+      cache_hits = 0
+      ms = 6104
+      max_ms = 186
+      style_ms = 0
+      build_ms = 6104
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 90
+      by_dirty = 90
+      by_retry = 0
+      by_viewport = 90
+      by_engine = 90
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8147ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8214ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8281ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8348ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8416ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8493ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8572ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8649ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8717ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8785ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8854ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8922ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8991ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9061ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9130ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9200ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9270ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9341ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9411ms]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9482ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9554ms]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9626ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9698ms]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9781ms]
+      ms = 71
+      style_ms = 0
+      build_ms = 71
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9859ms]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9936ms]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.009s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.081s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.102s]
+      elapsed_ms = 10005
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 1602
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.102s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5975
+      api_calls = 1013
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.102s]
+      level = 1
+      kind = layout
+      label = build
+      running_ms = 9
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.102s]
+      flushes = 118
+      cache_hits = 0
+      ms = 7813
+      max_ms = 186
+      style_ms = 0
+      build_ms = 7813
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 118
+      by_dirty = 118
+      by_retry = 0
+      by_viewport = 118
+      by_engine = 118
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.153s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.171s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 6044
+      api_calls = 1013
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+10.171s]
+      src = https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js
+      kind = javascript
+      cacheable = true
+      bytes = 6313
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.172s]
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js>
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+10.183s]
+      src = https://cdnweb.dantri.com.vn/dist/trang-chu-v3-1-0-1.efe17b3eb0f18b981473.js
+      ms = 11
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.328s]
+      kind = task
+      label = css.motion
+      ms = 1145
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.328s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1145
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.328s]
+      src = https://tracking.dantri.com.vn/matomo.js
+      kind = javascript
+      cacheable = true
+      bytes = 68294
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.34s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+11.341s]
+      name = https://tracking.dantri.com.vn/matomo.js
+      exception = 
+      line = 34
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+11.341s]
+      url = https://tracking.dantri.com.vn/matomo.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.44s]
+      ms = 91
+      style_ms = 0
+      build_ms = 91
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.527s]
+      ms = 75
+      style_ms = 0
+      build_ms = 75
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.627s]
+      ms = 83
+      style_ms = 0
+      build_ms = 83
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.714s]
+      ms = 67
+      style_ms = 0
+      build_ms = 67
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.797s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.888s]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.959s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.029s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.101s]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.103s]
+      elapsed_ms = 12006
+      depth = 3
+      api_calls_since_last = 83
+      api_calls_total = 1685
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 775
+      api_calls = 74
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 1
+      kind = script
+      label = https://tracking.dantri.com.vn/matomo.js
+      running_ms = 775
+      api_calls = 74
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.103s]
+      level = 2
+      kind = microtasks
+      label = after_evaluate
+      running_ms = 762
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 1
+      calls = 12
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 2
+      calls = 9
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator, *core.browser.Frame) *core.webapi.modules.html.PluginArray.MimeTypeArray
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator, *core.browser.Frame) ?*core.webapi.modules.html.NavigatorUAData
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.screen.Screen fn (*const core.webapi.modules.screen.Screen, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.103s]
+      flushes = 128
+      cache_hits = 0
+      ms = 8510
+      max_ms = 186
+      style_ms = 0
+      build_ms = 8510
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 128
+      by_dirty = 128
+      by_retry = 0
+      by_viewport = 128
+      by_engine = 128
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.173s]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.283s]
+      kind = layout
+      label = build
+      ms = 100
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.283s]
+      ms = 100
+      style_ms = 0
+      build_ms = 100
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.354s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.424s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.498s]
+      ms = 67
+      style_ms = 0
+      build_ms = 67
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.572s]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.655s]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.758s]
+      ms = 73
+      style_ms = 0
+      build_ms = 73
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.837s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.905s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.974s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.043s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.115s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.185s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.255s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.327s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.398s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.47s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.542s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.615s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.686s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.761s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.834s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.907s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.979s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.052s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.104s]
+      elapsed_ms = 14007
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 1685
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2776
+      api_calls = 74
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 1
+      kind = script
+      label = https://tracking.dantri.com.vn/matomo.js
+      running_ms = 2776
+      api_calls = 74
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 2
+      kind = microtasks
+      label = after_evaluate
+      running_ms = 2763
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.104s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 37
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.105s]
+      flushes = 154
+      cache_hits = 0
+      ms = 10181
+      max_ms = 186
+      style_ms = 0
+      build_ms = 10181
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 154
+      by_dirty = 154
+      by_retry = 0
+      by_viewport = 154
+      by_engine = 154
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.128s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.2s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.273s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+14.329s]
+      ms = 3000
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.357s]
+      ms = 72
+      style_ms = 0
+      build_ms = 72
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.369s]
+      kind = microtasks
+      label = after_evaluate
+      ms = 3028
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.369s]
+      kind = script
+      label = https://tracking.dantri.com.vn/matomo.js
+      ms = 3041
+      api_calls = 74
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.369s]
+      src = https://tracking.dantri.com.vn/matomo.js
+      ms = 3040
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.369s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 3041
+      api_calls = 74
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.369s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      kind = javascript
+      cacheable = true
+      bytes = 397089
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.383s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 7
+      heap_total_mb = 9
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN>
+        <anonymous>:5
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+14.399s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.494s]
+      ms = 86
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.565s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.64s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.721s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.803s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.888s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.957s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.026s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.096s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.168s]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.243s]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.315s]
+      ms = 65
+      style_ms = 0
+      build_ms = 65
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.388s]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.459s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.531s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.613s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.695s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.775s]
+      ms = 63
+      style_ms = 0
+      build_ms = 63
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.846s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.917s]
+      ms = 62
+      style_ms = 0
+      build_ms = 62
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.986s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.053s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.106s]
+      elapsed_ms = 16009
+      depth = 3
+      api_calls_since_last = 145
+      api_calls_total = 1830
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.106s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1737
+      api_calls = 145
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.106s]
+      level = 1
+      kind = script
+      label = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      running_ms = 1737
+      api_calls = 145
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.106s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 44
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 1
+      calls = 37
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 2
+      calls = 33
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 3
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._innerHTML)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 6
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, *core.browser.Frame) core.webapi.modules.html.Window.Access
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.106s]
+      flushes = 180
+      cache_hits = 0
+      ms = 11847
+      max_ms = 186
+      style_ms = 0
+      build_ms = 11847
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 180
+      by_dirty = 180
+      by_retry = 0
+      by_viewport = 180
+      by_engine = 180
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.121s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.194s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.289s]
+      ms = 84
+      style_ms = 0
+      build_ms = 84
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.365s]
+      ms = 66
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.45s]
+      ms = 74
+      style_ms = 0
+      build_ms = 74
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.527s]
+      ms = 67
+      style_ms = 0
+      build_ms = 67
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.623s]
+      ms = 83
+      style_ms = 0
+      build_ms = 83
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.7s]
+      ms = 64
+      style_ms = 0
+      build_ms = 64
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.773s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.845s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.915s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.986s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.057s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.13s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.2s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.271s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.341s]
+      ms = 58
+      style_ms = 0
+      build_ms = 58
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 134
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.352s]
+      kind = script
+      label = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      ms = 2983
+      api_calls = 145
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.352s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN
+      ms = 2983
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.352s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 2983
+      api_calls = 145
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+17.353s]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+      heap_used_mb = 7
+      heap_total_mb = 11
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-PM6G9ZN>
+        SA:571
+        RA:569
+        IC:601
+        HC:599
+        AF:654
+        BF:655
+        DF:660
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+17.362s]
+      src = https://dantri.com.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 281
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.457s]
+      ms = 83
+      style_ms = 0
+      build_ms = 83
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.527s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.6s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.678s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.756s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.836s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.903s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.97s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.036s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.103s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.107s]
+      elapsed_ms = 18010
+      depth = 3
+      api_calls_since_last = 159
+      api_calls_total = 1989
+      in_api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, ?*core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.insertBefore)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.107s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 755
+      api_calls = 159
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.107s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 755
+      api_calls = 159
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.107s]
+      level = 2
+      kind = script
+      label = https://dantri.com.vn/
+      running_ms = 745
+      api_calls = 7
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 1
+      calls = 25
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 2
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 3
+      calls = 12
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) [:0]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 4
+      calls = 10
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 5
+      calls = 7
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 7
+      calls = 6
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.107s]
+      flushes = 207
+      cache_hits = 0
+      ms = 13562
+      max_ms = 186
+      style_ms = 0
+      build_ms = 13562
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 207
+      by_dirty = 207
+      by_retry = 0
+      by_viewport = 207
+      by_engine = 207
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.17s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.236s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.302s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.369s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.436s]
+      ms = 60
+      style_ms = 1
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.515s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.593s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.669s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.736s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.803s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.871s]
+      ms = 61
+      style_ms = 0
+      build_ms = 61
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.938s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.006s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.074s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.096s]
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.143s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.211s]
+      ms = 59
+      style_ms = 0
+      build_ms = 59
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.281s]
+      ms = 60
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 136
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true

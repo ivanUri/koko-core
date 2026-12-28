@@ -1,0 +1,111 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-9XSVBD/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+86ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-9XSVBD/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+143ms]
+      url = https://crates.io/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+649ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+649ms]
+      bytes = 1486
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+649ms]
+      bytes = 5989
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+652ms]
+      src = https://crates.io/
+      kind = javascript
+      cacheable = false
+      bytes = 440
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+652ms]
+      src = https://crates.io/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+652ms]
+      src = https://crates.io/
+      kind = javascript
+      cacheable = false
+      bytes = 386
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+652ms]
+      src = https://crates.io/
+      ms = 0
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+656ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+656ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+656ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+656ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+659ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+659ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+660ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+660ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+660ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+660ms]
+      rank = 1
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+660ms]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+660ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+660ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+660ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, ?core.webapi.modules.html.Window.FunctionSetter) void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+660ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, ?core.webapi.modules.html.Window.FunctionSetter) void
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+660ms]
+      elapsed_ms = 563
+      api_calls = 7
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+660ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+662ms]

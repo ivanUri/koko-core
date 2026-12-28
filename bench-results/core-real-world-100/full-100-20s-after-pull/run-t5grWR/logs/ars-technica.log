@@ -1,0 +1,232 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-uLCOS0/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+87ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-uLCOS0/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+133ms]
+      url = https://arstechnica.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+952ms]
+      status = 405
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  frame : navigate non-2xx document . . . . . . . . . . . [0m[+952ms]
+      url = https://arstechnica.com/
+      status = 405
+      type = root
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+952ms]
+      bytes = 2103
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+953ms]
+      bytes = 2103
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+954ms]
+      src = https://arstechnica.com/
+      kind = javascript
+      cacheable = false
+      bytes = 765
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+954ms]
+      src = https://arstechnica.com/
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2098ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 2
+      api_calls_total = 2
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1145
+      api_calls = 2
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2098ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1145
+      api_calls = 2
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2098ms]
+      rank = 1
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2429ms]
+      src = https://8eb60cfff851.d9a656b7.us-east-2.token.awswaf.com/8eb60cfff851/3d5d6f3ad3d5/90b6a275d9e0/challenge.js
+      kind = javascript
+      cacheable = true
+      bytes = 885712
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2482ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+      heap_used_mb = 5
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://8eb60cfff851.d9a656b7.us-east-2.token.awswaf.com/8eb60cfff851/3d5d6f3ad3d5/90b6a275d9e0/challenge.js>
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2504ms]
+      src = https://8eb60cfff851.d9a656b7.us-east-2.token.awswaf.com/8eb60cfff851/3d5d6f3ad3d5/90b6a275d9e0/challenge.js
+      ms = 74
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2843ms]
+      src = https://8eb60cfff851.d9a656b7.us-east-2.captcha.awswaf.com/8eb60cfff851/3d5d6f3ad3d5/90b6a275d9e0/captcha.js
+      kind = javascript
+      cacheable = true
+      bytes = 177357
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2851ms]
+      src = https://8eb60cfff851.d9a656b7.us-east-2.captcha.awswaf.com/8eb60cfff851/3d5d6f3ad3d5/90b6a275d9e0/captcha.js
+      ms = 7
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2851ms]
+      src = https://arstechnica.com/
+      kind = javascript
+      cacheable = false
+      bytes = 377
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2852ms]
+      src = https://arstechnica.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2852ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1899
+      api_calls = 74
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2867ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2868ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2917ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1964
+      api_calls = 773
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+2920ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+2920ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+2920ms]
+      status = provider_present
+      http_status = 405
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+2920ms]
+      provider = aws_waf
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+2920ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+2923ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+2923ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+2923ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+2923ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 1
+      calls = 94
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 2
+      calls = 93
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 3
+      calls = 73
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 4
+      calls = 57
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 5
+      calls = 57
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 6
+      calls = 37
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 7
+      calls = 30
+      api = core.webapi.modules.html.PluginArray.Plugin fn (*const core.webapi.modules.html.PluginArray.Plugin) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      rank = 8
+      calls = 26
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createTextNode)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2923ms]
+      flushes = 1
+      cache_hits = 1
+      ms = 14
+      max_ms = 14
+      style_ms = 0
+      build_ms = 8
+      compute_ms = 6
+      snapshot_ms = 0
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+2923ms]
+      elapsed_ms = 2826
+      api_calls = 778
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+2924ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+2926ms]

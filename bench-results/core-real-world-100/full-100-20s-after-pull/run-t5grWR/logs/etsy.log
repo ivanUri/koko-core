@@ -1,0 +1,155 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-DFbNtO/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+85ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-DFbNtO/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+144ms]
+      url = https://www.etsy.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+438ms]
+      status = 403
+      content_type = text/html;charset=utf-8
+
+[0;32mINFO[0m  frame : navigate non-2xx document . . . . . . . . . . . [0m[+438ms]
+      url = https://www.etsy.com/
+      status = 403
+      type = root
+      content_type = text/html;charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+438ms]
+      bytes = 779
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+438ms]
+      bytes = 779
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://www.etsy.com/
+      kind = javascript
+      cacheable = false
+      bytes = 412
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+439ms]
+      src = https://www.etsy.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+505ms]
+      src = https://ct.captcha-delivery.com/i.js
+      kind = javascript
+      cacheable = true
+      bytes = 18742
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      url = https://geo.captcha-delivery.com/interstitial/?initialCid=AHrlqAAAAAMA8X0R1a-cEcoAcRcyYQ%3D%3D&hash=D013AA612AB2224D03B2318D0F5B19&cid=_5W6t6xZdZYbtPswDfehyQXWXRsU3UzYa0jtAngc_urHY2ChMJPn~PUWh9kkNX5yBXEAfDQrcpZQcdyGmb8nuZgKUC4W3mLMzDQ~xRd~TN_cdRoH0H540Av~CEhRnUr8&referer=https%3A%2F%2Fwww.etsy.com%2F&s=46379&e=7fd54038a3e26962ae92dff8a19cddfbb628008d588c010c16437eb6d3f4fdd7e4ed89a9d1349238919758f26b3b5216&b=1593320&dm=cd
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 3
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+550ms]
+      src = https://ct.captcha-delivery.com/i.js
+      ms = 45
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+550ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 111
+      api_calls = 58
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+552ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 113
+      api_calls = 58
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+553ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+553ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+553ms]
+      status = access_denied
+      http_status = 403
+      recommendation = stop
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+553ms]
+      provider = datadome
+      iframe = true
+      script = true
+      navigation = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+553ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+554ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+554ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+554ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+554ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+554ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 1
+      calls = 15
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 2
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 3
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, *core.browser.Frame) *core.webapi.modules.navigation.History
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) [:0]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+554ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+554ms]
+      elapsed_ms = 458
+      api_calls = 58
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+554ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+557ms]

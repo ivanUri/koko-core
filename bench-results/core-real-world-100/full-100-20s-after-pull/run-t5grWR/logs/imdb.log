@@ -1,0 +1,150 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-5PauBe/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+88ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-5PauBe/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+136ms]
+      url = https://www.imdb.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1101ms]
+      status = 202
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1101ms]
+      bytes = 1997
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1101ms]
+      bytes = 1997
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1102ms]
+      src = https://www.imdb.com/
+      kind = javascript
+      cacheable = false
+      bytes = 771
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1102ms]
+      src = https://www.imdb.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1448ms]
+      src = https://fb423e1ef94f.6277d64d.us-east-1.token.awswaf.com/fb423e1ef94f/c3382d439950/916d943f6a58/challenge.js
+      kind = javascript
+      cacheable = true
+      bytes = 726887
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1493ms]
+      src = https://fb423e1ef94f.6277d64d.us-east-1.token.awswaf.com/fb423e1ef94f/c3382d439950/916d943f6a58/challenge.js
+      ms = 44
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1493ms]
+      src = https://www.imdb.com/
+      kind = javascript
+      cacheable = false
+      bytes = 462
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1495ms]
+      src = https://www.imdb.com/
+      ms = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1495ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 393
+      api_calls = 55
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1496ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 395
+      api_calls = 95
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+1497ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+1497ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+1497ms]
+      status = provider_present
+      http_status = 202
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+1497ms]
+      provider = aws_waf
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+1497ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+1498ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+1498ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+1498ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+1498ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+1500ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 1
+      calls = 34
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 2
+      calls = 31
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 3
+      calls = 12
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getScripts)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.collections.node_live.NodeLive(.tag_name_ns)
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 4
+      calls = 9
+      api = core.webapi.modules.webcrypto.Crypto fn (*core.webapi.modules.webcrypto.Crypto) *core.webapi.modules.webcrypto.SubtleCrypto
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 5
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._innerHTML)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 7
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.webcrypto.Crypto
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+1500ms]
+      elapsed_ms = 1401
+      api_calls = 128
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+1500ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+1502ms]

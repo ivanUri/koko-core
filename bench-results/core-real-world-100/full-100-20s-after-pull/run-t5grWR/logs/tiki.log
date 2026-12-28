@@ -1,0 +1,3953 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-KCi6lY/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+108ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-KCi6lY/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+162ms]
+      url = https://tiki.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+259ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+259ms]
+      bytes = 16376
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+267ms]
+      bytes = 224203
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+268ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 254
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+268ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+277ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2569
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+278ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+278ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 463
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+278ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+278ms]
+      src = https://tiki.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4170
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+279ms]
+      src = https://tiki.vn/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+426ms]
+      kind = task
+      label = css.motion
+      ms = 142
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+426ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 159
+      api_calls = 45
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+649ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/fa5f8105-443414f90607ce97.js
+      kind = javascript
+      cacheable = true
+      bytes = 7367
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+650ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/fa5f8105-443414f90607ce97.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+726ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/94960-901e256a733f5667.js
+      kind = javascript
+      cacheable = true
+      bytes = 11215
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+727ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/94960-901e256a733f5667.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+727ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/72401-6b7ef1f4790c6f1d.js
+      kind = javascript
+      cacheable = true
+      bytes = 14743
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+727ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/72401-6b7ef1f4790c6f1d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+727ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41956-7d25511d16e615f2.js
+      kind = javascript
+      cacheable = true
+      bytes = 10050
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+727ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41956-7d25511d16e615f2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+727ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.HeaderRevamp.84653c989d0167d0.js
+      kind = javascript
+      cacheable = true
+      bytes = 55752
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.HeaderRevamp.84653c989d0167d0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.UniversalFreeShipPlus.e8bbdbabe36252db.js
+      kind = javascript
+      cacheable = true
+      bytes = 4316
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.UniversalFreeShipPlus.e8bbdbabe36252db.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.BannersCarousel.ad2bebe30984bb06.js
+      kind = javascript
+      cacheable = true
+      bytes = 3720
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.BannersCarousel.ad2bebe30984bb06.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.QuickLinks.15c0c50bb9191840.js
+      kind = javascript
+      cacheable = true
+      bytes = 7102
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+728ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.QuickLinks.15c0c50bb9191840.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.PopularCategory.48070ef4dadec752.js
+      kind = javascript
+      cacheable = true
+      bytes = 3905
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.PopularCategory.48070ef4dadec752.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js
+      kind = javascript
+      cacheable = true
+      bytes = 16530
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/26263-52c8e79c83ea5a4c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10688-be1827939a45a544.js
+      kind = javascript
+      cacheable = true
+      bytes = 19345
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10688-be1827939a45a544.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.Footer.5b99130e731041a0.js
+      kind = javascript
+      cacheable = true
+      bytes = 372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/comp.Footer.5b99130e731041a0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+729ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/webpack-08b5bccf617f9047.js
+      kind = javascript
+      cacheable = true
+      bytes = 23583
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+730ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/webpack-08b5bccf617f9047.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+730ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js
+      kind = javascript
+      cacheable = true
+      bytes = 140954
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+732ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/framework-f55d27442d8ef3a2.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+732ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js
+      kind = javascript
+      cacheable = true
+      bytes = 106762
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+744ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/main-8ebb3e81abec70d6.js
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+765ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js
+      kind = javascript
+      cacheable = true
+      bytes = 1524889
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+848ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js
+      ms = 83
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+850ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/e5908a55-b3ca732fa51a1559.js
+      kind = javascript
+      cacheable = true
+      bytes = 3432
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+850ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/e5908a55-b3ca732fa51a1559.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+850ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js
+      kind = javascript
+      cacheable = true
+      bytes = 6875
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+850ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+850ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/54870-cb7a24586964e62d.js
+      kind = javascript
+      cacheable = true
+      bytes = 10433
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+850ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/54870-cb7a24586964e62d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+851ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10086-5a322843f20a0921.js
+      kind = javascript
+      cacheable = true
+      bytes = 23068
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+851ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/10086-5a322843f20a0921.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+851ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41905-98528449d453b5b4.js
+      kind = javascript
+      cacheable = true
+      bytes = 3315
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+851ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/41905-98528449d453b5b4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+851ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/47643-7ffd2b8d9b04ec5e.js
+      kind = javascript
+      cacheable = true
+      bytes = 221970
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+852ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/47643-7ffd2b8d9b04ec5e.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+852ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js
+      kind = javascript
+      cacheable = true
+      bytes = 8606
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+853ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/33979-b481ad01564961a1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+853ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/64433-18fe8a62b354943d.js
+      kind = javascript
+      cacheable = true
+      bytes = 33541
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+853ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/64433-18fe8a62b354943d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+853ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/17212-caf6a2cf1c50e4e7.js
+      kind = javascript
+      cacheable = true
+      bytes = 8933
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+853ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/17212-caf6a2cf1c50e4e7.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+853ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/HomepageRevamp-f20dae272bc5da4e.js
+      kind = javascript
+      cacheable = true
+      bytes = 101418
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+866ms]
+      src = https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/HomepageRevamp-f20dae272bc5da4e.js
+      ms = 12
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1072ms]
+      kind = layout
+      label = build
+      ms = 137
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1072ms]
+      ms = 137
+      style_ms = 0
+      build_ms = 137
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1180ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1180ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1295ms]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1295ms]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1404ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1404ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1516ms]
+      kind = layout
+      label = build
+      ms = 105
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1516ms]
+      ms = 105
+      style_ms = 0
+      build_ms = 105
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1624ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1624ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1736ms]
+      kind = layout
+      label = build
+      ms = 105
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1736ms]
+      ms = 105
+      style_ms = 0
+      build_ms = 105
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1844ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1844ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1957ms]
+      kind = layout
+      label = build
+      ms = 105
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1957ms]
+      ms = 105
+      style_ms = 0
+      build_ms = 105
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2065ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2065ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2121ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 8524
+      api_calls_total = 8524
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2121ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1255
+      api_calls = 7816
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2121ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1255
+      api_calls = 7816
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2121ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1255
+      api_calls = 7816
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2121ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 48
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 1
+      calls = 2639
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 2
+      calls = 1136
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 3
+      calls = 874
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 4
+      calls = 872
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 5
+      calls = 617
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 6
+      calls = 348
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 7
+      calls = 315
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      rank = 8
+      calls = 277
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2121ms]
+      flushes = 10
+      cache_hits = 0
+      ms = 1091
+      max_ms = 137
+      style_ms = 0
+      build_ms = 1091
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 10
+      by_dirty = 10
+      by_retry = 0
+      by_viewport = 10
+      by_engine = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2179ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2179ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2181ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      heap_used_mb = 16
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js>
+        <anonymous>:1
+        C:1
+        value:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2287ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2287ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2401ms]
+      kind = layout
+      label = build
+      ms = 105
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2401ms]
+      ms = 105
+      style_ms = 0
+      build_ms = 105
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2509ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2509ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2625ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2625ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2733ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2733ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2851ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2851ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2963ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2963ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 153
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2980ms]
+      0 = 
+  arg(1): Error (string)
+  arg(2): DMCA Badge update url failed (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2980ms]
+      0 = 
+  arg(1): FCI Footer mounted (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+2995ms]
+      0 = 
+  arg(1): k8s-fci (string)
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3173ms]
+      kind = layout
+      label = build
+      ms = 136
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3173ms]
+      ms = 136
+      style_ms = 0
+      build_ms = 136
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3287ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3287ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3409ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3409ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3522ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3522ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3642ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3642ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3755ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3755ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3877ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3877ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3990ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3990ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4114ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4114ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4122ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 2220
+      api_calls_total = 10744
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4122ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3256
+      api_calls = 10036
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4122ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3256
+      api_calls = 10036
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4122ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3256
+      api_calls = 10036
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4122ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 1
+      calls = 313
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 2
+      calls = 256
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 3
+      calls = 220
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 4
+      calls = 150
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 5
+      calls = 106
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 6
+      calls = 102
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 7
+      calls = 77
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      rank = 8
+      calls = 77
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4122ms]
+      flushes = 27
+      cache_hits = 0
+      ms = 2924
+      max_ms = 137
+      style_ms = 0
+      build_ms = 2924
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 27
+      by_dirty = 27
+      by_retry = 0
+      by_viewport = 27
+      by_engine = 27
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4227ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4227ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4242ms]
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+      heap_used_mb = 18
+      heap_total_mb = 23
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/42221-9ec7ddd2a95ec94e.js>
+        <anonymous>:1
+        C:1
+        value:1
+        ki:1
+        bi:1
+        yi:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4350ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4350ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4458ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4458ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4579ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4579ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4714ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4714ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4829ms]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4829ms]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4947ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4947ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5063ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5063ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5179ms]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5179ms]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5299ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5299ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5417ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5417ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5537ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5537ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5712ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5712ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5831ms]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5831ms]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5952ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5952ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6075ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6123ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 45
+      api_calls_total = 10789
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6123ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5257
+      api_calls = 10081
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6123ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 5257
+      api_calls = 10081
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6123ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 5257
+      api_calls = 10081
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6123ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 34
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 1
+      calls = 16
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 2
+      calls = 16
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 3
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6123ms]
+      flushes = 43
+      cache_hits = 0
+      ms = 4650
+      max_ms = 137
+      style_ms = 0
+      build_ms = 4650
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 43
+      by_dirty = 43
+      by_retry = 0
+      by_viewport = 43
+      by_engine = 43
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6199ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6199ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6213ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 18
+      heap_total_mb = 23
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6327ms]
+      kind = layout
+      label = build
+      ms = 113
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6327ms]
+      ms = 113
+      style_ms = 0
+      build_ms = 113
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6454ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6454ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6583ms]
+      kind = layout
+      label = build
+      ms = 113
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6583ms]
+      ms = 113
+      style_ms = 0
+      build_ms = 113
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6710ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6710ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6840ms]
+      kind = layout
+      label = build
+      ms = 112
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6840ms]
+      ms = 112
+      style_ms = 0
+      build_ms = 112
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6967ms]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6967ms]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7096ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7096ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7225ms]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7225ms]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7357ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7357ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7487ms]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7487ms]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7620ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7620ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7755ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7755ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7890ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7890ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8044ms]
+      kind = layout
+      label = build
+      ms = 128
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8044ms]
+      ms = 128
+      style_ms = 0
+      build_ms = 128
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8124ms]
+      elapsed_ms = 8004
+      depth = 4
+      api_calls_since_last = 30
+      api_calls_total = 10819
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8124ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7258
+      api_calls = 10111
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8124ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 7258
+      api_calls = 10111
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8124ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 7258
+      api_calls = 10111
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8124ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 53
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8124ms]
+      rank = 1
+      calls = 15
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8124ms]
+      rank = 2
+      calls = 15
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8124ms]
+      flushes = 58
+      cache_hits = 0
+      ms = 6320
+      max_ms = 137
+      style_ms = 0
+      build_ms = 6320
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 58
+      by_dirty = 58
+      by_retry = 0
+      by_viewport = 58
+      by_engine = 58
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8181ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8181ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8207ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 18
+      heap_total_mb = 23
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8320ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8320ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8457ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8457ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8597ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8597ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8736ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8736ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8878ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8878ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9021ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9021ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9165ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9165ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9337ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9337ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9450ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9450ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9597ms]
+      kind = layout
+      label = build
+      ms = 140
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9597ms]
+      ms = 140
+      style_ms = 0
+      build_ms = 140
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9711ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9711ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9858ms]
+      kind = layout
+      label = build
+      ms = 140
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9858ms]
+      ms = 140
+      style_ms = 0
+      build_ms = 140
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9971ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9971ms]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.12s]
+      kind = layout
+      label = build
+      ms = 142
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.12s]
+      ms = 142
+      style_ms = 0
+      build_ms = 142
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.125s]
+      elapsed_ms = 10005
+      depth = 3
+      api_calls_since_last = 27
+      api_calls_total = 10846
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.125s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9259
+      api_calls = 10138
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.125s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 9259
+      api_calls = 10138
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.125s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 9259
+      api_calls = 10138
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      rank = 1
+      calls = 8
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      rank = 2
+      calls = 7
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      rank = 3
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      rank = 4
+      calls = 4
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.125s]
+      flushes = 73
+      cache_hits = 0
+      ms = 8058
+      max_ms = 142
+      style_ms = 0
+      build_ms = 8058
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 73
+      by_dirty = 73
+      by_retry = 0
+      by_viewport = 73
+      by_engine = 73
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.235s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.235s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.239s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 18
+      heap_total_mb = 23
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        Ie:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        dispatch:1
+        <anonymous>:1
+        s:1
+        <anonymous>:1
+        forEach.e.<computed>:1
+        r:1
+        c:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        s:1
+        <anonymous>:1
+        forEach.e.<computed>:1
+        r:1
+        c:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.383s]
+      kind = layout
+      label = build
+      ms = 140
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.383s]
+      ms = 140
+      style_ms = 0
+      build_ms = 140
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.533s]
+      kind = layout
+      label = build
+      ms = 138
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.533s]
+      ms = 138
+      style_ms = 0
+      build_ms = 138
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.669s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.669s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.792s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.792s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.959s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.959s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.133s]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.133s]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.315s]
+      kind = layout
+      label = build
+      ms = 119
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.315s]
+      ms = 119
+      style_ms = 0
+      build_ms = 119
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.498s]
+      kind = layout
+      label = build
+      ms = 114
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.498s]
+      ms = 114
+      style_ms = 0
+      build_ms = 114
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.688s]
+      kind = layout
+      label = build
+      ms = 115
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.688s]
+      ms = 115
+      style_ms = 0
+      build_ms = 115
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.876s]
+      kind = layout
+      label = build
+      ms = 119
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.876s]
+      ms = 119
+      style_ms = 0
+      build_ms = 119
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.995s]
+      kind = layout
+      label = build
+      ms = 115
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.995s]
+      ms = 115
+      style_ms = 0
+      build_ms = 115
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.126s]
+      elapsed_ms = 12006
+      depth = 4
+      api_calls_since_last = 378
+      api_calls_total = 11224
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.126s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11260
+      api_calls = 10516
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.126s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 11260
+      api_calls = 10516
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.126s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 11260
+      api_calls = 10516
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.126s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 121
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 1
+      calls = 45
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 2
+      calls = 42
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 3
+      calls = 40
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 4
+      calls = 40
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 5
+      calls = 40
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 6
+      calls = 34
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 7
+      calls = 17
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      rank = 8
+      calls = 16
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.126s]
+      flushes = 85
+      cache_hits = 0
+      ms = 9465
+      max_ms = 142
+      style_ms = 0
+      build_ms = 9465
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 85
+      by_dirty = 85
+      by_retry = 0
+      by_viewport = 85
+      by_engine = 85
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.156s]
+      kind = layout
+      label = build
+      ms = 151
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.156s]
+      ms = 151
+      style_ms = 0
+      build_ms = 151
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.217s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+      heap_used_mb = 19
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://frontend.tikicdn.com/_desktop-next/_next/static/chunks/pages/_app-320bad0c13b0ed56.js>
+        <anonymous>:1
+        ri:1
+        Ss:1
+        <anonymous>:1
+        ws:1
+        is:1
+        jl:1
+        <anonymous>:1
+        ws:1
+        ls:1
+        S:1
+        T:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.336s]
+      kind = layout
+      label = build
+      ms = 117
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.336s]
+      ms = 117
+      style_ms = 0
+      build_ms = 117
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.51s]
+      kind = layout
+      label = build
+      ms = 113
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.51s]
+      ms = 113
+      style_ms = 0
+      build_ms = 113
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.687s]
+      kind = layout
+      label = build
+      ms = 115
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.687s]
+      ms = 115
+      style_ms = 0
+      build_ms = 115
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.869s]
+      kind = layout
+      label = build
+      ms = 120
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.869s]
+      ms = 120
+      style_ms = 0
+      build_ms = 120
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.931s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 12065
+      api_calls = 10531
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.931s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 12065
+      api_calls = 10531
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.189s]
+      kind = layout
+      label = build
+      ms = 149
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.189s]
+      ms = 149
+      style_ms = 0
+      build_ms = 149
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.303s]
+      kind = layout
+      label = build
+      ms = 113
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.303s]
+      ms = 113
+      style_ms = 0
+      build_ms = 113
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.442s]
+      kind = layout
+      label = build
+      ms = 124
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.442s]
+      ms = 124
+      style_ms = 0
+      build_ms = 124
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.575s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.575s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.69s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.69s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.807s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.807s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.924s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.924s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.042s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.042s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.127s]
+      elapsed_ms = 14007
+      depth = 4
+      api_calls_since_last = 378
+      api_calls_total = 11602
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13261
+      api_calls = 10894
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 1089
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 1089
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.127s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 74
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 1
+      calls = 130
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 2
+      calls = 56
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 3
+      calls = 32
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 4
+      calls = 23
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 5
+      calls = 21
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 6
+      calls = 19
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 7
+      calls = 18
+      api = core.webapi.modules.css.CSSStyleSheet fn (*core.webapi.modules.css.CSSStyleSheet, []const u8, ?u32, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleSheet.insertRule)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      rank = 8
+      calls = 11
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.127s]
+      flushes = 98
+      cache_hits = 0
+      ms = 11009
+      max_ms = 151
+      style_ms = 0
+      build_ms = 11009
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 98
+      by_dirty = 98
+      by_retry = 0
+      by_viewport = 98
+      by_engine = 98
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.161s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.161s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.281s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.281s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.405s]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.405s]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.585s]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.585s]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.705s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.705s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.826s]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.826s]
+      ms = 109
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.947s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.947s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.07s]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.07s]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.195s]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.195s]
+      ms = 110
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.322s]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.322s]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.45s]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.45s]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.58s]
+      kind = layout
+      label = build
+      ms = 113
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.58s]
+      ms = 113
+      style_ms = 0
+      build_ms = 113
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.71s]
+      kind = layout
+      label = build
+      ms = 112
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.71s]
+      ms = 112
+      style_ms = 0
+      build_ms = 112
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.842s]
+      kind = layout
+      label = build
+      ms = 113
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.842s]
+      ms = 113
+      style_ms = 0
+      build_ms = 113
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.973s]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.973s]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.105s]
+      kind = layout
+      label = build
+      ms = 112
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.105s]
+      ms = 112
+      style_ms = 0
+      build_ms = 112
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.128s]
+      elapsed_ms = 16008
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 11602
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.128s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15262
+      api_calls = 10894
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.128s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 3090
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.128s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 3090
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.128s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.128s]
+      flushes = 114
+      cache_hits = 0
+      ms = 12775
+      max_ms = 151
+      style_ms = 0
+      build_ms = 12775
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 114
+      by_dirty = 114
+      by_retry = 0
+      by_viewport = 114
+      by_engine = 114
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.233s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.233s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.362s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.362s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.491s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.491s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.622s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.622s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.754s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.754s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.887s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.887s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.018s]
+      kind = layout
+      label = build
+      ms = 105
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.018s]
+      ms = 105
+      style_ms = 0
+      build_ms = 105
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.152s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.152s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.286s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.286s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.423s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.423s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.559s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.559s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.696s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.696s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.835s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.835s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.973s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.973s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.105s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.105s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.129s]
+      elapsed_ms = 18009
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 11602
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.129s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17263
+      api_calls = 10894
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.129s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 5091
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.129s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 5091
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.129s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 9
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.129s]
+      flushes = 129
+      cache_hits = 0
+      ms = 14374
+      max_ms = 151
+      style_ms = 0
+      build_ms = 14374
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 129
+      by_dirty = 129
+      by_retry = 0
+      by_viewport = 129
+      by_engine = 129
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.226s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.226s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.389s]
+      kind = layout
+      label = build
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.389s]
+      ms = 108
+      style_ms = 0
+      build_ms = 108
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.551s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.551s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.716s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.716s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.881s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.881s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.048s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.048s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.121s]
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.214s]
+      kind = layout
+      label = build
+      ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.214s]
+      ms = 106
+      style_ms = 0
+      build_ms = 106
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.335s]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.335s]
+      ms = 107
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 156
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true

@@ -1,0 +1,1272 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-yOBfdp/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+111ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-yOBfdp/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+162ms]
+      url = https://www.figma.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+952ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+952ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1657ms]
+      bytes = 2136222
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1661ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 566
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1661ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1672ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 43
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 468
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3173
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 259
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5405
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 45
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 55
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1216
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2415
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 707
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2172
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2104
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2500
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2444
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2284
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2780
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2436
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1136
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1976
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2304
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1673ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1673ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2380
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2436
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2140
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1504
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2396
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2012
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2176
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1792
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2396
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2276
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1064
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2184
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1796
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2464
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1796
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1200
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1224
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1796
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2560
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1674ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1364
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1674ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 98859
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 762
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1160
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1165
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1174
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1675ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1675ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1676ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 119201
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1676ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1676ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1174
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1676ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1676ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 31239
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1677ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1677ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1182
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1677ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1678ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 990112
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1679ms]
+      src = https://www.figma.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1679ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1181
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1679ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1680ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 410932
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1172
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1186
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 8085
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1174
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1170
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 63
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1264
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1224
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 20362
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11481
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 142
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1681ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1681ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1682ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1682ms]
+      src = https://www.figma.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1286
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1682ms]
+      src = https://www.figma.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1905ms]
+      kind = task
+      label = css.motion
+      ms = 218
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2123ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 120
+      api_calls_total = 120
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2123ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 466
+      api_calls = 120
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2123ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 217
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2123ms]
+      rank = 1
+      calls = 116
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2123ms]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2123ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2123ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2123ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2787ms]
+      kind = task
+      label = css.motion
+      ms = 881
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2787ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1130
+      api_calls = 120
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+2876ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+2876ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+2876ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+2876ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+2961ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+2961ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+3007ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+3007ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+3008ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3008ms]
+      rank = 1
+      calls = 116
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3008ms]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3008ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3008ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3008ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+3008ms]
+      elapsed_ms = 2886
+      api_calls = 120
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+3008ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+3013ms]

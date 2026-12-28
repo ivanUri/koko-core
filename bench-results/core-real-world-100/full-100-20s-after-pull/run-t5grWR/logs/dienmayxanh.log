@@ -1,0 +1,762 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-OQr9IM/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+103ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-OQr9IM/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+156ms]
+      url = https://www.dienmayxanh.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+941ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+941ms]
+      bytes = 3958
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1142ms]
+      bytes = 973758
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1146ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1574
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1146ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1147ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 398
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1147ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1147ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 10419
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1149ms]
+      src = https://www.dienmayxanh.com/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1171ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 43
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1171ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1171ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 246
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1171ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1504
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1308
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1307
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1299
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1511
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 803
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1374
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 257
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 857
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 33
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1664
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 35
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 8192
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2422
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1466
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 73
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1451
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2962
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1509
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1467
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1172ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 61769
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1521
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1499
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1501
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1508
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1496
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1506
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1505
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1507
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 591
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1503
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1501
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 81
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1566
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7688
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 13123
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 35
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11066
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1173ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 90075
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 47587
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1503
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1496
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1501
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1503
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1505
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 326
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1174ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 273525
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1175ms]
+      src = https://www.dienmayxanh.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1175ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1500
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1175ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1175ms]
+      src = https://www.dienmayxanh.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11738
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1176ms]
+      src = https://www.dienmayxanh.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1788ms]
+      kind = task
+      label = css.motion
+      ms = 601
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2116ms]
+      elapsed_ms = 2002
+      depth = 2
+      api_calls_since_last = 149
+      api_calls_total = 149
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2116ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 974
+      api_calls = 149
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2116ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 323
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 1
+      calls = 63
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 2
+      calls = 27
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 3
+      calls = 18
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator, *core.browser.Frame) *core.webapi.modules.html.PluginArray
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 4
+      calls = 8
+      api = core.webapi.modules.html.PluginArray fn (*const core.webapi.modules.html.PluginArray) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 5
+      calls = 8
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.html.PluginArray.Plugin fn (*const core.webapi.modules.html.PluginArray.Plugin) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2116ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.element.html.Image fn (*core.webapi.modules.element.html.Image, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Image.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2939ms]
+      kind = task
+      label = css.motion
+      ms = 1146
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2939ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1797
+      api_calls = 149
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+3132ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+3132ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+3133ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+3133ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+3330ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+3331ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+3379ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+3379ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+3379ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 1
+      calls = 63
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 2
+      calls = 27
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 3
+      calls = 18
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator, *core.browser.Frame) *core.webapi.modules.html.PluginArray
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 4
+      calls = 8
+      api = core.webapi.modules.html.PluginArray fn (*const core.webapi.modules.html.PluginArray) u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 5
+      calls = 8
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.html.PluginArray.Plugin fn (*const core.webapi.modules.html.PluginArray.Plugin) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.element.html.Image fn (*core.webapi.modules.element.html.Image, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Image.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+3379ms]
+      elapsed_ms = 3265
+      api_calls = 149
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+3379ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+3388ms]

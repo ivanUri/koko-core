@@ -1,0 +1,112 @@
+[
+  {
+    "id": "bbc",
+    "url": "https://www.bbc.com/news",
+    "category": "news"
+  },
+  {
+    "id": "google",
+    "url": "https://www.google.com/search?q=web+standards",
+    "category": "search-data"
+  },
+  {
+    "id": "reuters",
+    "url": "https://www.reuters.com/",
+    "category": "news"
+  },
+  {
+    "id": "ebay",
+    "url": "https://www.ebay.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "stackoverflow",
+    "url": "https://stackoverflow.com/questions",
+    "category": "community"
+  },
+  {
+    "id": "spotify",
+    "url": "https://open.spotify.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "guardian",
+    "url": "https://www.theguardian.com/international",
+    "category": "news"
+  },
+  {
+    "id": "etsy",
+    "url": "https://www.etsy.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "aliexpress",
+    "url": "https://www.aliexpress.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "twitch",
+    "url": "https://www.twitch.tv/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "pypi",
+    "url": "https://pypi.org/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "openstreetmap",
+    "url": "https://www.openstreetmap.org/",
+    "category": "search-data"
+  },
+  {
+    "id": "bestbuy",
+    "url": "https://www.bestbuy.com/",
+    "category": "ecommerce"
+  },
+  {
+    "id": "producthunt",
+    "url": "https://www.producthunt.com/",
+    "category": "community"
+  },
+  {
+    "id": "canva",
+    "url": "https://www.canva.com/",
+    "category": "web-app-saas"
+  },
+  {
+    "id": "unsplash",
+    "url": "https://unsplash.com/",
+    "category": "media-entertainment"
+  },
+  {
+    "id": "huggingface",
+    "url": "https://huggingface.co/models",
+    "category": "developer-platform"
+  },
+  {
+    "id": "medium",
+    "url": "https://medium.com/",
+    "category": "community"
+  },
+  {
+    "id": "codepen",
+    "url": "https://codepen.io/",
+    "category": "developer-platform"
+  },
+  {
+    "id": "ars-technica",
+    "url": "https://arstechnica.com/",
+    "category": "news"
+  },
+  {
+    "id": "the-verge",
+    "url": "https://www.theverge.com/",
+    "category": "news"
+  },
+  {
+    "id": "internet-archive",
+    "url": "https://archive.org/",
+    "category": "search-data"
+  }
+]

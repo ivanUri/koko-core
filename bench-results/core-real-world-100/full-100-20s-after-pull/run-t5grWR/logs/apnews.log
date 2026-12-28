@@ -1,0 +1,2460 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-YFqD3b/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+88ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-YFqD3b/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+135ms]
+      url = https://apnews.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+289ms]
+      status = 200
+      content_type = text/html;charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+289ms]
+      bytes = 4727
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+383ms]
+      bytes = 3629449
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 817
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+386ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+386ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1397
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 385
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 42
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+538ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=apnews.com
+      kind = javascript
+      cacheable = true
+      bytes = 32339
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+541ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=apnews.com
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+762ms]
+      src = https://apcdp.apnews.com/script.js
+      kind = javascript
+      cacheable = true
+      bytes = 142319
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+775ms]
+      0 = 
+  arg(1): [BC][DEBUG] article:section meta tag unavailable. (string)
+ stack: 
+        <https://apcdp.apnews.com/script.js>
+        _getPrimarySection:18
+        onPrepare:7
+        handlePreListeners:114
+        checkPreListeners:127
+        a:274
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:278
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+775ms]
+      text = arg(1): [BC][DEBUG] article:section meta tag unavailable. (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+775ms]
+      0 = 
+  arg(1): [BC][DEBUG] keyword meta tag unavailable. (string)
+ stack: 
+        <https://apcdp.apnews.com/script.js>
+        _getKeywords:28
+        onPrepare:8
+        handlePreListeners:114
+        checkPreListeners:127
+        a:274
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:278
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+775ms]
+      text = arg(1): [BC][DEBUG] keyword meta tag unavailable. (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+777ms]
+      src = https://apcdp.apnews.com/script.js
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+777ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 103
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+777ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+777ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 397
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+777ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+777ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 356
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+777ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+778ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 617
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+778ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+778ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 354
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+778ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+778ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3544
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+778ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+778ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 865
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+778ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+778ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1090
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+779ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+779ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4038
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+779ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+779ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 383
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+779ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+779ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 334
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+779ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+779ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 437
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+779ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+780ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 194
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+780ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+780ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 8636
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+789ms]
+      src = https://apnews.com/
+      ms = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+789ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2182
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+790ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+790ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 478
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+790ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+790ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5677
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+810ms]
+      src = https://apnews.com/
+      ms = 20
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+810ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2925
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+811ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+811ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 874
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+811ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+811ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 69
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+811ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+811ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 10311
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+812ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+812ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1064
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+812ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+812ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3014
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+812ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+813ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 261
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+813ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+813ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 608
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+813ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+813ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2643
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+813ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+813ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 262
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+813ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+816ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 765
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+816ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+863ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 765
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+863ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+895ms]
+      url = https://www.youtube.com/embed/F0_tOiQD7t0?enablejsapi=1
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 33
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+898ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+899ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1298ms]
+      src = https://live.primis.tech/live/liveView.php?s=122330
+      kind = javascript
+      cacheable = true
+      bytes = 69364
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1332ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 37
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1332ms]
+      src = https://live.primis.tech/live/liveView.php?s=122330
+      ms = 33
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1576ms]
+      src = https://live.primis.tech/live/liveView.php?s=122329
+      kind = javascript
+      cacheable = true
+      bytes = 69363
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2100ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 685
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1716
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1716
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 524
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2100ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 497
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 1
+      calls = 140
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 2
+      calls = 36
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.webcrypto.Crypto
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 3
+      calls = 31
+      api = core.webapi.modules.webcrypto.Crypto fn (*const core.webapi.modules.webcrypto.Crypto, core.js.Object) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.webcrypto.Crypto.getRandomValues)).@"fn".return_type.?).error_union.error_set!core.js.Object
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 4
+      calls = 30
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 5
+      calls = 23
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 6
+      calls = 19
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 7
+      calls = 19
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2100ms]
+      rank = 8
+      calls = 18
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2155ms]
+      kind = layout
+      label = build
+      ms = 552
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2155ms]
+      ms = 552
+      style_ms = 0
+      build_ms = 552
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1161
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2728ms]
+      kind = layout
+      label = build
+      ms = 551
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2728ms]
+      ms = 551
+      style_ms = 0
+      build_ms = 551
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1161
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2728ms]
+      api = core.webapi.modules.dom.MutationObserver.MutationRecord fn (*const core.webapi.modules.dom.MutationObserver.MutationRecord) []const *core.webapi.modules.dom.Node
+      heap_used_mb = 8
+      heap_total_mb = 11
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://apnews.com/>
+        MutationObserver.observe.childList:66
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2754ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 39
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2755ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 66
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2755ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2781ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 41
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2781ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 66
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2782ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2782ms]
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      ms = 1206
+      api_calls = 161
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2782ms]
+      src = https://live.primis.tech/live/liveView.php?s=122329
+      ms = 1205
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2785ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2785ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2786ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2696
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2786ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2786ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 649
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2787ms]
+      src = https://apnews.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2788ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5523
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2823ms]
+      src = https://apnews.com/
+      ms = 34
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2868ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 703
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2868ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2876ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2876ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2878ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2878ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2907ms]
+      url = https://www.puzzmo.com/_embed/latest.html?embedID=apnews-rotating-no-header-daily
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 94
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3146ms]
+      src = https://client.threenoodles.com/dist/embed/embed.js?partnerid=YtUP5pFgG3NV3EGrs2Mf&quizid=f630f1b3-429a-4e42-b0ee-cb2475a39f7a&partnername=AP&outerpadding=25px&formfactor=desktop&maxwidth=800&maxheight=600&startup=after_listener&theme=light&target=threenoodles-widget-f630f1b3-429a-4e42-b0ee-cb2475a39f7a
+      kind = javascript
+      cacheable = true
+      bytes = 18662
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+3173ms]
+      url = https://client.threenoodles.com/iframe-scaffold.html?partnerid=YtUP5pFgG3NV3EGrs2Mf&quizid=f630f1b3-429a-4e42-b0ee-cb2475a39f7a&partnername=AP&outerpadding=25px&formfactor=desktop&maxwidth=800&maxheight=600&startup=after_listener&theme=light&urlorigin=https%3A%2F%2Fapnews.com%2F&sharekey=f630f1b3-429a-4e42-b0ee-cb2475a39f7a&pageconfig=1#userid=8c0bb055-8a4b-4734-8b0f-ecb6fe4fad0e
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 96
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3208ms]
+      src = https://client.threenoodles.com/dist/embed/embed.js?partnerid=YtUP5pFgG3NV3EGrs2Mf&quizid=f630f1b3-429a-4e42-b0ee-cb2475a39f7a&partnername=AP&outerpadding=25px&formfactor=desktop&maxwidth=800&maxheight=600&startup=after_listener&theme=light&target=threenoodles-widget-f630f1b3-429a-4e42-b0ee-cb2475a39f7a
+      ms = 61
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3208ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3208ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3249ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3249ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3252ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3252ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3254ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3254ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3257ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3257ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3260ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3260ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3263ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3263ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3266ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3266ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3269ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3269ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3471ms]
+      src = https://www.dianomi.com/js/contextfeed.js
+      kind = javascript
+      cacheable = true
+      bytes = 296012
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3494ms]
+      src = https://www.dianomi.com/js/contextfeed.js
+      ms = 22
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3502ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 124
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3502ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3541ms]
+      src = https://www.dianomi.com/js/contextfeedAPNews.js
+      kind = javascript
+      cacheable = true
+      bytes = 4140
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3542ms]
+      src = https://www.dianomi.com/js/contextfeedAPNews.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3580ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 3196
+      api_calls = 1141
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4101ms]
+      elapsed_ms = 4002
+      depth = 2
+      api_calls_since_last = 594
+      api_calls_total = 1279
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4101ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3717
+      api_calls = 1279
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4101ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 448
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 1
+      calls = 72
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 2
+      calls = 66
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 3
+      calls = 64
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 4
+      calls = 60
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 5
+      calls = 28
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 6
+      calls = 24
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 7
+      calls = 16
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      rank = 8
+      calls = 15
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4101ms]
+      flushes = 2
+      cache_hits = 0
+      ms = 1103
+      max_ms = 552
+      style_ms = 0
+      build_ms = 1103
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 2
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4703ms]
+      kind = task
+      label = css.motion
+      ms = 1050
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4704ms]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.webapi.modules.net.Request.Input, ?core.webapi.modules.net.Request.InitOpts, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.fetch)).@"fn".return_type.?).error_union.error_set!core.js.Promise
+      heap_used_mb = 13
+      heap_total_mb = 16
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://apnews.com/>
+        window.fetch:16
+        <anonymous>:2
+        <anonymous>:2
+        s:2
+        w:2
+        <anonymous>:2
+        <anonymous>:2
+        s:2
+        a.onload:2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4704ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 66
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4704ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4710ms]
+      src = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      kind = javascript
+      cacheable = true
+      bytes = 2758
+
+[0;33mWARN[0m  frame : Script runtime error . . . . . . . . . . . . .  [0m[+4716ms]
+      name = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      exception = Cannot read properties of null (reading 'src')
+      line = 2
+      phase = execute
+      frame_id = 1
+      loader_id = 1
+      realm_epoch = 1
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+4716ms]
+      url = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4717ms]
+      src = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/webcomponents-loader/webcomponents-loader.ce44f83d1399e8dd41e607b70e0642c9.gz.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4756ms]
+      src = https://ak.sail-horizon.com/spm/spm.v1.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 145979
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4770ms]
+      src = https://ak.sail-horizon.com/spm/spm.v1.min.js
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4770ms]
+      src = https://tru.am/scripts/custom/associatedpress.js
+      kind = javascript
+      cacheable = true
+      bytes = 727
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4790ms]
+      src = https://tru.am/scripts/custom/associatedpress.js
+      ms = 19
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4813ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      kind = javascript
+      cacheable = true
+      bytes = 34430
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4827ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      ms = 13
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+5009ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 258
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5582ms]
+      kind = layout
+      label = build
+      ms = 572
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5582ms]
+      ms = 572
+      style_ms = 0
+      build_ms = 572
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5582ms]
+      kind = task
+      label = css.motion
+      ms = 572
+      api_calls = 0
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5583ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5583ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+5610ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 260
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6102ms]
+      elapsed_ms = 6003
+      depth = 6
+      api_calls_since_last = 509
+      api_calls_total = 1788
+      in_api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5718
+      api_calls = 1788
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 1398
+      api_calls = 508
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 2
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1289
+      api_calls = 285
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 3
+      kind = microtasks
+      label = event_handler
+      running_ms = 1155
+      api_calls = 233
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 4
+      kind = task
+      label = css.motion
+      running_ms = 492
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6102ms]
+      level = 5
+      kind = layout
+      label = build
+      running_ms = 492
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 1
+      calls = 70
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 2
+      calls = 65
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 3
+      calls = 54
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 4
+      calls = 49
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 5
+      calls = 45
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 6
+      calls = 21
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 7
+      calls = 18
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      rank = 8
+      calls = 15
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6102ms]
+      flushes = 3
+      cache_hits = 0
+      ms = 1675
+      max_ms = 572
+      style_ms = 0
+      build_ms = 1675
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 3
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6185ms]
+      kind = layout
+      label = build
+      ms = 575
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6185ms]
+      ms = 575
+      style_ms = 0
+      build_ms = 575
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6185ms]
+      kind = task
+      label = css.motion
+      ms = 575
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6186ms]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+      heap_used_mb = 16
+      heap_total_mb = 19
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.dianomi.com/js/contextfeed.js>
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        u:1
+        a:1
+        <anonymous>:1
+        <anonymous>:1
+        L:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+        u:1
+        a:1
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6186ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6186ms]
+      kind = microtasks
+      label = event_handler
+      ms = 1239
+      api_calls = 281
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6186ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 1373
+      api_calls = 333
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6186ms]
+      src = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      kind = javascript
+      cacheable = true
+      bytes = 587392
+
+[0;32mINFO[0m  js : console.timeLog . . . . . . . . . . . . . . . . .  [0m[+6284ms]
+      label = %cLeaderboard
+      elapsed = 0
+
+[0;32mINFO[0m  js : console.time . . . . . . . . . . . . . . . . . . . [0m[+6284ms]
+      label = %cLeaderboard
+      err = duplicate timer
+
+[0;32mINFO[0m  js : console.timeLog . . . . . . . . . . . . . . . . .  [0m[+6284ms]
+      label = %cLeaderboard
+      elapsed = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6866ms]
+      kind = layout
+      label = build
+      ms = 536
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6866ms]
+      ms = 536
+      style_ms = 0
+      build_ms = 536
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6905ms]
+      kind = custom_element
+      label = bsp-jw-player
+      ms = 585
+      api_calls = 4
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7330ms]
+      kind = layout
+      label = build
+      ms = 416
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7330ms]
+      ms = 416
+      style_ms = 0
+      build_ms = 416
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7362ms]
+      kind = custom_element
+      label = bsp-jw-player
+      ms = 457
+      api_calls = 4
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7784ms]
+      kind = layout
+      label = build
+      ms = 418
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7784ms]
+      ms = 418
+      style_ms = 0
+      build_ms = 418
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8103ms]
+      elapsed_ms = 8004
+      depth = 6
+      api_calls_since_last = 13397
+      api_calls_total = 15185
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8103ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7719
+      api_calls = 15185
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8103ms]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 3399
+      api_calls = 13905
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8103ms]
+      level = 2
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 1917
+      api_calls = 13349
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8103ms]
+      level = 3
+      kind = script
+      label = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      running_ms = 1917
+      api_calls = 13349
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8103ms]
+      level = 4
+      kind = custom_element
+      label = bsp-listcarousel
+      running_ms = 740
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8103ms]
+      level = 5
+      kind = layout
+      label = build
+      running_ms = 306
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 1
+      calls = 6383
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 2
+      calls = 6037
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 3
+      calls = 403
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 4
+      calls = 171
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 5
+      calls = 92
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.closest)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 6
+      calls = 48
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 7
+      calls = 26
+      api = core.webapi.modules.custom-elements.CustomElementRegistry fn (*core.webapi.modules.custom-elements.CustomElementRegistry, []const u8, core.js.Function, ?core.webapi.modules.custom-elements.CustomElementRegistry.DefineOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.custom-elements.CustomElementRegistry.define)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      rank = 8
+      calls = 26
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.custom-elements.CustomElementRegistry
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8103ms]
+      flushes = 7
+      cache_hits = 0
+      ms = 3620
+      max_ms = 575
+      style_ms = 0
+      build_ms = 3620
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 7
+      by_dirty = 7
+      by_retry = 0
+      by_viewport = 7
+      by_engine = 7
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8225ms]
+      kind = layout
+      label = build
+      ms = 428
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8225ms]
+      ms = 428
+      style_ms = 0
+      build_ms = 428
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8236ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 18
+      heap_total_mb = 21
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js>
+        <anonymous>:2
+        connectedCallback:2
+        pr:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8661ms]
+      kind = layout
+      label = build
+      ms = 424
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8661ms]
+      ms = 424
+      style_ms = 0
+      build_ms = 424
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9082ms]
+      kind = layout
+      label = build
+      ms = 409
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9082ms]
+      ms = 409
+      style_ms = 0
+      build_ms = 409
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+9187ms]
+      ms = 3000
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9504ms]
+      kind = layout
+      label = build
+      ms = 410
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9504ms]
+      ms = 410
+      style_ms = 0
+      build_ms = 410
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9516ms]
+      kind = custom_element
+      label = bsp-listcarousel
+      ms = 2153
+      api_calls = 8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9933ms]
+      kind = layout
+      label = build
+      ms = 408
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9933ms]
+      ms = 408
+      style_ms = 0
+      build_ms = 408
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.104s]
+      elapsed_ms = 10005
+      depth = 6
+      api_calls_since_last = 8
+      api_calls_total = 15193
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.104s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9720
+      api_calls = 15193
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.104s]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 5400
+      api_calls = 13913
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.104s]
+      level = 2
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 3918
+      api_calls = 13357
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.104s]
+      level = 3
+      kind = script
+      label = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      running_ms = 3918
+      api_calls = 13357
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.104s]
+      level = 4
+      kind = custom_element
+      label = bsp-listcarousel
+      running_ms = 588
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.104s]
+      level = 5
+      kind = layout
+      label = build
+      running_ms = 69
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.104s]
+      rank = 1
+      calls = 5
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.104s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, core.js.Function, ?core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.forEach)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.104s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.104s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.104s]
+      flushes = 12
+      cache_hits = 0
+      ms = 5699
+      max_ms = 575
+      style_ms = 0
+      build_ms = 5699
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 12
+      by_dirty = 12
+      by_retry = 0
+      by_viewport = 12
+      by_engine = 12
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.442s]
+      kind = layout
+      label = build
+      ms = 407
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.442s]
+      ms = 407
+      style_ms = 0
+      build_ms = 407
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.54s]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 18
+      heap_total_mb = 21
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js>
+        <anonymous>:2
+        connectedCallback:2
+        pr:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.947s]
+      kind = layout
+      label = build
+      ms = 406
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.948s]
+      ms = 407
+      style_ms = 0
+      build_ms = 406
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.454s]
+      kind = layout
+      label = build
+      ms = 406
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.454s]
+      ms = 406
+      style_ms = 0
+      build_ms = 406
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.034s]
+      kind = layout
+      label = build
+      ms = 458
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.034s]
+      ms = 458
+      style_ms = 0
+      build_ms = 458
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.105s]
+      elapsed_ms = 12006
+      depth = 5
+      api_calls_since_last = 3
+      api_calls_total = 15196
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.105s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11721
+      api_calls = 15196
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.105s]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 7401
+      api_calls = 13916
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.105s]
+      level = 2
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 5919
+      api_calls = 13360
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.105s]
+      level = 3
+      kind = script
+      label = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      running_ms = 5919
+      api_calls = 13360
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.105s]
+      level = 4
+      kind = custom_element
+      label = bsp-listcarousel
+      running_ms = 2589
+      api_calls = 8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.105s]
+      rank = 1
+      calls = 3
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.105s]
+      flushes = 16
+      cache_hits = 0
+      ms = 7377
+      max_ms = 575
+      style_ms = 0
+      build_ms = 7376
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 16
+      by_dirty = 16
+      by_retry = 0
+      by_viewport = 16
+      by_engine = 16
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.146s]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 18
+      heap_total_mb = 21
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js>
+        <anonymous>:2
+        connectedCallback:2
+        pr:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.576s]
+      kind = layout
+      label = build
+      ms = 427
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.576s]
+      ms = 427
+      style_ms = 0
+      build_ms = 427
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.086s]
+      kind = layout
+      label = build
+      ms = 407
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.086s]
+      ms = 407
+      style_ms = 0
+      build_ms = 407
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.596s]
+      kind = layout
+      label = build
+      ms = 406
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.596s]
+      ms = 406
+      style_ms = 0
+      build_ms = 406
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.106s]
+      elapsed_ms = 14007
+      depth = 6
+      api_calls_since_last = 80
+      api_calls_total = 15276
+      in_api = core.webapi.modules.custom-elements.CustomElementRegistry fn (*core.webapi.modules.custom-elements.CustomElementRegistry, []const u8, core.js.Function, ?core.webapi.modules.custom-elements.CustomElementRegistry.DefineOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.custom-elements.CustomElementRegistry.define)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.106s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13722
+      api_calls = 15276
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.106s]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 9402
+      api_calls = 13996
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.106s]
+      level = 2
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 7920
+      api_calls = 13440
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.106s]
+      level = 3
+      kind = script
+      label = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      running_ms = 7920
+      api_calls = 13440
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.106s]
+      level = 4
+      kind = custom_element
+      label = bsp-listcarousel
+      running_ms = 4590
+      api_calls = 88
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.106s]
+      level = 5
+      kind = layout
+      label = build
+      running_ms = 385
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 1
+      calls = 13
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 2
+      calls = 10
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 3
+      calls = 9
+      api = core.webapi.modules.collections.DOMTokenList fn (*const core.webapi.modules.collections.DOMTokenList, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.contains)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 4
+      calls = 8
+      api = core.webapi.modules.resize-observer.ResizeObserver fn (*core.webapi.modules.resize-observer.ResizeObserver, *core.webapi.modules.dom.Element, ?core.webapi.modules.resize-observer.ResizeObserver.Options, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.resize-observer.ResizeObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 5
+      calls = 6
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.setClassName)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      rank = 8
+      calls = 5
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.107s]
+      flushes = 19
+      cache_hits = 0
+      ms = 8617
+      max_ms = 575
+      style_ms = 0
+      build_ms = 8616
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 19
+      by_dirty = 19
+      by_retry = 0
+      by_viewport = 19
+      by_engine = 19
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.291s]
+      kind = layout
+      label = build
+      ms = 570
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.291s]
+      ms = 570
+      style_ms = 0
+      build_ms = 570
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.291s]
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.removeChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+      heap_used_mb = 18
+      heap_total_mb = 21
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js>
+        <anonymous>:2
+        r:2
+        m.getSize:2
+        m.activate:2
+        m.watchCSS:2
+        m._create:2
+        p:2
+        initializeFlickity:2
+        connectedCallback:2
+        pr:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.856s]
+      kind = layout
+      label = build
+      ms = 548
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.857s]
+      ms = 549
+      style_ms = 0
+      build_ms = 548
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.006s]
+      kind = layout
+      label = build
+      ms = 417
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.006s]
+      ms = 417
+      style_ms = 0
+      build_ms = 417
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.108s]
+      elapsed_ms = 16009
+      depth = 6
+      api_calls_since_last = 5
+      api_calls_total = 15281
+      in_api = core.webapi.modules.custom-elements.CustomElementRegistry fn (*core.webapi.modules.custom-elements.CustomElementRegistry, []const u8, core.js.Function, ?core.webapi.modules.custom-elements.CustomElementRegistry.DefineOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.custom-elements.CustomElementRegistry.define)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.108s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15724
+      api_calls = 15281
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.108s]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 11404
+      api_calls = 14001
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.108s]
+      level = 2
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 9922
+      api_calls = 13445
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.108s]
+      level = 3
+      kind = script
+      label = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      running_ms = 9922
+      api_calls = 13445
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.108s]
+      level = 4
+      kind = custom_element
+      label = bsp-listcarousel
+      running_ms = 6592
+      api_calls = 93
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.108s]
+      level = 5
+      kind = layout
+      label = build
+      running_ms = 101
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.108s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.108s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.108s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.108s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.removeChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.108s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.108s]
+      flushes = 22
+      cache_hits = 0
+      ms = 10153
+      max_ms = 575
+      style_ms = 0
+      build_ms = 10151
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 22
+      by_dirty = 22
+      by_retry = 0
+      by_viewport = 22
+      by_engine = 22
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.424s]
+      kind = layout
+      label = build
+      ms = 417
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.424s]
+      ms = 417
+      style_ms = 0
+      build_ms = 417
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.84s]
+      kind = layout
+      label = build
+      ms = 416
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.84s]
+      ms = 416
+      style_ms = 0
+      build_ms = 416
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.84s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getChildren)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.collections.node_live.NodeLive(.child_elements)
+      heap_used_mb = 18
+      heap_total_mb = 21
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js>
+        m.activate:2
+        m.watchCSS:2
+        m._create:2
+        p:2
+        initializeFlickity:2
+        connectedCallback:2
+        pr:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.406s]
+      kind = layout
+      label = build
+      ms = 546
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.406s]
+      ms = 546
+      style_ms = 0
+      build_ms = 546
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.945s]
+      kind = layout
+      label = build
+      ms = 428
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.945s]
+      ms = 428
+      style_ms = 0
+      build_ms = 428
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.109s]
+      elapsed_ms = 18010
+      depth = 6
+      api_calls_since_last = 36
+      api_calls_total = 15317
+      in_api = core.webapi.modules.custom-elements.CustomElementRegistry fn (*core.webapi.modules.custom-elements.CustomElementRegistry, []const u8, core.js.Function, ?core.webapi.modules.custom-elements.CustomElementRegistry.DefineOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.custom-elements.CustomElementRegistry.define)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.109s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17725
+      api_calls = 15317
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.109s]
+      level = 1
+      kind = task
+      label = Frame.deferIframeLoad
+      running_ms = 13405
+      api_calls = 14037
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.109s]
+      level = 2
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 11923
+      api_calls = 13481
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.109s]
+      level = 3
+      kind = script
+      label = https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js
+      running_ms = 11923
+      api_calls = 13481
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.109s]
+      level = 4
+      kind = custom_element
+      label = bsp-listcarousel
+      running_ms = 8593
+      api_calls = 129
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.109s]
+      level = 5
+      kind = layout
+      label = build
+      running_ms = 163
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 1
+      calls = 10
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 2
+      calls = 8
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 3
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 4
+      calls = 4
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getChildren)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.collections.node_live.NodeLive(.child_elements)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.109s]
+      flushes = 26
+      cache_hits = 0
+      ms = 11960
+      max_ms = 575
+      style_ms = 0
+      build_ms = 11958
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 26
+      by_dirty = 26
+      by_retry = 0
+      by_viewport = 26
+      by_engine = 26
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.361s]
+      kind = layout
+      label = build
+      ms = 415
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.361s]
+      ms = 415
+      style_ms = 0
+      build_ms = 415
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.777s]
+      kind = layout
+      label = build
+      ms = 415
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.777s]
+      ms = 415
+      style_ms = 0
+      build_ms = 415
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.777s]
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+      heap_used_mb = 18
+      heap_total_mb = 21
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.apnews.com/resource/00000188-2a81-d28a-a1fd-7bfb6ccb0000/styles/default/All.min.d4195fa0a13a401b2fbbd87b49115950.gz.js>
+        r:2
+        s.getSize:2
+        <anonymous>:2
+        m._sizeCells:2
+        m.positionCells:2
+        m.reloadCells:2
+        m.activate:2
+        m.watchCSS:2
+        m._create:2
+        p:2
+        initializeFlickity:2
+        connectedCallback:2
+        pr:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.1s]
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.205s]
+      kind = layout
+      label = build
+      ms = 426
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+19.205s]
+      ms = 426
+      style_ms = 0
+      build_ms = 426
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1166
+      retry_nodes = 0
+      completed = false
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
