@@ -1,6 +1,3 @@
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
-
 const Frame = @import("../../../../browser/Frame.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");

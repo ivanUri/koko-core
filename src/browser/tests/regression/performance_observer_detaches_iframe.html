@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+const events = [];
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+addEventListener("message", event => events.push(event.data));
+
+const frame = document.createElement("iframe");
+frame.srcdoc = `<!doctype html><body><script>
+  const first = new PerformanceObserver(() => {
+    parent.postMessage("first-performance-observer", "*");
+    frameElement.remove();
+  });
+  const second = new PerformanceObserver(() => {
+    parent.postMessage("stale-performance-observer", "*");
+  });
+  first.observe({type: "mark"});
+  second.observe({type: "mark"});
+  performance.mark("detach-observer-realm");
+<\/script>`;
+document.body.appendChild(frame);
+
+setTimeout(() => {
+  const result = {
+    firstCallbackRan: events.includes("first-performance-observer"),
+    realmDetached: !frame.isConnected && frame.contentWindow === null,
+    staleObserverSkipped: !events.includes("stale-performance-observer"),
+  };
+  if (Object.values(result).every(Boolean)) {
+    document.body.id = "pass";
+    document.body.textContent = "pass";
+  } else {
+    document.body.id = "fail";
+    document.body.textContent = JSON.stringify({result, events});
+  }
+}, 150);
+</script>

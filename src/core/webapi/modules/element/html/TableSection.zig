@@ -23,9 +23,6 @@ pub fn asNode(self: *TableSection) *Node {
     return self.asElement().asNode();
 }
 
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
-
 fn getRows(self: *TableSection, frame: *Frame) !*collections.HTMLCollection {
     const live = collections.NodeLive(.child_tag).init(self.asNode(), .tr, frame);
     return live.runtimeGenericWrap(frame);

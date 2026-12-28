@@ -21,9 +21,6 @@ pub fn asNode(self: *TableRow) *Node {
     return self.asElement().asNode();
 }
 
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
-
 fn getCells(self: *TableRow, frame: *Frame) !*collections.HTMLCollection {
     const live = collections.NodeLive(.table_cells).init(self.asNode(), {}, frame);
     return live.runtimeGenericWrap(frame);

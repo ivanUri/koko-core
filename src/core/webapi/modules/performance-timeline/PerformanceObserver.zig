@@ -12,9 +12,12 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const RC = @import("../../../../support/rc.zig").RC;
 
 const js = @import("../../../js/js.zig");
+const Page = @import("../../../browser/Page.zig");
 const Frame = @import("../../../browser/Frame.zig");
+const RealmLifecycleKernel = @import("../../../../runtime/RealmLifecycleKernel.zig");
 const Performance = @import("Performance.zig");
 
 const log = @import("../../../../support/log.zig");
@@ -27,6 +30,13 @@ pub fn registerTypes() []const type {
 /// https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver
 const PerformanceObserver = @This();
 
+// The JS wrapper, the owning frame registry, and an in-flight delivery
+// snapshot are independent owners. The old implementation kept only a raw
+// pointer in Frame._performance_observers, so V8 could finalize the wrapper
+// while the frame still dereferenced it from a later scheduler task.
+_rc: RC(u8) = .init(0),
+_arena: std.mem.Allocator,
+_registered_frame: ?*Frame = null,
 /// Emitted when there are events with same interests.
 _callback: js.Function.Global,
 /// The threshold to deliver `PerformanceEventTiming` entries.
@@ -41,12 +51,34 @@ const DefaultDurationThreshold: f64 = 104;
 
 /// Creates a new PerformanceObserver object with the given observer callback.
 pub fn init(callback: js.Function.Global, frame: *Frame) !*PerformanceObserver {
-    return frame._factory.create(PerformanceObserver{
+    const arena = try frame.getArena(.small, "PerformanceObserver");
+    errdefer frame.releaseArena(arena);
+
+    const self = try arena.create(PerformanceObserver);
+    self.* = .{
+        ._arena = arena,
         ._callback = callback,
         ._duration_threshold = DefaultDurationThreshold,
         ._interests = 0,
         ._entries = .empty,
-    });
+    };
+    return self;
+}
+
+pub fn deinit(self: *PerformanceObserver, page: *Page) void {
+    if (self._registered_frame) |frame| {
+        frame.detachPerformanceObserver(self);
+        self._registered_frame = null;
+    }
+    page.releaseArena(self._arena);
+}
+
+pub fn acquireRef(self: *PerformanceObserver) void {
+    self._rc.acquire();
+}
+
+pub fn releaseRef(self: *PerformanceObserver, page: *Page) void {
+    self._rc.release(self, page);
 }
 
 const ObserveOptions = struct {

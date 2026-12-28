@@ -69,7 +69,13 @@ fn mentionsMotion(css: []const u8) bool {
 /// In the document, directly or through a shadow tree.
 pub fn rendered(element: *Element) bool {
     const node = element.asNode();
-    return node.isConnected() or node.isInShadowTree();
+    // `Node.isConnected()` already follows a ShadowRoot to its host, so a
+    // connected shadow tree is included here. `isInShadowTree()` alone is not
+    // enough: it also returns true after the host has been detached. Passing
+    // such nodes to Stylo publishes a style identity for a document that no
+    // longer owns the rendered tree and can leave CSS motion work holding a
+    // stale DOM node across the next layout turn.
+    return node.isConnected();
 }
 
 /// Record that `element` was inserted or had an attribute changed.

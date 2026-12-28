@@ -28,9 +28,6 @@ pub fn getHtmlForList(self: *Output, frame: *Frame) !*@import("../../collections
     return self.asElement().getHtmlForList(frame);
 }
 
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
-
 fn getForm(self: *Output, frame: *Frame) ?*Form {
     const element = self.asElement();
     if (element.getAttributeSafe(comptime .wrap("form"))) |id| {

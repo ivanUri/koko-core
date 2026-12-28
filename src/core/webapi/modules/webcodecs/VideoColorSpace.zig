@@ -1,5 +1,3 @@
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
 // https://w3c.github.io/webcodecs/#videocolorspace
 const std = @import("std");
 const js = @import("../../../js/js.zig");

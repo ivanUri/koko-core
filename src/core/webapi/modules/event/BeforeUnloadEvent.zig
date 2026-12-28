@@ -1,5 +1,3 @@
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
 // https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-beforeunloadevent-interface
 const js = @import("../../../js/js.zig");
 const Page = @import("../../../browser/Page.zig");

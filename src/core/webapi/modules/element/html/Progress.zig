@@ -21,9 +21,6 @@ pub fn getLabels(self: *Progress, frame: *Frame) !js.Array {
     return @import("Label.zig").getControlLabels(self.asElement(), frame);
 }
 
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
-
 /// Limited to positive numbers, defaulting to 1.
 fn getMax(self: *Progress) f64 {
     const max = number.get(self.asElement(), "max") orelse return 1;

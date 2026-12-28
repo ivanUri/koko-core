@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @keyframes pulse { from { opacity: 0 } to { opacity: 1 } }
+  .run { animation: pulse 1ms; transition: opacity 1ms }
+</style>
+<body id="pending">pending</body>
+<script>
+let detachedMotionEvents = 0;
+
+window.testing = {
+  assertOk: () => document.body.id === "pass" && detachedMotionEvents === 0,
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+const host = document.createElement("div");
+const shadow = host.attachShadow({mode: "open"});
+const child = document.createElement("span");
+child.addEventListener("animationstart", () => detachedMotionEvents++);
+child.addEventListener("transitionrun", () => detachedMotionEvents++);
+shadow.appendChild(child);
+document.body.appendChild(host);
+
+// A detached shadow tree is still a shadow tree, but it is not connected to
+// the document and must not enter the document's CSS motion/layout pipeline.
+host.remove();
+child.classList.add("run");
+
+setTimeout(() => { document.body.id = "pass"; }, 100);
+</script>

@@ -236,18 +236,6 @@ impl StylistStore {
             Err(declaration) => return Ok(style.computed_value_to_string(declaration)),
             Ok(shorthand) => shorthand,
         };
-        // Other shorthands still follow the embedder's existing fallback path.
-        match shorthand {
-            ShorthandId::GridArea
-            | ShorthandId::GridColumn
-            | ShorthandId::GridRow
-            | ShorthandId::GridTemplate
-            | ShorthandId::Gap
-            | ShorthandId::TextWrap
-            | ShorthandId::WhiteSpace
-            | ShorthandId::VerticalAlign => {}
-            _ => return Err(StyloStatus::Unsupported),
-        }
 
         // `gap` is a pair of independent longhands.  Stylo's resolved-value
         // context treats the shorthand itself as the current property and can

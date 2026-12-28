@@ -1646,6 +1646,53 @@ mod tests {
         );
     }
 
+    fn assert_computed_properties_ok(css: &str, node_id: u64, properties: &[&str]) {
+        let mut engine = StyloEngine {
+            inner: Engine::new(tree_callbacks()),
+        };
+        let input = StyloStylesheetInput {
+            sheet_id: 1,
+            scope_id: 0,
+            origin: StyloStylesheetOrigin::Author,
+            enabled: 1,
+            reserved: [0; 7],
+            css: StyloSlice {
+                ptr: css.as_ptr(),
+                len: css.len(),
+            },
+        };
+        assert_eq!(
+            koko_stylo_engine_replace_stylesheets(&mut engine, &input, 1),
+            StyloStatus::Ok
+        );
+        for &property in properties {
+            let mut output = [0u8; 512];
+            let mut written = 0;
+            let status = koko_stylo_engine_serialize_property(
+                &mut engine,
+                node_id,
+                StyloSlice {
+                    ptr: property.as_ptr(),
+                    len: property.len(),
+                },
+                output.as_mut_ptr(),
+                output.len(),
+                &mut written,
+            );
+            assert_eq!(status, StyloStatus::Ok, "{property}");
+            assert!(written > 0, "{property} serialized to an empty value");
+        }
+    }
+
+    #[test]
+    fn serializes_common_computed_shorthands() {
+        assert_computed_properties_ok(
+            "* { overflow: hidden scroll; font: italic small-caps 700 16px/1.5 Arial; }",
+            2,
+            &["overflow", "font"],
+        );
+    }
+
     #[test]
     fn serializes_grid_tracks_and_placement() {
         assert_computed_properties(

@@ -1,5 +1,3 @@
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
 //! Floating point attribute reflection for <progress> and <meter>.
 
 const std = @import("std");

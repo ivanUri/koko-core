@@ -21,9 +21,6 @@ pub fn getLabels(self: *Meter, frame: *Frame) !js.Array {
     return @import("Label.zig").getControlLabels(self.asElement(), frame);
 }
 
-// Behaviour ported from Lightpanda (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
-
 fn getMin(self: *Meter) f64 {
     return number.get(self.asElement(), "min") orelse 0;
 }

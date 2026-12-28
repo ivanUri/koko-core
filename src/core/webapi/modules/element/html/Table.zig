@@ -26,7 +26,6 @@ const AttributeReflection = @import("AttributeReflection.zig");
 
 // Sections, rows and cells: behaviour ported from Lightpanda
 // (https://github.com/lightpanda-io/browser),
-// Copyright (C) 2023-2026 Lightpanda (Selecy SAS), AGPL-3.0.
 
 fn firstChildOf(self: *Table, comptime T: type) ?*T {
     var next = self.asNode().firstChild();

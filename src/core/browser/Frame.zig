@@ -2527,6 +2527,8 @@ pub fn prepareForOutgoingAbort(self: *Frame) void {
     self._intersection_check_scheduled = false;
     self.disconnectAllMutationObservers();
     self._mutation_delivery_scheduled = false;
+    self.disconnectAllPerformanceObservers();
+    self._performance_delivery_scheduled = false;
 }
 
 /// True while this realm may run document-owned scheduler tasks / parser work.
@@ -2656,6 +2658,9 @@ pub fn deinit(self: *Frame) void {
 
     self.disconnectAllMutationObservers();
     self._mutation_delivery_scheduled = false;
+
+    self.disconnectAllPerformanceObservers();
+    self._performance_delivery_scheduled = false;
 
     // Worker callbacks are scheduled on this frame's realm.  They must be
     // cancelled before the frame/context is torn down; otherwise a worker
@@ -6431,15 +6436,54 @@ pub fn getElementByIdFromNode(self: *Frame, node: *Node, id: []const u8) ?*Eleme
 }
 
 pub fn registerPerformanceObserver(self: *Frame, observer: *PerformanceObserver) !void {
-    return self._performance_observers.append(self.arena, observer);
+    if (observer._registered_frame == self) return;
+    if (observer._registered_frame != null) return error.InvalidState;
+
+    observer.acquireRef();
+    errdefer observer.releaseRef(self._page);
+    try self._performance_observers.append(self.arena, observer);
+    observer._registered_frame = self;
 }
 
 pub fn unregisterPerformanceObserver(self: *Frame, observer: *PerformanceObserver) void {
     for (self._performance_observers.items, 0..) |perf_observer, i| {
         if (perf_observer == observer) {
+            observer._registered_frame = null;
+            _ = self._performance_observers.swapRemove(i);
+            // Remove the registry owner before releasing it. releaseRef can
+            // synchronously run PerformanceObserver.deinit, which must not
+            // mutate this ArrayList while it is still being edited.
+            observer.releaseRef(self._page);
+            return;
+        }
+    }
+    if (observer._registered_frame == self) observer._registered_frame = null;
+}
+
+/// Remove a registry entry without releasing the observer. This is the
+/// terminal path used by PerformanceObserver.deinit after its JS reference has
+/// already been dropped and the frame-side owner is no longer authoritative.
+pub fn detachPerformanceObserver(self: *Frame, observer: *PerformanceObserver) void {
+    if (observer._registered_frame == self) observer._registered_frame = null;
+    for (self._performance_observers.items, 0..) |registered, i| {
+        if (registered == observer) {
             _ = self._performance_observers.swapRemove(i);
             return;
         }
+    }
+}
+
+fn isPerformanceObserverRegistered(self: *const Frame, observer: *const PerformanceObserver) bool {
+    for (self._performance_observers.items) |registered| {
+        if (registered == observer) return true;
+    }
+    return false;
+}
+
+fn disconnectAllPerformanceObservers(self: *Frame) void {
+    while (self._performance_observers.pop()) |observer| {
+        observer._registered_frame = null;
+        observer.releaseRef(self._page);
     }
 }
 
@@ -6454,7 +6498,9 @@ pub fn notifyPerformanceObservers(self: *Frame, entry: *Performance.Entry) !void
         }
     }
 
-    try self.schedulePerformanceObserverDelivery();
+    if (self._performance_observers.items.len > 0) {
+        try self.schedulePerformanceObserverDelivery();
+    }
 }
 
 /// Schedules async delivery of performance observer records.
@@ -6464,28 +6510,74 @@ pub fn schedulePerformanceObserverDelivery(self: *Frame) !void {
         return;
     }
     self._performance_delivery_scheduled = true;
+    errdefer self._performance_delivery_scheduled = false;
 
-    return self.js.scheduler.add(
-        self,
-        struct {
-            fn run(_frame: *anyopaque) anyerror!?u32 {
-                const frame: *Frame = @ptrCast(@alignCast(_frame));
-                frame._performance_delivery_scheduled = false;
+    const arena = try self.getArena(.tiny, "PerformanceObserver.delivery");
+    errdefer self.releaseArena(arena);
+    const task = try arena.create(PerformanceObserverDeliveryTask);
+    task.* = .{
+        .frame = self,
+        .arena = arena,
+        .task_owner = self.js.execution.captureTaskOwner(),
+    };
 
-                // Dispatch performance observer events.
-                for (frame._performance_observers.items) |observer| {
-                    if (observer.hasRecords()) {
-                        try observer.dispatch(frame);
-                    }
-                }
-
-                return null;
-            }
-        }.run,
-        0,
-        .{ .low_priority = true },
-    );
+    try self.js.scheduler.add(task, PerformanceObserverDeliveryTask.run, 0, .{
+        .name = "PerformanceObserver.delivery",
+        .low_priority = true,
+        .finalizer = PerformanceObserverDeliveryTask.cancelled,
+    });
 }
+
+const PerformanceObserverDeliveryTask = struct {
+    frame: *Frame,
+    arena: Allocator,
+    task_owner: RealmLifecycleKernel.TaskOwner,
+
+    fn cleanup(self: *PerformanceObserverDeliveryTask) void {
+        self.frame.releaseArena(self.arena);
+    }
+
+    fn cancelled(ctx: *anyopaque) void {
+        const self: *PerformanceObserverDeliveryTask = @ptrCast(@alignCast(ctx));
+        self.frame._performance_delivery_scheduled = false;
+        self.cleanup();
+    }
+
+    fn run(ctx: *anyopaque) !?u32 {
+        const self: *PerformanceObserverDeliveryTask = @ptrCast(@alignCast(ctx));
+        const frame = self.frame;
+        frame._performance_delivery_scheduled = false;
+        defer self.cleanup();
+
+        if (frame._realm_state != .active or frame._detach_pending or
+            frame.js.execution.isTaskOwnerStale(self.task_owner)) return null;
+
+        // A callback may disconnect another observer or tear down the whole
+        // realm. Hold a ref for every observer in the snapshot so a callback
+        // cannot free the next pointer while this delivery turn is iterating.
+        const snapshot = frame.call_arena.alloc(*PerformanceObserver, frame._performance_observers.items.len) catch |err| {
+            log.err(.frame, "PerformanceObserver.delivery OOM", .{ .err = err, .type = frame._type, .url = frame.url });
+            return null;
+        };
+        for (frame._performance_observers.items, 0..) |observer, i| {
+            observer.acquireRef();
+            snapshot[i] = observer;
+        }
+        defer for (snapshot) |observer| observer.releaseRef(frame._page);
+
+        for (snapshot) |observer| {
+            if (frame._realm_state != .active or frame._detach_pending or
+                frame.js.execution.isTaskOwnerStale(self.task_owner)) break;
+            if (!frame.isPerformanceObserverRegistered(observer)) continue;
+            if (observer.hasRecords()) {
+                observer.dispatch(frame) catch |err| {
+                    log.err(.frame, "PerformanceObserver.dispatch", .{ .err = err, .type = frame._type, .url = frame.url });
+                };
+            }
+        }
+        return null;
+    }
+};
 
 pub fn registerMutationObserver(self: *Frame, observer: *MutationObserver) !void {
     observer.acquireRef();
@@ -9773,6 +9865,14 @@ test "CSS: motion events nothing listens to are released" {
     try testing.htmlRunner("regression/unheard_events_release.html", .{});
 }
 
+test "CSS: detached shadow trees do not enter motion delivery" {
+    try testing.htmlRunner("regression/detached_shadow_motion.html", .{});
+}
+
+test "Frame: Document.hasFocus follows its live browsing context" {
+    try testing.htmlRunner("regression/document_has_focus_live_context.html", .{});
+}
+
 test "WebApi: Frames" {
     try testing.htmlRunner("frames", .{});
 }
@@ -10058,6 +10158,10 @@ test "Frame: slotchange delivery stops after callback detaches its realm" {
 
 test "Frame: IntersectionObserver delivery stops after callback detaches its realm" {
     try testing.htmlRunner("regression/intersection_observer_detaches_iframe.html", .{});
+}
+
+test "Frame: PerformanceObserver delivery stops after callback detaches its realm" {
+    try testing.htmlRunner("regression/performance_observer_detaches_iframe.html", .{});
 }
 
 test "Frame: parser document.write preserves synchronous insertion ordering" {

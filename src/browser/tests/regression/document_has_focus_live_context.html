@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><button id="target">focus target</button></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.id),
+};
+
+const target = document.getElementById("target");
+const before = document.hasFocus();
+target.focus();
+const during = document.hasFocus() && document.activeElement === target;
+target.blur();
+const after = document.hasFocus();
+
+document.body.id = before && during && after ? "pass" : "fail";
+</script>

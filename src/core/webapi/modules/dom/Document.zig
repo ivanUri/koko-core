@@ -1291,9 +1291,11 @@ pub fn getAdoptedStyleSheets(self: *Document, frame: *Frame) !js.Object.Global {
     return self._adopted_style_sheets.?;
 }
 
-pub fn hasFocus(_: *Document) bool {
-    log.debug(.not_implemented, "Document.hasFocus", .{});
-    return true;
+pub fn hasFocus(self: *const Document) bool {
+    // A document loses focus as soon as its browsing context is no longer the
+    // live owner of the realm.  This also makes stale iframe documents report
+    // false after detach/navigation instead of the old unconditional true.
+    return self.activeBrowsingContext() != null;
 }
 
 pub fn startViewTransition(self: *Document, callback: ?js.Function.Temp, frame: *Frame) !*ViewTransition {
