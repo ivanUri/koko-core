@@ -86,6 +86,22 @@ pub fn setValue(self: *RadioNodeList, value: []const u8, frame: *Frame) !void {
     }
 }
 
+pub fn keys(self: *RadioNodeList, frame: *Frame) !*NodeList.KeyIterator {
+    return self._proto.keys(frame);
+}
+
+pub fn values(self: *RadioNodeList, frame: *Frame) !*NodeList.ValueIterator {
+    return self._proto.values(frame);
+}
+
+pub fn entries(self: *RadioNodeList, frame: *Frame) !*NodeList.EntryIterator {
+    return self._proto.entries(frame);
+}
+
+pub fn forEach(self: *RadioNodeList, cb: js.Function, this_arg: ?js.Value, frame: *Frame) !void {
+    return self._proto.forEach(cb, this_arg, frame);
+}
+
 fn matches(self: *const RadioNodeList, element: *Element) bool {
     if (element.getAttributeSafe(comptime .wrap("id"))) |id| {
         if (std.mem.eql(u8, id, self._name)) {
@@ -112,6 +128,11 @@ pub const JsApi = struct {
     pub const length = bridge.accessor(RadioNodeList.getLength, null, .{});
     pub const @"[]" = bridge.indexed(RadioNodeList.getAtIndex, null, .{ .null_as_undefined = true });
     pub const item = bridge.function(RadioNodeList.getAtIndex, .{});
+    pub const keys = bridge.function(RadioNodeList.keys, .{});
+    pub const values = bridge.function(RadioNodeList.values, .{});
+    pub const entries = bridge.function(RadioNodeList.entries, .{});
+    pub const forEach = bridge.function(RadioNodeList.forEach, .{});
+    pub const symbol_iterator = bridge.iterator(RadioNodeList.values, .{});
     pub const value = bridge.accessor(RadioNodeList.getValue, RadioNodeList.setValue, .{});
 };
 

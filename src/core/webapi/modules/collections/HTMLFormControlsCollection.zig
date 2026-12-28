@@ -14,6 +14,7 @@
 const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const Element = @import("../dom/Element.zig");
 
 const NodeList = @import("NodeList.zig");
@@ -37,6 +38,10 @@ pub fn length(self: *HTMLFormControlsCollection, frame: *Frame) u32 {
 
 pub fn getAtIndex(self: *HTMLFormControlsCollection, index: usize, frame: *Frame) ?*Element {
     return self._proto.getAtIndex(index, frame);
+}
+
+pub fn jsIterator(self: *HTMLFormControlsCollection, exec: *const Execution) !*HTMLCollection.Iterator {
+    return self._proto.iterator(exec);
 }
 
 pub fn namedItem(self: *HTMLFormControlsCollection, name: []const u8, frame: *Frame) !?NamedItemResult {
@@ -135,5 +140,12 @@ pub const JsApi = struct {
     pub const length = bridge.accessor(HTMLFormControlsCollection.length, null, .{});
     pub const @"[int]" = bridge.indexed(HTMLFormControlsCollection.getAtIndex, null, .{ .null_as_undefined = true });
     pub const @"[str]" = bridge.namedIndexed(HTMLFormControlsCollection.namedItem, null, null, null, .{ .null_as_undefined = true });
+    pub const item = bridge.function(HTMLFormControlsCollection.getAtIndex, .{});
     pub const namedItem = bridge.function(HTMLFormControlsCollection.namedItem, .{});
+    pub const symbol_iterator = bridge.iterator(HTMLFormControlsCollection.jsIterator, .{});
 };
+
+const testing = @import("../../../../testing/testing.zig");
+test "WebApi: form collection iterators" {
+    try testing.htmlRunner("regression/form_collection_iterators.html", .{});
+}

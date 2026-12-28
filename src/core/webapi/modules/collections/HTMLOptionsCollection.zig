@@ -15,6 +15,7 @@ const std = @import("std");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const Node = @import("../dom/Node.zig");
 const Element = @import("../dom/Element.zig");
 const HTMLCollection = @import("HTMLCollection.zig");
@@ -36,6 +37,10 @@ pub fn getAtIndex(self: *HTMLOptionsCollection, index: usize, frame: *Frame) ?*E
 
 pub fn getByName(self: *HTMLOptionsCollection, name: []const u8, frame: *Frame) ?*Element {
     return self._proto.getByName(name, frame);
+}
+
+pub fn iterator(self: *HTMLOptionsCollection, exec: *const Execution) !*HTMLCollection.Iterator {
+    return self._proto.iterator(exec);
 }
 
 // Forward selectedIndex to the owning select element
@@ -103,6 +108,9 @@ pub const JsApi = struct {
     // Indexed access
     pub const @"[int]" = bridge.indexedWithSetterDeleter(HTMLOptionsCollection.getAtIndex, null, HTMLOptionsCollection.setAtIndex, null, .{ .null_as_undefined = true });
     pub const @"[str]" = bridge.namedIndexed(HTMLOptionsCollection.getByName, null, null, null, .{ .null_as_undefined = true });
+    pub const item = bridge.function(HTMLOptionsCollection.getAtIndex, .{});
+    pub const namedItem = bridge.function(HTMLOptionsCollection.getByName, .{});
+    pub const symbol_iterator = bridge.iterator(HTMLOptionsCollection.iterator, .{});
 
     pub const selectedIndex = bridge.accessor(HTMLOptionsCollection.getSelectedIndex, HTMLOptionsCollection.setSelectedIndex, .{});
     pub const add = bridge.function(HTMLOptionsCollection.add, .{});

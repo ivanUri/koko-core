@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+window.testing = {
+  attempts: 0,
+  assertOk() {
+    if (document.body.id === "pass") return true;
+    if (++this.attempts > 80) throw new Error(document.body.textContent);
+    return false;
+  },
+  printTimeoutState() {},
+};
+
+try {
+  const form = document.createElement("form");
+  form.innerHTML = `
+    <input name="first" value="1">
+    <input name="choice" type="radio" value="a">
+    <input name="choice" type="radio" value="b" checked>
+    <select name="kind"><option value="x">X</option><option value="y">Y</option></select>`;
+  document.body.appendChild(form);
+
+  const elements = form.elements;
+  const select = form.querySelector("select");
+  const choices = elements.namedItem("choice");
+  const result = {
+    formElements: [...elements].map((element) => element.name).join(",") === "first,choice,choice,kind",
+    formItem: elements.item(0).name === "first",
+    options: [...select.options].map((option) => option.value).join(",") === "x,y",
+    optionsItem: select.options.item(1).value === "y",
+    radioNodeList: [...choices].map((element) => element.value).join(",") === "a,b",
+    radioItem: choices.item(1).value === "b",
+  };
+  document.body.textContent = JSON.stringify(result);
+  if (Object.values(result).every(Boolean)) document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+}
+</script>
