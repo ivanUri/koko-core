@@ -781,34 +781,27 @@ pub fn getAttribute(self: *const Element, name: String, frame: *Frame) !?String 
     return attributes.get(name, owner_frame);
 }
 
-/// For simplicity, the namespace is currently ignored and only the local name is used.
 pub fn getAttributeNS(
     self: *const Element,
     maybe_namespace: ?[]const u8,
     local_name: String,
     frame: *Frame,
 ) !?String {
-    if (maybe_namespace) |namespace| {
-        if (!std.mem.eql(u8, namespace, "http://www.w3.org/1999/xhtml")) {
-            log.warn(.not_implemented, "Element.getAttributeNS", .{ .namespace = namespace });
-        }
-    }
-
-    return self.getAttribute(local_name, frame);
+    const owner_frame = self.asConstNode().ownerFrame(frame);
+    const attributes = self._attributes orelse return null;
+    const attribute = try attributes.getAttributeNS(maybe_namespace, local_name, null, owner_frame) orelse return null;
+    return attribute.getValue();
 }
 
-/// Namespace-aware attribute lookup currently shares the existing attribute
-/// storage path. The namespace is retained at the WebIDL boundary so callers
-/// get the complete Element surface while namespace-specific storage is
-/// consolidated later.
 pub fn getAttributeNodeNS(
     self: *Element,
     maybe_namespace: ?[]const u8,
     local_name: String,
     frame: *Frame,
 ) !?*Attribute {
-    _ = maybe_namespace;
-    return self.getAttributeNode(local_name, frame);
+    const owner_frame = self.asNode().ownerFrame(frame);
+    const attributes = self._attributes orelse return null;
+    return attributes.getAttributeNS(maybe_namespace, local_name, self, owner_frame);
 }
 
 pub fn getAttributeSafe(self: *const Element, name: String) ?[]const u8 {
@@ -829,8 +822,9 @@ pub fn hasAttributeNS(
     local_name: String,
     frame: *Frame,
 ) !bool {
-    _ = maybe_namespace;
-    return self.hasAttribute(local_name, frame);
+    const owner_frame = self.asConstNode().ownerFrame(frame);
+    const attributes = self._attributes orelse return false;
+    return (try attributes.getAttributeNS(maybe_namespace, local_name, null, owner_frame)) != null;
 }
 
 pub fn hasAttributeSafe(self: *const Element, name: String) bool {
@@ -925,26 +919,10 @@ pub fn setAttributeNS(
     value: String,
     frame: *Frame,
 ) !void {
-    const attr_name = if (maybe_namespace) |namespace| blk: {
-        // For xmlns namespace, store the full qualified name (e.g. "xmlns:bar")
-        // so lookupNamespaceURI can find namespace declarations.
-        if (std.mem.eql(u8, namespace, "http://www.w3.org/2000/xmlns/")) {
-            break :blk qualified_name;
-        }
-        if (!std.mem.eql(u8, namespace, "http://www.w3.org/1999/xhtml")) {
-            log.warn(.not_implemented, "Element.setAttributeNS", .{ .namespace = namespace });
-        }
-        break :blk if (std.mem.indexOfScalarPos(u8, qualified_name, 0, ':')) |idx|
-            qualified_name[idx + 1 ..]
-        else
-            qualified_name;
-    } else blk: {
-        break :blk if (std.mem.indexOfScalarPos(u8, qualified_name, 0, ':')) |idx|
-            qualified_name[idx + 1 ..]
-        else
-            qualified_name;
-    };
-    return self.setAttribute(.wrap(attr_name), value, frame);
+    try Attribute.validateAttributeName(.wrap(qualified_name));
+    const owner_frame = self.mutationFrame(frame);
+    const attributes = try self.getOrCreateAttributeList(owner_frame);
+    _ = try attributes.putNS(maybe_namespace, .wrap(qualified_name), value, self, owner_frame);
 }
 
 pub fn setAttributeSafe(self: *Element, name: String, value: String, frame: *Frame) !void {
@@ -1070,8 +1048,10 @@ pub fn removeAttributeNS(
     local_name: String,
     frame: *Frame,
 ) !void {
-    _ = maybe_namespace;
-    return self.removeAttribute(local_name, frame);
+    const owner_frame = self.mutationFrame(frame);
+    AttrAssociatedElement.onAttributeRemoved(self, local_name.str(), owner_frame);
+    const attributes = self._attributes orelse return;
+    return attributes.deleteNS(maybe_namespace, local_name, self, owner_frame);
 }
 
 pub fn getAriaControlsElements(self: *const Element, frame: *Frame) !?js.Array {

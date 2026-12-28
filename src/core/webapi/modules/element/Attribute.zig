@@ -40,6 +40,7 @@ pub const Attribute = @This();
 _proto: *Node,
 _name: String,
 _value: String,
+_namespace: ?String,
 _element: ?*Element,
 
 pub fn format(self: *const Attribute, writer: *std.Io.Writer) !void {
@@ -61,14 +62,24 @@ pub fn setValue(self: *Attribute, data_: ?String, frame: *Frame) !void {
         return;
     };
     // this takes ownership of the data
-    try el.setAttribute(self._name, data, frame);
-
-    // not the most efficient, but we don't expect this to be called often
-    self._value = (try el.getAttribute(self._name, frame)) orelse String.empty;
+    if (self._namespace) |namespace| {
+        try el.setAttributeNS(namespace.str(), self._name.str(), data, frame);
+        self._value = (try el.getAttributeNS(namespace.str(), self.getLocalName(), frame)) orelse String.empty;
+    } else {
+        try el.setAttribute(self._name, data, frame);
+        // not the most efficient, but we don't expect this to be called often
+        self._value = (try el.getAttribute(self._name, frame)) orelse String.empty;
+    }
 }
 
-pub fn getNamespaceURI(_: *const Attribute) ?[]const u8 {
-    return null;
+pub fn getNamespaceURI(self: *const Attribute) ?[]const u8 {
+    return if (self._namespace) |namespace| namespace.str() else null;
+}
+
+pub fn getLocalName(self: *const Attribute) String {
+    const name = self._name.str();
+    const colon = std.mem.lastIndexOfScalar(u8, name, ':') orelse return self._name;
+    return .wrap(name[colon + 1 ..]);
 }
 
 pub fn getPrefix(self: *const Attribute) ?[]const u8 {
@@ -91,6 +102,7 @@ pub fn clone(self: *const Attribute, frame: *Frame) !*Attribute {
         ._element = self._element,
         ._name = self._name,
         ._value = self._value,
+        ._namespace = self._namespace,
     });
 }
 
@@ -105,7 +117,7 @@ pub const JsApi = struct {
     };
 
     pub const name = bridge.accessor(Attribute.getName, null, .{});
-    pub const localName = bridge.accessor(Attribute.getName, null, .{});
+    pub const localName = bridge.accessor(Attribute.getLocalName, null, .{});
     pub const prefix = bridge.accessor(Attribute.getPrefix, null, .{});
     pub const value = bridge.accessor(Attribute.getValue, Attribute.setValue, .{});
     pub const namespaceURI = bridge.accessor(Attribute.getNamespaceURI, null, .{});
@@ -193,6 +205,17 @@ pub const List = struct {
         return try self.getOrCreateAttribute(entry, element, frame);
     }
 
+    pub fn getAttributeNS(
+        self: *const List,
+        maybe_namespace: ?[]const u8,
+        local_name: String,
+        element: ?*Element,
+        frame: *Frame,
+    ) !?*Attribute {
+        const entry = self.getEntryWithNamespaceAndLocal(maybe_namespace, local_name.str()) orelse return null;
+        return try self.getOrCreateAttribute(entry, element, frame);
+    }
+
     /// Memoized Attribute view for a list Entry (XPath attribute axis, NamedNodeMap).
     pub fn getOrCreateAttribute(self: *const List, entry: *const Entry, element: ?*Element, frame: *Frame) !*Attribute {
         _ = self;
@@ -207,16 +230,45 @@ pub const List = struct {
 
     pub fn put(self: *List, name: String, value: String, element: *Element, frame: *Frame) !*Entry {
         const result = try self.getEntryAndNormalizedName(name, frame);
-        return self._put(result, value, element, frame);
+        return self._put(result, value, element, frame, null);
     }
 
     pub fn putSafe(self: *List, name: String, value: String, element: *Element, frame: *Frame) !*Entry {
         const entry = self.getEntryWithNormalizedName(name);
-        return self._put(.{ .entry = entry, .normalized = name }, value, element, frame);
+        return self._put(.{ .entry = entry, .normalized = name }, value, element, frame, null);
     }
 
-    fn _put(self: *List, result: NormalizeAndEntry, value: String, element: *Element, frame: *Frame) !*Entry {
-        const is_id = shouldAddToIdMap(result.normalized, element);
+    pub fn putNS(
+        self: *List,
+        maybe_namespace: ?[]const u8,
+        qualified_name: String,
+        value: String,
+        element: *Element,
+        frame: *Frame,
+    ) !*Entry {
+        const namespace = if (maybe_namespace) |uri|
+            if (uri.len > 0) try String.init(frame.arena, uri, .{}) else null
+        else
+            null;
+        const entry = self.getEntryWithNamespaceAndLocal(maybe_namespace, localNameSlice(qualified_name.str()));
+        return self._put(
+            .{ .entry = entry, .normalized = qualified_name },
+            value,
+            element,
+            frame,
+            namespace,
+        );
+    }
+
+    fn _put(
+        self: *List,
+        result: NormalizeAndEntry,
+        value: String,
+        element: *Element,
+        frame: *Frame,
+        namespace_value: ?String,
+    ) !*Entry {
+        const is_id = namespace_value == null and shouldAddToIdMap(result.normalized, element);
 
         var entry: *Entry = undefined;
         var old_value: ?String = null;
@@ -226,12 +278,20 @@ pub const List = struct {
                 frame.removeElementId(element, e._value.str());
             }
             e._value = try value.dupe(frame.arena);
+            e._name = try result.normalized.dupe(frame.arena);
+            e._namespace = namespace_value;
+            if (frame._attribute_lookup.get(@intFromPtr(e))) |attribute| {
+                attribute._name = e._name;
+                attribute._namespace = e._namespace;
+                attribute._value = e._value;
+            }
             entry = e;
         } else {
             entry = try frame._factory.create(Entry{
                 ._node = .{},
                 ._name = try result.normalized.dupe(frame.arena),
                 ._value = try value.dupe(frame.arena),
+                ._namespace = namespace_value,
             });
             self._list.append(&entry._node);
             self._len += 1;
@@ -244,7 +304,13 @@ pub const List = struct {
             try frame.addElementId(parent, element, entry._value.str());
         }
         frame.domChanged();
-        frame.attributeChange(element, result.normalized, entry._value, old_value);
+        frame.attributeChange(
+            element,
+            result.normalized,
+            entry._value,
+            old_value,
+            if (entry._namespace) |namespace| namespace.str() else null,
+        );
         if (element.is(Element.Html.IFrame)) |iframe| try iframe.navigationAttributeChanged(result.normalized.str(), frame);
         return entry;
     }
@@ -256,6 +322,7 @@ pub const List = struct {
             ._node = .{},
             ._name = try String.init(frame.arena, name, .{}),
             ._value = try String.init(frame.arena, value, .{}),
+            ._namespace = null,
         });
         self._list.append(&entry._node);
         self._len += 1;
@@ -268,12 +335,15 @@ pub const List = struct {
             std.debug.assert(attribute._element == null);
         }
 
-        const existing_attribute = try self.getAttribute(attribute._name, element, frame);
-        if (existing_attribute) |ea| {
-            try self.delete(ea._name, element, frame);
-        }
+        const existing_attribute = if (attribute._namespace) |namespace|
+            try self.getAttributeNS(namespace.str(), .wrap(localNameSlice(attribute._name.str())), element, frame)
+        else
+            try self.getAttribute(attribute._name, element, frame);
 
-        const entry = try self.put(attribute._name, attribute._value, element, frame);
+        const entry = if (attribute._namespace) |namespace|
+            try self.putNS(namespace.str(), attribute._name, attribute._value, element, frame)
+        else
+            try self.put(attribute._name, attribute._value, element, frame);
         attribute._element = element;
         try frame._attribute_lookup.put(frame.arena, @intFromPtr(entry), attribute);
         return existing_attribute;
@@ -291,6 +361,7 @@ pub const List = struct {
             ._node = .{},
             ._name = try String.init(frame.arena, name, .{}),
             ._value = try String.init(frame.arena, value, .{}),
+            ._namespace = null,
         });
         self._list.append(&entry._node);
         self._len += 1;
@@ -299,8 +370,22 @@ pub const List = struct {
     pub fn delete(self: *List, name: String, element: *Element, frame: *Frame) !void {
         const result = try self.getEntryAndNormalizedName(name, frame);
         const entry = result.entry orelse return;
+        return self.deleteEntry(entry, result.normalized, element, frame);
+    }
 
-        const is_id = shouldAddToIdMap(result.normalized, element);
+    pub fn deleteNS(
+        self: *List,
+        maybe_namespace: ?[]const u8,
+        local_name: String,
+        element: *Element,
+        frame: *Frame,
+    ) !void {
+        const entry = self.getEntryWithNamespaceAndLocal(maybe_namespace, local_name.str()) orelse return;
+        return self.deleteEntry(entry, entry._name, element, frame);
+    }
+
+    fn deleteEntry(self: *List, entry: *Entry, normalized_name: String, element: *Element, frame: *Frame) !void {
+        const is_id = entry._namespace == null and shouldAddToIdMap(normalized_name, element);
         const old_value = entry._value;
 
         if (is_id) {
@@ -308,12 +393,17 @@ pub const List = struct {
         }
 
         frame.domChanged();
-        frame.attributeRemove(element, result.normalized, old_value);
+        frame.attributeRemove(
+            element,
+            normalized_name,
+            old_value,
+            if (entry._namespace) |namespace| namespace.str() else null,
+        );
         _ = frame._attribute_lookup.remove(@intFromPtr(entry));
         self._list.remove(&entry._node);
         self._len -= 1;
         frame._factory.destroy(entry);
-        if (element.is(Element.Html.IFrame)) |iframe| try iframe.navigationAttributeChanged(result.normalized.str(), frame);
+        if (element.is(Element.Html.IFrame)) |iframe| try iframe.navigationAttributeChanged(normalized_name.str(), frame);
     }
 
     pub fn getNames(self: *const List, frame: *Frame) ![][]const u8 {
@@ -363,9 +453,24 @@ pub const List = struct {
         return null;
     }
 
+    fn getEntryWithNamespaceAndLocal(self: *const List, maybe_namespace: ?[]const u8, local_name: []const u8) ?*Entry {
+        var node = self._list.first;
+        while (node) |n| {
+            const entry = Entry.fromNode(n);
+            if (namespaceEquals(entry._namespace, maybe_namespace) and
+                std.mem.eql(u8, localNameSlice(entry._name.str()), local_name))
+            {
+                return entry;
+            }
+            node = n.next;
+        }
+        return null;
+    }
+
     pub const Entry = struct {
         _name: String,
         _value: String,
+        _namespace: ?String,
         _node: std.DoublyLinkedList.Node,
 
         fn fromNode(n: *std.DoublyLinkedList.Node) *Entry {
@@ -391,6 +496,7 @@ pub const List = struct {
                 // removed from the element's attribute, but still exist in the DOM)
                 ._name = try self._name.dupe(frame.arena),
                 ._value = try self._value.dupe(frame.arena),
+                ._namespace = if (self._namespace) |namespace| try namespace.dupe(frame.arena) else null,
             });
         }
     };
@@ -610,18 +716,31 @@ pub const NamedNodeMap = struct {
         }
     }
 
-    pub fn getByNameNS(self: *const NamedNodeMap, _: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
-        return self.getByName(.wrap(local_name), frame);
+    pub fn getByNameNS(self: *const NamedNodeMap, maybe_namespace: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
+        return self._list.getAttributeNS(maybe_namespace, .wrap(local_name), self._element, frame);
     }
 
     pub fn setNS(self: *const NamedNodeMap, attribute: *Attribute, frame: *Frame) !?*Attribute {
         return self.set(attribute, frame);
     }
 
-    pub fn removeByNameNS(self: *const NamedNodeMap, _: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
-        return self.removeByName(.wrap(local_name), frame);
+    pub fn removeByNameNS(self: *const NamedNodeMap, maybe_namespace: ?[]const u8, local_name: []const u8, frame: *Frame) !?*Attribute {
+        const attr = (try self.getByNameNS(maybe_namespace, local_name, frame)) orelse return null;
+        try self._list.deleteNS(maybe_namespace, .wrap(local_name), self._element, frame);
+        return attr;
     }
 };
+
+fn localNameSlice(name: []const u8) []const u8 {
+    const colon = std.mem.lastIndexOfScalar(u8, name, ':') orelse return name;
+    return name[colon + 1 ..];
+}
+
+fn namespaceEquals(namespace: ?String, maybe_namespace: ?[]const u8) bool {
+    const uri = maybe_namespace orelse return namespace == null;
+    if (uri.len == 0) return namespace == null;
+    return if (namespace) |value| std.mem.eql(u8, value.str(), uri) else false;
+}
 
 // Not meant to be exposed. The "public" iterator is a NamedNodeMap, and it's a
 // bit awkward. Having this for more straightforward key=>value is useful for
@@ -728,4 +847,8 @@ fn writeEscapedAttributeValue(value: []const u8, first_offset: usize, writer: *s
 const testing = @import("../../../../testing/testing.zig");
 test "WebApi: NamedNodeMap collection methods" {
     try testing.htmlRunner("regression/namednodemap_collection_methods.html", .{});
+}
+
+test "WebApi: namespace-aware attributes" {
+    try testing.htmlRunner("regression/namespace_attributes.html", .{});
 }

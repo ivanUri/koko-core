@@ -8415,10 +8415,17 @@ fn invalidateInlineEventHandler(self: *Frame, element: *Element, name: String) v
     });
 }
 
-pub fn attributeChange(self: *Frame, element: *Element, name: String, value: String, old_value: ?String) void {
+pub fn attributeChange(
+    self: *Frame,
+    element: *Element,
+    name: String,
+    value: String,
+    old_value: ?String,
+    attribute_namespace: ?[]const u8,
+) void {
     const owner = element.asNode().ownerFrame(self);
     if (owner != self) {
-        owner.attributeChange(element, name, value, old_value);
+        owner.attributeChange(element, name, value, old_value, attribute_namespace);
         return;
     }
     self.invalidateInlineEventHandler(element, name);
@@ -8430,7 +8437,14 @@ pub fn attributeChange(self: *Frame, element: *Element, name: String, value: Str
         log.err(.bug, "build.attributeChange", .{ .tag = element.getTag(), .name = name, .value = value, .err = err, .type = self._type, .url = self.url });
     };
 
-    Element.Html.Custom.invokeAttributeChangedCallbackOnElement(element, name, old_value, value, null, self);
+    Element.Html.Custom.invokeAttributeChangedCallbackOnElement(
+        element,
+        name,
+        old_value,
+        value,
+        if (attribute_namespace) |namespace| String.wrap(namespace) else null,
+        self,
+    );
 
     if (name.eql(comptime .wrap("href")) and element.is(Element.Html.Base) != null and element.asNode().isConnected()) {
         self.refreshDocumentBaseAfterMutation();
@@ -8439,7 +8453,7 @@ pub fn attributeChange(self: *Frame, element: *Element, name: String, value: Str
     var it: ?*std.DoublyLinkedList.Node = self._mutation_observers.first;
     while (it) |node| : (it = node.next) {
         const observer: *MutationObserver = @fieldParentPtr("node", node);
-        observer.notifyAttributeChange(element, name, old_value, null, self) catch |err| {
+        observer.notifyAttributeChange(element, name, old_value, attribute_namespace, self) catch |err| {
             log.err(.frame, "attributeChange.notifyObserver", .{ .err = err, .type = self._type, .url = self.url });
         };
     }
@@ -8591,10 +8605,16 @@ fn deliverCssAnimationEnds(self: *Frame) void {
     }
 }
 
-pub fn attributeRemove(self: *Frame, element: *Element, name: String, old_value: String) void {
+pub fn attributeRemove(
+    self: *Frame,
+    element: *Element,
+    name: String,
+    old_value: String,
+    attribute_namespace: ?[]const u8,
+) void {
     const owner = element.asNode().ownerFrame(self);
     if (owner != self) {
-        owner.attributeRemove(element, name, old_value);
+        owner.attributeRemove(element, name, old_value, attribute_namespace);
         return;
     }
     self.invalidateInlineEventHandler(element, name);
@@ -8606,7 +8626,14 @@ pub fn attributeRemove(self: *Frame, element: *Element, name: String, old_value:
         log.err(.bug, "build.attributeRemove", .{ .tag = element.getTag(), .name = name, .err = err, .type = self._type, .url = self.url });
     };
 
-    Element.Html.Custom.invokeAttributeChangedCallbackOnElement(element, name, old_value, null, null, self);
+    Element.Html.Custom.invokeAttributeChangedCallbackOnElement(
+        element,
+        name,
+        old_value,
+        null,
+        if (attribute_namespace) |namespace| String.wrap(namespace) else null,
+        self,
+    );
 
     if (name.eql(comptime .wrap("href")) and element.is(Element.Html.Base) != null and element.asNode().isConnected()) {
         self.refreshDocumentBaseAfterMutation();
@@ -8615,7 +8642,7 @@ pub fn attributeRemove(self: *Frame, element: *Element, name: String, old_value:
     var it: ?*std.DoublyLinkedList.Node = self._mutation_observers.first;
     while (it) |node| : (it = node.next) {
         const observer: *MutationObserver = @fieldParentPtr("node", node);
-        observer.notifyAttributeChange(element, name, old_value, null, self) catch |err| {
+        observer.notifyAttributeChange(element, name, old_value, attribute_namespace, self) catch |err| {
             log.err(.frame, "attributeRemove.notifyObserver", .{ .err = err, .type = self._type, .url = self.url });
         };
     }

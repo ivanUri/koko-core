@@ -279,20 +279,18 @@ pub fn createAttribute(_: *const Document, name: String.Global, frame: *Frame) !
         ._proto = undefined,
         ._name = name.str,
         ._value = String.empty,
+        ._namespace = null,
         ._element = null,
     });
 }
 
 pub fn createAttributeNS(_: *const Document, namespace: []const u8, name: String.Global, frame: *Frame) !?*Element.Attribute {
-    if (std.mem.eql(u8, namespace, "http://www.w3.org/1999/xhtml") == false) {
-        log.warn(.not_implemented, "document.createAttributeNS", .{ .namespace = namespace });
-    }
-
     try Element.Attribute.validateAttributeName(name.str);
     return frame._factory.node(Element.Attribute{
         ._proto = undefined,
         ._name = name.str,
         ._value = String.empty,
+        ._namespace = if (namespace.len == 0) null else try String.init(frame.arena, namespace, .{}),
         ._element = null,
     });
 }
