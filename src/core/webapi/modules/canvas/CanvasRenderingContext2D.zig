@@ -111,10 +111,10 @@ pub fn createImageData(
     switch (width_or_image_data) {
         .width => |width| {
             const height = maybe_height orelse return error.TypeError;
-            return ImageData.init(width, height, maybe_settings, frame);
+            return ImageData.init(width, height, maybe_settings, &frame.js.execution);
         },
         .image_data => |image_data| {
-            return ImageData.init(image_data._width, image_data._height, null, frame);
+            return ImageData.init(image_data._width, image_data._height, null, &frame.js.execution);
         },
     }
 }
@@ -229,7 +229,7 @@ pub fn getImageData(
     }
 
     // Create ImageData with requested dimensions
-    const image_data = try ImageData.init(@intCast(sw), @intCast(sh), null, frame);
+    const image_data = try ImageData.init(@intCast(sw), @intCast(sh), null, &frame.js.execution);
 
     if (CanvasIntelligent.shouldUseImageDataBaseline(self._probe, frame)) |baseline| {
         if (sx == 0 and sy == 0 and sw == 2 and sh == 2 and baseline.len >= 16) {
@@ -457,7 +457,7 @@ pub fn fillText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f6
 
     // CoreText can block on emoji / non-Latin runs during CreepJS paintCanvas strokeText.
     const use_native = NativeCanvas.useNativeText(frame) and !textNeedsRasterFallback(text);
-    const measured = if (max_width != null) try TextMetrics.init(text, self._font, frame) else null;
+    const measured = if (max_width != null) try TextMetrics.init(text, self._font, &frame.js.execution) else null;
     const constrained_width = if (max_width) |width| blk: {
         // The canvas algorithm may adjust the rendered text to fit a positive
         // maxWidth. The headless rasterizer has no font-condensing primitive,
@@ -473,13 +473,13 @@ pub fn fillText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: f6
 
     if (use_native and constrained_width == null) {
         NativeCanvas.fillText(buffer, text, x, y, self._font, self._fill_style, frame) catch {
-            const metrics = measured orelse try TextMetrics.init(text, self._font, frame);
+            const metrics = measured orelse try TextMetrics.init(text, self._font, &frame.js.execution);
             try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame, null);
         };
         return;
     }
 
-    const metrics = measured orelse try TextMetrics.init(text, self._font, frame);
+    const metrics = measured orelse try TextMetrics.init(text, self._font, &frame.js.execution);
     try rasterizeText(buffer, text, x, y, metrics, self._fill_style, frame, constrained_width);
 }
 
@@ -490,7 +490,7 @@ pub fn strokeText(self: *CanvasRenderingContext2D, text: []const u8, x: f64, y: 
     return self.fillText(text, x, y, max_width, frame);
 }
 pub fn measureText(self: *CanvasRenderingContext2D, text: []const u8, frame: *Frame) !*TextMetrics {
-    return TextMetrics.init(text, self._font, frame);
+    return TextMetrics.init(text, self._font, &frame.js.execution);
 }
 
 fn rasterizeText(
@@ -629,7 +629,7 @@ pub fn createLinearGradient(
     y1: f64,
     frame: *Frame,
 ) !*CanvasGradient {
-    return CanvasGradient.createLinear(x0, y0, x1, y1, frame);
+    return CanvasGradient.createLinear(x0, y0, x1, y1, &frame.js.execution);
 }
 
 pub fn createRadialGradient(
@@ -642,7 +642,7 @@ pub fn createRadialGradient(
     r1: f64,
     frame: *Frame,
 ) !*CanvasGradient {
-    return CanvasGradient.createRadial(x0, y0, r0, x1, y1, r1, frame);
+    return CanvasGradient.createRadial(x0, y0, r0, x1, y1, r1, &frame.js.execution);
 }
 
 pub fn createConicGradient(
@@ -652,7 +652,7 @@ pub fn createConicGradient(
     y: f64,
     frame: *Frame,
 ) !*CanvasGradient {
-    return CanvasGradient.createConic(start_angle, x, y, frame);
+    return CanvasGradient.createConic(start_angle, x, y, &frame.js.execution);
 }
 
 pub const JsApi = struct {

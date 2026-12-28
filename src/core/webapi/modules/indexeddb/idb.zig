@@ -997,8 +997,7 @@ pub const DOMStringList = struct {
         return if (index < self._names.len) self._names[index] else null;
     }
 
-    pub fn indexedGet(self: *DOMStringList, index: usize, frame: *Frame) ![]const u8 {
-        _ = frame;
+    pub fn indexedGet(self: *DOMStringList, index: usize) ![]const u8 {
         if (index >= self._names.len) return error.NotHandled;
         return self._names[index];
     }

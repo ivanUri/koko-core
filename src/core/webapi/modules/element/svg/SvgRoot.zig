@@ -69,7 +69,7 @@ fn createSVGMatrix(_: *Root, frame: *Frame) !*DOMMatrix {
 }
 
 fn createSVGRect(_: *Root, frame: *Frame) !*DOMRect {
-    return DOMRect.init(0, 0, 0, 0, frame);
+    return DOMRect.init(0, 0, 0, 0, &frame.js.execution);
 }
 
 fn createSVGTransform(_: *Root, frame: *Frame) !*values.Transform {

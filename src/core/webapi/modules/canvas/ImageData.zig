@@ -15,7 +15,7 @@
 const std = @import("std");
 
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 
 const String = @import("../../../../support/string.zig").String;
 
@@ -50,7 +50,7 @@ pub fn init(
     width: u32,
     height: u32,
     maybe_settings: ?ConstructorSettings,
-    frame: *Frame,
+    exec: *const Execution,
 ) !*ImageData {
     // Though arguments are unsigned long, these are capped to max. i32 on Chrome.
     // https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/html/canvas/image_data.cc#L61
@@ -72,19 +72,9 @@ pub fn init(
     size, overflown = @mulWithOverflow(size, 4);
     if (overflown == 1) return error.IndexSizeError;
 
-    // Canvas constructors can run in a dedicated worker. In that realm the
-    // owning Frame is still used for object allocation, but `frame.js.local`
-    // is intentionally null because the active JS local belongs to the
-    // worker Context. Resolve the current isolate Context instead of
-    // dereferencing the page local (which caused a null-pointer SIGSEGV while
-    // captcha workers constructed ImageData inside Promise callbacks).
-    const local = frame.js.local orelse blk: {
-        const ctx = js.Context.fromIsolate(frame._session.browser.env.isolate) orelse
-            return error.InvalidStateError;
-        break :blk ctx[0].local orelse return error.InvalidStateError;
-    };
+    const local = exec.context.local orelse return error.InvalidStateError;
 
-    return frame._factory.create(ImageData{
+    return exec._factory.create(ImageData{
         ._width = width,
         ._height = height,
         ._data = try local.createTypedArray(.uint8_clamped, size).persist(),

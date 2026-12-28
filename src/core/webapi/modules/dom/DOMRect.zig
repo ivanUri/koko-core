@@ -15,14 +15,14 @@ const DOMRect = @This();
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 
 _x: f64,
 _y: f64,
 _width: f64,
 _height: f64,
-pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, frame: *Frame) !*DOMRect {
-    return frame._factory.create(DOMRect{
+pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, exec: *const Execution) !*DOMRect {
+    return exec._factory.create(DOMRect{
         ._x = x orelse 0,
         ._y = y orelse 0,
         ._width = width orelse 0,
@@ -32,9 +32,9 @@ pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, frame: *Frame) !*DOMRec
 
 const RectInit = struct { x: f64 = 0, y: f64 = 0, width: f64 = 0, height: f64 = 0 };
 
-pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMRect {
+pub fn fromRect(rect_: ?RectInit, exec: *const Execution) !*DOMRect {
     const rect = rect_ orelse RectInit{};
-    return init(rect.x, rect.y, rect.width, rect.height, frame);
+    return init(rect.x, rect.y, rect.width, rect.height, exec);
 }
 
 pub fn setX(self: *DOMRect, value: f64) void {

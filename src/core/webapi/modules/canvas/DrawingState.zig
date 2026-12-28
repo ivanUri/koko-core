@@ -4,7 +4,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const color = @import("../../../browser/color.zig");
 const CanvasGradient = @import("CanvasGradient.zig");
 
@@ -42,8 +42,8 @@ fn positive(value: f64) bool {
     return std.math.isFinite(value) and value > 0;
 }
 
-fn serialize(value: color.RGBA, frame: *Frame) ![]const u8 {
-    var writer = std.Io.Writer.Allocating.init(frame.call_arena);
+fn serialize(value: color.RGBA, exec: *const Execution) ![]const u8 {
+    var writer = std.Io.Writer.Allocating.init(exec.call_arena);
     try value.format(&writer.writer);
     return writer.written();
 }
@@ -64,8 +64,8 @@ pub fn Accessors(comptime T: type) type {
             const index = composite_operations.getIndex(value) orelse return;
             self._state.composite_operation = composite_operations.keys()[index];
         }
-        pub fn getStrokeStyle(self: *const T, frame: *Frame) ![]const u8 {
-            return serialize(self._state.stroke_style, frame);
+        pub fn getStrokeStyle(self: *const T, exec: *const Execution) ![]const u8 {
+            return serialize(self._state.stroke_style, exec);
         }
         pub fn setStrokeStyle(self: *T, value: js.Value) !void {
             if (value.isString() != null) {
@@ -105,9 +105,9 @@ pub fn Accessors(comptime T: type) type {
         pub fn setShadowBlur(self: *T, value: f64) void {
             if (std.math.isFinite(value) and value >= 0) self._state.shadow_blur = value;
         }
-        pub fn getShadowColor(self: *const T, frame: *Frame) ![]const u8 {
+        pub fn getShadowColor(self: *const T, exec: *const Execution) ![]const u8 {
             const value = self._state.shadow_color orelse return "rgba(0, 0, 0, 0)";
-            return serialize(value, frame);
+            return serialize(value, exec);
         }
         pub fn setShadowColor(self: *T, value: []const u8) void {
             self._state.shadow_color = color.RGBA.parse(value) catch return;

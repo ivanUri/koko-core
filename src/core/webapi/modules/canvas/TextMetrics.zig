@@ -15,7 +15,7 @@ const std = @import("std");
 const FingerprintProfile = @import("../../../profile/types.zig");
 const MeasureTextIntelligent = @import("../../../../runtime/profile/MeasureTextIntelligent.zig");
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 
 /// TextMetrics is the result of `CanvasRenderingContext2D.measureText`.
 /// https://html.spec.whatwg.org/multipage/canvas.html#textmetrics
@@ -38,13 +38,13 @@ _abd: f64 = 0,
 _fbba: f64 = 0,
 _fbbd: f64 = 0,
 
-pub fn init(text: []const u8, font: []const u8, frame: *Frame) !*TextMetrics {
+pub fn init(text: []const u8, font: []const u8, exec: *const Execution) !*TextMetrics {
     const font_size = parseFontSize(font);
     const text_hash = simpleHash(text);
     const font_hash = simpleHash(font);
 
-    if (MeasureTextIntelligent.lookup(frame, font, text)) |bl| {
-        return frame._factory.create(TextMetrics{
+    if (MeasureTextIntelligent.lookup(exec, font, text)) |bl| {
+        return exec._factory.create(TextMetrics{
             ._width = bl.width,
             ._font_size = font_size,
             ._text_length = text.len,
@@ -60,9 +60,9 @@ pub fn init(text: []const u8, font: []const u8, frame: *Frame) !*TextMetrics {
         });
     }
 
-    const width = estimateTextWidth(text, font, font_size, frame.identityProfile());
+    const width = estimateTextWidth(text, font, font_size, exec.identityProfile());
 
-    return frame._factory.create(TextMetrics{
+    return exec._factory.create(TextMetrics{
         ._width = width,
         ._font_size = font_size,
         ._text_length = text.len,

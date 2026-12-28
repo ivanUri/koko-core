@@ -4,7 +4,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const PixelBuffer = @import("PixelBuffer.zig").PixelBuffer;
 const color = @import("../../../browser/color.zig");
 
@@ -18,8 +18,8 @@ const curve_segments = 24;
 _arena: std.mem.Allocator,
 _subpaths: std.ArrayListUnmanaged(Subpath) = .empty,
 
-pub fn init(source: ?js.Value, frame: *Frame) !*Path2D {
-    const self = try frame._factory.create(Path2D{ ._arena = frame._page.frame_arena });
+pub fn init(source: ?js.Value, exec: *const Execution) !*Path2D {
+    const self = try exec._factory.create(Path2D{ ._arena = exec.context.page.frame_arena });
     const value = source orelse return self;
     if (value.isString() != null) {
         try self.parseSvg(try value.toStringSlice());

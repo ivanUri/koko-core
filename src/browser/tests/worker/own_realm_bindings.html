@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+  // Every binding called in a worker must run in the worker's realm: values it
+  // creates belong to the worker global, not to the parent document.
+  window.testing = {
+    assertOk: () => document.body.id === "pass",
+    printTimeoutState: () => console.log(document.body.textContent),
+  };
+
+  const source = `
+    const check = (condition, label) => { if (!condition) throw new Error(label); };
+    onmessage = () => {
+      try {
+        const rect = DOMRect.fromRect({ width: 3, height: 4 });
+        check(rect instanceof DOMRect && rect.bottom === 4, "DOMRect");
+        check(DOMRectReadOnly.fromRect({ x: 1 }).x === 1, "DOMRectReadOnly");
+        check(new DOMQuad().getBounds() instanceof DOMRect, "DOMQuad.getBounds");
+
+        const pixels = new ImageData(2, 2);
+        check(pixels.data instanceof Uint8ClampedArray && pixels.data.length === 16, "ImageData");
+        new Path2D("M0 0L1 1");
+
+        const context = new OffscreenCanvas(10, 10).getContext("2d");
+        context.fillStyle = "red";
+        context.strokeStyle = "blue";
+        context.font = "20px serif";
+        check(context.fillStyle === "#ff0000", "fillStyle");
+        check(context.strokeStyle === "#0000ff", "strokeStyle");
+        check(context.measureText("abc").width > 0, "measureText");
+        check(context.createImageData(1, 1).data instanceof Uint8ClampedArray, "createImageData");
+        check(context.getImageData(0, 0, 1, 1).data.length === 4, "getImageData");
+        check(context.createLinearGradient(0, 0, 1, 1) instanceof CanvasGradient, "gradient");
+        context.setLineDash([1, 2]);
+
+        performance.mark("m");
+        const marks = performance.getEntriesByType("mark");
+        check(marks instanceof Array && marks.length === 1, "getEntriesByType");
+        check(performance.getEntriesByName("m").length === 1, "getEntriesByName");
+
+        const event = new Event("x");
+        check(event.composedPath() instanceof Array, "composedPath");
+        postMessage("ok");
+      } catch (error) {
+        postMessage(String(error && error.stack || error));
+      }
+    };
+  `;
+
+  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+  worker.onmessage = ({ data }) => {
+    document.body.textContent = data;
+    if (data === "ok") document.body.id = "pass";
+    worker.terminate();
+  };
+  worker.postMessage("run");
+</script>

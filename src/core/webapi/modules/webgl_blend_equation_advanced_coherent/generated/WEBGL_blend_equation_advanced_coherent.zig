@@ -1,14 +1,14 @@
 // Koko generated Web API stub; status: STUB; do not hand-edit.
 
 const js = @import("../../../../js/js.zig");
-const Frame = @import("../../../../browser/Frame.zig");
+const Execution = js.Execution;
 
 const Stub = @This();
 
-_frame: *Frame,
+_exec: *const Execution,
 
-pub fn init(frame: *Frame) !*Stub {
-    return frame._factory.create(Stub{ ._frame = frame });
+pub fn init(exec: *const Execution) !*Stub {
+    return exec._factory.create(Stub{ ._exec = exec });
 }
 
 fn getNull(_: *const Stub) ?bool { return null; }
@@ -19,28 +19,28 @@ fn getZero(_: *const Stub) f64 { return 0; }
 fn getZeroStatic() f64 { return 0; }
 fn getEmptyString(_: *const Stub) []const u8 { return ""; }
 fn getEmptyStringStatic() []const u8 { return ""; }
-fn getObject(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }
-fn getObjectStatic(frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }
-fn getSequence(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }
-fn getSequenceStatic(frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }
-fn indexedGet(_: *const Stub, _: u32, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
-fn indexedSet(_: *Stub, _: u32, _: js.Value, _: *Frame) bool { return false; }
-fn indexedDelete(_: *Stub, _: u32, _: *Frame) !bool { return false; }
-fn namedGet(_: *const Stub, _: []const u8, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
-fn namedSet(_: *Stub, _: []const u8, _: js.Value, _: *Frame) bool { return false; }
-fn namedDelete(_: *Stub, _: []const u8, _: *Frame) !bool { return false; }
+fn getObject(_: *const Stub, exec: *const Execution) !js.Value { return exec.context.local.?.newObject().toValue(); }
+fn getObjectStatic(exec: *const Execution) !js.Value { return exec.context.local.?.newObject().toValue(); }
+fn getSequence(_: *const Stub, exec: *const Execution) !js.Value { return exec.context.local.?.newArray(0).toValue(); }
+fn getSequenceStatic(exec: *const Execution) !js.Value { return exec.context.local.?.newArray(0).toValue(); }
+fn indexedGet(_: *const Stub, _: u32, exec: *const Execution) !js.Value { const local = exec.context.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
+fn indexedSet(_: *Stub, _: u32, _: js.Value, _: *const Execution) bool { return false; }
+fn indexedDelete(_: *Stub, _: u32, _: *const Execution) !bool { return false; }
+fn namedGet(_: *const Stub, _: []const u8, exec: *const Execution) !js.Value { const local = exec.context.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
+fn namedSet(_: *Stub, _: []const u8, _: js.Value, _: *const Execution) bool { return false; }
+fn namedDelete(_: *Stub, _: []const u8, _: *const Execution) !bool { return false; }
 fn getCollectionSize(_: *const Stub) u32 { return 0; }
-fn emptyCollectionIterator(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.exec("({ next() { return { done: true, value: undefined }; }, [Symbol.iterator]() { return this; } })", "generated-empty-collection-iterator"); }
-fn emptyCollectionIteratorStatic(frame: *Frame) !js.Value { return frame.js.local.?.exec("({ next() { return { done: true, value: undefined }; }, [Symbol.iterator]() { return this; } })", "generated-empty-collection-iterator-static"); }
+fn emptyCollectionIterator(_: *const Stub, exec: *const Execution) !js.Value { return exec.context.local.?.exec("({ next() { return { done: true, value: undefined }; }, [Symbol.iterator]() { return this; } })", "generated-empty-collection-iterator"); }
+fn emptyCollectionIteratorStatic(exec: *const Execution) !js.Value { return exec.context.local.?.exec("({ next() { return { done: true, value: undefined }; }, [Symbol.iterator]() { return this; } })", "generated-empty-collection-iterator-static"); }
 fn collectionHas(_: *const Stub, _: js.Value) bool { return false; }
 fn collectionDelete(_: *const Stub, _: js.Value) bool { return false; }
 fn collectionClear(_: *const Stub) void {}
 fn collectionForEach(_: *const Stub, _: js.Value, _: js.Value) void {}
-fn collectionGet(_: *const Stub, _: js.Value, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
-fn collectionAdd(_: *const Stub, _: js.Value, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }
-fn collectionSet(_: *const Stub, _: js.Value, _: js.Value, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }
-fn getPromise(_: *const Stub, frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }
-fn getPromiseStatic(frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }
+fn collectionGet(_: *const Stub, _: js.Value, exec: *const Execution) !js.Value { const local = exec.context.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
+fn collectionAdd(_: *const Stub, _: js.Value, exec: *const Execution) !js.Value { return exec.context.local.?.newObject().toValue(); }
+fn collectionSet(_: *const Stub, _: js.Value, _: js.Value, exec: *const Execution) !js.Value { return exec.context.local.?.newObject().toValue(); }
+fn getPromise(_: *const Stub, exec: *const Execution) !js.Promise { return exec.context.local.?.resolvePromise(.{}); }
+fn getPromiseStatic(exec: *const Execution) !js.Promise { return exec.context.local.?.resolvePromise(.{}); }
 fn setNull(_: *Stub, _: js.Value) void {}
 fn setNullStatic(_: js.Value) void {}
 fn noop(_: *const Stub) void {}
@@ -51,14 +51,14 @@ fn returnZero(_: *const Stub) f64 { return 0; }
 fn returnZeroStatic() f64 { return 0; }
 fn returnEmptyString(_: *const Stub) []const u8 { return ""; }
 fn returnEmptyStringStatic() []const u8 { return ""; }
-fn returnObject(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }
-fn returnObjectStatic(frame: *Frame) !js.Value { return frame.js.local.?.newObject().toValue(); }
-fn returnSequence(_: *const Stub, frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }
-fn returnSequenceStatic(frame: *Frame) !js.Value { return frame.js.local.?.newArray(0).toValue(); }
-fn resolvePromise(_: *const Stub, frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }
-fn resolvePromiseStatic(frame: *Frame) !js.Promise { return frame.js.local.?.resolvePromise(.{}); }
-fn returnUndefined(_: *const Stub, frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
-fn returnUndefinedStatic(frame: *Frame) !js.Value { const local = frame.js.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
+fn returnObject(_: *const Stub, exec: *const Execution) !js.Value { return exec.context.local.?.newObject().toValue(); }
+fn returnObjectStatic(exec: *const Execution) !js.Value { return exec.context.local.?.newObject().toValue(); }
+fn returnSequence(_: *const Stub, exec: *const Execution) !js.Value { return exec.context.local.?.newArray(0).toValue(); }
+fn returnSequenceStatic(exec: *const Execution) !js.Value { return exec.context.local.?.newArray(0).toValue(); }
+fn resolvePromise(_: *const Stub, exec: *const Execution) !js.Promise { return exec.context.local.?.resolvePromise(.{}); }
+fn resolvePromiseStatic(exec: *const Execution) !js.Promise { return exec.context.local.?.resolvePromise(.{}); }
+fn returnUndefined(_: *const Stub, exec: *const Execution) !js.Value { const local = exec.context.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
+fn returnUndefinedStatic(exec: *const Execution) !js.Value { const local = exec.context.local.?; return .{ .local = local, .handle = local.isolate.initUndefined() }; }
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Stub);

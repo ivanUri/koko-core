@@ -16,7 +16,7 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const color = @import("../../../browser/color.zig");
 const DrawingState = @import("DrawingState.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 
 const CanvasGradient = @import("CanvasGradient.zig");
 const ImageData = @import("ImageData.zig");
@@ -40,8 +40,8 @@ _line_dash: []const f64 = &.{},
 _line_dash_offset: f64 = 0.0,
 _state: DrawingState = .{},
 
-pub fn getFillStyle(self: *const OffscreenCanvasRenderingContext2D, frame: *Frame) ![]const u8 {
-    var w = std.Io.Writer.Allocating.init(frame.call_arena);
+pub fn getFillStyle(self: *const OffscreenCanvasRenderingContext2D, exec: *const Execution) ![]const u8 {
+    var w = std.Io.Writer.Allocating.init(exec.call_arena);
     try self._fill_style.format(&w.writer);
     return w.written();
 }
@@ -62,8 +62,8 @@ pub fn getCanvas(self: *const OffscreenCanvasRenderingContext2D) *OffscreenCanva
     return self._canvas;
 }
 
-pub fn setFont(self: *OffscreenCanvasRenderingContext2D, value: []const u8, frame: *Frame) !void {
-    self._font = try frame.dupeString(value);
+pub fn setFont(self: *OffscreenCanvasRenderingContext2D, value: []const u8, exec: *const Execution) !void {
+    self._font = try exec.dupeString(value);
 }
 
 const WidthOrImageData = union(enum) {
@@ -78,15 +78,15 @@ pub fn createImageData(
     maybe_height: ?u32,
     /// Can be used if width and height provided.
     maybe_settings: ?ImageData.ConstructorSettings,
-    frame: *Frame,
+    exec: *const Execution,
 ) !*ImageData {
     switch (width_or_image_data) {
         .width => |width| {
             const height = maybe_height orelse return error.TypeError;
-            return ImageData.init(width, height, maybe_settings, frame);
+            return ImageData.init(width, height, maybe_settings, exec);
         },
         .image_data => |image_data| {
-            return ImageData.init(image_data._width, image_data._height, null, frame);
+            return ImageData.init(image_data._width, image_data._height, null, exec);
         },
     }
 }
@@ -102,12 +102,12 @@ pub fn getImageData(
     _: i32, // sy
     sw: i32,
     sh: i32,
-    frame: *Frame,
+    exec: *const Execution,
 ) !*ImageData {
     if (sw <= 0 or sh <= 0) {
         return error.IndexSizeError;
     }
-    return ImageData.init(@intCast(sw), @intCast(sh), null, frame);
+    return ImageData.init(@intCast(sw), @intCast(sh), null, exec);
 }
 
 pub fn save(_: *OffscreenCanvasRenderingContext2D) void {}
@@ -122,8 +122,8 @@ pub fn setStrokeStyle(_: *OffscreenCanvasRenderingContext2D, _: []const u8) void
 pub fn getLineDash(self: *const OffscreenCanvasRenderingContext2D) []const f64 {
     return self._line_dash;
 }
-pub fn setLineDash(self: *OffscreenCanvasRenderingContext2D, segments: []const f64, frame: *Frame) !void {
-    self._line_dash = try LineDash.normalize(frame.arena, segments);
+pub fn setLineDash(self: *OffscreenCanvasRenderingContext2D, segments: []const f64, exec: *const Execution) !void {
+    self._line_dash = try LineDash.normalize(exec.arena, segments);
 }
 pub fn getLineDashOffset(self: *const OffscreenCanvasRenderingContext2D) f64 {
     return self._line_dash_offset;
@@ -170,9 +170,9 @@ pub fn stroke(_: *OffscreenCanvasRenderingContext2D) void {}
 pub fn clip(_: *OffscreenCanvasRenderingContext2D) void {}
 pub fn fillText(_: *OffscreenCanvasRenderingContext2D, _: []const u8, _: f64, _: f64, _: ?f64) void {}
 pub fn strokeText(_: *OffscreenCanvasRenderingContext2D, _: []const u8, _: f64, _: f64, _: ?f64) void {}
-pub fn measureText(self: *OffscreenCanvasRenderingContext2D, text: []const u8, frame: *Frame) !*TextMetrics {
+pub fn measureText(self: *OffscreenCanvasRenderingContext2D, text: []const u8, exec: *const Execution) !*TextMetrics {
     // Use heuristic measurement based on character counting and font size
-    return TextMetrics.init(text, self._font, frame);
+    return TextMetrics.init(text, self._font, exec);
 }
 
 pub fn createLinearGradient(
@@ -181,9 +181,9 @@ pub fn createLinearGradient(
     y0: f64,
     x1: f64,
     y1: f64,
-    frame: *Frame,
+    exec: *const Execution,
 ) !*CanvasGradient {
-    return CanvasGradient.createLinear(x0, y0, x1, y1, frame);
+    return CanvasGradient.createLinear(x0, y0, x1, y1, exec);
 }
 
 pub fn createRadialGradient(
@@ -194,9 +194,9 @@ pub fn createRadialGradient(
     x1: f64,
     y1: f64,
     r1: f64,
-    frame: *Frame,
+    exec: *const Execution,
 ) !*CanvasGradient {
-    return CanvasGradient.createRadial(x0, y0, r0, x1, y1, r1, frame);
+    return CanvasGradient.createRadial(x0, y0, r0, x1, y1, r1, exec);
 }
 
 pub fn createConicGradient(
@@ -204,9 +204,9 @@ pub fn createConicGradient(
     start_angle: f64,
     x: f64,
     y: f64,
-    frame: *Frame,
+    exec: *const Execution,
 ) !*CanvasGradient {
-    return CanvasGradient.createConic(start_angle, x, y, frame);
+    return CanvasGradient.createConic(start_angle, x, y, exec);
 }
 
 pub const JsApi = struct {

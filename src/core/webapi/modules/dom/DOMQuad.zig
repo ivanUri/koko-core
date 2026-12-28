@@ -2,7 +2,7 @@
 
 const std = @import("std");
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const Page = @import("../../../browser/Page.zig");
 const RC = @import("../../../../support/rc.zig").RC;
 
@@ -23,8 +23,8 @@ _points: [4]*DOMPoint,
 const RectInit = struct { x: f64 = 0, y: f64 = 0, width: f64 = 0, height: f64 = 0 };
 const QuadInit = struct { p1: ?PointInit = null, p2: ?PointInit = null, p3: ?PointInit = null, p4: ?PointInit = null };
 
-pub fn init(p1: ?PointInit, p2: ?PointInit, p3: ?PointInit, p4: ?PointInit, frame: *Frame) !*DOMQuad {
-    const page = frame._page;
+pub fn init(p1: ?PointInit, p2: ?PointInit, p3: ?PointInit, p4: ?PointInit, exec: *const Execution) !*DOMQuad {
+    const page = exec.context.page;
     const inits = [4]PointInit{ p1 orelse .{}, p2 orelse .{}, p3 orelse .{}, p4 orelse .{} };
 
     const arena = try page.getArena(.tiny, "DOMQuad");
@@ -41,20 +41,20 @@ pub fn init(p1: ?PointInit, p2: ?PointInit, p3: ?PointInit, p4: ?PointInit, fram
     return self;
 }
 
-pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMQuad {
+pub fn fromRect(rect_: ?RectInit, exec: *const Execution) !*DOMQuad {
     const r = rect_ orelse RectInit{};
     return init(
         .{ .x = r.x, .y = r.y },
         .{ .x = r.x + r.width, .y = r.y },
         .{ .x = r.x + r.width, .y = r.y + r.height },
         .{ .x = r.x, .y = r.y + r.height },
-        frame,
+        exec,
     );
 }
 
-pub fn fromQuad(other_: ?QuadInit, frame: *Frame) !*DOMQuad {
+pub fn fromQuad(other_: ?QuadInit, exec: *const Execution) !*DOMQuad {
     const other = other_ orelse QuadInit{};
-    return init(other.p1, other.p2, other.p3, other.p4, frame);
+    return init(other.p1, other.p2, other.p3, other.p4, exec);
 }
 
 pub fn deinit(self: *DOMQuad, page: *Page) void {
@@ -96,7 +96,7 @@ fn bounds(values: [4]f64) Bounds {
     return result;
 }
 
-pub fn getBounds(self: *const DOMQuad, frame: *Frame) !*DOMRect {
+pub fn getBounds(self: *const DOMQuad, exec: *const Execution) !*DOMRect {
     var xs: [4]f64 = undefined;
     var ys: [4]f64 = undefined;
     for (self._points, 0..) |point, i| {
@@ -105,7 +105,7 @@ pub fn getBounds(self: *const DOMQuad, frame: *Frame) !*DOMRect {
     }
     const x = bounds(xs);
     const y = bounds(ys);
-    return DOMRect.init(x.min, y.min, x.max - x.min, y.max - y.min, frame);
+    return DOMRect.init(x.min, y.min, x.max - x.min, y.max - y.min, exec);
 }
 
 fn toJSON(self: *const DOMQuad) struct { p1: *DOMPoint, p2: *DOMPoint, p3: *DOMPoint, p4: *DOMPoint } {

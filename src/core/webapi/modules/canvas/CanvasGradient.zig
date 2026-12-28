@@ -17,7 +17,7 @@ const RC = @import("../../../../support/rc.zig").RC;
 const js = @import("../../../js/js.zig");
 
 const color = @import("../../../browser/color.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const Page = @import("../../../browser/Page.zig");
 
 /// CanvasGradient represents an opaque object describing a gradient.
@@ -84,24 +84,24 @@ pub fn acquireRef(self: *CanvasGradient) void {
     self._rc.acquire();
 }
 
-pub fn createLinear(x0: f64, y0: f64, x1: f64, y1: f64, frame: *Frame) !*CanvasGradient {
-    return create(.{ .linear = .{ .x0 = x0, .y0 = y0, .x1 = x1, .y1 = y1 } }, frame);
+pub fn createLinear(x0: f64, y0: f64, x1: f64, y1: f64, exec: *const Execution) !*CanvasGradient {
+    return create(.{ .linear = .{ .x0 = x0, .y0 = y0, .x1 = x1, .y1 = y1 } }, exec);
 }
 
-pub fn createRadial(x0: f64, y0: f64, r0: f64, x1: f64, y1: f64, r1: f64, frame: *Frame) !*CanvasGradient {
+pub fn createRadial(x0: f64, y0: f64, r0: f64, x1: f64, y1: f64, r1: f64, exec: *const Execution) !*CanvasGradient {
     if (r0 < 0 or r1 < 0) return error.DOMException;
-    return create(.{ .radial = .{ .x0 = x0, .y0 = y0, .r0 = r0, .x1 = x1, .y1 = y1, .r1 = r1 } }, frame);
+    return create(.{ .radial = .{ .x0 = x0, .y0 = y0, .r0 = r0, .x1 = x1, .y1 = y1, .r1 = r1 } }, exec);
 }
 
-pub fn createConic(start_angle: f64, x: f64, y: f64, frame: *Frame) !*CanvasGradient {
-    return create(.{ .conic = .{ .start_angle = start_angle, .x = x, .y = y } }, frame);
+pub fn createConic(start_angle: f64, x: f64, y: f64, exec: *const Execution) !*CanvasGradient {
+    return create(.{ .conic = .{ .start_angle = start_angle, .x = x, .y = y } }, exec);
 }
 
-fn create(kind: Kind, frame: *Frame) !*CanvasGradient {
-    const arena = try frame.getArena(.tiny, "CanvasGradient");
-    errdefer frame.releaseArena(arena);
+fn create(kind: Kind, exec: *const Execution) !*CanvasGradient {
+    const arena = try exec.getArena(.tiny, "CanvasGradient");
+    errdefer exec.releaseArena(arena);
 
-    return frame._factory.create(CanvasGradient{
+    return exec._factory.create(CanvasGradient{
         ._arena = arena,
         ._kind = kind,
     });

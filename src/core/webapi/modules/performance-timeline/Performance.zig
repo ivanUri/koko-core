@@ -438,12 +438,12 @@ pub fn getEntries(self: *const Performance) []*Entry {
     return self._entries.items;
 }
 
-pub fn getEntriesByType(self: *const Performance, entry_type: []const u8, frame: *Frame) ![]const *Entry {
-    return filterEntriesByType(frame.call_arena, self._entries.items, entry_type);
+pub fn getEntriesByType(self: *const Performance, entry_type: []const u8, exec: *const js.Execution) ![]const *Entry {
+    return filterEntriesByType(exec.call_arena, self._entries.items, entry_type);
 }
 
-pub fn getEntriesByName(self: *const Performance, name: []const u8, entry_type: ?[]const u8, frame: *Frame) ![]const *Entry {
-    return filterEntriesByName(frame.call_arena, self._entries.items, name, entry_type);
+pub fn getEntriesByName(self: *const Performance, name: []const u8, entry_type: ?[]const u8, exec: *const js.Execution) ![]const *Entry {
+    return filterEntriesByName(exec.call_arena, self._entries.items, name, entry_type);
 }
 
 // Also used by PerformanceObserver

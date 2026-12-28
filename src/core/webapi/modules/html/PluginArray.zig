@@ -54,9 +54,9 @@ pub const MimeTypeArray = struct {
         return null;
     }
 
-    pub fn getIndexes(self: *const MimeTypeArray, frame: *Frame) !js.Array {
+    pub fn getIndexes(self: *const MimeTypeArray, exec: *const js.Execution) !js.Array {
         const len = self.getLength();
-        var arr = frame.js.local.?.newArray(len);
+        var arr = exec.context.local.?.newArray(len);
         for (0..len) |i| {
             var key_buf: [16]u8 = undefined;
             const key = try std.fmt.bufPrint(&key_buf, "{d}", .{i});
@@ -65,23 +65,23 @@ pub const MimeTypeArray = struct {
         return arr;
     }
 
-    pub fn getNamedKeys(self: *const MimeTypeArray, frame: *Frame) !js.Array {
-        var arr = frame.js.local.?.newArray(@intCast(self._items.len));
+    pub fn getNamedKeys(self: *const MimeTypeArray, exec: *const js.Execution) !js.Array {
+        var arr = exec.context.local.?.newArray(@intCast(self._items.len));
         for (self._items, 0..) |mime, i| {
             _ = try arr.set(@intCast(i), mime._type, .{});
         }
         return arr;
     }
 
-    pub fn values(self: *MimeTypeArray, frame: *Frame) !*IteratorValue {
-        return .init(.{ .list = self }, frame);
+    pub fn values(self: *MimeTypeArray, exec: *const js.Execution) !*IteratorValue {
+        return .init(.{ .list = self }, exec);
     }
 
     const MimeTypeIterator = struct {
         index: u32 = 0,
         list: *MimeTypeArray,
 
-        pub fn next(self: *MimeTypeIterator, _: *Frame) !?*MimeType {
+        pub fn next(self: *MimeTypeIterator, _: *const js.Execution) !?*MimeType {
             const mime_type = self.list.getAtIndex(self.index) orelse return null;
             self.index += 1;
             return mime_type;
@@ -186,9 +186,9 @@ pub fn getByName(self: *const PluginArray, name: []const u8) ?*Plugin {
     return null;
 }
 
-pub fn getIndexes(self: *const PluginArray, frame: *Frame) !js.Array {
+pub fn getIndexes(self: *const PluginArray, exec: *const js.Execution) !js.Array {
     const len = self.getLength();
-    var arr = frame.js.local.?.newArray(len);
+    var arr = exec.context.local.?.newArray(len);
     for (0..len) |i| {
         var key_buf: [16]u8 = undefined;
         const key = try std.fmt.bufPrint(&key_buf, "{d}", .{i});
@@ -197,8 +197,8 @@ pub fn getIndexes(self: *const PluginArray, frame: *Frame) !js.Array {
     return arr;
 }
 
-pub fn getNamedKeys(self: *const PluginArray, frame: *Frame) !js.Array {
-    var arr = frame.js.local.?.newArray(@intCast(self._plugins.len));
+pub fn getNamedKeys(self: *const PluginArray, exec: *const js.Execution) !js.Array {
+    var arr = exec.context.local.?.newArray(@intCast(self._plugins.len));
     for (self._plugins, 0..) |plugin, i| {
         _ = try arr.set(@intCast(i), plugin._name, .{});
     }
@@ -209,15 +209,15 @@ pub fn getMimeTypes(self: *PluginArray) *MimeTypeArray {
     return &self._mime_types;
 }
 
-pub fn values(self: *PluginArray, frame: *Frame) !*ValueIterator {
-    return .init(.{ .list = self }, frame);
+pub fn values(self: *PluginArray, exec: *const js.Execution) !*ValueIterator {
+    return .init(.{ .list = self }, exec);
 }
 
 const Iterator = struct {
     index: u32 = 0,
     list: *PluginArray,
 
-    pub fn next(self: *Iterator, _: *Frame) !?*Plugin {
+    pub fn next(self: *Iterator, _: *const js.Execution) !?*Plugin {
         const plugin = self.list.getAtIndex(self.index) orelse return null;
         self.index += 1;
         return plugin;
@@ -263,9 +263,9 @@ pub const Plugin = struct {
         return null;
     }
 
-    pub fn getIndexes(self: *const Plugin, frame: *Frame) !js.Array {
+    pub fn getIndexes(self: *const Plugin, exec: *const js.Execution) !js.Array {
         const len = self.getLength();
-        var arr = frame.js.local.?.newArray(len);
+        var arr = exec.context.local.?.newArray(len);
         for (0..len) |i| {
             var key_buf: [16]u8 = undefined;
             const key = try std.fmt.bufPrint(&key_buf, "{d}", .{i});
@@ -274,8 +274,8 @@ pub const Plugin = struct {
         return arr;
     }
 
-    pub fn getNamedKeys(self: *const Plugin, frame: *Frame) !js.Array {
-        var arr = frame.js.local.?.newArray(@intCast(self._mime_types.len));
+    pub fn getNamedKeys(self: *const Plugin, exec: *const js.Execution) !js.Array {
+        var arr = exec.context.local.?.newArray(@intCast(self._mime_types.len));
         for (self._mime_types, 0..) |mime, i| {
             _ = try arr.set(@intCast(i), mime._type, .{});
         }

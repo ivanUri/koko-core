@@ -6,7 +6,7 @@
 const DOMRectReadOnly = @This();
 
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 const DOMRect = @import("DOMRect.zig");
 
 _x: f64,
@@ -14,8 +14,8 @@ _y: f64,
 _width: f64,
 _height: f64,
 
-pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, frame: *Frame) !*DOMRectReadOnly {
-    return frame._factory.create(DOMRectReadOnly{
+pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, exec: *const Execution) !*DOMRectReadOnly {
+    return exec._factory.create(DOMRectReadOnly{
         ._x = x orelse 0,
         ._y = y orelse 0,
         ._width = width orelse 0,
@@ -23,15 +23,15 @@ pub fn init(x: ?f64, y: ?f64, width: ?f64, height: ?f64, frame: *Frame) !*DOMRec
     });
 }
 
-pub fn fromDomRect(rect: DOMRect, frame: *Frame) !*DOMRectReadOnly {
-    return init(rect._x, rect._y, rect._width, rect._height, frame);
+pub fn fromDomRect(rect: DOMRect, exec: *const Execution) !*DOMRectReadOnly {
+    return init(rect._x, rect._y, rect._width, rect._height, exec);
 }
 
 const RectInit = struct { x: f64 = 0, y: f64 = 0, width: f64 = 0, height: f64 = 0 };
 
-pub fn fromRect(rect_: ?RectInit, frame: *Frame) !*DOMRectReadOnly {
+pub fn fromRect(rect_: ?RectInit, exec: *const Execution) !*DOMRectReadOnly {
     const rect = rect_ orelse RectInit{};
-    return init(rect.x, rect.y, rect.width, rect.height, frame);
+    return init(rect.x, rect.y, rect.width, rect.height, exec);
 }
 
 pub fn getX(self: *const DOMRectReadOnly) f64 {

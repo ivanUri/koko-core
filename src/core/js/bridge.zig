@@ -26,6 +26,28 @@ const TaggedOpaque = @import("TaggedOpaque.zig");
 
 const IS_DEBUG = @import("builtin").optimize == .debug;
 
+/// A worker global has no Frame of its own: an injected `*Frame` there would be
+/// the parent document, another realm whose `js.local` is not set and whose
+/// scheduler, window and origin are not the worker's. An interface installed in
+/// a worker must take `*Execution` or `*Page` instead.
+fn assertRealmSafe(comptime T: type, comptime func: anytype) void {
+    comptime {
+        if (@typeInfo(@TypeOf(func)) != .@"fn") return;
+        const params = @typeInfo(@TypeOf(func)).@"fn".param_types;
+        if (params.len == 0) return;
+        const Last = params[params.len - 1] orelse return;
+        if (Last != *Frame and Last != *const Frame) return;
+        // A lone `*Frame` on Frame's own binding is the receiver.
+        if (params.len == 1 and (T == Frame)) return;
+        @setEvalBranchQuota(200_000);
+        for (ApiRegistry.WorkerJsApis ++ ApiRegistry.SharedWorkerJsApis) |Api| {
+            if (Api.bridge.type == T) {
+                @compileError(@typeName(T) ++ " is exposed to workers but injects *Frame into " ++ @typeName(@TypeOf(func)));
+            }
+        }
+    }
+}
+
 pub fn Builder(comptime T: type) type {
     return struct {
         pub const @"type" = T;
@@ -189,6 +211,7 @@ pub const Constructor = struct {
     };
 
     fn init(comptime T: type, comptime func: anytype, comptime opts: Opts) Constructor {
+        assertRealmSafe(T, func);
         return .{
             .arity = opts.length orelse comptime Function.getArity(@TypeOf(func), if (opts.new_target) 1 else 0),
             .func = struct {
@@ -221,6 +244,7 @@ pub const Function = struct {
     func: *const fn (?*const v8.FunctionCallbackInfo) callconv(.c) void,
 
     fn init(comptime T: type, comptime func: anytype, comptime opts: Caller.Function.Opts) Function {
+        assertRealmSafe(T, func);
         return .{
             .cache = opts.cache,
             .static = opts.static,
@@ -283,6 +307,8 @@ pub const Accessor = struct {
     setter: ?*const fn (?*const v8.FunctionCallbackInfo) callconv(.c) void = null,
 
     fn init(comptime T: type, comptime getter: anytype, comptime setter: anytype, comptime opts: Caller.Function.Opts) Accessor {
+        assertRealmSafe(T, getter);
+        assertRealmSafe(T, setter);
         var accessor = Accessor{
             .cache = opts.cache,
             .static = opts.static,
@@ -328,6 +354,10 @@ pub const Indexed = struct {
     };
 
     fn init(comptime T: type, comptime getter: anytype, comptime enumerator: anytype, comptime setter: anytype, comptime deleter: anytype, comptime opts: Opts) Indexed {
+        assertRealmSafe(T, getter);
+        assertRealmSafe(T, enumerator);
+        assertRealmSafe(T, setter);
+        assertRealmSafe(T, deleter);
         const call_opts = comptime Caller.CallOpts{
             .as_typed_array = opts.as_typed_array,
             .null_as_undefined = opts.null_as_undefined,
@@ -429,6 +459,10 @@ pub const NamedIndexed = struct {
     };
 
     fn init(comptime T: type, comptime getter: anytype, setter: anytype, deleter: anytype, comptime enumerator: anytype, comptime opts: Opts) NamedIndexed {
+        assertRealmSafe(T, getter);
+        assertRealmSafe(T, setter);
+        assertRealmSafe(T, deleter);
+        assertRealmSafe(T, enumerator);
         const call_opts = comptime Caller.CallOpts{
             .dom_exception = opts.dom_exception,
             .as_typed_array = opts.as_typed_array,
@@ -519,6 +553,7 @@ pub const Iterator = struct {
     };
 
     fn init(comptime T: type, comptime struct_or_func: anytype, comptime opts: Opts) Iterator {
+        assertRealmSafe(T, struct_or_func);
         if (@typeInfo(@TypeOf(struct_or_func)) == .type) {
             return .{
                 .async = opts.async,
@@ -552,6 +587,7 @@ pub const Callable = struct {
     };
 
     fn init(comptime T: type, comptime func: anytype, comptime opts: Opts) Callable {
+        assertRealmSafe(T, func);
         return .{ .func = struct {
             fn wrap(handle: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
                 Caller.Function.call(T, handle.?, func, .{

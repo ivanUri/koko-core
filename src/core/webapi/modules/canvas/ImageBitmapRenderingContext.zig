@@ -1,5 +1,5 @@
 const js = @import("../../../js/js.zig");
-const Frame = @import("../../../browser/Frame.zig");
+const Execution = js.Execution;
 
 const Canvas = @import("../element/html/Canvas.zig");
 const ImageBitmap = @import("ImageBitmap.zig");
@@ -14,8 +14,13 @@ pub fn getCanvas(self: *const ImageBitmapRenderingContext) *Canvas {
 }
 
 /// Moves the bitmap into the canvas, which takes its size. Null clears it.
-pub fn transferFromImageBitmap(self: *ImageBitmapRenderingContext, bitmap: ?*ImageBitmap, frame: *Frame) !void {
+pub fn transferFromImageBitmap(self: *ImageBitmapRenderingContext, bitmap: ?*ImageBitmap, exec: *const Execution) !void {
     const canvas = self._canvas;
+    // Only a document canvas element hands out this context.
+    const frame = switch (exec.context.global) {
+        .frame => |frame| frame,
+        .worker => return error.InvalidStateError,
+    };
     const source = bitmap orelse {
         canvas._pixel_buffer = null;
         return;
