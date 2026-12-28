@@ -704,6 +704,8 @@ _customized_builtin_disconnected_callback_invoked: std.AutoHashMapUnmanaged(*Ele
 // This is set when an element is being upgraded (constructor is called).
 // The constructor can access this to get the element being upgraded.
 _upgrading_element: ?*Node = null,
+/// Nesting of synchronous custom element upgrades on the native stack.
+_ce_upgrade_depth: u32 = 0,
 
 // List of custom elements that were created before their definition was registered
 _undefined_custom_elements: std.ArrayList(*Element.Html.Custom) = .empty,
@@ -5929,12 +5931,19 @@ pub fn scriptAddedCallback(self: *Frame, comptime from_parser: bool, script: *El
     }
 
     self._script_manager.addFromElement(from_parser, script, "parsing") catch |err| {
-        log.err(.frame, "frame.scriptAddedCallback", .{
+        // Scripts still being discovered while the frame shuts down are
+        // expected to be refused; that is not a page error.
+        const level: log.Level = if (err == error.Shutdown) .debug else .err;
+        const details = .{
             .err = err,
             .url = self.url,
             .src = script.asElement().getAttributeSafe(comptime .wrap("src")),
             .type = self._type,
-        });
+        };
+        switch (level) {
+            .debug => log.debug(.frame, "frame.scriptAddedCallback", details),
+            else => log.err(.frame, "frame.scriptAddedCallback", details),
+        }
     };
 }
 

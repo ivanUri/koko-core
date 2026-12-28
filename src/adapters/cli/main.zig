@@ -365,6 +365,12 @@ fn fetchThread(app: *App, ft: *FetchTerminator, url: [:0]const u8, fetch_opts: v
     };
     v.profile_session.bootstrapCookies(session, app.config);
 
+    // Reports what this thread is doing while the page runs. Stopped before
+    // the browser is torn down (defers run in reverse order).
+    var monitor: v.activity.Monitor = .{};
+    monitor.start();
+    defer monitor.stop();
+
     ft.storeBrowser(&browser);
     // if this exits normally, we want to disarm the FetchTerminator so that
     // any subsequent sighandlers don't try to shutdown an already (or in-the-

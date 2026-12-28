@@ -18,6 +18,7 @@ const builtin = @import("builtin");
 const milliTimestamp = @import("../../support/datetime.zig").milliTimestamp;
 
 const log = @import("../../support/log.zig");
+const activity = @import("../../support/activity.zig");
 const IS_DEBUG = builtin.optimize == .debug;
 
 const Queue = std.PriorityQueue(Task, void, struct {
@@ -290,6 +291,8 @@ fn runOneFromQueue(self: *Scheduler, queue: *Queue, now: u64, gen: u64) !bool {
 
     // Callback may destroy the owning frame/worker and `reset` this scheduler
     // (iframe detach during fingerprint agent). Stop using `queue` after that.
+    const scope = activity.enter(.task, task.name);
+    defer scope.leave();
     const repeat_in_ms = task.callback(task.ctx) catch |err| {
         if (self._generation != gen) return false;
         log.warn(.scheduler, "task.callback", .{ .name = task.name, .err = err });

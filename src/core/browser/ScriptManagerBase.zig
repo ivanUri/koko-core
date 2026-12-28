@@ -31,6 +31,7 @@ const WorkerGlobalScope = @import("../webapi/modules/workers/WorkerGlobalScope.z
 const Element = @import("../webapi/modules/dom/Element.zig");
 
 const log = @import("../../support/log.zig");
+const activity = @import("../../support/activity.zig");
 const datetime = @import("../../support/datetime.zig");
 const runtime_io = @import("../../support/io.zig");
 const String = @import("../../support/string.zig").String;
@@ -1733,7 +1734,19 @@ pub const Script = struct {
             .src = url,
             .kind = fe.kind,
             .cacheable = cacheable,
+            .bytes = switch (self.source) {
+                .@"inline" => |content| content.len,
+                .remote => |content| content.items.len,
+            },
         });
+        const scope = activity.enter(if (fe.kind == .module) .module else .script, url);
+        defer {
+            scope.leave();
+            log.info(.browser, "script finished", .{
+                .src = url,
+                .ms = @divTrunc(@max(datetime.nanoTimestamp(.monotonic) - script_started, 0), std.time.ns_per_ms),
+            });
+        }
 
         var ls: js.Local.Scope = undefined;
         frame.js.localScope(&ls);

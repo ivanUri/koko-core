@@ -27,6 +27,7 @@ const TaggedOpaque = @import("TaggedOpaque.zig");
 
 const v8 = js.v8;
 const log = @import("../../support/log.zig");
+const activity = @import("../../support/activity.zig");
 const ArenaAllocator = std.heap.ArenaAllocator;
 const CALL_ARENA_RETAIN = 1024 * 16;
 const IS_DEBUG = @import("builtin").optimize == .debug;
@@ -879,6 +880,20 @@ const ReturnValue = struct {
     }
 };
 
+/// Where the page's script currently is, sampled when the activity monitor asks.
+fn logJsStack(local: *const Local, api: []const u8) void {
+    var stats: v8.HeapStatistics = undefined;
+    v8.v8__Isolate__GetHeapStatistics(local.isolate.handle, &stats);
+    log.warn(.app, "activity js stack", .{
+        .api = api,
+        .heap_used_mb = stats.used_heap_size / (1024 * 1024),
+        .heap_total_mb = stats.total_heap_size / (1024 * 1024),
+        .malloced_mb = stats.malloced_memory / (1024 * 1024),
+        .external_mb = stats.external_memory / (1024 * 1024),
+        .stack = local.stackTrace() catch null,
+    });
+}
+
 pub const Function = struct {
     pub const Opts = struct {
         /// Override WebIDL "length" when Zig optional params under-count required args.
@@ -951,6 +966,13 @@ pub const Function = struct {
         var caller: Caller = undefined;
         caller.initWithContext(ctx, v8_context);
         defer caller.deinit();
+
+        const Binding = struct {
+            var stat: activity.ApiStat = .{ .name = @typeName(T) ++ " " ++ @typeName(@TypeOf(func)) };
+        };
+        const api = activity.enterApi(&Binding.stat);
+        defer api.leave();
+        if (activity.takeStackRequest()) logJsStack(&caller.local, Binding.stat.name);
 
         const js_value = _call(T, &caller.local, info, func, opts) catch |err| {
             handleError(T, @TypeOf(func), &caller.local, err, info, .{

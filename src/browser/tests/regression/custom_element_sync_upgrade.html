@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><x-parsed></x-parsed></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+
+try {
+  const results = {};
+  const upgraded = element => element.upgraded === true;
+  const define = (name, body = () => {}) =>
+    customElements.define(name, class extends HTMLElement {
+      constructor() {
+        super();
+        this.upgraded = true;
+        body(this);
+      }
+    });
+
+  // define() upgrades existing elements before it returns.
+  define("x-parsed");
+  results.define = upgraded(document.querySelector("x-parsed"));
+
+  // Insertion by script upgrades before the DOM method returns.
+  define("x-late");
+  const template = document.createElement("div");
+  document.body.append(template);
+  template.innerHTML = "<x-late></x-late>";
+  results.innerHTML = upgraded(template.firstElementChild);
+
+  // A constructor that inserts and defines while define() is upgrading must
+  // not lose or double-construct a pending element.
+  let constructed = 0;
+  template.innerHTML = "<x-outer></x-outer><x-outer></x-outer><x-inner></x-inner>";
+  define("x-outer", () => {
+    constructed += 1;
+    if (!customElements.get("x-inner")) define("x-inner");
+  });
+  results.nested = constructed === 2 && [...template.children].every(upgraded);
+
+  // Unbounded self-insertion ends without crashing the process.
+  let depth = 0;
+  define("x-recurse", element => {
+    if (++depth > 500) return;
+    const child = document.createElement("div");
+    document.body.append(child);
+    child.innerHTML = "<x-recurse></x-recurse>";
+  });
+  template.innerHTML = "<x-recurse></x-recurse>";
+  results.recursion = depth > 1;
+
+  const ok = Object.values(results).every(Boolean);
+  document.body.id = ok ? "pass" : "fail";
+  if (!ok) document.body.textContent = JSON.stringify(results);
+} catch (error) {
+  document.body.textContent = String(error?.stack || error);
+  document.body.id = "fail";
+}
+</script>

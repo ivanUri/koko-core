@@ -22,6 +22,7 @@ const Event = @import("../webapi/modules/event/Event.zig");
 const EventTarget = @import("../webapi/modules/event/EventTarget.zig");
 
 const log = @import("../../support/log.zig");
+const activity = @import("../../support/activity.zig");
 const String = @import("../../support/string.zig").String;
 const Allocator = std.mem.Allocator;
 const IS_DEBUG = builtin.optimize == .debug;
@@ -117,6 +118,15 @@ pub fn reportCallbackException(
         break :blk js.Context.fromC(v8_incumbent) orelse ctx;
     };
 
+    // The error event carries neither the stack nor the realm; record both
+    // here, where they are still available.
+    log.warn(.js, "callback exception", .{
+        .message = message,
+        .line = line,
+        .stack = caught.stack,
+        .terminating = local.ctx.env.isExecutionTerminating(),
+    });
+
     switch (report_ctx.global) {
         .frame => |frame| {
             frame.window.reportUncaughtException(ex, message, frame.base(), line, 0, frame) catch |err| {
@@ -144,6 +154,9 @@ pub fn invokeListener(
     var try_catch_active = true;
     defer if (try_catch_active) try_catch.deinit();
 
+    const scope = activity.enter(.event_listener, context);
+    defer scope.leave();
+
     var caught: js.TryCatch.Caught = undefined;
     func.tryCallWithThis(void, this, .{event}, &caught) catch |err| {
         if (err != error.JsException) {
@@ -170,6 +183,9 @@ pub fn invokeCallback(
     try_catch.init(local);
     var try_catch_active = true;
     defer if (try_catch_active) try_catch.deinit();
+
+    const scope = activity.enter(.event_listener, context);
+    defer scope.leave();
 
     var caught: js.TryCatch.Caught = undefined;
     return func.tryCall(T, args, &caught) catch |err| {

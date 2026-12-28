@@ -1964,6 +1964,15 @@ fn processOneMessage(self: *Client, msg: http.Handles.MultiMessage, transfer: *T
     defer transfer.client.leaveTransferCallback();
 
     if (msg.err != null and !is_conn_close_recv) {
+        log.warn(.http, "transfer failed", .{
+            .url = transfer.req.params.url,
+            .method = transfer.req.params.method,
+            .err = msg.err.?,
+            .callback_err = transfer._callback_error,
+            .status = msg.conn.getResponseCode() catch 0,
+            .headers_delivered = transfer._header_done_called,
+            .transient_retries = transfer._transient_retries,
+        });
         transfer.emitInternetJourney(msg.conn, true);
         transfer.requestFailed(transfer._callback_error orelse msg.err.?, true);
         return true;

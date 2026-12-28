@@ -16,6 +16,7 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const log = @import("../../../../support/log.zig");
+const activity = @import("../../../../support/activity.zig");
 const RealmLifecycleKernel = @import("../../../../runtime/RealmLifecycleKernel.zig");
 
 const Node = @import("../dom/Node.zig");
@@ -117,45 +118,45 @@ pub fn define(self: *CustomElementRegistry, name: []const u8, constructor: js.Fu
         try upgradeNode(self, frame.document.asNode(), frame);
     }
 
-    // Upgrade any undefined custom elements with this name
-    var idx: usize = 0;
-    while (idx < frame._undefined_custom_elements.items.len) {
-        const custom = frame._undefined_custom_elements.items[idx];
-        if (!custom._tag_name.eqlSlice(name)) {
-            idx += 1;
-            continue;
+    // Upgrade any undefined custom elements with this name. Constructors and
+    // reactions run synchronously and may insert elements or call define(),
+    // both of which mutate the pending list, so walk a snapshot of it.
+    var candidates: std.ArrayList(*Custom) = .empty;
+    for (frame._undefined_custom_elements.items) |custom| {
+        if (custom._tag_name.eqlSlice(name)) {
+            try candidates.append(frame.call_arena, custom);
         }
-
-        if (!custom.asElement().asNode().isConnected()) {
-            idx += 1;
-            continue;
-        }
+    }
+    for (candidates.items) |custom| {
+        if (!custom.asElement().asNode().isConnected()) continue;
 
         upgradeCustomElement(custom, definition, frame) catch |err| switch (err) {
             error.CustomElementUpgradeDeferred => {
-                // The constructor cannot be entered recursively while
-                // customElements.define() is still executing on the V8 stack.
-                // Keep the candidate and retry from a scheduler turn instead
-                // of permanently losing the upgrade.
-                custom._definition = null;
+                // Reaction recursion limit: keep the candidate and finish it
+                // from a scheduler turn, where the stack is shallow.
                 self.scheduleUpgradeRetry(frame) catch {};
-                idx += 1;
                 continue;
             },
             // The element is marked as failed by upgradeCustomElement. Do not
             // schedule another constructor invocation.
-            error.CustomElementConstructorFailed => {
-                idx += 1;
-                continue;
-            },
+            error.CustomElementConstructorFailed => continue,
         };
 
-        _ = frame._undefined_custom_elements.swapRemove(idx);
+        removePendingUpgrade(frame, custom);
     }
 
     if (self._when_defined.fetchRemove(name)) |entry| {
         for (entry.value.items) |resolver| {
             frame.js.toLocal(resolver).resolve("whenDefined", constructor);
+        }
+    }
+}
+
+fn removePendingUpgrade(frame: *Frame, custom: *Custom) void {
+    for (frame._undefined_custom_elements.items, 0..) |candidate, index| {
+        if (candidate == custom) {
+            _ = frame._undefined_custom_elements.swapRemove(index);
+            return;
         }
     }
 }
@@ -182,6 +183,8 @@ pub fn scheduleUpgradeRetry(self: *CustomElementRegistry, frame: *Frame) !void {
         return err;
     };
 }
+
+const max_sync_upgrade_depth = 32;
 
 const UpgradeRetry = struct {
     registry: *CustomElementRegistry,
@@ -240,9 +243,8 @@ const UpgradeRetry = struct {
                 idx += 1;
                 continue;
             };
-            upgradeCustomElementFromScheduler(custom, definition, self.frame) catch |err| switch (err) {
+            upgradeCustomElement(custom, definition, self.frame) catch |err| switch (err) {
                 error.CustomElementUpgradeDeferred => {
-                    custom._definition = null;
                     deferred = true;
                     idx += 1;
                     continue;
@@ -256,7 +258,8 @@ const UpgradeRetry = struct {
                 self.clearScheduled();
                 return null;
             }
-            _ = self.frame._undefined_custom_elements.swapRemove(idx);
+            // The constructor may have reordered the list; rescan from idx.
+            removePendingUpgrade(self.frame, custom);
         }
 
         if (deferred and self.attempts < max_upgrade_retry_attempts) {
@@ -339,28 +342,29 @@ fn upgradeElement(self: *CustomElementRegistry, element: *Element, frame: *Frame
     try upgradeCustomElement(custom, definition, frame);
 }
 
+/// Upgrades run synchronously, including when script is already on the stack
+/// (define(), innerHTML, appendChild). Only unbounded nesting is refused: a
+/// component that creates itself would otherwise exhaust the native stack,
+/// which V8 reports as a fatal error instead of a catchable exception.
 pub fn upgradeCustomElement(custom: *Custom, definition: *CustomElementDefinition, frame: *Frame) !void {
-    return upgradeCustomElementInternal(custom, definition, frame, false);
-}
-
-fn upgradeCustomElementFromScheduler(custom: *Custom, definition: *CustomElementDefinition, frame: *Frame) !void {
-    return upgradeCustomElementInternal(custom, definition, frame, true);
-}
-
-fn upgradeCustomElementInternal(
-    custom: *Custom,
-    definition: *CustomElementDefinition,
-    frame: *Frame,
-    from_scheduler: bool,
-) !void {
     if (custom._upgrade_failed) return error.CustomElementConstructorFailed;
+    // Already upgraded, or its constructor is running further up the stack.
+    if (custom._definition != null) return;
 
-    // Do not attach the definition until the transient V8-stack guard passes.
-    // This lets callers distinguish a deferred upgrade from a failed element.
-    if (!from_scheduler and frame.js.env.anyContextOnV8Stack()) {
-        log.warn(.js, "custom element upgrade deferred: V8 on stack", .{ .name = definition.name });
+    // Check before attaching the definition so callers can tell a deferred
+    // upgrade from a failed element.
+    if (frame._ce_upgrade_depth >= max_sync_upgrade_depth) {
+        log.warn(.js, "custom element upgrade deferred: recursion limit", .{
+            .name = definition.name,
+            .depth = frame._ce_upgrade_depth,
+        });
         return error.CustomElementUpgradeDeferred;
     }
+    frame._ce_upgrade_depth += 1;
+    defer frame._ce_upgrade_depth -= 1;
+
+    const scope = activity.enter(.custom_element, definition.name);
+    defer scope.leave();
 
     custom._definition = definition;
     custom._upgrade_failed = false;
@@ -474,6 +478,10 @@ test "CustomElementRegistry: parse extends tag aliases" {
 
 test "WebApi: CustomElementRegistry" {
     try testing.htmlRunner("custom_elements", .{});
+}
+
+test "WebApi: custom elements upgrade synchronously from script" {
+    try testing.htmlRunner("regression/custom_element_sync_upgrade.html", .{});
 }
 
 test "WebApi: custom element callback exceptions are reported" {

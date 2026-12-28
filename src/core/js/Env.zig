@@ -36,6 +36,7 @@ const NativeBuiltinHooks = @import("../../runtime/profile/NativeBuiltinHooks.zig
 
 const v8 = js.v8;
 const log = @import("../../support/log.zig");
+const activity = @import("../../support/activity.zig");
 const Timer = @import("../../support/timer.zig");
 const JsApis = bridge.JsApis;
 const Allocator = std.mem.Allocator;
@@ -990,6 +991,9 @@ pub fn runMicrotasks(self: *Env, source: TaskSource) void {
             .source = @tagName(source),
         });
     }
+
+    const scope = activity.enter(.microtasks, @tagName(source));
+    defer scope.leave();
 
     var checkpoint_passes: usize = 0;
     self.checkpoint_active = true;

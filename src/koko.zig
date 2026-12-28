@@ -28,6 +28,7 @@ pub const sync = @import("support/sync.zig");
 pub const net = @import("support/net.zig");
 pub const timer = @import("support/timer.zig");
 pub const log = @import("support/log.zig");
+pub const activity = @import("support/activity.zig");
 pub const crash_handler = @import("support/crash_handler.zig");
 pub const String = @import("support/string.zig").String;
 pub const js = @import("core/js/js.zig");
