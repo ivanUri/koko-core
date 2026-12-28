@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const list = document.createElement("datalist");
+  const first = document.createElement("option");
+  const second = document.createElement("option");
+  first.value = "first";
+  second.value = "second";
+  list.append(first, second);
+  document.body.append(list);
+
+  const options = list.options;
+  check(options instanceof HTMLCollection, "datalist options type");
+  check(options.length === 2 && options[0] === first && options.item(1) === second, "datalist options indexed lookup");
+
+  const third = document.createElement("option");
+  third.value = "third";
+  list.append(third);
+  check(options.length === 3 && options[2] === third, "datalist options live collection");
+
+  document.body.id = "pass";
+} catch (error) {
+  document.body.textContent = String(error.stack || error);
+}
+</script>
