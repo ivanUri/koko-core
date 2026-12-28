@@ -31,6 +31,7 @@ const log = @import("../support/log.zig");
 const RealmState = @import("../core/browser/RealmState.zig");
 
 pub const State = RealmState.State;
+pub const beginTeardown = RealmState.beginTeardown;
 pub const Epoch = RealmState.Epoch;
 pub const RealmId = RealmState.RealmId;
 pub const DocumentId = RealmState.DocumentId;

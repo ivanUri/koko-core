@@ -211,6 +211,7 @@ fn connect(self: *EventSource) !void {
             .resource_type = .fetch,
             .notification = session.notification,
             .attribution_frame = exec.attributionFrame(),
+            .realm = exec,
         },
         .start_callback = httpStartCallback,
         .header_callback = httpHeaderDoneCallback,

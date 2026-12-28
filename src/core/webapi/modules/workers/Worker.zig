@@ -469,18 +469,10 @@ fn shutdownForSession(self: *Worker, session: *Session) void {
     self._terminated = true;
     self._bootstrap_complete = false;
     self._parent_delivery_ready = false;
-    // Cancel only this worker's *script* transfer (and same frame_id work), but
-    // do not abort `.fetch` / `.xhr` sharing the synthetic worker frame_id.
-    // Fingerprint agent can start config GET (`fetch …/e?region=us`) while a
-    // short-lived collection worker is torn down; abortFrame(.full) was killing
-    // that fetch (CDP Shutdown) before body, blocking identify→/api/event.
-    // Explicit worker HTTP response is aborted below; parent document re-nav
-    // still cancels via attribution_frame on the parent Frame.
-    session.browser.http_client.abortFrame(self._frame_id, .{
-        .scope = .full,
-        .skip_fetch = true,
-        .skip_xhr = true,
-    });
+    // `_frame_id` is unique to this worker, so this only reaches its own
+    // transfers. A terminated worker's requests end with it; keepalive ones
+    // survive and are severed from the realm when its context is destroyed.
+    session.browser.http_client.abortFrame(self._frame_id, .{});
     if (self._http_response) |res| {
         res.abort(error.Abort);
         self._http_response = null;

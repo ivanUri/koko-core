@@ -858,6 +858,10 @@ pub fn destroyContext(self: *Env, context: *Context) void {
 
     self.notifyInspectorContextDestroyed(context);
 
+    // Network callbacks point into this Context; deliver their shutdown now,
+    // while it is still alive.
+    context.page.session.browser.http_client.releaseRealm(&context.execution);
+
     // Realm-owned registries must be detached while the Context identity is
     // still valid and before Context.deinit resets its V8 global.
     context.page.unregisterBroadcastChannelsForContext(context);

@@ -228,8 +228,9 @@ pub fn clearSchedulerSuppression(self: *WorkerGlobalScope) void {
 }
 
 fn enterRealmDraining(self: *WorkerGlobalScope) void {
-    if (self._realm_state == .active) {
-        self._realm_state = .draining;
+    const next = RealmLifecycleKernel.beginTeardown(self._realm_state);
+    if (next != self._realm_state) {
+        self._realm_state = next;
         RealmLifecycleKernel.trace(.realm_draining, self._frame_id, null, null);
     }
 }

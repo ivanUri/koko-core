@@ -9,3 +9,5 @@ pub const TaskOwner = Impl.TaskOwner;
 pub const taskOwnerIsStale = Impl.taskOwnerIsStale;
 pub const allowsJsEntry = Impl.allowsJsEntry;
 pub const owner = Impl.owner;
+pub const beginTeardown = Impl.beginTeardown;
+pub const canPublish = Impl.canPublish;

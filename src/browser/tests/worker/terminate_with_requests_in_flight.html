@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>pending</body>
+<script>
+  // Destroying a realm while its requests are still on the wire must deliver no
+  // further callbacks into it and must leave the page usable. The held endpoint
+  // sends headers and a first chunk, then finishes 1.5s later.
+  window.testing = {
+    assertOk: () => document.body.id === "pass",
+    printTimeoutState: () => console.log(document.body.textContent),
+  };
+  const held = `${location.origin}/fetch-stream-hold`;
+
+  const source = `
+    onmessage = async ({ data: url }) => {
+      fetch(url, { keepalive: true }).then(r => r.text()).catch(() => {});
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", url);
+      xhr.send();
+      const events = new EventSource(url);
+      const response = await fetch(url);
+      response.text().catch(() => {});
+      postMessage("in-flight");
+    };
+  `;
+
+  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+  worker.onmessage = async () => {
+    worker.terminate();
+
+    // Same for a browsing context: remove it with a keepalive and a plain
+    // request outstanding.
+    const frame = document.createElement("iframe");
+    document.body.appendChild(frame);
+    frame.contentWindow.fetch(held, { keepalive: true }).catch(() => {});
+    frame.contentWindow.fetch(held).catch(() => {});
+    frame.remove();
+
+    // Outlives every request above, so their completions have all arrived.
+    const text = await (await fetch(held)).text();
+    if (text !== "first-second") throw new Error(`body: ${text}`);
+    document.body.id = "pass";
+  };
+  worker.postMessage(held);
+</script>

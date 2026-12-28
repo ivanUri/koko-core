@@ -217,6 +217,7 @@ pub fn init(input: Input, options: ?InitOpts, exec: *const Execution) !js.Promis
             .redirect_refresh_ctx = redirect_state,
             .redirect_header_rebuild = FetchRedirectState.rebuildHeaders,
             .keepalive = request._keepalive,
+            .realm = exec,
             .attribution_frame = exec.attributionFrame(),
         },
         .start_callback = httpStartCallback,
@@ -396,6 +397,7 @@ fn startCorsPreflight(opts: PreflightStart) !void {
             .curl_default_headers = false,
             .raw_post_body = false,
             .keepalive = false,
+            .realm = exec,
             .attribution_frame = exec.attributionFrame(),
             // Do not follow redirects for preflight
             // (HttpClient default may follow — check)
@@ -498,6 +500,7 @@ fn preflightDoneCallback(ctx: *anyopaque) !void {
             .redirect_refresh_ctx = pctx.redirect_state,
             .redirect_header_rebuild = FetchRedirectState.rebuildHeaders,
             .keepalive = fetch._keepalive,
+            .realm = exec,
             .attribution_frame = exec.attributionFrame(),
         },
         .start_callback = httpStartCallback,

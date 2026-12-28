@@ -46,6 +46,7 @@ pub const RobotsLayer = @import("../../runtime/network/layer/RobotsLayer.zig");
 pub const WebBotAuthLayer = @import("../../runtime/network/layer/WebBotAuthLayer.zig");
 pub const InterceptionLayer = @import("../../runtime/network/layer/InterceptionLayer.zig");
 pub const ReplayPolicyLayer = @import("../../runtime/network/layer/ReplayPolicyLayer.zig");
+pub const RealmGuard = @import("../../runtime/network/layer/RealmGuard.zig");
 const GoogleChromeTransport = @import("GoogleChromeTransport.zig");
 const Session = @import("Session.zig");
 
@@ -123,6 +124,9 @@ ready_queue: std.DoublyLinkedList = .{},
 
 // Native WebSocket clients polled from tick() (not curl-impersonate).
 native_ws: std.DoublyLinkedList = .{},
+
+/// One entry per live request; freed with its request.
+realm_guards: std.ArrayList(*RealmGuard) = .empty,
 
 // The main app allocator
 allocator: Allocator,
@@ -286,6 +290,10 @@ pub fn deinit(self: *Client) void {
 
     self.robots_layer.deinit(self.allocator);
     self.replay_policy_layer.deinit();
+
+    // Requests still parked in a layer never reach deinitRequest.
+    for (self.realm_guards.items) |guard| self.allocator.destroy(guard);
+    self.realm_guards.deinit(self.allocator);
 }
 
 fn altSvcMaxAge(value: []const u8) ?u64 {
@@ -556,11 +564,12 @@ pub fn abortTransfersAttributedTo(self: *Client, frame: *anyopaque, opts: AbortO
     abortConnectionsAttributed(self.in_use, frame, opts);
     abortConnectionsAttributed(self.ready_queue, frame, opts);
     abortTransferQueueAttributed(&self.queue, frame, opts);
+    self.releaseGuards(.{ .attributed = .{ .frame = frame, .opts = opts } });
 }
 
 fn requestAttributedTo(req: *const Request, frame: *anyopaque) bool {
     if (req.params.attribution_frame) |owner| return owner == frame;
-    return req.ctx == frame;
+    return requestMatchesCtx(req, frame);
 }
 
 fn transferAttributedTo(transfer: *const Transfer, frame: *anyopaque) bool {
@@ -657,6 +666,9 @@ pub fn clearProtectForFrame(self: *Client, frame_id: u32) void {
     clearProtectInConnList(self.in_use, frame_id);
     clearProtectInConnList(self.ready_queue, frame_id);
     clearProtectInTransferQueue(self.queue, frame_id);
+    for (self.realm_guards.items) |guard| {
+        if (guard.frame_id == frame_id) guard.protect_from_abort = false;
+    }
 }
 
 /// True while a protected XHR is still in flight for `frame_id`.
@@ -901,6 +913,7 @@ fn _abort(self: *Client, comptime abort_all: bool, frame_id: u32, opts: AbortOpt
     abortConnections(self.ready_queue, abort_all, frame_id, opts);
 
     abortTransferQueue(&self.queue, abort_all, frame_id, opts);
+    self.releaseGuards(if (abort_all) .all else .{ .frame_id = .{ .id = frame_id, .opts = opts } });
 
     if (comptime abort_all) {
         self.queue = .{};
@@ -1067,15 +1080,146 @@ pub fn request(self: *Client, req: Request) !void {
         };
     }
 
+    // A request can outlive its caller (keepalive, or parked in a layer after
+    // the document is gone), so it must own every byte it reads.
+    ownRequestStrings(&our_req.params, arena) catch |err| {
+        self.network.app.arena_pool.release(arena);
+        return err;
+    };
+
+    const original = our_req;
+    our_req = self.guardRequest(our_req) catch |err| {
+        self.network.app.arena_pool.release(arena);
+        return err;
+    };
+
     // Ownership of `our_req` (including its curl_slist and arena) moves into
     // the layer chain at this call boundary.  The terminal layer either parks
     // it or creates a Transfer; both paths own cleanup even when request()
     // reports a synchronous start error.  Releasing it again here used to
     // double-free image-request headers while parsing large Google documents.
     return self.entry_layer.request(self, our_req) catch |err| {
-        our_req.error_callback(our_req.ctx, err);
+        // The layer may already have released the request (and its guard).
+        original.error_callback(original.ctx, err);
         return err;
     };
+}
+
+fn ownRequestStrings(params: *RequestParams, arena: Allocator) !void {
+    params.url = try arena.dupeSentinel(u8, params.url, 0);
+    params.cookie_origin = try arena.dupeSentinel(u8, params.cookie_origin, 0);
+    if (params.top_level_cookie_url) |v| params.top_level_cookie_url = try arena.dupeSentinel(u8, v, 0);
+    if (params.custom_method) |v| params.custom_method = try arena.dupeSentinel(u8, v, 0);
+    if (params.referer) |v| params.referer = try arena.dupeSentinel(u8, v, 0);
+}
+
+fn guardRequest(self: *Client, req: Request) !Request {
+    const guard = try self.allocator.create(RealmGuard);
+    errdefer self.allocator.destroy(guard);
+    try self.realm_guards.append(self.allocator, guard);
+    return guard.wrap(req);
+}
+
+/// Which requests `releaseGuards` severs from their caller.
+const Release = union(enum) {
+    realm: *const anyopaque,
+    owner: *const anyopaque,
+    attributed: struct { frame: *anyopaque, opts: AbortOpts },
+    frame_id: struct { id: u32, opts: AbortOpts },
+    all,
+
+    fn matches(self: Release, guard: *const RealmGuard) bool {
+        switch (self) {
+            .realm => |realm| return guard.realm == realm,
+            .owner => |owner| return guard.owner == owner,
+            .attributed => |a| return guard.attribution == a.frame and cancels(guard, a.opts),
+            .frame_id => |f| return guard.frame_id == f.id and cancels(guard, f.opts),
+            .all => return true,
+        }
+    }
+
+    fn cancels(guard: *const RealmGuard, opts: AbortOpts) bool {
+        return shouldAbortByPolicy(guard.keepalive, guard.protect_from_abort, guard.resource_type, opts);
+    }
+};
+
+/// Called while the realm is still alive, before its Context is destroyed.
+/// Each of its requests gets its shutdown callback now; all but keepalive ones
+/// are also cancelled.
+pub fn releaseRealm(self: *Client, realm: *const anyopaque) void {
+    self.releaseGuards(.{ .realm = realm });
+}
+
+/// Delivers the shutdown callback of every matching request, wherever it is
+/// waiting. A request parked in a layer (robots.txt, interception) is not in
+/// any transport list; it stays parked, severed from its caller.
+fn releaseGuards(self: *Client, which: Release) void {
+    // Restart after every release: callbacks can finish other requests.
+    var i: usize = 0;
+    while (i < self.realm_guards.items.len) {
+        const guard = self.realm_guards.items[i];
+        if (guard.released or !which.matches(guard)) {
+            i += 1;
+            continue;
+        }
+        const keepalive = guard.keepalive;
+        // `guard` may be freed by this call; only its address is used below.
+        guard.release();
+        if (keepalive) {
+            self.forgetOwner(guard);
+        } else {
+            self.killGuarded(guard);
+        }
+        i = 0;
+    }
+}
+
+fn killGuarded(self: *Client, guard: *const RealmGuard) void {
+    var n = self.queue.first;
+    while (n) |node| {
+        n = node.next;
+        const transfer: *Transfer = @fieldParentPtr("_node", node);
+        if (transfer.req.params.realm_guard == guard) {
+            self.queue.remove(node);
+            transfer.kill("realm.queue");
+            return;
+        }
+    }
+    for ([_]std.DoublyLinkedList{ self.in_use, self.ready_queue }) |list| {
+        var c = list.first;
+        while (c) |node| : (c = node.next) {
+            const conn: *http.Connection = @fieldParentPtr("node", node);
+            switch (conn.transport) {
+                .http => |transfer| if (transfer.req.params.realm_guard == guard) {
+                    transfer.kill("realm.conn");
+                    return;
+                },
+                .websocket, .none => {},
+            }
+        }
+    }
+}
+
+/// A surviving keepalive transfer must no longer match an abort-by-owner: the
+/// owner's address can be reused.
+fn forgetOwner(self: *Client, guard: *const RealmGuard) void {
+    var n = self.queue.first;
+    while (n) |node| : (n = node.next) {
+        const transfer: *Transfer = @fieldParentPtr("_node", node);
+        if (transfer.req.params.realm_guard == guard) transfer.req.owner_ctx = null;
+    }
+    for ([_]std.DoublyLinkedList{ self.in_use, self.ready_queue }) |list| {
+        var c = list.first;
+        while (c) |node| : (c = node.next) {
+            const conn: *http.Connection = @fieldParentPtr("node", node);
+            switch (conn.transport) {
+                .http => |transfer| if (transfer.req.params.realm_guard == guard) {
+                    transfer.req.owner_ctx = null;
+                },
+                .websocket, .none => {},
+            }
+        }
+    }
 }
 
 /// Google search document hop via real Chrome network (HTTP/3). Completes on tick().
@@ -1314,6 +1458,7 @@ pub fn syncRequest(self: *Client, allocator: Allocator, params: RequestParams) !
                 // terminal callback before returning, otherwise a later curl
                 // completion would dereference a dead callback context.
                 self.abortTransferWithCtx(&sync_ctx, error.Shutdown);
+                self.releaseGuards(.{ .owner = &sync_ctx });
                 if (sync_ctx.completion == .in_progress) return error.Shutdown;
                 break;
             }
@@ -1326,6 +1471,7 @@ pub fn syncRequest(self: *Client, allocator: Allocator, params: RequestParams) !
             // host cancellation; do not abort unrelated page requests.
             if (sync_ctx.completion == .in_progress) {
                 self.abortTransferWithCtx(&sync_ctx, err);
+                self.releaseGuards(.{ .owner = &sync_ctx });
             }
             return err;
         };
@@ -2198,6 +2344,11 @@ pub const RequestParams = struct {
     protect_from_abort: bool = false,
     /// Fetch keepalive / sendBeacon: must outlive the initiating document or worker.
     keepalive: bool = false,
+    /// The Execution whose memory the callbacks dereference. Set for
+    /// script-initiated requests so `releaseRealm` can sever them.
+    realm: ?*const anyopaque = null,
+    /// Owned by the client; set together with the wrapped callbacks.
+    realm_guard: ?*RealmGuard = null,
     skip_cache: bool = false,
     /// Document navigation referer URL (without header prefix). With curl-impersonate
     /// default headers, Referer is set via CURLOPT_REFERER so JA4/H2 fingerprint stays chrome120.
@@ -3241,6 +3392,14 @@ pub fn continueTransfer(self: *Client, transfer: *Transfer) !void {
 }
 
 pub fn deinitRequest(self: *Client, req: Request) void {
+    if (req.params.realm_guard) |guard| {
+        for (self.realm_guards.items, 0..) |item, i| {
+            if (item != guard) continue;
+            _ = self.realm_guards.swapRemove(i);
+            self.allocator.destroy(guard);
+            break;
+        }
+    }
     req.deinit();
     self.network.app.arena_pool.release(req.params.arena);
 }
@@ -3253,6 +3412,27 @@ const Noop = struct {
     fn doneCallback(_: *anyopaque) !void {}
     fn errorCallback(_: *anyopaque, _: anyerror) void {}
 };
+
+test "HTTP abort reaches a parked request by the same policy as a queued one" {
+    var frame: u8 = 0;
+    var other: u8 = 0;
+    var guard: RealmGuard = undefined;
+    guard.attribution = &frame;
+    guard.resource_type = .image;
+    guard.keepalive = false;
+    guard.protect_from_abort = false;
+
+    const departing: Release = .{ .attributed = .{ .frame = &frame, .opts = .{} } };
+    try std.testing.expect(departing.matches(&guard));
+    try std.testing.expect(!(Release{ .attributed = .{ .frame = &other, .opts = .{} } }).matches(&guard));
+
+    guard.keepalive = true;
+    try std.testing.expect(!departing.matches(&guard));
+    guard.keepalive = false;
+    guard.protect_from_abort = true;
+    try std.testing.expect(!departing.matches(&guard));
+    try std.testing.expect((Release{ .attributed = .{ .frame = &frame, .opts = .{ .scope = .full } } }).matches(&guard));
+}
 
 test "HTTP keepalive survives document abort but not client shutdown" {
     try std.testing.expect(keepaliveSurvivesAbort(true, .normal));

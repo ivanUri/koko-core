@@ -49,6 +49,29 @@ pub fn allowsJsEntry(state: State, allow_draining: bool, initializing_allowed: b
     };
 }
 
+/// Teardown leaves every live state, including a realm that was never
+/// published; a dead realm stays dead.
+pub fn beginTeardown(state: State) State {
+    return switch (state) {
+        .initializing, .active, .draining => .draining,
+        .dead => .dead,
+    };
+}
+
+/// Publication is for a realm still being built. Teardown is one-way: a late
+/// parse completion must not revive a departing realm.
+pub fn canPublish(state: State) bool {
+    return state == .initializing or state == .active;
+}
+
+test "teardown is one-way from every state" {
+    try std.testing.expectEqual(State.draining, beginTeardown(.initializing));
+    try std.testing.expectEqual(State.draining, beginTeardown(.active));
+    try std.testing.expectEqual(State.dead, beginTeardown(.dead));
+    try std.testing.expect(!canPublish(beginTeardown(.initializing)));
+    try std.testing.expect(canPublish(.initializing));
+}
+
 pub fn owner(realm_id: RealmId, epoch: Epoch, document_id: DocumentId) TaskOwner {
     return .{ .realm_id = realm_id, .epoch = epoch, .document_id = document_id };
 }

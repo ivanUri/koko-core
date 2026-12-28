@@ -336,6 +336,7 @@ pub fn send(self: *XMLHttpRequest, body_: ?[]const u8) !void {
             .notification = session.notification,
             .protect_from_abort = false,
             .attribution_frame = exec.attributionFrame(),
+            .realm = exec,
         },
         .start_callback = httpStartCallback,
         .header_callback = httpHeaderDoneCallback,

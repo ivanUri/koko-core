@@ -2455,6 +2455,7 @@ pub fn bumpRealmNavigationEpoch(self: *Frame) void {
 }
 
 pub fn markRealmReadyForPublication(self: *Frame) void {
+    if (!RealmState.canPublish(self._realm_state)) return;
     self._realm_state = .active;
     // New document is live — never carry teardown/runaway suppression into
     // the published realm (Fluent SPA hydrate needs microtask checkpoints).
@@ -2462,8 +2463,9 @@ pub fn markRealmReadyForPublication(self: *Frame) void {
 }
 
 fn enterRealmDraining(self: *Frame) void {
-    if (self._realm_state == .active) {
-        self._realm_state = .draining;
+    const next = RealmState.beginTeardown(self._realm_state);
+    if (next != self._realm_state) {
+        self._realm_state = next;
         RealmLifecycleKernel.trace(.realm_draining, self._frame_id, null, null);
     }
 }
