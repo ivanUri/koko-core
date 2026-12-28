@@ -47,7 +47,7 @@ help:
 
 # $(ZIG) commands
 # ------------
-.PHONY: build build-v8-snapshot build-dev run run-release test bench data end2end
+.PHONY: build build-v8-snapshot build-dev run run-debug test bench data
 
 ## Build v8 snapshot
 build-v8-snapshot:
@@ -91,11 +91,6 @@ endif
 ## Deterministic Koko vs Chromium browser-runtime benchmark
 bench:
 	$(ZIG) build benchmark -Doptimize=ReleaseFast
-
-## Run demo/runner end to end tests
-end2end:
-	@test -d ../demo
-	cd ../demo && go run runner/main.go
 
 # Install and build required dependencies commands
 # ------------

@@ -1,4 +1,4 @@
-// Shared host event-loop spin helpers (see knowledge/architecture/2026-07-19-host-event-loop.md).
+// Shared host event-loop spin helpers.
 //
 // Reuses Context.scheduler — does not introduce a second priority queue.
 //

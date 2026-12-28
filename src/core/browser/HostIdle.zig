@@ -1,5 +1,4 @@
-// Single host-idle predicates for Runner / CDP (architecture Phase 3).
-// See knowledge/architecture/2026-07-19-host-event-loop.md.
+// Single host-idle predicates for Runner / CDP.
 
 const js = @import("../js/js.zig");
 const Frame = @import("Frame.zig");

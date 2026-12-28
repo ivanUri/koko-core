@@ -416,8 +416,8 @@ jsdom/webidl-conversions v8.0.0; the native HTML regression checks rejection,
 coercion, exception identity and absence of mutation on audio/video.
 Native Zig compilation and V8 runtime tests remain pending.
 
-For the complete project handoff and remaining roadmap, see
-[WEBIDL_CORE_HANDOFF.md](../WEBIDL_CORE_HANDOFF.md).
+For the current project checkpoint and remaining roadmap, see
+[the IDL integration checkpoint](../docs/idl-integration/CHECKPOINT.md).
 
 ### Native WebIDL dictionary pilot
 

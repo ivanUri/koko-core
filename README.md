@@ -184,8 +184,8 @@ matching snapshot must be supplied by the release pipeline.
 
 The default build still uses the selected Core optimization mode for native
 dependencies and the existing Cargo build path. The new options are opt-in.
-The project targets Zig 0.17.1. See [the migration notes](ZIG_017_MIGRATION.md)
-for the toolchain and validation contract.
+The project targets Zig 0.17.1. The toolchain and validation contract are
+documented in `build.zig` and [the local CI guide](docs/local-ci.md).
 
 ```bash
 # Warm dependency artifacts without compiling the Koko CLI.
@@ -199,11 +199,6 @@ node scripts/dev-build.mjs
 # Compile only the named regression group and required test lifecycle/imports.
 zig build test -Ddev=true -Doptimize=debug \
   -Dtest-filter="InputController: local iframe" -fno-incremental
-
-# The native JS test runner uses those focused build options by default.
-node labs/test-iframe-click.js --debug
-# Compare with the original dependency build configuration:
-node labs/test-iframe-click.js --debug --standard
 
 # Final verification: non-incremental, all tests, actual release configuration.
 zig build test -Doptimize=safe -fno-incremental
@@ -260,8 +255,8 @@ The command downloads only the pinned release profile, verifies the checksum, ca
 ### Verified prebuilt V8
 
 This migration branch pins V8 15.8.62.87. Rebuild V8 archives and regenerate
-snapshots from that revision; do not reuse 14.0.365.4 artifacts. See
-[V8 migration status](V8_158_MIGRATION.md).
+snapshots from that revision; do not reuse 14.0.365.4 artifacts. See the
+[V8 migration status](docs/v8-15-migration.md).
 
 For artifacts from a trusted producer, record the real build profile once at
 production time. Example for an Apple Silicon release archive with matching
@@ -314,7 +309,7 @@ src/
   public/      Public API surface
   support/     Shared utilities
   testing/     Test infrastructure
-knowledge/     Architecture notes and investigations
+docs/           Architecture notes and investigations
 ```
 
 ## Performance and reproducibility

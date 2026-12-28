@@ -56,11 +56,11 @@ Các dependency C có sẵn: libcurl, BoringSSL, nghttp2, zlib, Brotli, SQLite, 
 ### Evidence
 
 - [browser/URL.zig](../src/core/browser/URL.zig) — 3,354 dòng. resolve L98; IPv4 L687–800; IPv6 L836–985; canonicalizeFileHref L1074; canonicalizeHref L1132; canParse L1411; getOrigin L1882; setters L1984–2210.
-- [webapi/URL.zig](../src/core/webapi/URL.zig) — 389 dòng; gọi U.canParse, U.resolve, U.set*.
-- [URLSearchParams.zig](../src/core/webapi/net/URLSearchParams.zig) — 381 dòng; paramsFromString L320 gọi KeyValueList.
+- [webapi/URL.zig](../src/core/webapi/modules/url/URL.zig) — 389 dòng; gọi U.canParse, U.resolve, U.set*.
+- [URLSearchParams.zig](../src/core/webapi/modules/net/URLSearchParams.zig) — 381 dòng; paramsFromString L320 gọi KeyValueList.
 - [Stylo lib.rs](../src/core/stylo/lib.rs#L235) sử dụng url::Url::parse("about:blank") cho UrlExtraData, không phải shared Zig URL backend.
 - [idna.zig](../src/support/sys/idna.zig) — 112 dòng; idn2_to_ascii_8z L42; toAscii L67 có fallback cho hostname Unicode. Rust url sử dụng idna riêng.
-- [KeyValueList.zig](../src/core/webapi/KeyValueList.zig) — 872 dòng; fromUrlEncodedString L246; percentDecodeField L285; urlEncode L414; UTF-8 L489, legacy L511.
+- [KeyValueList.zig](../src/core/webapi/modules/dom/KeyValueList.zig) — 872 dòng; fromUrlEncodedString L246; percentDecodeField L285; urlEncode L414; UTF-8 L489, legacy L511.
 
 ### Hướng refactor
 
@@ -76,9 +76,9 @@ Các dependency C có sẵn: libcurl, BoringSSL, nghttp2, zlib, Brotli, SQLite, 
 
 | File Zig | Dòng | Chức năng |
 |---|---:|---|
-| [selector/Parser.zig](../src/core/webapi/selector/Parser.zig) | 1,793 | parseList, parse, pseudoClass, nth, escapes, attributes |
-| [selector/List.zig](../src/core/webapi/selector/List.zig) | 983 | matchSegments, matchDescendant/Child/Sibling, matchesAttribute, matchesPseudoClass, :has |
-| [selector/Selector.zig](../src/core/webapi/selector/Selector.zig) | 449 | DOM query APIs, AST, serialization |
+| [selector/Parser.zig](../src/core/webapi/modules/selector/Parser.zig) | 1,793 | parseList, parse, pseudoClass, nth, escapes, attributes |
+| [selector/List.zig](../src/core/webapi/modules/selector/List.zig) | 983 | matchSegments, matchDescendant/Child/Sibling, matchesAttribute, matchesPseudoClass, :has |
+| [selector/Selector.zig](../src/core/webapi/modules/selector/Selector.zig) | 449 | DOM query APIs, AST, serialization |
 | **Tổng phạm vi file** | **3,225** | Không phải số dòng chắc chắn xóa được |
 
 Call chain đã đọc:
@@ -106,15 +106,15 @@ Dùng adapter DOM callback hiện có để parse/match selector theo chế đ�
 |---|---:|---|
 | [browser/css/Tokenizer.zig](../src/core/browser/css/Tokenizer.zig) | 958 | CSS tokenization |
 | [browser/css/Parser.zig](../src/core/browser/css/Parser.zig) | 504 | declaration list, stylesheet rules |
-| [CSSStyleDeclaration.zig](../src/core/webapi/css/CSSStyleDeclaration.zig) | 1,318 | property validation/canonicalization, shorthand |
-| [CSSStyleSheet.zig](../src/core/webapi/css/CSSStyleSheet.zig) | 433 | parse rule text |
+| [CSSStyleDeclaration.zig](../src/core/webapi/modules/css/CSSStyleDeclaration.zig) | 1,318 | property validation/canonicalization, shorthand |
+| [CSSStyleSheet.zig](../src/core/webapi/modules/css/CSSStyleSheet.zig) | 433 | parse rule text |
 | **Tổng phạm vi file** | **3,213** | Bao gồm CSSOM object code, tests |
 
 - CSSStyleDeclaration L81, L565: CssParser.parseDeclarationsList.
 - L316–375: setPropertyImpl → isValidDeclaration chỉ kiểm tra token/bracket, known name; normalizePropertyValue tự canonicalize.
 - L625, L671–710: shorthand và rgb/anchor canonicalization thủ công.
 - CSSStyleSheet L266–269, L365–369: insertRule/replaceSync dùng Parser.parseStylesheet, sau đó notify Stylo.
-- [CSS.zig L147–151](../src/core/webapi/CSS.zig#L147): CSS.supports bỏ qua args và luôn true. Đây là **stub**, không phải duplicate implementation hoàn chỉnh. L23–45 valueMatchesSyntax là validation thủ công.
+- [CSS.zig L147–151](../src/core/webapi/modules/css/CSS.zig#L147): CSS.supports bỏ qua args và luôn true. Đây là **stub**, không phải duplicate implementation hoàn chỉnh. L23–45 valueMatchesSyntax là validation thủ công.
 - [Stylo lib.rs L978–1026](../src/core/stylo/lib.rs#L978): đã có serialize_specified_property, PropertyId::parse_enabled_for_all_content + parse_style_attribute + property_value_to_css. Export C ABI L1417.
 - [style_engine/abi.zig L195–217](../src/core/browser/style_engine/abi.zig#L195): function table chưa có specified-property field; StyleEngine.zig chưa có wrapper tương ứng. Có sẵn primitive Rust nhưng chưa nối vào đường setProperty đã đọc.
 - [docs/stylo-integration.md](stylo-integration.md): computed style đã thuộc Stylo, handwritten cascade đã rời runtime. CSSOM object behavior vẫn ở Zig. **Không xóa/viết lại computed-style engine.**
@@ -129,8 +129,8 @@ P1: bridge cssparser/Stylo declaration list + stylesheet parsed metadata; giữ 
 
 ## 6. P0 — Media query engine
 
-- [MediaQueryEval.zig](../src/core/webapi/css/MediaQueryEval.zig) — 508 dòng: matches L64; featureBoolean L248; matchValue L269; parseLength L382; resolution L394; logical/numeric comparisons.
-- [MediaQueryList.zig](../src/core/webapi/css/MediaQueryList.zig) — 106 dòng: getMatches L45–60 dựng Viewport từ identity profile rồi gọi MediaQueryEval.matches.
+- [MediaQueryEval.zig](../src/core/webapi/modules/css/MediaQueryEval.zig) — 508 dòng: matches L64; featureBoolean L248; matchValue L269; parseLength L382; resolution L394; logical/numeric comparisons.
+- [MediaQueryList.zig](../src/core/webapi/modules/css/MediaQueryList.zig) — 106 dòng: getMatches L45–60 dựng Viewport từ identity profile rồi gọi MediaQueryEval.matches.
 - Stylo đã xử lý stylesheet media evaluation theo docs/stylo-integration.md. Kết quả matchMedia() và @media hiện có thể khác vì hai parser/evaluator. Chưa chứng minh parity của mọi feature.
 
 **Đề xuất:** export media query parse/evaluate/serialize từ Stylo, dùng cùng device snapshot với CSS cascade (viewport != screen, DPR, color scheme, media type, resolution). Giữ MediaQueryList identity, events/listeners, resize invalidation, lifecycle Zig. Không thêm fake device values chỉ để qua test.
@@ -139,8 +139,8 @@ P1: bridge cssparser/Stylo declaration list + stylesheet parsed metadata; giữ 
 
 ## 7. P1 — Canvas text measurement / font handling
 
-- [canvas/TextMetrics.zig](../src/core/webapi/canvas/TextMetrics.zig) — 384 dòng: init L41–71 dùng MeasureTextIntelligent.lookup, nếu không có thì estimateTextWidth; L133–172 dùng heuristic font_size*0.52 và tỷ lệ ký tự/byte.
-- [CanvasRenderingContext2D.zig](../src/core/webapi/canvas/CanvasRenderingContext2D.zig) — 605 dòng: measureText L370–371 → TextMetrics.init; rasterizeText L374 và drawGlyph L451.
+- [canvas/TextMetrics.zig](../src/core/webapi/modules/canvas/TextMetrics.zig) — 384 dòng: init L41–71 dùng MeasureTextIntelligent.lookup, nếu không có thì estimateTextWidth; L133–172 dùng heuristic font_size*0.52 và tỷ lệ ký tự/byte.
+- [CanvasRenderingContext2D.zig](../src/core/webapi/modules/canvas/CanvasRenderingContext2D.zig) — 605 dòng: measureText L370–371 → TextMetrics.init; rasterizeText L374 và drawGlyph L451.
 - [stylo/parley_adapter.rs](../src/core/stylo/parley_adapter.rs) — 883 dòng; measure_with_parley L677 dùng FontContext/LayoutContext.
 - [layout/lib.rs L1460–1507](../src/core/layout/lib.rs#L1460): Taffy compute_layout_with_measure gọi Parley, có text-measure cache.
 
@@ -163,10 +163,10 @@ Có serialization/reparse các computed values đã được Stylo parse; có th
 | Nhóm | Bằng chứng | Kết luận |
 |---|---|---|
 | HTML/XML parser | [Parser.zig](../src/core/parser/Parser.zig) parse/parseXML/fragment qua [html5ever.zig](../src/core/parser/html5ever.zig) FFI; [Rust bridge](../src/core/html5ever/lib.rs) | Đã reuse, callback sink cần giữ |
-| TextDecoder | [TextDecoder.zig L159–199](../src/core/webapi/encoding/TextDecoder.zig#L159) gọi encoding_decoder_decode/encoding_decode; Rust dùng encoding_rs | Đã reuse, streaming state/BOM/fatal thuộc Web API; audit lỗi riêng, không thay cả engine |
+| TextDecoder | [TextDecoder.zig L159–199](../src/core/webapi/modules/encoding/TextDecoder.zig#L159) gọi encoding_decoder_decode/encoding_decode; Rust dùng encoding_rs | Đã reuse, streaming state/BOM/fatal thuộc Web API; audit lỗi riêng, không thay cả engine |
 | Layout | LayoutEngine + Frame compute/snapshot + Taffy | Đã reuse, projection/geometry không phải duplicate layout |
-| AES/HMAC/KDF | [AES.zig](../src/core/webapi/crypto/AES.zig) EVP_Encrypt/Decrypt; [HMAC.zig](../src/core/webapi/crypto/HMAC.zig), [KDF.zig](../src/core/webapi/crypto/KDF.zig) libcrypto | Có backend native; kiểm tra từng algorithm/semantics, không thay toàn bộ crypto |
-| PNG | [PngEncoder.zig](../src/core/webapi/canvas/PngEncoder.zig) c_stb | Đã có encoder, không viết PNG mới |
+| AES/HMAC/KDF | [AES.zig](../src/core/webapi/modules/crypto/AES.zig) EVP_Encrypt/Decrypt; [HMAC.zig](../src/core/webapi/modules/crypto/HMAC.zig), [KDF.zig](../src/core/webapi/modules/crypto/KDF.zig) libcrypto | Có backend native; kiểm tra từng algorithm/semantics, không thay toàn bộ crypto |
+| PNG | [PngEncoder.zig](../src/core/webapi/modules/canvas/PngEncoder.zig) c_stb | Đã có encoder, không viết PNG mới |
 | CSS cascade | Stylo docs và computed reads trong CSSStyleDeclaration L255–285 | Đã thay cascade; không khôi phục engine handwritten |
 
 ## 10. Các ứng viên cần nghiên cứu thêm (không xác nhận trùng)
@@ -199,11 +199,11 @@ Gate chung:
 4. Test đối chứng upstream WPT và Chromium, giữ exception/identity/lifecycle; không hardcode result, không silently fallback.
 5. So sánh before/after parser/selector time, RSS, binary size, build time và end-to-end SPA. Mọi regression phải được giải thích.
 6. Migration có đường rollback ngắn hạn; xóa legacy chỉ sau callsite migration và test gate. Không duy trì hai engine production dài hạn.
-7. Cập nhật file này, docs/WEBIDL_CORE_HANDOFF tương ứng nếu thay conversion, ghi commit + test thật. Đừng lấy số dòng giảm làm KPI duy nhất.
+7. Cập nhật file này và checkpoint IDL tương ứng nếu thay conversion, ghi commit + test thật. Đừng lấy số dòng giảm làm KPI duy nhất.
 
 ## 12. Nguồn và giới hạn
 
-Nguồn chính là các file repository được đọc tại snapshot đã ghi đầu báo cáo, không dựa vào tên dependency hoặc suy đoán từ kích thước file. Số liệu lịch sử WPT URL: [wpt-url-category-status.md](../knowledge/architecture/wpt-url-category-status.md), ngày 2026-07-04, không phải trạng thái hiện tại. Upstream reference: [rust-url](https://github.com/servo/rust-url), [Stylo](https://github.com/servo/stylo), [Parley](https://github.com/linebender/parley), [Taffy](https://github.com/DioxusLabs/taffy), [WPT](https://github.com/web-platform-tests/wpt). Chưa đánh giá release mới/upstream license hoặc binary linkage thực tế trong phiên này.
+Nguồn chính là các file repository được đọc tại snapshot đã ghi đầu báo cáo, không dựa vào tên dependency hoặc suy đoán từ kích thước file. Số liệu WPT URL trong báo cáo là dữ liệu lịch sử ngày 2026-07-04, không phải trạng thái hiện tại. Upstream reference: [rust-url](https://github.com/servo/rust-url), [Stylo](https://github.com/servo/stylo), [Parley](https://github.com/linebender/parley), [Taffy](https://github.com/DioxusLabs/taffy), [WPT](https://github.com/web-platform-tests/wpt). Chưa đánh giá release mới/upstream license hoặc binary linkage thực tế trong phiên này.
 
 Đây là static review có trọng tâm, không phải exhaustive dead-code audit trên mọi file/callgraph. Không có phần code nào đã được xóa hoặc dependency nào được thêm bởi báo cáo. Mọi refactor đề xuất cần chạy validation trên máy build Koko.
 

@@ -7,7 +7,7 @@
 
 ## BLOCKED — detached/resizable BufferSource host capability
 
-- Evidence: the pinned V8 wrapper does not expose detached/resizable ArrayBuffer queries; this is documented in `WEBIDL_CORE_HANDOFF.md`.
+- Evidence: the pinned V8 wrapper does not expose detached/resizable ArrayBuffer queries; the open capability work is tracked in `CHECKLIST.md`.
 - Resolution: add the capability at the correct V8 abstraction and test it against the pinned artifact, or keep related work explicitly blocked. Do not assume a buffer is attached/non-resizable.
 
 ## BLOCKED — CI confirmation for merged PR

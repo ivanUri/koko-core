@@ -23,9 +23,10 @@ The project focuses on:
 Koko is not intended to be a desktop-browser replacement. Its primary product
 surface is programmable browser infrastructure.
 
-The repository currently contains roughly 500 Zig source files. The largest
-subsystem is `src/core/webapi/`, followed by the browser, DOM, JavaScript,
-network, profile, and protocol implementations.
+The repository currently contains roughly 4,600 tracked Zig source files,
+including a large generated WebIDL surface. The largest subsystem is
+`src/core/webapi/`, followed by the browser, DOM, JavaScript, network, profile,
+and protocol implementations.
 
 ## 2. Architectural Model
 
@@ -249,8 +250,7 @@ option list. Do not guess option names from old scripts or notes.
 Koko currently targets Zig 0.17.1. `build.zig` defaults to stripped binaries,
 including Debug builds, as a workaround for Zig/LLVM debug-type crashes. For a
 diagnostic build, `-Dstrip=false` may provide better stack information, but it
-can re-expose the compiler issue documented in
-[`knowledge/codebase-map/build-and-dependencies.md`](knowledge/codebase-map/build-and-dependencies.md).
+can re-expose the same compiler issue.
 
 ### Unit and Integration Tests
 
@@ -336,15 +336,12 @@ redesign the fix around the underlying browser invariant.
 
 | Path | Contents |
 |---|---|
-| `knowledge/` | Architecture decisions, bug investigations, browser research, automation notes, and technical write-ups. |
-| `knowledge/codebase-map/` | Deeper subsystem maps covering the core engine, runtime/networking, protocols/adapters, build system, and known invariants. |
-| `docs/` | User-facing installation, packaging, TLS, and benchmark documentation. |
+| `docs/` | Architecture, installation, packaging, TLS, benchmark, and investigation documentation. |
 | `scripts/` | Development utilities for exporting pages, profiles, fingerprints, benchmarks, and bulk checks. |
 | `browser/` | Declarative fingerprint bundles and runtime policies. |
 | `packaging/` | Distribution and Homebrew packaging files. |
 | `vendor/` | Vendored native dependencies and local patches. |
 | `dist/` | Packaged release artifacts when present. |
-| `exports/`, `export-logs/` | Generated integration outputs and logs; these are evidence/artifacts, not engine source. |
 | `.koko-cache/` | Large bootstrapped dependency cache, including V8/depot_tools data. |
 | `.zig-cache/` | Regenerable Zig build cache. |
 | `.github/workflows/` | Release and repository automation. |
@@ -362,6 +359,6 @@ Update this overview when:
 - build or test entry points change;
 - profile or storage architecture changes.
 
-Record focused bug investigations under `knowledge/bugs/` and architectural
-decisions under `knowledge/architecture/`. Before documenting a newly discovered
-failure, search those directories for existing work on the same invariant.
+Record focused bug investigations and architectural decisions under `docs/`.
+Before documenting a newly discovered failure, search the existing documents for
+work on the same invariant.

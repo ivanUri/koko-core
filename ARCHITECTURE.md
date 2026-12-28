@@ -84,7 +84,7 @@ bench/
   suites/                      Startup, navigation, DOM, Stylo, memory, etc.
 compatibility/                WebIDL/binding compatibility checks
 docs/                         Subsystem design notes and investigations
-knowledge/                    Historical decisions, bugs, and test evidence
+docs/                         Historical decisions, bugs, and test evidence
 ```
 
 Important existing guides:

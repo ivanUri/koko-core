@@ -25,7 +25,7 @@ On macOS arm64, Koko links vendored libcurl-impersonate **v2.0.0rc3** (`vendor/c
 - **Chrome 150+ profiles:** same preset + runtime `CURLOPT_SSL_SIG_HASH_ALGS` with ML-DSA (`mldsa44:mldsa65:mldsa87:…`) → JA4 `t13d1516h2_8daaf6152771_806a8c22fdea` (matches headless Chrome 150)
 - CLI wrapper: `vendor/curl-impersonate/curl_chrome150`
 
-**Fork / source:** [lexiforest/curl-impersonate](https://github.com/lexiforest/curl-impersonate) (Koko also documents ivanUri fork for patch workflow). Docs: [curl-impersonate-fork.md](curl-impersonate-fork.md). Capture notes: `knowledge/fingerprint/tls/2026-07-17-chrome150-vs-chrome146-ja4-gap.md`.
+**Fork / source:** [lexiforest/curl-impersonate](https://github.com/lexiforest/curl-impersonate) (Koko also documents ivanUri fork for patch workflow). Docs: [curl-impersonate-fork.md](curl-impersonate-fork.md). Machine-specific TLS captures are external evidence and are not part of the source tree.
 
 ## Spike procedure
 
