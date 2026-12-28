@@ -44,6 +44,16 @@ fn deleteProperty(self: *DOMStringMap, name: String, frame: *Frame) !void {
 fn camelToKebab(arena: Allocator, camel: String) !String {
     const camel_str = camel.str();
 
+    // The DOMStringMap setter/deleter conversion is intentionally not a
+    // generic kebab-case conversion. WebIDL rejects a property name that has
+    // a hyphen immediately followed by an ASCII lowercase letter; allowing it
+    // would make the reverse data-* conversion ambiguous.
+    for (camel_str, 0..) |c, index| {
+        if (c == '-' and index + 1 < camel_str.len and std.ascii.isLower(camel_str[index + 1])) {
+            return error.SyntaxError;
+        }
+    }
+
     // Calculate output length
     var output_len: usize = 5; // "data-"
     for (camel_str) |c| {
@@ -102,13 +112,12 @@ fn kebabToCamel(arena: Allocator, kebab: []const u8) !?[]const u8 {
     var result: std.ArrayList(u8) = .empty;
     try result.ensureTotalCapacity(arena, data_part.len);
 
-    var capitalize_next = false;
-    for (data_part) |c| {
-        if (c == '-') {
-            capitalize_next = true;
-        } else if (capitalize_next) {
-            result.appendAssumeCapacity(std.ascii.toUpper(c));
-            capitalize_next = false;
+    var index: usize = 0;
+    while (index < data_part.len) : (index += 1) {
+        const c = data_part[index];
+        if (c == '-' and index + 1 < data_part.len and std.ascii.isLower(data_part[index + 1])) {
+            result.appendAssumeCapacity(std.ascii.toUpper(data_part[index + 1]));
+            index += 1;
         } else {
             result.appendAssumeCapacity(c);
         }
@@ -126,5 +135,13 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const @"[]" = bridge.namedIndexed(getProperty, setProperty, deleteProperty, null, .{ .null_as_undefined = true });
+    pub const @"[]" = bridge.namedIndexed(getProperty, setProperty, deleteProperty, null, .{
+        .null_as_undefined = true,
+        .dom_exception = true,
+    });
 };
+
+const testing = @import("../../../../testing/testing.zig");
+test "WebApi: DOMStringMap named property conversion" {
+    try testing.htmlRunner("regression/dom_string_map_named_properties.html", .{});
+}

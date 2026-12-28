@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><div id="target" data-foo-bar="bar" data-foo--bar="double" data-foo-1="number" data-foo-="trailing"></div>
+<script>
+  window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+  try {
+    const target = document.getElementById("target");
+    const checks = [];
+    const check = (condition, message) => {
+      if (!condition) checks.push(message);
+    };
+
+    check(target.dataset.fooBar === "bar", "camelCase getter");
+    check(target.dataset["foo-Bar"] === "double", "preserve non-lowercase hyphen");
+    check(target.dataset["foo-1"] === "number", "preserve hyphen before digit");
+    check(target.dataset["foo-"] === "trailing", "preserve trailing hyphen");
+
+    target.dataset.longExampleName = "updated";
+    check(target.getAttribute("data-long-example-name") === "updated", "camelCase setter");
+
+    let thrown = null;
+    try {
+      target.dataset["foo-bar"] = "invalid";
+    } catch (error) {
+      thrown = error;
+    }
+    check(thrown !== null, "hyphen followed by lowercase rejects");
+    check(target.getAttribute("data-foo-bar") === "bar", "rejected setter does not mutate");
+
+    delete target.dataset.fooBar;
+    check(!target.hasAttribute("data-foo-bar"), "delete removes data attribute");
+
+    if (checks.length) throw Error(checks.join("; "));
+    document.body.id = "pass";
+  } catch (error) {
+    document.body.textContent = String(error?.stack || error);
+    document.body.id = "fail";
+  }
+</script>

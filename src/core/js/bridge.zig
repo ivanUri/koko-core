@@ -421,6 +421,7 @@ pub const NamedIndexed = struct {
     descriptor: ?*const fn (c_name: ?*const v8.Name, handle: ?*const v8.PropertyCallbackInfo) callconv(.c) InterceptorAbi.Result = null,
 
     const Opts = struct {
+        dom_exception: bool = false,
         as_typed_array: bool = false,
         null_as_undefined: bool = false,
         enumerable: bool = false,
@@ -429,6 +430,7 @@ pub const NamedIndexed = struct {
 
     fn init(comptime T: type, comptime getter: anytype, setter: anytype, deleter: anytype, comptime enumerator: anytype, comptime opts: Opts) NamedIndexed {
         const call_opts = comptime Caller.CallOpts{
+            .dom_exception = opts.dom_exception,
             .as_typed_array = opts.as_typed_array,
             .null_as_undefined = opts.null_as_undefined,
             .legacy_platform_receiver = opts.legacy_platform_receiver,
