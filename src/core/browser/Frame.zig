@@ -8700,7 +8700,8 @@ pub fn attributeChange(
         return;
     }
     self.invalidateInlineEventHandler(element, name);
-    self.invalidateStyleEngine(.attribute, element.asNode());
+    const changed = old_value == null or !old_value.?.eql(value);
+    if (changed) self.invalidateStyleEngine(.attribute, element.asNode());
     if (element.is(Element.Html.Style) != null or element.is(Element.Html.Link) != null) {
         self.styleSheetChanged(element.asNode());
     }
@@ -8739,7 +8740,7 @@ pub fn attributeChange(
         }
     }
 
-    if (old_value == null or !old_value.?.eql(value)) {
+    if (changed) {
         // A changed popover state closes the popover.
         if (name.eql(comptime .wrap("popover"))) popover.drop(element, self);
         self.cssMotionTouch(element, .{ .mutated = true });
@@ -10089,6 +10090,41 @@ test "Frame: layout projection revisions survive CSSOM mutation" {
 
 test "Frame: restyles that change a value still move the layout" {
     try testing.htmlRunner("regression/layout_restyle_revision.html", .{});
+}
+
+test "Frame: rewriting an attribute's value keeps the layout" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    var scope: JS.Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    try scope.local.eval(
+        \\const probe = document.createElement('div');
+        \\probe.setAttribute('data-state', 'open');
+        \\probe.style.width = '40px';
+        \\document.body.appendChild(probe);
+    , "rewrite-setup");
+    try std.testing.expect(frame.flushLayout());
+
+    try scope.local.eval(
+        \\probe.setAttribute('data-state', 'open');
+        \\probe.setAttribute('style', probe.getAttribute('style'));
+        \\probe.style.width = '40px';
+        \\probe.style.removeProperty('height');
+    , "rewrite-same");
+    try std.testing.expect(!frame._layout_dirty);
+
+    try scope.local.eval("probe.style.width = '50px'", "rewrite-style");
+    try std.testing.expect(frame._layout_dirty);
+    try std.testing.expect(frame.flushLayout());
+
+    try scope.local.eval("probe.setAttribute('data-state', 'closed')", "rewrite-attribute");
+    try std.testing.expect(frame._layout_dirty);
 }
 
 test "Frame: retained layout topology handles DOM reparenting" {

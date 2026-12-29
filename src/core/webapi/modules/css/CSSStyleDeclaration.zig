@@ -376,8 +376,12 @@ fn removePropertyImpl(self: *CSSStyleDeclaration, property_name: []const u8, fra
 fn syncStyleAttribute(self: *CSSStyleDeclaration, frame: *Frame) !void {
     const element = self._element orelse return;
     const css_text = try self.getCssText(frame);
+    const unchanged = if (element.getAttributeSafe(comptime .wrap("style"))) |current|
+        std.mem.eql(u8, current, css_text)
+    else
+        false;
     try element.setAttributeSafe(comptime .wrap("style"), .wrap(css_text), frame);
-    self.invalidateInlineStyle(styleFrameFor(self, frame));
+    if (!unchanged) self.invalidateInlineStyle(styleFrameFor(self, frame));
 }
 
 pub fn getParentRule(_: *const CSSStyleDeclaration, _: *Frame) ?*CSSRule {

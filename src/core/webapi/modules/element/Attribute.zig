@@ -272,8 +272,12 @@ pub const List = struct {
 
         var entry: *Entry = undefined;
         var old_value: ?String = null;
+        // Writing the value an attribute already has is still observable to
+        // mutation observers, but leaves the document as it was.
+        var unchanged = false;
         if (result.entry) |e| {
             old_value = try e._value.dupe(frame.call_arena);
+            unchanged = namespace_value == null and e._namespace == null and e._value.eql(value);
             if (is_id) {
                 frame.removeElementId(element, e._value.str());
             }
@@ -303,7 +307,7 @@ pub const List = struct {
             };
             try frame.addElementId(parent, element, entry._value.str());
         }
-        frame.domChanged();
+        if (!unchanged) frame.domChanged();
         frame.attributeChange(
             element,
             result.normalized,
