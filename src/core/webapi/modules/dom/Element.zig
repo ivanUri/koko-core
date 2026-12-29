@@ -58,6 +58,7 @@ pub const DatasetLookup = std.AutoHashMapUnmanaged(*Element, *DOMStringMap);
 pub const StyleLookup = std.AutoHashMapUnmanaged(*Element, *CSSStyleProperties);
 pub const ClassListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const RelListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
+pub const PartListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const BlockingListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const SandboxListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
 pub const HtmlForListLookup = std.AutoHashMapUnmanaged(*Element, *collections.DOMTokenList);
@@ -1236,6 +1237,22 @@ pub fn getClassList(self: *Element, frame: *Frame) !*collections.DOMTokenList {
 pub fn setClassList(self: *Element, value: String, frame: *Frame) !void {
     const class_list = try self.getClassList(frame);
     try class_list.setValue(value, frame);
+}
+
+pub fn getPartList(self: *Element, frame: *Frame) !*collections.DOMTokenList {
+    const gop = try frame._element_part_lists.getOrPut(frame.arena, self);
+    if (!gop.found_existing) {
+        gop.value_ptr.* = try frame._factory.create(collections.DOMTokenList{
+            ._element = self,
+            ._attribute_name = comptime .wrap("part"),
+        });
+    }
+    return gop.value_ptr.*;
+}
+
+pub fn setPartList(self: *Element, value: String, frame: *Frame) !void {
+    const part_list = try self.getPartList(frame);
+    try part_list.setValue(value, frame);
 }
 
 pub fn getRelList(self: *Element, frame: *Frame) !*collections.DOMTokenList {
@@ -3240,6 +3257,12 @@ pub fn clone(self: *Element, deep: bool, frame: *Frame) !*Node {
     };
 
     if (deep) {
+        if (self.is(Html.Template)) |template| {
+            if (node.as(Element).is(Html.Template)) |cloned_template| {
+                try template.cloneContent(cloned_template, frame);
+            }
+        }
+
         var child_it = self.asNode().childrenIterator();
         while (child_it.next()) |child| {
             if (try child.cloneNodeForAppending(true, frame)) |cloned_child| {
@@ -3754,6 +3777,7 @@ pub const JsApi = struct {
     pub const dir = bridge.accessor(Element.getDir, Element.setDir, .{});
     pub const className = bridge.accessor(Element.getClassName, Element.setClassName, .{});
     pub const classList = bridge.accessor(Element.getClassList, Element.setClassList, .{});
+    pub const part = bridge.accessor(Element.getPartList, Element.setPartList, .{});
     pub const dataset = bridge.accessor(Element.getDataset, null, .{});
     pub const style = bridge.accessor(Element.getOrCreateStyle, null, .{});
     pub const computedStyleMap = bridge.function(Element.computedStyleMap, .{});

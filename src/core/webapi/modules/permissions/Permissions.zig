@@ -13,13 +13,10 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
-const RC = @import("../../../../support/rc.zig").RC;
 
 const js = @import("../../../js/js.zig");
-const Page = @import("../../../browser/Page.zig");
 const Frame = @import("../../../browser/Frame.zig");
-
-const Allocator = std.mem.Allocator;
+const EventTarget = @import("../event/EventTarget.zig");
 
 pub fn registerTypes() []const type {
     return &.{ Permissions, PermissionStatus };
@@ -46,40 +43,30 @@ pub fn permissionState(name: []const u8, frame: *Frame) []const u8 {
 }
 
 pub fn query(_: *const Permissions, qd: QueryDescriptor, exec: *const js.Execution) !js.Promise {
-    // A worker shares its owning document's permission state, but the promise
-    // must be created in the calling realm.
+    // A worker shares its owning document's permission state, but the status
+    // object and its promise belong to the calling realm.
     const frame = switch (exec.context.global) {
         .frame => |f| f,
         .worker => |wgs| wgs._worker._frame,
     };
-    const arena = try frame.getArena(.tiny, "PermissionStatus");
-    errdefer frame.releaseArena(arena);
 
-    const status = try arena.create(PermissionStatus);
-    status.* = .{
-        ._arena = arena,
+    // PermissionStatus is an EventTarget: pages subscribe to "change" on it.
+    const status = try exec._factory.eventTarget(PermissionStatus{
+        ._proto = undefined,
         ._state = permissionState(qd.name, frame),
-        ._name = try arena.dupe(u8, qd.name),
-    };
+        ._name = try exec.arena.dupe(u8, qd.name),
+    });
     return exec.context.local.?.resolvePromise(status);
 }
 
-const PermissionStatus = struct {
-    _rc: RC(u8) = .{},
-    _arena: Allocator,
+pub const PermissionStatus = struct {
+    _proto: *EventTarget,
     _name: []const u8,
     _state: []const u8,
+    _on_change: ?js.Function.Global = null,
 
-    pub fn deinit(self: *PermissionStatus, page: *Page) void {
-        page.releaseArena(self._arena);
-    }
-
-    pub fn releaseRef(self: *PermissionStatus, page: *Page) void {
-        self._rc.release(self, page);
-    }
-
-    pub fn acquireRef(self: *PermissionStatus) void {
-        self._rc.acquire();
+    pub fn asEventTarget(self: *PermissionStatus) *EventTarget {
+        return self._proto;
     }
 
     fn getName(self: *const PermissionStatus) []const u8 {
@@ -88,6 +75,14 @@ const PermissionStatus = struct {
 
     fn getState(self: *const PermissionStatus) []const u8 {
         return self._state;
+    }
+
+    fn getOnChange(self: *const PermissionStatus) ?js.Function.Global {
+        return self._on_change;
+    }
+
+    fn setOnChange(self: *PermissionStatus, callback: ?js.Function.Global) void {
+        self._on_change = callback;
     }
 
     pub const JsApi = struct {
@@ -99,6 +94,7 @@ const PermissionStatus = struct {
         };
         pub const name = bridge.accessor(getName, null, .{});
         pub const state = bridge.accessor(getState, null, .{});
+        pub const onchange = bridge.accessor(getOnChange, setOnChange, .{});
     };
 };
 
@@ -114,3 +110,8 @@ pub const JsApi = struct {
 
     pub const query = bridge.function(Permissions.query, .{ .dom_exception = true });
 };
+
+test "WebApi: platform objects used by feature detection" {
+    const testing = @import("../../../../testing/testing.zig");
+    try testing.htmlRunner("regression/platform_behaviour.html", .{});
+}

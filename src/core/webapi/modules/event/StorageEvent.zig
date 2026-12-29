@@ -54,6 +54,13 @@ pub const QueuedPayload = struct {
     }
 };
 
+pub fn init(typ: []const u8, opts_: ?Options, frame: *Frame) !*StorageEvent {
+    const arena = try frame.getArena(.tiny, "StorageEvent");
+    errdefer frame.releaseArena(arena);
+    const type_string = try String.init(arena, typ, .{});
+    return initWithTrusted(arena, type_string, opts_, false, frame._page);
+}
+
 pub fn initTrusted(typ: String, opts_: ?Options, frame: *Frame) !*StorageEvent {
     const arena = try frame.getArena(.tiny, "StorageEvent.trusted");
     errdefer frame.releaseArena(arena);
@@ -116,6 +123,7 @@ pub const JsApi = struct {
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };
+    pub const constructor = bridge.constructor(StorageEvent.init, .{});
     pub const key = bridge.accessor(StorageEvent.getKey, null, .{});
     pub const oldValue = bridge.accessor(StorageEvent.getOldValue, null, .{});
     pub const newValue = bridge.accessor(StorageEvent.getNewValue, null, .{});

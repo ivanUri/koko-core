@@ -45,8 +45,9 @@ _geolocation_store: ?*Geolocation = null,
 _permissions: Permissions = .{},
 _storage: StorageManager = .{},
 _ua_data: NavigatorUAData = .{},
-_media_devices: navigator_extras.MediaDevices = .{},
-_clipboard: navigator_extras.Clipboard = .{},
+_media_devices: ?*navigator_extras.MediaDevices = null,
+_connection: ?*NetworkInformation = null,
+_clipboard: ?*navigator_extras.Clipboard = null,
 _media_session: MediaSession = .{},
 _credentials: navigator_extras.CredentialsContainer = .{},
 // The device entry points are EventTargets, created on first access.
@@ -60,7 +61,7 @@ _keyboard: navigator_extras.Keyboard = .{},
 _locks: navigator_extras.LockManager = .{},
 _wake_lock: navigator_extras.WakeLock = .{},
 _contacts: navigator_extras.ContactsManager = .{},
-_service_worker: navigator_extras.ServiceWorkerContainer = .{},
+_service_worker: ?*navigator_extras.ServiceWorkerContainer = null,
 _scheduling: Scheduling = .{},
 _login: NavigatorLogin = .{},
 
@@ -178,8 +179,8 @@ pub fn getOnLine(_: *const Navigator, _: *Frame) bool {
     return true;
 }
 
-pub fn getConnection(_: *const Navigator) NetworkInformation {
-    return .{};
+pub fn getConnection(self: *Navigator, frame: *Frame) !*NetworkInformation {
+    return lazyDevice(NetworkInformation, &self._connection, frame);
 }
 
 pub fn getMediaCapabilities(_: *const Navigator) MediaCapabilities {
@@ -190,12 +191,12 @@ pub fn getMediaSession(self: *Navigator) *MediaSession {
     return &self._media_session;
 }
 
-pub fn getMediaDevices(self: *Navigator) *navigator_extras.MediaDevices {
-    return &self._media_devices;
+pub fn getMediaDevices(self: *Navigator, frame: *Frame) !*navigator_extras.MediaDevices {
+    return lazyDevice(navigator_extras.MediaDevices, &self._media_devices, frame);
 }
 
-pub fn getClipboard(self: *Navigator) *navigator_extras.Clipboard {
-    return &self._clipboard;
+pub fn getClipboard(self: *Navigator, frame: *Frame) !*navigator_extras.Clipboard {
+    return lazyDevice(navigator_extras.Clipboard, &self._clipboard, frame);
 }
 
 pub fn getCredentials(self: *Navigator) *navigator_extras.CredentialsContainer {
@@ -264,8 +265,8 @@ pub fn getContacts(self: *Navigator) *navigator_extras.ContactsManager {
     return &self._contacts;
 }
 
-pub fn getServiceWorker(self: *Navigator) *navigator_extras.ServiceWorkerContainer {
-    return &self._service_worker;
+pub fn getServiceWorker(self: *Navigator, frame: *Frame) !*navigator_extras.ServiceWorkerContainer {
+    return lazyDevice(navigator_extras.ServiceWorkerContainer, &self._service_worker, frame);
 }
 
 pub fn getScheduling(self: *Navigator) *Scheduling {

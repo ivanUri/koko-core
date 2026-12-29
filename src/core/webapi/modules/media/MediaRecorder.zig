@@ -2,8 +2,11 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 
+const EventTarget = @import("../event/EventTarget.zig");
+
 const MediaRecorder = @This();
 
+_proto: *EventTarget,
 _state: State = .inactive,
 _mime_type: []const u8 = "",
 
@@ -14,10 +17,11 @@ const State = enum(u8) {
 };
 
 pub fn init(exec: *js.Execution) !*MediaRecorder {
-    const arena = try exec.getArena(.tiny, "MediaRecorder");
-    const self = arena.create(MediaRecorder) catch unreachable;
-    self.* = .{};
-    return self;
+    return exec._factory.eventTarget(MediaRecorder{ ._proto = undefined });
+}
+
+pub fn asEventTarget(self: *MediaRecorder) *EventTarget {
+    return self._proto;
 }
 
 pub fn isTypeSupported(mime_type: []const u8) bool {

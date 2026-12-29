@@ -5,6 +5,7 @@
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
+const EventTarget = @import("../event/EventTarget.zig");
 const Execution = js.Execution;
 const builtin = @import("builtin");
 const log = @import("../../../../support/log.zig");
@@ -276,7 +277,20 @@ pub const MediaDeviceInfo = struct {
 };
 
 pub const MediaDevices = struct {
-    _pad: bool = false,
+    _proto: *EventTarget,
+    _on_device_change: ?js.Function.Global = null,
+
+    pub fn asEventTarget(self: *MediaDevices) *EventTarget {
+        return self._proto;
+    }
+
+    pub fn getOnDeviceChange(self: *const MediaDevices) ?js.Function.Global {
+        return self._on_device_change;
+    }
+
+    pub fn setOnDeviceChange(self: *MediaDevices, callback: ?js.Function.Global) void {
+        self._on_device_change = callback;
+    }
 
     pub fn enumerateDevices(self: *const MediaDevices, frame: *Frame) !js.Promise {
         _ = self;
@@ -326,8 +340,8 @@ pub const MediaDevices = struct {
             pub const name = "MediaDevices";
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
-            pub const empty_with_no_proto = true;
         };
+        pub const ondevicechange = bridge.accessor(MediaDevices.getOnDeviceChange, MediaDevices.setOnDeviceChange, .{});
         pub const enumerateDevices = bridge.function(MediaDevices.enumerateDevices, .{});
         pub const getUserMedia = bridge.function(MediaDevices.getUserMedia, .{ .dom_exception = true });
         pub const getDisplayMedia = bridge.function(MediaDevices.getDisplayMedia, .{ .dom_exception = true });
@@ -335,7 +349,11 @@ pub const MediaDevices = struct {
 };
 
 pub const Clipboard = struct {
-    _pad: bool = false,
+    _proto: *EventTarget,
+
+    pub fn asEventTarget(self: *Clipboard) *EventTarget {
+        return self._proto;
+    }
 
     pub fn readText(self: *const Clipboard, frame: *Frame) !js.Promise {
         _ = self;
@@ -355,7 +373,6 @@ pub const Clipboard = struct {
             pub const name = "Clipboard";
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
-            pub const empty_with_no_proto = true;
         };
         pub const readText = bridge.function(Clipboard.readText, .{});
         pub const writeText = bridge.function(Clipboard.writeText, .{});
@@ -451,16 +468,31 @@ pub const ContactsManager = struct {
 };
 
 pub const ServiceWorkerContainer = struct {
-    _pad: bool = false,
+    // Service workers are not executed yet, so no event is ever delivered, but
+    // the container is an ordinary EventTarget and listeners register normally.
+    _proto: *EventTarget,
+    _on_controller_change: ?js.Function.Global = null,
+    _on_message: ?js.Function.Global = null,
 
-    // Service workers are not executed yet, but the container still follows
-    // EventTarget's surface contract.  Sites commonly subscribe to
-    // `updatefound`/`message` during bootstrap; omitting these methods turns a
-    // harmless unsupported feature into a fatal TypeError that tears down the
-    // application UI.
-    pub fn addEventListener(_: *ServiceWorkerContainer, _: []const u8, _: js.Value) void {}
+    pub fn asEventTarget(self: *ServiceWorkerContainer) *EventTarget {
+        return self._proto;
+    }
 
-    pub fn removeEventListener(_: *ServiceWorkerContainer, _: []const u8, _: js.Value) void {}
+    pub fn getOnControllerChange(self: *const ServiceWorkerContainer) ?js.Function.Global {
+        return self._on_controller_change;
+    }
+
+    pub fn setOnControllerChange(self: *ServiceWorkerContainer, callback: ?js.Function.Global) void {
+        self._on_controller_change = callback;
+    }
+
+    pub fn getOnMessage(self: *const ServiceWorkerContainer) ?js.Function.Global {
+        return self._on_message;
+    }
+
+    pub fn setOnMessage(self: *ServiceWorkerContainer, callback: ?js.Function.Global) void {
+        self._on_message = callback;
+    }
 
     pub fn getReady(self: *const ServiceWorkerContainer, frame: *Frame) !js.Promise {
         _ = self;
@@ -493,15 +525,14 @@ pub const ServiceWorkerContainer = struct {
             pub const name = "ServiceWorkerContainer";
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
-            pub const empty_with_no_proto = true;
         };
+        pub const oncontrollerchange = bridge.accessor(ServiceWorkerContainer.getOnControllerChange, ServiceWorkerContainer.setOnControllerChange, .{});
+        pub const onmessage = bridge.accessor(ServiceWorkerContainer.getOnMessage, ServiceWorkerContainer.setOnMessage, .{});
         pub const controller = bridge.attribute(null, .{});
         pub const ready = bridge.accessor(ServiceWorkerContainer.getReady, null, .{});
         pub const getRegistration = bridge.function(ServiceWorkerContainer.getRegistration, .{});
         pub const getRegistrations = bridge.function(ServiceWorkerContainer.getRegistrations, .{});
         pub const register = bridge.function(ServiceWorkerContainer.register, .{});
-        pub const addEventListener = bridge.function(ServiceWorkerContainer.addEventListener, .{});
-        pub const removeEventListener = bridge.function(ServiceWorkerContainer.removeEventListener, .{});
     };
 };
 

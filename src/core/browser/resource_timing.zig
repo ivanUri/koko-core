@@ -61,7 +61,7 @@ fn record(frame: *Frame, url: [:0]const u8, initiator: []const u8, timing: *cons
 /// Times are relative to the receiving document's time origin. Strings are
 /// still borrowed from the request.
 fn describe(frame: *Frame, url: [:0]const u8, timing: *const Notification.TransferTiming, encoded: usize) Performance.ResourceInfo {
-    const performance = &frame.window._performance;
+    const performance = frame.window._performance;
     const start = performance.relativeTime(timing.start_us);
     return .{
         .start_time = start,

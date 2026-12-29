@@ -112,7 +112,7 @@ _navigator: Navigator = .init,
 _model_context: ModelContext = .init,
 _screen: *Screen,
 _visual_viewport: *VisualViewport,
-_performance: Performance,
+_performance: *Performance,
 _storage_bucket: storage.Bucket = .{},
 _on_load: ?js.Function.Global = null,
 _on_pageshow: ?js.Function.Global = null,
@@ -131,7 +131,7 @@ _timers: Timers = .{},
 _custom_elements: CustomElementRegistry = .{},
 _indexed_db: IDBFactory = .{},
 _caches: CacheStorage = .{},
-_speech_synthesis: SpeechSynthesis = .{},
+_speech_synthesis: ?*SpeechSynthesis = null,
 _trusted_types: TrustedTypePolicyFactory = .{},
 _cookie_store: *CookieStore,
 _task_scheduler: TaskScheduler = .{},
@@ -261,7 +261,7 @@ pub fn getCSS(self: *Window) *CSS {
 }
 
 pub fn getPerformance(self: *Window) *Performance {
-    return &self._performance;
+    return self._performance;
 }
 
 fn getOriginStorageBucket(self: *Window) *storage.Bucket {
@@ -329,8 +329,11 @@ pub fn getCaches(self: *Window) *CacheStorage {
     return &self._caches;
 }
 
-pub fn getSpeechSynthesis(self: *Window) *SpeechSynthesis {
-    return &self._speech_synthesis;
+pub fn getSpeechSynthesis(self: *Window, frame: *Frame) !*SpeechSynthesis {
+    if (self._speech_synthesis) |existing| return existing;
+    const created = try frame._factory.eventTarget(SpeechSynthesis{ ._proto = undefined });
+    self._speech_synthesis = created;
+    return created;
 }
 
 pub fn getTrustedTypes(self: *Window) *TrustedTypePolicyFactory {

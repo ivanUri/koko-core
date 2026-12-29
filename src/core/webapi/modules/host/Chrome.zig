@@ -119,7 +119,7 @@ pub fn csiPageT(
 }
 
 pub fn csi(self: *const Chrome, frame: *Frame) Csi {
-    const perf = &frame.window._performance;
+    const perf = frame.window._performance;
     const timing = perf._timing;
     const now_ms = datetime.milliTimestamp(.clock);
 

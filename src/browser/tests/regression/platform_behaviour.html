@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><body>
+<template id="t"><div>a<template><span>b</span></template></div></template>
+<script>
+const results = {};
+const check = (name, ok) => { results[name] = !!ok; };
+
+{
+  const clone = document.getElementById('t').cloneNode(true);
+  const div = clone.content.firstChild;
+  check('templateContent', div && div.tagName === 'DIV');
+  check('nestedTemplate', div && div.lastChild.content.firstChild.textContent === 'b');
+  check('shallowTemplate', document.getElementById('t').cloneNode(false).content.childNodes.length === 0);
+  check('importNode', document.importNode(document.getElementById('t'), true).content.childNodes.length === 1);
+}
+
+for (const [name, target] of [
+  ['connection', () => navigator.connection],
+  ['mediaDevices', () => navigator.mediaDevices],
+  ['serviceWorker', () => navigator.serviceWorker],
+]) {
+  const object = target();
+  let calls = 0;
+  const listener = () => calls++;
+  object.addEventListener('probe', listener);
+  object.dispatchEvent(new Event('probe'));
+  object.removeEventListener('probe', listener);
+  object.dispatchEvent(new Event('probe'));
+  check(name, object instanceof EventTarget && object === target() && calls === 1);
+}
+
+{
+  const map = new Map();
+  check('upsert', map.getOrInsert('a', 1) === 1 && map.getOrInsert('a', 2) === 1 &&
+    map.getOrInsertComputed('b', (key) => key + '!') === 'b!');
+}
+
+for (const [name, object] of [
+  ['performance', performance],
+  ['speechSynthesis', speechSynthesis],
+  ['clipboard', navigator.clipboard],
+  ['mediaRecorder', new MediaRecorder(null)],
+]) {
+  let calls = 0;
+  object.addEventListener('probe', () => calls++);
+  object.dispatchEvent(new Event('probe'));
+  check(name, object instanceof EventTarget && calls === 1);
+}
+
+{
+  class FancyDiv extends HTMLDivElement {}
+  customElements.define('fancy-div', FancyDiv, { extends: 'div' });
+  const element = new FancyDiv();
+  check('customizedBuiltIn', element instanceof FancyDiv && element.tagName === 'DIV');
+  let threw = false;
+  try { new HTMLDivElement(); } catch (error) { threw = error instanceof TypeError; }
+  check('directElementConstruct', threw);
+}
+
+{
+  const event = new StorageEvent('storage', { key: 'k', newValue: 'v' });
+  check('storageEvent', event.key === 'k' && event.newValue === 'v' && event.oldValue === null);
+  check('fullscreenAttributes', !document.webkitIsFullScreen && !document.webkitFullscreenElement);
+}
+
+{
+  const request = indexedDB.open('platform-behaviour', 1);
+  check('openRequestInheritance', request instanceof IDBOpenDBRequest && request instanceof IDBRequest);
+  request.onsuccess = (event) => {
+    check('openRequestTarget', event.target === request);
+    event.target.result.close();
+  };
+}
+
+{
+  const element = document.createElement('div');
+  element.part = 'a b';
+  element.part.add('c');
+  check('part', element.getAttribute('part') === 'a b c' && element.part.contains('b'));
+  const canvas = new OffscreenCanvas(1, 1);
+  check('offscreenCanvas', canvas instanceof EventTarget);
+  check('prefixedVisibility', document.webkitHidden === document.hidden &&
+    document.webkitVisibilityState === document.visibilityState);
+}
+
+let done = false;
+(async () => {
+  const status = await navigator.permissions.query({ name: 'geolocation' });
+  let calls = 0;
+  status.addEventListener('change', () => calls++);
+  status.dispatchEvent(new Event('change'));
+  check('permissionStatus', status instanceof EventTarget && calls === 1);
+
+  const bytes = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]);
+  const wasm = () => new Response(bytes, { headers: { 'content-type': 'application/wasm' } });
+  const source = await WebAssembly.instantiateStreaming(wasm());
+  check('instantiateStreaming', source.instance instanceof WebAssembly.Instance);
+  check('compileStreaming', await WebAssembly.compileStreaming(wasm()) instanceof WebAssembly.Module);
+  check('storageAccess', await document.hasStorageAccess() === true);
+  check('wasmMime', await WebAssembly.compileStreaming(new Response(bytes)).then(() => false, (e) => e instanceof TypeError));
+  done = true;
+})().catch((error) => { results.error = String(error); });
+
+window.testing = {
+  assertOk: () => done && results.openRequestTarget === true && Object.values(results).every((value) => value === true),
+  printTimeoutState: () => console.log('platform_behaviour', done, JSON.stringify(results)),
+};
+</script>
+</body>

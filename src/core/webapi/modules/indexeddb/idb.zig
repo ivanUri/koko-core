@@ -310,7 +310,13 @@ const Operation = union(enum) {
 };
 
 pub const IDBRequest = struct {
+    pub const Type = union(enum) {
+        generic,
+        open: *IDBOpenDBRequest,
+    };
+
     _proto: *EventTarget,
+    _type: Type = .generic,
     _exec: *const Execution,
     _transaction: ?*IDBTransaction = null,
     _source: ?Source = null,
@@ -442,7 +448,9 @@ const Notice = struct {
 };
 
 pub const IDBOpenDBRequest = struct {
-    _proto: *EventTarget,
+    // IDBOpenDBRequest : IDBRequest : EventTarget. The parent carries only the
+    // inheritance link; this interface shadows the request accessors.
+    _proto: *IDBRequest,
     _exec: *const Execution,
     _task_owner: RealmLifecycleKernel.TaskOwner,
     _origin: *storage.Origin,
@@ -510,7 +518,7 @@ pub const IDBOpenDBRequest = struct {
 
     fn create(exec: *const Execution, name: []const u8, version: ?u64, delete: bool) !*IDBOpenDBRequest {
         const origin = try originOf(exec);
-        const self = try exec._factory.eventTarget(IDBOpenDBRequest{
+        const self = try exec._factory.idbOpenDBRequest(exec, IDBOpenDBRequest{
             ._proto = undefined,
             ._exec = exec,
             ._task_owner = exec.captureTaskOwner(),
@@ -666,7 +674,7 @@ pub const IDBOpenDBRequest = struct {
             if (connection._closed) continue;
             self._blocked_fired = true;
             const event = try versionEvent(self._exec, "blocked", database.version, new_version);
-            fire(self._exec, self._proto, event, self._on_blocked, "IDBOpenDBRequest.blocked");
+            fire(self._exec, self._proto._proto, event, self._on_blocked, "IDBOpenDBRequest.blocked");
             return;
         }
     }
@@ -679,7 +687,7 @@ pub const IDBOpenDBRequest = struct {
 
     fn upgradeNeeded(self: *IDBOpenDBRequest, new_version: u64) !void {
         const event = try versionEvent(self._exec, "upgradeneeded", self._old_version, new_version);
-        fire(self._exec, self._proto, event, self._on_upgrade_needed, "IDBOpenDBRequest.upgradeneeded");
+        fire(self._exec, self._proto._proto, event, self._on_upgrade_needed, "IDBOpenDBRequest.upgradeneeded");
     }
 
     fn upgradeCommitted(self: *IDBOpenDBRequest) void {
@@ -720,13 +728,13 @@ pub const IDBOpenDBRequest = struct {
         }
         self.finish();
         const event = try trustedEvent(self._exec, "success", false, false);
-        fire(self._exec, self._proto, event, self._on_success, "IDBOpenDBRequest.success");
+        fire(self._exec, self._proto._proto, event, self._on_success, "IDBOpenDBRequest.success");
     }
 
     fn deleted(self: *IDBOpenDBRequest, old_version: u64) !void {
         self.finish();
         const event = try versionEvent(self._exec, "success", old_version, null);
-        fire(self._exec, self._proto, event, self._on_success, "IDBOpenDBRequest.success");
+        fire(self._exec, self._proto._proto, event, self._on_success, "IDBOpenDBRequest.success");
     }
 
     fn reportError(self: *IDBOpenDBRequest, err: anyerror) !void {
@@ -735,7 +743,7 @@ pub const IDBOpenDBRequest = struct {
         self._result = null;
         self.finish();
         const event = try trustedEvent(self._exec, "error", true, true);
-        fire(self._exec, self._proto, event, self._on_error, "IDBOpenDBRequest.error");
+        fire(self._exec, self._proto._proto, event, self._on_error, "IDBOpenDBRequest.error");
     }
 
     pub const JsApi = struct {

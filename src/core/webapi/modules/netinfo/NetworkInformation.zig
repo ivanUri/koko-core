@@ -2,7 +2,12 @@ const std = @import("std");
 const js = @import("../../../js/js.zig");
 const HttpProfile = @import("../../../../runtime/profile/HttpProfile.zig");
 
+const EventTarget = @import("../event/EventTarget.zig");
+
 const NetworkInformation = @This();
+
+_proto: *EventTarget,
+_on_change: ?js.Function.Global = null,
 
 // NetworkInformation for navigator.connection
 // https://wicg.github.io/netinfo/
@@ -39,8 +44,17 @@ pub fn getDownlinkMax(_: *const NetworkInformation) f64 {
     return std.math.inf(f64);
 }
 
-pub fn addEventListener(_: *NetworkInformation, _: []const u8, _: js.Value) void {}
-pub fn removeEventListener(_: *NetworkInformation, _: []const u8, _: js.Value) void {}
+pub fn asEventTarget(self: *NetworkInformation) *EventTarget {
+    return self._proto;
+}
+
+pub fn getOnChange(self: *const NetworkInformation) ?js.Function.Global {
+    return self._on_change;
+}
+
+pub fn setOnChange(self: *NetworkInformation, callback: ?js.Function.Global) void {
+    self._on_change = callback;
+}
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(NetworkInformation);
@@ -49,7 +63,6 @@ pub const JsApi = struct {
         pub const name = "NetworkInformation";
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
-        pub const empty_with_no_proto = true;
     };
 
     pub const effectiveType = bridge.accessor(NetworkInformation.getEffectiveType, null, .{});
@@ -59,6 +72,5 @@ pub const JsApi = struct {
     pub const saveData = bridge.accessor(NetworkInformation.getSaveData, null, .{});
     // Spec/Chrome attribute is `type`, not `connectionType`.
     pub const @"type" = bridge.accessor(NetworkInformation.getType, null, .{});
-    pub const addEventListener = bridge.function(NetworkInformation.addEventListener, .{});
-    pub const removeEventListener = bridge.function(NetworkInformation.removeEventListener, .{});
+    pub const onchange = bridge.accessor(NetworkInformation.getOnChange, NetworkInformation.setOnChange, .{});
 };

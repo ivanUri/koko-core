@@ -110,7 +110,7 @@ _crypto: Crypto = .init,
 _navigator: WorkerNavigator = .init,
 _indexed_db: IDBFactory = .{},
 _location: *WorkerLocation,
-_performance: Performance,
+_performance: *Performance,
 _on_error: ?JS.Function.Global = null,
 _on_rejection_handled: ?JS.Function.Global = null,
 _on_unhandled_rejection: ?JS.Function.Global = null,
@@ -153,7 +153,7 @@ pub fn init(worker: *Worker, url: [:0]const u8, shared: bool) !*WorkerGlobalScop
         ._worker = worker,
         ._frame_id = worker._frame_id,
         ._loader_id = worker._loader_id,
-        ._performance = Performance.init(),
+        ._performance = try factory.eventTargetWithAllocator(arena, Performance.init()),
         ._event_manager = .init(arena),
         ._script_manager = undefined,
         ._location = try WorkerLocation.init(url, &parent.js.execution, factory),
@@ -351,7 +351,7 @@ pub fn getCrypto(self: *WorkerGlobalScope) *Crypto {
 }
 
 pub fn getPerformance(self: *WorkerGlobalScope) *Performance {
-    return &self._performance;
+    return self._performance;
 }
 
 pub fn getNavigator(self: *WorkerGlobalScope) *WorkerNavigator {

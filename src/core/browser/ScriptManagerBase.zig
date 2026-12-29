@@ -1769,6 +1769,8 @@ pub const Script = struct {
             });
         }
 
+        frame.js.env.installDeferredShims(frame.js);
+
         var ls: js.Local.Scope = undefined;
         frame.js.localScope(&ls);
         defer ls.deinit();

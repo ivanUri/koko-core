@@ -22,11 +22,10 @@ const WebGLRenderingContext = @import("WebGLRenderingContext.zig");
 const WebGL2RenderingContext = @import("WebGL2RenderingContext.zig").WebGL2RenderingContext;
 
 const Execution = js.Execution;
+const EventTarget = @import("../event/EventTarget.zig");
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
 const OffscreenCanvas = @This();
-
-pub const _prototype_root = true;
 
 /// Since there's no base class rendering contexts inherit from,
 /// we're using tagged union.
@@ -36,15 +35,21 @@ const DrawingContext = union(enum) {
     webgl2: *WebGL2RenderingContext,
 };
 
+_proto: *EventTarget,
 _width: u32,
 _height: u32,
 _cached: ?DrawingContext = null,
 
 pub fn constructor(width: u32, height: u32, exec: *Execution) !*OffscreenCanvas {
-    return exec._factory.create(OffscreenCanvas{
+    return exec._factory.eventTarget(OffscreenCanvas{
+        ._proto = undefined,
         ._width = width,
         ._height = height,
     });
+}
+
+pub fn asEventTarget(self: *OffscreenCanvas) *EventTarget {
+    return self._proto;
 }
 
 pub fn getWidth(self: *const OffscreenCanvas) u32 {

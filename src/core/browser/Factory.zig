@@ -86,6 +86,22 @@ pub fn sensor(self: *Factory, child: anytype) !*@TypeOf(child) {
     return chain.get(2);
 }
 
+/// EventTarget -> IDBRequest -> IDBOpenDBRequest.
+pub fn idbOpenDBRequest(self: *Factory, exec: anytype, child: anytype) !*@TypeOf(child) {
+    const allocator = self._slab.allocator();
+    const IDBRequest = @import("../webapi/modules/indexeddb/idb.zig").IDBRequest;
+    const chain = try PrototypeChain(
+        &.{ EventTarget, IDBRequest, @TypeOf(child) },
+    ).allocate(allocator);
+
+    const event_ptr = chain.get(0);
+    const request_ptr = chain.get(1);
+    event_ptr.* = .{ ._type = unionInit(EventTarget.Type, request_ptr) };
+    request_ptr.* = .{ ._proto = event_ptr, ._exec = exec, ._type = .{ .open = chain.get(2) } };
+    chain.setLeaf(2, child);
+    return chain.get(2);
+}
+
 pub fn standaloneEventTarget(self: *Factory, child: anytype) !*EventTarget {
     const allocator = self._slab.allocator();
     const et = try allocator.create(EventTarget);

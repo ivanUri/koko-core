@@ -39,6 +39,19 @@ pub fn getOuterHTML(self: *Template, writer: *std.Io.Writer, frame: *Frame) !voi
     try writer.writeByte('>');
 }
 
+/// HTML cloning steps for templates: a deep clone also copies the children of
+/// the template contents, which are not child nodes of the element itself.
+pub fn cloneContent(self: *Template, clone: *Template, frame: *Frame) !void {
+    const source = self._content.asNode();
+    const target = clone._content.asNode();
+    var children = source.childrenIterator();
+    while (children.next()) |child| {
+        if (try child.cloneNodeForAppending(true, frame)) |cloned_child| {
+            try frame.appendNode(target, cloned_child, .{ .child_already_connected = false });
+        }
+    }
+}
+
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Template);
 

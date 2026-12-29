@@ -28,6 +28,7 @@ const IS_DEBUG = @import("builtin").optimize == .debug;
 const Snapshot = @This();
 
 const InterceptorAbi = @import("InterceptorAbi.zig");
+const HtmlElement = @import("../webapi/modules/element/Html.zig");
 
 const embedded_snapshot_blob = if (@import("build_config").snapshot_path) |path| @embedFile(path) else "";
 
@@ -588,10 +589,28 @@ fn countInternalFields(comptime JsApi: type) u8 {
     };
 }
 
+fn isHtmlElementInterface(comptime JsApi: type) bool {
+    comptime {
+        var T = JsApi.bridge.type;
+        while (@hasField(T, "_proto")) {
+            T = @typeInfo(std.meta.fieldInfo(T, ._proto).type).pointer.child;
+            if (T == HtmlElement) return true;
+        }
+        return false;
+    }
+}
+
 // Shared illegal constructor callback for types without explicit constructors
 pub fn illegalConstructorCallback(raw_info: ?*const v8.FunctionCallbackInfo) callconv(.c) void {
     const isolate = v8.v8__FunctionCallbackInfo__GetIsolate(raw_info);
-    log.warn(.js, "Illegal constructor call", .{});
+    var name_buf: [64]u8 = undefined;
+    var name_len: usize = 0;
+    if (v8.v8__FunctionCallbackInfo__Data(raw_info)) |data| {
+        if (v8.v8__Value__IsString(data)) {
+            name_len = @intCast(v8.v8__String__WriteUtf8(@ptrCast(data), isolate, &name_buf, name_buf.len, v8.NO_NULL_TERMINATION | v8.REPLACE_INVALID_UTF8));
+        }
+    }
+    log.warn(.js, "Illegal constructor call", .{ .interface = name_buf[0..name_len] });
 
     const message = v8.v8__String__NewFromUtf8(isolate, "Illegal Constructor", v8.kNormal, 19);
     const js_exception = v8.v8__Exception__TypeError(message);
@@ -637,9 +656,19 @@ fn protoIndexLookup(comptime JsApi: type) ?u16 {
 
 // Generate a constructor template for a JsApi type (public for reuse)
 pub fn generateConstructor(comptime JsApi: type, isolate: *v8.Isolate) *const v8.FunctionTemplate {
+    const name_str = if (@hasDecl(JsApi.Meta, "name")) JsApi.Meta.name else @typeName(JsApi);
+    const class_name = v8.v8__String__NewFromUtf8(isolate, name_str.ptr, v8.kNormal, @intCast(name_str.len));
+
+    // Every HTML element interface is [HTMLConstructor]: a customized built-in
+    // reaches it through super(), so they share HTMLElement's constructor, which
+    // still rejects a direct call that names no registered definition.
+    const constructible = @hasDecl(JsApi, "constructor") or comptime isHtmlElementInterface(JsApi);
     const callback = blk: {
         if (@hasDecl(JsApi, "constructor")) {
             break :blk JsApi.constructor.func;
+        }
+        if (comptime isHtmlElementInterface(JsApi)) {
+            break :blk HtmlElement.JsApi.constructor.func;
         }
         break :blk illegalConstructorCallback;
     };
@@ -648,6 +677,7 @@ pub fn generateConstructor(comptime JsApi: type, isolate: *v8.Isolate) *const v8
     const template = v8.v8__FunctionTemplate__New__Config(isolate, &.{
         .length = arity,
         .callback = callback,
+        .data = if (constructible) null else @ptrCast(class_name),
         .behavior = v8.kConstructorBehavior_Allow,
     }).?;
     {
@@ -657,8 +687,6 @@ pub fn generateConstructor(comptime JsApi: type, isolate: *v8.Isolate) *const v8
             v8.v8__ObjectTemplate__SetInternalFieldCount(instance_template, internal_field_count);
         }
     }
-    const name_str = if (@hasDecl(JsApi.Meta, "name")) JsApi.Meta.name else @typeName(JsApi);
-    const class_name = v8.v8__String__NewFromUtf8(isolate, name_str.ptr, v8.kNormal, @intCast(name_str.len));
     v8.v8__FunctionTemplate__SetClassName(template, class_name);
     // Web IDL: interface object's `prototype` property is non-writable/non-configurable.
     v8.v8__FunctionTemplate__ReadOnlyPrototype(template);

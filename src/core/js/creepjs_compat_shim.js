@@ -11,16 +11,17 @@
             } catch (e) {}
             return f;
         }
+        function resolving(value) {
+            return function () {
+                return Promise.resolve(Array.isArray(value) ? value.slice() : value);
+            };
+        }
+        function returningNull() {
+            return function () {
+                return null;
+            };
+        }
 
-        var d = Object.getOwnPropertyDescriptor(JSON, "rawJSON");
-        if (!d || typeof d.value !== "function")
-            def(JSON, "rawJSON", { value: fn("rawJSON"), writable: true, configurable: true });
-        d = Object.getOwnPropertyDescriptor(JSON, "isRawJSON");
-        if (!d || typeof d.value !== "function")
-            def(JSON, "isRawJSON", { value: fn("isRawJSON"), writable: true, configurable: true });
-
-        if (!("waitAsync" in Atomics))
-            def(Atomics, "waitAsync", { value: fn("waitAsync"), writable: true, configurable: true, enumerable: true });
         if (!("hasOwn" in Object))
             def(Object, "hasOwn", {
                 value: function hasOwn(o, k) {
@@ -53,8 +54,6 @@
         def(Element.prototype, "getAnimations", { value: fn("getAnimations"), writable: true, configurable: true, enumerable: true });
         def(Element.prototype, "replaceChildren", { value: fn("replaceChildren"), writable: true, configurable: true, enumerable: true });
         def(Element.prototype, "role", { value: null, writable: true, configurable: true, enumerable: true });
-        if (!("part" in Element.prototype))
-            def(Element.prototype, "part", { value: null, writable: true, configurable: true, enumerable: true });
 
         var aria = [
             "ariaAtomic", "ariaAutoComplete", "ariaBrailleLabel", "ariaBrailleRoleDescription", "ariaBusy",
@@ -68,26 +67,8 @@
         for (i = 0; i < aria.length; i++)
             def(Element.prototype, aria[i], { value: null, writable: true, configurable: true, enumerable: true });
 
-        if (typeof Intl !== "undefined") {
-            if (!("DisplayNames" in Intl))
-                def(Intl, "DisplayNames", { value: fn("DisplayNames"), writable: true, configurable: true, enumerable: false });
-            if (!("Segmenter" in Intl))
-                def(Intl, "Segmenter", { value: fn("Segmenter"), writable: true, configurable: true, enumerable: false });
-            if (!("supportedValuesOf" in Intl))
-                def(Intl, "supportedValuesOf", { value: fn("supportedValuesOf"), writable: true, configurable: true, enumerable: false });
-        }
-
         // --- features: jsFeaturesKeys parity ---
-        def(Math, "sumPrecise", { value: fn("sumPrecise"), writable: true, configurable: true, enumerable: true });
-        def(Date.prototype, "toTemporalInstant", { value: fn("toTemporalInstant"), writable: true, configurable: true, enumerable: true });
-        def(Map.prototype, "getOrInsert", { value: fn("getOrInsert"), writable: true, configurable: true, enumerable: true });
-        def(Map.prototype, "getOrInsertComputed", { value: fn("getOrInsertComputed"), writable: true, configurable: true, enumerable: true });
-        def(WeakMap.prototype, "getOrInsert", { value: fn("getOrInsert"), writable: true, configurable: true, enumerable: true });
-        def(WeakMap.prototype, "getOrInsertComputed", { value: fn("getOrInsertComputed"), writable: true, configurable: true, enumerable: true });
-        def(WebAssembly, "compileStreaming", { value: fn("compileStreaming"), writable: true, configurable: true, enumerable: true });
-        def(WebAssembly, "instantiateStreaming", { value: fn("instantiateStreaming"), writable: true, configurable: true, enumerable: true });
         def(Document, "parseHTMLUnsafe", { value: fn("parseHTMLUnsafe"), writable: true, configurable: true, enumerable: true });
-        def(Document, "parseHTML", { value: fn("parseHTML"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "xmlEncoding", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "xmlVersion", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "xmlStandalone", { get: function () { return null; }, configurable: true, enumerable: true });
@@ -96,8 +77,8 @@
         def(Document.prototype, "body", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "head", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "images", { get: function () { return null; }, configurable: true, enumerable: true });
-        def(Document.prototype, "embeds", { get: function () { return null; }, configurable: true, enumerable: true });
-        def(Document.prototype, "plugins", { get: function () { return null; }, configurable: true, enumerable: true });
+        def(Document.prototype, "embeds", { get: function () { return this.getElementsByTagName("embed"); }, configurable: true, enumerable: true });
+        def(Document.prototype, "plugins", { get: function () { return this.getElementsByTagName("embed"); }, configurable: true, enumerable: true });
         def(Document.prototype, "links", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "forms", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "scripts", { get: function () { return null; }, configurable: true, enumerable: true });
@@ -107,8 +88,8 @@
         // real accessor was only on HTMLDocument.prototype.
         def(Document.prototype, "designMode", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "onreadystatechange", { value: null, writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "anchors", { get: function () { return null; }, configurable: true, enumerable: true });
-        def(Document.prototype, "applets", { get: function () { return null; }, configurable: true, enumerable: true });
+        def(Document.prototype, "anchors", { get: function () { return this.querySelectorAll("a[name]"); }, configurable: true, enumerable: true });
+        def(Document.prototype, "applets", { get: function () { return this.getElementsByTagName("applet"); }, configurable: true, enumerable: true });
         def(Document.prototype, "fgColor", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "linkColor", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "vlinkColor", { get: function () { return null; }, configurable: true, enumerable: true });
@@ -119,8 +100,8 @@
         def(Document.prototype, "onpointerlockerror", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "wasDiscarded", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "featurePolicy", { get: function () { return null; }, configurable: true, enumerable: true });
-        def(Document.prototype, "webkitVisibilityState", { get: function () { return null; }, configurable: true, enumerable: true });
-        def(Document.prototype, "webkitHidden", { get: function () { return null; }, configurable: true, enumerable: true });
+        def(Document.prototype, "webkitVisibilityState", { get: function () { return this.visibilityState; }, configurable: true, enumerable: true });
+        def(Document.prototype, "webkitHidden", { get: function () { return this.hidden; }, configurable: true, enumerable: true });
         def(Document.prototype, "onbeforecopy", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "onbeforecut", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "onbeforepaste", { value: null, writable: true, configurable: true, enumerable: true });
@@ -132,10 +113,10 @@
         def(Document.prototype, "fullscreen", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "onfullscreenchange", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "onfullscreenerror", { value: null, writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "webkitIsFullScreen", { value: fn("webkitIsFullScreen"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "webkitCurrentFullScreenElement", { value: fn("webkitCurrentFullScreenElement"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "webkitFullscreenEnabled", { value: fn("webkitFullscreenEnabled"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "webkitFullscreenElement", { value: fn("webkitFullscreenElement"), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "webkitIsFullScreen", { get: function () { return false; }, configurable: true, enumerable: true });
+        def(Document.prototype, "webkitCurrentFullScreenElement", { get: function () { return null; }, configurable: true, enumerable: true });
+        def(Document.prototype, "webkitFullscreenEnabled", { get: function () { return false; }, configurable: true, enumerable: true });
+        def(Document.prototype, "webkitFullscreenElement", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "onwebkitfullscreenchange", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "onwebkitfullscreenerror", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "rootElement", { get: function () { return null; }, configurable: true, enumerable: true });
@@ -223,8 +204,8 @@
         def(Document.prototype, "fullscreenElement", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "pictureInPictureElement", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "captureEvents", { value: fn("captureEvents"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "caretPositionFromPoint", { value: fn("caretPositionFromPoint"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "caretRangeFromPoint", { value: fn("caretRangeFromPoint"), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "caretPositionFromPoint", { value: returningNull(), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "caretRangeFromPoint", { value: returningNull(), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "clear", { value: fn("clear"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "createExpression", { value: fn("createExpression"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "createNSResolver", { value: fn("createNSResolver"), writable: true, configurable: true, enumerable: true });
@@ -233,8 +214,8 @@
         def(Document.prototype, "exitFullscreen", { value: fn("exitFullscreen"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "exitPictureInPicture", { value: fn("exitPictureInPicture"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "exitPointerLock", { value: fn("exitPointerLock"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "hasStorageAccess", { value: fn("hasStorageAccess"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "hasUnpartitionedCookieAccess", { value: fn("hasUnpartitionedCookieAccess"), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "hasStorageAccess", { value: resolving(true), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "hasUnpartitionedCookieAccess", { value: resolving(true), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "moveBefore", { value: fn("moveBefore"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "queryCommandEnabled", { value: fn("queryCommandEnabled"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "queryCommandIndeterm", { value: fn("queryCommandIndeterm"), writable: true, configurable: true, enumerable: true });
@@ -242,13 +223,13 @@
         def(Document.prototype, "queryCommandSupported", { value: fn("queryCommandSupported"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "queryCommandValue", { value: fn("queryCommandValue"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "releaseEvents", { value: fn("releaseEvents"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "requestStorageAccess", { value: fn("requestStorageAccess"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "requestStorageAccessFor", { value: fn("requestStorageAccessFor"), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "requestStorageAccess", { value: resolving(undefined), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "requestStorageAccessFor", { value: resolving(undefined), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "webkitCancelFullScreen", { value: fn("webkitCancelFullScreen"), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "webkitExitFullscreen", { value: fn("webkitExitFullscreen"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "browsingTopics", { value: fn("browsingTopics"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "hasPrivateToken", { value: fn("hasPrivateToken"), writable: true, configurable: true, enumerable: true });
-        def(Document.prototype, "hasRedemptionRecord", { value: fn("hasRedemptionRecord"), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "browsingTopics", { value: resolving([]), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "hasPrivateToken", { value: resolving(false), writable: true, configurable: true, enumerable: true });
+        def(Document.prototype, "hasRedemptionRecord", { value: resolving(false), writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "activeViewTransition", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Document.prototype, "onscrollsnapchange", { value: null, writable: true, configurable: true, enumerable: true });
         def(Document.prototype, "onscrollsnapchanging", { value: null, writable: true, configurable: true, enumerable: true });
@@ -281,7 +262,7 @@
         def(Element.prototype, "webkitMatchesSelector", { value: fn("webkitMatchesSelector"), writable: true, configurable: true, enumerable: true });
         def(Element.prototype, "webkitRequestFullScreen", { value: fn("webkitRequestFullScreen"), writable: true, configurable: true, enumerable: true });
         def(Element.prototype, "webkitRequestFullscreen", { value: fn("webkitRequestFullscreen"), writable: true, configurable: true, enumerable: true });
-        def(Element.prototype, "currentCSSZoom", { get: function () { return null; }, configurable: true, enumerable: true });
+        def(Element.prototype, "currentCSSZoom", { get: function () { return 1; }, configurable: true, enumerable: true });
         def(Element.prototype, "customElementRegistry", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Element.prototype, "activeViewTransition", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Element.prototype, "ariaControlsElements", { get: function () { return null; }, configurable: true, enumerable: true });
@@ -291,7 +272,6 @@
         def(Element.prototype, "ariaLabelledByElements", { get: function () { return null; }, configurable: true, enumerable: true });
         def(Element.prototype, "ariaNotify", { value: fn("ariaNotify"), writable: true, configurable: true, enumerable: true });
         def(Element.prototype, "pseudo", { get: function () { return null; }, configurable: true, enumerable: true });
-        def(Element.prototype, "setHTML", { value: fn("setHTML"), writable: true, configurable: true, enumerable: true });
         def(Element.prototype, "startViewTransition", { value: fn("startViewTransition"), writable: true, configurable: true, enumerable: true });
         (function () {
             var move = ["innerText","dir","dataset","style","offsetTop","offsetLeft","offsetWidth","offsetHeight","focus","blur"];

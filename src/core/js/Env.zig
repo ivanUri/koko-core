@@ -516,8 +516,10 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         installDomTokenListArrayPrototypeShim(context);
         installUrlHistoricalShim(context);
         installUrlPattern(context);
+        installBuiltinAdditions(context);
     } else {
         installTrustedTypesEvalShim(context);
+        context._deferred_shims = true;
     }
     if (comptime is_frame) {
         if (!nested_v8) {
@@ -547,6 +549,16 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
     }
 
     return context;
+}
+
+/// A frame or worker created in the middle of a running script cannot evaluate
+/// these at creation. Install them before its own first script instead, once V8 is idle.
+pub fn installDeferredShims(self: *Env, context: *Context) void {
+    if (!context._deferred_shims or self.anyContextOnV8Stack()) return;
+    context._deferred_shims = false;
+    installUrlHistoricalShim(context);
+    installUrlPattern(context);
+    installBuiltinAdditions(context);
 }
 
 pub fn cleanupFrameInternalGlobals(context: *Context) void {
@@ -585,6 +597,19 @@ fn installUrlPattern(context: *Context) void {
     const src = @embedFile("url_pattern.js");
     ls.local.eval(src, "url-pattern") catch |err| {
         log.warn(.js, "url pattern", .{ .err = err });
+    };
+}
+
+/// Built-ins the embedded V8 does not provide without host support. Installed
+/// before the placeholder shim so that real members are never shadowed.
+fn installBuiltinAdditions(context: *Context) void {
+    var ls: js.Local.Scope = undefined;
+    context.localScope(&ls);
+    defer ls.deinit();
+
+    const src = @embedFile("builtin_additions.js");
+    ls.local.eval(src, "builtin-additions") catch |err| {
+        log.warn(.js, "builtin additions", .{ .err = err });
     };
 }
 

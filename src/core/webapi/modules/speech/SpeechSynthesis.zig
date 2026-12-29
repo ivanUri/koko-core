@@ -7,6 +7,8 @@ const std = @import("std");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
+const EventTarget = @import("../event/EventTarget.zig");
+const Event = @import("../event/Event.zig");
 
 pub fn registerTypes() []const type {
     return &.{
@@ -198,11 +200,15 @@ const macos_chrome_voices = [_]VoiceSpec{
 };
 
 pub const SpeechSynthesis = struct {
-    _pad: bool = false,
+    _proto: *EventTarget,
     _pending: bool = false,
     _speaking: bool = false,
     _paused: bool = false,
-    _on_voices_changed: ?js.Function.Temp = null,
+    _on_voices_changed: ?js.Function.Global = null,
+
+    pub fn asEventTarget(self: *SpeechSynthesis) *EventTarget {
+        return self._proto;
+    }
 
     pub fn getPending(self: *const SpeechSynthesis) bool {
         return self._pending;
@@ -216,11 +222,11 @@ pub const SpeechSynthesis = struct {
         return self._paused;
     }
 
-    pub fn getOnVoicesChanged(self: *const SpeechSynthesis) ?js.Function.Temp {
+    pub fn getOnVoicesChanged(self: *const SpeechSynthesis) ?js.Function.Global {
         return self._on_voices_changed;
     }
 
-    pub fn setOnVoicesChanged(self: *SpeechSynthesis, cb: ?js.Function.Temp) void {
+    pub fn setOnVoicesChanged(self: *SpeechSynthesis, cb: ?js.Function.Global) void {
         self._on_voices_changed = cb;
     }
 
@@ -351,11 +357,8 @@ pub const SpeechSynthesis = struct {
     }
 
     fn fireVoicesChanged(self: *const SpeechSynthesis, frame: *Frame) !void {
-        const handler = self._on_voices_changed orelse return;
-        var ls: js.Local.Scope = undefined;
-        frame.js.localScope(&ls);
-        defer ls.deinit();
-        ls.toLocal(handler).call(void, .{}) catch {};
+        const event = try Event.initTrustedSlice("voiceschanged", null, frame._page);
+        try frame._event_manager.dispatchDirect(self._proto, event, self._on_voices_changed, .{ .context = "SpeechSynthesis.voiceschanged" });
     }
 
     pub fn speak(self: *SpeechSynthesis, _: *SpeechSynthesisUtterance) void {

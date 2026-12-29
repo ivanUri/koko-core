@@ -92,6 +92,10 @@ heap_profiler: ?*v8.HeapProfiler = null,
 /// root swap tears down CDP mappings before the V8 context is freed).
 _inspector_destroyed_notified: bool = false,
 
+/// The context was created while V8 was already on the stack, so the built-ins
+/// implemented in JavaScript are not installed yet. See Env.installDeferredShims.
+_deferred_shims: bool = false,
+
 // references Env.templates
 templates: []*const v8.FunctionTemplate,
 

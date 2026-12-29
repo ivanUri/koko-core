@@ -12,7 +12,9 @@ pub fn registerTypes() []const type {
 }
 
 const Performance = @This();
+const EventTarget = @import("../event/EventTarget.zig");
 
+_proto: *EventTarget = undefined,
 /// Monotonic microsecond anchor for performance.now() (reset on each navigation).
 _monotonic_origin_us: u64,
 _entries: std.ArrayList(*Entry) = .empty,
@@ -42,6 +44,10 @@ pub fn init() Performance {
         ._timing = .{},
         ._navigation = .{},
     };
+}
+
+pub fn asEventTarget(self: *Performance) *EventTarget {
+    return self._proto;
 }
 
 pub fn getTiming(self: *Performance) *PerformanceTiming {
@@ -910,7 +916,7 @@ pub const NavigationTimingEntry = struct {
     _timing: *const PerformanceTiming,
 
     pub fn init(url: []const u8, transfer_size: f64, frame: *Frame) !*NavigationTimingEntry {
-        const perf = &frame.window._performance;
+        const perf = frame.window._performance;
         const n = try frame._factory.create(NavigationTimingEntry{
             ._proto = undefined,
             ._timing = &perf._timing,
