@@ -57,6 +57,34 @@ for (const [name, object] of [
 }
 
 {
+  let threw = false;
+  try { new HTMLElement(); } catch (error) { threw = error instanceof TypeError; }
+  check('baseElementConstruct', threw);
+}
+
+// DOMString parameters apply ToString to whatever they receive.
+{
+  const element = document.createElement('div');
+  element.dataset.count = 5;
+  element.dataset.empty = null;
+  element.dataset.flag = true;
+  element.dataset.custom = { toString: () => 'converted' };
+  check('datasetCoercion', element.dataset.count === '5' && element.dataset.empty === 'null' &&
+    element.dataset.flag === 'true' && element.dataset.custom === 'converted');
+  check('base64Coercion', btoa(123) === btoa('123') && btoa(null) === btoa('null') &&
+    atob(null) === atob('null'));
+
+  const thrown = new Error('from toString');
+  let caught;
+  try { element.dataset.bad = { toString() { throw thrown; } }; } catch (error) { caught = error; }
+  check('coercionRethrows', caught === thrown && !element.hasAttribute('data-bad'));
+
+  let symbolThrew = false;
+  try { element.dataset.symbol = Symbol('x'); } catch (error) { symbolThrew = error instanceof TypeError; }
+  check('coercionRejectsSymbol', symbolThrew && !element.hasAttribute('data-symbol'));
+}
+
+{
   const event = new StorageEvent('storage', { key: 'k', newValue: 'v' });
   check('storageEvent', event.key === 'k' && event.newValue === 'v' && event.oldValue === null);
   check('fullscreenAttributes', !document.webkitIsFullScreen && !document.webkitFullscreenElement);

@@ -939,6 +939,24 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
             const arr = (try jsValueToTypedArray(ValueType, js_val)) orelse return null;
             return .{ .values = arr };
         },
+        // A DOMString parameter converts any value with ToString, so `null`
+        // becomes "null" and a throwing toString() propagates. ToString
+        // rejects symbols.
+        js.String.OneByte, string.String, string.Global => {
+            if (js_val.isSymbol()) {
+                return null;
+            }
+            const js_str = try js_val.toString();
+            if (T == string.String) {
+                return try js_str.toSSO(false);
+            }
+            if (T == string.Global) {
+                return try js_str.toSSO(true);
+            }
+            // A binary string: every UTF-16 code unit must fit in a byte.
+            if (!js_str.containsOnlyOneByte()) return error.InvalidCharacterError;
+            return .{ .bytes = try js_str.toOneByteSlice(self.call_arena) };
+        },
         js.Value => js_val,
         js.Value.Global => return try js_val.persist(),
         js.Value.Temp => return try js_val.temp(),
@@ -978,26 +996,9 @@ fn jsValueToStruct(self: *const Local, comptime T: type, js_val: js.Value) !?T {
             };
         },
         js.String => return js_val.isString(),
-        js.String.OneByte => {
-            // Receives a "binary string": each JS code unit must fit in a byte
-            // (0..255). Throws InvalidCharacterError if any code unit is out
-            // of range, matching the WHATWG btoa spec — which is the main
-            // intended caller, but applicable to any binary-string input.
-            const js_str = js_val.isString() orelse return null;
-            if (!js_str.containsOnlyOneByte()) return error.InvalidCharacterError;
-            return .{ .bytes = try js_str.toOneByteSlice(self.call_arena) };
-        },
         js.Wtf8String => return .{ .value = try js.WebIDLString.domString(js_val) },
         js.USVString => return .{ .value = try js.WebIDLString.usvString(js_val) },
         js.ByteString => return .{ .bytes = try js.WebIDLString.byteString(js_val) },
-        string.String => {
-            const js_str = js_val.isString() orelse return null;
-            return try js_str.toSSO(false);
-        },
-        string.Global => {
-            const js_str = js_val.isString() orelse return null;
-            return try js_str.toSSO(true);
-        },
         else => {
             if (!js_val.isObject()) {
                 return null;

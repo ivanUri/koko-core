@@ -577,7 +577,7 @@ fn throwViaJsConstructHelper(local: *const Local, err: anyerror) bool {
     const helper = if (local.ctx.construct_throw_helper) |*stored| stored.local(local) else return false;
 
     const type_name: []const u8 = switch (err) {
-        error.TypeError, error.InvalidArgument => "TypeError",
+        error.TypeError, error.InvalidArgument, error.IllegalConstructor => "TypeError",
         error.RangeError => "RangeError",
         else => "Error",
     };
@@ -628,12 +628,19 @@ fn throwViaJsDomExceptionHelper(local: *const Local, ex: @import("../webapi/modu
 fn handleError(comptime T: type, comptime F: type, local: *const Local, err: anyerror, info: anytype, comptime opts: CallOpts) void {
     const isolate = local.isolate;
 
-    if (comptime IS_DEBUG and @TypeOf(info) == FunctionCallbackInfo) {
-        if (log.enabled(.js, .debug)) {
-            const DOMException = @import("../webapi/modules/dom/DOMException.zig");
-            if (DOMException.fromError(err) == null) {
-                // This isn't a DOMException, let's log it
-                logFunctionCallError(local, @typeName(T), @typeName(F), err, info);
+    // A rejected argument is either a page error or a gap in a binding, and the
+    // page's own report names neither the interface nor the call. Keep it visible
+    // at the default log level.
+    if (@TypeOf(info) == FunctionCallbackInfo) {
+        if (err == error.InvalidArgument) {
+            logInvalidArgument(local, @typeName(T), @typeName(F), info);
+        } else if (comptime IS_DEBUG) {
+            if (log.enabled(.js, .debug)) {
+                const DOMException = @import("../webapi/modules/dom/DOMException.zig");
+                if (DOMException.fromError(err) == null) {
+                    // This isn't a DOMException, let's log it
+                    logFunctionCallError(local, @typeName(T), @typeName(F), err, info);
+                }
             }
         }
     }
@@ -643,11 +650,11 @@ fn handleError(comptime T: type, comptime F: type, local: *const Local, err: any
 
     const js_err: *const v8.Value = switch (err) {
         error.TryCatchRethrow => return,
-        error.InvalidArgument => isolate.createTypeError("invalid argument"),
+        error.InvalidArgument => isolate.createTypeError(invalidArgumentMessage(T)),
         error.TypeError => isolate.createTypeError(""),
         error.RangeError => isolate.createRangeError(""),
         error.OutOfMemory => isolate.createError("out of memory"),
-        error.IllegalConstructor => isolate.createError("Illegal Constructor"),
+        error.IllegalConstructor => isolate.createTypeError("Illegal Constructor"),
         else => blk: {
             if (comptime opts.dom_exception) {
                 const DOMException = @import("../webapi/modules/dom/DOMException.zig");
@@ -718,6 +725,49 @@ pub fn handleWebIDLBindingError(local: *const Local, err: anyerror, info: Functi
         else => error.Exception,
     };
     handleError(Caller, @TypeOf(handleWebIDLBindingError), local, mapped, info, .{});
+}
+
+fn invalidArgumentMessage(comptime T: type) []const u8 {
+    if (@typeInfo(T) == .@"struct" and @hasDecl(T, "JsApi")) {
+        if (@hasDecl(T.JsApi.Meta, "name")) {
+            return "invalid argument (" ++ T.JsApi.Meta.name ++ ")";
+        }
+    }
+    return "invalid argument";
+}
+
+// The signature identifies the member within the interface; argument kinds are
+// read without running any page code.
+fn logInvalidArgument(local: *const Local, type_name: []const u8, func: []const u8, info: FunctionCallbackInfo) void {
+    var buf = std.Io.Writer.Allocating.init(local.call_arena);
+    for (0..info.length()) |i| {
+        const value = info.getArg(@intCast(i), local);
+        const kind: []const u8 = if (value.isUndefined())
+            "undefined"
+        else if (value.isNull())
+            "null"
+        else if (value.isString() != null)
+            "string"
+        else if (value.isNumber())
+            "number"
+        else if (value.isBoolean())
+            "boolean"
+        else if (value.isFunction())
+            "function"
+        else if (value.isArray())
+            "array"
+        else if (value.isObject())
+            "object"
+        else
+            "other";
+        buf.writer.print("{s}{s}", .{ if (i == 0) "" else ",", kind }) catch break;
+    }
+    log.warn(.js, "invalid argument", .{
+        .type = type_name,
+        .func = func,
+        .args = buf.written(),
+        .stack = local.stackTrace() catch |err| @errorName(err),
+    });
 }
 
 // This is extracted to speed up compilation. When left inlined in handleError,

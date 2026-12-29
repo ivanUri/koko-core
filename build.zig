@@ -158,6 +158,8 @@ pub fn build(b: *Build) !void {
                 .flags = &.{},
             });
         } else if (target.result.os.tag == .linux) {
+            // The layout bridge resolves system fonts through fontconfig.
+            mod.linkSystemLibrary("fontconfig", .{});
 
             // Koko V8 binding.cpp. Shims only; macOS / full V8 builds unchanged.
             if (v8_missing_shims and fileExists(b, "vendor/v8_missing_shims.c")) {
