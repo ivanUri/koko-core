@@ -1,0 +1,1098 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-XGAKEb/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+64ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-XGAKEb/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+116ms]
+      url = https://techcrunch.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+601ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+601ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+611ms]
+      bytes = 425496
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+612ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 102
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+612ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+612ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 320
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+612ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+613ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1217
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+613ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+613ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 464
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+614ms]
+      src = https://techcrunch.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+617ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 8663
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+619ms]
+      src = https://techcrunch.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+766ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/newsletter-signup-compact/preact/index.js?m=f516dee30d35g
+      kind = javascript
+      cacheable = true
+      bytes = 32095
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+768ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/newsletter-signup-compact/preact/index.js?m=f516dee30d35g
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+870ms]
+      src = https://techcrunch.com/_static/??-eJzTLy/QzcxLzilNSS3WzwKiwtLUokoopZebmaeXVayjj0+Rbm5melFiSSpUsX2ubVqaialRqpGxQZKRWRYA+t0jQw==
+      kind = javascript
+      cacheable = true
+      bytes = 101134
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+881ms]
+      0 = 
+  arg(1): JQMIGRATE: Migrate is installed, version 3.4.1 (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+881ms]
+      src = https://techcrunch.com/_static/??-eJzTLy/QzcxLzilNSS3WzwKiwtLUokoopZebmaeXVayjj0+Rbm5melFiSSpUsX2ubVqaialRqpGxQZKRWRYA+t0jQw==
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+881ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 101
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+881ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+951ms]
+      src = https://techcrunch.com/_static/??/wp-content/plugins/sailthru-widget/js/tag.js,/wp-content/plugins/jw-player-7-for-wp-premium/jw-widget/js/jw-widget-min.js?m=500bace00404j
+      kind = javascript
+      cacheable = true
+      bytes = 4065
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+952ms]
+      src = https://techcrunch.com/_static/??/wp-content/plugins/sailthru-widget/js/tag.js,/wp-content/plugins/jw-player-7-for-wp-premium/jw-widget/js/jw-widget-min.js?m=500bace00404j
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1197ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=techcrunch.com&ver=3.26.1
+      kind = javascript
+      cacheable = true
+      bytes = 32339
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1200ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=techcrunch.com&ver=3.26.1
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1425ms]
+      src = https://techcrunch.com/_static/??/wp-content/themes/tc-24/dist/js/frontend-head.js,/wp-content/plugins/sailthru-widget/js/widget.subscribe.js?m=91a027a9bdcfj
+      kind = javascript
+      cacheable = true
+      bytes = 2832
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1426ms]
+      src = https://techcrunch.com/_static/??/wp-content/themes/tc-24/dist/js/frontend-head.js,/wp-content/plugins/sailthru-widget/js/widget.subscribe.js?m=91a027a9bdcfj
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1426ms]
+      src = https://techcrunch.com/
+      kind = importmap
+      cacheable = false
+      bytes = 154
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1426ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1426ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 84
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1426ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1708ms]
+      src = https://techcrunch.com/_static/??-eJydzTsOwjAQhOELYSZGSFEKxFmMvSG2/NLuJojbA6lSU031/YNXN75VparQhQoJ1JvLFRvV0Bh2WDuCU5fdmxjCHkkw807COckJh4LP8TumrKbn9RnrHvONCSGK/qQsjukPd3i8l5u1k53mYXwEN6YPYW5G0g==
+      kind = javascript
+      cacheable = true
+      bytes = 2265
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1712ms]
+      src = https://techcrunch.com/_static/??-eJydzTsOwjAQhOELYSZGSFEKxFmMvSG2/NLuJojbA6lSU031/YNXN75VparQhQoJ1JvLFRvV0Bh2WDuCU5fdmxjCHkkw807COckJh4LP8TumrKbn9RnrHvONCSGK/qQsjukPd3i8l5u1k53mYXwEN6YPYW5G0g==
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1713ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 113
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1713ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1949ms]
+      src = https://www.google.com/recaptcha/api.js?render=6LcKaMEUAAAAACNhMymsVMHg25lFfksvZZO9EMTZ&ver=0.1.0
+      kind = javascript
+      cacheable = true
+      bytes = 1582
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1955ms]
+      src = https://www.google.com/recaptcha/api.js?render=6LcKaMEUAAAAACNhMymsVMHg25lFfksvZZO9EMTZ&ver=0.1.0
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2018ms]
+      src = https://techcrunch.com/_static/??/wp-includes/js/dist/html-entities.min.js,/wp-includes/js/dist/hooks.min.js?m=8ae6a7f365cbj
+      kind = javascript
+      cacheable = true
+      bytes = 6061
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2020ms]
+      src = https://techcrunch.com/_static/??/wp-includes/js/dist/html-entities.min.js,/wp-includes/js/dist/hooks.min.js?m=8ae6a7f365cbj
+      ms = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2075ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 244
+      api_calls_total = 244
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2075ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1464
+      api_calls = 244
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2075ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1464
+      api_calls = 244
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 1
+      calls = 44
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 2
+      calls = 23
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 3
+      calls = 11
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 4
+      calls = 11
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 5
+      calls = 9
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 6
+      calls = 9
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 7
+      calls = 8
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2075ms]
+      rank = 8
+      calls = 7
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2388ms]
+      src = https://techcrunch.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216
+      kind = javascript
+      cacheable = true
+      bytes = 5791
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2390ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://techcrunch.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216>
+        <anonymous>:3
+        <anonymous>:3
+        <anonymous>:3
+        <anonymous>:3
+        <anonymous>:5
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2391ms]
+      src = https://techcrunch.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2391ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 99
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2391ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2458ms]
+      src = https://techcrunch.com/_static/??/wp-includes/js/dist/private-apis.min.js,/wp-includes/js/dist/url.min.js?m=6cb1cd94835ej
+      kind = javascript
+      cacheable = true
+      bytes = 13444
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2461ms]
+      src = https://techcrunch.com/_static/??/wp-includes/js/dist/private-apis.min.js,/wp-includes/js/dist/url.min.js?m=6cb1cd94835ej
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2525ms]
+      src = https://techcrunch.com/wp-includes/js/dist/api-fetch.min.js?ver=6f2a4faeee3c722b1e57
+      kind = javascript
+      cacheable = true
+      bytes = 7510
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2527ms]
+      src = https://techcrunch.com/wp-includes/js/dist/api-fetch.min.js?ver=6f2a4faeee3c722b1e57
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2527ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 409
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2527ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2527ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 109
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2527ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2527ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 253
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2527ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2527ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 345
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2527ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2783ms]
+      src = https://techcrunch.com/_static/??-eJyNjd0KwjAMhV/IWJB64YX4LF2Tabr+jCZ17O3VgYKg06vAOef7YqYRfMlKWY2PfD+QGoyxnTmLaQwDK7jMySlBF4sfxCCLmiDmPYYr0wTiK4+6DbIxq2b1EFplQfbKJUNfilJ9qfu6kPgUcfaxIcmjWzZYElRyOG8T57/eOZSv+nUwuzgr+9+4XijRwuzsp/EpHfGAztreduj24QYOJY4B
+      kind = javascript
+      cacheable = true
+      bytes = 43306
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2798ms]
+      src = https://techcrunch.com/_static/??-eJyNjd0KwjAMhV/IWJB64YX4LF2Tabr+jCZ17O3VgYKg06vAOef7YqYRfMlKWY2PfD+QGoyxnTmLaQwDK7jMySlBF4sfxCCLmiDmPYYr0wTiK4+6DbIxq2b1EFplQfbKJUNfilJ9qfu6kPgUcfaxIcmjWzZYElRyOG8T57/eOZSv+nUwuzgr+9+4XijRwuzsp/EpHfGAztreduj24QYOJY4B
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2798ms]
+      src = https://techcrunch.com/
+      kind = javascript
+      cacheable = false
+      bytes = 259
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2798ms]
+      src = https://techcrunch.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2807ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 2196
+      api_calls = 306
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4076ms]
+      elapsed_ms = 4002
+      depth = 2
+      api_calls_since_last = 62
+      api_calls_total = 306
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3465
+      api_calls = 306
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4076ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1269
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 1
+      calls = 33
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 2
+      calls = 5
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 3
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, core.js.Function, ?core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.forEach)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4504ms]
+      kind = task
+      label = css.motion
+      ms = 1697
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4504ms]
+      src = https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+      kind = javascript
+      cacheable = true
+      bytes = 90678
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4509ms]
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit>
+        Jt:2
+        Uu:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:3
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4512ms]
+      src = https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+      ms = 8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4512ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-search/view-module.js?ver=ffd4722b28b402f14477
+      kind = module
+      cacheable = true
+      bytes = 2205
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4518ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-search/view-module.js?ver=ffd4722b28b402f14477
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4518ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/mega-menu/view-module.js?ver=995fcb08926d5af3be1c
+      kind = module
+      cacheable = true
+      bytes = 987
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4519ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/mega-menu/view-module.js?ver=995fcb08926d5af3be1c
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4519ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-header/view-module.js?ver=8b67243caa59c39ad427
+      kind = module
+      cacheable = true
+      bytes = 10364
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4520ms]
+      src = https://techcrunch.com/wp-content/client-mu-plugins/tc-editor/dist/blocks/techcrunch/site-header/view-module.js?ver=8b67243caa59c39ad427
+      ms = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4520ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3909
+      api_calls = 380
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4875ms]
+      src = https://stats.wp.com/e-202653.js
+      kind = javascript
+      cacheable = true
+      bytes = 3812
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4877ms]
+      src = https://stats.wp.com/e-202653.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4926ms]
+      src = https://techcrunch.com/
+      kind = module
+      cacheable = false
+      bytes = 3054
+
+[0;32mINFO[0m  browser : blob URL created . . . . . . . . . . . . . .  [0m[+4927ms]
+      url = blob:https://techcrunch.com/28713b64-e16c-4fb2-8c1a-9af6ab076499
+      origin = https://techcrunch.com
+      len = 1327
+      mime = text/javascript
+
+[0;32mINFO[0m  browser : blob worker resolved . . . . . . . . . . . .  [0m[+4928ms]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/28713b64-e16c-4fb2-8c1a-9af6ab076499
+      script_len = 1327
+
+[0;32mINFO[0m  browser : blob worker eval scheduled . . . . . . . . .  [0m[+4929ms]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/28713b64-e16c-4fb2-8c1a-9af6ab076499
+      script_len = 1327
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4929ms]
+      src = https://techcrunch.com/
+      ms = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6077ms]
+      elapsed_ms = 6003
+      depth = 3
+      api_calls_since_last = 1943
+      api_calls_total = 2249
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6077ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1151
+      api_calls = 1825
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6077ms]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 1138
+      api_calls = 2
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6077ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 1079
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 1
+      calls = 204
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 2
+      calls = 177
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 3
+      calls = 176
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 4
+      calls = 173
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 5
+      calls = 172
+      api = core.webapi.modules.element.html.Anchor fn (*core.webapi.modules.element.html.Anchor, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Anchor.getHost)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 6
+      calls = 125
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttributeNamedNodeMap)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.Attribute.NamedNodeMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 7
+      calls = 79
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6077ms]
+      rank = 8
+      calls = 77
+      api = core.webapi.modules.element.Attribute.NamedNodeMap fn (*const core.webapi.modules.element.Attribute.NamedNodeMap) u32
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8078ms]
+      elapsed_ms = 8004
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 2249
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 3152
+      api_calls = 1825
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 3139
+      api_calls = 2
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 3080
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.079s]
+      elapsed_ms = 10005
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 2249
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 5153
+      api_calls = 1825
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 5140
+      api_calls = 2
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 5081
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.602s]
+      kind = layout
+      label = build
+      ms = 5604
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.632s]
+      ms = 5634
+      style_ms = 0
+      build_ms = 5604
+      compute_ms = 22
+      snapshot_ms = 8
+      nodes = 4713
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.632s]
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://techcrunch.com/_static/??-eJyNjd0KwjAMhV/IWJB64YX4LF2Tabr+jCZ17O3VgYKg06vAOef7YqYRfMlKWY2PfD+QGoyxnTmLaQwDK7jMySlBF4sfxCCLmiDmPYYr0wTiK4+6DbIxq2b1EFplQfbKJUNfilJ9qfu6kPgUcfaxIcmjWzZYElRyOG8T57/eOZSv+nUwuzgr+9+4XijRwuzsp/EpHfGAztreduj24QYOJY4B>
+        <anonymous>:10
+        h:10
+        C:10
+        <anonymous>:10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.637s]
+      kind = event_listener
+      label = listener
+      ms = 5698
+      api_calls = 351
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+10.675s]
+      url = https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/yidhf/0x4AAAAAAB5UiAgmkGtdUBSR/auto/fbE/new/normal?lang=auto
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 108
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.679s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 5753
+      api_calls = 2421
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.08s]
+      elapsed_ms = 12006
+      depth = 2
+      api_calls_since_last = 596
+      api_calls_total = 2845
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1401
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.08s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1401
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 1
+      calls = 162
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 2
+      calls = 114
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 3
+      calls = 58
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 4
+      calls = 57
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.setId)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 5
+      calls = 45
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 6
+      calls = 29
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 7
+      calls = 18
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 8
+      calls = 12
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      flushes = 1
+      cache_hits = 1
+      ms = 5634
+      max_ms = 5634
+      style_ms = 0
+      build_ms = 5604
+      compute_ms = 22
+      snapshot_ms = 8
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.595s]
+      kind = task
+      label = css.motion
+      ms = 1916
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.595s]
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+      heap_used_mb = 5
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://techcrunch.com/_static/??-eJzTLy/QzcxLzilNSS3WzwKiwtLUokoopZebmaeXVayjj0+Rbm5melFiSSpUsX2ubVqaialRqpGxQZKRWRYA+t0jQw==>
+        ce.fn.init:2
+        <anonymous>:5
+        e.<computed>:5
+        ce:2
+        <anonymous>:5
+        e:2
+        t:2
+
+[0;32mINFO[0m  browser : blob worker eval start . . . . . . . . . . .  [0m[+12.618s]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/28713b64-e16c-4fb2-8c1a-9af6ab076499
+      script_len = 1327
+
+[0;32mINFO[0m  browser : worker postMessage mid-initial-eval . . . . . [0m[+12.62s]
+      worker_id = 2
+      message_id = 1
+
+[0;32mINFO[0m  browser : worker postMessage mid-initial-eval . . . . . [0m[+12.62s]
+      worker_id = 2
+      message_id = 1
+      queue_len = 1
+
+[0;32mINFO[0m  browser : blob worker eval complete . . . . . . . . . . [0m[+12.62s]
+      worker_id = 2
+      shared = false
+      url = blob:https://techcrunch.com/28713b64-e16c-4fb2-8c1a-9af6ab076499
+      script_len = 1327
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.62s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1941
+      api_calls = 3032
+
+[0;32mINFO[0m  browser : worker flush inbound message . . . . . . . .  [0m[+12.621s]
+      worker_id = 2
+      message_id = 1
+      queue_len = 1
+      needs_frame_clone = true
+
+[0;32mINFO[0m  browser : worker enqueue inbound message . . . . . . .  [0m[+12.621s]
+      worker_id = 2
+      message_id = 1
+      queue_len = 0
+
+[0;32mINFO[0m  browser : worker dispatch parent message . . . . . . .  [0m[+12.621s]
+      worker_id = 2
+      message_id = 1
+      queue_len = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.629s]
+      src = https://ak.sail-horizon.com/spm/spm.v1.min.js?ver=7.1.5
+      kind = javascript
+      cacheable = true
+      bytes = 145979
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.64s]
+      src = https://ak.sail-horizon.com/spm/spm.v1.min.js?ver=7.1.5
+      ms = 10
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.082s]
+      elapsed_ms = 14007
+      depth = 3
+      api_calls_since_last = 4827
+      api_calls_total = 7672
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1441
+      api_calls = 11
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 1441
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 1367
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 1
+      calls = 943
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 2
+      calls = 508
+      api = core.webapi.modules.dom.CData fn (*const core.webapi.modules.dom.CData, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.CData.getDomData)).@"fn".return_type.?).error_union.error_set![]const u16
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 3
+      calls = 461
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 4
+      calls = 456
+      api = core.webapi.modules.element.Attribute.NamedNodeMap fn (*const core.webapi.modules.element.Attribute.NamedNodeMap) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 5
+      calls = 419
+      api = core.webapi.modules.dom.DOMTreeWalker fn (*core.webapi.modules.dom.DOMTreeWalker, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.DOMTreeWalker.nextSibling)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 6
+      calls = 331
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 7
+      calls = 289
+      api = core.webapi.modules.element.Attribute fn (*const core.webapi.modules.element.Attribute) support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 8
+      calls = 289
+      api = core.webapi.modules.element.Attribute fn (*const core.webapi.modules.element.Attribute) support.string.String
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      flushes = 1
+      cache_hits = 1
+      ms = 5634
+      max_ms = 5634
+      style_ms = 0
+      build_ms = 5604
+      compute_ms = 22
+      snapshot_ms = 8
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.083s]
+      elapsed_ms = 16009
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 7672
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3443
+      api_calls = 11
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 3443
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 3369
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      flushes = 1
+      cache_hits = 1
+      ms = 5634
+      max_ms = 5634
+      style_ms = 0
+      build_ms = 5604
+      compute_ms = 22
+      snapshot_ms = 8
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.084s]
+      elapsed_ms = 18010
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 7672
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5444
+      api_calls = 11
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 5444
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 5370
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      flushes = 1
+      cache_hits = 1
+      ms = 5634
+      max_ms = 5634
+      style_ms = 0
+      build_ms = 5604
+      compute_ms = 22
+      snapshot_ms = 8
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.731s]
+      kind = layout
+      label = build
+      ms = 6017
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.733s]
+      ms = 6019
+      style_ms = 0
+      build_ms = 6017
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4720
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.075s]
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+19.192s]
+      message = null
+      filename = https://techcrunch.com/
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.192s]
+      kind = task
+      label = window.setTimeout
+      ms = 6552
+      api_calls = 8

@@ -1,0 +1,540 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-BHtzoJ/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+65ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-BHtzoJ/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+189ms]
+      url = https://kubernetes.io/docs/home/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+366ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+366ms]
+      bytes = 12944
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+431ms]
+      bytes = 509551
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+711ms]
+      src = https://code.jquery.com/jquery-3.7.1.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 87533
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+720ms]
+      src = https://code.jquery.com/jquery-3.7.1.min.js
+      ms = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+764ms]
+      src = https://kubernetes.io/js/legacy-script.js
+      kind = javascript
+      cacheable = true
+      bytes = 15276
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+764ms]
+      src = https://kubernetes.io/js/legacy-script.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+764ms]
+      src = https://kubernetes.io/docs/home/
+      kind = javascript
+      cacheable = false
+      bytes = 274
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+765ms]
+      src = https://kubernetes.io/docs/home/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+766ms]
+      src = https://kubernetes.io/docs/home/
+      kind = javascript
+      cacheable = false
+      bytes = 588
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+766ms]
+      src = https://kubernetes.io/docs/home/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+846ms]
+      src = https://kubernetes.io/js/main.min.e9282dfda597601de0c44edcf9f9436a1617b759dfd9bce3b9741a68600ef528.js
+      kind = javascript
+      cacheable = true
+      bytes = 88647
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+859ms]
+      src = https://kubernetes.io/js/main.min.e9282dfda597601de0c44edcf9f9436a1617b759dfd9bce3b9741a68600ef528.js
+      ms = 12
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+903ms]
+      src = https://kubernetes.io/js/tabpane-persist.js
+      kind = javascript
+      cacheable = true
+      bytes = 3196
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+905ms]
+      src = https://kubernetes.io/js/tabpane-persist.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+948ms]
+      src = https://kubernetes.io/js/theme-image-swap.min.88f931f9bc2b0a9831f03c73f97e158e30850b7a3a294b79e9d61475bb504d10.js
+      kind = javascript
+      cacheable = true
+      bytes = 429
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+949ms]
+      src = https://kubernetes.io/js/theme-image-swap.min.88f931f9bc2b0a9831f03c73f97e158e30850b7a3a294b79e9d61475bb504d10.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+971ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 539
+      api_calls = 203
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2076ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 203
+      api_calls_total = 203
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1644
+      api_calls = 203
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1105
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 1
+      calls = 26
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 2
+      calls = 19
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 3
+      calls = 16
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 4
+      calls = 15
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 5
+      calls = 14
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 6
+      calls = 11
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 7
+      calls = 8
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 8
+      calls = 8
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3586ms]
+      kind = task
+      label = css.motion
+      ms = 2615
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3587ms]
+      src = https://kubernetes.io/js/banner-dismiss.min.d63c13bb21e46f5f758aba46e2ec7ebe4a40d2cbb3941f72a9fb20938c41292e.js
+      kind = javascript
+      cacheable = true
+      bytes = 918
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+3587ms]
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://code.jquery.com/jquery-3.7.1.min.js>
+        ce.fn.init:2
+        ce:2
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3589ms]
+      src = https://kubernetes.io/js/banner-dismiss.min.d63c13bb21e46f5f758aba46e2ec7ebe4a40d2cbb3941f72a9fb20938c41292e.js
+      ms = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3589ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3157
+      api_calls = 204
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3832ms]
+      src = https://kubernetes.io/js/detect-js.min.01b26bef8719aa29fb17d861978451b8fbee4b6d1576627b1e1c94dba3084ecc.js
+      kind = javascript
+      cacheable = true
+      bytes = 81
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3832ms]
+      src = https://kubernetes.io/js/detect-js.min.01b26bef8719aa29fb17d861978451b8fbee4b6d1576627b1e1c94dba3084ecc.js
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4077ms]
+      elapsed_ms = 4002
+      depth = 2
+      api_calls_since_last = 98
+      api_calls_total = 301
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 242
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 242
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 1
+      calls = 25
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 2
+      calls = 12
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 3
+      calls = 12
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 4
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 5
+      calls = 5
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 6
+      calls = 4
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 7
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.remove)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6003
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 301
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2243
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 2243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6199ms]
+      kind = task
+      label = css.motion
+      ms = 2364
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6200ms]
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://code.jquery.com/jquery-3.7.1.min.js>
+        I:2
+        find:2
+        ce.fn.init:2
+        ce:2
+        <anonymous>:64
+        e:2
+        t:2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8079ms]
+      elapsed_ms = 8004
+      depth = 3
+      api_calls_since_last = 40
+      api_calls_total = 341
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 4244
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 1880
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 1862
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 1
+      calls = 9
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 2
+      calls = 5
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, ?core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.JsApi._getElementById)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 3
+      calls = 5
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 4
+      calls = 4
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 6
+      calls = 4
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setCssText)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.webapi.modules.dom.Element, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.getComputedStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleDeclaration
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.08s]
+      elapsed_ms = 10005
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 341
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 6245
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 3881
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 3863
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.081s]
+      elapsed_ms = 12006
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 341
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 8246
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 5882
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 5864
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.082s]
+      elapsed_ms = 14007
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 341
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 10247
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 7883
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 7865
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.083s]
+      elapsed_ms = 16008
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 341
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 12248
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 9884
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 9866
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.084s]
+      elapsed_ms = 18009
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 341
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 14249
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 11885
+      api_calls = 40
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 11867
+      api_calls = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.075s]

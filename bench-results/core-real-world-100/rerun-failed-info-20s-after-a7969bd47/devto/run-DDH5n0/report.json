@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "2a8e11f8903f48b37b04e3518ef7ce91a358614fb063fa0a154082c7abf401f5",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-a7969bd47/devto",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "devto",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T05:35:18.023Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T05:35:37.406Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 0,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "PARTIAL_HTML": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [],
+    "stability": [
+      {
+        "id": "devto",
+        "url": "https://dev.to/",
+        "category": "community"
+      }
+    ],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "devto",
+        "url": "https://dev.to/",
+        "category": "community",
+        "group": "stability",
+        "attempts": 1,
+        "statuses": [
+          "PARTIAL_HTML"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 19364.532457999998,
+          "p95": 19364.532457999998,
+          "max": 19364.532457999998
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 725532672,
+          "p95": 725532672,
+          "max": 725532672
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 90.39480519480517,
+          "p95": 90.39480519480517,
+          "max": 90.39480519480517
+        },
+        "textChars": {
+          "samples": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "devto",
+      "url": "https://dev.to/",
+      "category": "community",
+      "iteration": 1,
+      "startedAt": "2026-12-29T05:35:18.025Z",
+      "status": "PARTIAL_HTML",
+      "metrics": {
+        "fetchProcessMs": 19364.532457999998,
+        "resourceSamples": 77,
+        "sampledPeakRssBytes": 725532672,
+        "sampledCpuPercent": 90.39480519480517,
+        "htmlBytes": 292829
+      },
+      "error": "Koko core fetch timed out after 20000 ms",
+      "exitCode": 124,
+      "signal": null,
+      "htmlSource": "progress-dom",
+      "failureStatus": "TIMEOUT",
+      "htmlAvailable": true,
+      "wallMs": 19375,
+      "diagnosticBytes": 20429,
+      "waitOutcome": null,
+      "httpStatus": null,
+      "blockingConfirmed": false,
+      "jsErrorHint": true,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 675,
+        "http_first_html": 675,
+        "http_body_complete": 719
+      },
+      "corpusGroup": "STABILITY",
+      "logFile": "logs/devto.log",
+      "htmlFile": "html/devto.html"
+    }
+  ]
+}

@@ -1,0 +1,1061 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-PGoiAU/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+65ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-PGoiAU/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+115ms]
+      url = https://www.nike.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1089ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1089ms]
+      bytes = 10809
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1129ms]
+      bytes = 771224
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1130ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82295
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1148ms]
+      src = https://www.nike.com/vn/
+      ms = 17
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1148ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 46
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1148ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1148ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 30
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1148ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1191ms]
+      src = https://www.nike.com/static/privacy-core/public/privacy-core.js
+      kind = javascript
+      cacheable = true
+      bytes = 58535
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1198ms]
+      src = https://www.nike.com/static/privacy-core/public/privacy-core.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1220ms]
+      src = https://www.nike.com/static/analytics-client/public/analytics-client.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 101414
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1234ms]
+      src = https://www.nike.com/static/analytics-client/public/analytics-client.min.js
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1235ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 551
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1235ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1258ms]
+      src = https://www.nike.com/static/uxf/web-shell-client/v1/bundle.umd.js
+      kind = javascript
+      cacheable = true
+      bytes = 31364
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1264ms]
+      src = https://www.nike.com/static/uxf/web-shell-client/v1/bundle.umd.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1264ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1086
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1264ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1264ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 33
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1264ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1264ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 358
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1264ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1296ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/gridiron/gridiron.js
+      kind = javascript
+      cacheable = true
+      bytes = 21350
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1298ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/gridiron/gridiron.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1324ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/optimization-client/optimization-client.js
+      kind = javascript
+      cacheable = true
+      bytes = 403039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1344ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/optimization-client/optimization-client.js
+      ms = 20
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1367ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/bellotti/playmaker/playmaker.js
+      kind = javascript
+      cacheable = true
+      bytes = 146854
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1371ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/bellotti/playmaker/playmaker.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1371ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1292
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1371ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1372ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 420
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1372ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1372ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 832
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1373ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1373ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4235
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1373ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1397ms]
+      src = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js
+      kind = javascript
+      cacheable = true
+      bytes = 154314
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1409ms]
+      src = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js
+      ms = 12
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1409ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2426
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1413ms]
+      src = https://www.nike.com/vn/
+      ms = 4
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1447ms]
+      url = https://www.nike.com/static/uxf/guest-session-html/index.html
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 33
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1447ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 10694
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1447ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1447ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 8961
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1449ms]
+      src = https://www.nike.com/vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1449ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1141
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1449ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1484ms]
+      src = https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 10751
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1486ms]
+      src = https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1514ms]
+      src = https://www.nike.com/assets/vendor/react-dom/18.3.1/react-dom.production.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 131835
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1525ms]
+      src = https://www.nike.com/assets/vendor/react-dom/18.3.1/react-dom.production.min.js
+      ms = 10
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1548ms]
+      src = https://www.nike.com/assets/vendor/@emotion/core/10.3.1/core.umd.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 17951
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1550ms]
+      src = https://www.nike.com/assets/vendor/@emotion/core/10.3.1/core.umd.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1572ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled/10.3.0/styled.umd.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 11414
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1579ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled/10.3.0/styled.umd.min.js
+      ms = 7
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1688ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled-base/10.3.0/styled-base.umd.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 10353
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1693ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled-base/10.3.0/styled-base.umd.min.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1737ms]
+      src = https://static-assets.nike.com/video-player/2.2.0/nike-one-video-player.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 717517
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1794ms]
+      src = https://static-assets.nike.com/video-player/2.2.0/nike-one-video-player.min.js
+      ms = 56
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1800ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1802ms]
+      source = fetch
+      url = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/mfc
+      status = 200
+      len = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1829ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+      bytes = 318125
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1841ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1841ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1189
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1841ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1845ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 133363
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1847ms]
+      src = https://www.nike.com/vn/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1879ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/commons.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+      bytes = 354988
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1915ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/commons.clientBundle.55d12c6ea7804d5c3705.js
+      ms = 36
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1937ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/footer.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+      bytes = 152382
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1952ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/footer.clientBundle.55d12c6ea7804d5c3705.js
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1952ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1141
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1952ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1961ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 832
+      api_calls = 4133
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2076ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 4156
+      api_calls_total = 4156
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 947
+      api_calls = 4156
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 114
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 1
+      calls = 747
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 2
+      calls = 742
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 3
+      calls = 647
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 4
+      calls = 465
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 5
+      calls = 338
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 6
+      calls = 299
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 7
+      calls = 242
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 8
+      calls = 101
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2097ms]
+      kind = task
+      label = css.motion
+      ms = 135
+      api_calls = 0
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2097ms]
+      url = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/mfc
+      attempt = 0
+      realm = active
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2097ms]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 17
+      heap_total_mb = 25
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js>
+        v:20
+        U:21
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4077ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 6223
+      api_calls_total = 10379
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2948
+      api_calls = 10379
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1980
+      api_calls = 6223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1980
+      api_calls = 6223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1932
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 1
+      calls = 1997
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 2
+      calls = 885
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 3
+      calls = 880
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 4
+      calls = 878
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 5
+      calls = 370
+      api = core.webapi.modules.element.html.Style fn (*core.webapi.modules.element.html.Style, *core.browser.Frame) anyerror!?*core.webapi.modules.css.CSSStyleSheet
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 6
+      calls = 239
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnClick)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 7
+      calls = 226
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 8
+      calls = 185
+      api = core.webapi.modules.css.CSSStyleSheet fn (*core.webapi.modules.css.CSSStyleSheet, []const u8, ?u32, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleSheet.insertRule)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 10379
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 4949
+      api_calls = 10379
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3981
+      api_calls = 6223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3981
+      api_calls = 6223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 3933
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8079ms]
+      elapsed_ms = 8004
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 10379
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 6950
+      api_calls = 10379
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 5982
+      api_calls = 6223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 5982
+      api_calls = 6223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 5934
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8633ms]
+      kind = layout
+      label = build
+      ms = 6488
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8646ms]
+      ms = 6501
+      style_ms = 0
+      build_ms = 6488
+      compute_ms = 10
+      snapshot_ms = 3
+      nodes = 3191
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8646ms]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 22
+      heap_total_mb = 28
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js>
+        v:20
+        Rk:197
+        xb:196
+        Ni:187
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8669ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 6572
+      api_calls = 11919
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.08s]
+      elapsed_ms = 10005
+      depth = 4
+      api_calls_since_last = 5696
+      api_calls_total = 16075
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 8951
+      api_calls = 16075
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 7983
+      api_calls = 11919
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 1411
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1397
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 1
+      calls = 1847
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 2
+      calls = 807
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 3
+      calls = 803
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 4
+      calls = 802
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 5
+      calls = 234
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 6
+      calls = 222
+      api = core.webapi.modules.element.html.Style fn (*core.webapi.modules.element.html.Style, *core.browser.Frame) anyerror!?*core.webapi.modules.css.CSSStyleSheet
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 7
+      calls = 140
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnClick)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 8
+      calls = 112
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      flushes = 1
+      cache_hits = 1
+      ms = 6501
+      max_ms = 6501
+      style_ms = 0
+      build_ms = 6488
+      compute_ms = 10
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.081s]
+      elapsed_ms = 12006
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 16075
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 10952
+      api_calls = 16075
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 9984
+      api_calls = 11919
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 3412
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 3398
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.081s]
+      flushes = 1
+      cache_hits = 1
+      ms = 6501
+      max_ms = 6501
+      style_ms = 0
+      build_ms = 6488
+      compute_ms = 10
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.082s]
+      elapsed_ms = 14007
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 16075
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 12953
+      api_calls = 16075
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 11985
+      api_calls = 11919
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 5413
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 5399
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      flushes = 1
+      cache_hits = 1
+      ms = 6501
+      max_ms = 6501
+      style_ms = 0
+      build_ms = 6488
+      compute_ms = 10
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.992s]
+      kind = layout
+      label = build
+      ms = 6309
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.994s]
+      ms = 6311
+      style_ms = 0
+      build_ms = 6309
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3193
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.994s]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) bool
+      heap_used_mb = 20
+      heap_total_mb = 33
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js>
+        <anonymous>:827
+        <anonymous>:827
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.994s]
+      kind = microtasks
+      label = event_handler
+      ms = 6325
+      api_calls = 8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.994s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 12897
+      api_calls = 11927
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.994s]
+      src = https://www.nike.com/vn/
+      kind = module
+      cacheable = false
+      bytes = 1507
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.083s]
+      elapsed_ms = 16008
+      depth = 4
+      api_calls_since_last = 209
+      api_calls_total = 16284
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 14954
+      api_calls = 16284
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 1089
+      api_calls = 201
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 2
+      kind = module
+      label = https://www.nike.com/vn/
+      running_ms = 1089
+      api_calls = 201
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1043
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 1
+      calls = 62
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 2
+      calls = 19
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 3
+      calls = 16
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 4
+      calls = 12
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 5
+      calls = 11
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document, *core.browser.Frame) ?*core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 6
+      calls = 7
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.JsApi._toString)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 8
+      calls = 5
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, ?[]const u8) void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      flushes = 2
+      cache_hits = 2
+      ms = 12812
+      max_ms = 6501
+      style_ms = 0
+      build_ms = 12797
+      compute_ms = 11
+      snapshot_ms = 4
+      incomplete = 0
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 2
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.084s]
+      elapsed_ms = 18009
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 16284
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 16955
+      api_calls = 16284
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 3090
+      api_calls = 201
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 2
+      kind = module
+      label = https://www.nike.com/vn/
+      running_ms = 3090
+      api_calls = 201
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 3044
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      flushes = 2
+      cache_hits = 2
+      ms = 12812
+      max_ms = 6501
+      style_ms = 0
+      build_ms = 12797
+      compute_ms = 11
+      snapshot_ms = 4
+      incomplete = 0
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 2
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.076s]

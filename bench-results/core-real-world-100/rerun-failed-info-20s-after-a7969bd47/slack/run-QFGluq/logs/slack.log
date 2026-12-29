@@ -1,0 +1,1114 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-O8HJ9U/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+65ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-O8HJ9U/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+177ms]
+      url = https://slack.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+564ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+564ms]
+      bytes = 13112
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+565ms]
+      bytes = 255327
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+749ms]
+      src = https://a.slack-edge.com/bv1-13-br/manifest.40b3abb9a058bb84.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 3452
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+750ms]
+      src = https://a.slack-edge.com/bv1-13-br/manifest.40b3abb9a058bb84.marketing.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+750ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1382
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+750ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+750ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1608
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+750ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+750ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1188
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+750ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+750ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 384
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+751ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+751ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 818
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+751ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+751ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 346
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+751ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+862ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 26819
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+864ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+864ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 29
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+864ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+864ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3620
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+865ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+927ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/3bcd90cf-1e32-46d7-adbd-634f66b65b7d/3bcd90cf-1e32-46d7-adbd-634f66b65b7d.json
+      status = 200
+      len = 8577
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1151ms]
+      source = xhr
+      url = https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+      status = 200
+      len = 66
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1330ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1608
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1331ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1600ms]
+      src = https://d34u8crftukxnk.cloudfront.net/snippets/11179690159.js
+      kind = javascript
+      cacheable = true
+      bytes = 513030
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1760ms]
+      kind = script
+      label = https://d34u8crftukxnk.cloudfront.net/snippets/11179690159.js
+      ms = 160
+      api_calls = 753
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1760ms]
+      src = https://d34u8crftukxnk.cloudfront.net/snippets/11179690159.js
+      ms = 160
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1780ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1271
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1783ms]
+      src = https://slack.com/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1783ms]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 142
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1783ms]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1816ms]
+      src = https://a.slack-edge.com/bv1-13-br/rollup-marketing.dc1ea6020e2a636d.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 327812
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1836ms]
+      0 = 
+  arg(1): JQMIGRATE: Migrate is installed with logging active, version 3.4.0 (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1861ms]
+      src = https://a.slack-edge.com/bv1-13-br/rollup-marketing.dc1ea6020e2a636d.marketing.min.js
+      ms = 45
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1878ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-core.ceeef1b4da1a0742.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 201703
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1896ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-core.ceeef1b4da1a0742.marketing.min.js
+      ms = 17
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1910ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-index.f08670de5e42cd6e.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 166851
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1924ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-index.f08670de5e42cd6e.marketing.min.js
+      ms = 13
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1937ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-index-revamped-25.839e071ced08453c.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 167605
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1942ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-index-revamped-25.839e071ced08453c.marketing.min.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1951ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-autoscroll-asset-text-carousel.eda24dd0d3c4ec2c.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 6957
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1953ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-autoscroll-asset-text-carousel.eda24dd0d3c4ec2c.marketing.min.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1965ms]
+      src = https://a.slack-edge.com/bv1-13-br/swiper.40ccad387ff058df.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 165396
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1968ms]
+      src = https://a.slack-edge.com/bv1-13-br/swiper.40ccad387ff058df.marketing.min.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1979ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-component-dynamic-headline.c6a6f518b43517c1.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 5359
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1980ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-component-dynamic-headline.c6a6f518b43517c1.marketing.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1989ms]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 5167
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2076ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 1699
+      api_calls_total = 1699
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1511
+      api_calls = 1699
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1511
+      api_calls = 1699
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 2
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      running_ms = 87
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 60
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 1
+      calls = 337
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 2
+      calls = 204
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 3
+      calls = 174
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) [:0]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 4
+      calls = 136
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 5
+      calls = 84
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 6
+      calls = 68
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 7
+      calls = 68
+      api = core.webapi.modules.element.html.Image fn (*core.webapi.modules.element.html.Image, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.AttributeReflection.String(core.webapi.modules.element.html.Image,"srcset"[0..6]).set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 8
+      calls = 68
+      api = core.webapi.modules.element.html.Image fn (*core.webapi.modules.element.html.Image, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Image.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4077ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 1699
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3512
+      api_calls = 1699
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 3512
+      api_calls = 1699
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 2
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      running_ms = 2088
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2061
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 1699
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5513
+      api_calls = 1699
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 5513
+      api_calls = 1699
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 2
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      running_ms = 4089
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 4062
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7873ms]
+      kind = layout
+      label = build
+      ms = 5857
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7896ms]
+      ms = 5880
+      style_ms = 0
+      build_ms = 5857
+      compute_ms = 20
+      snapshot_ms = 3
+      nodes = 2645
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+7896ms]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 7
+      heap_total_mb = 12
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js>
+        <anonymous>:1
+        initProgress:1
+        <anonymous>:1
+        BJ27:1
+        __webpack_require__:1
+        <anonymous>:1
+        i:2
+        <anonymous>:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8079ms]
+      elapsed_ms = 8004
+      depth = 4
+      api_calls_since_last = 74
+      api_calls_total = 1773
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7514
+      api_calls = 1773
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 7514
+      api_calls = 1773
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 2
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      running_ms = 6090
+      api_calls = 82
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 152
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 1
+      calls = 13
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 2
+      calls = 12
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 3
+      calls = 8
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 4
+      calls = 7
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 5
+      calls = 6
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.element.html.Media fn (*const core.webapi.modules.element.html.Media) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 7
+      calls = 4
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      flushes = 1
+      cache_hits = 3
+      ms = 5880
+      max_ms = 5880
+      style_ms = 0
+      build_ms = 5857
+      compute_ms = 20
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+9990ms]
+      ms = 8000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.081s]
+      elapsed_ms = 10006
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 1773
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9516
+      api_calls = 1773
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.081s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 9516
+      api_calls = 1773
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.081s]
+      level = 2
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      running_ms = 8092
+      api_calls = 82
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.081s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2154
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.081s]
+      flushes = 1
+      cache_hits = 3
+      ms = 5880
+      max_ms = 5880
+      style_ms = 0
+      build_ms = 5857
+      compute_ms = 20
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.082s]
+      elapsed_ms = 12007
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 1773
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11517
+      api_calls = 1773
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.082s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 11517
+      api_calls = 1773
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.082s]
+      level = 2
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      running_ms = 10093
+      api_calls = 82
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.082s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 4155
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.082s]
+      flushes = 1
+      cache_hits = 3
+      ms = 5880
+      max_ms = 5880
+      style_ms = 0
+      build_ms = 5857
+      compute_ms = 20
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.959s]
+      kind = layout
+      label = build
+      ms = 6032
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.96s]
+      ms = 6033
+      style_ms = 0
+      build_ms = 6032
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2645
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.961s]
+      kind = script
+      label = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      ms = 11972
+      api_calls = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+13.961s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-video-control.9fc2ddc8d6e39015.marketing.min.js
+      ms = 11971
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+13.961s]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+13.971s]
+      api = core.webapi.modules.net.Response fn (*const core.webapi.modules.net.Response) u16
+      heap_used_mb = 7
+      heap_total_mb = 12
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://d34u8crftukxnk.cloudfront.net/snippets/11179690159.js>
+        <anonymous>:202
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+13.971s]
+      source = fetch
+      url = https://api.company-target.com/api/v3/ip.json?auth=KxPenKVVRoIlbFBbeGYGYUxvVIt5OCEsKJQ2WW5J
+      status = 200
+      len = 2437
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.986s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-component-content-switcher.694349bd9d1b0c70.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 165858
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+13.989s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-component-content-switcher.694349bd9d1b0c70.marketing.min.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.001s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-sticky-toc.dd7347c16bce07af.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 4033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.002s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-sticky-toc.dd7347c16bce07af.marketing.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.009s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-customer-videos.ccaabc979a83266f.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 1845
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.009s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-customer-videos.ccaabc979a83266f.marketing.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.02s]
+      src = https://a.slack-edge.com/bv1-13-br/expanded-marketing-page-footer.6331f019b3210fc8.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 1033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.022s]
+      src = https://a.slack-edge.com/bv1-13-br/expanded-marketing-page-footer.6331f019b3210fc8.marketing.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.033s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-yext-search.9471614218f68606.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 6736
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.036s]
+      src = https://a.slack-edge.com/bv1-13-br/marketing-page-yext-search.9471614218f68606.marketing.min.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.046s]
+      src = https://a.slack-edge.com/bv1-13-br/expanded-marketing-page-navigation.0eeb595395d43017.marketing.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 6835
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.047s]
+      src = https://a.slack-edge.com/bv1-13-br/expanded-marketing-page-navigation.0eeb595395d43017.marketing.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.047s]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3537
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.047s]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.047s]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 256
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.047s]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.047s]
+      src = https://slack.com/
+      kind = javascript
+      cacheable = false
+      bytes = 257
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.047s]
+      src = https://slack.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.053s]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 13488
+      api_calls = 1827
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.083s]
+      elapsed_ms = 14008
+      depth = 4
+      api_calls_since_last = 64
+      api_calls_total = 1837
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13518
+      api_calls = 1837
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 11
+      api_calls = 1
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 11
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 10
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 1
+      calls = 17
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 2
+      calls = 15
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 3
+      calls = 11
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 4
+      calls = 7
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) [:0]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.net.Response fn (*core.webapi.modules.net.Response, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.Response.getJson)).@"fn".return_type.?).error_union.error_set!core.js.Promise
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.083s]
+      flushes = 2
+      cache_hits = 6
+      ms = 11913
+      max_ms = 6033
+      style_ms = 0
+      build_ms = 11889
+      compute_ms = 20
+      snapshot_ms = 4
+      incomplete = 0
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.799s]
+      kind = layout
+      label = build
+      ms = 726
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.8s]
+      ms = 727
+      style_ms = 0
+      build_ms = 726
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2657
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.801s]
+      kind = microtasks
+      label = event_handler
+      ms = 729
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.801s]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 729
+      api_calls = 1
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.801s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 7
+      heap_total_mb = 12
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <anonymous>
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+14.802s]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+14.803s]
+      url = https://api.company-target.com/api/v3/ip.json?auth=KxPenKVVRoIlbFBbeGYGYUxvVIt5OCEsKJQ2WW5J
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+14.803s]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+14.803s]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+14.803s]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.805s]
+      src = https://cdn.cookielaw.org/scripttemplates/202604.2.0/otBannerSdk.js
+      kind = javascript
+      cacheable = true
+      bytes = 569022
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.828s]
+      src = https://cdn.cookielaw.org/scripttemplates/202604.2.0/otBannerSdk.js
+      ms = 23
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.084s]
+      elapsed_ms = 16009
+      depth = 4
+      api_calls_since_last = 56
+      api_calls_total = 1893
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15519
+      api_calls = 1893
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 1279
+      api_calls = 26
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 2
+      kind = event_listener
+      label = listener
+      running_ms = 1256
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1232
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 1
+      calls = 23
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 2
+      calls = 13
+      api = core.webapi.modules.storage.storage.Lookup fn (*core.webapi.modules.storage.storage.Lookup, ?[]const u8, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.storage.storage.Lookup.setItem)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 5
+      calls = 2
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.084s]
+      flushes = 3
+      cache_hits = 9
+      ms = 12640
+      max_ms = 6033
+      style_ms = 0
+      build_ms = 12615
+      compute_ms = 20
+      snapshot_ms = 5
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.085s]
+      elapsed_ms = 18010
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 1893
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17520
+      api_calls = 1893
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 3280
+      api_calls = 26
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 2
+      kind = event_listener
+      label = listener
+      running_ms = 3257
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 3233
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.085s]
+      flushes = 3
+      cache_hits = 9
+      ms = 12640
+      max_ms = 6033
+      style_ms = 0
+      build_ms = 12615
+      compute_ms = 20
+      snapshot_ms = 5
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.077s]

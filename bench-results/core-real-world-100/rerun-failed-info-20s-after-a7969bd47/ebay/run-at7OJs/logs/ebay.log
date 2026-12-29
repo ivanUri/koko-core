@@ -1,0 +1,129 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-ZBPFIF/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+65ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-ZBPFIF/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+118ms]
+      url = https://www.ebay.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+376ms]
+      status = 403
+      content_type = text/html
+
+[0;32mINFO[0m  frame : navigate non-2xx document . . . . . . . . . . . [0m[+376ms]
+      url = https://www.ebay.com/
+      status = 403
+      type = root
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+377ms]
+      bytes = 1726
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+377ms]
+      bytes = 1896
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+439ms]
+      src = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/Ei1yW3/tkAiQDAg?v=f2f2be79-5a71-f5f4-bd89-818d401e1724
+      kind = javascript
+      cacheable = true
+      bytes = 492478
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+543ms]
+      kind = script
+      label = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/Ei1yW3/tkAiQDAg?v=f2f2be79-5a71-f5f4-bd89-818d401e1724
+      ms = 104
+      api_calls = 65
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+543ms]
+      src = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/Ei1yW3/tkAiQDAg?v=f2f2be79-5a71-f5f4-bd89-818d401e1724
+      ms = 103
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+543ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 104
+      api_calls = 65
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+546ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+546ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+546ms]
+      status = access_denied
+      http_status = 403
+      recommendation = stop
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+546ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+547ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+547ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+547ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+547ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+549ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 1
+      calls = 22
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 2
+      calls = 20
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 3
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.js.String.OneByte, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.atob)).@"fn".return_type.?).error_union.error_set!core.js.String.OneByte
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.speech.SpeechSynthesis.SpeechSynthesis
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setInterval)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+549ms]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+549ms]
+      elapsed_ms = 473
+      api_calls = 96
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+549ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+551ms]

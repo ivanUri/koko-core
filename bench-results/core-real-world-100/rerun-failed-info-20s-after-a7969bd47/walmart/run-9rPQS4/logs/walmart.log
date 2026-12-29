@@ -1,0 +1,2070 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-guMOXx/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+65ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-guMOXx/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+117ms]
+      url = https://www.walmart.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+513ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+513ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+563ms]
+      bytes = 457006
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+563ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 41
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+563ms]
+      src = https://www.walmart.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+566ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 120
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+566ms]
+      src = https://www.walmart.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+566ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 28
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+566ms]
+      src = https://www.walmart.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+567ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 568
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+567ms]
+      src = https://www.walmart.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+567ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2199
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+568ms]
+      src = https://www.walmart.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+568ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 19855
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+569ms]
+      src = https://www.walmart.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+575ms]
+      src = https://www.walmart.com/
+      kind = javascript
+      cacheable = false
+      bytes = 32
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+575ms]
+      src = https://www.walmart.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1041ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61776-7f3902806e494877.js
+      kind = javascript
+      cacheable = true
+      bytes = 18790
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1042ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61776-7f3902806e494877.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1042ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/27870.6208be7adaa4357c.js
+      kind = javascript
+      cacheable = true
+      bytes = 12580
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1042ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/27870.6208be7adaa4357c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1042ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/7995-978b3f533051bde6.js
+      kind = javascript
+      cacheable = true
+      bytes = 20075
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1042ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/7995-978b3f533051bde6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1042ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61860-82c4215e9cdda728.js
+      kind = javascript
+      cacheable = true
+      bytes = 20608
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61860-82c4215e9cdda728.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/76334-6e11c545611ae3b7.js
+      kind = javascript
+      cacheable = true
+      bytes = 1843
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/76334-6e11c545611ae3b7.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/66535-9c8becf95873a3c2.js
+      kind = javascript
+      cacheable = true
+      bytes = 21662
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/66535-9c8becf95873a3c2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/29395-e5155340a52e5f86.js
+      kind = javascript
+      cacheable = true
+      bytes = 41199
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/29395-e5155340a52e5f86.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1043ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61340-a187f1f2f7bd350e.js
+      kind = javascript
+      cacheable = true
+      bytes = 20887
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1044ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61340-a187f1f2f7bd350e.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1236ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/3529-c3ac4496bd624478.js
+      kind = javascript
+      cacheable = true
+      bytes = 22714
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1236ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/3529-c3ac4496bd624478.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1236ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/81400-98efc4d06f9e846b.js
+      kind = javascript
+      cacheable = true
+      bytes = 10524
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1237ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/81400-98efc4d06f9e846b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1240ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/35685-9c0dbb85fe92cb21.js
+      kind = javascript
+      cacheable = true
+      bytes = 40859
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1240ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/35685-9c0dbb85fe92cb21.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1240ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/62384-869750b1f1751052.js
+      kind = javascript
+      cacheable = true
+      bytes = 16045
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1240ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/62384-869750b1f1751052.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1240ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60506-137173a95d63ffed.js
+      kind = javascript
+      cacheable = true
+      bytes = 154159
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1241ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60506-137173a95d63ffed.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1241ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/69248-312a6b56e239a7fa.js
+      kind = javascript
+      cacheable = true
+      bytes = 14213
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1242ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/69248-312a6b56e239a7fa.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1242ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/11922-8269a0e1c8e78cb9.js
+      kind = javascript
+      cacheable = true
+      bytes = 16710
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1242ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/11922-8269a0e1c8e78cb9.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1245ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55247-283a5a31a7961184.js
+      kind = javascript
+      cacheable = true
+      bytes = 58636
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1246ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55247-283a5a31a7961184.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1246ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/71349.5406204339fc2b76.js
+      kind = javascript
+      cacheable = true
+      bytes = 34623
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1247ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/71349.5406204339fc2b76.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1247ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60642.c0f9f68ecbb669a0.js
+      kind = javascript
+      cacheable = true
+      bytes = 76675
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60642.c0f9f68ecbb669a0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60271.354cf6f8511b1c4f.js
+      kind = javascript
+      cacheable = true
+      bytes = 8366
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60271.354cf6f8511b1c4f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13733.29ab80569e459f46.js
+      kind = javascript
+      cacheable = true
+      bytes = 16454
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13733.29ab80569e459f46.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/73955.2446a1540684b6a1.js
+      kind = javascript
+      cacheable = true
+      bytes = 2445
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/73955.2446a1540684b6a1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/59084-18779d4da9710493.js
+      kind = javascript
+      cacheable = true
+      bytes = 19445
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1248ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/59084-18779d4da9710493.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1249ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/36953.a6deeb51903583f8.js
+      kind = javascript
+      cacheable = true
+      bytes = 170
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1249ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/36953.a6deeb51903583f8.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1249ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/24521-b317c316f09a4fbd.js
+      kind = javascript
+      cacheable = true
+      bytes = 3158
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1249ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/24521-b317c316f09a4fbd.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1249ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/78053.68a5105e57037808.js
+      kind = javascript
+      cacheable = true
+      bytes = 20209
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1249ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/78053.68a5105e57037808.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1251ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/23597.2b6501ef0c8bd07b.js
+      kind = javascript
+      cacheable = true
+      bytes = 71447
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/23597.2b6501ef0c8bd07b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/74633.8ff1db88f2f1ba86.js
+      kind = javascript
+      cacheable = true
+      bytes = 2822
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/74633.8ff1db88f2f1ba86.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/59239.52314fbb179b007f.js
+      kind = javascript
+      cacheable = true
+      bytes = 2714
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/59239.52314fbb179b007f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13921.655ad1b98c492e70.js
+      kind = javascript
+      cacheable = true
+      bytes = 13398
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1252ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13921.655ad1b98c492e70.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1301ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/37476-ab9256e95ef7fd64.js
+      kind = javascript
+      cacheable = true
+      bytes = 30890
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1302ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/37476-ab9256e95ef7fd64.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1302ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/74254.1a19b75866cf560c.js
+      kind = javascript
+      cacheable = true
+      bytes = 15424
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1302ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/74254.1a19b75866cf560c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1459ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/86745.73fb1a0ceb507c78.js
+      kind = javascript
+      cacheable = true
+      bytes = 7954
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1459ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/86745.73fb1a0ceb507c78.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16701-a75dd4cb1d520e97.js
+      kind = javascript
+      cacheable = true
+      bytes = 7009
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16701-a75dd4cb1d520e97.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16235.cc9d1ef2bf1a9b7b.js
+      kind = javascript
+      cacheable = true
+      bytes = 3428
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16235.cc9d1ef2bf1a9b7b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/23386.47760ea16103a8c5.js
+      kind = javascript
+      cacheable = true
+      bytes = 1844
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/23386.47760ea16103a8c5.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1460ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/webpack-44ffc2ef9756ffb1.js
+      kind = javascript
+      cacheable = true
+      bytes = 109235
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1461ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/webpack-44ffc2ef9756ffb1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1461ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/framework-31d3b826166ff95f.js
+      kind = javascript
+      cacheable = true
+      bytes = 209038
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1464ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/framework-31d3b826166ff95f.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1464ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/main-9af786db1db276d7.js
+      kind = javascript
+      cacheable = true
+      bytes = 133221
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1481ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/main-9af786db1db276d7.js
+      ms = 16
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1783ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/_app-a9fb2aae737545c2.js
+      kind = javascript
+      cacheable = true
+      bytes = 3213539
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1899ms]
+      kind = script
+      label = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/_app-a9fb2aae737545c2.js
+      ms = 116
+      api_calls = 129
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1899ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/_app-a9fb2aae737545c2.js
+      ms = 116
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1899ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 116
+      api_calls = 129
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1899ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/53887-e4901575303a211d.js
+      kind = javascript
+      cacheable = true
+      bytes = 12112
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/53887-e4901575303a211d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/7375-c2fbf33358ef009f.js
+      kind = javascript
+      cacheable = true
+      bytes = 14485
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/7375-c2fbf33358ef009f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/67053-a587f2536e44b4ad.js
+      kind = javascript
+      cacheable = true
+      bytes = 426
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/67053-a587f2536e44b4ad.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/73666-31bd782f325bea1d.js
+      kind = javascript
+      cacheable = true
+      bytes = 8091
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1900ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/73666-31bd782f325bea1d.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/24344-132e20b1086bf855.js
+      kind = javascript
+      cacheable = true
+      bytes = 7581
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/24344-132e20b1086bf855.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61599-d8cd7065afb03bf9.js
+      kind = javascript
+      cacheable = true
+      bytes = 19141
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/61599-d8cd7065afb03bf9.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/77695-c5f90159d0573a27.js
+      kind = javascript
+      cacheable = true
+      bytes = 13252
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/77695-c5f90159d0573a27.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/46501-c7b28fdc2fe32de5.js
+      kind = javascript
+      cacheable = true
+      bytes = 7474
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/46501-c7b28fdc2fe32de5.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/46115-9c6ae6193af28a62.js
+      kind = javascript
+      cacheable = true
+      bytes = 24144
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1902ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/46115-9c6ae6193af28a62.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1902ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16147-59d4955f1be4f291.js
+      kind = javascript
+      cacheable = true
+      bytes = 51058
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1902ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16147-59d4955f1be4f291.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1902ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/41618-83f349d1ffe991f3.js
+      kind = javascript
+      cacheable = true
+      bytes = 10172
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1902ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/41618-83f349d1ffe991f3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1902ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/48389-62832a257ca7bae3.js
+      kind = javascript
+      cacheable = true
+      bytes = 9636
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/48389-62832a257ca7bae3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/68157-c9b2e4f0bb0c89c9.js
+      kind = javascript
+      cacheable = true
+      bytes = 5470
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/68157-c9b2e4f0bb0c89c9.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/29448-486bed9ec5bdbb41.js
+      kind = javascript
+      cacheable = true
+      bytes = 9248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/29448-486bed9ec5bdbb41.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/70561-354d7a2211647123.js
+      kind = javascript
+      cacheable = true
+      bytes = 7143
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/70561-354d7a2211647123.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1903ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/8348-fb2bfcc8d9675785.js
+      kind = javascript
+      cacheable = true
+      bytes = 64079
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1904ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/8348-fb2bfcc8d9675785.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1904ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/58356-65e150dad7cf02b3.js
+      kind = javascript
+      cacheable = true
+      bytes = 46131
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1905ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/58356-65e150dad7cf02b3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1905ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/88522-3bbd68c123f33677.js
+      kind = javascript
+      cacheable = true
+      bytes = 4057
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1905ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/88522-3bbd68c123f33677.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1905ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55075-a7a20dec4e2e58ca.js
+      kind = javascript
+      cacheable = true
+      bytes = 74395
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55075-a7a20dec4e2e58ca.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/45660-05187120f0b4f5b8.js
+      kind = javascript
+      cacheable = true
+      bytes = 18097
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/45660-05187120f0b4f5b8.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/21577-540934158a8d3bba.js
+      kind = javascript
+      cacheable = true
+      bytes = 9834
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/21577-540934158a8d3bba.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/43409-971ca2b392774a5b.js
+      kind = javascript
+      cacheable = true
+      bytes = 4302
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/43409-971ca2b392774a5b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/14596-82e4cdc65f6e079b.js
+      kind = javascript
+      cacheable = true
+      bytes = 2886
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1906ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/14596-82e4cdc65f6e079b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1907ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16082-164684dbd6b7ef9c.js
+      kind = javascript
+      cacheable = true
+      bytes = 1801
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1907ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/16082-164684dbd6b7ef9c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1907ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/94353-9e65f822fe615069.js
+      kind = javascript
+      cacheable = true
+      bytes = 19995
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1907ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/94353-9e65f822fe615069.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1907ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/89211-95a9b96d701c0318.js
+      kind = javascript
+      cacheable = true
+      bytes = 86524
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1908ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/89211-95a9b96d701c0318.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1908ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/92564-59f2abf183e6af7c.js
+      kind = javascript
+      cacheable = true
+      bytes = 12269
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1908ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/92564-59f2abf183e6af7c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1908ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55956-4d35a86625e3d371.js
+      kind = javascript
+      cacheable = true
+      bytes = 7930
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1908ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55956-4d35a86625e3d371.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1908ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/10386-455d0f682255ee46.js
+      kind = javascript
+      cacheable = true
+      bytes = 29141
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1909ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/10386-455d0f682255ee46.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1909ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/93382-cb005eea8f6e3fca.js
+      kind = javascript
+      cacheable = true
+      bytes = 12883
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1909ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/93382-cb005eea8f6e3fca.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1909ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/87887-750b3ba994a40d9b.js
+      kind = javascript
+      cacheable = true
+      bytes = 72694
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/87887-750b3ba994a40d9b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/3972-058824bfc875e600.js
+      kind = javascript
+      cacheable = true
+      bytes = 5248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/3972-058824bfc875e600.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/51314-0d327ed043f49116.js
+      kind = javascript
+      cacheable = true
+      bytes = 11317
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/51314-0d327ed043f49116.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/11981-dbd2c959a815b10c.js
+      kind = javascript
+      cacheable = true
+      bytes = 10309
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/11981-dbd2c959a815b10c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1910ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/56459-9b2c83b56d40b500.js
+      kind = javascript
+      cacheable = true
+      bytes = 21725
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1911ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/56459-9b2c83b56d40b500.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1911ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/62566-d39a5c15130b9541.js
+      kind = javascript
+      cacheable = true
+      bytes = 22119
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1911ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/62566-d39a5c15130b9541.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1911ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/32623-0013bfd6a210b6cb.js
+      kind = javascript
+      cacheable = true
+      bytes = 18291
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1911ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/32623-0013bfd6a210b6cb.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1911ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/38721-3935a22619d94fbe.js
+      kind = javascript
+      cacheable = true
+      bytes = 22837
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1912ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/38721-3935a22619d94fbe.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1912ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/79006-9ca14231c54b4867.js
+      kind = javascript
+      cacheable = true
+      bytes = 34912
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1912ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/79006-9ca14231c54b4867.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1912ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13061-c02ddd12425cfb22.js
+      kind = javascript
+      cacheable = true
+      bytes = 21525
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1913ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13061-c02ddd12425cfb22.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1913ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/32197-f7f2d646b4b9f551.js
+      kind = javascript
+      cacheable = true
+      bytes = 69388
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1913ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/32197-f7f2d646b4b9f551.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1913ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/58246-a18aa54c0384ec09.js
+      kind = javascript
+      cacheable = true
+      bytes = 6015
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/58246-a18aa54c0384ec09.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/41165-4e880ead764eb2a4.js
+      kind = javascript
+      cacheable = true
+      bytes = 3320
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/41165-4e880ead764eb2a4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/68464-8dee14b43f178d73.js
+      kind = javascript
+      cacheable = true
+      bytes = 14907
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/68464-8dee14b43f178d73.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/19581-6d551b645d307120.js
+      kind = javascript
+      cacheable = true
+      bytes = 26265
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/19581-6d551b645d307120.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/11463-ca086dcfc5374bd2.js
+      kind = javascript
+      cacheable = true
+      bytes = 9440
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1914ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/11463-ca086dcfc5374bd2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1915ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/74730-f634bc24150a3fbf.js
+      kind = javascript
+      cacheable = true
+      bytes = 45309
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1915ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/74730-f634bc24150a3fbf.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1915ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/17400-155c05ab73d5e239.js
+      kind = javascript
+      cacheable = true
+      bytes = 12860
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1915ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/17400-155c05ab73d5e239.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55269-70ad3799725c48e2.js
+      kind = javascript
+      cacheable = true
+      bytes = 2763
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/55269-70ad3799725c48e2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/8029-9405fbc7044a4b69.js
+      kind = javascript
+      cacheable = true
+      bytes = 15420
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/8029-9405fbc7044a4b69.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/91683-183dc5a062faf764.js
+      kind = javascript
+      cacheable = true
+      bytes = 10266
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/91683-183dc5a062faf764.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/17338-707d6b8969741854.js
+      kind = javascript
+      cacheable = true
+      bytes = 9216
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1918ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/17338-707d6b8969741854.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/88698-35b982ae2c8f4488.js
+      kind = javascript
+      cacheable = true
+      bytes = 6820
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/88698-35b982ae2c8f4488.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/9045-f970ed90e7b58e79.js
+      kind = javascript
+      cacheable = true
+      bytes = 8406
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/9045-f970ed90e7b58e79.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/5708-3e4716acf5cebac5.js
+      kind = javascript
+      cacheable = true
+      bytes = 14039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/5708-3e4716acf5cebac5.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/27050-4affea2eab97d6f4.js
+      kind = javascript
+      cacheable = true
+      bytes = 1062
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/27050-4affea2eab97d6f4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/15640-9f21ae1ebc8cac1c.js
+      kind = javascript
+      cacheable = true
+      bytes = 3073
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/15640-9f21ae1ebc8cac1c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1919ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/14829-b26a352f98aa53a7.js
+      kind = javascript
+      cacheable = true
+      bytes = 19100
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/14829-b26a352f98aa53a7.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/18399-2e537a846cac34a4.js
+      kind = javascript
+      cacheable = true
+      bytes = 8866
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/18399-2e537a846cac34a4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/19090-5d9a057134099b20.js
+      kind = javascript
+      cacheable = true
+      bytes = 10326
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/19090-5d9a057134099b20.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/1573-f3dd352dfb8e3a47.js
+      kind = javascript
+      cacheable = true
+      bytes = 5646
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/1573-f3dd352dfb8e3a47.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1920ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/19730-a84445cf00166d38.js
+      kind = javascript
+      cacheable = true
+      bytes = 21976
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1921ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/19730-a84445cf00166d38.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1921ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/99352-ed7128f7ce63de15.js
+      kind = javascript
+      cacheable = true
+      bytes = 22622
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1921ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/99352-ed7128f7ce63de15.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1921ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/26806-2a0aa81f443f4cd4.js
+      kind = javascript
+      cacheable = true
+      bytes = 60907
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1922ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/26806-2a0aa81f443f4cd4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1922ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/97232-618fdfd98a4e46c6.js
+      kind = javascript
+      cacheable = true
+      bytes = 18017
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1922ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/97232-618fdfd98a4e46c6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1922ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/18945-eb386fb470b430d3.js
+      kind = javascript
+      cacheable = true
+      bytes = 11690
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1922ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/18945-eb386fb470b430d3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1922ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13777-143d0fb548d56f0f.js
+      kind = javascript
+      cacheable = true
+      bytes = 24074
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1923ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/13777-143d0fb548d56f0f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1923ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/33070-855f875dce095b04.js
+      kind = javascript
+      cacheable = true
+      bytes = 33972
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1923ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/33070-855f875dce095b04.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1923ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/17450-6f3ca3a27a799de6.js
+      kind = javascript
+      cacheable = true
+      bytes = 32645
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/17450-6f3ca3a27a799de6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/52395-1e70d9c3c9b73672.js
+      kind = javascript
+      cacheable = true
+      bytes = 16479
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/52395-1e70d9c3c9b73672.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/50700-fc9343a4d2d3c0f1.js
+      kind = javascript
+      cacheable = true
+      bytes = 2652
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/50700-fc9343a4d2d3c0f1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/65567-3b76449f113298cf.js
+      kind = javascript
+      cacheable = true
+      bytes = 14841
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/65567-3b76449f113298cf.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/15141-2f119e1680997b9e.js
+      kind = javascript
+      cacheable = true
+      bytes = 10747
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/15141-2f119e1680997b9e.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1924ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/46732-2a9afc8dc5666e12.js
+      kind = javascript
+      cacheable = true
+      bytes = 5078
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1925ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/46732-2a9afc8dc5666e12.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1925ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/77214-bfd096965a94107b.js
+      kind = javascript
+      cacheable = true
+      bytes = 9186
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1925ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/77214-bfd096965a94107b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1925ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/27777-9324a8c84bbca48c.js
+      kind = javascript
+      cacheable = true
+      bytes = 199861
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1927ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/27777-9324a8c84bbca48c.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2031ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/index-a2bcdd8e231257ee.js
+      kind = javascript
+      cacheable = true
+      bytes = 972
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2076ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 1495
+      api_calls_total = 1495
+      in_api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 45
+      api_calls = 970
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 1
+      kind = script
+      label = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/index-a2bcdd8e231257ee.js
+      running_ms = 45
+      api_calls = 970
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 1
+      calls = 600
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 2
+      calls = 336
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 3
+      calls = 302
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 4
+      calls = 32
+      api = core.webapi.modules.element.html.Link fn (*core.webapi.modules.element.html.Link) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 5
+      calls = 19
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 6
+      calls = 14
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 7
+      calls = 14
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 8
+      calls = 10
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2076ms]
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+      heap_used_mb = 27
+      heap_total_mb = 32
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/webpack-44ffc2ef9756ffb1.js>
+        k.l:1
+        k.f.j:1
+        <anonymous>:1
+        k.e:1
+        726230:1
+        k:1
+        754103:1
+        k:1
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2099ms]
+      src = https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/index-a2bcdd8e231257ee.js
+      ms = 67
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4077ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 53814
+      api_calls_total = 55309
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1978
+      api_calls = 53084
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1963
+      api_calls = 53084
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1963
+      api_calls = 53084
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1678
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 1
+      calls = 26642
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 2
+      calls = 13398
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 3
+      calls = 1809
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 4
+      calls = 1722
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 5
+      calls = 1385
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 6
+      calls = 918
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 7
+      calls = 800
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 8
+      calls = 780
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5427ms]
+      kind = layout
+      label = build
+      ms = 3028
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5437ms]
+      ms = 3038
+      style_ms = 0
+      build_ms = 3028
+      compute_ms = 9
+      snapshot_ms = 1
+      nodes = 1077
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+5629ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      heap_used_mb = 40
+      heap_total_mb = 50
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60642.c0f9f68ecbb669a0.js>
+        <anonymous>:1
+        calculatePageCount:1
+        componentDidMount:1
+        oX:1
+        e:1
+        <anonymous>:1
+        uB:1
+        ux:1
+        x:1
+        R:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 37
+      api_calls_total = 55346
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3979
+      api_calls = 53121
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3964
+      api_calls = 53121
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3964
+      api_calls = 53121
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 430
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 1
+      calls = 7
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 2
+      calls = 7
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 4
+      calls = 7
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 5
+      calls = 7
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      flushes = 1
+      cache_hits = 14
+      ms = 3038
+      max_ms = 3038
+      style_ms = 0
+      build_ms = 3028
+      compute_ms = 9
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8079ms]
+      elapsed_ms = 8004
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 55346
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5980
+      api_calls = 53121
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 5965
+      api_calls = 53121
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 5965
+      api_calls = 53121
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2431
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8079ms]
+      flushes = 1
+      cache_hits = 14
+      ms = 3038
+      max_ms = 3038
+      style_ms = 0
+      build_ms = 3028
+      compute_ms = 9
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8711ms]
+      kind = layout
+      label = build
+      ms = 3063
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8712ms]
+      ms = 3064
+      style_ms = 0
+      build_ms = 3063
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1077
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8913ms]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      heap_used_mb = 40
+      heap_total_mb = 50
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/60642.c0f9f68ecbb669a0.js>
+        getSingleItemStep:1
+        computeVisibleRange:1
+        updateVisibleRangeState:1
+        calculatePageCount:1
+        componentDidMount:1
+        oX:1
+        e:1
+        <anonymous>:1
+        uB:1
+        ux:1
+        x:1
+        R:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.08s]
+      elapsed_ms = 10005
+      depth = 4
+      api_calls_since_last = 33
+      api_calls_total = 55379
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7981
+      api_calls = 53154
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 7966
+      api_calls = 53154
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 7966
+      api_calls = 53154
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1142
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 1
+      calls = 19
+      api = core.webapi.modules.element.html.Image fn (*core.webapi.modules.element.html.Image, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Image.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 2
+      calls = 7
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      flushes = 2
+      cache_hits = 25
+      ms = 6102
+      max_ms = 3064
+      style_ms = 0
+      build_ms = 6091
+      compute_ms = 10
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 2
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.921s]
+      kind = layout
+      label = build
+      ms = 2983
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.921s]
+      ms = 2983
+      style_ms = 0
+      build_ms = 2983
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1077
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.081s]
+      elapsed_ms = 12006
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 55379
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9982
+      api_calls = 53154
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 9967
+      api_calls = 53154
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 9967
+      api_calls = 53154
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.081s]
+      flushes = 3
+      cache_hits = 25
+      ms = 9085
+      max_ms = 3064
+      style_ms = 0
+      build_ms = 9074
+      compute_ms = 10
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+13.633s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      heap_used_mb = 40
+      heap_total_mb = 50
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/_app-a9fb2aae737545c2.js>
+        <anonymous>:1
+        calculatePageCount:1
+        componentDidMount:1
+        oX:1
+        e:1
+        <anonymous>:1
+        uB:1
+        ux:1
+        x:1
+        R:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.082s]
+      elapsed_ms = 14007
+      depth = 4
+      api_calls_since_last = 6
+      api_calls_total = 55385
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11983
+      api_calls = 53160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 11968
+      api_calls = 53160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 11968
+      api_calls = 53160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 436
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 1
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      flushes = 3
+      cache_hits = 27
+      ms = 9085
+      max_ms = 3064
+      style_ms = 0
+      build_ms = 9074
+      compute_ms = 10
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.083s]
+      elapsed_ms = 16008
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 55385
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13984
+      api_calls = 53160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 13969
+      api_calls = 53160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 13969
+      api_calls = 53160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2437
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      flushes = 3
+      cache_hits = 27
+      ms = 9085
+      max_ms = 3064
+      style_ms = 0
+      build_ms = 9074
+      compute_ms = 10
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.584s]
+      kind = layout
+      label = build
+      ms = 2938
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.585s]
+      ms = 2939
+      style_ms = 0
+      build_ms = 2938
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1077
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.585s]
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+      heap_used_mb = 40
+      heap_total_mb = 50
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://i5.walmartimages.com/dfw/d5139f4b-7320/899d1748-d140-49d1-984f-b01bd3e89274/v2/en-US/_next/static/chunks/pages/_app-a9fb2aae737545c2.js>
+        <anonymous>:1
+        calculatePageCount:1
+        componentDidMount:1
+        oX:1
+        e:1
+        <anonymous>:1
+        uB:1
+        ux:1
+        x:1
+        R:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.084s]
+      elapsed_ms = 18009
+      depth = 4
+      api_calls_since_last = 5
+      api_calls_total = 55390
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15985
+      api_calls = 53165
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 15970
+      api_calls = 53165
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 15970
+      api_calls = 53165
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1486
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      flushes = 4
+      cache_hits = 28
+      ms = 12024
+      max_ms = 3064
+      style_ms = 0
+      build_ms = 12012
+      compute_ms = 10
+      snapshot_ms = 2
+      incomplete = 0
+      by_dirty = 4
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 4
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.074s]

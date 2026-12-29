@@ -1,0 +1,486 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-6PYQZz/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+102ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-6PYQZz/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+323ms]
+      url = https://www.theguardian.com/international
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+490ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+490ms]
+      bytes = 8192
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+564ms]
+      bytes = 1539369
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+565ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 9354
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+566ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+566ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 355
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+566ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+566ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 290
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+566ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+566ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 821
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+567ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+567ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 1159
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+567ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+567ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 154
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+567ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+572ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 4787
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+573ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+573ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 684
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+573ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+573ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 690
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+574ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+574ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 686
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+574ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+574ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 690
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+574ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+574ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 694
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+574ms]
+      src = https://www.theguardian.com/international
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+599ms]
+      src = https://www.theguardian.com/international
+      kind = javascript
+      cacheable = false
+      bytes = 209
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+602ms]
+      src = https://www.theguardian.com/international
+      ms = 3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+746ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 182
+      api_calls = 26
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2124ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 26
+      api_calls_total = 26
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2124ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1560
+      api_calls = 26
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2124ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1378
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 1
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 2
+      calls = 7
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2124ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3303ms]
+      kind = task
+      label = css.motion
+      ms = 2557
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3310ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2746
+      api_calls = 26
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4126ms]
+      elapsed_ms = 4003
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 26
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6128ms]
+      elapsed_ms = 6005
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 26
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8130ms]
+      elapsed_ms = 8007
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 26
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9064ms]
+      src = https://assets.guim.co.uk/assets/frameworks.client.web.e6055dffe1f298a74d34.js
+      kind = module
+      cacheable = true
+      bytes = 53721
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+9066ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 1
+      heap_total_mb = 3
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://assets.guim.co.uk/assets/frameworks.client.web.e6055dffe1f298a74d34.js>
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9069ms]
+      src = https://assets.guim.co.uk/assets/frameworks.client.web.e6055dffe1f298a74d34.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9070ms]
+      src = https://assets.guim.co.uk/assets/index.client.web.18a75d4755211f0ab430.js
+      kind = module
+      cacheable = true
+      bytes = 170781
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.131s]
+      elapsed_ms = 10008
+      depth = 3
+      api_calls_since_last = 1723
+      api_calls_total = 1749
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.131s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 1061
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.131s]
+      level = 1
+      kind = module
+      label = https://assets.guim.co.uk/assets/index.client.web.18a75d4755211f0ab430.js
+      running_ms = 1061
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.131s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 1020
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 1
+      calls = 830
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 2
+      calls = 390
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 3
+      calls = 74
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 4
+      calls = 52
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 5
+      calls = 45
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 6
+      calls = 34
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 7
+      calls = 32
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.131s]
+      rank = 8
+      calls = 32
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.137s]
+      elapsed_ms = 12014
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1749
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.137s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 3067
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.137s]
+      level = 1
+      kind = module
+      label = https://assets.guim.co.uk/assets/index.client.web.18a75d4755211f0ab430.js
+      running_ms = 3067
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.137s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 3026
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.138s]
+      elapsed_ms = 14015
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1749
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.138s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 5068
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.138s]
+      level = 1
+      kind = module
+      label = https://assets.guim.co.uk/assets/index.client.web.18a75d4755211f0ab430.js
+      running_ms = 5068
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.138s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 5027
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.14s]
+      elapsed_ms = 16016
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1749
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.14s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 7069
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.14s]
+      level = 1
+      kind = module
+      label = https://assets.guim.co.uk/assets/index.client.web.18a75d4755211f0ab430.js
+      running_ms = 7069
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.14s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 7028
+      api_calls = 0
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+17.071s]
+      ms = 8000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.141s]
+      elapsed_ms = 18018
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1749
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.141s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 9071
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.141s]
+      level = 1
+      kind = module
+      label = https://assets.guim.co.uk/assets/index.client.web.18a75d4755211f0ab430.js
+      running_ms = 9071
+      api_calls = 1721
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.141s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 9030
+      api_calls = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.123s]

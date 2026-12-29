@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "2a8e11f8903f48b37b04e3518ef7ce91a358614fb063fa0a154082c7abf401f5",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-a7969bd47/apnews",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "apnews",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T05:36:55.536Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T05:37:14.951Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 0,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "PARTIAL_HTML": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [],
+    "stability": [
+      {
+        "id": "apnews",
+        "url": "https://apnews.com/",
+        "category": "news"
+      }
+    ],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "apnews",
+        "url": "https://apnews.com/",
+        "category": "news",
+        "group": "stability",
+        "attempts": 1,
+        "statuses": [
+          "PARTIAL_HTML"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 19378.344250000002,
+          "p95": 19378.344250000002,
+          "max": 19378.344250000002
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 880902144,
+          "p95": 880902144,
+          "max": 880902144
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 92.54805194805195,
+          "p95": 92.54805194805195,
+          "max": 92.54805194805195
+        },
+        "textChars": {
+          "samples": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "apnews",
+      "url": "https://apnews.com/",
+      "category": "news",
+      "iteration": 1,
+      "startedAt": "2026-12-29T05:36:55.538Z",
+      "status": "PARTIAL_HTML",
+      "metrics": {
+        "fetchProcessMs": 19378.344250000002,
+        "resourceSamples": 77,
+        "sampledPeakRssBytes": 880902144,
+        "sampledCpuPercent": 92.54805194805195,
+        "htmlBytes": 3289583
+      },
+      "error": "Koko core fetch timed out after 20000 ms",
+      "exitCode": 124,
+      "signal": null,
+      "htmlSource": "raw-response",
+      "failureStatus": "TIMEOUT",
+      "htmlAvailable": true,
+      "wallMs": 19400,
+      "diagnosticBytes": 30475,
+      "waitOutcome": null,
+      "httpStatus": null,
+      "blockingConfirmed": false,
+      "jsErrorHint": true,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 451,
+        "http_first_html": 451,
+        "http_body_complete": 598
+      },
+      "corpusGroup": "STABILITY",
+      "logFile": "logs/apnews.log",
+      "htmlFile": "html/apnews.html"
+    }
+  ]
+}

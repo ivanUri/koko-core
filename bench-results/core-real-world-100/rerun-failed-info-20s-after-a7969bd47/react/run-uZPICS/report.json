@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "2a8e11f8903f48b37b04e3518ef7ce91a358614fb063fa0a154082c7abf401f5",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-a7969bd47/react",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "react",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T05:32:01.664Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T05:32:20.815Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 0,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "PARTIAL_HTML": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [],
+    "stability": [
+      {
+        "id": "react",
+        "url": "https://react.dev/",
+        "category": "frontend-framework"
+      }
+    ],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "react",
+        "url": "https://react.dev/",
+        "category": "frontend-framework",
+        "group": "stability",
+        "attempts": 1,
+        "statuses": [
+          "PARTIAL_HTML"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 19132.827665999997,
+          "p95": 19132.827665999997,
+          "max": 19132.827665999997
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 768180224,
+          "p95": 768180224,
+          "max": 768180224
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 95.79868421052633,
+          "p95": 95.79868421052633,
+          "max": 95.79868421052633
+        },
+        "textChars": {
+          "samples": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "react",
+      "url": "https://react.dev/",
+      "category": "frontend-framework",
+      "iteration": 1,
+      "startedAt": "2026-12-29T05:32:01.666Z",
+      "status": "PARTIAL_HTML",
+      "metrics": {
+        "fetchProcessMs": 19132.827665999997,
+        "resourceSamples": 76,
+        "sampledPeakRssBytes": 768180224,
+        "sampledCpuPercent": 95.79868421052633,
+        "htmlBytes": 252253
+      },
+      "error": "Koko core fetch exited with 1",
+      "exitCode": 1,
+      "signal": null,
+      "htmlSource": "progress-dom",
+      "failureStatus": "TIMEOUT",
+      "htmlAvailable": true,
+      "wallMs": 19143,
+      "diagnosticBytes": 37549,
+      "waitOutcome": "terminated",
+      "httpStatus": null,
+      "blockingConfirmed": false,
+      "jsErrorHint": true,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 397,
+        "http_first_html": 397,
+        "http_body_complete": 412
+      },
+      "corpusGroup": "STABILITY",
+      "logFile": "logs/react.log",
+      "htmlFile": "html/react.html"
+    }
+  ]
+}

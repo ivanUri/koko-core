@@ -1,0 +1,1391 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-W5lhEJ/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+64ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-W5lhEJ/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+116ms]
+      url = https://trello.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+326ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+327ms]
+      bytes = 16384
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+338ms]
+      bytes = 494729
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+339ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+      bytes = 42460
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+340ms]
+      src = https://trello.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+340ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+      bytes = 422
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+340ms]
+      src = https://trello.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+350ms]
+      src = https://trello.com/
+      kind = javascript
+      cacheable = false
+      bytes = 168936
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+355ms]
+      src = https://trello.com/
+      ms = 4
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+447ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 109
+      api_calls = 18
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+646ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/view.cf75f450.js
+      kind = module
+      cacheable = true
+      bytes = 32525
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+648ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/view.cf75f450.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+648ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.runtime.6f1318cf.js
+      kind = module
+      cacheable = true
+      bytes = 2007
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+649ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.runtime.6f1318cf.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+694ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js
+      kind = module
+      cacheable = true
+      bytes = 3175477
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+790ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 5.8.0 was loading. (string)
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+850ms]
+      kind = module
+      label = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js
+      ms = 156
+      api_calls = 1237
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+850ms]
+      src = https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js
+      ms = 155
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+875ms]
+      url = https://xxid.atlassian.com/?t=1798522401187
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 20
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+878ms]
+      0 = 
+  arg(1): (3/3)
+msg: An error has occurred checking the feature gate. Only the first occurrence of this error is logged. (string)
+gateName: use_frontend_feature_encoding_sdk_platform (string)
+error: Error: Client must be initialized before using this method
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+879ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 4.26.5 when module version 0.0.0-development was loading. (string)
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+891ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 197
+      api_calls = 1701
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1798ms]
+      kind = task
+      label = css.motion
+      ms = 907
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1920ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 122
+      api_calls = 8541
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1920ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 122
+      api_calls = 8541
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2076ms]
+      elapsed_ms = 2001
+      depth = 3
+      api_calls_since_last = 10513
+      api_calls_total = 10513
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1185
+      api_calls = 8794
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 156
+      api_calls = 253
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 134
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 1
+      calls = 1836
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 2
+      calls = 1408
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 3
+      calls = 1300
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 4
+      calls = 1298
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 5
+      calls = 952
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 6
+      calls = 822
+      api = core.webapi.modules.css.CSSStyleSheet fn (*core.webapi.modules.css.CSSStyleSheet, []const u8, ?u32, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleSheet.insertRule)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 7
+      calls = 646
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 8
+      calls = 241
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, ?[]const u8, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElementNS)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4077ms]
+      elapsed_ms = 4002
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 10513
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3186
+      api_calls = 8794
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 2157
+      api_calls = 253
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 2135
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5041ms]
+      kind = layout
+      label = build
+      ms = 3099
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5055ms]
+      ms = 3113
+      style_ms = 0
+      build_ms = 3099
+      compute_ms = 13
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+5055ms]
+      api = core.webapi.modules.dom.MutationObserver.MutationRecord fn (*const core.webapi.modules.dom.MutationObserver.MutationRecord) *core.webapi.modules.dom.Node
+      heap_used_mb = 23
+      heap_total_mb = 29
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js>
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5208ms]
+      kind = task
+      label = window.setTimeout
+      ms = 3288
+      api_calls = 8274
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 8433
+      api_calls_total = 18946
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5187
+      api_calls = 17227
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 868
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 868
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 863
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 1
+      calls = 1231
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 2
+      calls = 787
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 3
+      calls = 427
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 4
+      calls = 416
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 5
+      calls = 397
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 6
+      calls = 387
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 7
+      calls = 387
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 8
+      calls = 387
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      flushes = 1
+      cache_hits = 133
+      ms = 3113
+      max_ms = 3113
+      style_ms = 0
+      build_ms = 3099
+      compute_ms = 13
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8078ms]
+      elapsed_ms = 8003
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 18946
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7187
+      api_calls = 17227
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 2868
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 2868
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2863
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8078ms]
+      flushes = 1
+      cache_hits = 133
+      ms = 3113
+      max_ms = 3113
+      style_ms = 0
+      build_ms = 3099
+      compute_ms = 13
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8516ms]
+      kind = layout
+      label = build
+      ms = 3301
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8517ms]
+      ms = 3302
+      style_ms = 0
+      build_ms = 3301
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8604ms]
+      kind = microtasks
+      label = event_handler
+      ms = 3394
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8604ms]
+      kind = task
+      label = Image.complete
+      ms = 3394
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8604ms]
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+      heap_used_mb = 24
+      heap_total_mb = 29
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js>
+        eM:1
+        rn:1
+        rt:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8714ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8715ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8801ms]
+      kind = microtasks
+      label = event_handler
+      ms = 197
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8802ms]
+      kind = task
+      label = Image.complete
+      ms = 198
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8912ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8913ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9000ms]
+      kind = microtasks
+      label = event_handler
+      ms = 198
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9000ms]
+      kind = task
+      label = Image.complete
+      ms = 198
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9111ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9112ms]
+      ms = 112
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9198ms]
+      kind = microtasks
+      label = event_handler
+      ms = 198
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9198ms]
+      kind = task
+      label = Image.complete
+      ms = 198
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9309ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9309ms]
+      ms = 111
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9394ms]
+      kind = microtasks
+      label = event_handler
+      ms = 196
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9394ms]
+      kind = task
+      label = Image.complete
+      ms = 196
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9505ms]
+      kind = layout
+      label = build
+      ms = 111
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9506ms]
+      ms = 112
+      style_ms = 0
+      build_ms = 111
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9592ms]
+      kind = microtasks
+      label = event_handler
+      ms = 198
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9592ms]
+      kind = task
+      label = Image.complete
+      ms = 198
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9701ms]
+      kind = layout
+      label = build
+      ms = 109
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9702ms]
+      ms = 110
+      style_ms = 0
+      build_ms = 109
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9787ms]
+      kind = microtasks
+      label = event_handler
+      ms = 195
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9787ms]
+      kind = task
+      label = Image.complete
+      ms = 195
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9899ms]
+      kind = layout
+      label = build
+      ms = 112
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9900ms]
+      ms = 113
+      style_ms = 0
+      build_ms = 112
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9987ms]
+      kind = microtasks
+      label = event_handler
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9987ms]
+      kind = task
+      label = Image.complete
+      ms = 200
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.079s]
+      elapsed_ms = 10004
+      depth = 4
+      api_calls_since_last = 84
+      api_calls_total = 19030
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9188
+      api_calls = 17311
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 92
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 92
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.079s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 92
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.079s]
+      rank = 1
+      calls = 32
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.079s]
+      rank = 2
+      calls = 32
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.079s]
+      rank = 3
+      calls = 18
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.079s]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.079s]
+      flushes = 9
+      cache_hits = 1085
+      ms = 7195
+      max_ms = 3302
+      style_ms = 0
+      build_ms = 7174
+      compute_ms = 17
+      snapshot_ms = 4
+      incomplete = 0
+      by_dirty = 9
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 9
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.099s]
+      kind = layout
+      label = build
+      ms = 112
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.1s]
+      ms = 113
+      style_ms = 0
+      build_ms = 112
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.185s]
+      kind = microtasks
+      label = event_handler
+      ms = 198
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.185s]
+      kind = task
+      label = Image.complete
+      ms = 198
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.185s]
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+      heap_used_mb = 24
+      heap_total_mb = 29
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js>
+        eM:1
+        rn:1
+        rt:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.302s]
+      kind = layout
+      label = build
+      ms = 116
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.303s]
+      ms = 117
+      style_ms = 0
+      build_ms = 116
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.402s]
+      kind = microtasks
+      label = event_handler
+      ms = 216
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.402s]
+      kind = task
+      label = Image.complete
+      ms = 217
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.521s]
+      kind = layout
+      label = build
+      ms = 119
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.521s]
+      ms = 119
+      style_ms = 0
+      build_ms = 119
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.614s]
+      kind = microtasks
+      label = event_handler
+      ms = 212
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.614s]
+      kind = task
+      label = Image.complete
+      ms = 212
+      api_calls = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.827s]
+      kind = task
+      label = css.motion
+      ms = 213
+      api_calls = 0
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+10.836s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.08s]
+      elapsed_ms = 12005
+      depth = 4
+      api_calls_since_last = 93
+      api_calls_total = 19123
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11189
+      api_calls = 17404
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.08s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1253
+      api_calls = 73
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.08s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1253
+      api_calls = 73
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.08s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1236
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 1
+      calls = 16
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 2
+      calls = 16
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 3
+      calls = 8
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.08s]
+      rank = 5
+      calls = 6
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, core.js.Function, ?core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.forEach)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.081s]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.081s]
+      rank = 7
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.081s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.081s]
+      flushes = 12
+      cache_hits = 1446
+      ms = 7544
+      max_ms = 3302
+      style_ms = 0
+      build_ms = 7521
+      compute_ms = 18
+      snapshot_ms = 5
+      incomplete = 0
+      by_dirty = 12
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 12
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.021s]
+      kind = layout
+      label = build
+      ms = 3177
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.022s]
+      ms = 3178
+      style_ms = 0
+      build_ms = 3177
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.022s]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 24
+      heap_total_mb = 29
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js>
+        a:1
+        le:1
+        ac:1
+        e:35
+        <anonymous>:35
+        sb:1
+        lx:1
+        <anonymous>:1
+        V:1
+        Z:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.082s]
+      elapsed_ms = 14007
+      depth = 4
+      api_calls_since_last = 26
+      api_calls_total = 19149
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13191
+      api_calls = 17430
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3255
+      api_calls = 99
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3255
+      api_calls = 99
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 59
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 1
+      calls = 4
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 2
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 3
+      calls = 3
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, core.js.Function, ?core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.forEach)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.removeAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.082s]
+      flushes = 13
+      cache_hits = 1447
+      ms = 10722
+      max_ms = 3302
+      style_ms = 0
+      build_ms = 10698
+      compute_ms = 18
+      snapshot_ms = 6
+      incomplete = 0
+      by_dirty = 13
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 13
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.161s]
+      kind = layout
+      label = build
+      ms = 138
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.162s]
+      ms = 139
+      style_ms = 0
+      build_ms = 138
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1533
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.162s]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 24
+      heap_total_mb = 29
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js>
+        a:1
+        le:1
+        ac:1
+        e:2000
+        <anonymous>:2000
+        sb:1
+        lx:1
+        <anonymous>:1
+        V:1
+        Z:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.165s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 3338
+      api_calls = 176
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.165s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 3338
+      api_calls = 176
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.082s]
+      elapsed_ms = 16007
+      depth = 4
+      api_calls_since_last = 92
+      api_calls_total = 19241
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15191
+      api_calls = 17522
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.082s]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 1917
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 1917
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1912
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 1
+      calls = 17
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 2
+      calls = 9
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 5
+      calls = 6
+      api = core.webapi.modules.storage.storage.Lookup fn (*core.webapi.modules.storage.storage.Lookup, ?[]const u8, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.storage.storage.Lookup.setItem)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 6
+      calls = 5
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.storage.storage.Lookup fn (*core.webapi.modules.storage.storage.Lookup, ?[]const u8, *core.browser.Frame) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.083s]
+      flushes = 14
+      cache_hits = 1448
+      ms = 10861
+      max_ms = 3302
+      style_ms = 0
+      build_ms = 10836
+      compute_ms = 18
+      snapshot_ms = 7
+      incomplete = 0
+      by_dirty = 14
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 14
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.264s]
+      kind = layout
+      label = build
+      ms = 3094
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.265s]
+      ms = 3095
+      style_ms = 0
+      build_ms = 3094
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1535
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+17.349s]
+      api = core.webapi.modules.dom.MutationObserver.MutationRecord fn (*const core.webapi.modules.dom.MutationObserver.MutationRecord) *core.webapi.modules.dom.Node
+      heap_used_mb = 24
+      heap_total_mb = 29
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://trello-bifrost.prod-east.frontend.public.atl-paas.net/assets/trello-test-page.aefaafd1.js>
+        <anonymous>:1
+        <anonymous>:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.437s]
+      kind = microtasks
+      label = event_handler
+      ms = 3272
+      api_calls = 438
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.437s]
+      kind = task
+      label = css.motion.event
+      ms = 3272
+      api_calls = 453
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.651s]
+      kind = task
+      label = css.motion
+      ms = 103
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.084s]
+      elapsed_ms = 18009
+      depth = 3
+      api_calls_since_last = 3390
+      api_calls_total = 22631
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17193
+      api_calls = 20912
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 424
+      api_calls = 7
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 422
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 1
+      calls = 2675
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 2
+      calls = 47
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 3
+      calls = 44
+      api = core.webapi.modules.collections.HTMLOptionsCollection fn (*core.webapi.modules.collections.HTMLOptionsCollection, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 4
+      calls = 42
+      api = core.webapi.modules.element.html.Option fn (*core.webapi.modules.element.html.Option, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 5
+      calls = 36
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 6
+      calls = 34
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 7
+      calls = 33
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      rank = 8
+      calls = 30
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.084s]
+      flushes = 15
+      cache_hits = 1575
+      ms = 13956
+      max_ms = 3302
+      style_ms = 0
+      build_ms = 13930
+      compute_ms = 19
+      snapshot_ms = 7
+      incomplete = 0
+      by_dirty = 15
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 15
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.074s]

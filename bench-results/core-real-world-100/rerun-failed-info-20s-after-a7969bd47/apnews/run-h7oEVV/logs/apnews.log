@@ -1,0 +1,832 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-rXViFG/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+66ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-rXViFG/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+117ms]
+      url = https://apnews.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+451ms]
+      status = 200
+      content_type = text/html;charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+451ms]
+      bytes = 4120
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+598ms]
+      bytes = 3289583
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+601ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 817
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+601ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+601ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1397
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+602ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+602ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 385
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+602ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+602ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 42
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+602ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+816ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=apnews.com
+      kind = javascript
+      cacheable = true
+      bytes = 32339
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+820ms]
+      src = https://experiments.parsely.com/vip-experiments.js?apiKey=apnews.com
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+922ms]
+      src = https://apcdp.apnews.com/script.js
+      kind = javascript
+      cacheable = true
+      bytes = 142319
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+940ms]
+      0 = 
+  arg(1): [BC][DEBUG] article:section meta tag unavailable. (string)
+ stack: 
+        <https://apcdp.apnews.com/script.js>
+        _getPrimarySection:18
+        onPrepare:7
+        handlePreListeners:114
+        checkPreListeners:127
+        a:274
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:278
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+940ms]
+      text = arg(1): [BC][DEBUG] article:section meta tag unavailable. (string)
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+940ms]
+      0 = 
+  arg(1): [BC][DEBUG] keyword meta tag unavailable. (string)
+ stack: 
+        <https://apcdp.apnews.com/script.js>
+        _getKeywords:28
+        onPrepare:8
+        handlePreListeners:114
+        checkPreListeners:127
+        a:274
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:276
+        <anonymous>:278
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+940ms]
+      text = arg(1): [BC][DEBUG] keyword meta tag unavailable. (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+943ms]
+      src = https://apcdp.apnews.com/script.js
+      ms = 20
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+943ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 103
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+943ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+943ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 397
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+943ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+944ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 356
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+944ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+944ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 617
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+944ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+944ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 354
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+944ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+944ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3544
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+944ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+945ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 865
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+945ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+945ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1090
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+945ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+945ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 4038
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+946ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+946ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 383
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+946ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+946ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 334
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+946ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+946ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 437
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+946ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+946ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 194
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+946ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+946ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 8636
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+958ms]
+      src = https://apnews.com/
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+958ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2182
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+958ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+958ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 478
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+958ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+958ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5677
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+962ms]
+      src = https://apnews.com/
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+962ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2925
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+962ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+962ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 874
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+962ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+963ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 69
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+963ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+963ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1064
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+963ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+963ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 261
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+963ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+963ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 10311
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+964ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+964ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3014
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+964ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+964ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 608
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+965ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+965ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2643
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+965ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+965ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 262
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+965ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+968ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 765
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+968ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1015ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 765
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1015ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1019ms]
+      src = https://apnews.com/
+      kind = javascript
+      cacheable = false
+      bytes = 700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1019ms]
+      src = https://apnews.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1516ms]
+      src = https://live.primis.tech/live/liveView.php?s=122330
+      kind = javascript
+      cacheable = true
+      bytes = 69364
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1637ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 37
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1639ms]
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122330
+      ms = 123
+      api_calls = 50
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1639ms]
+      src = https://live.primis.tech/live/liveView.php?s=122330
+      ms = 123
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1795ms]
+      src = https://live.primis.tech/live/liveView.php?s=122329
+      kind = javascript
+      cacheable = true
+      bytes = 69363
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2077ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 685
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1478
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2077ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1478
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2077ms]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 282
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2077ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 253
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 1
+      calls = 140
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 2
+      calls = 36
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.webcrypto.Crypto
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 3
+      calls = 31
+      api = core.webapi.modules.webcrypto.Crypto fn (*const core.webapi.modules.webcrypto.Crypto, core.js.Object) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.webcrypto.Crypto.getRandomValues)).@"fn".return_type.?).error_union.error_set!core.js.Object
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 4
+      calls = 30
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 5
+      calls = 23
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 6
+      calls = 19
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 7
+      calls = 19
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 8
+      calls = 18
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4078ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3479
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4078ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 3479
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4078ms]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 2283
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2254
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6080ms]
+      elapsed_ms = 6004
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5481
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 5481
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 4285
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 4256
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8081ms]
+      elapsed_ms = 8005
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8081ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7482
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8081ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 7482
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8081ms]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 6286
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8081ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 6257
+      api_calls = 0
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+9796ms]
+      ms = 8000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.082s]
+      elapsed_ms = 10006
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9483
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 9483
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 8287
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 8258
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.083s]
+      elapsed_ms = 12007
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11484
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.083s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 11484
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.083s]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 10288
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 10259
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.083s]
+      elapsed_ms = 14007
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13484
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 13484
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 12288
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 12259
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.084s]
+      elapsed_ms = 16008
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15485
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 15485
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 14289
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.084s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 14260
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.085s]
+      elapsed_ms = 18009
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 685
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17486
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 17486
+      api_calls = 685
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 2
+      kind = script
+      label = https://live.primis.tech/live/liveView.php?s=122329
+      running_ms = 16290
+      api_calls = 48
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.085s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 16261
+      api_calls = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.074s]

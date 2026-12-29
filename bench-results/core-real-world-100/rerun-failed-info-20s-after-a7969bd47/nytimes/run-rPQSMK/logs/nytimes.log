@@ -1,0 +1,562 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-rLL4TM/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+63ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-rLL4TM/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+113ms]
+      url = https://www.nytimes.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+554ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+554ms]
+      bytes = 9891
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+638ms]
+      bytes = 1455196
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+640ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 394
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+641ms]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+641ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3818
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+641ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+642ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 7421
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+643ms]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+643ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 345
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+643ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+646ms]
+      src = https://www.nytimes.com/
+      kind = importmap
+      cacheable = false
+      bytes = 968
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+646ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+646ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11322
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+647ms]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+648ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 54177
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+659ms]
+      src = https://www.nytimes.com/
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+659ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 3418
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+660ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+660ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 5372
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+660ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+661ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 38300
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+665ms]
+      0 = 
+  arg(1): limitedAds is not set, defaulting to false (string)
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+666ms]
+      src = https://www.nytimes.com/
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+666ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1119
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+666ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+666ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 832
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+667ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+691ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1693
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+692ms]
+      src = https://www.nytimes.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+707ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 834106
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+713ms]
+      src = https://www.nytimes.com/
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+713ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2689
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+713ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+713ms]
+      src = https://www.nytimes.com/
+      kind = javascript
+      cacheable = false
+      bytes = 144
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+713ms]
+      src = https://www.nytimes.com/
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2074ms]
+      elapsed_ms = 2001
+      depth = 2
+      api_calls_since_last = 638
+      api_calls_total = 638
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1436
+      api_calls = 638
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 1345
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 1
+      calls = 400
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 2
+      calls = 27
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 3
+      calls = 17
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 4
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 5
+      calls = 10
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 6
+      calls = 9
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 7
+      calls = 9
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 8
+      calls = 9
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3678ms]
+      kind = task
+      label = css.motion
+      ms = 2949
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3684ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3046
+      api_calls = 638
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4075ms]
+      elapsed_ms = 4002
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 638
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+5040ms]
+      api = core.webapi.modules.net.XMLHttpRequest fn (*const core.webapi.modules.net.XMLHttpRequest) u32
+      heap_used_mb = 6
+      heap_total_mb = 8
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nytimes.com/>
+        d.onreadystatechange:1
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+5096ms]
+      source = xhr
+      url = https://als-svc.nytimes.com/als?uri=https%3A%2F%2Fwww.nytimes.com%2Fpages%2Findex.html&typ=hp&prop=nyt&plat=web
+      status = 200
+      len = 2836
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5340ms]
+      src = https://launchpad-wrapper.privacymanager.io/9fab0bf6-df63-42ca-acc5-caf4de668f40/launchpad-liveramp.js
+      kind = javascript
+      cacheable = true
+      bytes = 2319
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+5379ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 147
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5380ms]
+      src = https://launchpad-wrapper.privacymanager.io/9fab0bf6-df63-42ca-acc5-caf4de668f40/launchpad-liveramp.js
+      ms = 39
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6076ms]
+      elapsed_ms = 6003
+      depth = 3
+      api_calls_since_last = 32
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 696
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 629
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 629
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 1
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 2
+      calls = 4
+      api = core.webapi.modules.net.XMLHttpRequest fn (*const core.webapi.modules.net.XMLHttpRequest) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 3
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.element.html.IFrame fn (*core.webapi.modules.element.html.IFrame, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.IFrame.setName)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setCssText)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.storage.storage.Lookup fn (*core.webapi.modules.storage.storage.Lookup, ?[]const u8, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.storage.storage.Lookup.setItem)).@"fn".return_type.?).error_union.error_set!void
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8077ms]
+      elapsed_ms = 8004
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2697
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 2630
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 2630
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.078s]
+      elapsed_ms = 10005
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 4698
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 4631
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 4631
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.079s]
+      elapsed_ms = 12006
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.079s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 6699
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.079s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 6632
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.079s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 6632
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.08s]
+      elapsed_ms = 14007
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 8700
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.08s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 8633
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.08s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 8633
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.081s]
+      elapsed_ms = 16008
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 10701
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 10634
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 10634
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.083s]
+      elapsed_ms = 18010
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 670
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 12703
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 12636
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 12636
+      api_calls = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.075s]

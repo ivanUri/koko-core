@@ -1,0 +1,764 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Ny7ocN/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+64ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Ny7ocN/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+183ms]
+      url = https://miro.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1430ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1430ms]
+      bytes = 10255
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2075ms]
+      elapsed_ms = 2001
+      depth = 0
+      api_calls_since_last = 0
+      api_calls_total = 0
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+2281ms]
+      bytes = 1512917
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2283ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 219
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2283ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+      heap_used_mb = 2
+      heap_total_mb = 4
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://miro.com/>
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2283ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2288ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1871
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2288ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2288ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 341
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2289ms]
+      src = https://miro.com/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2289ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 530
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2290ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2358ms]
+      url = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 6
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2387ms]
+      url = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 8
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2416ms]
+      url = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 10
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2445ms]
+      url = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 12
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2457ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1140
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2457ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2457ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 801
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2458ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2458ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11458
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2458ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2458ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 787
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2459ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2459ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 109
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2459ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2459ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 192
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2460ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2461ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 30
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2461ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2461ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 100
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2461ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3739ms]
+      src = https://mirostatic.com/website/services-provider-scripts/optanonWrapper.js
+      kind = javascript
+      cacheable = true
+      bytes = 7864
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3740ms]
+      src = https://mirostatic.com/website/services-provider-scripts/optanonWrapper.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3872ms]
+      src = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 20948
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3874ms]
+      src = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/otSDKStub.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3874ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1596
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3874ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3884ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1602
+      api_calls = 83
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4077ms]
+      elapsed_ms = 4003
+      depth = 2
+      api_calls_since_last = 83
+      api_calls_total = 83
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1795
+      api_calls = 83
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4077ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 193
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 1
+      calls = 23
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 2
+      calls = 9
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 3
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.net.URLSearchParams fn (*const core.webapi.modules.net.URLSearchParams, []const u8) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4077ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5521ms]
+      kind = task
+      label = css.motion
+      ms = 1637
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+5521ms]
+      api = core.webapi.modules.element.html.Link fn (*core.webapi.modules.element.html.Link, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.AttributeReflection.String(core.webapi.modules.element.html.Link,"media"[0..5]).set)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 10
+      heap_total_mb = 15
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <anonymous>
+        <anonymous>:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5522ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3240
+      api_calls = 84
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5551ms]
+      source = Animation.ready
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5554ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5554ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5554ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 134
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5554ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5554ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5554ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5554ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 2084
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5555ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5555ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 91886
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 145
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1431
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 10721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 118
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5556ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+5619ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/4133a0ef-6999-461d-909d-24f2b05bbc15.json
+      status = 200
+      len = 5448
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5671ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      kind = javascript
+      cacheable = true
+      bytes = 496831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5702ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      ms = 30
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+5793ms]
+      source = xhr
+      url = https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+      status = 200
+      len = 66
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5815ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+      bytes = 2015700
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5922ms]
+      kind = script
+      label = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 107
+      api_calls = 135
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5922ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 107
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5922ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 13
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5929ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5929ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 43218
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5929ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5929ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 62
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5929ms]
+      src = https://www.youtube.com/embed/3ODE5xkD7Uo?v=3ODE5xkD7Uo&t=1s&start=1s&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5929ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 375
+      api_calls = 1250
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6004
+      depth = 3
+      api_calls_since_last = 1486
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 556
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 149
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 134
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 1
+      calls = 322
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 2
+      calls = 196
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 3
+      calls = 104
+      api = core.webapi.modules.performance-timeline.Performance fn (*core.webapi.modules.performance-timeline.Performance) *core.webapi.modules.performance-timeline.Performance.PerformanceTiming
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 4
+      calls = 99
+      api = core.webapi.modules.performance-timeline.Performance.PerformanceTiming fn (*const core.webapi.modules.performance-timeline.Performance.PerformanceTiming) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 5
+      calls = 93
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 6
+      calls = 82
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 7
+      calls = 76
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 8
+      calls = 48
+      api = core.webapi.modules.animation.Animation fn (*core.webapi.modules.animation.Animation, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.animation.Animation.getReady)).@"fn".return_type.?).error_union.error_set!core.js.Promise
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8079ms]
+      elapsed_ms = 8005
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2557
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 2150
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8079ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 2135
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.08s]
+      elapsed_ms = 10006
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 4558
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 4151
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 4136
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.081s]
+      elapsed_ms = 12007
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 6559
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 6152
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.081s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 6137
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.082s]
+      elapsed_ms = 14008
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 8560
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 8153
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.082s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 8138
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.083s]
+      elapsed_ms = 16009
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 10561
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 10154
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.083s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 10139
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.084s]
+      elapsed_ms = 18010
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 1569
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 12562
+      api_calls = 1485
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 12155
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.084s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 12140
+      api_calls = 0
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.072s]
