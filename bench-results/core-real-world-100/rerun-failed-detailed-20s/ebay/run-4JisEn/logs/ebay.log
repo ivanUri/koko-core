@@ -1,0 +1,2707 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-R1gME3/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+63ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-R1gME3/Default/Storage.sqlite
+
+[0;36mDEBUG[0m app : startup . . . . . . . . . . . . . . . . . . . . . [0m[+70ms]
+      mode = fetch
+      dump_mode = html
+      url = https://www.ebay.com/
+      snapshot = false
+
+[0;36mDEBUG[0m app : fetch create page . . . . . . . . . . . . . . . . [0m[+73ms]
+      url = https://www.ebay.com/
+
+[0;36mDEBUG[0m browser : create page . . . . . . . . . . . . . . . . . [0m[+73ms]
+
+[0;36mDEBUG[0m frame : frame.init . . . . . . . . . . . . . . . . . .  [0m[+73ms]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+181ms]
+      name = frame.runIdleTasks
+      run_in_ms = 200
+      low_priority = true
+
+[0;36mDEBUG[0m app : fetch navigate start . . . . . . . . . . . . . .  [0m[+181ms]
+      url = https://www.ebay.com/
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+181ms]
+      url = https://www.ebay.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+181ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://www.ebay.com/
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+181ms]
+      url = https://www.ebay.com/
+      hash = 4f0783365fcc0c95d96e5d4969cb7103d88605e25b80d9155f86b9f816006004
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+181ms]
+      url = https://www.ebay.com/
+      hash = 4f0783365fcc0c95d96e5d4969cb7103d88605e25b80d9155f86b9f816006004
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+182ms]
+      url = https://www.ebay.com/
+
+[0;36mDEBUG[0m app : fetch navigate submitted . . . . . . . . . . . .  [0m[+182ms]
+      url = https://www.ebay.com/
+      frame_url = https://www.ebay.com/
+
+[0;36mDEBUG[0m app : fetch wait start . . . . . . . . . . . . . . . .  [0m[+182ms]
+      url = https://www.ebay.com/
+      wait_ms = 18500
+      wait_until = domcontentloaded
+
+[0;36mDEBUG[0m cache : no store . . . . . . . . . . . . . . . . . . .  [0m[+434ms]
+      url = https://www.ebay.com/
+      code = 403
+      reason = status
+
+[0;36mDEBUG[0m http : intercept header . . . . . . . . . . . . . . . . [0m[+434ms]
+      url = https://www.ebay.com/
+      status = 403
+      content_length = null
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+434ms]
+      status = 403
+      content_type = text/html
+
+[0;32mINFO[0m  frame : navigate non-2xx document . . . . . . . . . . . [0m[+434ms]
+      url = https://www.ebay.com/
+      status = 403
+      type = root
+      content_type = text/html
+
+[0;36mDEBUG[0m frame : navigate header . . . . . . . . . . . . . . . . [0m[+434ms]
+      url = https://www.ebay.com/
+      status = 403
+      content_type = text/html
+      type = root
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+434ms]
+      name = Frame.deferNavigated
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+434ms]
+      url = https://www.ebay.com/
+      len = 1726
+
+[0;36mDEBUG[0m frame : navigate first chunk . . . . . . . . . . . . .  [0m[+434ms]
+      content_type = .{ .text_html = void }
+      len = 1726
+      type = root
+      url = https://www.ebay.com/
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+434ms]
+      bytes = 1726
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+435ms]
+      url = https://www.ebay.com/
+      len = 170
+
+[0;36mDEBUG[0m http : release connection . . . . . . . . . . . . . . . [0m[+435ms]
+      conn_ptr = 4481396736
+      transport = http
+      origin = frame_navigation
+
+[0;36mDEBUG[0m http : intercept done . . . . . . . . . . . . . . . . . [0m[+435ms]
+      url = https://www.ebay.com/
+      content_length = 0
+
+[0;36mDEBUG[0m frame : navigate done . . . . . . . . . . . . . . . . . [0m[+435ms]
+      type = root
+      url = https://www.ebay.com/
+      state = html
+
+[0;36mDEBUG[0m frame : commit navigation start . . . . . . . . . . . . [0m[+435ms]
+      type = root
+      url = https://www.ebay.com/
+
+[0;36mDEBUG[0m frame : commit navigation done . . . . . . . . . . . .  [0m[+435ms]
+      type = root
+      url = https://www.ebay.com/
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+435ms]
+      bytes = 1896
+
+[0;36mDEBUG[0m frame : parse html deferred . . . . . . . . . . . . . . [0m[+435ms]
+      type = root
+      url = https://www.ebay.com/
+      len = 1896
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+435ms]
+      name = Frame.deferDocumentParse
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m frame : frame load complete . . . . . . . . . . . . . . [0m[+435ms]
+      url = https://www.ebay.com/
+      type = root
+      state = deferred_html
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+435ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+435ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+435ms]
+      name = Frame.deferNavigated
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+435ms]
+      name = Frame.deferDocumentParse
+
+[0;36mDEBUG[0m frame : parse html start . . . . . . . . . . . . . . .  [0m[+435ms]
+      type = root
+      url = https://www.ebay.com/
+      len = 1896
+      charset = UTF-8
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+435ms]
+      ctx = parsing
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      element = <script type="text/javascript" src="/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724" defer>
+      stack = 
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+435ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+435ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      hash = 7138b00d6e7b587ebdecd7a3ed48a68971f50a075c5d0fa06fbd0b9b5b1a3e19
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+435ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      hash = 7138b00d6e7b587ebdecd7a3ed48a68971f50a075c5d0fa06fbd0b9b5b1a3e19
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+435ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+435ms]
+      req = GET https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+
+[0;36mDEBUG[0m frame : parse html done . . . . . . . . . . . . . . . . [0m[+435ms]
+      type = root
+      url = https://www.ebay.com/
+      len = 1896
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+436ms]
+      name = css.motion
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+436ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+436ms]
+      name = css.motion
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+436ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+436ms]
+      name = frame.runIdleTasks
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+437ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+437ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+437ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+437ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept header . . . . . . . . . . . . . . . . [0m[+460ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      status = 200
+      content_length = 180617
+
+[0;36mDEBUG[0m http : script header . . . . . . . . . . . . . . . . .  [0m[+460ms]
+      req = GET https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      status = 200
+      content_type = application/javascript
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+460ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12306
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+460ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 15216
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+460ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11393
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+460ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 7009
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+460ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+460ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+460ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+460ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+460ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+462ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+462ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+462ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+462ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+465ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+465ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+465ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+465ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+469ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 9174
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+469ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 6333
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+469ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 10088
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+469ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 10342
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+469ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+469ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+469ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+469ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+469ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 25
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+471ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 9601
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+471ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 8284
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+471ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 6321
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+471ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 7424
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+471ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+471ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+471ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+471ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+471ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 15
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+472ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+472ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+472ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+472ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+475ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+475ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+475ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+475ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+476ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 8058
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+476ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 10950
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+476ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11549
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+476ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 10785
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+476ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+476ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+476ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+476ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+476ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 29
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+477ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12443
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+477ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 13129
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+477ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12637
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+477ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12081
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+477ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 23
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+477ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+477ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+477ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+477ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+477ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+477ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+477ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+477ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+480ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12870
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+480ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12791
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+480ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 13413
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+480ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11818
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+480ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+480ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+480ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+480ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+480ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 33
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+480ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+480ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+480ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+480ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+481ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11877
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+481ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11978
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+481ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12606
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+481ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12446
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+481ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+481ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+481ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+481ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+481ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 22
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+482ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12356
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+482ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12136
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+482ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 13348
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+482ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 13550
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+482ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+482ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+482ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+482ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+482ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 48
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+484ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 13342
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+484ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12300
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+484ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12534
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+484ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 9891
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+484ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+484ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+484ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+484ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+484ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 10
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+486ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 6644
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+486ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12107
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+486ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11168
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+486ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 11733
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+486ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+486ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+486ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+486ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+486ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 12
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+488ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 7622
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+488ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 5733
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+488ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 9502
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+488ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 10248
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+488ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+488ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+488ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+488ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+488ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 25
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+488ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      len = 1124
+
+[0;36mDEBUG[0m http : release connection . . . . . . . . . . . . . . . [0m[+488ms]
+      conn_ptr = 4481396736
+      transport = http
+      origin = unknown
+
+[0;36mDEBUG[0m browser : http cache . . . . . . . . . . . . . . . . .  [0m[+488ms]
+      key = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      metadata = url=https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724 | status=200 | content_type=application/javascript | max_age=21600 | vary=[]
+
+[0;36mDEBUG[0m cache : put . . . . . . . . . . . . . . . . . . . . . . [0m[+489ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      hash = 7138b00d6e7b587ebdecd7a3ed48a68971f50a075c5d0fa06fbd0b9b5b1a3e19
+      body_len = 480514
+
+[0;36mDEBUG[0m browser : http.cache.put . . . . . . . . . . . . . . .  [0m[+489ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+
+[0;36mDEBUG[0m http : intercept done . . . . . . . . . . . . . . . . . [0m[+489ms]
+      url = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      content_length = 180617
+
+[0;36mDEBUG[0m http : script fetch complete . . . . . . . . . . . . .  [0m[+489ms]
+      req = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+489ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+489ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+489ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+490ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+490ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+490ms]
+      name = ScriptManager.deferEvaluate
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+490ms]
+      src = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      kind = javascript
+      cacheable = true
+      bytes = 480514
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = touchmove
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = touchstart
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = touchend
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = touchcancel
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = mousemove
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = click
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = mousedown
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = mouseup
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = keydown
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = keyup
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+574ms]
+      type = keypress
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+575ms]
+      type = scroll
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+575ms]
+      type = scrollend
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+575ms]
+      name = window.setTimeout
+      run_in_ms = 2000
+      low_priority = false
+
+[0;36mDEBUG[0m frame : cookie expires date . . . . . . . . . . . . . . [0m[+576ms]
+      date = Thu, 01 Jan 1970 00:00:00 UTC
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+577ms]
+      type = load
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+577ms]
+      type = load
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+577ms]
+      type = ak_cpr_chlg_init
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+577ms]
+      type = focus
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+577ms]
+      type = blur
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+577ms]
+      name = window.setInterval
+      run_in_ms = 300000
+      low_priority = false
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+577ms]
+      src = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      success = true
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+577ms]
+      name = ScriptManager.elementCallback
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+577ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+577ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+577ms]
+      name = Frame.deferPump
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+577ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+577ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+577ms]
+      src = https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724
+      ms = 87
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+577ms]
+      name = css.motion
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m event : eventManager.dispatch . . . . . . . . . . . . . [0m[+577ms]
+      type = DOMContentLoaded
+      bubbles = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+577ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+577ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+577ms]
+      name = ScriptManager.elementCallback
+
+[0;36mDEBUG[0m event : eventManager.dispatch . . . . . . . . . . . . . [0m[+577ms]
+      type = load
+      bubbles = false
+
+[0;36mDEBUG[0m event : dispatchDirect . . . . . . . . . . . . . . . .  [0m[+577ms]
+      type = load
+      context = page load
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+580ms]
+      type = visibilitychange
+      capture = false
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+580ms]
+      type = visibilitychange
+      capture = false
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+580ms]
+      name = window.setInterval
+      run_in_ms = 1000
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+580ms]
+      name = window.setTimeout
+      run_in_ms = 50
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+580ms]
+      name = window.setInterval
+      run_in_ms = 1000
+      low_priority = false
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+580ms]
+      name = window.setTimeout
+      run_in_ms = 10000
+      low_priority = false
+
+[0;36mDEBUG[0m frame : load . . . . . . . . . . . . . . . . . . . . .  [0m[+580ms]
+      url = https://www.ebay.com/
+      type = root
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+580ms]
+      name = Frame.deferPump
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+580ms]
+      name = css.motion
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+580ms]
+      source = timer_callback
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+580ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+580ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;36mDEBUG[0m app : fetch wait done . . . . . . . . . . . . . . . . . [0m[+580ms]
+      url = https://www.ebay.com/
+      frame_url = https://www.ebay.com/
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+580ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+580ms]
+      status = access_denied
+      http_status = 403
+      recommendation = stop
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+580ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+581ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+581ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+581ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+581ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+583ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 1
+      calls = 22
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 2
+      calls = 20
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 3
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 4
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.js.String.OneByte, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.atob)).@"fn".return_type.?).error_union.error_set!core.js.String.OneByte
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.speech.SpeechSynthesis.SpeechSynthesis
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setInterval)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 7
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      rank = 8
+      calls = 3
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+583ms]
+      elapsed_ms = 510
+      api_calls = 96
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+583ms]
+
+[0;36mDEBUG[0m frame : realm.scheduler_suppressed.teardown . . . . . . [0m[+583ms]
+      frame_id = 1
+      current_epoch = 1
+      realm_state = active
+
+[0;36mDEBUG[0m frame : frame.deinit . . . . . . . . . . . . . . . . .  [0m[+583ms]
+      url = https://www.ebay.com/
+      type = root
+
+[0;36mDEBUG[0m unknown_prop : unknown property . . . . . . . . . . . . [0m[+583ms]
+      property = Window:dhNMxDmOVS
+      occurrences = 1
+      first_stack = 
+        <https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724>
+        BR:1
+        bP:1
+        AU:1
+        lc:1
+        zj:1
+        dc:1
+        lc:1
+        H7:1
+        dhNMxDmOVS:1
+        W3V:1
+        HFqfCVSZkx:1
+        <anonymous>:1
+
+[0;36mDEBUG[0m unknown_prop : unknown property . . . . . . . . . . . . [0m[+583ms]
+      property = Window:URLPattern
+      occurrences = 2
+      first_stack = 
+        <url-pattern>
+        <anonymous>:5
+        <anonymous>:606
+
+[0;36mDEBUG[0m unknown_prop : unknown property . . . . . . . . . . . . [0m[+583ms]
+      property = Window:HFqfCVSZkx
+      occurrences = 1
+      first_stack = 
+        <https://www.ebay.com/QJNFR4/Q/6/j5vO_zP9uw/wz3w0m9bQaD7/bx5eaywUEwE/FDsdI0/MQESYDAg?v=df88853a-470e-01d1-cba3-5428c6d81724>
+        t3V:1
+        mwV:1
+        Iw:1
+        Jq:1
+        DnV:1
+        lMV:1
+        H3V:1
+        gU7:1
+        W3V:1
+        HFqfCVSZkx:1
+        <anonymous>:1
+
+[0;36mDEBUG[0m unknown_prop : unknown property . . . . . . . . . . . . [0m[+583ms]
+      property = Window:webkitURL
+      occurrences = 1
+      first_stack = 
+        <url-historical-shim>
+        <anonymous>:60
+        <anonymous>:66
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+585ms]

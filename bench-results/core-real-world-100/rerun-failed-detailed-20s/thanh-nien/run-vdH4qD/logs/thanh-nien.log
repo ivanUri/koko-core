@@ -1,0 +1,3066 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-tvoLjz/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+68ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-tvoLjz/Default/Storage.sqlite
+
+[0;36mDEBUG[0m app : startup . . . . . . . . . . . . . . . . . . . . . [0m[+76ms]
+      mode = fetch
+      dump_mode = html
+      url = https://thanhnien.vn/
+      snapshot = false
+
+[0;36mDEBUG[0m app : fetch create page . . . . . . . . . . . . . . . . [0m[+79ms]
+      url = https://thanhnien.vn/
+
+[0;36mDEBUG[0m browser : create page . . . . . . . . . . . . . . . . . [0m[+79ms]
+
+[0;36mDEBUG[0m frame : frame.init . . . . . . . . . . . . . . . . . .  [0m[+79ms]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+192ms]
+      name = frame.runIdleTasks
+      run_in_ms = 200
+      low_priority = true
+
+[0;36mDEBUG[0m app : fetch navigate start . . . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+192ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://thanhnien.vn/
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+      hash = 33aceb742e9852c06a9100b8e85998f12712f394192cd64506027037f38f5c1d
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+      hash = 33aceb742e9852c06a9100b8e85998f12712f394192cd64506027037f38f5c1d
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+
+[0;36mDEBUG[0m app : fetch navigate submitted . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+      frame_url = https://thanhnien.vn/
+
+[0;36mDEBUG[0m app : fetch wait start . . . . . . . . . . . . . . . .  [0m[+192ms]
+      url = https://thanhnien.vn/
+      wait_ms = 18500
+      wait_until = domcontentloaded
+
+[0;36mDEBUG[0m cache : no store . . . . . . . . . . . . . . . . . . .  [0m[+356ms]
+      url = https://thanhnien.vn/
+      cache_control = no-cache, private
+      reason = cache control
+
+[0;36mDEBUG[0m http : intercept header . . . . . . . . . . . . . . . . [0m[+356ms]
+      url = https://thanhnien.vn/
+      status = 200
+      content_length = 65214
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+356ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;36mDEBUG[0m frame : navigate header . . . . . . . . . . . . . . . . [0m[+356ms]
+      url = https://thanhnien.vn/
+      status = 200
+      content_type = text/html; charset=utf-8
+      type = root
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+356ms]
+      name = Frame.deferNavigated
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+356ms]
+      url = https://thanhnien.vn/
+      len = 13823
+
+[0;36mDEBUG[0m frame : navigate first chunk . . . . . . . . . . . . .  [0m[+356ms]
+      content_type = .{ .text_html = void }
+      len = 13823
+      type = root
+      url = https://thanhnien.vn/
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+356ms]
+      bytes = 13823
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+356ms]
+      url = https://thanhnien.vn/
+      len = 10244
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+379ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+379ms]
+      url = https://thanhnien.vn/
+      len = 5213
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+380ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+380ms]
+      url = https://thanhnien.vn/
+      len = 3630
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+380ms]
+      url = https://thanhnien.vn/
+      len = 11620
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+380ms]
+      url = https://thanhnien.vn/
+      len = 8515
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+395ms]
+      url = https://thanhnien.vn/
+      len = 15564
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+396ms]
+      url = https://thanhnien.vn/
+      len = 5939
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+396ms]
+      url = https://thanhnien.vn/
+      len = 5497
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+396ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+396ms]
+      url = https://thanhnien.vn/
+      len = 1270
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+396ms]
+      url = https://thanhnien.vn/
+      len = 12767
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+402ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+402ms]
+      url = https://thanhnien.vn/
+      len = 8382
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+402ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+402ms]
+      url = https://thanhnien.vn/
+      len = 1219
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+402ms]
+      url = https://thanhnien.vn/
+      len = 12539
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+411ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+411ms]
+      url = https://thanhnien.vn/
+      len = 12524
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+411ms]
+      url = https://thanhnien.vn/
+      len = 16384
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+411ms]
+      url = https://thanhnien.vn/
+      len = 11451
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+411ms]
+      url = https://thanhnien.vn/
+      len = 14779
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+415ms]
+      url = https://thanhnien.vn/
+      len = 3967
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+415ms]
+      url = https://thanhnien.vn/
+      len = 8067
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+415ms]
+      url = https://thanhnien.vn/
+      len = 10071
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+416ms]
+      url = https://thanhnien.vn/
+      len = 1482
+
+[0;36mDEBUG[0m http : intercept data . . . . . . . . . . . . . . . . . [0m[+416ms]
+      url = https://thanhnien.vn/
+      len = 453
+
+[0;36mDEBUG[0m http : release connection . . . . . . . . . . . . . . . [0m[+416ms]
+      conn_ptr = 4523077632
+      transport = http
+      origin = frame_navigation
+
+[0;36mDEBUG[0m http : intercept done . . . . . . . . . . . . . . . . . [0m[+416ms]
+      url = https://thanhnien.vn/
+      content_length = 65214
+
+[0;36mDEBUG[0m frame : navigate done . . . . . . . . . . . . . . . . . [0m[+416ms]
+      type = root
+      url = https://thanhnien.vn/
+      state = html
+
+[0;36mDEBUG[0m frame : commit navigation start . . . . . . . . . . . . [0m[+416ms]
+      type = root
+      url = https://thanhnien.vn/
+
+[0;36mDEBUG[0m frame : commit navigation done . . . . . . . . . . . .  [0m[+416ms]
+      type = root
+      url = https://thanhnien.vn/
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+416ms]
+      bytes = 293704
+
+[0;36mDEBUG[0m frame : parse html deferred . . . . . . . . . . . . . . [0m[+416ms]
+      type = root
+      url = https://thanhnien.vn/
+      len = 293704
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+416ms]
+      name = Frame.deferDocumentParse
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m frame : frame load complete . . . . . . . . . . . . . . [0m[+416ms]
+      url = https://thanhnien.vn/
+      type = root
+      state = deferred_html
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+416ms]
+      source = macrotask_loop
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+416ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+416ms]
+      name = Frame.deferNavigated
+
+[0;36mDEBUG[0m scheduler : scheduler.runTask . . . . . . . . . . . . . [0m[+416ms]
+      name = Frame.deferDocumentParse
+
+[0;36mDEBUG[0m frame : parse html start . . . . . . . . . . . . . . .  [0m[+416ms]
+      type = root
+      url = https://thanhnien.vn/
+      len = 293704
+      charset = UTF-8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+416ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 800
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+417ms]
+      type = DOMContentLoaded
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+417ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+417ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+417ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+417ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+417ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 313
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+417ms]
+      name = css.motion
+      run_in_ms = 0
+      low_priority = false
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+417ms]
+      ctx = parsing
+      url = https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588
+      element = <script async src="https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588" data-endpoint="https://eth.cnnd.vn/seo/redirect-beacon.htm" data-block="0">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:1
+        <anonymous>:1
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+417ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+417ms]
+      url = https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588
+      hash = 4af8107b0ed4798c48389a398b41dc8096d13a6df3c911574c0da9c691f71775
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+417ms]
+      url = https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588
+      hash = 4af8107b0ed4798c48389a398b41dc8096d13a6df3c911574c0da9c691f71775
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+417ms]
+      url = https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+417ms]
+      req = GET https://static.mediacdn.vn/common/js/redirect-guard.js?v=499588
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+417ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+417ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+417ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+417ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+417ms]
+      name = frame.dispatchLoad
+      run_in_ms = 0
+      low_priority = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+417ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4232
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+418ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+418ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+418ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+418ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+418ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 695
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+418ms]
+      ctx = parsing
+      url = https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG
+      element = <script type="text/javascript" async src="https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:11
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+418ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+418ms]
+      url = https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG
+      hash = 5d13e1ee962eea77913b3ff6fa2e34c5ff9e1932273ca7f6f50a07fe1d986c99
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+418ms]
+      url = https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG
+      hash = 5d13e1ee962eea77913b3ff6fa2e34c5ff9e1932273ca7f6f50a07fe1d986c99
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+418ms]
+      url = https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+418ms]
+      req = GET https://www.googletagmanager.com/gtag/js?id=G-DDKGVNZ9BG
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+419ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+419ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+419ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+419ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+419ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1561
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+419ms]
+      type = pointerdown
+      capture = true
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+419ms]
+      type = touchstart
+      capture = true
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+419ms]
+      type = keydown
+      capture = true
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+419ms]
+      type = scroll
+      capture = true
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+419ms]
+      type = wheel
+      capture = true
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+419ms]
+      type = load
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+419ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+419ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+419ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+419ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+419ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 30
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+419ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+419ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+419ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+419ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+420ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 32
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+420ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+420ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+420ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+420ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+420ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://images2.thanhnien.vn/zoom/448_280/528068263637045248/2026/12/29/tnw-nut-giao-vung-vanlong-dien-1798364512726603517124-53-0-1653-2560-crop-1798511991251248712649.jpg
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://images2.thanhnien.vn/zoom/448_280/528068263637045248/2026/12/29/tnw-nut-giao-vung-vanlong-dien-1798364512726603517124-53-0-1653-2560-crop-1798511991251248712649.jpg
+      hash = b9658be50ae826778ae6a7740b629cd803356c446144429814fc5239c0044ec6
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://images2.thanhnien.vn/zoom/448_280/528068263637045248/2026/12/29/tnw-nut-giao-vung-vanlong-dien-1798364512726603517124-53-0-1653-2560-crop-1798511991251248712649.jpg
+      hash = b9658be50ae826778ae6a7740b629cd803356c446144429814fc5239c0044ec6
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://images2.thanhnien.vn/zoom/448_280/528068263637045248/2026/12/29/tnw-nut-giao-vung-vanlong-dien-1798364512726603517124-53-0-1653-2560-crop-1798511991251248712649.jpg
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+420ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 116
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+420ms]
+      ctx = parsing
+      url = https://fzip.thanhnien.vn/prebid.js
+      element = <script type="text/javascript" async src="https://fzip.thanhnien.vn/prebid.js">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+420ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://fzip.thanhnien.vn/prebid.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://fzip.thanhnien.vn/prebid.js
+      hash = f3067cbc2e46964d041ff78dd778434a521eb2a844a81f1ccf7f5dd421778cc4
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://fzip.thanhnien.vn/prebid.js
+      hash = f3067cbc2e46964d041ff78dd778434a521eb2a844a81f1ccf7f5dd421778cc4
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://fzip.thanhnien.vn/prebid.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+420ms]
+      req = GET https://fzip.thanhnien.vn/prebid.js
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+420ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+420ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+420ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+420ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+420ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 907
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+420ms]
+      ctx = parsing
+      url = https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312
+      element = <script src="https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312" type="module">
+      stack = 
+        <https://thanhnien.vn/>
+        e:3
+        <anonymous>:3
+        <anonymous>:3
+        <anonymous>:3
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+420ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312
+      hash = 93345f781ee7570eda314dbf1e57851f0e09b270965eb494a51b1ef332f009f2
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312
+      hash = 93345f781ee7570eda314dbf1e57851f0e09b270965eb494a51b1ef332f009f2
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+420ms]
+      url = https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+420ms]
+      req = GET https://sdk.mrf.io/statics/marfeel-sdk.js?id=8312
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+421ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+421ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+421ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+421ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+421ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2576
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+421ms]
+      ctx = parsing
+      url = https://static.amcdn.vn/tka/cdn.js
+      element = <script type="text/javascript" async src="https://static.amcdn.vn/tka/cdn.js">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:10
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+421ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.amcdn.vn/tka/cdn.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://static.amcdn.vn/tka/cdn.js
+      hash = 925b64bbe56a452bb777201516dcca924410905e41d74a25a1acb3aae7c6332d
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://static.amcdn.vn/tka/cdn.js
+      hash = 925b64bbe56a452bb777201516dcca924410905e41d74a25a1acb3aae7c6332d
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://static.amcdn.vn/tka/cdn.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+421ms]
+      req = GET https://static.amcdn.vn/tka/cdn.js
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+421ms]
+      type = script
+      listener_type = onerror
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+421ms]
+      ctx = parsing
+      url = https://media1.admicro.vn/cms/Arf.min.js
+      element = <script type="text/javascript" async src="https://media1.admicro.vn/cms/Arf.min.js">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:11
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+421ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://media1.admicro.vn/cms/Arf.min.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://media1.admicro.vn/cms/Arf.min.js
+      hash = ddfbda4163ff7f0db6d54c5a29e0beb4419be7bbe6c175debf12d7c86af07257
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://media1.admicro.vn/cms/Arf.min.js
+      hash = ddfbda4163ff7f0db6d54c5a29e0beb4419be7bbe6c175debf12d7c86af07257
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://media1.admicro.vn/cms/Arf.min.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+421ms]
+      req = GET https://media1.admicro.vn/cms/Arf.min.js
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+421ms]
+      name = window.setTimeout
+      run_in_ms = 500
+      low_priority = false
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+421ms]
+      ctx = parsing
+      url = https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C
+      element = <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:36
+        <anonymous>:37
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+421ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C
+      hash = 5475856848f07a527c5d8fed7e814010f6b71315ade42d7a4997a24427afae91
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+421ms]
+      url = https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C
+      hash = 5475856848f07a527c5d8fed7e814010f6b71315ade42d7a4997a24427afae91
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+422ms]
+      url = https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+422ms]
+      req = GET https://www.googletagmanager.com/gtm.js?id=GTM-N6KHZR6C
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+422ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+422ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+422ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+422ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+422ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 516
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+422ms]
+      ctx = parsing
+      url = https://deqik.com/tag/corejs/ATM5SR6XGS3FO.js
+      element = <script async src="//deqik.com/tag/corejs/ATM5SR6XGS3FO.js">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:10
+        <anonymous>:11
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+422ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://deqik.com/tag/corejs/ATM5SR6XGS3FO.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+422ms]
+      url = https://deqik.com/tag/corejs/ATM5SR6XGS3FO.js
+      hash = 59674e6024d94bb2b9a26f24786a59862d2c86efcf2c11b1ee400fc512cdca55
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+422ms]
+      url = https://deqik.com/tag/corejs/ATM5SR6XGS3FO.js
+      hash = 59674e6024d94bb2b9a26f24786a59862d2c86efcf2c11b1ee400fc512cdca55
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+422ms]
+      url = https://deqik.com/tag/corejs/ATM5SR6XGS3FO.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+422ms]
+      req = GET https://deqik.com/tag/corejs/ATM5SR6XGS3FO.js
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+422ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+422ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+422ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+422ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+422ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+422ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+422ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+422ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+422ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+422ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1326
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+422ms]
+      name = ResizeObserver.delivery
+      run_in_ms = 0
+      low_priority = false
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+483ms]
+      ms = 57
+      style_ms = 0
+      build_ms = 50
+      compute_ms = 7
+      snapshot_ms = 0
+      nodes = 157
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+483ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+483ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+483ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+483ms]
+      src = https://thanhnien.vn/
+      ms = 61
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+483ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4386
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+484ms]
+      type = scroll
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+484ms]
+      name = ResizeObserver.delivery
+      run_in_ms = 0
+      low_priority = false
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+534ms]
+      ms = 50
+      style_ms = 0
+      build_ms = 50
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 160
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+534ms]
+      name = window.setTimeout
+      run_in_ms = 200
+      low_priority = false
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+534ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+534ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+534ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+534ms]
+      src = https://thanhnien.vn/
+      ms = 51
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+535ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_youtube_fill.svg
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_youtube_fill.svg
+      hash = 0078fa0e831f0992a3f786166453a8fbca874cd13b520f9053113c3ae4e7c7b6
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_youtube_fill.svg
+      hash = 0078fa0e831f0992a3f786166453a8fbca874cd13b520f9053113c3ae4e7c7b6
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_youtube_fill.svg
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+535ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_facebook_full_color.svg
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_facebook_full_color.svg
+      hash = f1b6c2f9be0ccbb9a3f6efa78c3e5df8c6810d06e8ed81fb701ddad37975e0a6
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_facebook_full_color.svg
+      hash = f1b6c2f9be0ccbb9a3f6efa78c3e5df8c6810d06e8ed81fb701ddad37975e0a6
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_facebook_full_color.svg
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+535ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/Icon_Tiktok_fill.svg
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/Icon_Tiktok_fill.svg
+      hash = ede3615c70e90ff101ab9a5dd751858c8480b2e99374d8fadb04e4687d24c258
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/Icon_Tiktok_fill.svg
+      hash = ede3615c70e90ff101ab9a5dd751858c8480b2e99374d8fadb04e4687d24c258
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/Icon_Tiktok_fill.svg
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+535ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_zalo_full_color.svg
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_zalo_full_color.svg
+      hash = 9f37b9dc2723d36f4ca54a2a9cff16d145724ad1fa3f9f5be6680ba1ca248f52
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_zalo_full_color.svg
+      hash = 9f37b9dc2723d36f4ca54a2a9cff16d145724ad1fa3f9f5be6680ba1ca248f52
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://thanhnien-static.mediacdn.vn/thanhnien.vn/image/icon_zalo_full_color.svg
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+535ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-40-nam-trang-chu.svg
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-40-nam-trang-chu.svg
+      hash = 7fdd6307a7ae7435f480f3752bdbd5a14a13fc6dc757c79f6666aa393e4d074a
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-40-nam-trang-chu.svg
+      hash = 7fdd6307a7ae7435f480f3752bdbd5a14a13fc6dc757c79f6666aa393e4d074a
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-40-nam-trang-chu.svg
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+535ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/ava_inter.png
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/ava_inter.png
+      hash = a8d29b76e541e3ffd570d07d99726f5ea38d5899341a6a683fb0ae42f16b7b36
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/ava_inter.png
+      hash = a8d29b76e541e3ffd570d07d99726f5ea38d5899341a6a683fb0ae42f16b7b36
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+535ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/ava_inter.png
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+537ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2480
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = click
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = submit
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = keydown
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = keypress
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = keyup
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = input
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = pointerdown
+      capture = true
+      once = false
+      target = [object Node]
+
+[0;36mDEBUG[0m event : EventManager.register . . . . . . . . . . . . . [0m[+537ms]
+      type = load
+      capture = false
+      once = false
+      target = [object Window]
+
+[0;36mDEBUG[0m scheduler : scheduler.add . . . . . . . . . . . . . . . [0m[+537ms]
+      name = window.setInterval
+      run_in_ms = 200
+      low_priority = false
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+537ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+537ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+537ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+537ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+537ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+537ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+537ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+537ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+538ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 350
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+538ms]
+      ctx = parsing
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js
+      element = <script src="https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+538ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+538ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js
+      hash = 950396b77e59c97b334d253677ba5e0a8224d720a5e834dbbc8b6b165e634939
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+538ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js
+      hash = 950396b77e59c97b334d253677ba5e0a8224d720a5e834dbbc8b6b165e634939
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+538ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+538ms]
+      req = GET https://js.aiservice.vn/rec/thanhnien_web_boxtest_1.js
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+538ms]
+      type = script
+      listener_type = onerror
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1643ms]
+      kind = layout
+      label = build
+      ms = 1102
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1651ms]
+      ms = 1110
+      style_ms = 0
+      build_ms = 1102
+      compute_ms = 7
+      snapshot_ms = 1
+      nodes = 659
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+1651ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+1651ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+1651ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1651ms]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 1113
+      api_calls = 5
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1651ms]
+      src = https://thanhnien.vn/
+      ms = 1113
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1651ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1397
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+1693ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+1693ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+1693ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1693ms]
+      src = https://thanhnien.vn/
+      ms = 41
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1694ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+1694ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+1694ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+1694ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1694ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+1695ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+      hash = 76c98159d8fe9b0b38f20e1009c46ac5a56d0f55bd5367c3033768099ed0fbd3
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+      hash = 76c98159d8fe9b0b38f20e1009c46ac5a56d0f55bd5367c3033768099ed0fbd3
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+1695ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+      hash = 76c98159d8fe9b0b38f20e1009c46ac5a56d0f55bd5367c3033768099ed0fbd3
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+      hash = 76c98159d8fe9b0b38f20e1009c46ac5a56d0f55bd5367c3033768099ed0fbd3
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+1695ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+      hash = 76c98159d8fe9b0b38f20e1009c46ac5a56d0f55bd5367c3033768099ed0fbd3
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1695ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+      hash = 76c98159d8fe9b0b38f20e1009c46ac5a56d0f55bd5367c3033768099ed0fbd3
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+1696ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/logo-avatar-default.svg?v5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1696ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+1696ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+1696ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+1696ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1696ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1696ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+1696ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+1696ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+1696ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1696ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1697ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+1697ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+1697ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+1697ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1697ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1697ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 349
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+1697ms]
+      ctx = parsing
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js
+      element = <script src="https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+1697ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1697ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js
+      hash = a314c66831da7e267a2b09645e6357ccd081fac5872c03993702de6a359113ac
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+1697ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js
+      hash = a314c66831da7e267a2b09645e6357ccd081fac5872c03993702de6a359113ac
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+1698ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+1698ms]
+      req = GET https://js.aiservice.vn/rec/thanhnien_web_boxtest_2.js
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+1698ms]
+      type = script
+      listener_type = onerror
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2080ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 333
+      api_calls_total = 333
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2080ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1664
+      api_calls = 333
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2080ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1664
+      api_calls = 333
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2080ms]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 383
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2080ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 371
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 1
+      calls = 56
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 2
+      calls = 52
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 3
+      calls = 33
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 4
+      calls = 32
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 5
+      calls = 20
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 6
+      calls = 16
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 7
+      calls = 11
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      rank = 8
+      calls = 11
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2080ms]
+      flushes = 3
+      cache_hits = 5
+      ms = 1217
+      max_ms = 1110
+      style_ms = 0
+      build_ms = 1202
+      compute_ms = 14
+      snapshot_ms = 1
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3215ms]
+      kind = layout
+      label = build
+      ms = 1506
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3217ms]
+      ms = 1508
+      style_ms = 0
+      build_ms = 1506
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 853
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+3217ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+3217ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+3217ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3217ms]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 1520
+      api_calls = 5
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3217ms]
+      src = https://thanhnien.vn/
+      ms = 1519
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3218ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 349
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+3218ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+      heap_used_mb = 2
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+3220ms]
+      ctx = parsing
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js
+      element = <script src="https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+3220ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+3220ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js
+      hash = c014133fa3f55e48a85defd6ba56a3ca476cebdba0bb10b987088a67210f8377
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+3220ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js
+      hash = c014133fa3f55e48a85defd6ba56a3ca476cebdba0bb10b987088a67210f8377
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+3220ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+3220ms]
+      req = GET https://js.aiservice.vn/rec/thanhnien_web_boxtest_3.js
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+3220ms]
+      type = script
+      listener_type = onerror
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4081ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 5
+      api_calls_total = 338
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4081ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3665
+      api_calls = 338
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4081ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 3665
+      api_calls = 338
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4081ms]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 863
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4081ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 859
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4081ms]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const core.webapi.modules.dom.Node.NodeOrText, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.append)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4081ms]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnError)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4081ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4081ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4081ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4081ms]
+      flushes = 4
+      cache_hits = 6
+      ms = 2725
+      max_ms = 1508
+      style_ms = 0
+      build_ms = 2708
+      compute_ms = 15
+      snapshot_ms = 2
+      incomplete = 0
+      by_dirty = 4
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 4
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5064ms]
+      kind = layout
+      label = build
+      ms = 1842
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5066ms]
+      ms = 1844
+      style_ms = 0
+      build_ms = 1842
+      compute_ms = 2
+      snapshot_ms = 0
+      nodes = 936
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+5066ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+5066ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+5066ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5066ms]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 1848
+      api_calls = 5
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5066ms]
+      src = https://thanhnien.vn/
+      ms = 1848
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5067ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+5067ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+5067ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+5067ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5067ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5067ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 348
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+5067ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+      heap_used_mb = 2
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+5070ms]
+      ctx = parsing
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js
+      element = <script src="https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+5070ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+5070ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js
+      hash = 31981813906802da19a0a5c845b20d9cab8f0ed9a9680ac43631c7a12b918bf8
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+5070ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js
+      hash = 31981813906802da19a0a5c845b20d9cab8f0ed9a9680ac43631c7a12b918bf8
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+5070ms]
+      url = https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+5070ms]
+      req = GET https://js.aiservice.vn/rec/thanhnien_web_boxtest_4.js
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+5070ms]
+      type = script
+      listener_type = onerror
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6081ms]
+      elapsed_ms = 6002
+      depth = 4
+      api_calls_since_last = 5
+      api_calls_total = 343
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6081ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5665
+      api_calls = 343
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6081ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 5665
+      api_calls = 343
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6081ms]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 1014
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6081ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1010
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const core.webapi.modules.dom.Node.NodeOrText, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.append)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnError)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6082ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6082ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6082ms]
+      flushes = 5
+      cache_hits = 7
+      ms = 4569
+      max_ms = 1844
+      style_ms = 0
+      build_ms = 4550
+      compute_ms = 17
+      snapshot_ms = 2
+      incomplete = 0
+      by_dirty = 5
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7353ms]
+      kind = layout
+      label = build
+      ms = 2282
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7356ms]
+      ms = 2285
+      style_ms = 0
+      build_ms = 2282
+      compute_ms = 2
+      snapshot_ms = 1
+      nodes = 1076
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+7356ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+7356ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+7356ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7356ms]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 2289
+      api_calls = 5
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+7356ms]
+      src = https://thanhnien.vn/
+      ms = 2288
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7356ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+7356ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+7356ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+7356ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+7356ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7357ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 188
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+7357ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+      heap_used_mb = 2
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+7360ms]
+      ctx = parsing
+      url = https://accounts.google.com/gsi/client
+      element = <script type="text/javascript" async src="https://accounts.google.com/gsi/client">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+7360ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://accounts.google.com/gsi/client
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+7360ms]
+      url = https://accounts.google.com/gsi/client
+      hash = 2ca11d6133b5a313fb740fbdb8c4f6a2a99482dd30044c82635e53f43e16df63
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+7360ms]
+      url = https://accounts.google.com/gsi/client
+      hash = 2ca11d6133b5a313fb740fbdb8c4f6a2a99482dd30044c82635e53f43e16df63
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+7361ms]
+      url = https://accounts.google.com/gsi/client
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+7361ms]
+      req = GET https://accounts.google.com/gsi/client
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8083ms]
+      elapsed_ms = 8004
+      depth = 4
+      api_calls_since_last = 97
+      api_calls_total = 440
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8083ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7667
+      api_calls = 440
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8083ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 7667
+      api_calls = 440
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8083ms]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 726
+      api_calls = 97
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8083ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 721
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 1
+      calls = 45
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 2
+      calls = 44
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setType)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.HTMLCollection.iterator)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      flushes = 6
+      cache_hits = 8
+      ms = 6854
+      max_ms = 2285
+      style_ms = 0
+      build_ms = 6832
+      compute_ms = 19
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 6
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 6
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9905ms]
+      kind = layout
+      label = build
+      ms = 2543
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9907ms]
+      ms = 2545
+      style_ms = 0
+      build_ms = 2543
+      compute_ms = 2
+      snapshot_ms = 0
+      nodes = 1255
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+9907ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+9907ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+9907ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9907ms]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 2550
+      api_calls = 97
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9907ms]
+      src = https://thanhnien.vn/
+      ms = 2550
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9907ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+9907ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+9907ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+9907ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9907ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9908ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+9908ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+9908ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+9908ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9908ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9908ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 48
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+9908ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+9908ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+9908ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9908ms]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9908ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 510
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+9908ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 2
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:2
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+9914ms]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+9914ms]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+9914ms]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+9914ms]
+      src = https://thanhnien.vn/
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+9914ms]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 566
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+9914ms]
+      type = script
+      listener_type = onload
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+9915ms]
+      ctx = parsing
+      url = https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js
+      element = <script type="text/javascript" async src="https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+9915ms]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+9915ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js
+      hash = 07726f9a69586755b66d6597088444cbca4e8a336075efffa8c1203b5a931612
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+9915ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js
+      hash = 07726f9a69586755b66d6597088444cbca4e8a336075efffa8c1203b5a931612
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+9915ms]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+9915ms]
+      req = GET https://static.thanhnien.com.vn/thanhnien.vn/web_js/tn.home.09092026v4.min.js
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.084s]
+      elapsed_ms = 10005
+      depth = 4
+      api_calls_since_last = 111
+      api_calls_total = 551
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9668
+      api_calls = 551
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.084s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 9668
+      api_calls = 551
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.084s]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 170
+      api_calls = 110
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.084s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 166
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 1
+      calls = 51
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 2
+      calls = 50
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnLoad)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setType)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.HTMLCollection.iterator)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      flushes = 7
+      cache_hits = 9
+      ms = 9399
+      max_ms = 2545
+      style_ms = 0
+      build_ms = 9375
+      compute_ms = 21
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 7
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 7
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.084s]
+      elapsed_ms = 12005
+      depth = 4
+      api_calls_since_last = 0
+      api_calls_total = 551
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11668
+      api_calls = 551
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 11668
+      api_calls = 551
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 2170
+      api_calls = 110
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 2166
+      api_calls = 0
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      flushes = 7
+      cache_hits = 9
+      ms = 9399
+      max_ms = 2545
+      style_ms = 0
+      build_ms = 9375
+      compute_ms = 21
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 7
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 7
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.802s]
+      kind = layout
+      label = build
+      ms = 2884
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.803s]
+      ms = 2885
+      style_ms = 0
+      build_ms = 2884
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1400
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+12.803s]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+12.803s]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+12.803s]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.803s]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 2889
+      api_calls = 110
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.803s]
+      src = https://thanhnien.vn/
+      ms = 2889
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.803s]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 515
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.803s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 2
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:2
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+12.807s]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+12.807s]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+12.807s]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.807s]
+      src = https://thanhnien.vn/
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.807s]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 104
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+12.807s]
+      ctx = parsing
+      url = https://cdn.onthe.io/io.js/Et5BLNwqiW2L
+      element = <script type="text/javascript" async src="https://cdn.onthe.io/io.js/Et5BLNwqiW2L">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:3
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+12.808s]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://cdn.onthe.io/io.js/Et5BLNwqiW2L
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+12.808s]
+      url = https://cdn.onthe.io/io.js/Et5BLNwqiW2L
+      hash = 5051620ffeaa7d0953cba923d50a4e55c68d1a7b3922a4c2d786bb2a07a2db9e
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+12.808s]
+      url = https://cdn.onthe.io/io.js/Et5BLNwqiW2L
+      hash = 5051620ffeaa7d0953cba923d50a4e55c68d1a7b3922a4c2d786bb2a07a2db9e
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+12.808s]
+      url = https://cdn.onthe.io/io.js/Et5BLNwqiW2L
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+12.808s]
+      req = GET https://cdn.onthe.io/io.js/Et5BLNwqiW2L
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.085s]
+      elapsed_ms = 14006
+      depth = 4
+      api_calls_since_last = 122
+      api_calls_total = 673
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13669
+      api_calls = 673
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 13669
+      api_calls = 673
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 1278
+      api_calls = 115
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1276
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 1
+      calls = 54
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 2
+      calls = 53
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setType)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.HTMLCollection.iterator)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      flushes = 8
+      cache_hits = 10
+      ms = 12284
+      max_ms = 2885
+      style_ms = 0
+      build_ms = 12259
+      compute_ms = 21
+      snapshot_ms = 4
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.484s]
+      kind = layout
+      label = build
+      ms = 2675
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.485s]
+      ms = 2676
+      style_ms = 0
+      build_ms = 2675
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1407
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+15.485s]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+15.485s]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+15.485s]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.485s]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 2678
+      api_calls = 115
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+15.485s]
+      src = https://thanhnien.vn/
+      ms = 2677
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+15.485s]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 960
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+15.485s]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:2
+        <anonymous>:2
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+15.488s]
+      type = script
+      listener_type = onload
+
+[0;36mDEBUG[0m event : Html.setAttributeListener . . . . . . . . . . . [0m[+15.488s]
+      type = script
+      listener_type = onerror
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+15.488s]
+      ctx = parsing
+      url = https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js
+      element = <script type="text/javascript" async src="https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js">
+      stack = 
+        <https://thanhnien.vn/>
+        <anonymous>:2
+        <anonymous>:2
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+15.488s]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+15.488s]
+      url = https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js
+      hash = e4c7ba5d6ca66c5fc87ef23f2c8cc0e1b08934fccb9f9c95983f04bd510c6d80
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+15.488s]
+      url = https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js
+      hash = e4c7ba5d6ca66c5fc87ef23f2c8cc0e1b08934fccb9f9c95983f04bd510c6d80
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+15.488s]
+      url = https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+15.488s]
+      req = GET https://prod.uidapi.com/static/js/uid2-sdk-2.0.0.js
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.085s]
+      elapsed_ms = 16006
+      depth = 4
+      api_calls_since_last = 8
+      api_calls_total = 681
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.086s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15669
+      api_calls = 681
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.086s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 15669
+      api_calls = 681
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.086s]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 600
+      api_calls = 8
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.086s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 595
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnLoad)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, ?core.js.Function.G(.global), *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.setOnError)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setType)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setSrc)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, bool, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setAsync)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.086s]
+      flushes = 9
+      cache_hits = 11
+      ms = 14960
+      max_ms = 2885
+      style_ms = 0
+      build_ms = 14934
+      compute_ms = 21
+      snapshot_ms = 5
+      incomplete = 0
+      by_dirty = 9
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 9
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.047s]
+      kind = layout
+      label = build
+      ms = 2557
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.047s]
+      ms = 2557
+      style_ms = 0
+      build_ms = 2557
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1411
+      retry_nodes = 0
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+18.047s]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+18.047s]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+18.047s]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.047s]
+      kind = script
+      label = https://thanhnien.vn/
+      ms = 2562
+      api_calls = 8
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+18.047s]
+      src = https://thanhnien.vn/
+      ms = 2562
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.047s]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 103
+
+[0;36mDEBUG[0m browser : executed script . . . . . . . . . . . . . . . [0m[+18.047s]
+      src = https://thanhnien.vn/
+      success = true
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.begin . . . . . . . . . .  [0m[+18.047s]
+      source = after_evaluate
+
+[0;36mDEBUG[0m frame : microtask.checkpoint.done . . . . . . . . . . . [0m[+18.047s]
+      frame_id = 1
+      checkpoint_passes = 1
+      pending_after = false
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+18.047s]
+      src = https://thanhnien.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.048s]
+      src = https://thanhnien.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 500
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.051s]
+      api = core.webapi.modules.net.XMLHttpRequestEventTarget fn (*core.webapi.modules.net.XMLHttpRequestEventTarget, ?core.js.Function.G(.temp)) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.XMLHttpRequestEventTarget.setOnLoad)).@"fn".return_type.?).error_union.error_set!void
+      heap_used_mb = 3
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://thanhnien.vn/>
+        loadSprites:2
+        <anonymous>:4
+
+[0;36mDEBUG[0m http : XMLHttpRequest.send . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/sprites.xml?v5
+      body_len = 0
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+18.051s]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/sprites.xml?v5
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/sprites.xml?v5
+      hash = 7460734259e748e46d0a622878181a10f5e1493ebdea79cc02944a7465ee4191
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/sprites.xml?v5
+      hash = 7460734259e748e46d0a622878181a10f5e1493ebdea79cc02944a7465ee4191
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/sprites.xml?v5
+
+[0;36mDEBUG[0m http : request start . . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      method = GET
+      url = https://static.thanhnien.com.vn/thanhnien.vn/image/sprites.xml?v5
+      source = xhr
+      body_len = 0
+
+[0;36mDEBUG[0m http : script queue . . . . . . . . . . . . . . . . . . [0m[+18.051s]
+      ctx = parsing
+      url = https://my.thanhnien.vn/js/notify.min.js?v8
+      element = <script type="text/javascript" async src="https://my.thanhnien.vn/js/notify.min.js?v8">
+      stack = 
+        <https://thanhnien.vn/>
+        loadJsAsync:38
+        <anonymous>:5
+
+[0;36mDEBUG[0m http : interception check . . . . . . . . . . . . . . . [0m[+18.051s]
+      wait_for_interception = false
+      intercepted = 0
+      url = https://my.thanhnien.vn/js/notify.min.js?v8
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://my.thanhnien.vn/js/notify.min.js?v8
+      hash = b46fa7480933df30dc171ad94fdb91307c48047c6080690460906b9621ecbd6a
+      reason = missing
+
+[0;36mDEBUG[0m cache : miss . . . . . . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://my.thanhnien.vn/js/notify.min.js?v8
+      hash = b46fa7480933df30dc171ad94fdb91307c48047c6080690460906b9621ecbd6a
+      reason = missing
+
+[0;36mDEBUG[0m http : intercept start . . . . . . . . . . . . . . . .  [0m[+18.051s]
+      url = https://my.thanhnien.vn/js/notify.min.js?v8
+
+[0;36mDEBUG[0m http : script fetch start . . . . . . . . . . . . . . . [0m[+18.051s]
+      req = GET https://my.thanhnien.vn/js/notify.min.js?v8
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.087s]
+      elapsed_ms = 18008
+      depth = 4
+      api_calls_since_last = 128
+      api_calls_total = 809
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.087s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17671
+      api_calls = 809
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.087s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 17671
+      api_calls = 809
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.087s]
+      level = 2
+      kind = script
+      label = https://thanhnien.vn/
+      running_ms = 39
+      api_calls = 128
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.087s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 34
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 1
+      calls = 59
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 2
+      calls = 58
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 3
+      calls = 1
+      api = core.webapi.modules.net.XMLHttpRequest fn (*core.webapi.modules.net.XMLHttpRequest, ?[]const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.XMLHttpRequest.send)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 4
+      calls = 1
+      api = core.webapi.modules.net.XMLHttpRequest fn (*core.webapi.modules.net.XMLHttpRequest, []const u8, [:0]const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.XMLHttpRequest.open)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 5
+      calls = 1
+      api = core.webapi.modules.net.XMLHttpRequestEventTarget fn (*core.webapi.modules.net.XMLHttpRequestEventTarget, ?core.js.Function.G(.temp)) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.XMLHttpRequestEventTarget.setOnLoad)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.setType)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.HTMLCollection.iterator)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null)
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.087s]
+      flushes = 10
+      cache_hits = 12
+      ms = 17517
+      max_ms = 2885
+      style_ms = 0
+      build_ms = 17491
+      compute_ms = 21
+      snapshot_ms = 5
+      incomplete = 0
+      by_dirty = 10
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 10
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.079s]
