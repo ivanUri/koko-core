@@ -192,13 +192,114 @@ struct Engine {
     pending_removed_nodes: HashSet<u64>,
     url_data: UrlExtraData,
     invalidation_generation: u64,
-    /// StylistStore and parsed sheets remain retained across DOM mutations.
-    /// When the selector dependency surface cannot be represented by the
-    /// current callback adapter, this flag selects a conservative cache
-    /// invalidation fallback instead of risking stale styles.
-    conservative_dom_invalidation: bool,
+    /// How far a DOM mutation can reach through the selectors of the current
+    /// stylesheets. Derived state: rebuilt on every stylesheet replacement.
+    dependencies: SelectorDependencies,
     metrics: StyloMetrics,
     last_error: String,
+}
+
+fn invalidation_bit(kind: u32) -> u32 {
+    1 << kind.min(31)
+}
+
+/// What the current selectors let a DOM mutation reach, beyond the mutated
+/// element and its descendants.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+struct SelectorDependencies {
+    /// Any element: `:has()`, or a shadow tree stylesheet.
+    unbounded: bool,
+    /// An element's attributes or state can restyle its siblings.
+    attributes_reach_siblings: bool,
+    /// An element's children or text can restyle its siblings.
+    content_reaches_siblings: bool,
+}
+
+impl SelectorDependencies {
+    fn of(inputs: &[StyloStylesheetInput]) -> Result<Self, StyloStatus> {
+        let mut found = Self::default();
+        for input in inputs {
+            // A non-document scope is a ShadowRoot stylesheet, which can cross
+            // into the light tree through `:host` and `::slotted`.
+            if input.scope_id != 0 {
+                found.unbounded = true;
+            }
+            found.scan(&input.css.as_str()?.to_ascii_lowercase());
+        }
+        Ok(found)
+    }
+
+    /// Examine rule preludes only: `+` and `~` in declarations are arithmetic
+    /// or text, not combinators. Any text that ends in `{` is a prelude.
+    fn scan(&mut self, css: &str) {
+        let bytes = css.as_bytes();
+        let mut prelude = Vec::new();
+        let mut index = 0;
+        let mut quote = None;
+        let mut brackets = 0usize;
+        while index < bytes.len() {
+            let byte = bytes[index];
+            index += 1;
+            if byte == b'\\' {
+                // An escaped character is part of a name, never syntax.
+                index += 1;
+                continue;
+            }
+            if let Some(end) = quote {
+                if byte == end {
+                    quote = None;
+                }
+                continue;
+            }
+            match byte {
+                b'"' | b'\'' => quote = Some(byte),
+                b'/' if bytes.get(index) == Some(&b'*') => {
+                    index += 1;
+                    while index < bytes.len() && !bytes[index..].starts_with(b"*/") {
+                        index += 1;
+                    }
+                    index += 2;
+                }
+                b'[' => {
+                    brackets += 1;
+                    prelude.push(byte);
+                }
+                b']' => {
+                    brackets = brackets.saturating_sub(1);
+                    prelude.push(byte);
+                }
+                // `[class~=x]` is an attribute operator.
+                b'~' | b'+' if brackets != 0 => {}
+                b'{' => {
+                    self.inspect(&prelude);
+                    prelude.clear();
+                }
+                b';' | b'}' => prelude.clear(),
+                _ => prelude.push(byte),
+            }
+        }
+    }
+
+    fn inspect(&mut self, prelude: &[u8]) {
+        let prelude = String::from_utf8_lossy(prelude);
+        let prelude = prelude.trim();
+        // Conditions of at-rules are not selectors; `@scope` holds selectors.
+        if prelude.starts_with('@') && !prelude.starts_with("@scope") {
+            return;
+        }
+        if prelude.contains(":has(") {
+            self.unbounded = true;
+        }
+        let sibling = prelude.contains('+') || prelude.contains('~');
+        // `:nth-child(2n+1)` has a `+` of its own; widening is then merely
+        // larger than needed. `of <selector>` counts siblings by attribute.
+        if sibling || (prelude.contains(":nth-") && prelude.contains(" of ")) {
+            self.attributes_reach_siblings = true;
+        }
+        if sibling && prelude.contains(":empty") {
+            self.content_reaches_siblings = true;
+        }
+    }
 }
 
 impl Engine {
@@ -225,7 +326,7 @@ impl Engine {
                     .expect("the static about:blank URL must always be valid"),
             ),
             invalidation_generation: 0,
-            conservative_dom_invalidation: false,
+            dependencies: SelectorDependencies::default(),
             metrics: StyloMetrics::default(),
             last_error: String::new(),
         }
@@ -274,7 +375,7 @@ impl Engine {
     }
 
     fn replace_stylesheets(&mut self, inputs: &[StyloStylesheetInput]) -> Result<(), StyloStatus> {
-        let conservative_dom_invalidation = Self::requires_conservative_dom_invalidation(inputs)?;
+        let dependencies = SelectorDependencies::of(inputs)?;
         self.metrics.stylesheet_rebuilds = self.metrics.stylesheet_rebuilds.wrapping_add(1);
         self.metrics.stylesheet_parses = self
             .metrics
@@ -302,7 +403,7 @@ impl Engine {
             .entry(0)
             .or_insert_with(|| stylist_store::StylistStore::with_media(1, Rc::clone(&self.shared_lock), self.media));
         self.stylists = next_stylists;
-        self.conservative_dom_invalidation = conservative_dom_invalidation;
+        self.dependencies = dependencies;
         // Inline declaration blocks are locked by the StylistStore that
         // parsed them. Replacing the stores invalidates those locks too, so
         // never reuse a cached block across a stylesheet snapshot.
@@ -314,51 +415,6 @@ impl Engine {
         self.computed_style_revisions.clear();
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         Ok(())
-    }
-
-    /// The callback-backed adapter does not yet own Stylo's full
-    /// `SnapshotMap`/restyle traversal. Keep the parsed StylistStore intact,
-    /// but conservatively invalidate all computed styles when a stylesheet
-    /// can express dependencies that are not safely captured by the current
-    /// local topology heuristic. This is intentionally a fallback, not a
-    /// second selector implementation.
-    fn requires_conservative_dom_invalidation(
-        inputs: &[StyloStylesheetInput],
-    ) -> Result<bool, StyloStatus> {
-        const DEPENDENCY_MARKERS: &[&str] = &[
-            ":has(",
-            ":empty",
-            ":first-child",
-            ":last-child",
-            ":only-child",
-            ":nth-child",
-            ":nth-last-child",
-            ":first-of-type",
-            ":last-of-type",
-            ":only-of-type",
-            ":nth-of-type",
-            ":nth-last-of-type",
-            ":target",
-            ":host",
-            "::slotted",
-        ];
-        for input in inputs {
-            // A non-document scope is a ShadowRoot stylesheet. Without a
-            // native scope-aware invalidation traversal, cross-scope cache
-            // filtering is not safe.
-            if input.scope_id != 0 {
-                return Ok(true);
-            }
-            let css = input.css.as_str()?;
-            let css = css.to_ascii_lowercase();
-            if DEPENDENCY_MARKERS.iter().any(|marker| css.contains(marker))
-                || css.contains("+")
-                || css.contains("~")
-            {
-                return Ok(true);
-            }
-        }
-        Ok(false)
     }
 
     fn stylesheet_count(&self) -> usize {
@@ -388,60 +444,14 @@ impl Engine {
         self.last_error.clear();
     }
 
-    fn node_is_descendant_of(&self, node_id: u64, ancestor_id: u64) -> bool {
-        if node_id == 0 || ancestor_id == 0 {
-            return false;
-        }
-        let mut current = node_id;
-        // A parent chain cannot contain more distinct records than the
-        // sidecar store. Bound malformed/cyclic topology without allocating a
-        // HashSet for every candidate/mutation pair on the flush hot path.
-        let mut remaining = self.node_records.len().saturating_add(1);
-        while current != 0 && remaining != 0 {
-            remaining -= 1;
-            if current == ancestor_id {
-                return true;
-            }
-            current = self
-                .node_records
-                .get(&current)
-                .map(|record| record.info.parent_id)
-                .unwrap_or(0);
-        }
-        false
-    }
-
-    /// Resolve a scope using only sidecar topology already captured from the
-    /// authoritative DOM. Returning `None` is intentional: an incomplete
-    /// topology must use the conservative invalidation path rather than
-    /// guessing which stylesheet scope owns a node.
-    fn known_scope_for_node(&self, node_id: u64) -> Option<u64> {
-        if node_id == 0 {
-            return None;
-        }
-        let mut current = node_id;
-        let mut remaining = self.node_records.len();
-        while current != 0 && remaining != 0 {
-            remaining -= 1;
-            let record = self.node_records.get(&current)?;
-            let parent_id = record.info.parent_id;
-            if parent_id == 0 {
-                return Some(0);
-            }
-            let parent = self.node_records.get(&parent_id)?;
-            if parent.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT {
-                return Some(parent.info.node_id);
-            }
-            current = parent_id;
-        }
-        None
-    }
-
-    fn is_shadow_boundary(&self, node_id: u64) -> bool {
-        self.node_records.get(&node_id).is_some_and(|record| {
-            record.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT
-                || record.info.shadow_host_id != 0
-                || record.info.shadow_root_id != 0
+    /// The parent a style depends on: the DOM parent, or the host of a shadow
+    /// root. Zero at the top of the tree, `None` when the record is missing.
+    fn style_parent(&self, node_id: u64) -> Option<u64> {
+        let info = &self.node_records.get(&node_id)?.info;
+        Some(if info.parent_id != 0 {
+            info.parent_id
+        } else {
+            info.shadow_host_id
         })
     }
 
@@ -481,61 +491,55 @@ impl Engine {
         }
     }
 
-    fn merge_dom_invalidation(previous: u32, current: u32) -> u32 {
-        if previous == DOM_INVALIDATION_DOCUMENT || current == DOM_INVALIDATION_DOCUMENT {
-            return DOM_INVALIDATION_DOCUMENT;
+    /// The node whose whole subtree a mutation of `node_id` can restyle.
+    /// `None` when Stylo never read the node, so nothing cached depends on it.
+    ///
+    /// Selectors reach from an element to its descendants, and with sibling
+    /// combinators to its following siblings and their descendants. Widening to
+    /// the parent's subtree covers the latter.
+    fn invalidation_root(&self, node_id: u64, kinds: u32) -> Option<u64> {
+        let record = self.node_records.get(&node_id)?;
+        // A text or comment node only matters through its parent element.
+        let target = if record.info.kind == dom_adapter::NODE_KIND_TEXT {
+            self.style_parent(node_id)?
+        } else {
+            node_id
+        };
+        let widen = (kinds & invalidation_bit(DOM_INVALIDATION_ATTRIBUTES) != 0
+            && self.dependencies.attributes_reach_siblings)
+            || (kinds
+                & (invalidation_bit(DOM_INVALIDATION_SUBTREE)
+                    | invalidation_bit(DOM_INVALIDATION_TEXT))
+                != 0
+                && self.dependencies.content_reaches_siblings);
+        if !widen {
+            return (target != 0).then_some(target);
         }
-        if matches!(
-            previous,
-            DOM_INVALIDATION_SUBTREE
-                | DOM_INVALIDATION_NODE_INSERTED
-                | DOM_INVALIDATION_NODE_REMOVED
-        ) || matches!(
-            current,
-            DOM_INVALIDATION_SUBTREE
-                | DOM_INVALIDATION_NODE_INSERTED
-                | DOM_INVALIDATION_NODE_REMOVED
-        ) {
-            return DOM_INVALIDATION_SUBTREE;
-        }
-        previous
+        let parent = self.style_parent(target)?;
+        let parent_is_element = self.node_records.get(&parent).is_some_and(|record| {
+            record.info.kind == dom_adapter::NODE_KIND_ELEMENT
+                || record.info.kind == dom_adapter::NODE_KIND_SHADOW_ROOT
+        });
+        // The document element has no element siblings.
+        Some(if parent_is_element { parent } else { target })
     }
 
-    fn dom_mutation_affects_candidate(
-        &self,
-        candidate_id: u64,
-        node_id: u64,
-        kind: u32,
-    ) -> bool {
-        let parent_id = self
-            .node_records
-            .get(&node_id)
-            .map(|record| record.info.parent_id)
-            .unwrap_or(0);
-        let candidate_parent = self
-            .node_records
-            .get(&candidate_id)
-            .map(|record| record.info.parent_id)
-            .unwrap_or(0);
-        let same_parent = parent_id != 0 && candidate_parent == parent_id;
-        match kind {
-            DOM_INVALIDATION_DOCUMENT => true,
-            DOM_INVALIDATION_ATTRIBUTES | DOM_INVALIDATION_TEXT => {
-                candidate_id == node_id
-                    || self.node_is_descendant_of(candidate_id, node_id)
-                    || self.node_is_descendant_of(node_id, candidate_id)
-                    || same_parent
+    fn is_within_any(&self, node_id: u64, roots: &HashSet<u64>) -> bool {
+        let mut current = node_id;
+        // Bounds malformed or cyclic topology.
+        let mut remaining = self.node_records.len().saturating_add(1);
+        while current != 0 && remaining != 0 {
+            if roots.contains(&current) {
+                return true;
             }
-            DOM_INVALIDATION_SUBTREE
-            | DOM_INVALIDATION_NODE_INSERTED
-            | DOM_INVALIDATION_NODE_REMOVED => {
-                candidate_id == node_id
-                    || self.node_is_descendant_of(candidate_id, node_id)
-                    || self.node_is_descendant_of(node_id, candidate_id)
-                    || same_parent
-            }
-            _ => true,
+            remaining -= 1;
+            current = match self.style_parent(current) {
+                Some(parent) => parent,
+                // Unknown ancestry is not proof of independence.
+                None => return true,
+            };
         }
+        remaining == 0
     }
 
     fn apply_pending_dom_invalidations(&mut self) {
@@ -547,100 +551,27 @@ impl Engine {
         // Document invalidation subsumes every candidate. Avoid building
         // scope maps or walking topology for a full flush. Reclamation and
         // revision advancement must still happen exactly once.
-        if self.computed_styles.is_empty()
-            || pending.values().any(|&kind| kind == DOM_INVALIDATION_DOCUMENT)
-        {
+        let document_wide = pending
+            .values()
+            .any(|&kinds| kinds & invalidation_bit(DOM_INVALIDATION_DOCUMENT) != 0);
+        // `:has()` and shadow stylesheets can reach any element.
+        if document_wide || (self.dependencies.unbounded && !pending.is_empty()) {
             self.computed_styles.clear();
             self.computed_style_revisions.clear();
-            self.reclaim_removed_records(&removed_nodes);
-            self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
-            return;
-        }
-        // The local topology filter cannot model every structural selector
-        // dependency (for example sibling/nth-child changes after insertion).
-        // When the stylesheet already requires conservative invalidation,
-        // clear the computed cache for topology-changing mutations rather
-        // than risking a stale match.
-        if self.conservative_dom_invalidation {
-            // Cached NodeInfo also contains sibling links. Rebuild it from the
-            // authoritative DOM after structural mutations so nth/sibling
-            // selectors do not reuse pre-mutation topology.
-            self.node_records.clear();
-            self.computed_styles.clear();
-            self.computed_style_revisions.clear();
-            self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
-            return;
-        }
-        // Scope topology is immutable during this batch. Resolve each mutation once.
-        let mutation_scopes: HashMap<u64, Option<u64>> = pending.keys()
-            .map(|&id| (id, self.known_scope_for_node(id)))
-            .collect();
-        let cached = self.computed_styles.keys().copied().collect::<Vec<_>>();
-        for candidate_id in cached {
-            let candidate_scope = self.known_scope_for_node(candidate_id);
-            let candidate_has_dependency_flags = self
-                .node_records
-                .get(&candidate_id)
-                .is_some_and(|record| !record.selector_flags.get().is_empty());
-            let invalidate = pending.iter().any(|(&node_id, &kind)| {
-                let mutation_scope = mutation_scopes[&node_id];
-                let topology_match = self.dom_mutation_affects_candidate(candidate_id, node_id, kind);
-                if kind == DOM_INVALIDATION_DOCUMENT {
-                    return true;
-                }
-                if topology_match {
-                    return true;
-                }
-
-                // Missing topology is a proof failure, not proof of
-                // independence. Invalidate this cached candidate instead of
-                // allowing a detached or partially synchronized tree to
-                // bypass the fallback.
-                if candidate_scope.is_none() || mutation_scope.is_none() {
-                    return true;
-                }
-
-                // A selector flag is Stylo's own dependency metadata. It is
-                // only consulted inside the affected scope; this avoids the
-                // old global-shadow switch while retaining a conservative
-                // fallback when the scope cannot be proven.
-                if candidate_has_dependency_flags {
-                    if candidate_scope == mutation_scope {
-                        return true;
-                    }
-                }
-
-                if self.conservative_dom_invalidation {
-                    // Dynamic selectors and shadow sheets are conservative
-                    // only for the relevant scope. Host/slot/inheritance
-                    // crossings are included when the mutation is at a
-                    // recorded boundary or affects the candidate's topology.
-                    // A light-DOM mutation can also change slot assignment
-                    // seen by a shadow-scope candidate even though the
-                    // callback topology does not expose the composed slot
-                    // relationship. Invalidate that shadow scope without
-                    // flushing unrelated document-scope candidates.
-                    if candidate_scope.is_some_and(|scope| scope != 0)
-                        && candidate_scope != mutation_scope
-                    {
-                        return true;
-                    }
-                    if self.is_shadow_boundary(node_id) || self.is_shadow_boundary(candidate_id) {
-                        return candidate_scope.is_none()
-                            || mutation_scope.is_none()
-                            || candidate_scope == mutation_scope
-                            || self.node_is_descendant_of(candidate_id, node_id)
-                            || self.node_is_descendant_of(node_id, candidate_id);
-                    }
-                    return candidate_scope.is_none()
-                        || mutation_scope.is_none()
-                        || candidate_scope == mutation_scope;
-                }
-                false
-            });
-            if invalidate {
-                self.computed_styles.remove(&candidate_id);
-                self.computed_style_revisions.remove(&candidate_id);
+        } else {
+            let roots: HashSet<u64> = pending
+                .iter()
+                .filter_map(|(&node_id, &kinds)| self.invalidation_root(node_id, kinds))
+                .collect();
+            let stale = self
+                .computed_styles
+                .keys()
+                .copied()
+                .filter(|&candidate| self.is_within_any(candidate, &roots))
+                .collect::<Vec<_>>();
+            for node_id in stale {
+                self.computed_styles.remove(&node_id);
+                self.computed_style_revisions.remove(&node_id);
             }
         }
         self.reclaim_removed_records(&removed_nodes);
@@ -660,7 +591,7 @@ impl Engine {
                 // must not leave old computed styles marked clean. Coalesce
                 // a full cache invalidation, retaining the parsed sheets.
                 self.pending_dom_invalidations
-                    .insert(node_id, DOM_INVALIDATION_DOCUMENT);
+                    .insert(node_id, invalidation_bit(DOM_INVALIDATION_DOCUMENT));
                 return status;
             }
             if kind == DOM_INVALIDATION_NODE_INSERTED {
@@ -684,8 +615,8 @@ impl Engine {
         // coalesced into one conservative pass over the cached records.
         self.pending_dom_invalidations
             .entry(node_id)
-            .and_modify(|previous| *previous = Self::merge_dom_invalidation(*previous, kind))
-            .or_insert(kind);
+            .and_modify(|previous| *previous |= invalidation_bit(kind))
+            .or_insert(invalidation_bit(kind));
         self.last_error.clear();
         StyloStatus::Ok
     }
@@ -699,7 +630,7 @@ impl Engine {
         self.computed_style_revisions.clear();
         self.pending_dom_invalidations.clear();
         self.pending_removed_nodes.clear();
-        self.conservative_dom_invalidation = false;
+        self.dependencies = SelectorDependencies::default();
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
     }
@@ -1964,34 +1895,6 @@ mod tests {
     }
 
     #[test]
-    fn shadow_records_do_not_make_scope_lookup_global() {
-        let mut engine = Engine::new(callbacks());
-        engine.node_records.insert(
-            1,
-            synthetic_record(1, 0, dom_adapter::NODE_KIND_ELEMENT, 0, 10),
-        );
-        engine.node_records.insert(
-            10,
-            synthetic_record(10, 1, dom_adapter::NODE_KIND_SHADOW_ROOT, 1, 0),
-        );
-        engine.node_records.insert(
-            11,
-            synthetic_record(11, 10, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
-        );
-        engine.node_records.insert(
-            2,
-            synthetic_record(2, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
-        );
-
-        assert_eq!(engine.known_scope_for_node(2), Some(0));
-        assert_eq!(engine.known_scope_for_node(11), Some(10));
-        assert_ne!(
-            engine.known_scope_for_node(2),
-            engine.known_scope_for_node(11)
-        );
-    }
-
-    #[test]
     fn topology_walks_terminate_on_cycles_and_missing_records() {
         let mut engine = Engine::new(callbacks());
         engine.node_records.insert(
@@ -2002,15 +1905,118 @@ mod tests {
             2,
             synthetic_record(2, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
         );
-        assert!(engine.node_is_descendant_of(1, 2));
-        assert!(!engine.node_is_descendant_of(1, 99));
-        assert_eq!(engine.known_scope_for_node(1), None);
+        let roots = HashSet::from([99]);
+        // A cycle and a broken chain cannot prove independence.
+        assert!(engine.is_within_any(1, &roots));
         engine.node_records.insert(
             3,
-            synthetic_record(3, 99, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+            synthetic_record(3, 98, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
         );
-        assert!(engine.node_is_descendant_of(3, 99));
-        assert_eq!(engine.known_scope_for_node(3), None);
+        assert!(engine.is_within_any(3, &roots));
+        assert_eq!(engine.invalidation_root(42, invalidation_bit(0)), None);
+    }
+
+    /// document 100 > html 1 > body 2 > (div 3 > span 5 > text 6), div 4.
+    /// Shadow root 7 hangs off div 4 and holds element 8.
+    fn cached_tree(css: &str) -> Engine {
+        let mut resolver = StyloEngine {
+            inner: Engine::new(tree_callbacks()),
+        };
+        let engine_ptr: *mut StyloEngine = &mut resolver;
+        let style = resolver
+            .inner
+            .resolve_node_style(engine_ptr, 2)
+            .expect("the callback tree resolves");
+
+        let mut engine = Engine::new(callbacks());
+        engine.dependencies = SelectorDependencies::default();
+        engine.dependencies.scan(css);
+        let text = 2;
+        for (id, parent, kind, host, root) in [
+            (100, 0, 0, 0, 0),
+            (1, 100, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+            (2, 1, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+            (3, 2, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+            (4, 2, dom_adapter::NODE_KIND_ELEMENT, 0, 7),
+            (5, 3, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+            (6, 5, text, 0, 0),
+            (7, 0, dom_adapter::NODE_KIND_SHADOW_ROOT, 4, 0),
+            (8, 7, dom_adapter::NODE_KIND_ELEMENT, 0, 0),
+        ] {
+            engine
+                .node_records
+                .insert(id, synthetic_record(id, parent, kind, host, root));
+        }
+        for id in [1, 2, 3, 4, 5, 8] {
+            engine.computed_styles.insert(id, style.clone());
+            engine.computed_style_revisions.insert(id, 0);
+        }
+        engine
+    }
+
+    fn retained_after(css: &str, node_id: u64, kind: u32) -> Vec<u64> {
+        let mut engine = cached_tree(css);
+        engine
+            .pending_dom_invalidations
+            .insert(node_id, invalidation_bit(kind));
+        engine.apply_pending_dom_invalidations();
+        let mut retained: Vec<u64> = engine.computed_styles.keys().copied().collect();
+        retained.sort_unstable();
+        retained
+    }
+
+    #[test]
+    fn mutation_restyles_only_what_selectors_can_reach() {
+        let plain = "div span { width: calc(1px + 2px) } a[class~=\"x + y\"] { content: '~' }";
+        assert_eq!(
+            retained_after(plain, 3, DOM_INVALIDATION_ATTRIBUTES),
+            [1, 2, 4, 8]
+        );
+        assert_eq!(
+            retained_after(plain, 6, DOM_INVALIDATION_SUBTREE),
+            [1, 2, 3, 4, 8]
+        );
+        // A shadow tree inherits from its host.
+        assert_eq!(
+            retained_after(plain, 4, DOM_INVALIDATION_ATTRIBUTES),
+            [1, 2, 3, 5]
+        );
+        assert_eq!(
+            retained_after(plain, 42, DOM_INVALIDATION_NODE_REMOVED),
+            [1, 2, 3, 4, 5, 8]
+        );
+        // Replacing the document's children leaves nothing to trust.
+        assert!(retained_after(plain, 100, DOM_INVALIDATION_SUBTREE).is_empty());
+    }
+
+    #[test]
+    fn sibling_selectors_widen_to_the_parent() {
+        for css in [
+            ".a + .b {}",
+            "@media (min-width: 1px) { .a ~ .b {} }",
+            "li:nth-child(1 of .a) {}",
+        ] {
+            assert_eq!(
+                retained_after(css, 3, DOM_INVALIDATION_ATTRIBUTES),
+                [1],
+                "{css}"
+            );
+        }
+        // Adding a child to body leaves body's own siblings alone.
+        assert_eq!(
+            retained_after(".a + .b {}", 3, DOM_INVALIDATION_SUBTREE),
+            [1, 2, 4, 8]
+        );
+        assert_eq!(
+            retained_after("div:empty + p {}", 3, DOM_INVALIDATION_SUBTREE),
+            [1]
+        );
+    }
+
+    #[test]
+    fn relational_selectors_restyle_everything() {
+        assert!(retained_after("body:has(.x) {}", 6, DOM_INVALIDATION_SUBTREE).is_empty());
+        assert!(retained_after(".a {}", 3, DOM_INVALIDATION_DOCUMENT).is_empty());
     }
 
     #[test]

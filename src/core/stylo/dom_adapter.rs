@@ -35,7 +35,7 @@ use stylo_dom::ElementState;
 use super::{StyloEngine, StyloNodeInfo};
 
 pub(crate) const NODE_KIND_ELEMENT: u32 = 1;
-const NODE_KIND_TEXT: u32 = 2;
+pub(crate) const NODE_KIND_TEXT: u32 = 2;
 pub(crate) const NODE_KIND_SHADOW_ROOT: u32 = 3;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
@@ -161,6 +161,8 @@ impl NodeRecord {
             && self.info.shadow_root_id == info.shadow_root_id
             && self.info.kind == info.kind
             && self.info.flags == info.flags
+            // `:empty` depends on it.
+            && self.info.text_len == info.text_len
             && slice_matches(info.tag_name, &self.tag)
             && slice_matches(info.namespace_name, &self.namespace)
             && slice_matches(info.id, &self.id)

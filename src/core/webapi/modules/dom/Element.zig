@@ -1402,7 +1402,10 @@ pub fn focus(self: *Element, frame: *Frame) !void {
         if (old == self) {
             return;
         }
+    }
+    frame.elementStateChanged();
 
+    if (old_active) |old| {
         const old_target = old.asEventTarget();
 
         // Dispatch blur on old element (no bubble, composed)
@@ -1429,6 +1432,7 @@ pub fn blur(self: *Element, frame: *Frame) !void {
     if (frame.document._active_element != self) return;
 
     frame.document._active_element = null;
+    frame.elementStateChanged();
 
     const FocusEvent = @import("../event/FocusEvent.zig");
     const old_target = self.asEventTarget();

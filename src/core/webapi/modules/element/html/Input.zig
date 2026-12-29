@@ -371,6 +371,7 @@ pub fn resetState(self: *Input, frame: *Frame) !void {
     self._selection_start = 0;
     self._selection_end = 0;
     self._selection_direction = .none;
+    frame.elementStateChanged();
     frame.domChanged();
 }
 
@@ -392,16 +393,20 @@ pub fn setChecked(self: *Input, checked: bool, frame: *Frame) !void {
         self.uncheckRadioGroup(frame);
     }
     // This should _not_ call setAttribute. It updates the current state only
+    const changed = self._checked != checked;
     self._checked = checked;
     self._checked_dirty = true;
+    if (changed) self.asElement().asNode().ownerFrame(frame).elementStateChanged();
 }
 
 pub fn getIndeterminate(self: *const Input) bool {
     return self._indeterminate;
 }
 
-pub fn setIndeterminate(self: *Input, value: bool) !void {
+pub fn setIndeterminate(self: *Input, value: bool, frame: *Frame) !void {
+    if (self._indeterminate == value) return;
     self._indeterminate = value;
+    self.asElement().asNode().ownerFrame(frame).elementStateChanged();
 }
 
 pub fn getDefaultChecked(self: *const Input) bool {

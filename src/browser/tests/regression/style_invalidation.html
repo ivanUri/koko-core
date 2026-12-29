@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  .box { width: 10px; height: 10px }
+  .flag + .box { width: 20px }
+  #list > .box:last-child { height: 30px }
+  input:checked + .box { width: 40px }
+  input:focus + .box { height: 50px }
+  .wide { width: calc(1px + 59px) }
+  #text { font-size: 10px; display: inline-block }
+  #text.big { font-size: 30px }
+</style>
+<body id="pending">
+<div><div id="previous"></div><div class="box" id="sibling"></div></div>
+<div id="list"><div class="box" id="first"></div></div>
+<div><input type="checkbox" id="check"><div class="box" id="afterCheck"></div></div>
+<div><input id="field"><div class="box" id="afterField"></div></div>
+<div id="unrelated"><div class="box" id="far"></div></div>
+<span id="text">mmmmmmmmmm</span>
+<script>
+const failures = [];
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.id, failures.join(", ")),
+};
+
+const $ = (id) => document.getElementById(id);
+const width = (element) => getComputedStyle(element).width;
+const height = (element) => getComputedStyle(element).height;
+const expect = (name, actual, expected) => {
+  if (actual !== expected) failures.push(`${name}: ${actual} != ${expected}`);
+};
+
+// No MutationObserver is registered anywhere on this page.
+expect("sibling before", width($("sibling")), "10px");
+$("previous").className = "flag";
+expect("sibling after", width($("sibling")), "20px");
+
+expect("last-child before", height($("first")), "30px");
+$("list").insertAdjacentHTML("beforeend", '<div class="box" id="second"></div>');
+expect("last-child moved", height($("first")), "10px");
+expect("last-child new", height($("second")), "30px");
+$("second").remove();
+expect("last-child restored", height($("first")), "30px");
+
+$("list").innerHTML = '<div class="box" id="a"></div>';
+expect("innerHTML only child", height($("a")), "30px");
+
+expect("unchecked", width($("afterCheck")), "10px");
+$("check").checked = true;
+expect("checked", width($("afterCheck")), "40px");
+
+expect("unfocused", height($("afterField")), "10px");
+$("field").focus();
+expect("focused", height($("afterField")), "50px");
+$("field").blur();
+expect("blurred", height($("afterField")), "10px");
+
+expect("far before", width($("far")), "10px");
+$("far").classList.add("wide");
+expect("far after", width($("far")), "60px");
+
+// Text takes its style from its parent, across flushes that reuse the box.
+const textWidth = () => $("text").getBoundingClientRect().width;
+const small = textWidth();
+$("far").classList.remove("wide");
+expect("text unchanged", textWidth(), small);
+$("text").className = "big";
+const big = textWidth();
+if (!(big > small)) failures.push(`text restyle: ${big} <= ${small}`);
+
+document.body.id = failures.length === 0 ? "pass" : "fail";
+</script>
+</body>

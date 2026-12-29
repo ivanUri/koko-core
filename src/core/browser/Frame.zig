@@ -607,6 +607,8 @@ _layout_child_snapshot_scratch: std.ArrayListUnmanaged(u64) = .empty,
 // states. A cached Stylo style is not evidence that this node's current Taffy
 // handle has received it.
 _layout_projected_style_revisions: std.AutoHashMapUnmanaged(*Node, u64) = .empty,
+// The parent style each text node's text style was projected from.
+_layout_projected_text_styles: std.AutoHashMapUnmanaged(*Node, ProjectedTextStyle) = .empty,
 // A successful Taffy write is not enough to make a projection clean: the
 // Stylo revision must be observed and committed independently. Keep retry
 // state per node so removal and teardown can discard it without affecting
@@ -1004,6 +1006,7 @@ fn beginStyleDocumentLifecycle(self: *Frame, document: *Document) void {
     self._layout_child_snapshot_storage.clearRetainingCapacity();
     self._layout_child_snapshot_scratch.clearRetainingCapacity();
     self._layout_projected_style_revisions.clearRetainingCapacity();
+    self._layout_projected_text_styles.clearRetainingCapacity();
     self._layout_projection_retry_nodes.clearRetainingCapacity();
     self._layout_projection_retry_pending = false;
     self._layout_projection_incomplete = false;
@@ -1036,6 +1039,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
         self._layout_child_snapshot_storage.clearRetainingCapacity();
         self._layout_child_snapshot_scratch.clearRetainingCapacity();
         self._layout_projected_style_revisions.clearRetainingCapacity();
+        self._layout_projected_text_styles.clearRetainingCapacity();
         self._layout_projection_retry_nodes.clearRetainingCapacity();
         self._layout_projection_retry_pending = false;
         self._layout_projection_incomplete = false;
@@ -1060,6 +1064,7 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
     self._layout_child_snapshot_storage.clearRetainingCapacity();
     self._layout_child_snapshot_scratch.clearRetainingCapacity();
     self._layout_projected_style_revisions.clearRetainingCapacity();
+    self._layout_projected_text_styles.clearRetainingCapacity();
     self._layout_projection_retry_nodes.clearRetainingCapacity();
     self._layout_projection_retry_pending = false;
     self._layout_projection_incomplete = false;
@@ -1242,6 +1247,15 @@ fn appendTextProperties(
     return .ok;
 }
 
+const ProjectedTextStyle = struct { parent: *Node, revision: u64 };
+
+/// The revision of an element's computed style, when it is current.
+fn currentStyleRevision(self: *Frame, node: *Node) ?u64 {
+    const state = self._style_engine.styleProjectionState(self.styleNodeId(node));
+    if (state.status != .ok or state.needsProjection()) return null;
+    return state.computed_revision;
+}
+
 fn markLayoutExtension(self: *Frame, node: *Node) void {
     self._layout_extension_nodes.put(self.arena, node, .unsupported_style) catch {};
 }
@@ -1346,20 +1360,38 @@ fn buildLayoutNode(
                 text_synchronized = true;
             }
             if (node.parentElement()) |parent| {
-                var text_properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
-                const property_status = self.appendTextProperties(parent.asNode(), &text_properties);
-                if (property_status == .unsupported) {
-                    self.markLayoutExtension(node);
-                } else if (property_status != .ok) {
-                    return null;
+                const parent_node = parent.asNode();
+                const unchanged = !fresh_handle and blk: {
+                    const projected = self._layout_projected_text_styles.get(node) orelse break :blk false;
+                    const revision = self.currentStyleRevision(parent_node) orelse break :blk false;
+                    break :blk projected.parent == parent_node and projected.revision == revision;
+                };
+                if (unchanged) {
+                    // The node context still holds this parent's text style.
+                    if (text_synchronized) _ = self._layout_extension_nodes.remove(node);
                 } else {
-                    const text_style_status = self._layout_engine.setTextStyle(handle, text_properties.items);
-                    if (text_style_status == .unsupported) {
+                    _ = self._layout_projected_text_styles.remove(node);
+                    var text_properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
+                    const property_status = self.appendTextProperties(parent_node, &text_properties);
+                    if (property_status == .unsupported) {
                         self.markLayoutExtension(node);
-                    } else if (text_style_status != .ok) {
+                    } else if (property_status != .ok) {
                         return null;
-                    } else if (text_synchronized) {
-                        _ = self._layout_extension_nodes.remove(node);
+                    } else {
+                        const text_style_status = self._layout_engine.setTextStyle(handle, text_properties.items);
+                        if (text_style_status == .unsupported) {
+                            self.markLayoutExtension(node);
+                        } else if (text_style_status != .ok) {
+                            return null;
+                        } else {
+                            if (text_synchronized) _ = self._layout_extension_nodes.remove(node);
+                            if (self.currentStyleRevision(parent_node)) |revision| {
+                                self._layout_projected_text_styles.put(self.arena, node, .{
+                                    .parent = parent_node,
+                                    .revision = revision,
+                                }) catch {};
+                            }
+                        }
                     }
                 }
             }
@@ -1452,6 +1484,7 @@ pub fn flushLayout(self: *Frame) bool {
         // available space changes. Force a fresh projection for every live
         // node without invalidating Stylo's parsed stylesheet state.
         self._layout_projected_style_revisions.clearRetainingCapacity();
+        self._layout_projected_text_styles.clearRetainingCapacity();
     }
     self._layout_child_snapshot_scratch.clearRetainingCapacity();
     var topology_committed = false;
@@ -1488,6 +1521,7 @@ pub fn flushLayout(self: *Frame) bool {
         _ = self._layout_node_handles.remove(stale);
         _ = self._layout_child_snapshots.remove(stale);
         _ = self._layout_projected_style_revisions.remove(stale);
+        _ = self._layout_projected_text_styles.remove(stale);
         self.clearLayoutProjectionRetry(stale);
         _ = self._layout_extension_nodes.remove(stale);
     }
@@ -4217,6 +4251,9 @@ pub fn documentIsLoaded(self: *Frame) void {
     self.observeBrowserStage("html-parser", 0, "boundary", "Renderer", "Main");
     self.observeBrowserStage("dom", 0, "boundary", "Renderer", "Main");
     self.observeLifecycle("domcontentloaded");
+    // The parser inserts without notifying Stylo, so a style read while it ran
+    // may predate later siblings.
+    self.invalidateStyleEngine(.document, null);
     if (self.document.getDocumentElement()) |root| self.cssMotionTouch(root, .{ .inserted = true });
 
     // Emit Page.domContentEventFired *before* running page DOMContentLoaded
@@ -8216,6 +8253,8 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
     if (self.hasMutationObservers()) {
         const removed = [_]*Node{child};
         self.childListChange(parent, &.{}, &removed, previous_sibling, next_sibling);
+    } else if (was_connected) {
+        self.childListStyleChange(parent);
     }
 
     if (opts.will_be_reconnected) {
@@ -8471,6 +8510,8 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
             const next_sibling = child.nextSibling();
             const added = [_]*Node{child};
             self.childListChange(parent, &added, &.{}, previous_sibling, next_sibling);
+        } else if (parent_is_connected) {
+            self.childListStyleChange(parent);
         }
     }
 
@@ -8834,6 +8875,17 @@ pub fn characterDataChange(
     }
 }
 
+/// Stylo must learn of a child list change whether or not anything observes it.
+fn childListStyleChange(self: *Frame, parent: *Node) void {
+    parent.ownerFrame(self).invalidateStyleEngine(.tree, parent);
+}
+
+/// Focus and checkedness match selectors without changing any attribute, and
+/// reach ancestors and unrelated elements.
+pub fn elementStateChanged(self: *Frame) void {
+    self.invalidateStyleEngine(.document, null);
+}
+
 pub fn childListChange(
     self: *Frame,
     target: *Node,
@@ -8954,6 +9006,7 @@ pub fn parseHtmlAsChildren(self: *Frame, node: *Node, html: []const u8) !void {
         while (it.next()) |child| {
             child._parent = node;
         }
+        if (node.isConnected()) self.childListStyleChange(node);
     }
 
     // If the parser-built children are now part of a connected subtree, fire
@@ -9863,6 +9916,10 @@ test "CSS: transition and animation events" {
 
 test "CSS: motion events nothing listens to are released" {
     try testing.htmlRunner("regression/unheard_events_release.html", .{});
+}
+
+test "CSS: cached styles follow mutations and element state" {
+    try testing.htmlRunner("regression/style_invalidation.html", .{});
 }
 
 test "CSS: detached shadow trees do not enter motion delivery" {
