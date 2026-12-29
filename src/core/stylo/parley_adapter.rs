@@ -124,6 +124,7 @@ pub enum TextDirection {
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum WhiteSpaceMode {
     Normal,
+    NoWrap,
     Pre,
     PreWrap,
     PreLine,
@@ -136,11 +137,11 @@ impl WhiteSpaceMode {
     }
 
     pub const fn collapses_spaces(self) -> bool {
-        matches!(self, Self::Normal | Self::PreLine)
+        matches!(self, Self::Normal | Self::NoWrap | Self::PreLine)
     }
 
     pub const fn allows_wrapping(self) -> bool {
-        !matches!(self, Self::Pre)
+        !matches!(self, Self::NoWrap | Self::Pre)
     }
 }
 
@@ -709,6 +710,7 @@ pub fn measure_with_parley(
     };
     let (white_space_collapse, text_wrap_mode) = match style.white_space {
         WhiteSpaceMode::Normal => (WhiteSpaceCollapse::Collapse, TextWrapMode::Wrap),
+        WhiteSpaceMode::NoWrap => (WhiteSpaceCollapse::Collapse, TextWrapMode::NoWrap),
         WhiteSpaceMode::Pre => (WhiteSpaceCollapse::Preserve, TextWrapMode::NoWrap),
         WhiteSpaceMode::PreWrap => (WhiteSpaceCollapse::Preserve, TextWrapMode::Wrap),
         WhiteSpaceMode::PreLine => (WhiteSpaceCollapse::PreserveBreaks, TextWrapMode::Wrap),
@@ -858,6 +860,9 @@ mod tests {
     fn whitespace_policy_is_explicit() {
         assert!(WhiteSpaceMode::Normal.collapses_spaces());
         assert!(!WhiteSpaceMode::Normal.preserves_newlines());
+        assert!(WhiteSpaceMode::NoWrap.collapses_spaces());
+        assert!(!WhiteSpaceMode::NoWrap.preserves_newlines());
+        assert!(!WhiteSpaceMode::NoWrap.allows_wrapping());
         assert!(WhiteSpaceMode::Pre.preserves_newlines());
         assert!(!WhiteSpaceMode::Pre.allows_wrapping());
         assert!(WhiteSpaceMode::BreakSpaces.allows_wrapping());

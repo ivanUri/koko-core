@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "25fd556ed1fc757f3c4f64f8a7a40627695faf2894b73562c0b4ebf0eac9a2f1",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-detailed-20s/thanh-nien",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "thanh-nien",
+    "logLevel": "debug",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T04:05:04.772Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T04:05:24.153Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 0,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "PARTIAL_HTML": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [],
+    "stability": [
+      {
+        "id": "thanh-nien",
+        "url": "https://thanhnien.vn/",
+        "category": "vietnam"
+      }
+    ],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "thanh-nien",
+        "url": "https://thanhnien.vn/",
+        "category": "vietnam",
+        "group": "stability",
+        "attempts": 1,
+        "statuses": [
+          "PARTIAL_HTML"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 19362.905791,
+          "p95": 19362.905791,
+          "max": 19362.905791
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 304971776,
+          "p95": 304971776,
+          "max": 304971776
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 93.34155844155845,
+          "p95": 93.34155844155845,
+          "max": 93.34155844155845
+        },
+        "textChars": {
+          "samples": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "thanh-nien",
+      "url": "https://thanhnien.vn/",
+      "category": "vietnam",
+      "iteration": 1,
+      "startedAt": "2026-12-29T04:05:04.774Z",
+      "status": "PARTIAL_HTML",
+      "metrics": {
+        "fetchProcessMs": 19362.905791,
+        "resourceSamples": 77,
+        "sampledPeakRssBytes": 304971776,
+        "sampledCpuPercent": 93.34155844155845,
+        "htmlBytes": 293704
+      },
+      "error": "Koko core fetch timed out after 20000 ms",
+      "exitCode": 124,
+      "signal": null,
+      "htmlSource": "raw-response",
+      "failureStatus": "TIMEOUT",
+      "htmlAvailable": true,
+      "wallMs": 19373,
+      "diagnosticBytes": 123589,
+      "waitOutcome": null,
+      "httpStatus": null,
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 356,
+        "http_first_html": 356,
+        "http_body_complete": 416
+      },
+      "corpusGroup": "STABILITY",
+      "logFile": "logs/thanh-nien.log",
+      "htmlFile": "html/thanh-nien.html"
+    }
+  ]
+}

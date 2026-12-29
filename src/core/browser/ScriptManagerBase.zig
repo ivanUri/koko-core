@@ -1142,7 +1142,28 @@ pub fn evaluate(self: *ScriptManagerBase) void {
                     self.client.serviceInboundCdpIfReadable();
                     ran_one = true;
                 },
-                .import => unreachable,
+                .import => {
+                    // A preloaded static module is owned by imported_modules,
+                    // not by ready_scripts.  A late/double completion can
+                    // nevertheless expose its list node here while a fetch
+                    // callback and the scheduler are unwinding concurrently.
+                    // Do not turn that ownership violation into a process
+                    // abort: restore the module to its authoritative owner or
+                    // retire the orphan exactly once.
+                    log.warn(.js, "module reached ready script queue", .{ .url = script.url });
+                    if (self.imported_modules.getPtr(script.url)) |entry| {
+                        switch (entry.state) {
+                            .done => |owner| {
+                                if (owner != script) script.deinit();
+                            },
+                            .loading => self.async_scripts.append(&script.node),
+                            .err => script.deinit(),
+                        }
+                    } else {
+                        script.deinit();
+                    }
+                    ran_one = true;
+                },
             }
         } else if (self.async_scripts.first) |_| {
             var n = self.async_scripts.first;

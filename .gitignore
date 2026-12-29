@@ -22,11 +22,8 @@ src/snapshot.bin
 *.bak/
 node_modules/.lp-cache/
 .koko-cache
-# Legacy cache name retained so existing checkouts stay ignored after rename.
-.velora-cache
 curl-impersonate/
 node_modules
-/bench-results/
 
 # Compatibility upstream checkouts and generated reports.
 /compatibility/upstream/webref/

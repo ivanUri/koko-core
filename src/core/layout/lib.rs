@@ -325,6 +325,7 @@ fn text_style_from_snapshot(snapshot: &PropertySnapshot) -> parley_adapter::Text
     }
     if let Some(value) = snapshot.values.get("white-space") {
         style.white_space = match value.trim().to_ascii_lowercase().as_str() {
+            "nowrap" => parley_adapter::WhiteSpaceMode::NoWrap,
             "pre" => parley_adapter::WhiteSpaceMode::Pre,
             "pre-wrap" => parley_adapter::WhiteSpaceMode::PreWrap,
             "pre-line" => parley_adapter::WhiteSpaceMode::PreLine,
@@ -435,6 +436,7 @@ fn apply_text_style_snapshot(
             "white-space" => {
                 style.white_space = match value.trim().to_ascii_lowercase().as_str() {
                     "normal" => parley_adapter::WhiteSpaceMode::Normal,
+                    "nowrap" => parley_adapter::WhiteSpaceMode::NoWrap,
                     "pre" => parley_adapter::WhiteSpaceMode::Pre,
                     "pre-wrap" => parley_adapter::WhiteSpaceMode::PreWrap,
                     "pre-line" => parley_adapter::WhiteSpaceMode::PreLine,
@@ -2637,7 +2639,9 @@ mod tests {
                 ("font-size".to_owned(), "20px".to_owned()),
                 ("line-height".to_owned(), "24px".to_owned()),
                 ("direction".to_owned(), "ltr".to_owned()),
-                ("white-space".to_owned(), "normal".to_owned()),
+                // `nowrap` is a valid computed value emitted by Stylo and
+                // must not abort the whole DOM layout projection.
+                ("white-space".to_owned(), "nowrap".to_owned()),
             ];
             let text_style_abi = property_abi(&text_style_values);
             assert_eq!(
