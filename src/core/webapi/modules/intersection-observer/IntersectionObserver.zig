@@ -218,14 +218,9 @@ pub fn observe(self: *IntersectionObserver, target: *Element, frame: *Frame) !vo
         try frame.registerIntersectionObserver(self);
     }
 
-    // Don't initialize previous state yet - let checkIntersection do it
-    // This ensures we get an entry on first observation
-
-    // Check intersection for this new target and schedule delivery
-    try self.checkIntersection(target, frame);
-    if (self._pending_entries.items.len > 0) {
-        try frame.scheduleIntersectionDelivery();
-    }
+    // observe() does not compute: the next rendering step reports the target,
+    // which has no previous state yet and so always gets a first entry.
+    (self._registered_frame orelse frame).scheduleIntersectionChecks();
 }
 
 pub fn unobserve(self: *IntersectionObserver, target: *Element, frame: *Frame) void {
@@ -651,4 +646,8 @@ test "WebApi: IntersectionObserver callback may disconnect itself" {
 
 test "WebApi: IntersectionObserver option contracts" {
     try testing.htmlRunner("regression/intersection_observer_options.html", .{});
+}
+
+test "WebApi: IntersectionObserver computes in the rendering step" {
+    try testing.htmlRunner("regression/intersection_observer_rendering_step.html", .{});
 }

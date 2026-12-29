@@ -6405,20 +6405,46 @@ pub fn domChangedForNode(self: *Frame, node: ?*Node) void {
     self.scheduleIntersectionChecks();
 }
 
-/// Queue a viewport checkpoint for IntersectionObserver.  DOM mutation and
-/// scrolling are both observable geometry changes; keeping this in Frame
-/// gives both paths the same stale-realm and coalescing semantics.
+/// Queue a viewport checkpoint for IntersectionObserver.  A new observation,
+/// DOM mutation and scrolling all need one; keeping this in Frame gives them
+/// the same stale-realm and coalescing semantics.
+///
+/// Intersections belong to the rendering step, so this is a task one frame
+/// away. Computing them needs a layout flush, and a microtask would force one
+/// after every script turn that touched the DOM.
 pub fn scheduleIntersectionChecks(self: *Frame) void {
     if (self._intersection_check_scheduled) return;
+    if (self._intersection_observers.items.len == 0) return;
 
     self._intersection_check_scheduled = true;
     self._intersection_check_task_owner = self.js.execution.captureTaskOwner();
-    self.js.queueIntersectionChecks() catch |err| {
+    self.js.scheduler.add(self, runIntersectionChecks, rendering_interval_ms, .{
+        .name = "frame.intersectionChecks",
+        .finalizer = cancelIntersectionChecks,
+    }) catch |err| {
         // The flag represents an actually queued checkpoint. If enqueueing
         // fails, leave the observer eligible for the next change.
         self._intersection_check_scheduled = false;
         log.err(.frame, "frame.schedIntersectChecks", .{ .err = err, .type = self._type, .url = self.url });
     };
+}
+
+const rendering_interval_ms = 16;
+
+fn runIntersectionChecks(ctx: *anyopaque) !?u32 {
+    const self: *Frame = @ptrCast(@alignCast(ctx));
+    if (self.js.execution.isTaskOwnerStale(self._intersection_check_task_owner)) {
+        self._intersection_check_scheduled = false;
+        return null;
+    }
+    self.performScheduledIntersectionChecks();
+    return null;
+}
+
+/// The scheduler dropped the task without running it.
+fn cancelIntersectionChecks(ctx: *anyopaque) void {
+    const self: *Frame = @ptrCast(@alignCast(ctx));
+    self._intersection_check_scheduled = false;
 }
 
 const ElementIdMaps = struct { lookup: *std.StringHashMapUnmanaged(*Element), removed_ids: *std.StringHashMapUnmanaged(void) };

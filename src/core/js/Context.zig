@@ -1444,41 +1444,6 @@ pub fn queueMutationDelivery(self: *Context) !void {
     }.run);
 }
 
-pub fn queueIntersectionChecks(self: *Context) !void {
-    self.enqueueMicrotask(struct {
-        fn run(ctx: *Context) void {
-            switch (ctx.global) {
-                .frame => |frame| {
-                    const owner = frame._intersection_check_task_owner;
-                    if (ctx.execution.isTaskOwnerStale(owner)) {
-                        const cur = ctx.execution.captureTaskOwner();
-                        RealmLifecycleKernel.traceMicrotaskDropStale(
-                            frame._frame_id,
-                            owner.epoch,
-                            cur.epoch,
-                            frame.realmState(),
-                            .intersection_check,
-                        );
-                        frame._intersection_check_scheduled = false;
-                        return;
-                    }
-                    // A scheduled bit must never survive a microtask that did
-                    // not perform its work.  Realm entry can be transiently
-                    // unavailable while a framework is mounting a subtree;
-                    // keeping the bit set would suppress every later
-                    // domChanged() intersection checkpoint.
-                    ctx.execution.validateJsEntry(.allow_draining, .intersection_check) catch {
-                        frame._intersection_check_scheduled = false;
-                        return;
-                    };
-                    frame.performScheduledIntersectionChecks();
-                },
-                .worker => unreachable,
-            }
-        }
-    }.run);
-}
-
 pub fn queueIntersectionDelivery(self: *Context) !void {
     self.enqueueMicrotask(struct {
         fn run(ctx: *Context) void {

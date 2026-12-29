@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+  <div id="first" style="width:10px;height:10px"></div>
+  <div id="second" style="width:10px;height:10px"></div>
+  <div id="third" style="width:10px;height:10px"></div>
+</body>
+<script>
+// Intersections are computed when the page renders, not inside observe() or at
+// a microtask checkpoint, so observations made meanwhile are reported together.
+const results = {};
+const check = (name, ok) => { results[name] = !!ok; };
+const calls = [];
+const observer = new IntersectionObserver(entries => {
+  calls.push(entries.map(e => `${e.target.id}:${e.isIntersecting}`).join());
+});
+const first = document.getElementById('first');
+const second = document.getElementById('second');
+const third = document.getElementById('third');
+const rendered = () => new Promise(resolve => setTimeout(resolve, 100));
+
+let done = false;
+(async () => {
+  observer.observe(first);
+  check('nothingInObserve', observer.takeRecords().length === 0);
+  document.body.appendChild(document.createElement('span'));
+  observer.observe(second);
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  check('nothingAtMicrotaskCheckpoint', calls.length === 0 && observer.takeRecords().length === 0);
+
+  await rendered();
+  check('oneBatch', calls.length === 1 && calls[0] === 'first:true,second:true');
+
+  first.style.display = 'none';
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  check('mutationWaitsForRendering', calls.length === 1);
+  await rendered();
+  check('mutationReported', calls.length === 2 && calls[1] === 'first:false');
+
+  observer.observe(third);
+  observer.unobserve(third);
+  await rendered();
+  check('unobservedBeforeRendering', calls.length === 2);
+  done = true;
+})().catch(error => { results.error = String(error); });
+
+window.testing = {
+  assertOk: () => done && Object.values(results).every(value => value === true),
+  printTimeoutState: () => console.log('rendering_step', done, JSON.stringify(results), JSON.stringify(calls)),
+};
+</script>
