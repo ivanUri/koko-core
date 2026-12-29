@@ -125,6 +125,9 @@ fn deliver(ctx: *anyopaque) !?u32 {
     }
 
     _ = frame.styleEngine().prepareForLayout();
+    // Evaluation only reads the DOM; events are scheduled, not dispatched.
+    frame.styleEngine().setReadBatch(true);
+    defer frame.styleEngine().setReadBatch(false);
     for (targets.keys(), targets.values()) |element, change| {
         if (!motion.declared) {
             const inline_style = element.getAttributeSafe(comptime .wrap("style")) orelse continue;

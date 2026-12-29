@@ -76,6 +76,7 @@ const LayoutTotals = struct {
     retry: std.atomic.Value(u64) = .init(0),
     viewport: std.atomic.Value(u64) = .init(0),
     engine: std.atomic.Value(u64) = .init(0),
+    style: [@typeInfo(StyleWork).@"struct".field_names.len]std.atomic.Value(u64) = @splat(.init(0)),
 };
 
 var layout_totals: LayoutTotals = .{};
@@ -85,6 +86,16 @@ pub fn layoutCacheHit() void {
     if (!tracing) return;
     _ = layout_totals.cached.fetchAdd(1, .monotonic);
 }
+
+/// Style engine work attributed to one flush, with why styles were dropped.
+pub const StyleWork = struct {
+    restyled: u64 = 0,
+    evicted: u64 = 0,
+    clear_stylesheet: u64 = 0,
+    clear_document: u64 = 0,
+    clear_has: u64 = 0,
+    dom_reads: u64 = 0,
+};
 
 /// Times one layout flush. The running phase is recorded as an activity, so a
 /// flush that never returns still shows where it is.
@@ -100,6 +111,7 @@ pub const LayoutFlush = struct {
     completed: bool = false,
     nodes: usize = 0,
     retry_nodes: usize = 0,
+    style: StyleWork = .{},
 
     pub fn begin(reason: LayoutReason) LayoutFlush {
         if (!tracing) return .{ .active = false, .reason = reason };
@@ -132,6 +144,9 @@ pub const LayoutFlush = struct {
         _ = totals.ms.fetchAdd(elapsed, .monotonic);
         _ = totals.max_ms.fetchMax(elapsed, .monotonic);
         for (&totals.phase_ms, self.phase_ms) |*total, ms| _ = total.fetchAdd(ms, .monotonic);
+        inline for (@typeInfo(StyleWork).@"struct".field_names, 0..) |name, i| {
+            _ = totals.style[i].fetchAdd(@field(self.style, name), .monotonic);
+        }
         if (!self.completed) _ = totals.incomplete.fetchAdd(1, .monotonic);
         if (self.reason.dirty) _ = totals.dirty.fetchAdd(1, .monotonic);
         if (self.reason.retry) _ = totals.retry.fetchAdd(1, .monotonic);
@@ -146,6 +161,12 @@ pub const LayoutFlush = struct {
             .snapshot_ms = self.phase_ms[3],
             .nodes = self.nodes,
             .retry_nodes = self.retry_nodes,
+            .restyled = self.style.restyled,
+            .evicted = self.style.evicted,
+            .clear_stylesheet = self.style.clear_stylesheet,
+            .clear_document = self.style.clear_document,
+            .clear_has = self.style.clear_has,
+            .dom_reads = self.style.dom_reads,
             .completed = self.completed,
             .dirty = self.reason.dirty,
             .retry = self.reason.retry,
@@ -175,6 +196,12 @@ fn logLayoutTotals() void {
         .by_retry = totals.retry.load(.monotonic),
         .by_viewport = totals.viewport.load(.monotonic),
         .by_engine = totals.engine.load(.monotonic),
+        .restyled = totals.style[0].load(.monotonic),
+        .evicted = totals.style[1].load(.monotonic),
+        .clear_stylesheet = totals.style[2].load(.monotonic),
+        .clear_document = totals.style[3].load(.monotonic),
+        .clear_has = totals.style[4].load(.monotonic),
+        .dom_reads = totals.style[5].load(.monotonic),
     });
 }
 

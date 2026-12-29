@@ -229,6 +229,11 @@ const StyloCMetrics = extern struct {
     computed_cache_misses: u64,
     ffi_calls: u64,
     copied_bytes: u64,
+    dom_reads: u64,
+    stylesheet_clears: u64,
+    document_clears: u64,
+    relational_clears: u64,
+    evicted_styles: u64,
 };
 
 extern fn koko_stylo_engine_new(
@@ -252,6 +257,7 @@ extern fn koko_stylo_engine_replace_stylesheets(
     count: usize,
 ) StyloCStatus;
 extern fn koko_stylo_engine_invalidate_stylesheets(engine: ?*anyopaque) StyloCStatus;
+extern fn koko_stylo_engine_set_read_batch(engine: ?*anyopaque, open: u8) StyloCStatus;
 extern fn koko_stylo_engine_invalidate_dom(
     engine: ?*anyopaque,
     node: ?*const anyopaque,
@@ -609,6 +615,8 @@ _layout_child_snapshot_scratch: std.ArrayListUnmanaged(u64) = .empty,
 _layout_projected_style_revisions: std.AutoHashMapUnmanaged(*Node, u64) = .empty,
 // The parent style each text node's text style was projected from.
 _layout_projected_text_styles: std.AutoHashMapUnmanaged(*Node, ProjectedTextStyle) = .empty,
+// Stylo counters at the end of the last traced flush, to report what each did.
+_style_metrics_at_flush: Abi.Metrics = .{},
 // A successful Taffy write is not enough to make a projection clean: the
 // Stylo revision must be observed and committed independently. Keep retry
 // state per node so removal and teardown can discard it without affecting
@@ -1351,13 +1359,12 @@ fn buildLayoutNode(
         },
         .cdata => {
             var text_synchronized = false;
-            const text_status = self._layout_engine.setText(handle, node.getData().str());
-            if (text_status == .unsupported) {
-                self.markLayoutExtension(node);
-            } else if (text_status != .ok) {
-                return null;
-            } else {
+            // A text run the engine rejects is that node's limitation. Giving
+            // up here would leave every box in the document without geometry.
+            if (self._layout_engine.setText(handle, node.getData().str()) == .ok) {
                 text_synchronized = true;
+            } else {
+                self.markLayoutExtension(node);
             }
             if (node.parentElement()) |parent| {
                 const parent_node = parent.asNode();
@@ -1373,24 +1380,17 @@ fn buildLayoutNode(
                     _ = self._layout_projected_text_styles.remove(node);
                     var text_properties: std.ArrayListUnmanaged(LayoutProperty) = .empty;
                     const property_status = self.appendTextProperties(parent_node, &text_properties);
-                    if (property_status == .unsupported) {
+                    if (property_status != .ok or
+                        self._layout_engine.setTextStyle(handle, text_properties.items) != .ok)
+                    {
                         self.markLayoutExtension(node);
-                    } else if (property_status != .ok) {
-                        return null;
                     } else {
-                        const text_style_status = self._layout_engine.setTextStyle(handle, text_properties.items);
-                        if (text_style_status == .unsupported) {
-                            self.markLayoutExtension(node);
-                        } else if (text_style_status != .ok) {
-                            return null;
-                        } else {
-                            if (text_synchronized) _ = self._layout_extension_nodes.remove(node);
-                            if (self.currentStyleRevision(parent_node)) |revision| {
-                                self._layout_projected_text_styles.put(self.arena, node, .{
-                                    .parent = parent_node,
-                                    .revision = revision,
-                                }) catch {};
-                            }
+                        if (text_synchronized) _ = self._layout_extension_nodes.remove(node);
+                        if (self.currentStyleRevision(parent_node)) |revision| {
+                            self._layout_projected_text_styles.put(self.arena, node, .{
+                                .parent = parent_node,
+                                .revision = revision,
+                            }) catch {};
                         }
                     }
                 }
@@ -1468,6 +1468,7 @@ pub fn flushLayout(self: *Frame) bool {
         .engine = self._layout_generation != self._layout_engine.generation,
     });
     defer {
+        if (flush.active) flush.style = self.takeStyleWork();
         flush.nodes = self._layout_node_handles.count();
         flush.retry_nodes = self._layout_projection_retry_nodes.count();
         flush.end();
@@ -1479,6 +1480,9 @@ pub fn flushLayout(self: *Frame) bool {
     // `retry_pending` bit until this pass confirms or removes those nodes.
     self._layout_projection_incomplete = false;
     if (self._style_engine.prepareForLayout() != .ok) return false;
+    // Building the layout only reads the DOM.
+    self._style_engine.setReadBatch(true);
+    defer self._style_engine.setReadBatch(false);
     if (viewport_changed) {
         // Viewport-relative computed values may be unchanged while Taffy's
         // available space changes. Force a fresh projection for every live
@@ -1569,6 +1573,24 @@ pub fn flushLayout(self: *Frame) bool {
     }
     flush.completed = true;
     return true;
+}
+
+/// Stylo work since the previous traced flush, including computed style queries
+/// made between flushes.
+fn takeStyleWork(self: *Frame) activity.StyleWork {
+    const result = self._style_engine.metrics();
+    if (result.status != .ok) return .{};
+    const now = result.value;
+    const before = self._style_metrics_at_flush;
+    self._style_metrics_at_flush = now;
+    return .{
+        .restyled = now.restyled_nodes -| before.restyled_nodes,
+        .evicted = now.evicted_styles -| before.evicted_styles,
+        .clear_stylesheet = now.stylesheet_clears -| before.stylesheet_clears,
+        .clear_document = now.document_clears -| before.document_clears,
+        .clear_has = now.relational_clears -| before.relational_clears,
+        .dom_reads = now.dom_reads -| before.dom_reads,
+    };
 }
 
 pub fn layoutGeometry(self: *Frame, node: *Node) ?LayoutGeometryAbi {
@@ -1936,6 +1958,11 @@ fn styloMetrics(
         .computed_cache_misses = 0,
         .ffi_calls = 0,
         .copied_bytes = 0,
+        .dom_reads = 0,
+        .stylesheet_clears = 0,
+        .document_clears = 0,
+        .relational_clears = 0,
+        .evicted_styles = 0,
     };
     const status = koko_stylo_engine_metrics(engine, &metrics);
     if (status != 0) return styloMapStatus(status);
@@ -1949,6 +1976,11 @@ fn styloMetrics(
         .computed_cache_misses = metrics.computed_cache_misses,
         .ffi_calls = metrics.ffi_calls,
         .copied_bytes = metrics.copied_bytes,
+        .dom_reads = metrics.dom_reads,
+        .stylesheet_clears = metrics.stylesheet_clears,
+        .document_clears = metrics.document_clears,
+        .relational_clears = metrics.relational_clears,
+        .evicted_styles = metrics.evicted_styles,
     };
     return Abi.status_ok;
 }
@@ -2057,6 +2089,10 @@ fn appendStyloNativeStylesheets(
     for (sheets) |sheet| {
         try appendStyloStylesheetInput(frame, inputs, sheet, scope_id);
     }
+}
+
+fn styloReadBatch(_: ?*anyopaque, engine: ?*anyopaque, open: bool) callconv(.c) void {
+    _ = koko_stylo_engine_set_read_batch(engine, @intFromBool(open));
 }
 
 fn styloPrepareForLayout(
@@ -2205,6 +2241,7 @@ fn styloBridgeApi(frame: *Frame) StyleEngine.AbiApi {
         .flush_styles = styloFlushStyles,
         .metrics = styloMetrics,
         .prepare_for_layout = styloPrepareForLayout,
+        .read_batch = styloReadBatch,
         .computed_value = styloComputedValue,
         .computed_pseudo_value = styloPseudoComputedValue,
         .last_error = styloLastError,
@@ -9916,6 +9953,10 @@ test "CSS: transition and animation events" {
 
 test "CSS: motion events nothing listens to are released" {
     try testing.htmlRunner("regression/unheard_events_release.html", .{});
+}
+
+test "CSS: one rejected text style does not discard the layout" {
+    try testing.htmlRunner("regression/layout_rejected_text_style.html", .{});
 }
 
 test "CSS: cached styles follow mutations and element state" {

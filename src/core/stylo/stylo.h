@@ -96,6 +96,11 @@ typedef struct StyloMetrics {
     uint64_t computed_cache_misses;
     uint64_t ffi_calls;
     uint64_t copied_bytes;
+    uint64_t dom_reads;
+    uint64_t stylesheet_clears;
+    uint64_t document_clears;
+    uint64_t relational_clears;
+    uint64_t evicted_styles;
 } StyloMetrics;
 
 uint32_t koko_stylo_abi_version(void);
@@ -112,6 +117,9 @@ StyloStatus koko_stylo_engine_replace_stylesheets(
     size_t count);
 
 StyloStatus koko_stylo_engine_invalidate_stylesheets(StyloEngine *engine);
+/* Queries between open and close must not be interleaved with DOM changes
+ * that are not reported through koko_stylo_engine_invalidate_dom. */
+StyloStatus koko_stylo_engine_set_read_batch(StyloEngine *engine, uint8_t open);
 
 StyloStatus koko_stylo_engine_sync_node(
     StyloEngine *engine,

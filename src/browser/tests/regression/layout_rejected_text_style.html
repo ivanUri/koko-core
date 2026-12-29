@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  /* The text engine takes "oblique" but no angle. */
+  #slanted { font-style: oblique 14deg }
+  #box { display: block; width: 123px; height: 45px }
+</style>
+<body id="pending">
+<p id="slanted">slanted text</p>
+<div id="box">plain text</div>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.id),
+};
+
+const rect = document.getElementById("box").getBoundingClientRect();
+document.body.id = rect.width === 123 && rect.height === 45
+  ? "pass"
+  : `fail ${rect.width}x${rect.height}`;
+</script>
+</body>

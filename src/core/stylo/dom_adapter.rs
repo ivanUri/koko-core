@@ -59,6 +59,8 @@ pub(crate) struct KokoShadowRoot {
 /// Stable, owned metadata for one callback-backed element.
 pub(crate) struct NodeRecord {
     pub(crate) info: StyloNodeInfo,
+    /// The engine read epoch in which `info` was last read from the DOM.
+    pub(crate) read_epoch: u64,
     pub(crate) tag: String,
     pub(crate) namespace: String,
     pub(crate) id: String,
@@ -105,6 +107,7 @@ impl NodeRecord {
             .collect();
         Some(Self {
             info,
+            read_epoch: 0,
             tag,
             id,
             class_value: class_text.clone(),

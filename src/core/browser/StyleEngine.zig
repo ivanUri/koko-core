@@ -264,6 +264,15 @@ pub const StyleEngine = struct {
         return mapStatus(prepare(api.user_data, self.engine, self.stylesheet_generation_value));
     }
 
+    /// Lets the bridge reuse what it reads from the DOM until the matching
+    /// close. Only for callers that do not change the DOM in between.
+    pub fn setReadBatch(self: *Self, open: bool) void {
+        if (!self.alive) return;
+        const api = self.api orelse return;
+        const read_batch = api.read_batch orelse return;
+        read_batch(api.user_data, self.engine, open);
+    }
+
     pub fn computedValue(self: *Self, node_id: NodeId, property: []const u8, output: []u8) QueryResult {
         return self.queryString(node_id, property, output, self.apiFn(.computed_value));
     }

@@ -75,6 +75,11 @@ pub const Metrics = extern struct {
     computed_cache_misses: u64 = 0,
     ffi_calls: u64 = 0,
     copied_bytes: u64 = 0,
+    dom_reads: u64 = 0,
+    stylesheet_clears: u64 = 0,
+    document_clears: u64 = 0,
+    relational_clears: u64 = 0,
+    evicted_styles: u64 = 0,
 };
 
 pub const CreateFn = *const fn (
@@ -189,6 +194,12 @@ pub const RestyleQueryFn = *const fn (
     out_computed_style_revision: *u64,
 ) callconv(.c) StatusCode;
 
+pub const ReadBatchFn = *const fn (
+    user_data: ?*anyopaque,
+    engine: ?*anyopaque,
+    open: bool,
+) callconv(.c) void;
+
 /// The bridge entry points are passed by the embedding/build integration.
 /// Every field is optional so partial rollout can report `unsupported` rather
 /// than fail at link time or invent a CSS value.
@@ -214,4 +225,6 @@ pub const Api = extern struct {
     needs_restyle: ?RestyleQueryFn = null,
     visibility: ?BoolQueryFn,
     pointer_events: ?BoolQueryFn,
+    /// Optional. Brackets queries made while the DOM cannot change.
+    read_batch: ?ReadBatchFn = null,
 };

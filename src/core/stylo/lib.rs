@@ -163,6 +163,14 @@ pub struct StyloMetrics {
     pub computed_cache_misses: u64,
     pub ffi_calls: u64,
     pub copied_bytes: u64,
+    /// Node snapshots read through the DOM callbacks.
+    pub dom_reads: u64,
+    /// Times every computed style was dropped, by cause.
+    pub stylesheet_clears: u64,
+    pub document_clears: u64,
+    pub relational_clears: u64,
+    /// Computed styles dropped because a mutation could reach them.
+    pub evicted_styles: u64,
 }
 
 #[repr(C)]
@@ -197,6 +205,10 @@ struct Engine {
     dependencies: SelectorDependencies,
     metrics: StyloMetrics,
     last_error: String,
+    /// A node record read in the current epoch needs no second read. An epoch
+    /// is one FFI call, or a caller's batch during which the DOM cannot change.
+    read_epoch: u64,
+    read_batch_depth: u32,
 }
 
 fn invalidation_bit(kind: u32) -> u32 {
@@ -329,7 +341,22 @@ impl Engine {
             dependencies: SelectorDependencies::default(),
             metrics: StyloMetrics::default(),
             last_error: String::new(),
+            read_epoch: 1,
+            read_batch_depth: 0,
         }
+    }
+
+    fn end_read_epoch(&mut self) {
+        self.read_epoch = self.read_epoch.wrapping_add(1);
+    }
+
+    fn set_read_batch(&mut self, open: bool) {
+        if open {
+            self.read_batch_depth = self.read_batch_depth.saturating_add(1);
+        } else {
+            self.read_batch_depth = self.read_batch_depth.saturating_sub(1);
+        }
+        self.end_read_epoch();
     }
 
     fn error(&mut self, status: StyloStatus, message: impl Into<String>) -> StyloStatus {
@@ -344,7 +371,16 @@ impl Engine {
         if node_id == 0 {
             return None;
         }
+        let epoch = self.read_epoch;
+        if self
+            .node_records
+            .get(&node_id)
+            .is_some_and(|record| record.read_epoch == epoch)
+        {
+            return self.node_records.get_mut(&node_id).map(Box::as_mut);
+        }
         let callback = self.callbacks.read_node?;
+        self.metrics.dom_reads = self.metrics.dom_reads.wrapping_add(1);
         let mut info = StyloNodeInfo::default();
         let node = node_id as usize as *const c_void;
         let status = unsafe { callback(self.callbacks.ctx, node, &mut info) };
@@ -353,15 +389,14 @@ impl Engine {
         }
         if self.node_records.contains_key(&node_id) {
             let record = self.node_records.get_mut(&node_id)?;
-            if record.matches(info) {
-                return Some(record);
-            }
-            if !record.update(info) {
+            if !record.matches(info) && !record.update(info) {
                 return None;
             }
+            record.read_epoch = epoch;
             return Some(record);
         }
-        let record = dom_adapter::NodeRecord::new(info)?;
+        let mut record = dom_adapter::NodeRecord::new(info)?;
+        record.read_epoch = epoch;
         self.node_records.insert(node_id, Box::new(record));
         self.node_records.get_mut(&node_id).map(Box::as_mut)
     }
@@ -404,6 +439,8 @@ impl Engine {
             .or_insert_with(|| stylist_store::StylistStore::with_media(1, Rc::clone(&self.shared_lock), self.media));
         self.stylists = next_stylists;
         self.dependencies = dependencies;
+        self.end_read_epoch();
+        self.count_stylesheet_clear();
         // Inline declaration blocks are locked by the StylistStore that
         // parsed them. Replacing the stores invalidates those locks too, so
         // never reuse a cached block across a stylesheet snapshot.
@@ -436,7 +473,15 @@ impl Engine {
         self.shared_lock.as_ref()
     }
 
+    fn count_stylesheet_clear(&mut self) {
+        if !self.computed_styles.is_empty() {
+            self.metrics.stylesheet_clears = self.metrics.stylesheet_clears.wrapping_add(1);
+        }
+    }
+
     fn invalidate_stylesheets(&mut self) {
+        self.end_read_epoch();
+        self.count_stylesheet_clear();
         self.pending_dom_invalidations.clear();
         self.computed_styles.clear();
         self.computed_style_revisions.clear();
@@ -556,6 +601,14 @@ impl Engine {
             .any(|&kinds| kinds & invalidation_bit(DOM_INVALIDATION_DOCUMENT) != 0);
         // `:has()` and shadow stylesheets can reach any element.
         if document_wide || (self.dependencies.unbounded && !pending.is_empty()) {
+            if !self.computed_styles.is_empty() {
+                let cause = if document_wide {
+                    &mut self.metrics.document_clears
+                } else {
+                    &mut self.metrics.relational_clears
+                };
+                *cause = cause.wrapping_add(1);
+            }
             self.computed_styles.clear();
             self.computed_style_revisions.clear();
         } else {
@@ -569,6 +622,8 @@ impl Engine {
                 .copied()
                 .filter(|&candidate| self.is_within_any(candidate, &roots))
                 .collect::<Vec<_>>();
+            self.metrics.evicted_styles =
+                self.metrics.evicted_styles.wrapping_add(stale.len() as u64);
             for node_id in stale {
                 self.computed_styles.remove(&node_id);
                 self.computed_style_revisions.remove(&node_id);
@@ -583,6 +638,7 @@ impl Engine {
             return self.error(StyloStatus::NullPointer, "node is null");
         }
         self.metrics.dom_invalidations = self.metrics.dom_invalidations.wrapping_add(1);
+        self.end_read_epoch();
         let node_id = node as usize as u64;
         if kind != DOM_INVALIDATION_NODE_REMOVED {
             let status = self.sync_node(node, None);
@@ -625,6 +681,7 @@ impl Engine {
         // This is the only per-engine lifecycle boundary that proves no
         // detached node can be queried or reinserted again. Release all Rust
         // sidecars here; NODE_REMOVED alone is intentionally insufficient.
+        self.end_read_epoch();
         self.node_records.clear();
         self.computed_styles.clear();
         self.computed_style_revisions.clear();
@@ -871,6 +928,7 @@ impl Engine {
             Some(callback) => callback,
             None => return self.error(StyloStatus::CallbackMissing, "read_node is unset"),
         };
+        self.end_read_epoch();
         let mut local_info = StyloNodeInfo::default();
         let info = out.unwrap_or(&mut local_info as *mut StyloNodeInfo);
         let status = unsafe { callback(self.callbacks.ctx, node, info) };
@@ -954,6 +1012,10 @@ fn with_engine<T>(
     }
     catch_unwind(AssertUnwindSafe(|| unsafe {
         (*engine).inner.metrics.ffi_calls = (*engine).inner.metrics.ffi_calls.wrapping_add(1);
+        // The DOM may have changed since the previous call.
+        if (*engine).inner.read_batch_depth == 0 {
+            (*engine).inner.end_read_epoch();
+        }
         f(&mut (*engine).inner)
     }))
     .map_err(|_| StyloStatus::Panic)
@@ -1148,6 +1210,22 @@ pub extern "C" fn koko_stylo_engine_invalidation_generation(
         StyloStatus::Ok
     }))
     .unwrap_or(StyloStatus::Panic)
+}
+
+/// Open (non-zero) or close a batch of queries during which the caller does not
+/// change the DOM, so each node is read at most once. Batches nest.
+#[unsafe(no_mangle)]
+pub extern "C" fn koko_stylo_engine_set_read_batch(
+    engine: *mut StyloEngine,
+    open: u8,
+) -> StyloStatus {
+    match with_engine(engine, |inner| {
+        inner.set_read_batch(open != 0);
+        StyloStatus::Ok
+    }) {
+        Ok(status) => status,
+        Err(status) => status,
+    }
 }
 
 #[unsafe(no_mangle)]
@@ -2119,6 +2197,69 @@ mod tests {
             StyloStatus::Ok
         );
         assert_eq!(&output[..written], b"1px 2px");
+    }
+
+    #[test]
+    fn a_batch_reads_each_node_once() {
+        let mut engine = StyloEngine {
+            inner: Engine::new(tree_callbacks()),
+        };
+        let css = b"main div { color: red } div.a { width: 1px }";
+        let input = StyloStylesheetInput {
+            sheet_id: 1,
+            scope_id: 0,
+            origin: StyloStylesheetOrigin::Author,
+            enabled: 1,
+            reserved: [0; 7],
+            css: StyloSlice {
+                ptr: css.as_ptr(),
+                len: css.len(),
+            },
+        };
+        assert_eq!(
+            koko_stylo_engine_replace_stylesheets(&mut engine, &input, 1),
+            StyloStatus::Ok
+        );
+        let query = |engine: &mut StyloEngine| {
+            let property = "color";
+            let mut output = [0u8; 64];
+            let mut written = 0;
+            let before = engine.inner.metrics.dom_reads;
+            assert_eq!(
+                koko_stylo_engine_serialize_property(
+                    engine,
+                    2,
+                    StyloSlice {
+                        ptr: property.as_ptr(),
+                        len: property.len(),
+                    },
+                    output.as_mut_ptr(),
+                    output.len(),
+                    &mut written,
+                ),
+                StyloStatus::Ok
+            );
+            engine.inner.metrics.dom_reads - before
+        };
+        // The element and its parent, however often selectors look at them.
+        assert_eq!(query(&mut engine), 2);
+        assert!(query(&mut engine) > 0, "a new call may see a changed DOM");
+
+        assert_eq!(koko_stylo_engine_set_read_batch(&mut engine, 1), StyloStatus::Ok);
+        query(&mut engine);
+        assert_eq!(query(&mut engine), 0);
+        assert_eq!(
+            koko_stylo_engine_invalidate_dom(
+                &mut engine,
+                2usize as *const c_void,
+                DOM_INVALIDATION_ATTRIBUTES,
+            ),
+            StyloStatus::Ok
+        );
+        assert!(query(&mut engine) > 0, "a mutation ends the reuse");
+        assert_eq!(engine.inner.metrics.evicted_styles, 1);
+        assert_eq!(koko_stylo_engine_set_read_batch(&mut engine, 0), StyloStatus::Ok);
+        assert!(query(&mut engine) > 0);
     }
 
     #[test]
