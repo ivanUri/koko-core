@@ -29,12 +29,14 @@ try {
   results.indexes = document.getElementById("b").rowIndex === 1 &&
     document.getElementById("b").sectionRowIndex === 0;
 
+  // The row at index 2 is the footer row, so the new row joins the footer.
   const added = table.insertRow(2);
   added.insertCell().textContent = "x";
-  results.insert = rows.length === 4 && added.rowIndex === 2 && added.parentNode === body &&
+  results.insert = rows.length === 4 && added.rowIndex === 2 && added.parentNode === table.tFoot &&
     added.cells[0].tagName === "TD";
   table.deleteRow(-1);
-  results.delete = rows.length === 3 && table.tFoot.rows.length === 0;
+  results.delete = rows.length === 3 && table.tFoot.rows.length === 1 &&
+    table.tFoot.rows[0] === added;
   try { table.insertRow(10); results.range = false; }
   catch (error) { results.range = error.name === "IndexSizeError"; }
 

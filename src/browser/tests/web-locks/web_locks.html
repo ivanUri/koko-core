@@ -25,7 +25,8 @@ const rejects = (promise, name) => promise.then(() => check(false, 'resolved, ex
 
   // Shared locks are held together.
   let inside = 0, peak = 0;
-  const reader = async () => { peak = Math.max(peak, ++inside); await null; await null; inside--; };
+  // Each grant is its own task, so a holder must outlive a task to overlap.
+  const reader = async () => { peak = Math.max(peak, ++inside); await new Promise((r) => setTimeout(r, 20)); inside--; };
   await Promise.all([locks.request('s', { mode: 'shared' }, reader), locks.request('s', { mode: 'shared' }, reader)]);
   check(peak === 2, 'shared');
 

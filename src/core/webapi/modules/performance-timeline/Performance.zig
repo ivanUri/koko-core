@@ -31,9 +31,15 @@ _resource_buffer_size: u32 = 250,
 
 /// High-resolution monotonic clock with Chrome-like quantization (~100μs + jitter).
 fn highResTimestamp() u64 {
-    const micros = datetime.microTimestamp(.monotonic);
+    return coarsenTimestamp(datetime.microTimestamp(.monotonic));
+}
+
+/// The jitter depends only on the 100μs step and is smaller than it, so a later
+/// reading is never smaller than an earlier one.
+fn coarsenTimestamp(micros: u64) u64 {
     const base = @divTrunc(micros + 50, 100) * 100;
-    const jitter = (micros ^ (micros >> 7) ^ (micros >> 13)) % 23;
+    const step = base / 100;
+    const jitter = (step ^ (step >> 7) ^ (step >> 13)) % 23;
     return base + jitter;
 }
 
@@ -1423,6 +1429,16 @@ pub const PerformanceEventTiming = struct {
 };
 
 const testing = @import("../../../../testing/testing.zig");
+test "Performance: the coarsened clock never runs backwards" {
+    var previous = coarsenTimestamp(0);
+    var micros: u64 = 1;
+    while (micros < 200_000) : (micros += 1) {
+        const current = coarsenTimestamp(micros);
+        try std.testing.expect(current >= previous);
+        previous = current;
+    }
+}
+
 test "WebApi: Resource Timing" {
     try testing.htmlRunner("performance/resource_timing.html", .{});
 }
