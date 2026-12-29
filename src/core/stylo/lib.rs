@@ -191,6 +191,10 @@ struct Engine {
     /// resolved. Cache membership alone is not sufficient evidence that the
     /// style is current: a DOM invalidation can leave a stale entry until the
     /// coalesced invalidation pass runs.
+    /// The style each node last resolved to and the revision at which a value
+    /// layout reads last changed. It outlives `computed_styles` eviction, so a
+    /// restyle that reaches the same values keeps its revision.
+    layout_styles: HashMap<u64, (Arc<style::properties::ComputedValues>, u64)>,
     computed_style_revisions: HashMap<u64, u64>,
     pending_dom_invalidations: HashMap<u64, u32>,
     /// Tombstones for removal notifications. The current ABI has no separate
@@ -314,6 +318,25 @@ impl SelectorDependencies {
     }
 }
 
+/// Whether two styles agree on everything the layout projection reads. Each
+/// property in Koko's layout and text property lists lives in one of these
+/// style structs; a property added from another struct must be compared here.
+fn same_layout_values(
+    a: &style::properties::ComputedValues,
+    b: &style::properties::ComputedValues,
+) -> bool {
+    a.writing_mode == b.writing_mode
+        && a.get_box() == b.get_box()
+        && a.get_position() == b.get_position()
+        && a.get_margin() == b.get_margin()
+        && a.get_padding() == b.get_padding()
+        && a.get_border() == b.get_border()
+        && a.get_column() == b.get_column()
+        && a.get_font() == b.get_font()
+        && a.get_inherited_box() == b.get_inherited_box()
+        && a.get_inherited_text() == b.get_inherited_text()
+}
+
 impl Engine {
     fn new(callbacks: StyloDomCallbacks) -> Self {
         init_stylo_prefs();
@@ -330,6 +353,7 @@ impl Engine {
             stylists,
             node_records: HashMap::new(),
             computed_styles: HashMap::new(),
+            layout_styles: HashMap::new(),
             computed_style_revisions: HashMap::new(),
             pending_dom_invalidations: HashMap::new(),
             pending_removed_nodes: HashSet::new(),
@@ -532,6 +556,7 @@ impl Engine {
             self.node_records.remove(&node_id);
             self.computed_styles.remove(&node_id);
             self.computed_style_revisions.remove(&node_id);
+            self.layout_styles.remove(&node_id);
             self.pending_removed_nodes.remove(&node_id);
         }
     }
@@ -683,6 +708,7 @@ impl Engine {
         // sidecars here; NODE_REMOVED alone is intentionally insufficient.
         self.end_read_epoch();
         self.node_records.clear();
+        self.layout_styles.clear();
         self.computed_styles.clear();
         self.computed_style_revisions.clear();
         self.pending_dom_invalidations.clear();
@@ -778,9 +804,13 @@ impl Engine {
             .ensure_node_record_mut(node_id)
             .ok_or(StyloStatus::CallbackFailed)?;
         record.data.borrow_mut().set_styles(resolved);
+        let revision = match self.layout_styles.get(&node_id) {
+            Some((previous, revision)) if same_layout_values(previous, &style) => *revision,
+            _ => self.invalidation_generation,
+        };
+        self.layout_styles.insert(node_id, (style.clone(), revision));
         self.computed_styles.insert(node_id, style.clone());
-        self.computed_style_revisions
-            .insert(node_id, self.invalidation_generation);
+        self.computed_style_revisions.insert(node_id, revision);
         Ok(style)
     }
 
@@ -1944,12 +1974,48 @@ mod tests {
             StyloStatus::Ok
         );
         assert_eq!(needs_restyle, 0);
-        assert_eq!(computed_revision, engine.inner.invalidation_generation);
         assert_eq!(
             engine.inner.invalidation_generation,
             generation_before_flush.wrapping_add(1)
         );
+        // Restyling to the same values keeps the revision.
+        assert_eq!(computed_revision, generation_before_flush);
         assert_eq!(engine.inner.stylesheet_count(), 1);
+
+        let mut revision_after = |css: &[u8]| {
+            let input = StyloStylesheetInput {
+                css: StyloSlice {
+                    ptr: css.as_ptr(),
+                    len: css.len(),
+                },
+                ..input
+            };
+            assert_eq!(
+                koko_stylo_engine_replace_stylesheets(&mut engine, &input, 1),
+                StyloStatus::Ok
+            );
+            assert_eq!(
+                koko_stylo_engine_flush_styles(&mut engine, nodes.as_ptr(), 1, &mut result),
+                StyloStatus::Ok
+            );
+            let mut needs_restyle = 0xff;
+            let mut revision = u64::MAX;
+            assert_eq!(
+                koko_stylo_engine_node_needs_restyle(
+                    &mut engine,
+                    2,
+                    1,
+                    &mut needs_restyle,
+                    &mut revision,
+                ),
+                StyloStatus::Ok
+            );
+            revision
+        };
+        // A new stylesheet that leaves layout values alone keeps it too.
+        assert_eq!(revision_after(b"div { color: blue }"), generation_before_flush);
+        // A layout value that changes moves it.
+        assert_ne!(revision_after(b"div { width: 10px }"), generation_before_flush);
     }
 
     fn synthetic_record(

@@ -105,6 +105,8 @@ const IS_DEBUG = builtin.optimize == .debug;
 // Complete inputs consumed by the Rust Stylo -> Taffy mapper. Keeping this
 // list centralized prevents layout from reparsing declarations or silently
 // using a second cascade for a missing property.
+// lib.rs `same_layout_values` decides from these two lists when a node is read
+// again; a name from a style struct it does not compare would go stale.
 const layout_property_names = [_][]const u8{
     "display",               "box-sizing",
     "width",                 "height",
@@ -1299,7 +1301,12 @@ fn buildLayoutNode(
 
     switch (node._type) {
         .element => {
-            const style_state = self._style_engine.styleProjectionState(self.styleNodeId(node));
+            // Restyle before asking: an invalidated style reads as dirty
+            // until it is resolved, and its revision only moves when a value
+            // layout reads changed. A failure leaves it dirty.
+            const node_id = self.styleNodeId(node);
+            _ = self._style_engine.flushStyles(&.{node_id});
+            const style_state = self._style_engine.styleProjectionState(node_id);
             const needs_projection = if (fresh_handle) true else if (style_state.status == .ok) blk: {
                 const computed_revision = style_state.computed_revision orelse break :blk true;
                 if (style_state.needs_restyle orelse false) break :blk true;
@@ -1327,7 +1334,13 @@ fn buildLayoutNode(
                         @floatFromInt(viewport.inner_height),
                     );
                     if (style_status == .unsupported) {
-                        _ = self._layout_projected_style_revisions.remove(node);
+                        // Taffy rejects the same input the same way, so wait
+                        // for the style to change before offering it again.
+                        if (self.currentStyleRevision(node)) |revision| {
+                            self._layout_projected_style_revisions.put(self.arena, node, revision) catch {};
+                        } else {
+                            _ = self._layout_projected_style_revisions.remove(node);
+                        }
                         self.clearLayoutProjectionRetry(node);
                         self.markLayoutExtension(node);
                     } else if (style_status != .ok) {
@@ -10072,6 +10085,10 @@ test "Frame: style engine lifecycle survives navigation teardown" {
 
 test "Frame: layout projection revisions survive CSSOM mutation" {
     try testing.htmlRunner("regression/stylo_layout_projection_revision.html", .{});
+}
+
+test "Frame: restyles that change a value still move the layout" {
+    try testing.htmlRunner("regression/layout_restyle_revision.html", .{});
 }
 
 test "Frame: retained layout topology handles DOM reparenting" {

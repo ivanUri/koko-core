@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<style id="sheet">
+  .box { width: 100px; height: 20px; }
+  .wide .box { width: 200px; }
+</style>
+<body>
+  <div id="outer" style="width:400px"><div id="box" class="box"></div><p id="text">text</p></div>
+</body>
+<script>
+// Layout keeps what it read for a node while a restyle reaches the same values.
+// Every way of changing a value must therefore still move the geometry.
+const results = {};
+const check = (name, ok) => { results[name] = !!ok; };
+const sheet = document.getElementById('sheet');
+const outer = document.getElementById('outer');
+const box = document.getElementById('box');
+const rect = () => box.getBoundingClientRect();
+const rewrite = extra => { sheet.textContent = `.box { width: 100px; height: 20px; } .wide .box { width: 200px; } ${extra}`; };
+
+check('initial', rect().width === 100 && rect().height === 20);
+
+outer.className = 'wide';
+check('ancestorClass', rect().width === 200);
+outer.className = '';
+check('ancestorClassBack', rect().width === 100);
+
+outer.setAttribute('data-unused', '1');
+check('unrelatedAttribute', rect().width === 100 && rect().height === 20);
+
+rewrite('.box { color: blue }');
+check('paintOnlySheet', rect().width === 100);
+
+const change = (name, css, read, expected) => {
+  rewrite('');
+  const before = read();
+  rewrite(css);
+  const after = read();
+  check(name, before !== after && (expected === undefined || after === expected));
+  rewrite('');
+  check(`${name}Back`, read() === before);
+};
+change('size', '#box { width: 150px }', () => rect().width, 150);
+change('minSize', '#box { min-width: 130px }', () => rect().width, 130);
+change('maxSize', '#box { max-width: 40px }', () => rect().width, 40);
+change('margin', '#box { margin-left: 7px }', () => rect().left);
+change('padding', '#box { padding-left: 9px }', () => rect().width, 109);
+change('border', '#box { border-left: 3px solid }', () => rect().width, 103);
+change('boxSizing', '#box { padding-left: 9px } .box { box-sizing: content-box }', () => rect().width, 109);
+change('position', '#box { position: relative; left: 11px }', () => rect().left);
+change('display', '#box { display: none }', () => rect().width, 0);
+change('flexDirection', '#outer { display: flex }', () => document.getElementById('text').getBoundingClientRect().left);
+change('flexGrow', '#outer { display: flex } #box { flex-grow: 1 }', () => rect().width);
+change('inheritedFontSize', '#outer { font-size: 40px }', () => document.getElementById('text').getBoundingClientRect().height);
+change('inheritedLineHeight', '#outer { line-height: 90px }', () => document.getElementById('text').getBoundingClientRect().height);
+
+// A style the engine could not project is offered again once it changes.
+rewrite('#box { display: table }');
+rect();
+rewrite('#box { display: block; width: 170px }');
+check('afterUnprojectedStyle', rect().width === 170);
+
+window.testing = {
+  assertOk: () => Object.values(results).every(value => value === true),
+  printTimeoutState: () => console.log('restyle_revision', JSON.stringify(Object.entries(results).filter(([, v]) => v !== true))),
+};
+</script>
