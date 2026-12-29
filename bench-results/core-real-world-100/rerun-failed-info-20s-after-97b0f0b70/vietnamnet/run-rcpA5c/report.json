@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/vietnamnet",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "vietnamnet",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:24:40.308Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:24:57.804Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [
+      {
+        "id": "vietnamnet",
+        "url": "https://vietnamnet.vn/",
+        "category": "vietnam"
+      }
+    ],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "vietnamnet",
+        "url": "https://vietnamnet.vn/",
+        "category": "vietnam",
+        "group": "compatibilityBacklog",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 17471.580083,
+          "p95": 17471.580083,
+          "max": 17471.580083
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 495190016,
+          "p95": 495190016,
+          "max": 495190016
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 96.33478260869565,
+          "p95": 96.33478260869565,
+          "max": 96.33478260869565
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 20338,
+          "p95": 20338,
+          "max": 20338
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "vietnamnet",
+      "url": "https://vietnamnet.vn/",
+      "category": "vietnam",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:24:40.310Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 17471.580083,
+        "durationMs": 17481.787042,
+        "htmlBytes": 507295,
+        "textChars": 20338,
+        "elementCount": 2593,
+        "sampledPeakRssBytes": 495190016,
+        "sampledCpuPercent": 96.33478260869565,
+        "resourceSamples": 69
+      },
+      "htmlSource": "final-dom",
+      "title": "Tin tức, tin nhanh 24h Việt Nam và thế giới - Báo VietNamNet",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 17487,
+      "diagnosticBytes": 172555,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": true,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 201,
+        "http_first_html": 202,
+        "http_body_complete": 203
+      },
+      "corpusGroup": "COMPATIBILITY_BACKLOG",
+      "logFile": "logs/vietnamnet.log",
+      "htmlFile": "html/vietnamnet.html"
+    }
+  ]
+}

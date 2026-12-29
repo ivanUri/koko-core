@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/slack",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "slack",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:24:23.258Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:24:40.167Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [
+      {
+        "id": "slack",
+        "url": "https://slack.com/",
+        "category": "web-app-saas"
+      }
+    ],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "slack",
+        "url": "https://slack.com/",
+        "category": "web-app-saas",
+        "group": "compatibilityBacklog",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 16888.697291,
+          "p95": 16888.697291,
+          "max": 16888.697291
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 645234688,
+          "p95": 645234688,
+          "max": 645234688
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 89.80000000000003,
+          "p95": 89.80000000000003,
+          "max": 89.80000000000003
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 12750,
+          "p95": 12750,
+          "max": 12750
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "slack",
+      "url": "https://slack.com/",
+      "category": "web-app-saas",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:24:23.260Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 16888.697291,
+        "durationMs": 16897.0315,
+        "htmlBytes": 292971,
+        "textChars": 12750,
+        "elementCount": 2118,
+        "sampledPeakRssBytes": 645234688,
+        "sampledCpuPercent": 89.80000000000003,
+        "resourceSamples": 67
+      },
+      "htmlSource": "final-dom",
+      "title": "Slack | AI Work Platform &amp; Productivity Tools",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 16901,
+      "diagnosticBytes": 104981,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": true,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 670,
+        "http_first_html": 670,
+        "http_body_complete": 672
+      },
+      "corpusGroup": "COMPATIBILITY_BACKLOG",
+      "logFile": "logs/slack.log",
+      "htmlFile": "html/slack.html"
+    }
+  ]
+}

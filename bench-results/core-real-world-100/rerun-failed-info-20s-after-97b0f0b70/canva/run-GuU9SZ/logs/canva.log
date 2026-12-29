@@ -1,0 +1,1596 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Yx1osE/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+64ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-Yx1osE/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+114ms]
+      url = https://www.canva.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+723ms]
+      status = 200
+      content_type = text/html;charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+723ms]
+      bytes = 2746
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+728ms]
+      bytes = 440667
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+729ms]
+      src = https://www.canva.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1048
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+730ms]
+      src = https://www.canva.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+731ms]
+      src = https://www.canva.com/
+      kind = javascript
+      cacheable = false
+      bytes = 261
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+731ms]
+      src = https://www.canva.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+923ms]
+      src = https://static.canva.com/web/ab269315b8a8820d.sentry_browser.js
+      kind = javascript
+      cacheable = true
+      bytes = 109347
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+937ms]
+      src = https://static.canva.com/web/ab269315b8a8820d.sentry_browser.js
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+938ms]
+      src = https://www.canva.com/
+      kind = javascript
+      cacheable = false
+      bytes = 436
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+938ms]
+      src = https://www.canva.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+951ms]
+      src = https://www.canva.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1537
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+954ms]
+      src = https://www.canva.com/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+997ms]
+      src = https://static.canva.com/web/af57f1ea0cd5c0b3.strings.js
+      kind = javascript
+      cacheable = true
+      bytes = 34560
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+997ms]
+      src = https://static.canva.com/web/af57f1ea0cd5c0b3.strings.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1044ms]
+      src = https://static.canva.com/web/47d81a5c69a33be0.en.js
+      kind = javascript
+      cacheable = true
+      bytes = 490
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1045ms]
+      src = https://static.canva.com/web/47d81a5c69a33be0.en.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1045ms]
+      src = https://www.canva.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1163
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1067ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 22
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1067ms]
+      src = https://www.canva.com/
+      ms = 22
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1074ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 346
+      api_calls = 79
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1074ms]
+      src = https://static.canva.com/web/4ce326c67e9ae7dd.runtime.js
+      kind = javascript
+      cacheable = true
+      bytes = 30951
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1076ms]
+      src = https://static.canva.com/web/4ce326c67e9ae7dd.runtime.js
+      ms = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1086ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 358
+      api_calls = 96
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1448ms]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1466ms]
+      ms = 279
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 15
+      snapshot_ms = 3
+      nodes = 2785
+      retry_nodes = 0
+      restyled = 2250
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2464
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1466ms]
+      kind = task
+      label = css.motion
+      ms = 279
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1466ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 279
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1822ms]
+      src = https://static.canva.com/web/a8db1c00d60d58ae.s4le6a.vendor.js
+      kind = javascript
+      cacheable = true
+      bytes = 220047
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1825ms]
+      src = https://static.canva.com/web/a8db1c00d60d58ae.s4le6a.vendor.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1825ms]
+      src = https://static.canva.com/web/c3bc7aa8cc818001.1ul071.vendor.js
+      kind = javascript
+      cacheable = true
+      bytes = 119568
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1826ms]
+      src = https://static.canva.com/web/c3bc7aa8cc818001.1ul071.vendor.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1827ms]
+      src = https://static.canva.com/web/a9cc7773abe0d2e0.vendor.js
+      kind = javascript
+      cacheable = true
+      bytes = 86153
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1828ms]
+      src = https://static.canva.com/web/a9cc7773abe0d2e0.vendor.js
+      ms = 1
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1828ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1830ms]
+      source = fetch
+      url = https://o13855.ingest.sentry.io/api/5862012/envelope/?sentry_version=7&sentry_key=3e6b0deb414549c8901b5382885e478b&sentry_client=sentry.javascript.browser%2F10.34.0
+      status = 200
+      len = 2
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+1832ms]
+      url = https://o13855.ingest.sentry.io/api/5862012/envelope/?sentry_version=7&sentry_key=3e6b0deb414549c8901b5382885e478b&sentry_client=sentry.javascript.browser%2F10.34.0
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1836ms]
+      src = https://static.canva.com/web/1f9476baa4bbb800.js
+      kind = javascript
+      cacheable = true
+      bytes = 1031497
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1941ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1952ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1977ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2076ms]
+      elapsed_ms = 2002
+      depth = 3
+      api_calls_since_last = 9266
+      api_calls_total = 9266
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 240
+      api_calls = 9165
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 1
+      kind = script
+      label = https://static.canva.com/web/1f9476baa4bbb800.js
+      running_ms = 240
+      api_calls = 9165
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2076ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 56
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 1
+      calls = 3110
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 2
+      calls = 1407
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 3
+      calls = 1277
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 4
+      calls = 1266
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 5
+      calls = 393
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 6
+      calls = 291
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *const core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.JsApi._textContext)).@"fn".return_type.?).error_union.error_set!?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 7
+      calls = 215
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      rank = 8
+      calls = 205
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2076ms]
+      flushes = 1
+      cache_hits = 0
+      ms = 279
+      max_ms = 279
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 15
+      snapshot_ms = 3
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+      restyled = 2250
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2464
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2260ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2261ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2796
+      retry_nodes = 0
+      restyled = 2261
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2443
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2261ms]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      heap_used_mb = 18
+      heap_total_mb = 24
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.canva.com/web/1f9476baa4bbb800.js>
+        <anonymous>:382
+        <anonymous>:382
+        Ju:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+        uc:2
+        $s:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2508ms]
+      kind = layout
+      label = build
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2509ms]
+      ms = 240
+      style_ms = 0
+      build_ms = 239
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2798
+      retry_nodes = 0
+      restyled = 2263
+      evicted = 2261
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3537
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2757ms]
+      kind = layout
+      label = build
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2758ms]
+      ms = 245
+      style_ms = 0
+      build_ms = 244
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2800
+      retry_nodes = 0
+      restyled = 2265
+      evicted = 2263
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2405
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2892ms]
+      ms = 96
+      style_ms = 0
+      build_ms = 95
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2802
+      retry_nodes = 0
+      restyled = 689
+      evicted = 687
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3883
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2915ms]
+      kind = script
+      label = https://static.canva.com/web/1f9476baa4bbb800.js
+      ms = 1079
+      api_calls = 12177
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2916ms]
+      src = https://static.canva.com/web/1f9476baa4bbb800.js
+      ms = 1079
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2916ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 1080
+      api_calls = 12177
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3232ms]
+      kind = layout
+      label = build
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3234ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 239
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 2803
+      retry_nodes = 0
+      restyled = 4347
+      evicted = 2049
+      clear_stylesheet = 3
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 7402
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3235ms]
+      kind = task
+      label = window.setTimeout
+      ms = 245
+      api_calls = 13
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3505ms]
+      kind = layout
+      label = build
+      ms = 241
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3506ms]
+      ms = 242
+      style_ms = 0
+      build_ms = 241
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2803
+      retry_nodes = 0
+      restyled = 2270
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2686
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3507ms]
+      kind = task
+      label = window.setTimeout
+      ms = 250
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3752ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3753ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2804
+      retry_nodes = 0
+      restyled = 2269
+      evicted = 2268
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2687
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3754ms]
+      kind = task
+      label = window.setTimeout
+      ms = 245
+      api_calls = 12
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3754ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 838
+      api_calls = 1954
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3990ms]
+      kind = layout
+      label = build
+      ms = 234
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3992ms]
+      ms = 236
+      style_ms = 0
+      build_ms = 234
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 2110
+      evicted = 2110
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2527
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3992ms]
+      kind = task
+      label = window.setTimeout
+      ms = 238
+      api_calls = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4007ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 253
+      api_calls = 1838
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4078ms]
+      elapsed_ms = 4004
+      depth = 0
+      api_calls_since_last = 7275
+      api_calls_total = 16541
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 1
+      calls = 1288
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 2
+      calls = 1097
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 3
+      calls = 631
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 4
+      calls = 289
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 5
+      calls = 276
+      api = core.webapi.modules.event.Event fn (*const core.webapi.modules.event.Event) ?*core.webapi.modules.event.EventTarget
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 6
+      calls = 264
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 7
+      calls = 260
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      rank = 8
+      calls = 253
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4078ms]
+      flushes = 9
+      cache_hits = 198
+      ms = 2061
+      max_ms = 279
+      style_ms = 0
+      build_ms = 2033
+      compute_ms = 16
+      snapshot_ms = 12
+      incomplete = 0
+      by_dirty = 9
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 9
+      restyled = 20724
+      evicted = 11638
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 30034
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4112ms]
+      api = core.webapi.modules.indexeddb.idb.IDBOpenDBRequest fn (*const core.webapi.modules.indexeddb.idb.IDBOpenDBRequest) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.indexeddb.idb.IDBOpenDBRequest.getResult)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.indexeddb.idb.IDBDatabase
+      heap_used_mb = 17
+      heap_total_mb = 27
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.canva.com/web/1f9476baa4bbb800.js>
+        <anonymous>:776
+        n:1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4169ms]
+      src = https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+      kind = module
+      cacheable = true
+      bytes = 31853
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4171ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4174ms]
+      src = https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4174ms]
+      src = https://www.canva.com/
+      kind = javascript
+      cacheable = false
+      bytes = 426
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4426ms]
+      kind = layout
+      label = build
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4427ms]
+      ms = 252
+      style_ms = 8
+      build_ms = 243
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 2269
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3676
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4427ms]
+      kind = task
+      label = css.motion
+      ms = 252
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4427ms]
+      kind = script
+      label = https://www.canva.com/
+      ms = 253
+      api_calls = 11
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4427ms]
+      src = https://www.canva.com/
+      ms = 252
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4427ms]
+      kind = event_listener
+      label = listener
+      ms = 253
+      api_calls = 17
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4427ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 258
+      api_calls = 225
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4503ms]
+      src = https://static.canva.com/web/897ca1b94dc0b859.js
+      kind = javascript
+      cacheable = true
+      bytes = 6961
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4504ms]
+      src = https://static.canva.com/web/897ca1b94dc0b859.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4745ms]
+      kind = layout
+      label = build
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4747ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 239
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 2804
+      retry_nodes = 0
+      restyled = 4316
+      evicted = 2048
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4340
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4747ms]
+      kind = microtasks
+      label = event_handler
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4747ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 243
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4747ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 243
+      api_calls = 8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4747ms]
+      src = https://static.canva.com/web/7be968488ba1acf3.js
+      kind = javascript
+      cacheable = true
+      bytes = 881
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4748ms]
+      src = https://static.canva.com/web/7be968488ba1acf3.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4989ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4990ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2803
+      retry_nodes = 0
+      restyled = 2267
+      evicted = 2268
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2683
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4991ms]
+      kind = microtasks
+      label = event_handler
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4991ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 243
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4991ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 243
+      api_calls = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4991ms]
+      src = https://static.canva.com/web/ea810d3607f52bd6.js
+      kind = javascript
+      cacheable = true
+      bytes = 3800
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4991ms]
+      src = https://static.canva.com/web/ea810d3607f52bd6.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5233ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5234ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2802
+      retry_nodes = 0
+      restyled = 2266
+      evicted = 2267
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2682
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5235ms]
+      kind = microtasks
+      label = event_handler
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5235ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 244
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5235ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 244
+      api_calls = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5235ms]
+      src = https://static.canva.com/web/d398b51e17ccc79d.js
+      kind = javascript
+      cacheable = true
+      bytes = 1752
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5236ms]
+      src = https://static.canva.com/web/d398b51e17ccc79d.js
+      ms = 1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5478ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5479ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2801
+      retry_nodes = 0
+      restyled = 2265
+      evicted = 2266
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2681
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5480ms]
+      kind = microtasks
+      label = event_handler
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5480ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 244
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5723ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5724ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2802
+      retry_nodes = 0
+      restyled = 2266
+      evicted = 2265
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2685
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5726ms]
+      kind = task
+      label = window.setTimeout
+      ms = 246
+      api_calls = 98
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5726ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 490
+      api_calls = 109
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5726ms]
+      src = https://static.canva.com/web/9d07d603bbebdba9.js
+      kind = javascript
+      cacheable = true
+      bytes = 2066
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5726ms]
+      src = https://static.canva.com/web/9d07d603bbebdba9.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5969ms]
+      kind = layout
+      label = build
+      ms = 241
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5970ms]
+      ms = 242
+      style_ms = 0
+      build_ms = 241
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2801
+      retry_nodes = 0
+      restyled = 2265
+      evicted = 2266
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2685
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5971ms]
+      kind = microtasks
+      label = event_handler
+      ms = 245
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5971ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 245
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5971ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 245
+      api_calls = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5971ms]
+      src = https://static.canva.com/web/045b9774c3f020e8.js
+      kind = javascript
+      cacheable = true
+      bytes = 1305
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5971ms]
+      src = https://static.canva.com/web/045b9774c3f020e8.js
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6080ms]
+      elapsed_ms = 6006
+      depth = 4
+      api_calls_since_last = 1099
+      api_calls_total = 17640
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 109
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 1
+      kind = task
+      label = ScriptManager.elementCallback
+      running_ms = 109
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 109
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6080ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 1
+      calls = 119
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 2
+      calls = 114
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 3
+      calls = 76
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 4
+      calls = 52
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 5
+      calls = 51
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 6
+      calls = 50
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 7
+      calls = 42
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      rank = 8
+      calls = 40
+      api = core.webapi.modules.performance-timeline.Performance.Entry fn (*const core.webapi.modules.performance-timeline.Performance.Entry) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6080ms]
+      flushes = 16
+      cache_hits = 300
+      ms = 3760
+      max_ms = 279
+      style_ms = 8
+      build_ms = 3716
+      compute_ms = 16
+      snapshot_ms = 20
+      incomplete = 0
+      by_dirty = 16
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 16
+      restyled = 38638
+      evicted = 25018
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 51466
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6213ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6214ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2800
+      retry_nodes = 0
+      restyled = 2264
+      evicted = 2265
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2680
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6215ms]
+      kind = microtasks
+      label = event_handler
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6215ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 244
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6215ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 244
+      api_calls = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6215ms]
+      src = https://static.canva.com/web/8eb8059a88075c30.js
+      kind = javascript
+      cacheable = true
+      bytes = 2855
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6215ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 18
+      heap_total_mb = 27
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://static.canva.com/web/1f9476baa4bbb800.js>
+        Fg:1521
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6457ms]
+      kind = layout
+      label = build
+      ms = 238
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6459ms]
+      ms = 240
+      style_ms = 0
+      build_ms = 238
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 2801
+      retry_nodes = 0
+      restyled = 2265
+      evicted = 2264
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2684
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6460ms]
+      kind = script
+      label = https://static.canva.com/web/8eb8059a88075c30.js
+      ms = 245
+      api_calls = 18
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+6460ms]
+      src = https://static.canva.com/web/8eb8059a88075c30.js
+      ms = 244
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6460ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 245
+      api_calls = 18
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6701ms]
+      kind = layout
+      label = build
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6702ms]
+      ms = 240
+      style_ms = 0
+      build_ms = 239
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2800
+      retry_nodes = 0
+      restyled = 2264
+      evicted = 2265
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2684
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6703ms]
+      kind = microtasks
+      label = event_handler
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6703ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 243
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6703ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 243
+      api_calls = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6703ms]
+      src = https://static.canva.com/web/4ee3c2e6b9ea0447.js
+      kind = javascript
+      cacheable = true
+      bytes = 1729
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+6703ms]
+      src = https://static.canva.com/web/4ee3c2e6b9ea0447.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6945ms]
+      kind = layout
+      label = build
+      ms = 240
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6946ms]
+      ms = 241
+      style_ms = 0
+      build_ms = 240
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2799
+      retry_nodes = 0
+      restyled = 2263
+      evicted = 2264
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2679
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6947ms]
+      kind = microtasks
+      label = event_handler
+      ms = 244
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6947ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 244
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6947ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 244
+      api_calls = 19
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+6947ms]
+      src = https://static.canva.com/web/3145713f36f417d8.js
+      kind = javascript
+      cacheable = true
+      bytes = 566
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+6948ms]
+      src = https://static.canva.com/web/3145713f36f417d8.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7189ms]
+      kind = layout
+      label = build
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7190ms]
+      ms = 240
+      style_ms = 0
+      build_ms = 239
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2798
+      retry_nodes = 0
+      restyled = 2262
+      evicted = 2263
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2678
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7191ms]
+      kind = microtasks
+      label = event_handler
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7191ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 243
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7191ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 243
+      api_calls = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+7191ms]
+      src = https://static.canva.com/web/115004f5efacb00c.js
+      kind = javascript
+      cacheable = true
+      bytes = 1769
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+7192ms]
+      src = https://static.canva.com/web/115004f5efacb00c.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7433ms]
+      kind = layout
+      label = build
+      ms = 239
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7434ms]
+      ms = 240
+      style_ms = 0
+      build_ms = 239
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2797
+      retry_nodes = 0
+      restyled = 2261
+      evicted = 2262
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2677
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7435ms]
+      kind = microtasks
+      label = event_handler
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7435ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 243
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7436ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 244
+      api_calls = 17
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+7540ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+7540ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+7540ms]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+7540ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+7644ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+7644ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+7673ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+7673ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+7674ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 1
+      calls = 3777
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 2
+      calls = 1451
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 3
+      calls = 1426
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 4
+      calls = 1412
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 5
+      calls = 1406
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 6
+      calls = 1137
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 7
+      calls = 443
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      rank = 8
+      calls = 436
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+7674ms]
+      flushes = 22
+      cache_hits = 402
+      ms = 5202
+      max_ms = 279
+      style_ms = 8
+      build_ms = 5151
+      compute_ms = 17
+      snapshot_ms = 26
+      incomplete = 0
+      by_dirty = 22
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 22
+      restyled = 52217
+      evicted = 38601
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 67548
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+7674ms]
+      elapsed_ms = 7600
+      api_calls = 17717
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+7674ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+7690ms]

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/miro",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "miro",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:26:22.329Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:26:41.704Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 0,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "PARTIAL_HTML": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [],
+    "stability": [
+      {
+        "id": "miro",
+        "url": "https://miro.com/",
+        "category": "web-app-saas"
+      }
+    ],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "miro",
+        "url": "https://miro.com/",
+        "category": "web-app-saas",
+        "group": "stability",
+        "attempts": 1,
+        "statuses": [
+          "PARTIAL_HTML"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 19346.103875,
+          "p95": 19346.103875,
+          "max": 19346.103875
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 725827584,
+          "p95": 725827584,
+          "max": 725827584
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 86.60921052631579,
+          "p95": 86.60921052631579,
+          "max": 86.60921052631579
+        },
+        "textChars": {
+          "samples": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "miro",
+      "url": "https://miro.com/",
+      "category": "web-app-saas",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:26:22.331Z",
+      "status": "PARTIAL_HTML",
+      "metrics": {
+        "fetchProcessMs": 19346.103875,
+        "resourceSamples": 76,
+        "sampledPeakRssBytes": 725827584,
+        "sampledCpuPercent": 86.60921052631579,
+        "htmlBytes": 1571980
+      },
+      "error": "Koko core fetch timed out after 20000 ms",
+      "exitCode": 124,
+      "signal": null,
+      "htmlSource": "progress-dom",
+      "failureStatus": "TIMEOUT",
+      "htmlAvailable": true,
+      "wallMs": 19366,
+      "diagnosticBytes": 141678,
+      "waitOutcome": null,
+      "httpStatus": null,
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 686,
+        "http_first_html": 687,
+        "http_body_complete": 1219
+      },
+      "corpusGroup": "STABILITY",
+      "logFile": "logs/miro.log",
+      "htmlFile": "html/miro.html"
+    }
+  ]
+}

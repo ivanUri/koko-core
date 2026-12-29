@@ -1,0 +1,2252 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-i6E05s/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+62ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-i6E05s/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+113ms]
+      url = https://bitbucket.org/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+718ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+719ms]
+      bytes = 16378
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1181ms]
+      bytes = 1166540
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1183ms]
+      src = https://bitbucket.org/
+      kind = javascript
+      cacheable = false
+      bytes = 1375
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1184ms]
+      src = https://bitbucket.org/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1184ms]
+      src = https://bitbucket.org/
+      kind = javascript
+      cacheable = false
+      bytes = 374
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1184ms]
+      src = https://bitbucket.org/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1195ms]
+      src = https://bitbucket.org/
+      kind = javascript
+      cacheable = false
+      bytes = 217050
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1205ms]
+      src = https://bitbucket.org/
+      ms = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1334ms]
+      src = https://atl-onetrust-wrapper.atlassian.com/assets/atl-onetrust-wrapper.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 110043
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1344ms]
+      src = https://atl-onetrust-wrapper.atlassian.com/assets/atl-onetrust-wrapper.min.js
+      ms = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1731ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.ce30b2bf.js
+      kind = module
+      cacheable = true
+      bytes = 465131
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1738ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.ce30b2bf.js
+      ms = 7
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1738ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.0b61bff0.js
+      kind = module
+      cacheable = true
+      bytes = 1219
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1739ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.0b61bff0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1739ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.f5678c18.js
+      kind = module
+      cacheable = true
+      bytes = 154161
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1743ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.f5678c18.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1823ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.19596eba.js
+      kind = module
+      cacheable = true
+      bytes = 1159082
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1851ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.19596eba.js
+      ms = 27
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1851ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.a6c1a7e6.js
+      kind = module
+      cacheable = true
+      bytes = 953887
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1866ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.a6c1a7e6.js
+      ms = 15
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1866ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.runtime.f3a99781.js
+      kind = module
+      cacheable = true
+      bytes = 1982
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1867ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.runtime.f3a99781.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1867ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.41f9a7d4.js
+      kind = module
+      cacheable = true
+      bytes = 29763
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1867ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.41f9a7d4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1867ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.8c725126.js
+      kind = module
+      cacheable = true
+      bytes = 27312
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1868ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.8c725126.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1868ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/custom-theme.61b6f093.js
+      kind = module
+      cacheable = true
+      bytes = 36020
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1869ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/custom-theme.61b6f093.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1869ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.7c47e8bc.js
+      kind = module
+      cacheable = true
+      bytes = 251520
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1872ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.7c47e8bc.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1872ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.0bdad0d2.js
+      kind = module
+      cacheable = true
+      bytes = 9612
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1873ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.0bdad0d2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1873ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.80cc9211.js
+      kind = module
+      cacheable = true
+      bytes = 52061
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1874ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.80cc9211.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1874ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.66c3b43f.js
+      kind = module
+      cacheable = true
+      bytes = 10580
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1874ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/view.66c3b43f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1874ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.5cf63f2c.js
+      kind = module
+      cacheable = true
+      bytes = 116355
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1875ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.5cf63f2c.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1875ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.f03d500a.js
+      kind = module
+      cacheable = true
+      bytes = 1594
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1876ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.f03d500a.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1876ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.c544a0df.js
+      kind = module
+      cacheable = true
+      bytes = 14600
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1876ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.c544a0df.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1876ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/language-selector.f4ec3e21.js
+      kind = module
+      cacheable = true
+      bytes = 62006
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1877ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/language-selector.f4ec3e21.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1877ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.4274920c.js
+      kind = module
+      cacheable = true
+      bytes = 20167
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1878ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.4274920c.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1878ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/language-selector.bb4d1967.js
+      kind = module
+      cacheable = true
+      bytes = 9528
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1878ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/language-selector.bb4d1967.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1878ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.d4e0ef7e.js
+      kind = module
+      cacheable = true
+      bytes = 77872
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1880ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.d4e0ef7e.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1880ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-site-setup-container.00367957.js
+      kind = module
+      cacheable = true
+      bytes = 206822
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1881ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-site-setup-container.00367957.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1881ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.8e37d576.js
+      kind = module
+      cacheable = true
+      bytes = 171397
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1884ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.8e37d576.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1884ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.1ea06688.js
+      kind = module
+      cacheable = true
+      bytes = 3429
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1884ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.runtime.1ea06688.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1884ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.a570dc14.js
+      kind = module
+      cacheable = true
+      bytes = 38812
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1885ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.a570dc14.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1885ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.b2215db6.js
+      kind = module
+      cacheable = true
+      bytes = 20776
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1886ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.b2215db6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1886ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.8f9fa8f1.js
+      kind = module
+      cacheable = true
+      bytes = 65891
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1887ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.8f9fa8f1.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1887ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.73bfd266.js
+      kind = module
+      cacheable = true
+      bytes = 18756
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1887ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.73bfd266.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1887ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.8a2676c3.js
+      kind = module
+      cacheable = true
+      bytes = 12831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1888ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.8a2676c3.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1888ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.f76a6089.js
+      kind = module
+      cacheable = true
+      bytes = 10492
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1888ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/404.f76a6089.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1888ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.58c262b4.js
+      kind = module
+      cacheable = true
+      bytes = 12220
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1888ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.58c262b4.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1889ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.cf2f5202.js
+      kind = module
+      cacheable = true
+      bytes = 36383
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1889ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.cf2f5202.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1889ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/animation-illustration.aba9f682.js
+      kind = module
+      cacheable = true
+      bytes = 303165
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1895ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/animation-illustration.aba9f682.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1895ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-switcher.aa99de4c.js
+      kind = module
+      cacheable = true
+      bytes = 46441
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1896ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-switcher.aa99de4c.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1896ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-switcher.runtime.63418189.js
+      kind = module
+      cacheable = true
+      bytes = 1520
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1897ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-switcher.runtime.63418189.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1897ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.b38413c5.js
+      kind = module
+      cacheable = true
+      bytes = 70875
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1899ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.b38413c5.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1899ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.1282b249.js
+      kind = module
+      cacheable = true
+      bytes = 5844
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1899ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.1282b249.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1899ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.69328807.js
+      kind = module
+      cacheable = true
+      bytes = 59134
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1901ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.69328807.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.da753871.js
+      kind = module
+      cacheable = true
+      bytes = 37913
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1902ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/direct-buy-org-setup-container.da753871.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1902ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.26ea2120.js
+      kind = module
+      cacheable = true
+      bytes = 25052
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1902ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.26ea2120.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1951ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.48845ba2.js
+      kind = module
+      cacheable = true
+      bytes = 233658
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1953ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.48845ba2.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1953ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/sign-up-layout-container.1fde3a3c.js
+      kind = module
+      cacheable = true
+      bytes = 84383
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1955ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/sign-up-layout-container.1fde3a3c.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1956ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/sign-up-layout-container.runtime.916ed81b.js
+      kind = module
+      cacheable = true
+      bytes = 2259
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1956ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/sign-up-layout-container.runtime.916ed81b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1956ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.07483ce7.js
+      kind = module
+      cacheable = true
+      bytes = 11408
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1956ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.07483ce7.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1956ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.fff45d57.js
+      kind = module
+      cacheable = true
+      bytes = 65484
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1958ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.fff45d57.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1958ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.runtime.d89c254b.js
+      kind = module
+      cacheable = true
+      bytes = 2474
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1958ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.runtime.d89c254b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1958ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.206471a2.js
+      kind = module
+      cacheable = true
+      bytes = 31498
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1959ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.206471a2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1959ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.376f1d91.js
+      kind = module
+      cacheable = true
+      bytes = 17210
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1960ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.376f1d91.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1960ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.7bbb34f0.js
+      kind = module
+      cacheable = true
+      bytes = 7865
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1960ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.7bbb34f0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1960ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.832a12a0.js
+      kind = module
+      cacheable = true
+      bytes = 14214
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1961ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confirmation-page.832a12a0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1961ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/modal.cc9f3dc0.js
+      kind = module
+      cacheable = true
+      bytes = 41958
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1962ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/modal.cc9f3dc0.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1962ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.c33ea30b.js
+      kind = module
+      cacheable = true
+      bytes = 20580
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1962ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.c33ea30b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1962ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.9210dbb1.js
+      kind = module
+      cacheable = true
+      bytes = 12365
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1963ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.9210dbb1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1963ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.103ef699.js
+      kind = module
+      cacheable = true
+      bytes = 12490
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1963ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.103ef699.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1963ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.2cf04aae.js
+      kind = module
+      cacheable = true
+      bytes = 110299
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1966ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.2cf04aae.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1966ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.runtime.c34397d6.js
+      kind = module
+      cacheable = true
+      bytes = 1575
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1966ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.runtime.c34397d6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1966ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/provider.f0e140e5.js
+      kind = module
+      cacheable = true
+      bytes = 9982
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1967ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/provider.f0e140e5.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1967ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.ffafd0b2.js
+      kind = module
+      cacheable = true
+      bytes = 17328
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1967ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.ffafd0b2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1967ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.820eb007.js
+      kind = module
+      cacheable = true
+      bytes = 12847
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1968ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.820eb007.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1968ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.04537b33.js
+      kind = module
+      cacheable = true
+      bytes = 14117
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1968ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.04537b33.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1978ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.dc07e65d.js
+      kind = module
+      cacheable = true
+      bytes = 134963
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1981ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.dc07e65d.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1981ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.runtime.4e942032.js
+      kind = module
+      cacheable = true
+      bytes = 2474
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1981ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.runtime.4e942032.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1981ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.eeb562b6.js
+      kind = module
+      cacheable = true
+      bytes = 40115
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1982ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-twc-modal.eeb562b6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1982ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.f0d2b417.js
+      kind = module
+      cacheable = true
+      bytes = 13207
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1982ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.f0d2b417.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1982ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.6d2cec52.js
+      kind = module
+      cacheable = true
+      bytes = 130819
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1985ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.6d2cec52.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1985ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.fb2b439e.js
+      kind = module
+      cacheable = true
+      bytes = 142279
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1988ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-software-anchor-lp-automation.fb2b439e.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1988ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.32a6ffff.js
+      kind = module
+      cacheable = true
+      bytes = 13030
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1989ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.32a6ffff.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1989ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.0b957aaa.js
+      kind = module
+      cacheable = true
+      bytes = 62580
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1990ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.0b957aaa.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1990ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.d3a37368.js
+      kind = module
+      cacheable = true
+      bytes = 16042
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1991ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-category-contentful-relay-page.d3a37368.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1991ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-details-page.5dd2503a.js
+      kind = module
+      cacheable = true
+      bytes = 33663
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1992ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-details-page.5dd2503a.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1992ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-details-page.fc2a29ed.js
+      kind = module
+      cacheable = true
+      bytes = 9804
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1992ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-template-details-page.fc2a29ed.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1992ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/customers-landing-page.78fc6e87.js
+      kind = module
+      cacheable = true
+      bytes = 30614
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1992ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/customers-landing-page.78fc6e87.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1992ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/enterprise-contact-sales-page.45512a6e.js
+      kind = module
+      cacheable = true
+      bytes = 156961
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1994ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/enterprise-contact-sales-page.45512a6e.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2066ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/chat-widget-omni-channel-ui.a845ceac.js
+      kind = module
+      cacheable = true
+      bytes = 59487
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2067ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/chat-widget-omni-channel-ui.a845ceac.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2067ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/emoji.a4b0979f.js
+      kind = module
+      cacheable = true
+      bytes = 62258
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2068ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/emoji.a4b0979f.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2068ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.ca1b333f.js
+      kind = module
+      cacheable = true
+      bytes = 12721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2068ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.ca1b333f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2068ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.c2a3ffc9.js
+      kind = module
+      cacheable = true
+      bytes = 22584
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2069ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/datasourceTableView.c2a3ffc9.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2069ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/modal.1b876fab.js
+      kind = module
+      cacheable = true
+      bytes = 22393
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2070ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/modal.1b876fab.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2070ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.bf7882dc.js
+      kind = module
+      cacheable = true
+      bytes = 50728
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2071ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.bf7882dc.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2071ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.50d8cd7d.js
+      kind = module
+      cacheable = true
+      bytes = 9088
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2071ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.50d8cd7d.js
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2073ms]
+      elapsed_ms = 2001
+      depth = 0
+      api_calls_since_last = 266
+      api_calls_total = 266
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 1
+      calls = 232
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 2
+      calls = 5
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 3
+      calls = 5
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 4
+      calls = 4
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getTitle)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.storage.storage.Lookup fn (*core.webapi.modules.storage.storage.Lookup, ?[]const u8, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.storage.storage.Lookup.setItem)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2073ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.storage.storage.Lookup fn (*const core.webapi.modules.storage.storage.Lookup, ?[]const u8) ?[]const u8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2098ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.6d193ac2.js
+      kind = module
+      cacheable = true
+      bytes = 2909687
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2148ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 20
+      heap_total_mb = 23
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.6d193ac2.js>
+        <anonymous>:2
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2148ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.6d193ac2.js
+      ms = 50
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2148ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.runtime.bc746907.js
+      kind = module
+      cacheable = true
+      bytes = 3156
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2149ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.runtime.bc746907.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2149ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.4229abda.js
+      kind = module
+      cacheable = true
+      bytes = 63906
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2150ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.4229abda.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2150ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.ecddaec2.js
+      kind = module
+      cacheable = true
+      bytes = 58523
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2151ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.ecddaec2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2151ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-landing-page.70cd9d4e.js
+      kind = module
+      cacheable = true
+      bytes = 11099
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2151ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-landing-page.70cd9d4e.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2151ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.ad8f5795.js
+      kind = module
+      cacheable = true
+      bytes = 27084
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2152ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/index.ad8f5795.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2152ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-service-management-pricing-page.703e30e5.js
+      kind = module
+      cacheable = true
+      bytes = 9194
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2152ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-service-management-pricing-page.703e30e5.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2152ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.bf060f56.js
+      kind = module
+      cacheable = true
+      bytes = 9922
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2152ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.bf060f56.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2152ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.4fd30971.js
+      kind = module
+      cacheable = true
+      bytes = 8912
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2153ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/jira-software-page.4fd30971.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2153ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/uniform-entry-page.9de86912.js
+      kind = module
+      cacheable = true
+      bytes = 365159
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2353ms]
+      url = https://xxid.atlassian.com/?t=1798536203911
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 124
+      nav_id = 0
+      type = frame
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+2369ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 5.8.0 when module version 4.26.5 was loading. (string)
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2374ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2374ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2375ms]
+      source = sink operation complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2375ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2375ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2378ms]
+      source = sink operation complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2378ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+2432ms]
+      0 = 
+  arg(1):   WARN  (string)
+  arg(2): [Statsig] (string)
+  arg(3): The user does not have the required id_type "atlassianAccountId" for Gate "sales_widget_bxp_web_platform_dev" (string)
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2564ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 140
+      api_calls = 18018
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2564ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 140
+      api_calls = 18018
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+2565ms]
+      0 = 
+  arg(1): Multiple versions of FeatureGateClients found on the current page.
+      The currently bound version is 5.8.0 when module version 0.0.0-development was loading. (string)
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2591ms]
+      kind = module
+      label = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/uniform-entry-page.9de86912.js
+      ms = 438
+      api_calls = 20264
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2591ms]
+      src = https://wac-web.prod-east.frontend.public.atl-paas.net/assets/uniform-entry-page.9de86912.js
+      ms = 437
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2591ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 438
+      api_calls = 20264
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2591ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2834ms]
+      ms = 103
+      style_ms = 0
+      build_ms = 92
+      compute_ms = 10
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 1876
+      evicted = 0
+      clear_stylesheet = 4
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 14382
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2921ms]
+      ms = 85
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1216
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3008ms]
+      ms = 84
+      style_ms = 0
+      build_ms = 83
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1387
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3095ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 992
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3181ms]
+      ms = 85
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 972
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3272ms]
+      ms = 87
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1673
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3361ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1076
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3448ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1108
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3535ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 972
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3633ms]
+      ms = 95
+      style_ms = 0
+      build_ms = 95
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1524
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3721ms]
+      ms = 87
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1063
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3810ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1051
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3897ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1076
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3983ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 972
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4072ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1619
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4074ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 38643
+      api_calls_total = 38909
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1483
+      api_calls = 18361
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1421
+      api_calls = 18349
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1421
+      api_calls = 18349
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 1
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 1
+      calls = 19893
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 2
+      calls = 2465
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 3
+      calls = 1686
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 4
+      calls = 1559
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 5
+      calls = 1488
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 6
+      calls = 1082
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 7
+      calls = 804
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 8
+      calls = 791
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      flushes = 15
+      cache_hits = 19
+      ms = 1318
+      max_ms = 103
+      style_ms = 0
+      build_ms = 1301
+      compute_ms = 11
+      snapshot_ms = 6
+      incomplete = 0
+      by_dirty = 15
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 15
+      restyled = 14028
+      evicted = 0
+      clear_stylesheet = 4
+      clear_document = 0
+      clear_has = 15
+      dom_reads = 31083
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4159ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 972
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4159ms]
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.values)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1])
+      heap_used_mb = 35
+      heap_total_mb = 57
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://wac-web.prod-east.frontend.public.atl-paas.net/assets/confluence-pricing-page.2cf04aae.js>
+        e.exports.updateStickyNavOffset:13
+        <anonymous>:343
+        uv:3
+        ik:3
+        iu:3
+        lS:3
+        <anonymous>:3
+        ib:3
+        ir:3
+        H:3
+        X:3
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4260ms]
+      ms = 85
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 921
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 2
+      dom_reads = 2691
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4295ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 1642
+      api_calls = 20430
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4295ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 1642
+      api_calls = 20430
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4532ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 1825
+      evicted = 0
+      clear_stylesheet = 5
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 28049
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4533ms]
+      kind = microtasks
+      label = event_handler
+      ms = 108
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4533ms]
+      kind = task
+      label = Image.complete
+      ms = 108
+      api_calls = 1
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4638ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 86
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1604
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4744ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 85
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1507
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4831ms]
+      kind = microtasks
+      label = event_handler
+      ms = 175
+      api_calls = 428
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4831ms]
+      kind = task
+      label = Image.complete
+      ms = 175
+      api_calls = 438
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4965ms]
+      ms = 89
+      style_ms = 0
+      build_ms = 88
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 937
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 39854
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4966ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2375
+      api_calls = 55673
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4982ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5071ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1493
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5157ms]
+      kind = task
+      label = window.requestAnimationFrame
+      ms = 175
+      api_calls = 475
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5159ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5159ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5159ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5159ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5159ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5267ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 88
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1059
+      retry_nodes = 0
+      restyled = 898
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 35033
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5268ms]
+      kind = task
+      label = window.setTimeout
+      ms = 109
+      api_calls = 20
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5311ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5311ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5311ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 345
+      api_calls = 5319
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5311ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5311ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5311ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5311ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5313ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5399ms]
+      ms = 86
+      style_ms = 1
+      build_ms = 85
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 868
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1456
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5400ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5441ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5441ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5441ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 130
+      api_calls = 7442
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5441ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5442ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5533ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1067
+      retry_nodes = 0
+      restyled = 896
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 9108
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5711ms]
+      kind = layout
+      label = build
+      ms = 110
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5723ms]
+      ms = 122
+      style_ms = 0
+      build_ms = 110
+      compute_ms = 12
+      snapshot_ms = 0
+      nodes = 1536
+      retry_nodes = 0
+      restyled = 1106
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 10852
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5845ms]
+      ms = 92
+      style_ms = 0
+      build_ms = 92
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 867
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 6357
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5925ms]
+      kind = task
+      label = window.requestIdleCallback
+      ms = 483
+      api_calls = 9109
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5945ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5945ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5945ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6075ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 60115
+      api_calls_total = 99024
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6075ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 633
+      api_calls = 9877
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6075ms]
+      level = 1
+      kind = task
+      label = css.motion.event
+      running_ms = 83
+      api_calls = 15
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6075ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 83
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6075ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 82
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 1
+      calls = 38563
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 2
+      calls = 3821
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 3
+      calls = 1968
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 4
+      calls = 1917
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 5
+      calls = 1197
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 6
+      calls = 1073
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 7
+      calls = 774
+      api = core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry fn (*const core.webapi.modules.intersection-observer.IntersectionObserver.IntersectionObserverEntry) *core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      rank = 8
+      calls = 501
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6075ms]
+      flushes = 28
+      cache_hits = 1335
+      ms = 2408
+      max_ms = 122
+      style_ms = 1
+      build_ms = 2372
+      compute_ms = 25
+      snapshot_ms = 10
+      incomplete = 0
+      by_dirty = 28
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 28
+      restyled = 25818
+      evicted = 0
+      clear_stylesheet = 15
+      clear_document = 0
+      clear_has = 25
+      dom_reads = 170703
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6130ms]
+      kind = layout
+      label = build
+      ms = 137
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6131ms]
+      ms = 138
+      style_ms = 0
+      build_ms = 137
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1060
+      retry_nodes = 0
+      restyled = 1108
+      evicted = 0
+      clear_stylesheet = 3
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 29669
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6188ms]
+      api = core.webapi.modules.dom.MutationObserver.MutationRecord fn (*const core.webapi.modules.dom.MutationObserver.MutationRecord) *core.webapi.modules.dom.Node
+      heap_used_mb = 39
+      heap_total_mb = 60
+      malloced_mb = 0
+      external_mb = 2
+      stack = 
+        <https://wac-web.prod-east.frontend.public.atl-paas.net/assets/app-switcher.a6c1a7e6.js>
+        <anonymous>:3
+        <anonymous>:3
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6210ms]
+      kind = microtasks
+      label = event_handler
+      ms = 218
+      api_calls = 171
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6210ms]
+      kind = task
+      label = css.motion.event
+      ms = 218
+      api_calls = 186
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6211ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6211ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6211ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 769
+      api_calls = 10084
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+6211ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+6286ms]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+6286ms]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+6286ms]
+      status = provider_present
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+6286ms]
+      provider = recaptcha
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+6286ms]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+6352ms]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+6352ms]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+6377ms]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+6377ms]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+6377ms]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 1
+      calls = 58484
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 2
+      calls = 4146
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 3
+      calls = 3722
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 4
+      calls = 3051
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 5
+      calls = 2550
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 6
+      calls = 1771
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 7
+      calls = 1657
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      rank = 8
+      calls = 1565
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6377ms]
+      flushes = 29
+      cache_hits = 1828
+      ms = 2546
+      max_ms = 138
+      style_ms = 1
+      build_ms = 2509
+      compute_ms = 25
+      snapshot_ms = 11
+      incomplete = 0
+      by_dirty = 29
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 29
+      restyled = 26926
+      evicted = 0
+      clear_stylesheet = 18
+      clear_document = 0
+      clear_has = 25
+      dom_reads = 200372
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+6377ms]
+      elapsed_ms = 6305
+      api_calls = 99747
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+6377ms]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+6408ms]

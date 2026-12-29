@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/the-verge",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "the-verge",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:26:55.849Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:27:08.867Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [
+      {
+        "id": "the-verge",
+        "url": "https://www.theverge.com/",
+        "category": "news"
+      }
+    ],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "the-verge",
+        "url": "https://www.theverge.com/",
+        "category": "news",
+        "group": "compatibilityBacklog",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 12993.487208,
+          "p95": 12993.487208,
+          "max": 12993.487208
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 818331648,
+          "p95": 818331648,
+          "max": 818331648
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 94.11372549019606,
+          "p95": 94.11372549019606,
+          "max": 94.11372549019606
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 23632,
+          "p95": 23632,
+          "max": 23632
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "the-verge",
+      "url": "https://www.theverge.com/",
+      "category": "news",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:26:55.851Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 12993.487208,
+        "durationMs": 13004.800125,
+        "htmlBytes": 989385,
+        "textChars": 23632,
+        "elementCount": 3101,
+        "sampledPeakRssBytes": 818331648,
+        "sampledCpuPercent": 94.11372549019606,
+        "resourceSamples": 51
+      },
+      "htmlSource": "final-dom",
+      "title": "The Verge",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 13010,
+      "diagnosticBytes": 60379,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": true,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "http_body_complete",
+      "phaseTimings": {
+        "http_headers": 337,
+        "http_first_html": 337,
+        "http_body_complete": 386
+      },
+      "corpusGroup": "COMPATIBILITY_BACKLOG",
+      "logFile": "logs/the-verge.log",
+      "htmlFile": "html/the-verge.html"
+    }
+  ]
+}

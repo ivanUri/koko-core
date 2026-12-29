@@ -1,0 +1,1520 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-hzVvVi/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+63ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-hzVvVi/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+107ms]
+      url = https://www.theverge.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+337ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+337ms]
+      bytes = 3961
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+386ms]
+      bytes = 998749
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+387ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 34
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+387ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 28
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+388ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 550
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+388ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+397ms]
+      src = https://www.theverge.com/
+      kind = javascript
+      cacheable = false
+      bytes = 637
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+398ms]
+      src = https://www.theverge.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+488ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 102
+      api_calls = 24
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1319ms]
+      src = https://www.theverge.com/_next/static/chunks/3m0u9c2xrn9g4.js
+      kind = javascript
+      cacheable = true
+      bytes = 788
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1320ms]
+      src = https://www.theverge.com/_next/static/chunks/3m0u9c2xrn9g4.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1854ms]
+      src = https://www.theverge.com/_next/static/chunks/3-zv_pfnie1v_.js
+      kind = javascript
+      cacheable = true
+      bytes = 15276
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1855ms]
+      src = https://www.theverge.com/_next/static/chunks/3-zv_pfnie1v_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1855ms]
+      src = https://www.theverge.com/_next/static/chunks/1cl4l876jaewa.js
+      kind = javascript
+      cacheable = true
+      bytes = 25465
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1855ms]
+      src = https://www.theverge.com/_next/static/chunks/1cl4l876jaewa.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1855ms]
+      src = https://www.theverge.com/_next/static/chunks/1pfwuj9qkbany.js
+      kind = javascript
+      cacheable = true
+      bytes = 74049
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1856ms]
+      src = https://www.theverge.com/_next/static/chunks/1pfwuj9qkbany.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1856ms]
+      src = https://www.theverge.com/_next/static/chunks/0ubqxvp9hpfx_.js
+      kind = javascript
+      cacheable = true
+      bytes = 22259
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1857ms]
+      src = https://www.theverge.com/_next/static/chunks/0ubqxvp9hpfx_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1857ms]
+      src = https://www.theverge.com/_next/static/chunks/2jxs0018vzm9f.js
+      kind = javascript
+      cacheable = true
+      bytes = 20319
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1857ms]
+      src = https://www.theverge.com/_next/static/chunks/2jxs0018vzm9f.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1857ms]
+      src = https://www.theverge.com/_next/static/chunks/1bb5t5e5l_q8w.js
+      kind = javascript
+      cacheable = true
+      bytes = 89860
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1859ms]
+      src = https://www.theverge.com/_next/static/chunks/1bb5t5e5l_q8w.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1859ms]
+      src = https://www.theverge.com/_next/static/chunks/0b-2s5xmuebvu.js
+      kind = javascript
+      cacheable = true
+      bytes = 4577
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1859ms]
+      src = https://www.theverge.com/_next/static/chunks/0b-2s5xmuebvu.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1859ms]
+      src = https://www.theverge.com/_next/static/chunks/09hcujbzhyode.js
+      kind = javascript
+      cacheable = true
+      bytes = 33329
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1860ms]
+      src = https://www.theverge.com/_next/static/chunks/09hcujbzhyode.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1860ms]
+      src = https://www.theverge.com/_next/static/chunks/4335t4wnfur-a.js
+      kind = javascript
+      cacheable = true
+      bytes = 36634
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1861ms]
+      src = https://www.theverge.com/_next/static/chunks/4335t4wnfur-a.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1861ms]
+      src = https://www.theverge.com/_next/static/chunks/10l-7rxjwe2ih.js
+      kind = javascript
+      cacheable = true
+      bytes = 24665
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1862ms]
+      src = https://www.theverge.com/_next/static/chunks/10l-7rxjwe2ih.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1862ms]
+      src = https://www.theverge.com/_next/static/chunks/2_ndvlabk8pj_.js
+      kind = javascript
+      cacheable = true
+      bytes = 77159
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1862ms]
+      src = https://www.theverge.com/_next/static/chunks/2_ndvlabk8pj_.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1862ms]
+      src = https://www.theverge.com/_next/static/chunks/1nlv518_1h9ej.js
+      kind = javascript
+      cacheable = true
+      bytes = 22473
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1863ms]
+      src = https://www.theverge.com/_next/static/chunks/1nlv518_1h9ej.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1863ms]
+      src = https://www.theverge.com/_next/static/chunks/0iiwxsdvw2xo4.js
+      kind = javascript
+      cacheable = true
+      bytes = 913929
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1879ms]
+      src = https://www.theverge.com/_next/static/chunks/0iiwxsdvw2xo4.js
+      ms = 16
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1879ms]
+      src = https://www.theverge.com/_next/static/chunks/0cey-pkls43t9.js
+      kind = javascript
+      cacheable = true
+      bytes = 65643
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1881ms]
+      src = https://www.theverge.com/_next/static/chunks/0cey-pkls43t9.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1881ms]
+      src = https://www.theverge.com/_next/static/chunks/14xnqq7u0aiet.js
+      kind = javascript
+      cacheable = true
+      bytes = 110128
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1883ms]
+      src = https://www.theverge.com/_next/static/chunks/14xnqq7u0aiet.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1883ms]
+      src = https://www.theverge.com/_next/static/chunks/0j--7_714j9oy.js
+      kind = javascript
+      cacheable = true
+      bytes = 974039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1890ms]
+      src = https://www.theverge.com/_next/static/chunks/0j--7_714j9oy.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1890ms]
+      src = https://www.theverge.com/_next/static/chunks/1gng8l2lxhg0y.js
+      kind = javascript
+      cacheable = true
+      bytes = 56644
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1891ms]
+      src = https://www.theverge.com/_next/static/chunks/1gng8l2lxhg0y.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1891ms]
+      src = https://www.theverge.com/_next/static/chunks/0o-xvr9mnw_z6.js
+      kind = javascript
+      cacheable = true
+      bytes = 27891
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1892ms]
+      src = https://www.theverge.com/_next/static/chunks/0o-xvr9mnw_z6.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1892ms]
+      src = https://www.theverge.com/_next/static/chunks/1fuww9n7jnip1.js
+      kind = javascript
+      cacheable = true
+      bytes = 47723
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1893ms]
+      src = https://www.theverge.com/_next/static/chunks/1fuww9n7jnip1.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1893ms]
+      src = https://www.theverge.com/_next/static/chunks/2l1qycbapw_ba.js
+      kind = javascript
+      cacheable = true
+      bytes = 27216
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1894ms]
+      src = https://www.theverge.com/_next/static/chunks/2l1qycbapw_ba.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1894ms]
+      src = https://www.theverge.com/_next/static/chunks/36lkxokmmxtc-.js
+      kind = javascript
+      cacheable = true
+      bytes = 46997
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1894ms]
+      src = https://www.theverge.com/_next/static/chunks/36lkxokmmxtc-.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1895ms]
+      src = https://www.theverge.com/_next/static/chunks/1l0k720vk-kj6.js
+      kind = javascript
+      cacheable = true
+      bytes = 60553
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1896ms]
+      src = https://www.theverge.com/_next/static/chunks/1l0k720vk-kj6.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1896ms]
+      src = https://www.theverge.com/_next/static/chunks/31n3tjfptd-0m.js
+      kind = javascript
+      cacheable = true
+      bytes = 278654
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1901ms]
+      src = https://www.theverge.com/_next/static/chunks/31n3tjfptd-0m.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1901ms]
+      src = https://www.theverge.com/_next/static/chunks/0k0rx3u_tjzt0.js
+      kind = javascript
+      cacheable = true
+      bytes = 102158
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1902ms]
+      src = https://www.theverge.com/_next/static/chunks/0k0rx3u_tjzt0.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1902ms]
+      src = https://www.theverge.com/_next/static/chunks/416zuk31uxmno.js
+      kind = javascript
+      cacheable = true
+      bytes = 95950
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1903ms]
+      src = https://www.theverge.com/_next/static/chunks/416zuk31uxmno.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1903ms]
+      src = https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js
+      kind = javascript
+      cacheable = true
+      bytes = 133119
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1906ms]
+      src = https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1907ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      kind = javascript
+      cacheable = true
+      bytes = 13653
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1949ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2012ms]
+      kind = script
+      label = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      ms = 105
+      api_calls = 417
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2012ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-1xv8d40uj-faj.js
+      ms = 105
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2012ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 105
+      api_calls = 417
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2021ms]
+      src = https://www.theverge.com/_next/static/chunks/1f2uxpgy0pssn.js
+      kind = javascript
+      cacheable = true
+      bytes = 15288
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2022ms]
+      src = https://www.theverge.com/_next/static/chunks/1f2uxpgy0pssn.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2022ms]
+      src = https://www.theverge.com/_next/static/chunks/1y-rdyjvx-77v.js
+      kind = javascript
+      cacheable = true
+      bytes = 26264
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2024ms]
+      src = https://www.theverge.com/_next/static/chunks/1y-rdyjvx-77v.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2024ms]
+      src = https://www.theverge.com/_next/static/chunks/09yy4finrzh9n.js
+      kind = javascript
+      cacheable = true
+      bytes = 31662
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2024ms]
+      src = https://www.theverge.com/_next/static/chunks/09yy4finrzh9n.js
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2072ms]
+      elapsed_ms = 2000
+      depth = 0
+      api_calls_since_last = 474
+      api_calls_total = 474
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 1
+      calls = 78
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 2
+      calls = 45
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 3
+      calls = 41
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 4
+      calls = 36
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 5
+      calls = 32
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 6
+      calls = 18
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 7
+      calls = 15
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 8
+      calls = 13
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) bool
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2197ms]
+      src = https://www.theverge.com/_next/static/chunks/02yaeczgacv3-.js
+      kind = javascript
+      cacheable = true
+      bytes = 58172
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2198ms]
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) ?*core.webapi.modules.element.html.Script
+      heap_used_mb = 15
+      heap_total_mb = 22
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.theverge.com/_next/static/chunks/02yaeczgacv3-.js>
+        <anonymous>:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2198ms]
+      src = https://www.theverge.com/_next/static/chunks/02yaeczgacv3-.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2237ms]
+      src = https://www.theverge.com/_next/static/chunks/2_qv1vycmmkvs.js
+      kind = javascript
+      cacheable = true
+      bytes = 33215
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2238ms]
+      src = https://www.theverge.com/_next/static/chunks/2_qv1vycmmkvs.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2252ms]
+      src = https://www.theverge.com/_next/static/chunks/2qvexx1nlhzpa.js
+      kind = javascript
+      cacheable = true
+      bytes = 341138
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2259ms]
+      src = https://www.theverge.com/_next/static/chunks/2qvexx1nlhzpa.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2259ms]
+      src = https://www.theverge.com/_next/static/chunks/0vicc86zhe8g7.js
+      kind = javascript
+      cacheable = true
+      bytes = 98704
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2260ms]
+      src = https://www.theverge.com/_next/static/chunks/0vicc86zhe8g7.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2271ms]
+      src = https://www.theverge.com/_next/static/chunks/37a9_777ny4bb.js
+      kind = javascript
+      cacheable = true
+      bytes = 83548
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2272ms]
+      src = https://www.theverge.com/_next/static/chunks/37a9_777ny4bb.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2272ms]
+      src = https://www.theverge.com/_next/static/chunks/0shhluopthud8.js
+      kind = javascript
+      cacheable = true
+      bytes = 90519
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2273ms]
+      src = https://www.theverge.com/_next/static/chunks/0shhluopthud8.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2273ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-0amlabtuhahr8.js
+      kind = javascript
+      cacheable = true
+      bytes = 13214
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2292ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2299ms]
+      src = https://www.theverge.com/_next/static/chunks/turbopack-0amlabtuhahr8.js
+      ms = 25
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2299ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_buildManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 9147
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2300ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_buildManifest.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2300ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_ssgManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 76
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2300ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_ssgManifest.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2300ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_clientMiddlewareManifest.js
+      kind = javascript
+      cacheable = true
+      bytes = 525
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2303ms]
+      src = https://www.theverge.com/_next/static/i65LYv6HZP_vG7F_LkoLo/_clientMiddlewareManifest.js
+      ms = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3052ms]
+      kind = layout
+      label = build
+      ms = 318
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3084ms]
+      ms = 350
+      style_ms = 0
+      build_ms = 318
+      compute_ms = 28
+      snapshot_ms = 4
+      nodes = 3812
+      retry_nodes = 0
+      restyled = 5115
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 15801
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3089ms]
+      message = Error: Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3089ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3089ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3089ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3089ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3090ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3091ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3091ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3091ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3091ms]
+      message = Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;33mWARN[0m  js : window.uncaughtException . . . . . . . . . . . . . [0m[+3091ms]
+      message = Error: Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+      filename = https://www.theverge.com/
+      line_number = 0
+      column_number = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3439ms]
+      kind = layout
+      label = build
+      ms = 333
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3441ms]
+      ms = 335
+      style_ms = 0
+      build_ms = 333
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3813
+      retry_nodes = 0
+      restyled = 3064
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3454
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3763ms]
+      kind = layout
+      label = build
+      ms = 319
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3765ms]
+      ms = 321
+      style_ms = 0
+      build_ms = 319
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3814
+      retry_nodes = 0
+      restyled = 3065
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3191
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4074ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 26733
+      api_calls_total = 27207
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1771
+      api_calls = 26512
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1771
+      api_calls = 26512
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1771
+      api_calls = 26512
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4074ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 303
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 1
+      calls = 4831
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 2
+      calls = 4625
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 3
+      calls = 2929
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 4
+      calls = 2926
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 5
+      calls = 2496
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 6
+      calls = 2271
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 7
+      calls = 1212
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      rank = 8
+      calls = 866
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4074ms]
+      flushes = 3
+      cache_hits = 5
+      ms = 1006
+      max_ms = 350
+      style_ms = 0
+      build_ms = 970
+      compute_ms = 29
+      snapshot_ms = 7
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+      restyled = 11244
+      evicted = 0
+      clear_stylesheet = 3
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 22446
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      kind = layout
+      label = build
+      ms = 308
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4081ms]
+      ms = 310
+      style_ms = 0
+      build_ms = 308
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3816
+      retry_nodes = 0
+      restyled = 3067
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3351
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4107ms]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 30
+      heap_total_mb = 40
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.theverge.com/_next/static/chunks/001weln5n2jwt.js>
+        t.unstable_now:2
+        oy:2
+        aQ:2
+        <anonymous>:2
+        uI:2
+        oU:2
+        o_:2
+        r8:2
+        <anonymous>:2
+        oI:2
+        oS:2
+        E:2
+        L:2
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4111ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4115ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 1812
+      api_calls = 26928
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4115ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 1812
+      api_calls = 26928
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4445ms]
+      kind = layout
+      label = build
+      ms = 260
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4446ms]
+      ms = 261
+      style_ms = 0
+      build_ms = 260
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3818
+      retry_nodes = 0
+      restyled = 3069
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 20483
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4474ms]
+      kind = microtasks
+      label = event_handler
+      ms = 289
+      api_calls = 34
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4474ms]
+      kind = task
+      label = frame.dispatchLoad
+      ms = 289
+      api_calls = 44
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4483ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2180
+      api_calls = 26979
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4612ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 128
+      api_calls = 2190
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4612ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 128
+      api_calls = 2190
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4925ms]
+      kind = layout
+      label = build
+      ms = 304
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4927ms]
+      ms = 306
+      style_ms = 0
+      build_ms = 304
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3847
+      retry_nodes = 0
+      restyled = 3097
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 19299
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4927ms]
+      kind = microtasks
+      label = event_handler
+      ms = 315
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4927ms]
+      kind = task
+      label = css.motion.event
+      ms = 315
+      api_calls = 15
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5237ms]
+      kind = layout
+      label = build
+      ms = 301
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5239ms]
+      ms = 303
+      style_ms = 0
+      build_ms = 301
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3858
+      retry_nodes = 0
+      restyled = 3094
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3504
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5239ms]
+      kind = task
+      label = window.setTimeout
+      ms = 303
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5242ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 759
+      api_calls = 3249
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5247ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 26819
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5250ms]
+      src = https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5251ms]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      kind = javascript
+      cacheable = true
+      bytes = 369194
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5283ms]
+      src = https://c.amazon-adsystem.com/aax2/apstag.js
+      ms = 31
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5283ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      kind = javascript
+      cacheable = true
+      bytes = 34430
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5289ms]
+      src = https://assets.zephr.com/zephr-browser/1.9.1/zephr-browser.umd.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5289ms]
+      src = https://cdn.concert.io/lib/concert-concierge.2.10.1.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 51427
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5298ms]
+      src = https://cdn.concert.io/lib/concert-concierge.2.10.1.min.js
+      ms = 8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5298ms]
+      src = https://www.googletagservices.com/tag/js/gpt.js
+      kind = javascript
+      cacheable = true
+      bytes = 133031
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5315ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5624ms]
+      kind = layout
+      label = build
+      ms = 305
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5626ms]
+      ms = 307
+      style_ms = 0
+      build_ms = 305
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3864
+      retry_nodes = 0
+      restyled = 3100
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3305
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5627ms]
+      kind = script
+      label = https://www.googletagservices.com/tag/js/gpt.js
+      ms = 329
+      api_calls = 94
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5627ms]
+      src = https://www.googletagservices.com/tag/js/gpt.js
+      ms = 328
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5627ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 329
+      api_calls = 94
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5627ms]
+      src = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      kind = javascript
+      cacheable = true
+      bytes = 115272
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6076ms]
+      elapsed_ms = 6004
+      depth = 2
+      api_calls_since_last = 6047
+      api_calls_total = 33254
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 449
+      api_calls = 160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 1
+      kind = script
+      label = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      running_ms = 449
+      api_calls = 160
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 1
+      calls = 1234
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 2
+      calls = 920
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.RemoveEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.removeEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 3
+      calls = 621
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 4
+      calls = 522
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 5
+      calls = 286
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 6
+      calls = 206
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 7
+      calls = 146
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 8
+      calls = 130
+      api = core.webapi.modules.indexeddb.idb.IDBTransaction fn (*const core.webapi.modules.indexeddb.idb.IDBTransaction, *const core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.indexeddb.idb.IDBTransaction.getObjectStoreNames)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.indexeddb.idb.DOMStringList
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      flushes = 8
+      cache_hits = 439
+      ms = 2493
+      max_ms = 350
+      style_ms = 0
+      build_ms = 2448
+      compute_ms = 32
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 26671
+      evicted = 0
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 4
+      dom_reads = 72388
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8078ms]
+      elapsed_ms = 8006
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 33254
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2451
+      api_calls = 160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8078ms]
+      level = 1
+      kind = script
+      label = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      running_ms = 2451
+      api_calls = 160
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8078ms]
+      flushes = 8
+      cache_hits = 1252
+      ms = 2493
+      max_ms = 350
+      style_ms = 0
+      build_ms = 2448
+      compute_ms = 32
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 26671
+      evicted = 0
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 4
+      dom_reads = 72388
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+8629ms]
+      ms = 3000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.08s]
+      elapsed_ms = 10008
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 33254
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 4453
+      api_calls = 160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.08s]
+      level = 1
+      kind = script
+      label = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      running_ms = 4453
+      api_calls = 160
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.08s]
+      flushes = 8
+      cache_hits = 2161
+      ms = 2493
+      max_ms = 350
+      style_ms = 0
+      build_ms = 2448
+      compute_ms = 32
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 26671
+      evicted = 0
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 4
+      dom_reads = 72388
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.082s]
+      elapsed_ms = 12010
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 33254
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.082s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 6455
+      api_calls = 160
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.082s]
+      level = 1
+      kind = script
+      label = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      running_ms = 6455
+      api_calls = 160
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.082s]
+      flushes = 8
+      cache_hits = 3249
+      ms = 2493
+      max_ms = 350
+      style_ms = 0
+      build_ms = 2448
+      compute_ms = 32
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 26671
+      evicted = 0
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 4
+      dom_reads = 72388
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.506s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 33
+      heap_total_mb = 52
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js>
+        _getScrollData:2
+        <anonymous>:2
+        _updateScrollMetrics:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        T:2
+        _initialize:2
+        <anonymous>:2
+        <anonymous>:2
+        execute:2
+        main:2
+        <anonymous>:2
+        <anonymous>:2
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+12.506s]
+      url = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.506s]
+      kind = script
+      label = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      ms = 6879
+      api_calls = 162
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.506s]
+      src = https://pub.doubleverify.com/dvtag/21236410/DV464041/pub.js
+      ms = 6878
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.506s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 6879
+      api_calls = 162
+
+[0;32mINFO[0m  http : request error . . . . . . . . . . . . . . . . .  [0m[+12.506s]
+      source = fetch
+      url = https://www.theverge.com/blaize/datalayer
+      status = 0
+      err = Abort
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+12.506s]
+      source = fetch aborted
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+12.678s]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+12.678s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+12.678s]
+      status = provider_present
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : challenge provider observed . . . . . . . . . . . [0m[+12.678s]
+      provider = recaptcha
+      iframe = false
+      script = true
+      navigation = false
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+12.678s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+12.88s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+12.88s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+12.946s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+12.946s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+12.946s]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 1
+      calls = 4917
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 2
+      calls = 4832
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 3
+      calls = 3505
+      api = core.webapi.modules.net.URLSearchParams fn (*core.webapi.modules.net.URLSearchParams, []const u8, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.net.URLSearchParams.set)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 4
+      calls = 2971
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 5
+      calls = 2963
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 6
+      calls = 2552
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 7
+      calls = 1219
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      rank = 8
+      calls = 1215
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.946s]
+      flushes = 8
+      cache_hits = 3507
+      ms = 2493
+      max_ms = 350
+      style_ms = 0
+      build_ms = 2448
+      compute_ms = 32
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 26671
+      evicted = 0
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 4
+      dom_reads = 72388
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+12.946s]
+      elapsed_ms = 12874
+      api_calls = 33283
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+12.946s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+12.98s]

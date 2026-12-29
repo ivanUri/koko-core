@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/nuxt",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "nuxt",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:25:17.403Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:25:22.186Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "nuxt",
+        "url": "https://nuxt.com/",
+        "category": "frontend-framework"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "nuxt",
+        "url": "https://nuxt.com/",
+        "category": "frontend-framework",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 4763.723416,
+          "p95": 4763.723416,
+          "max": 4763.723416
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 247676928,
+          "p95": 247676928,
+          "max": 247676928
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 88.13888888888889,
+          "p95": 88.13888888888889,
+          "max": 88.13888888888889
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 5718,
+          "p95": 5718,
+          "max": 5718
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 4763.723416,
+        "p95": 4763.723416,
+        "max": 4763.723416
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 247676928,
+        "p95": 247676928,
+        "max": 247676928
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 88.13888888888889,
+        "p95": 88.13888888888889,
+        "max": 88.13888888888889
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "nuxt",
+      "url": "https://nuxt.com/",
+      "category": "frontend-framework",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:25:17.404Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 4763.723416,
+        "durationMs": 4771.6605,
+        "htmlBytes": 347556,
+        "textChars": 5718,
+        "elementCount": 1293,
+        "sampledPeakRssBytes": 247676928,
+        "sampledCpuPercent": 88.13888888888889,
+        "resourceSamples": 18
+      },
+      "htmlSource": "final-dom",
+      "title": "Nuxt: The Full-Stack Vue Framework",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 4775,
+      "diagnosticBytes": 28531,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 299,
+        "http_first_html": 299,
+        "http_body_complete": 310,
+        "lifecycle": 4614,
+        "snapshot": 4614,
+        "sidecar_export": 4614,
+        "sidecar_done": 4716,
+        "stdout_export": 4716,
+        "stdout_done": 4743,
+        "cookie_persist": 4743,
+        "cookie_done": 4743,
+        "browser_teardown": 4743,
+        "browser_teardown_done": 4754
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/nuxt.log",
+      "htmlFile": "html/nuxt.html"
+    }
+  ]
+}

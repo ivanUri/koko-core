@@ -1,0 +1,3279 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-5o1atp/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+65ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-5o1atp/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+111ms]
+      url = https://miro.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+686ms]
+      status = 200
+      content_type = text/html
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+687ms]
+      bytes = 6294
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1219ms]
+      bytes = 1567627
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1220ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 214
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1220ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1220ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2975
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1221ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1223ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1871
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1223ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1223ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 341
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1224ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1224ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 530
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1225ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1281ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 9
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1312ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 11
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1340ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 13
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1368ms]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 15
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1382ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1140
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1382ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1382ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 801
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1382ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1382ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 11458
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1383ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1383ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 787
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1384ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1384ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 109
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1384ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1385ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 100
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1385ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2077ms]
+      elapsed_ms = 2002
+      depth = 2
+      api_calls_since_last = 50
+      api_calls_total = 50
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 858
+      api_calls = 50
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2077ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 858
+      api_calls = 50
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 1
+      calls = 10
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 2
+      calls = 6
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 3
+      calls = 4
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.html.Navigator fn (*core.webapi.modules.html.Navigator) *core.webapi.modules.scheduling-apis.scheduler_api.Scheduling
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 6
+      calls = 1
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.js.Function.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.requestAnimationFrame)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 7
+      calls = 1
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2077ms]
+      rank = 8
+      calls = 1
+      api = core.webapi.modules.url.Location fn (*const core.webapi.modules.url.Location, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2633ms]
+      src = https://mirostatic.com/website/services-provider-scripts/optanonWrapper.js
+      kind = javascript
+      cacheable = true
+      bytes = 7864
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2633ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 10
+      heap_total_mb = 15
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://mirostatic.com/website/services-provider-scripts/optanonWrapper.js>
+        <anonymous>:277
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2634ms]
+      src = https://mirostatic.com/website/services-provider-scripts/optanonWrapper.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2765ms]
+      src = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/otSDKStub.js
+      kind = javascript
+      cacheable = true
+      bytes = 20948
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2768ms]
+      src = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/otSDKStub.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2768ms]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1596
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2768ms]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2783ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1564
+      api_calls = 100
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3065ms]
+      kind = task
+      label = css.motion
+      ms = 282
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3065ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1846
+      api_calls = 100
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3085ms]
+      source = Animation.ready
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3086ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3087ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3087ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 134
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3087ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3087ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3087ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3087ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 2084
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3087ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3087ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 91351
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3088ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 145
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1431
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 10721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 118
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3089ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+3155ms]
+      source = xhr
+      url = https://cdn.cookielaw.org/consent/4133a0ef-6999-461d-909d-24f2b05bbc15/4133a0ef-6999-461d-909d-24f2b05bbc15.json
+      status = 200
+      len = 5448
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3247ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      kind = javascript
+      cacheable = true
+      bytes = 496831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3281ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      ms = 33
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3419ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+      bytes = 2015700
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3530ms]
+      kind = script
+      label = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 111
+      api_calls = 135
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3530ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 110
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3530ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 13
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3537ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 7
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3537ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 41806
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3537ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3537ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 62
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3538ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3538ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 452
+      api_calls = 1224
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4079ms]
+      elapsed_ms = 4004
+      depth = 3
+      api_calls_since_last = 1669
+      api_calls_total = 1719
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4079ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1014
+      api_calls = 1619
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4079ms]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 541
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4079ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 526
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 1
+      calls = 367
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 2
+      calls = 196
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 3
+      calls = 104
+      api = core.webapi.modules.performance-timeline.Performance fn (*core.webapi.modules.performance-timeline.Performance) *core.webapi.modules.performance-timeline.Performance.PerformanceTiming
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 4
+      calls = 99
+      api = core.webapi.modules.performance-timeline.Performance.PerformanceTiming fn (*const core.webapi.modules.performance-timeline.Performance.PerformanceTiming) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 5
+      calls = 93
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 6
+      calls = 86
+      api = core.webapi.modules.animation.Animation fn (*core.webapi.modules.animation.Animation, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.animation.Animation.getReady)).@"fn".return_type.?).error_union.error_set!core.js.Promise
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 7
+      calls = 82
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4079ms]
+      rank = 8
+      calls = 76
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4187ms]
+      kind = layout
+      label = build
+      ms = 634
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4205ms]
+      ms = 667
+      style_ms = 15
+      build_ms = 634
+      compute_ms = 10
+      snapshot_ms = 8
+      nodes = 4485
+      retry_nodes = 0
+      restyled = 5290
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 5832
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4218ms]
+      kind = task
+      label = css.motion
+      ms = 680
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4218ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 17
+      heap_total_mb = 23
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0>
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4219ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4219ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4219ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 134
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4219ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4219ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4219ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4319ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 2084
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4319ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4319ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 91414
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 145
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1430
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 10721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 118
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4321ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4321ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      kind = javascript
+      cacheable = true
+      bytes = 496831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4326ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4327ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+      bytes = 2015700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4332ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4333ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 13
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4336ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 3
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4336ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 41764
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4336ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4336ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 62
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4336ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4336ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 117
+      api_calls = 1205
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4347ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4347ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4347ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 134
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4348ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4348ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4348ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4450ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 2084
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4451ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4451ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 91712
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 145
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1431
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 10721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 118
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4452ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4453ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      kind = javascript
+      cacheable = true
+      bytes = 496831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4457ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4458ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+      bytes = 2015700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4465ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4465ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 13
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4468ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4468ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 41955
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4468ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4468ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 62
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4468ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4468ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 121
+      api_calls = 1205
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4479ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4479ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4479ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 134
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4479ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4479ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4479ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4594ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 2084
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4594ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4594ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 91384
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 145
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1033
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 26
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 1431
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 10721
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 118
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4595ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4596ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      kind = javascript
+      cacheable = true
+      bytes = 496831
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4600ms]
+      src = https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.8shC5uQdh8w.2021.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGzZxc01ohyofVb93qvLrJA8YV40Q/m=root,base
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4601ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      kind = javascript
+      cacheable = true
+      bytes = 2015700
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4606ms]
+      src = https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4607ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 13
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4609ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4609ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 42209
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4610ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4610ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      kind = javascript
+      cacheable = false
+      bytes = 62
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4610ms]
+      src = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4610ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 131
+      api_calls = 1205
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4621ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1556
+      api_calls = 5259
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4846ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4946ms]
+      ms = 89
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4485
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1731
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+4960ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5006ms]
+      kind = task
+      label = window.setTimeout
+      ms = 167
+      api_calls = 896
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5012ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5012ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5012ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5014ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5032ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5077ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5077ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5077ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5079ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5096ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5139ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5139ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5139ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5141ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5157ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5200ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5200ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5200ms]
+      source = Local.resolvePromise
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5200ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 362
+      api_calls = 4161
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5203ms]
+      src = https://mirostatic.com/website/static/production-eu/framer-code-components/web-tracker.esm.js
+      kind = module
+      cacheable = true
+      bytes = 45984
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+5207ms]
+      source = xhr
+      url = https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+      status = 200
+      len = 66
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+5245ms]
+      source = ReadableStream.cancel
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5256ms]
+      src = https://mirostatic.com/website/static/production-eu/framer-code-components/web-tracker.esm.js
+      ms = 53
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5891ms]
+      kind = layout
+      label = build
+      ms = 620
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5893ms]
+      ms = 622
+      style_ms = 0
+      build_ms = 620
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4486
+      retry_nodes = 0
+      restyled = 3245
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3583
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6081ms]
+      elapsed_ms = 6006
+      depth = 2
+      api_calls_since_last = 8025
+      api_calls_total = 9744
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6081ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 878
+      api_calls = 194
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6081ms]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 824
+      api_calls = 3
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 1
+      calls = 1668
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 2
+      calls = 1024
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 3
+      calls = 518
+      api = core.webapi.modules.performance-timeline.Performance fn (*core.webapi.modules.performance-timeline.Performance) *core.webapi.modules.performance-timeline.Performance.PerformanceTiming
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 4
+      calls = 518
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 5
+      calls = 503
+      api = core.webapi.modules.performance-timeline.Performance.PerformanceTiming fn (*const core.webapi.modules.performance-timeline.Performance.PerformanceTiming) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 6
+      calls = 386
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 7
+      calls = 323
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      rank = 8
+      calls = 293
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6081ms]
+      flushes = 47
+      cache_hits = 850
+      ms = 1474
+      max_ms = 667
+      style_ms = 15
+      build_ms = 1436
+      compute_ms = 10
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 47
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 47
+      restyled = 10407
+      evicted = 0
+      clear_stylesheet = 10
+      clear_document = 4
+      clear_has = 37
+      dom_reads = 14562
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8083ms]
+      elapsed_ms = 8008
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 9744
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8083ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2880
+      api_calls = 194
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8083ms]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 2826
+      api_calls = 3
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8083ms]
+      flushes = 47
+      cache_hits = 1423
+      ms = 1474
+      max_ms = 667
+      style_ms = 15
+      build_ms = 1436
+      compute_ms = 10
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 47
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 47
+      restyled = 10407
+      evicted = 0
+      clear_stylesheet = 10
+      clear_document = 4
+      clear_has = 37
+      dom_reads = 14562
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.084s]
+      elapsed_ms = 10009
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 9744
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.084s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 4881
+      api_calls = 194
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.084s]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 4827
+      api_calls = 3
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.084s]
+      flushes = 47
+      cache_hits = 2634
+      ms = 1474
+      max_ms = 667
+      style_ms = 15
+      build_ms = 1436
+      compute_ms = 10
+      snapshot_ms = 13
+      incomplete = 0
+      by_dirty = 47
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 47
+      restyled = 10407
+      evicted = 0
+      clear_stylesheet = 10
+      clear_document = 4
+      clear_has = 37
+      dom_reads = 14562
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.09s]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      heap_used_mb = 19
+      heap_total_mb = 41
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://mirostatic.com/website/static/production-eu/framer-code-components/web-tracker.esm.js>
+        cn:1
+        on:1
+        scroll:1
+        Ln:1
+        Nn:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.828s]
+      kind = event_listener
+      label = listener
+      ms = 5571
+      api_calls = 40
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.828s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 5625
+      api_calls = 231
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.08s]
+      kind = task
+      label = css.motion
+      ms = 252
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.087s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 259
+      api_calls = 692
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.087s]
+      src = https://events.framer.com/script?v=2
+      kind = javascript
+      cacheable = true
+      bytes = 32193
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.094s]
+      src = https://events.framer.com/script?v=2
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.095s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-N5MCLT8
+      kind = javascript
+      cacheable = true
+      bytes = 738463
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.135s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.141s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-N5MCLT8
+      ms = 45
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.141s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.149s]
+      src = https://miro.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1006
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.149s]
+      src = https://miro.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.157s]
+      src = https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/script_main.BQ2nR5BE.mjs
+      kind = module
+      cacheable = true
+      bytes = 11775
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+11.188s]
+      src = https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/script_main.BQ2nR5BE.mjs
+      ms = 30
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.338s]
+      source = ReadableStream.cancel
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.341s]
+      source = ReadableStream.cancel
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+11.342s]
+      source = resolve namespace
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.781s]
+      kind = layout
+      label = build
+      ms = 418
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.783s]
+      ms = 434
+      style_ms = 14
+      build_ms = 418
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3226
+      retry_nodes = 0
+      restyled = 4375
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2798084
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.794s]
+      kind = event_listener
+      label = iframe visibilitychange
+      ms = 445
+      api_calls = 28
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.086s]
+      elapsed_ms = 12011
+      depth = 4
+      api_calls_since_last = 5109
+      api_calls_total = 14853
+      in_api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.086s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 898
+      api_calls = 2880
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.086s]
+      level = 1
+      kind = microtasks
+      label = module_resolution
+      running_ms = 744
+      api_calls = 465
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.086s]
+      level = 2
+      kind = event_listener
+      label = iframe visibilitychange
+      running_ms = 287
+      api_calls = 5
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.086s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 287
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 1
+      calls = 2081
+      api = core.webapi.modules.css.CSSStyleRule fn (*core.webapi.modules.css.CSSStyleRule, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleRule.getCssText)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 2
+      calls = 325
+      api = core.webapi.modules.performance-timeline.Performance.Entry fn (*const core.webapi.modules.performance-timeline.Performance.Entry) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 3
+      calls = 252
+      api = core.webapi.modules.css.CSSRule fn (*const core.webapi.modules.css.CSSRule, *core.browser.Frame) anyerror![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 4
+      calls = 162
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 5
+      calls = 157
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 6
+      calls = 153
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 7
+      calls = 132
+      api = core.webapi.modules.element.html.IFrame fn (*core.webapi.modules.element.html.IFrame, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.IFrame.getSandboxList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      rank = 8
+      calls = 98
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.086s]
+      flushes = 48
+      cache_hits = 4607
+      ms = 1908
+      max_ms = 667
+      style_ms = 29
+      build_ms = 1854
+      compute_ms = 10
+      snapshot_ms = 15
+      incomplete = 0
+      by_dirty = 48
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 48
+      restyled = 14782
+      evicted = 0
+      clear_stylesheet = 12
+      clear_document = 4
+      clear_has = 38
+      dom_reads = 2812646
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.208s]
+      kind = layout
+      label = build
+      ms = 409
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.21s]
+      ms = 411
+      style_ms = 0
+      build_ms = 409
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3185
+      retry_nodes = 0
+      restyled = 2293
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2543
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.21s]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+      heap_used_mb = 40
+      heap_total_mb = 55
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.youtube.com/s/player/e03ac44d/player_embed_es6_tcl.vflset/en_US/base.js>
+        getPlayerSize:6953
+        getPlayerSize:5972
+        <anonymous>:4505
+        <anonymous>:1464
+        g.A.publish:5401
+        publish:5948
+        publish:5947
+        Dq:7012
+        Dq:6601
+        gU:4535
+        aU:4234
+        cU:4169
+        D:6413
+        Fa:6413
+        <computed>:6506
+        g.A.publish:5401
+        gqa:2296
+        publish:5625
+        onVisibilityChange:6896
+        D:6893
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.221s]
+      kind = event_listener
+      label = iframe visibilitychange
+      ms = 422
+      api_calls = 28
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.633s]
+      kind = layout
+      label = build
+      ms = 408
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.635s]
+      ms = 410
+      style_ms = 0
+      build_ms = 408
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3144
+      retry_nodes = 0
+      restyled = 2263
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2509
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.646s]
+      kind = event_listener
+      label = iframe visibilitychange
+      ms = 421
+      api_calls = 28
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.885s]
+      kind = layout
+      label = build
+      ms = 218
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.886s]
+      ms = 232
+      style_ms = 13
+      build_ms = 218
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1801
+      retry_nodes = 0
+      restyled = 1257
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1445
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.888s]
+      kind = microtasks
+      label = module_resolution
+      ms = 1546
+      api_calls = 1504
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.888s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 1700
+      api_calls = 3919
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.001s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 113
+      api_calls = 4823
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+13.154s]
+      url = https://www.youtube.com/embed/MjEgM6-O7Ts?v=MjEgM6-O7Ts&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 207
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.166s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 165
+      api_calls = 6308
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.229s]
+      ms = 24
+      style_ms = 13
+      build_ms = 11
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 230
+      retry_nodes = 0
+      restyled = 535
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 7946
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.491s]
+      kind = layout
+      label = build
+      ms = 202
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.493s]
+      ms = 204
+      style_ms = 0
+      build_ms = 202
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1331
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 4804
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.698s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.698s]
+      ms = 200
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1379
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.9s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.901s]
+      ms = 201
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1376
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.088s]
+      elapsed_ms = 14013
+      depth = 4
+      api_calls_since_last = 16907
+      api_calls_total = 31760
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.088s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 917
+      api_calls = 4180
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.088s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 886
+      api_calls = 716
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.088s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 886
+      api_calls = 716
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.088s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 185
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 1
+      calls = 5802
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 2
+      calls = 2294
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 3
+      calls = 1399
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 4
+      calls = 1137
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 5
+      calls = 1134
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 6
+      calls = 994
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 7
+      calls = 546
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      rank = 8
+      calls = 481
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.088s]
+      flushes = 55
+      cache_hits = 5034
+      ms = 3590
+      max_ms = 667
+      style_ms = 55
+      build_ms = 3502
+      compute_ms = 14
+      snapshot_ms = 19
+      incomplete = 0
+      by_dirty = 55
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 55
+      restyled = 24809
+      evicted = 0
+      clear_stylesheet = 16
+      clear_document = 4
+      clear_has = 44
+      dom_reads = 2834648
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.102s]
+      kind = layout
+      label = build
+      ms = 199
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.102s]
+      ms = 199
+      style_ms = 0
+      build_ms = 199
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1429
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.103s]
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+      heap_used_mb = 51
+      heap_total_mb = 61
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs>
+        hn:4
+        kn:4
+        measureInstanceViewportBox:12
+        measureViewportBox:12
+        measurePageBox:4
+        measure:4
+        updateLayout:4
+        addListeners:12
+        mount:12
+        updateFeatures:12
+        <anonymous>:12
+        ys:8
+        Ps:8
+        Ns:8
+        Ns:8
+        Ms:8
+        ac:8
+        ic:8
+        Bs:8
+        Et:1
+        Ot:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.305s]
+      kind = layout
+      label = build
+      ms = 201
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.306s]
+      ms = 202
+      style_ms = 0
+      build_ms = 201
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1364
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.546s]
+      kind = layout
+      label = build
+      ms = 204
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.547s]
+      ms = 205
+      style_ms = 0
+      build_ms = 204
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 13870
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.755s]
+      kind = layout
+      label = build
+      ms = 206
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.756s]
+      ms = 207
+      style_ms = 0
+      build_ms = 206
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1495
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.766s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at span
+    at p
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:150:14107
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:150:16308
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at div
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:22486
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+   ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.766s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at e (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:151:317)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:151:165
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at div
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:22486
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://fram ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.766s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at div
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:22486
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.766s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at div
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:22486
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.766s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:1487
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28321
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28126
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://frameruser ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.766s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:1487
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28321
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28126
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://frameruser ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:1487
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28321
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:5819
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28126
+    at div
+    at div
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://frameruser ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:1487
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28321
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28126
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:74:7640)
+    at https://framerusercontent.com/sites/6DVw ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:1487
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28321
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28126
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:26244
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:74:7640)
+    at https://framerusercontent.com/sites/6DVw ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:74:7640)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:2806
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at yn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:2616)
+    at wp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:3177)
+    at ap (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:45541)
+    at G3 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:28775)
+    at Zn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:9729)
+    at Yn (https://framerusercontent.com/sites/6DVwCWUxp ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:74:7640)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:2806
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at yn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:2616)
+    at wp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:3177)
+    at ap (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:45541)
+    at G3 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:28775)
+    at Zn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:9729)
+    at Yn (https://framerusercontent.com/sites/6DVwCWUxp ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:22486
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at div
+    at c (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:5760)
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:74:7640)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:2806
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at yn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:2616)
+    at wp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:3177)
+    at ap (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:45541)
+    at G3 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:28775)
+    at Zn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJi ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): 
+    at div
+    at Kd (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:74668)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/yEqLZMgSHzzpZoIm0AlU7hKo8sekRM1BhVPmPL_bdbI.Dd17knEg.mjs:37:26948
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:403
+    at Tp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:10023)
+    at O0 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:139:5387)
+    at Suspense
+    at fu (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:16446)
+    at K2 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:142:28407)
+    at jf (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:40418)
+    at ji (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:74:7640)
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:2806
+    at https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:140:65
+    at yn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:2616)
+    at wp (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:110:3177)
+    at ap (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:108:45541)
+    at G3 (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:149:28775)
+    at Zn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:9729)
+    at Yn (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/framer.DxxehV4V.mjs:32:9571)
+    at Vi (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs:12:906)
+    at Ci (https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMW ... (truncated) (string)
+
+[0;33mWARN[0m  js : console.warn . . . . . . . . . . . . . . . . . . . [0m[+14.767s]
+      0 = 
+  arg(1): Caught a recoverable error. The site is still functional, but might have some UI flickering or degraded page load performance. If you are the author of this website, update external components and check recently added custom code or code overrides to fix the following server/client mismatches:
+ (string)
+  arg(2): Error: Minified React error #422; visit https://reactjs.org/docs/error-decoder.html?invariant=422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+  arg(3): null
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.972s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.973s]
+      ms = 201
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1270
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 7
+      dom_reads = 1651
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.233s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.234s]
+      ms = 201
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 13175
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.441s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.442s]
+      ms = 201
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1548
+      retry_nodes = 0
+      restyled = 1174
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3017
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.446s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 2244
+      api_calls = 12839
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.446s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 2244
+      api_calls = 12839
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.669s]
+      kind = layout
+      label = build
+      ms = 202
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.67s]
+      ms = 203
+      style_ms = 0
+      build_ms = 202
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1553
+      retry_nodes = 0
+      restyled = 1178
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1946
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.915s]
+      kind = layout
+      label = build
+      ms = 203
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.916s]
+      ms = 204
+      style_ms = 0
+      build_ms = 203
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1553
+      retry_nodes = 0
+      restyled = 1178
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 12738
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.941s]
+      kind = task
+      label = window.setTimeout
+      ms = 488
+      api_calls = 526
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.09s]
+      elapsed_ms = 16015
+      depth = 3
+      api_calls_since_last = 12669
+      api_calls_total = 44429
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.09s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2919
+      api_calls = 16849
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.09s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 138
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.09s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 137
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 1
+      calls = 2604
+      api = core.webapi.modules.canvas.CanvasRenderingContext2D fn (*core.webapi.modules.canvas.CanvasRenderingContext2D, ?core.js.Value, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.canvas.CanvasRenderingContext2D.fill)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 2
+      calls = 2604
+      api = core.webapi.modules.canvas.CanvasRenderingContext2D fn (*core.webapi.modules.canvas.CanvasRenderingContext2D, f64, f64, f64, f64, f64, ?bool) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 3
+      calls = 2604
+      api = core.webapi.modules.canvas.CanvasRenderingContext2D fn (*core.webapi.modules.canvas.CanvasRenderingContext2D) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 4
+      calls = 2604
+      api = core.webapi.modules.canvas.CanvasRenderingContext2D fn (*core.webapi.modules.canvas.CanvasRenderingContext2D, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.canvas.CanvasRenderingContext2D.setFillStyle)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 5
+      calls = 832
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 6
+      calls = 357
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 7
+      calls = 212
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      rank = 8
+      calls = 55
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.09s]
+      flushes = 64
+      cache_hits = 5223
+      ms = 5413
+      max_ms = 667
+      style_ms = 55
+      build_ms = 5317
+      compute_ms = 16
+      snapshot_ms = 25
+      incomplete = 0
+      by_dirty = 64
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 64
+      restyled = 35479
+      evicted = 0
+      clear_stylesheet = 17
+      clear_document = 4
+      clear_has = 58
+      dom_reads = 2885333
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.156s]
+      kind = layout
+      label = build
+      ms = 203
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.156s]
+      ms = 203
+      style_ms = 0
+      build_ms = 203
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1553
+      retry_nodes = 0
+      restyled = 1178
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 11623
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.173s]
+      kind = task
+      label = window.setTimeout
+      ms = 221
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.173s]
+      api = core.webapi.modules.animation.Animation fn (*const core.webapi.modules.animation.Animation) ?f64
+      heap_used_mb = 46
+      heap_total_mb = 64
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://framerusercontent.com/sites/6DVwCWUxp79HOpKJiMWKst/motion.C0r0CpM_.mjs>
+        get time:12
+        animation.onfinish:12
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.374s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.375s]
+      ms = 201
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1553
+      retry_nodes = 0
+      restyled = 1178
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 10444
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.392s]
+      kind = microtasks
+      label = timer_callback
+      ms = 219
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.392s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3221
+      api_calls = 16864
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.593s]
+      kind = layout
+      label = build
+      ms = 200
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.594s]
+      ms = 201
+      style_ms = 0
+      build_ms = 200
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1553
+      retry_nodes = 0
+      restyled = 1178
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 10440
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.61s]
+      kind = task
+      label = window.setTimeout
+      ms = 218
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.84s]
+      kind = layout
+      label = build
+      ms = 173
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.841s]
+      ms = 174
+      style_ms = 0
+      build_ms = 173
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 1566
+      retry_nodes = 0
+      restyled = 1188
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 10952
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.063s]
+      kind = layout
+      label = build
+      ms = 204
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.063s]
+      ms = 204
+      style_ms = 0
+      build_ms = 204
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1566
+      retry_nodes = 0
+      restyled = 1188
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 10460
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.08s]
+      kind = task
+      label = window.setTimeout
+      ms = 414
+      api_calls = 5
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.358s]
+      kind = layout
+      label = build
+      ms = 203
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.358s]
+      ms = 203
+      style_ms = 0
+      build_ms = 203
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1566
+      retry_nodes = 0
+      restyled = 1454
+      evicted = 0
+      clear_stylesheet = 3
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 10960
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.359s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 219
+      api_calls = 124
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.359s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 219
+      api_calls = 124
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.613s]
+      kind = layout
+      label = build
+      ms = 203
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.614s]
+      ms = 204
+      style_ms = 0
+      build_ms = 203
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 1566
+      retry_nodes = 0
+      restyled = 1260
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 10700
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.614s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 219
+      api_calls = 124
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.614s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 219
+      api_calls = 124
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.839s]
+      kind = layout
+      label = build
+      ms = 208
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.839s]
+      ms = 208
+      style_ms = 0
+      build_ms = 208
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1584
+      retry_nodes = 0
+      restyled = 1206
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1559
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.091s]
+      elapsed_ms = 18016
+      depth = 3
+      api_calls_since_last = 963
+      api_calls_total = 45392
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.091s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1699
+      api_calls = 948
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.091s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 474
+      api_calls = 11
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.091s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 233
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 1
+      calls = 417
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 2
+      calls = 138
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 3
+      calls = 45
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 4
+      calls = 40
+      api = core.webapi.modules.performance-timeline.Performance.Entry fn (*const core.webapi.modules.performance-timeline.Performance.Entry) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 5
+      calls = 27
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 6
+      calls = 24
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 7
+      calls = 24
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      rank = 8
+      calls = 20
+      api = core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry fn (*const core.webapi.modules.performance-timeline.Performance.ResourceTimingEntry) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.091s]
+      flushes = 72
+      cache_hits = 5614
+      ms = 7011
+      max_ms = 667
+      style_ms = 55
+      build_ms = 6911
+      compute_ms = 18
+      snapshot_ms = 27
+      incomplete = 0
+      by_dirty = 72
+      by_retry = 0
+      by_viewport = 5
+      by_engine = 72
+      restyled = 45309
+      evicted = 0
+      clear_stylesheet = 24
+      clear_document = 4
+      clear_has = 62
+      dom_reads = 2962471
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.113s]
+      kind = layout
+      label = build
+      ms = 255
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.113s]
+      ms = 255
+      style_ms = 0
+      build_ms = 255
+      compute_ms = 0
+      snapshot_ms = 0
+      nodes = 1584
+      retry_nodes = 0
+      restyled = 1206
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 10520
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.13s]
+      kind = task
+      label = window.setTimeout
+      ms = 513
+      api_calls = 11
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.133s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1741
+      api_calls = 948
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+18.133s]
+      src = https://cdn.cookielaw.org/scripttemplates/202408.1.0/otBannerSdk.js
+      kind = javascript
+      cacheable = true
+      bytes = 464200
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.146s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 48
+      heap_total_mb = 65
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdn.cookielaw.org/scripttemplates/202408.1.0/otBannerSdk.js>
+        Ut:7
+        <anonymous>:7
+        <anonymous>:7
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+18.149s]
+      src = https://cdn.cookielaw.org/scripttemplates/202408.1.0/otBannerSdk.js
+      ms = 15
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.149s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.149s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+18.149s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.082s]

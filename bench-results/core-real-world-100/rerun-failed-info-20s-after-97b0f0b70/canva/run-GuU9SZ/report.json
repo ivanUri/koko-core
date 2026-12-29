@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/canva",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "canva",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:25:41.855Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:25:49.577Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "canva",
+        "url": "https://www.canva.com/",
+        "category": "web-app-saas"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "canva",
+        "url": "https://www.canva.com/",
+        "category": "web-app-saas",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 7701.497875,
+          "p95": 7701.497875,
+          "max": 7701.497875
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 218611712,
+          "p95": 218611712,
+          "max": 218611712
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 84.55333333333334,
+          "p95": 84.55333333333334,
+          "max": 84.55333333333334
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 15475,
+          "p95": 15475,
+          "max": 15475
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 7701.497875,
+        "p95": 7701.497875,
+        "max": 7701.497875
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 218611712,
+        "p95": 218611712,
+        "max": 218611712
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 84.55333333333334,
+        "p95": 84.55333333333334,
+        "max": 84.55333333333334
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "canva",
+      "url": "https://www.canva.com/",
+      "category": "web-app-saas",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:25:41.857Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 7701.497875,
+        "durationMs": 7709.551917,
+        "htmlBytes": 341814,
+        "textChars": 15475,
+        "elementCount": 2262,
+        "sampledPeakRssBytes": 218611712,
+        "sampledCpuPercent": 84.55333333333334,
+        "resourceSamples": 30
+      },
+      "htmlSource": "final-dom",
+      "title": "Canva: Visual Suite for Everyone",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 7713,
+      "diagnosticBytes": 51658,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 723,
+        "http_first_html": 723,
+        "http_body_complete": 728,
+        "lifecycle": 7540,
+        "snapshot": 7540,
+        "sidecar_export": 7540,
+        "sidecar_done": 7644,
+        "stdout_export": 7644,
+        "stdout_done": 7673,
+        "cookie_persist": 7673,
+        "cookie_done": 7674,
+        "browser_teardown": 7674,
+        "browser_teardown_done": 7690
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/canva.log",
+      "htmlFile": "html/canva.html"
+    }
+  ]
+}

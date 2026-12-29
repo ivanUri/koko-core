@@ -1,0 +1,2323 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-QWKbvj/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+62ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-QWKbvj/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+107ms]
+      url = https://tuoitre.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+253ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+253ms]
+      bytes = 13983
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+304ms]
+      bytes = 293822
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+304ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 800
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+304ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+305ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 301
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+306ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+306ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 93
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+306ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+306ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 85
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+306ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+306ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 425
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+306ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+306ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1273
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+306ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+307ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1670
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+307ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+307ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 6238
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+308ms]
+      src = https://tuoitre.vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+308ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 249
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+308ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+308ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 116
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+309ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+309ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 746
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+309ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+309ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 503
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+309ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+310ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 430
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+310ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+310ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 401
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+310ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+310ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+310ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+310ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1677
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+322ms]
+      src = https://tuoitre.vn/
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+322ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4289
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+323ms]
+      src = https://tuoitre.vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+330ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1411
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+330ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+330ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+330ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+330ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1108
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+330ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+332ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+333ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+333ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+333ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+333ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+333ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+333ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 3845
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+334ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+334ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 695
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+334ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+334ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 408
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+334ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+337ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+337ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+340ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 618
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+501ms]
+      kind = layout
+      label = build
+      ms = 158
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+517ms]
+      ms = 174
+      style_ms = 0
+      build_ms = 158
+      compute_ms = 12
+      snapshot_ms = 4
+      nodes = 3987
+      retry_nodes = 0
+      restyled = 1529
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1591
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+517ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 177
+      api_calls = 92
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+517ms]
+      src = https://tuoitre.vn/
+      ms = 176
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+517ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 442
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+517ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+517ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 855
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+517ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+518ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1246
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+518ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+518ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1118
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+518ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+518ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 402
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+518ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+518ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 342
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+667ms]
+      kind = layout
+      label = build
+      ms = 148
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+668ms]
+      ms = 149
+      style_ms = 0
+      build_ms = 148
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 4006
+      retry_nodes = 0
+      restyled = 1536
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1589
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+668ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 150
+      api_calls = 7
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+668ms]
+      src = https://tuoitre.vn/
+      ms = 150
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+669ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 13
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+669ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+669ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 5522
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1449ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 780
+      api_calls = 37
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1449ms]
+      src = https://tuoitre.vn/
+      ms = 779
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1453ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1149
+      api_calls = 495
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1603ms]
+      kind = layout
+      label = build
+      ms = 146
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1605ms]
+      ms = 148
+      style_ms = 0
+      build_ms = 146
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 3076
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 479887
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1753ms]
+      kind = layout
+      label = build
+      ms = 147
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1755ms]
+      ms = 149
+      style_ms = 0
+      build_ms = 147
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 1539
+      evicted = 1
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1675
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1755ms]
+      kind = task
+      label = ResizeObserver.delivery
+      ms = 298
+      api_calls = 6
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1912ms]
+      kind = layout
+      label = build
+      ms = 156
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1914ms]
+      ms = 158
+      style_ms = 0
+      build_ms = 156
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 1538
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1603
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1914ms]
+      kind = task
+      label = ResizeObserver.delivery
+      ms = 159
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1946ms]
+      ms = 31
+      style_ms = 0
+      build_ms = 29
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 865
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1946ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1642
+      api_calls = 501
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2069ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2070ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2070ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2070ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2070ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2072ms]
+      elapsed_ms = 2001
+      depth = 0
+      api_calls_since_last = 516
+      api_calls_total = 516
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 1
+      calls = 142
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 2
+      calls = 86
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 3
+      calls = 47
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 4
+      calls = 40
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 5
+      calls = 19
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getElementsByTagName)).@"fn".return_type.?).error_union.error_set!core.webapi.modules.dom.Node.GetElementsByTagNameResult
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 6
+      calls = 12
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 7
+      calls = 11
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      rank = 8
+      calls = 10
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2072ms]
+      flushes = 9
+      cache_hits = 1319
+      ms = 820
+      max_ms = 174
+      style_ms = 0
+      build_ms = 794
+      compute_ms = 15
+      snapshot_ms = 11
+      incomplete = 0
+      by_dirty = 9
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 9
+      restyled = 9338
+      evicted = 7
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 487513
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2075ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2075ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, ?u32) void
+      heap_used_mb = 2
+      heap_total_mb = 5
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://tuoitre.vn/>
+        <anonymous>:2
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = fetch
+      url = https://tuoitre.vn/ajax-newtophot.htm
+      status = 200
+      len = 102029
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2076ms]
+      url = https://tuoitre.vn/ajax-newtophot.htm
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2076ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2076ms]
+      source = text complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2078ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2078ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2078ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2078ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2078ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2078ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2082ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2084ms]
+      source = fetch
+      url = https://tuoitre.vn/ajax-stickerhomeright.htm
+      status = 200
+      len = 220816
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2084ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2084ms]
+      url = https://tuoitre.vn/ajax-stickerhomeright.htm
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2084ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2084ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2084ms]
+      source = text complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2334ms]
+      kind = layout
+      label = build
+      ms = 149
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2335ms]
+      ms = 150
+      style_ms = 0
+      build_ms = 149
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 1543
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1606
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2335ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 151
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2612ms]
+      kind = layout
+      label = build
+      ms = 155
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2618ms]
+      ms = 161
+      style_ms = 0
+      build_ms = 155
+      compute_ms = 5
+      snapshot_ms = 1
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 1538
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1809
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2618ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 165
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2868ms]
+      kind = layout
+      label = build
+      ms = 157
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2870ms]
+      ms = 159
+      style_ms = 0
+      build_ms = 157
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 1538
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1811
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2870ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 163
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3175ms]
+      kind = layout
+      label = build
+      ms = 163
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3178ms]
+      ms = 166
+      style_ms = 0
+      build_ms = 163
+      compute_ms = 2
+      snapshot_ms = 1
+      nodes = 4016
+      retry_nodes = 0
+      restyled = 1538
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1837
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3178ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 175
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3178ms]
+      src = https://js.aiservice.vn/rec/tto_test.js
+      kind = javascript
+      cacheable = true
+      bytes = 10609
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3180ms]
+      src = https://js.aiservice.vn/rec/tto_test.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3199ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 256
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3593ms]
+      kind = layout
+      label = build
+      ms = 357
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3605ms]
+      ms = 369
+      style_ms = 0
+      build_ms = 357
+      compute_ms = 10
+      snapshot_ms = 2
+      nodes = 4946
+      retry_nodes = 0
+      restyled = 1861
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4653
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3605ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 406
+      api_calls = 1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3605ms]
+      src = https://tuoitre.vn/
+      ms = 406
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3605ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 256
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3713ms]
+      kind = layout
+      label = build
+      ms = 107
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3715ms]
+      ms = 109
+      style_ms = 0
+      build_ms = 107
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4948
+      retry_nodes = 0
+      restyled = 380
+      evicted = 379
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1351
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3715ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 110
+      api_calls = 1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3715ms]
+      src = https://tuoitre.vn/
+      ms = 109
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3715ms]
+      kind = event_listener
+      label = listener
+      ms = 535
+      api_calls = 21
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3758ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1587
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4072ms]
+      elapsed_ms = 4001
+      depth = 4
+      api_calls_since_last = 84
+      api_calls_total = 600
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.setInnerHTML)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4072ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 894
+      api_calls = 47
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4072ms]
+      level = 1
+      kind = event_listener
+      label = listener
+      running_ms = 357
+      api_calls = 3
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4072ms]
+      level = 2
+      kind = script
+      label = https://tuoitre.vn/
+      running_ms = 314
+      api_calls = 1
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4072ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 310
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 1
+      calls = 30
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 2
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 3
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 4
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttributeNamedNodeMap)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.Attribute.NamedNodeMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 5
+      calls = 3
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.element.Attribute.NamedNodeMap fn (*const core.webapi.modules.element.Attribute.NamedNodeMap) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.setInnerHTML)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, ?core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.JsApi._getElementById)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4072ms]
+      flushes = 15
+      cache_hits = 1325
+      ms = 1934
+      max_ms = 369
+      style_ms = 0
+      build_ms = 1882
+      compute_ms = 32
+      snapshot_ms = 20
+      incomplete = 0
+      by_dirty = 15
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 15
+      restyled = 17736
+      evicted = 386
+      clear_stylesheet = 12
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 500580
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4080ms]
+      kind = layout
+      label = build
+      ms = 318
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4100ms]
+      ms = 338
+      style_ms = 0
+      build_ms = 318
+      compute_ms = 15
+      snapshot_ms = 5
+      nodes = 7824
+      retry_nodes = 0
+      restyled = 1435
+      evicted = 434
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 8985
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4100ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 342
+      api_calls = 1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4100ms]
+      src = https://tuoitre.vn/
+      ms = 342
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4100ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 477
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4101ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 3
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://tuoitre.vn/>
+        <anonymous>:2
+        o:2
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4101ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4101ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 446
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4101ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4101ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 6927
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4101ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4102ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4102ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4102ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4102ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4103ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4103ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4103ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4103ms]
+      src = https://tuoitre.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4104ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1587
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4169ms]
+      ms = 63
+      style_ms = 0
+      build_ms = 60
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 40
+      evicted = 39
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1165
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4170ms]
+      src = https://tuoitre.vn/
+      ms = 65
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4170ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 477
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4408ms]
+      kind = layout
+      label = build
+      ms = 233
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4412ms]
+      ms = 237
+      style_ms = 0
+      build_ms = 233
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 1056
+      evicted = 1055
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2280
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4412ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 242
+      api_calls = 1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4412ms]
+      src = https://tuoitre.vn/
+      ms = 242
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4412ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 446
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4649ms]
+      kind = layout
+      label = build
+      ms = 232
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4652ms]
+      ms = 235
+      style_ms = 0
+      build_ms = 232
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 1056
+      evicted = 1055
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2280
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4652ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 240
+      api_calls = 1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4652ms]
+      src = https://tuoitre.vn/
+      ms = 240
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4653ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 6927
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4890ms]
+      kind = layout
+      label = build
+      ms = 233
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4893ms]
+      ms = 236
+      style_ms = 0
+      build_ms = 233
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 1056
+      evicted = 1055
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2279
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4893ms]
+      kind = script
+      label = https://tuoitre.vn/
+      ms = 240
+      api_calls = 1
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4893ms]
+      src = https://tuoitre.vn/
+      ms = 240
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4894ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4968ms]
+      ms = 69
+      style_ms = 0
+      build_ms = 66
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 111
+      evicted = 110
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1266
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+4968ms]
+      src = https://tuoitre.vn/
+      ms = 74
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+4969ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5028ms]
+      ms = 54
+      style_ms = 0
+      build_ms = 50
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 7
+      evicted = 6
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5028ms]
+      src = https://tuoitre.vn/
+      ms = 59
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5028ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5088ms]
+      ms = 54
+      style_ms = 0
+      build_ms = 51
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 7
+      evicted = 6
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1133
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5089ms]
+      src = https://tuoitre.vn/
+      ms = 60
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5089ms]
+      src = https://tuoitre.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 186
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5148ms]
+      ms = 54
+      style_ms = 0
+      build_ms = 50
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 7
+      evicted = 6
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1132
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5148ms]
+      src = https://tuoitre.vn/
+      ms = 59
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5148ms]
+      kind = event_listener
+      label = listener
+      ms = 1433
+      api_calls = 129
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5148ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 1970
+      api_calls = 174
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5315ms]
+      kind = task
+      label = css.motion
+      ms = 167
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5315ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 167
+      api_calls = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5315ms]
+      src = https://media1.admicro.vn/core/adm_tracking.js
+      kind = javascript
+      cacheable = true
+      bytes = 36163
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5635ms]
+      kind = layout
+      label = build
+      ms = 298
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5639ms]
+      ms = 302
+      style_ms = 0
+      build_ms = 298
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 2863
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 6054
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5639ms]
+      kind = script
+      label = https://media1.admicro.vn/core/adm_tracking.js
+      ms = 324
+      api_calls = 312
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+5639ms]
+      src = https://media1.admicro.vn/core/adm_tracking.js
+      ms = 323
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5639ms]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 324
+      api_calls = 312
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+5640ms]
+      src = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      kind = javascript
+      cacheable = true
+      bytes = 55889
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6073ms]
+      elapsed_ms = 6002
+      depth = 3
+      api_calls_since_last = 478
+      api_calls_total = 1078
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6073ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 433
+      api_calls = 39
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6073ms]
+      level = 1
+      kind = script
+      label = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      running_ms = 433
+      api_calls = 39
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6073ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 412
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 1
+      calls = 142
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 2
+      calls = 44
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 3
+      calls = 20
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttributeNamedNodeMap)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.Attribute.NamedNodeMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 4
+      calls = 19
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 5
+      calls = 14
+      api = core.webapi.modules.element.Attribute.NamedNodeMap fn (*const core.webapi.modules.element.Attribute.NamedNodeMap) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 6
+      calls = 12
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.storage.storage.Lookup
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 7
+      calls = 12
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      rank = 8
+      calls = 10
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6073ms]
+      flushes = 25
+      cache_hits = 1335
+      ms = 3576
+      max_ms = 369
+      style_ms = 0
+      build_ms = 3473
+      compute_ms = 52
+      snapshot_ms = 51
+      incomplete = 0
+      by_dirty = 25
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 25
+      restyled = 25374
+      evicted = 4152
+      clear_stylesheet = 13
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 528285
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6117ms]
+      kind = layout
+      label = build
+      ms = 456
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6121ms]
+      ms = 460
+      style_ms = 0
+      build_ms = 456
+      compute_ms = 0
+      snapshot_ms = 4
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 2863
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4080
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8074ms]
+      elapsed_ms = 8003
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 1078
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8074ms]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 2434
+      api_calls = 39
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8074ms]
+      level = 1
+      kind = script
+      label = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      running_ms = 2434
+      api_calls = 39
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8074ms]
+      flushes = 26
+      cache_hits = 2633
+      ms = 4036
+      max_ms = 460
+      style_ms = 0
+      build_ms = 3929
+      compute_ms = 52
+      snapshot_ms = 55
+      incomplete = 0
+      by_dirty = 26
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 26
+      restyled = 28237
+      evicted = 4152
+      clear_stylesheet = 14
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 532365
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+8641ms]
+      ms = 3000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.075s]
+      elapsed_ms = 10004
+      depth = 2
+      api_calls_since_last = 0
+      api_calls_total = 1078
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.075s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 4435
+      api_calls = 39
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.075s]
+      level = 1
+      kind = script
+      label = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      running_ms = 4435
+      api_calls = 39
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.075s]
+      flushes = 26
+      cache_hits = 3438
+      ms = 4036
+      max_ms = 460
+      style_ms = 0
+      build_ms = 3929
+      compute_ms = 52
+      snapshot_ms = 55
+      incomplete = 0
+      by_dirty = 26
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 26
+      restyled = 28237
+      evicted = 4152
+      clear_stylesheet = 14
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 532365
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+11.832s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) u32
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://deqik.com/tag/corejs/ATMN0338SURGN.js>
+        getScrollPercent:1
+        dataLayerPush:1
+        runTriggerPageview:1
+        instance:1
+        init:1
+        App:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:1
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.075s]
+      elapsed_ms = 12004
+      depth = 2
+      api_calls_since_last = 2
+      api_calls_total = 1080
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.075s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 6435
+      api_calls = 41
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.075s]
+      level = 1
+      kind = script
+      label = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      running_ms = 6435
+      api_calls = 41
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.075s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.075s]
+      rank = 2
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.075s]
+      flushes = 26
+      cache_hits = 5469
+      ms = 4036
+      max_ms = 460
+      style_ms = 0
+      build_ms = 3929
+      compute_ms = 52
+      snapshot_ms = 55
+      incomplete = 0
+      by_dirty = 26
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 26
+      restyled = 28237
+      evicted = 4152
+      clear_stylesheet = 14
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 532365
+
+[0;33mWARN[0m  js : eval script . . . . . . . . . . . . . . . . . . .  [0m[+12.435s]
+      url = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      err = JsException
+      cacheable = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.435s]
+      kind = script
+      label = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      ms = 6795
+      api_calls = 41
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.435s]
+      src = https://deqik.com/tag/corejs/ATMN0338SURGN.js
+      ms = 6795
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.436s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 6796
+      api_calls = 41
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.445s]
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document, *const core.browser.Frame) []const u8
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://media1.admicro.vn/core/adm_tracking.js>
+        <anonymous>:174
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.156s]
+      kind = task
+      label = window.setInterval
+      ms = 711
+      api_calls = 6
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.156s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 720
+      api_calls = 8
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.156s]
+      src = https://static.amcdn.vn/tka/cdn.js
+      kind = javascript
+      cacheable = true
+      bytes = 28375
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.602s]
+      kind = layout
+      label = build
+      ms = 435
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.605s]
+      ms = 438
+      style_ms = 0
+      build_ms = 435
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 5731
+      evicted = 0
+      clear_stylesheet = 3
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4028031
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.605s]
+      kind = script
+      label = https://static.amcdn.vn/tka/cdn.js
+      ms = 449
+      api_calls = 46
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+13.605s]
+      src = https://static.amcdn.vn/tka/cdn.js
+      ms = 448
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.605s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 449
+      api_calls = 46
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.605s]
+      src = https://quangcao.tuoitre.vn/static/js/cms_ads.js
+      kind = javascript
+      cacheable = true
+      bytes = 79773
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.061s]
+      kind = layout
+      label = build
+      ms = 431
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.065s]
+      ms = 435
+      style_ms = 0
+      build_ms = 431
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7826
+      retry_nodes = 0
+      restyled = 2863
+      evicted = 2863
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3974
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.065s]
+      kind = script
+      label = https://quangcao.tuoitre.vn/static/js/cms_ads.js
+      ms = 460
+      api_calls = 105
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.065s]
+      src = https://quangcao.tuoitre.vn/static/js/cms_ads.js
+      ms = 459
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.065s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 460
+      api_calls = 105
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.076s]
+      elapsed_ms = 14005
+      depth = 2
+      api_calls_since_last = 159
+      api_calls_total = 1239
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.076s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.076s]
+      level = 1
+      kind = task
+      label = css.motion
+      running_ms = 11
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 1
+      calls = 55
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 2
+      calls = 11
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 3
+      calls = 8
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 4
+      calls = 8
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.screen.Screen
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 5
+      calls = 8
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.screen.Screen fn (*core.webapi.modules.screen.Screen, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.screen.Screen.getOrientation)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.screen.Screen.Orientation
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      rank = 8
+      calls = 5
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.076s]
+      flushes = 28
+      cache_hits = 10299
+      ms = 4909
+      max_ms = 460
+      style_ms = 0
+      build_ms = 4795
+      compute_ms = 53
+      snapshot_ms = 61
+      incomplete = 0
+      by_dirty = 28
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 28
+      restyled = 36831
+      evicted = 7015
+      clear_stylesheet = 17
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4564370
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.082s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+      heap_used_mb = 4
+      heap_total_mb = 6
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://quangcao.tuoitre.vn/static/js/cms_ads.js>
+        _:1
+        <anonymous>:1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+14.082s]
+      src = https://media1.admicro.vn/cms/Arf.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 192644
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.18s]
+      ms = 59
+      style_ms = 0
+      build_ms = 55
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7833
+      retry_nodes = 0
+      restyled = 113
+      evicted = 106
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3351
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+14.18s]
+      src = https://media1.admicro.vn/cms/Arf.min.js
+      ms = 97
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+14.357s]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+14.357s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+14.358s]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+14.358s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+14.536s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+14.537s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+14.608s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+14.608s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+14.608s]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 1
+      calls = 381
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 2
+      calls = 144
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 3
+      calls = 87
+      api = core.webapi.modules.element.html.Script fn (*core.webapi.modules.element.html.Script, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.html.Script.getSrc)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 4
+      calls = 67
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.getCookie)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 5
+      calls = 49
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 6
+      calls = 48
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 7
+      calls = 47
+      api = core.webapi.modules.element.html.Meta fn (*core.webapi.modules.element.html.Meta) []const u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      rank = 8
+      calls = 47
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.608s]
+      flushes = 29
+      cache_hits = 10300
+      ms = 4968
+      max_ms = 460
+      style_ms = 0
+      build_ms = 4850
+      compute_ms = 54
+      snapshot_ms = 64
+      incomplete = 0
+      by_dirty = 29
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 29
+      restyled = 36944
+      evicted = 7121
+      clear_stylesheet = 17
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4567721
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+14.608s]
+      elapsed_ms = 14537
+      api_calls = 1639
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+14.608s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+14.633s]

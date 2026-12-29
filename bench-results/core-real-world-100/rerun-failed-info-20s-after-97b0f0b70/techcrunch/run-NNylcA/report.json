@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/techcrunch",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "techcrunch",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:25:55.617Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:26:02.648Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "techcrunch",
+        "url": "https://techcrunch.com/",
+        "category": "news"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "techcrunch",
+        "url": "https://techcrunch.com/",
+        "category": "news",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 7007.653249999999,
+          "p95": 7007.653249999999,
+          "max": 7007.653249999999
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 420184064,
+          "p95": 420184064,
+          "max": 420184064
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 83.25925925925925,
+          "p95": 83.25925925925925,
+          "max": 83.25925925925925
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 11077,
+          "p95": 11077,
+          "max": 11077
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 7007.653249999999,
+        "p95": 7007.653249999999,
+        "max": 7007.653249999999
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 420184064,
+        "p95": 420184064,
+        "max": 420184064
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 83.25925925925925,
+        "p95": 83.25925925925925,
+        "max": 83.25925925925925
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "techcrunch",
+      "url": "https://techcrunch.com/",
+      "category": "news",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:25:55.619Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 7007.653249999999,
+        "durationMs": 7016.41525,
+        "htmlBytes": 433993,
+        "textChars": 11077,
+        "elementCount": 1925,
+        "sampledPeakRssBytes": 420184064,
+        "sampledCpuPercent": 83.25925925925925,
+        "resourceSamples": 27
+      },
+      "htmlSource": "final-dom",
+      "title": "TechCrunch | Startup and Technology News",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 7022,
+      "diagnosticBytes": 45593,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 288,
+        "http_first_html": 289,
+        "http_body_complete": 292,
+        "lifecycle": 6846,
+        "snapshot": 6846,
+        "sidecar_export": 6846,
+        "sidecar_done": 6947,
+        "stdout_export": 6948,
+        "stdout_done": 6979,
+        "cookie_persist": 6979,
+        "cookie_done": 6979,
+        "browser_teardown": 6979,
+        "browser_teardown_done": 6996
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/techcrunch.log",
+      "htmlFile": "html/techcrunch.html"
+    }
+  ]
+}

@@ -1,0 +1,1451 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-b48jj0/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+63ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-b48jj0/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+108ms]
+      url = https://edition.cnn.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+302ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+303ms]
+      bytes = 5134
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+500ms]
+      bytes = 7426933
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+503ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 33997
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+504ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+504ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 30344
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+518ms]
+      src = https://edition.cnn.com/
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+519ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 1248
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+519ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+519ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 149
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+519ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+519ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 574
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+519ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+520ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 157024
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://edition.cnn.com/
+      ms = 16
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+537ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 348
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+537ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+734ms]
+      src = https://cdn.optimizely.com/public/125375509/s/landingprod.js
+      kind = javascript
+      cacheable = true
+      bytes = 515569
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+788ms]
+      src = https://cdn.optimizely.com/public/125375509/s/landingprod.js
+      ms = 54
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+789ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2137
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+789ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+789ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 155
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+789ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+808ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 590
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+808ms]
+      src = https://edition.cnn.com/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+875ms]
+      src = https://edition.cnn.com/
+      kind = javascript
+      cacheable = false
+      bytes = 2658184
+
+[0;32mINFO[0m  js : console.info . . . . . . . . . . . . . . . . . . . [0m[+999ms]
+      0 = 
+  arg(1): (1/1)
+browserVersion: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 (string)
+  arg(2): (1/1)
+file: /index.js (string)
+  arg(3): (1/1)
+_label: INFO (string)
+  arg(4): storeTid: no auth token, leaving existing TID in place (string)
+
+[0;32mINFO[0m  js : console.info . . . . . . . . . . . . . . . . . . . [0m[+1018ms]
+      0 = 
+  arg(1): (1/1)
+browserVersion: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 (string)
+  arg(2): (1/1)
+file: /index.js (string)
+  arg(3): (6/6)
+event: google_eafs_article_ineligible (string)
+script_error: false
+eligibility_reason: ineligible_page_type (string)
+script_name: google-eafs-swg (string)
+env: prod (string)
+_label: INFO (string)
+  arg(4): Google EAfS skipped, article not eligible (string)
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2074ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 20194
+      api_calls_total = 20194
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1574
+      api_calls = 20194
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 1574
+      api_calls = 20194
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 1199
+      api_calls = 19568
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 258
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 1
+      calls = 9913
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 2
+      calls = 2341
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 3
+      calls = 2100
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 4
+      calls = 1300
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 5
+      calls = 1090
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 6
+      calls = 537
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.hasAttribute)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 7
+      calls = 366
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 8
+      calls = 363
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      flushes = 1
+      cache_hits = 1
+      ms = 3
+      max_ms = 3
+      style_ms = 0
+      build_ms = 3
+      compute_ms = 0
+      snapshot_ms = 0
+      incomplete = 0
+      by_dirty = 1
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 1
+      restyled = 49
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 53
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2794ms]
+      kind = layout
+      label = build
+      ms = 978
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2850ms]
+      ms = 1034
+      style_ms = 0
+      build_ms = 978
+      compute_ms = 43
+      snapshot_ms = 13
+      nodes = 13751
+      retry_nodes = 0
+      restyled = 5553
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 14
+      dom_reads = 172906
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2852ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 17
+      heap_total_mb = 20
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1302
+        m:1302
+        e.exports:1302
+        require:1616
+        tryToMount:1629
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3830ms]
+      kind = layout
+      label = build
+      ms = 963
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3838ms]
+      ms = 971
+      style_ms = 0
+      build_ms = 963
+      compute_ms = 2
+      snapshot_ms = 6
+      nodes = 13751
+      retry_nodes = 0
+      restyled = 5288
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 21880
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4075ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 29
+      api_calls_total = 20223
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 3575
+      api_calls = 20223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 3575
+      api_calls = 20223
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 3200
+      api_calls = 19597
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 217
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 1
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 2
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 3
+      calls = 5
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      flushes = 3
+      cache_hits = 17
+      ms = 2008
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 1944
+      compute_ms = 45
+      snapshot_ms = 19
+      incomplete = 0
+      by_dirty = 3
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 3
+      restyled = 10890
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 15
+      dom_reads = 194839
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4851ms]
+      kind = layout
+      label = build
+      ms = 993
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4858ms]
+      ms = 1000
+      style_ms = 0
+      build_ms = 993
+      compute_ms = 1
+      snapshot_ms = 6
+      nodes = 13751
+      retry_nodes = 0
+      restyled = 5288
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 21878
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4860ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 17
+      heap_total_mb = 20
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1302
+        m:1302
+        e.exports:1302
+        require:1616
+        tryToMount:1629
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5857ms]
+      kind = layout
+      label = build
+      ms = 980
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5864ms]
+      ms = 987
+      style_ms = 0
+      build_ms = 980
+      compute_ms = 1
+      snapshot_ms = 6
+      nodes = 13751
+      retry_nodes = 0
+      restyled = 5288
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 21885
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  js : script eval watchdog terminate . . . . . . . . . . [0m[+5876ms]
+      ms = 5000
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6076ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 30
+      api_calls_total = 20253
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 5576
+      api_calls = 20253
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 5576
+      api_calls = 20253
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 5201
+      api_calls = 19627
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 191
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 1
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 2
+      calls = 6
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 3
+      calls = 6
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 4
+      calls = 2
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      flushes = 5
+      cache_hits = 33
+      ms = 3995
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 3917
+      compute_ms = 47
+      snapshot_ms = 31
+      incomplete = 0
+      by_dirty = 5
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 5
+      restyled = 21466
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 17
+      dom_reads = 238602
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6865ms]
+      kind = layout
+      label = build
+      ms = 980
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6872ms]
+      ms = 987
+      style_ms = 0
+      build_ms = 980
+      compute_ms = 1
+      snapshot_ms = 6
+      nodes = 13751
+      retry_nodes = 0
+      restyled = 5288
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 21859
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6874ms]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 17
+      heap_total_mb = 20
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1302
+        m:1302
+        e.exports:1302
+        require:1616
+        tryToMount:1629
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+6936ms]
+      0 = 
+  arg(1): Error initializing controller for "section" on "<div data-uri="cms.cnn.com/_components/section/instances/clg35wfxm004z47qb0l3pcubw@published" class="section" role="main" data-drag-disable="true" data-unselectable="true">" (string)
+  arg(2): (1/1)
+cause: null
+ stack: 
+        <https://edition.cnn.com/>
+        tryToMount:1633
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+6936ms]
+      text = arg(1): Error initializing controller for "section" on "<div data-uri="cms.cnn.com/_components/section/instances/clg35wfxm004z47qb0l3pcubw@published" class="section" role="main" data-drag-disable="true" data-unselectable="true">" (string)
+arg(2): 
+  name: Error (string)
+  message: Cannot call module section.client: null (string)
+  stack:
+    Error: Cannot call module section.client: null
+        at require (https://edition.cnn.com/:1616:3806)
+        at tryToMount (https://edition.cnn.com/:1629:5)
+        at https://edition.cnn.com/:1654:11
+        at Array.forEach (<anonymous>)
+        at mountComponentModules (https://edition.cnn.com/:1643:6)
+        at https://edition.cnn.com/:1676:1
+
+  json: {"cause":null}
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7958ms]
+      kind = layout
+      label = build
+      ms = 996
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7966ms]
+      ms = 1004
+      style_ms = 0
+      build_ms = 996
+      compute_ms = 2
+      snapshot_ms = 6
+      nodes = 13750
+      retry_nodes = 0
+      restyled = 5319
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 2
+      dom_reads = 12150
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  js : console.error . . . . . . . . . . . . . . . . . .  [0m[+7997ms]
+      0 = 
+  arg(1): Error initializing controller for "header" on "<nav data-uri="cms.cnn.com/_components/header/instances/cnn-v2@published" id="pageHeader" data-editable="settings" class="header cnn-app-display-none" data-analytics-aggregate-events="true">" (string)
+  arg(2): (1/1)
+cause: TypeError: invalid argument
+ stack: 
+        <https://edition.cnn.com/>
+        tryToMount:1633
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;33mWARN[0m  js : console.error.args . . . . . . . . . . . . . . . . [0m[+7997ms]
+      text = arg(1): Error initializing controller for "header" on "<nav data-uri="cms.cnn.com/_components/header/instances/cnn-v2@published" id="pageHeader" data-editable="settings" class="header cnn-app-display-none" data-analytics-aggregate-events="true">" (string)
+arg(2): 
+  name: Error (string)
+  message: Cannot call module header.client: invalid argument (string)
+  stack:
+    Error: Cannot call module header.client: invalid argument
+        at require (https://edition.cnn.com/:1616:3806)
+        at tryToMount (https://edition.cnn.com/:1629:5)
+        at https://edition.cnn.com/:1654:11
+        at Array.forEach (<anonymous>)
+        at mountComponentModules (https://edition.cnn.com/:1643:6)
+        at https://edition.cnn.com/:1676:1
+
+  cause: TypeError: invalid argument
+  json: {"cause":{}}
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8077ms]
+      elapsed_ms = 8004
+      depth = 3
+      api_calls_since_last = 4257
+      api_calls_total = 24510
+      in_api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 7577
+      api_calls = 24510
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 7577
+      api_calls = 24510
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 7202
+      api_calls = 23884
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 1
+      calls = 1470
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 2
+      calls = 721
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 3
+      calls = 400
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 4
+      calls = 221
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 5
+      calls = 193
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 6
+      calls = 145
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.JsApi._innerText)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 7
+      calls = 145
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 8
+      calls = 144
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.matchMedia)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.MediaQueryList
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      flushes = 7
+      cache_hits = 40
+      ms = 5986
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 5893
+      compute_ms = 50
+      snapshot_ms = 43
+      incomplete = 0
+      by_dirty = 7
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 7
+      restyled = 32073
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 20
+      dom_reads = 272611
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8077ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelectorAll)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.selector.List
+      heap_used_mb = 23
+      heap_total_mb = 30
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1651
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9125ms]
+      kind = layout
+      label = build
+      ms = 1024
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9133ms]
+      ms = 1032
+      style_ms = 0
+      build_ms = 1024
+      compute_ms = 1
+      snapshot_ms = 7
+      nodes = 13753
+      retry_nodes = 0
+      restyled = 5289
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 21905
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.078s]
+      elapsed_ms = 10005
+      depth = 3
+      api_calls_since_last = 97
+      api_calls_total = 24607
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 9578
+      api_calls = 24607
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 9578
+      api_calls = 24607
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 9203
+      api_calls = 23981
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 1
+      calls = 34
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 2
+      calls = 32
+      api = core.webapi.modules.collections.DOMTokenList fn (*const core.webapi.modules.collections.DOMTokenList, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.contains)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 3
+      calls = 7
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 4
+      calls = 5
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 5
+      calls = 4
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 6
+      calls = 3
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      flushes = 8
+      cache_hits = 311
+      ms = 7018
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 6917
+      compute_ms = 51
+      snapshot_ms = 50
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 37362
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 21
+      dom_reads = 294516
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.079s]
+      elapsed_ms = 12006
+      depth = 3
+      api_calls_since_last = 0
+      api_calls_total = 24607
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = true
+      stack_unserved = true
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.079s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 11579
+      api_calls = 24607
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.079s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 11579
+      api_calls = 24607
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.079s]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 11204
+      api_calls = 23981
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.079s]
+      flushes = 8
+      cache_hits = 924
+      ms = 7018
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 6917
+      compute_ms = 51
+      snapshot_ms = 50
+      incomplete = 0
+      by_dirty = 8
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 8
+      restyled = 37362
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 21
+      dom_reads = 294516
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.214s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 23
+      heap_total_mb = 30
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1313
+        <anonymous>:1313
+        e.exports:1313
+        require:1616
+        tryToMount:1629
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.189s]
+      kind = layout
+      label = build
+      ms = 954
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.196s]
+      ms = 961
+      style_ms = 0
+      build_ms = 954
+      compute_ms = 1
+      snapshot_ms = 6
+      nodes = 13755
+      retry_nodes = 0
+      restyled = 5291
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 1599082
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.08s]
+      elapsed_ms = 14007
+      depth = 3
+      api_calls_since_last = 787
+      api_calls_total = 25394
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.08s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 13580
+      api_calls = 25394
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.08s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 13580
+      api_calls = 25394
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.08s]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 13205
+      api_calls = 24768
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 1
+      calls = 282
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 2
+      calls = 280
+      api = core.webapi.modules.collections.DOMTokenList fn (*const core.webapi.modules.collections.DOMTokenList, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.contains)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 3
+      calls = 65
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 4
+      calls = 57
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 5
+      calls = 49
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 6
+      calls = 15
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 7
+      calls = 12
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, core.js.String.OneByte, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.btoa)).@"fn".return_type.?).error_union.error_set![]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      rank = 8
+      calls = 6
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.closest)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.08s]
+      flushes = 9
+      cache_hits = 1313
+      ms = 7979
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 7871
+      compute_ms = 52
+      snapshot_ms = 56
+      incomplete = 0
+      by_dirty = 9
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 9
+      restyled = 42653
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 22
+      dom_reads = 1893598
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+15.078s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 23
+      heap_total_mb = 30
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1313
+        <anonymous>:1313
+        e.exports:1313
+        require:1616
+        tryToMount:1629
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.053s]
+      kind = layout
+      label = build
+      ms = 956
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.06s]
+      ms = 963
+      style_ms = 0
+      build_ms = 956
+      compute_ms = 1
+      snapshot_ms = 6
+      nodes = 13757
+      retry_nodes = 0
+      restyled = 5293
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 983134
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.081s]
+      elapsed_ms = 16008
+      depth = 3
+      api_calls_since_last = 958
+      api_calls_total = 26352
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 15581
+      api_calls = 26352
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 15581
+      api_calls = 26352
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 15206
+      api_calls = 25726
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      rank = 1
+      calls = 395
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      rank = 2
+      calls = 393
+      api = core.webapi.modules.collections.DOMTokenList fn (*const core.webapi.modules.collections.DOMTokenList, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.contains)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      rank = 3
+      calls = 59
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      rank = 4
+      calls = 57
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      rank = 5
+      calls = 21
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.082s]
+      rank = 6
+      calls = 19
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.082s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.082s]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.collections.DOMTokenList fn (*core.webapi.modules.collections.DOMTokenList, []const []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.add)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.082s]
+      flushes = 10
+      cache_hits = 1710
+      ms = 8942
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 8827
+      compute_ms = 53
+      snapshot_ms = 62
+      incomplete = 0
+      by_dirty = 10
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 10
+      restyled = 47946
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 23
+      dom_reads = 2876732
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.264s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 24
+      heap_total_mb = 30
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://edition.cnn.com/>
+        <anonymous>:1313
+        <anonymous>:1313
+        e.exports:1313
+        require:1616
+        tryToMount:1629
+        <anonymous>:1654
+        mountComponentModules:1643
+        <anonymous>:1676
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.704s]
+      kind = layout
+      label = build
+      ms = 955
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.71s]
+      ms = 961
+      style_ms = 0
+      build_ms = 955
+      compute_ms = 1
+      snapshot_ms = 5
+      nodes = 13759
+      retry_nodes = 0
+      restyled = 5294
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 126542
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.083s]
+      elapsed_ms = 18010
+      depth = 4
+      api_calls_since_last = 2683
+      api_calls_total = 29035
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 17583
+      api_calls = 29035
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 17583
+      api_calls = 29035
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 2
+      kind = script
+      label = https://edition.cnn.com/
+      running_ms = 17208
+      api_calls = 28409
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.083s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 315
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 1
+      calls = 1069
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 2
+      calls = 527
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 3
+      calls = 224
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getClassList)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.collections.DOMTokenList
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 4
+      calls = 217
+      api = core.webapi.modules.collections.DOMTokenList fn (*const core.webapi.modules.collections.DOMTokenList, []const u8) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.DOMTokenList.contains)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 5
+      calls = 202
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 6
+      calls = 152
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 7
+      calls = 140
+      api = core.webapi.modules.resize-observer.ResizeObserver fn (*core.webapi.modules.resize-observer.ResizeObserver, *core.webapi.modules.dom.Element, ?core.webapi.modules.resize-observer.ResizeObserver.Options, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.resize-observer.ResizeObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      rank = 8
+      calls = 34
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.083s]
+      flushes = 11
+      cache_hits = 1849
+      ms = 9903
+      max_ms = 1034
+      style_ms = 0
+      build_ms = 9782
+      compute_ms = 54
+      snapshot_ms = 67
+      incomplete = 0
+      by_dirty = 11
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 11
+      restyled = 53240
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 23
+      dom_reads = 3003274
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+18.735s]
+      kind = layout
+      label = build
+      ms = 967
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+18.742s]
+      ms = 974
+      style_ms = 0
+      build_ms = 967
+      compute_ms = 1
+      snapshot_ms = 6
+      nodes = 13759
+      retry_nodes = 0
+      restyled = 5294
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 22085
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.743s]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.querySelector)).@"fn".return_type.?).error_union.error_set!?*core.webapi.modules.dom.Element
+      heap_used_mb = 24
+      heap_total_mb = 30
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://cdn.optimizely.com/public/125375509/s/landingprod.js>
+        <anonymous>:36
+        K:2
+        $:2
+        q:2
+        w:2
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.075s]

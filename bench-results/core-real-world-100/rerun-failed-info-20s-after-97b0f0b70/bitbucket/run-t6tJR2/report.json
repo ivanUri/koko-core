@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/bitbucket",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "bitbucket",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:23:21.567Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:23:28.018Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "bitbucket",
+        "url": "https://bitbucket.org/",
+        "category": "developer-platform"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "bitbucket",
+        "url": "https://bitbucket.org/",
+        "category": "developer-platform",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 6420.575125,
+          "p95": 6420.575125,
+          "max": 6420.575125
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 371441664,
+          "p95": 371441664,
+          "max": 371441664
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 75.82000000000002,
+          "p95": 75.82000000000002,
+          "max": 75.82000000000002
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 5814,
+          "p95": 5814,
+          "max": 5814
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 6420.575125,
+        "p95": 6420.575125,
+        "max": 6420.575125
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 371441664,
+        "p95": 371441664,
+        "max": 371441664
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 75.82000000000002,
+        "p95": 75.82000000000002,
+        "max": 75.82000000000002
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "bitbucket",
+      "url": "https://bitbucket.org/",
+      "category": "developer-platform",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:23:21.569Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 6420.575125,
+        "durationMs": 6430.4842499999995,
+        "htmlBytes": 1168874,
+        "textChars": 5814,
+        "elementCount": 868,
+        "sampledPeakRssBytes": 371441664,
+        "sampledCpuPercent": 75.82000000000002,
+        "resourceSamples": 25
+      },
+      "htmlSource": "final-dom",
+      "title": "Bitbucket Home Page",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 6441,
+      "diagnosticBytes": 85738,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 718,
+        "http_first_html": 719,
+        "http_body_complete": 1181,
+        "lifecycle": 6286,
+        "snapshot": 6286,
+        "sidecar_export": 6286,
+        "sidecar_done": 6352,
+        "stdout_export": 6352,
+        "stdout_done": 6377,
+        "cookie_persist": 6377,
+        "cookie_done": 6377,
+        "browser_teardown": 6377,
+        "browser_teardown_done": 6408
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/bitbucket.log",
+      "htmlFile": "html/bitbucket.html"
+    }
+  ]
+}

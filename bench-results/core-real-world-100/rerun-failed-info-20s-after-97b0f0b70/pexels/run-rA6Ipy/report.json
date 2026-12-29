@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/pexels",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "pexels",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:26:41.850Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:26:47.011Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "pexels",
+        "url": "https://www.pexels.com/",
+        "category": "media-entertainment"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "pexels",
+        "url": "https://www.pexels.com/",
+        "category": "media-entertainment",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 5138.097458,
+          "p95": 5138.097458,
+          "max": 5138.097458
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 311017472,
+          "p95": 311017472,
+          "max": 311017472
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 85.89500000000001,
+          "p95": 85.89500000000001,
+          "max": 85.89500000000001
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 2853,
+          "p95": 2853,
+          "max": 2853
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 5138.097458,
+        "p95": 5138.097458,
+        "max": 5138.097458
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 311017472,
+        "p95": 311017472,
+        "max": 311017472
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 85.89500000000001,
+        "p95": 85.89500000000001,
+        "max": 85.89500000000001
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "pexels",
+      "url": "https://www.pexels.com/",
+      "category": "media-entertainment",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:26:41.852Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 5138.097458,
+        "durationMs": 5146.925959,
+        "htmlBytes": 615161,
+        "textChars": 2853,
+        "elementCount": 2139,
+        "sampledPeakRssBytes": 311017472,
+        "sampledCpuPercent": 85.89500000000001,
+        "resourceSamples": 20
+      },
+      "htmlSource": "final-dom",
+      "title": "Free Stock Photos, Royalty Free Stock Images &amp; Copyright Free Pictures · Pexels",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 5152,
+      "diagnosticBytes": 35567,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 273,
+        "http_first_html": 274,
+        "http_body_complete": 303,
+        "lifecycle": 4893,
+        "snapshot": 4893,
+        "sidecar_export": 4893,
+        "sidecar_done": 5021,
+        "stdout_export": 5021,
+        "stdout_done": 5081,
+        "cookie_persist": 5081,
+        "cookie_done": 5082,
+        "browser_teardown": 5082,
+        "browser_teardown_done": 5126
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/pexels.log",
+      "htmlFile": "html/pexels.html"
+    }
+  ]
+}

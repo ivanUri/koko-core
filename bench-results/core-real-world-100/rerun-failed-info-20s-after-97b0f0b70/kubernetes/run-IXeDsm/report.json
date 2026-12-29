@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/kubernetes",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "kubernetes",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:26:47.160Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:26:55.704Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "kubernetes",
+        "url": "https://kubernetes.io/docs/home/",
+        "category": "documentation"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "kubernetes",
+        "url": "https://kubernetes.io/docs/home/",
+        "category": "documentation",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 8520.362374999999,
+          "p95": 8520.362374999999,
+          "max": 8520.362374999999
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 328368128,
+          "p95": 328368128,
+          "max": 328368128
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 89.12424242424241,
+          "p95": 89.12424242424241,
+          "max": 89.12424242424241
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 27288,
+          "p95": 27288,
+          "max": 27288
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 8520.362374999999,
+        "p95": 8520.362374999999,
+        "max": 8520.362374999999
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 328368128,
+        "p95": 328368128,
+        "max": 328368128
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 89.12424242424241,
+        "p95": 89.12424242424241,
+        "max": 89.12424242424241
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "kubernetes",
+      "url": "https://kubernetes.io/docs/home/",
+      "category": "documentation",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:26:47.162Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 8520.362374999999,
+        "durationMs": 8531.549708,
+        "htmlBytes": 540579,
+        "textChars": 27288,
+        "elementCount": 5077,
+        "sampledPeakRssBytes": 328368128,
+        "sampledCpuPercent": 89.12424242424241,
+        "resourceSamples": 33
+      },
+      "htmlSource": "final-dom",
+      "title": "Kubernetes Documentation | Kubernetes",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 8535,
+      "diagnosticBytes": 33372,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 287,
+        "http_first_html": 287,
+        "http_body_complete": 353,
+        "lifecycle": 8219,
+        "snapshot": 8219,
+        "sidecar_export": 8219,
+        "sidecar_done": 8433,
+        "stdout_export": 8434,
+        "stdout_done": 8492,
+        "cookie_persist": 8492,
+        "cookie_done": 8492,
+        "browser_teardown": 8492,
+        "browser_teardown_done": 8509
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/kubernetes.log",
+      "htmlFile": "html/kubernetes.html"
+    }
+  ]
+}

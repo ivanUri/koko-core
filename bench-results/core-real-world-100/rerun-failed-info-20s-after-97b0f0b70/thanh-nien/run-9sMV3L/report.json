@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/thanh-nien",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "thanh-nien",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:23:40.938Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:23:44.026Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "thanh-nien",
+        "url": "https://thanhnien.vn/",
+        "category": "vietnam"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "thanh-nien",
+        "url": "https://thanhnien.vn/",
+        "category": "vietnam",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 3070.255583,
+          "p95": 3070.255583,
+          "max": 3070.255583
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 230850560,
+          "p95": 230850560,
+          "max": 230850560
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 81.93333333333332,
+          "p95": 81.93333333333332,
+          "max": 81.93333333333332
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 6839,
+          "p95": 6839,
+          "max": 6839
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 3070.255583,
+        "p95": 3070.255583,
+        "max": 3070.255583
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 230850560,
+        "p95": 230850560,
+        "max": 230850560
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 81.93333333333332,
+        "p95": 81.93333333333332,
+        "max": 81.93333333333332
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "thanh-nien",
+      "url": "https://thanhnien.vn/",
+      "category": "vietnam",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:23:40.940Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 3070.255583,
+        "durationMs": 3077.321292,
+        "htmlBytes": 274584,
+        "textChars": 6839,
+        "elementCount": 1081,
+        "sampledPeakRssBytes": 230850560,
+        "sampledCpuPercent": 81.93333333333332,
+        "resourceSamples": 12
+      },
+      "htmlSource": "final-dom",
+      "title": "Tin tức 24h mới nhất, tin nhanh, tin nóng hàng ngày | Báo Thanh Niên",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 3079,
+      "diagnosticBytes": 29038,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 253,
+        "http_first_html": 253,
+        "http_body_complete": 309,
+        "lifecycle": 2975,
+        "snapshot": 2975,
+        "sidecar_export": 2975,
+        "sidecar_done": 3038,
+        "stdout_export": 3038,
+        "stdout_done": 3056,
+        "cookie_persist": 3056,
+        "cookie_done": 3057,
+        "browser_teardown": 3057,
+        "browser_teardown_done": 3061
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/thanh-nien.log",
+      "htmlFile": "html/thanh-nien.html"
+    }
+  ]
+}

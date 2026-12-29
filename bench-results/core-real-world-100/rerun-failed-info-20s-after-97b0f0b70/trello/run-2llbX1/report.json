@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/trello",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "trello",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:23:03.359Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:23:06.611Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 1,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "DOCUMENT_CAPTURED": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [
+      {
+        "id": "trello",
+        "url": "https://trello.com/",
+        "category": "web-app-saas"
+      }
+    ],
+    "compatibilityBacklog": [],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "trello",
+        "url": "https://trello.com/",
+        "category": "web-app-saas",
+        "group": "performanceCandidates",
+        "attempts": 1,
+        "statuses": [
+          "DOCUMENT_CAPTURED"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 3234.068083,
+          "p95": 3234.068083,
+          "max": 3234.068083
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 266469376,
+          "p95": 266469376,
+          "max": 266469376
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 66.89166666666667,
+          "p95": 66.89166666666667,
+          "max": 66.89166666666667
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 10178,
+          "p95": 10178,
+          "max": 10178
+        }
+      }
+    ],
+    "performance": {
+      "sites": 1,
+      "attempts": 1,
+      "latency": {
+        "samples": 1,
+        "p50": 3234.068083,
+        "p95": 3234.068083,
+        "max": 3234.068083
+      },
+      "rss": {
+        "samples": 1,
+        "p50": 266469376,
+        "p95": 266469376,
+        "max": 266469376
+      },
+      "sampledCpu": {
+        "samples": 1,
+        "p50": 66.89166666666667,
+        "p95": 66.89166666666667,
+        "max": 66.89166666666667
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "trello",
+      "url": "https://trello.com/",
+      "category": "web-app-saas",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:23:03.360Z",
+      "status": "DOCUMENT_CAPTURED",
+      "metrics": {
+        "fetchProcessMs": 3234.068083,
+        "durationMs": 3241.421417,
+        "htmlBytes": 413516,
+        "textChars": 10178,
+        "elementCount": 1245,
+        "sampledPeakRssBytes": 266469376,
+        "sampledCpuPercent": 66.89166666666667,
+        "resourceSamples": 12
+      },
+      "htmlSource": "final-dom",
+      "title": "Capture, organize, and tackle your to-dos from anywhere",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 3244,
+      "diagnosticBytes": 20520,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 679,
+        "http_first_html": 679,
+        "http_body_complete": 688,
+        "lifecycle": 3135,
+        "snapshot": 3135,
+        "sidecar_export": 3135,
+        "sidecar_done": 3190,
+        "stdout_export": 3190,
+        "stdout_done": 3206,
+        "cookie_persist": 3206,
+        "cookie_done": 3206,
+        "browser_teardown": 3206,
+        "browser_teardown_done": 3223
+      },
+      "corpusGroup": "PERFORMANCE_CANDIDATE",
+      "logFile": "logs/trello.log",
+      "htmlFile": "html/trello.html"
+    }
+  ]
+}

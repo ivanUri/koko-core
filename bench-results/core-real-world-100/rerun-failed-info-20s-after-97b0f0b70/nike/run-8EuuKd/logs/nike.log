@@ -1,0 +1,2951 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IU6uiO/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+63ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-IU6uiO/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+107ms]
+      url = https://www.nike.com/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+1098ms]
+      status = 200
+      content_type = text/html; charset=UTF-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+1099ms]
+      bytes = 10814
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+1123ms]
+      bytes = 771221
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1124ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 82295
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1135ms]
+      src = https://www.nike.com/vn/
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1135ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 46
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1135ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1135ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 30
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1135ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1185ms]
+      src = https://www.nike.com/static/privacy-core/public/privacy-core.js
+      kind = javascript
+      cacheable = true
+      bytes = 58535
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1192ms]
+      src = https://www.nike.com/static/privacy-core/public/privacy-core.js
+      ms = 6
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1252ms]
+      src = https://www.nike.com/static/analytics-client/public/analytics-client.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 101414
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1268ms]
+      src = https://www.nike.com/static/analytics-client/public/analytics-client.min.js
+      ms = 15
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1268ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 551
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1268ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1319ms]
+      src = https://www.nike.com/static/uxf/web-shell-client/v1/bundle.umd.js
+      kind = javascript
+      cacheable = true
+      bytes = 31364
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1325ms]
+      src = https://www.nike.com/static/uxf/web-shell-client/v1/bundle.umd.js
+      ms = 5
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1325ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1086
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1325ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1325ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 33
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1325ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1325ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 358
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1325ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1353ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/gridiron/gridiron.js
+      kind = javascript
+      cacheable = true
+      bytes = 21350
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1355ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/gridiron/gridiron.js
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1387ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/optimization-client/optimization-client.js
+      kind = javascript
+      cacheable = true
+      bytes = 403039
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1407ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/optimization-client/optimization-client.js
+      ms = 20
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1442ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/bellotti/playmaker/playmaker.js
+      kind = javascript
+      cacheable = true
+      bytes = 146854
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1447ms]
+      src = https://www.nike.com/static/experience/experimentation-eng/bellotti/playmaker/playmaker.js
+      ms = 4
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1447ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1292
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1447ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1448ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 420
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1448ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1448ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 832
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1448ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1448ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 4232
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1449ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1508ms]
+      src = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js
+      kind = javascript
+      cacheable = true
+      bytes = 152998
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1559ms]
+      src = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/p.js
+      ms = 50
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1559ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2426
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1566ms]
+      src = https://www.nike.com/vn/
+      ms = 6
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+1692ms]
+      url = https://www.nike.com/static/uxf/guest-session-html/index.html
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 33
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1692ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 10694
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1693ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1693ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 8961
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1694ms]
+      src = https://www.nike.com/vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1694ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1141
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1694ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1778ms]
+      src = https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 10751
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1779ms]
+      src = https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1829ms]
+      src = https://www.nike.com/assets/vendor/react-dom/18.3.1/react-dom.production.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 131835
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1838ms]
+      src = https://www.nike.com/assets/vendor/react-dom/18.3.1/react-dom.production.min.js
+      ms = 9
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1894ms]
+      src = https://www.nike.com/assets/vendor/@emotion/core/10.3.1/core.umd.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 17951
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1895ms]
+      src = https://www.nike.com/assets/vendor/@emotion/core/10.3.1/core.umd.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1927ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled/10.3.0/styled.umd.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 11414
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1928ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled/10.3.0/styled.umd.min.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1958ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled-base/10.3.0/styled-base.umd.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 10353
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1958ms]
+      src = https://www.nike.com/assets/vendor/@emotion/styled-base/10.3.0/styled-base.umd.min.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2001ms]
+      src = https://static-assets.nike.com/video-player/2.2.0/nike-one-video-player.min.js
+      kind = javascript
+      cacheable = true
+      bytes = 717517
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2050ms]
+      src = https://static-assets.nike.com/video-player/2.2.0/nike-one-video-player.min.js
+      ms = 49
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2057ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+2059ms]
+      source = fetch
+      url = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/mfc
+      status = 200
+      len = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2074ms]
+      elapsed_ms = 2002
+      depth = 2
+      api_calls_since_last = 1509
+      api_calls_total = 1509
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 951
+      api_calls = 1509
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 1
+      kind = task
+      label = Frame.deferDocumentParse
+      running_ms = 951
+      api_calls = 1509
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 1
+      calls = 240
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 2
+      calls = 205
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 3
+      calls = 199
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 4
+      calls = 185
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 5
+      calls = 101
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 6
+      calls = 73
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 7
+      calls = 35
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, *core.webapi.modules.event.Event, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.dispatchEvent)).@"fn".return_type.?).error_union.error_set!bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 8
+      calls = 30
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2089ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+      bytes = 318125
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2100ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 15
+      heap_total_mb = 20
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js>
+        <anonymous>:827
+        <anonymous>:827
+        <anonymous>:827
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2101ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/header.clientBundle.55d12c6ea7804d5c3705.js
+      ms = 11
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2101ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1189
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2101ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2105ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 133363
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2107ms]
+      src = https://www.nike.com/vn/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2146ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/commons.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+      bytes = 354988
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2180ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/commons.clientBundle.55d12c6ea7804d5c3705.js
+      ms = 33
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2209ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/footer.clientBundle.55d12c6ea7804d5c3705.js
+      kind = javascript
+      cacheable = true
+      bytes = 152382
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2222ms]
+      src = https://www.nike.com/static/uxf/dotcom-nav-v3/packages/header-footer-renderer/public/footer.clientBundle.55d12c6ea7804d5c3705.js
+      ms = 12
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2222ms]
+      src = https://www.nike.com/vn/
+      kind = javascript
+      cacheable = false
+      bytes = 1141
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+2222ms]
+      src = https://www.nike.com/vn/
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2230ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1107
+      api_calls = 4133
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2247ms]
+      url = https://www.nike.com/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/mfc
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2525ms]
+      kind = layout
+      label = build
+      ms = 224
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2536ms]
+      ms = 235
+      style_ms = 0
+      build_ms = 224
+      compute_ms = 9
+      snapshot_ms = 2
+      nodes = 3191
+      retry_nodes = 0
+      restyled = 2763
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 4490
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2537ms]
+      kind = event_listener
+      label = MessagePort message
+      ms = 290
+      api_calls = 6228
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2549ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 302
+      api_calls = 6237
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+2549ms]
+      src = https://www.nike.com/vn/
+      kind = module
+      cacheable = false
+      bytes = 1507
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2802ms]
+      kind = layout
+      label = build
+      ms = 216
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2804ms]
+      ms = 218
+      style_ms = 0
+      build_ms = 216
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3193
+      retry_nodes = 0
+      restyled = 2386
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2582
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3027ms]
+      kind = layout
+      label = build
+      ms = 214
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3028ms]
+      ms = 215
+      style_ms = 0
+      build_ms = 214
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3193
+      retry_nodes = 0
+      restyled = 2375
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2416
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3029ms]
+      kind = module
+      label = https://www.nike.com/vn/
+      ms = 480
+      api_calls = 5781
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3029ms]
+      src = https://www.nike.com/vn/
+      ms = 479
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3029ms]
+      kind = task
+      label = ScriptManager.elementCallback
+      ms = 480
+      api_calls = 5781
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3261ms]
+      kind = layout
+      label = build
+      ms = 212
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3263ms]
+      ms = 214
+      style_ms = 0
+      build_ms = 212
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3194
+      retry_nodes = 0
+      restyled = 2376
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2597
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3263ms]
+      kind = microtasks
+      label = event_handler
+      ms = 226
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3263ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 233
+      api_calls = 122
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3263ms]
+      src = https://www.nike.com/_next/static/chunks/542.d766bc050132c5c6.js
+      kind = javascript
+      cacheable = true
+      bytes = 25518
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3264ms]
+      src = https://www.nike.com/_next/static/chunks/542.d766bc050132c5c6.js
+      ms = 1
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3266ms]
+      0 = 
+  arg(1): [Nike AI] Initializing controller... (string)
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+3266ms]
+      0 = 
+  arg(1): [Nike AI] Controller initialized and exposed at window.webShellClient.__WS_INTERNAL__.nikeAI (string)
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3487ms]
+      kind = layout
+      label = build
+      ms = 213
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3489ms]
+      ms = 215
+      style_ms = 0
+      build_ms = 213
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3194
+      retry_nodes = 0
+      restyled = 2376
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2418
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3489ms]
+      kind = microtasks
+      label = event_handler
+      ms = 215
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3489ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 225
+      api_calls = 140
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3489ms]
+      src = https://www.nike.com/_next/static/chunks/webpack-85c87cfc43f1ad9b.js
+      kind = javascript
+      cacheable = true
+      bytes = 5344
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3490ms]
+      src = https://www.nike.com/_next/static/chunks/webpack-85c87cfc43f1ad9b.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3490ms]
+      src = https://www.nike.com/_next/static/chunks/framework-6f33a84c5592a490.js
+      kind = javascript
+      cacheable = true
+      bytes = 834
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3490ms]
+      src = https://www.nike.com/_next/static/chunks/framework-6f33a84c5592a490.js
+      ms = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3707ms]
+      kind = layout
+      label = build
+      ms = 215
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3709ms]
+      ms = 217
+      style_ms = 0
+      build_ms = 215
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3194
+      retry_nodes = 0
+      restyled = 2376
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2594
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3709ms]
+      kind = microtasks
+      label = event_handler
+      ms = 217
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3709ms]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 218
+      api_calls = 96
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3709ms]
+      src = https://www.nike.com/_next/static/chunks/main-c6a5aa7ea7abe2d7.js
+      kind = javascript
+      cacheable = true
+      bytes = 125731
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3720ms]
+      src = https://www.nike.com/_next/static/chunks/main-c6a5aa7ea7abe2d7.js
+      ms = 10
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3720ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2597
+      api_calls = 16740
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3722ms]
+      src = https://www.nike.com/static/uxf/guest-session-html/index.html
+      kind = javascript
+      cacheable = false
+      bytes = 2122
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3722ms]
+      src = https://www.nike.com/static/uxf/guest-session-html/index.html
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3857ms]
+      src = https://www.nike.com/_next/static/chunks/pages/_app-16a16a16e4ce3d00.js
+      kind = javascript
+      cacheable = true
+      bytes = 283306
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3871ms]
+      src = https://www.nike.com/_next/static/chunks/pages/_app-16a16a16e4ce3d00.js
+      ms = 14
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3872ms]
+      src = https://www.nike.com/_next/static/chunks/710-70268ed587ff5229.js
+      kind = javascript
+      cacheable = true
+      bytes = 202381
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3874ms]
+      src = https://www.nike.com/_next/static/chunks/710-70268ed587ff5229.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+3876ms]
+      src = https://www.nike.com/_next/static/chunks/pages/%5B%5B...page%5D%5D-25c1018136d8eab3.js
+      kind = javascript
+      cacheable = true
+      bytes = 231597
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+3896ms]
+      src = https://www.nike.com/_next/static/chunks/pages/%5B%5B...page%5D%5D-25c1018136d8eab3.js
+      ms = 19
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4076ms]
+      elapsed_ms = 4004
+      depth = 3
+      api_calls_since_last = 20648
+      api_calls_total = 22157
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 180
+      api_calls = 4255
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4076ms]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 129
+      api_calls = 7
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4076ms]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 128
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 1
+      calls = 4588
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 2
+      calls = 2037
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 3
+      calls = 2031
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 4
+      calls = 2012
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) ?*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 5
+      calls = 1474
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 6
+      calls = 1144
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 7
+      calls = 1044
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      rank = 8
+      calls = 821
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4076ms]
+      flushes = 6
+      cache_hits = 9
+      ms = 1314
+      max_ms = 235
+      style_ms = 0
+      build_ms = 1294
+      compute_ms = 10
+      snapshot_ms = 10
+      incomplete = 0
+      by_dirty = 6
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 6
+      restyled = 14652
+      evicted = 0
+      clear_stylesheet = 4
+      clear_document = 0
+      clear_has = 3
+      dom_reads = 17097
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4164ms]
+      kind = layout
+      label = build
+      ms = 216
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4165ms]
+      ms = 217
+      style_ms = 0
+      build_ms = 216
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2670
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4166ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setInterval)).@"fn".return_type.?).error_union.error_set!u32
+      heap_used_mb = 33
+      heap_total_mb = 43
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/_next/static/chunks/pages/_app-16a16a16e4ce3d00.js>
+        update:1
+        s:1
+        <anonymous>:1
+        <anonymous>:1
+        nY:1
+        d:1
+        <anonymous>:1
+        <anonymous>:1
+        <anonymous>:5
+        <anonymous>:1
+        <anonymous>:1
+        i:1
+        _:1
+        <anonymous>:1
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4166ms]
+      kind = task
+      label = window.setTimeout
+      ms = 219
+      api_calls = 15
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4406ms]
+      kind = layout
+      label = build
+      ms = 214
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4407ms]
+      ms = 215
+      style_ms = 0
+      build_ms = 214
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2422
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 4216
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4629ms]
+      kind = layout
+      label = build
+      ms = 219
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4630ms]
+      ms = 221
+      style_ms = 0
+      build_ms = 219
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2727
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4843ms]
+      kind = layout
+      label = build
+      ms = 212
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4845ms]
+      ms = 214
+      style_ms = 0
+      build_ms = 212
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2727
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5059ms]
+      kind = layout
+      label = build
+      ms = 213
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5061ms]
+      ms = 215
+      style_ms = 0
+      build_ms = 213
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2727
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5277ms]
+      kind = layout
+      label = build
+      ms = 215
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5278ms]
+      ms = 216
+      style_ms = 0
+      build_ms = 215
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2727
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5505ms]
+      kind = layout
+      label = build
+      ms = 225
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5506ms]
+      ms = 226
+      style_ms = 0
+      build_ms = 225
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2683
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5730ms]
+      kind = layout
+      label = build
+      ms = 223
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5732ms]
+      ms = 225
+      style_ms = 0
+      build_ms = 223
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2596
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5963ms]
+      kind = layout
+      label = build
+      ms = 230
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5964ms]
+      ms = 231
+      style_ms = 0
+      build_ms = 230
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3199
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 2595
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6078ms]
+      elapsed_ms = 6006
+      depth = 4
+      api_calls_since_last = 1384
+      api_calls_total = 23541
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2182
+      api_calls = 5639
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 1912
+      api_calls = 1376
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 1912
+      api_calls = 1376
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6078ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 106
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 1
+      calls = 194
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 2
+      calls = 185
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 3
+      calls = 175
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 4
+      calls = 146
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 5
+      calls = 94
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 6
+      calls = 56
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 7
+      calls = 50
+      api = core.webapi.modules.css.MediaQueryList fn (*core.webapi.modules.css.MediaQueryList, ?core.webapi.modules.event.EventTarget.EventListenerCallback, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.MediaQueryList.addListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      rank = 8
+      calls = 44
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]), *core.browser.Frame) anyerror!core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.NodeList.Iterator,"1"[0..1]).Result
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6078ms]
+      flushes = 15
+      cache_hits = 34
+      ms = 3294
+      max_ms = 235
+      style_ms = 0
+      build_ms = 3261
+      compute_ms = 13
+      snapshot_ms = 20
+      incomplete = 0
+      by_dirty = 15
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 15
+      restyled = 36122
+      evicted = 0
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 11
+      dom_reads = 42765
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6202ms]
+      kind = layout
+      label = build
+      ms = 230
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6204ms]
+      ms = 232
+      style_ms = 0
+      build_ms = 230
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3200
+      retry_nodes = 0
+      restyled = 2395
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 2
+      dom_reads = 2650
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6204ms]
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+      heap_used_mb = 29
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/_next/static/chunks/710-70268ed587ff5229.js>
+        s:1
+        Qh:111
+        c.useState:30
+        <anonymous>:1
+        u:1
+        p:1
+        <anonymous>:1
+        mf:105
+        mi:123
+        Qk:254
+        Ri:195
+        Ok:195
+        Nd:194
+        Li:189
+        db:79
+        Xb:200
+        <anonymous>:197
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6473ms]
+      kind = layout
+      label = build
+      ms = 232
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6474ms]
+      ms = 233
+      style_ms = 0
+      build_ms = 232
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3202
+      retry_nodes = 0
+      restyled = 2383
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3218
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6697ms]
+      kind = layout
+      label = build
+      ms = 213
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6698ms]
+      ms = 214
+      style_ms = 0
+      build_ms = 213
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3202
+      retry_nodes = 0
+      restyled = 2383
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3016
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6934ms]
+      kind = layout
+      label = build
+      ms = 215
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6936ms]
+      ms = 217
+      style_ms = 0
+      build_ms = 215
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3202
+      retry_nodes = 0
+      restyled = 2383
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2975
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7218ms]
+      kind = layout
+      label = build
+      ms = 268
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7222ms]
+      ms = 272
+      style_ms = 0
+      build_ms = 268
+      compute_ms = 2
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3670
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8080ms]
+      elapsed_ms = 8008
+      depth = 3
+      api_calls_since_last = 5804
+      api_calls_total = 29345
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 4184
+      api_calls = 11443
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 3914
+      api_calls = 7180
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8080ms]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 3914
+      api_calls = 7180
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 1
+      calls = 1938
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 2
+      calls = 541
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 3
+      calls = 449
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 4
+      calls = 448
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 5
+      calls = 448
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 6
+      calls = 420
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 7
+      calls = 206
+      api = core.webapi.modules.element.html.Style fn (*core.webapi.modules.element.html.Style, *core.browser.Frame) anyerror!?*core.webapi.modules.css.CSSStyleSheet
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      rank = 8
+      calls = 133
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8080ms]
+      flushes = 20
+      cache_hits = 75
+      ms = 4462
+      max_ms = 272
+      style_ms = 0
+      build_ms = 4419
+      compute_ms = 16
+      snapshot_ms = 27
+      incomplete = 0
+      by_dirty = 20
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 20
+      restyled = 48484
+      evicted = 0
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 15
+      dom_reads = 58294
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8091ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+      heap_used_mb = 33
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/_next/static/chunks/710-70268ed587ff5229.js>
+        y:1
+        r.observeNode:1
+        r.handleNode:1
+        Lf:165
+        Ji:181
+        Hi:179
+        Hk:178
+        Rk:197
+        xb:196
+        Li:189
+        db:79
+        Xb:200
+        <anonymous>:197
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8672ms]
+      kind = layout
+      label = build
+      ms = 257
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8674ms]
+      ms = 259
+      style_ms = 0
+      build_ms = 257
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 671634
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8933ms]
+      kind = layout
+      label = build
+      ms = 258
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8934ms]
+      ms = 259
+      style_ms = 0
+      build_ms = 258
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9193ms]
+      kind = layout
+      label = build
+      ms = 257
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9195ms]
+      ms = 259
+      style_ms = 0
+      build_ms = 257
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9452ms]
+      kind = layout
+      label = build
+      ms = 256
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9454ms]
+      ms = 258
+      style_ms = 0
+      build_ms = 256
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9713ms]
+      kind = layout
+      label = build
+      ms = 258
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9715ms]
+      ms = 260
+      style_ms = 0
+      build_ms = 258
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9986ms]
+      kind = layout
+      label = build
+      ms = 269
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9987ms]
+      ms = 270
+      style_ms = 0
+      build_ms = 269
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.082s]
+      elapsed_ms = 10010
+      depth = 4
+      api_calls_since_last = 265
+      api_calls_total = 29610
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 6186
+      api_calls = 11708
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 5916
+      api_calls = 7445
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 5916
+      api_calls = 7445
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.082s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 93
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 1
+      calls = 52
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 2
+      calls = 50
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 3
+      calls = 49
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 4
+      calls = 28
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 5
+      calls = 21
+      api = core.webapi.modules.css.MediaQueryList fn (*core.webapi.modules.css.MediaQueryList, ?core.webapi.modules.event.EventTarget.EventListenerCallback, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.MediaQueryList.addListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 6
+      calls = 15
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 7
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      rank = 8
+      calls = 7
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.082s]
+      flushes = 26
+      cache_hits = 118
+      ms = 6027
+      max_ms = 272
+      style_ms = 0
+      build_ms = 5974
+      compute_ms = 16
+      snapshot_ms = 37
+      incomplete = 0
+      by_dirty = 26
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 26
+      restyled = 65392
+      evicted = 0
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 21
+      dom_reads = 746693
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.248s]
+      kind = layout
+      label = build
+      ms = 259
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.25s]
+      ms = 261
+      style_ms = 0
+      build_ms = 259
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.25s]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 33
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js>
+        v:20
+        Z:183
+        ok:116
+        <anonymous>:1
+        Id:165
+        Xb:200
+        Rk:198
+        xb:196
+        Li:189
+        db:79
+        Xb:200
+        <anonymous>:197
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.664s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.665s]
+      ms = 262
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 87844
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.927s]
+      kind = layout
+      label = build
+      ms = 260
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.928s]
+      ms = 261
+      style_ms = 0
+      build_ms = 260
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.191s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.193s]
+      ms = 263
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.457s]
+      kind = layout
+      label = build
+      ms = 262
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.458s]
+      ms = 263
+      style_ms = 0
+      build_ms = 262
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.723s]
+      kind = layout
+      label = build
+      ms = 263
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.724s]
+      ms = 264
+      style_ms = 0
+      build_ms = 263
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.988s]
+      kind = layout
+      label = build
+      ms = 262
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.99s]
+      ms = 264
+      style_ms = 0
+      build_ms = 262
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.084s]
+      elapsed_ms = 12012
+      depth = 3
+      api_calls_since_last = 324
+      api_calls_total = 29934
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 8188
+      api_calls = 12032
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 7918
+      api_calls = 7769
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.084s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 7918
+      api_calls = 7769
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 1
+      calls = 70
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 2
+      calls = 42
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 3
+      calls = 37
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 4
+      calls = 37
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 5
+      calls = 31
+      api = core.webapi.modules.css.MediaQueryList fn (*core.webapi.modules.css.MediaQueryList, ?core.webapi.modules.event.EventTarget.EventListenerCallback, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.MediaQueryList.addListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 6
+      calls = 15
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 7
+      calls = 14
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      rank = 8
+      calls = 13
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.084s]
+      flushes = 33
+      cache_hits = 166
+      ms = 7865
+      max_ms = 272
+      style_ms = 0
+      build_ms = 7802
+      compute_ms = 18
+      snapshot_ms = 45
+      incomplete = 0
+      by_dirty = 33
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 33
+      restyled = 85118
+      evicted = 0
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 28
+      dom_reads = 854655
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.098s]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      heap_used_mb = 33
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/_next/static/chunks/710-70268ed587ff5229.js>
+        <anonymous>:1
+        n:1
+        <anonymous>:1
+        Id:165
+        Xb:200
+        Rk:198
+        xb:196
+        Li:189
+        db:79
+        Xb:200
+        <anonymous>:197
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.384s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.386s]
+      ms = 263
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 76557
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.649s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.651s]
+      ms = 263
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.916s]
+      kind = layout
+      label = build
+      ms = 263
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.918s]
+      ms = 265
+      style_ms = 0
+      build_ms = 263
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.187s]
+      kind = layout
+      label = build
+      ms = 268
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.189s]
+      ms = 270
+      style_ms = 0
+      build_ms = 268
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.452s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.453s]
+      ms = 262
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.716s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.718s]
+      ms = 263
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.98s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.982s]
+      ms = 263
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.085s]
+      elapsed_ms = 14013
+      depth = 4
+      api_calls_since_last = 292
+      api_calls_total = 30226
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 10189
+      api_calls = 12324
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 9919
+      api_calls = 8061
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 9919
+      api_calls = 8061
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.085s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 102
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 1
+      calls = 66
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 2
+      calls = 56
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 3
+      calls = 49
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 4
+      calls = 33
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 5
+      calls = 25
+      api = core.webapi.modules.css.MediaQueryList fn (*core.webapi.modules.css.MediaQueryList, ?core.webapi.modules.event.EventTarget.EventListenerCallback, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.MediaQueryList.addListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 6
+      calls = 16
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 7
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      rank = 8
+      calls = 8
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.085s]
+      flushes = 40
+      cache_hits = 209
+      ms = 9714
+      max_ms = 272
+      style_ms = 0
+      build_ms = 9638
+      compute_ms = 22
+      snapshot_ms = 54
+      incomplete = 0
+      by_dirty = 40
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 40
+      restyled = 104844
+      evicted = 0
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 35
+      dom_reads = 951330
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.247s]
+      kind = layout
+      label = build
+      ms = 264
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.248s]
+      ms = 265
+      style_ms = 0
+      build_ms = 264
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+14.249s]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 34
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js>
+        v:20
+        Z:183
+        ok:116
+        <anonymous>:1
+        Id:165
+        Xb:200
+        Rk:198
+        xb:196
+        Li:189
+        db:79
+        Xb:200
+        <anonymous>:197
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+14.811s]
+      kind = layout
+      label = build
+      ms = 262
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+14.813s]
+      ms = 264
+      style_ms = 0
+      build_ms = 262
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 169131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.084s]
+      kind = layout
+      label = build
+      ms = 270
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.086s]
+      ms = 272
+      style_ms = 0
+      build_ms = 270
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.348s]
+      kind = layout
+      label = build
+      ms = 260
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.35s]
+      ms = 262
+      style_ms = 0
+      build_ms = 260
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.618s]
+      kind = layout
+      label = build
+      ms = 266
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.62s]
+      ms = 268
+      style_ms = 0
+      build_ms = 266
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+15.89s]
+      kind = layout
+      label = build
+      ms = 268
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+15.891s]
+      ms = 269
+      style_ms = 0
+      build_ms = 268
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.087s]
+      elapsed_ms = 16015
+      depth = 4
+      api_calls_since_last = 270
+      api_calls_total = 30496
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.087s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 12191
+      api_calls = 12594
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.087s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 11921
+      api_calls = 8331
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.087s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 11921
+      api_calls = 8331
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.087s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 194
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 1
+      calls = 59
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 2
+      calls = 42
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 3
+      calls = 37
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 4
+      calls = 30
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 5
+      calls = 24
+      api = core.webapi.modules.css.MediaQueryList fn (*core.webapi.modules.css.MediaQueryList, ?core.webapi.modules.event.EventTarget.EventListenerCallback, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.MediaQueryList.addListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 6
+      calls = 12
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 7
+      calls = 9
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      rank = 8
+      calls = 9
+      api = core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null) fn (*core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null), *const core.js.Execution) core.webapi.modules.collections.iterator.Entry(core.webapi.modules.collections.HTMLCollection.Iterator__struct_904,null).Result
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.087s]
+      flushes = 46
+      cache_hits = 251
+      ms = 11314
+      max_ms = 272
+      style_ms = 0
+      build_ms = 11228
+      compute_ms = 24
+      snapshot_ms = 62
+      incomplete = 0
+      by_dirty = 46
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 46
+      restyled = 121752
+      evicted = 0
+      clear_stylesheet = 8
+      clear_document = 0
+      clear_has = 41
+      dom_reads = 1137226
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.151s]
+      kind = layout
+      label = build
+      ms = 258
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.152s]
+      ms = 259
+      style_ms = 0
+      build_ms = 258
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.152s]
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+      heap_used_mb = 34
+      heap_total_mb = 44
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/assets/vendor/react/18.3.1/react.production.min.js>
+        v:20
+        Z:183
+        ok:116
+        <anonymous>:1
+        Id:165
+        Xb:200
+        Rk:198
+        xb:196
+        Li:189
+        db:79
+        Xb:200
+        <anonymous>:197
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.412s]
+      kind = layout
+      label = build
+      ms = 258
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.414s]
+      ms = 260
+      style_ms = 0
+      build_ms = 258
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.674s]
+      kind = layout
+      label = build
+      ms = 258
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.675s]
+      ms = 259
+      style_ms = 0
+      build_ms = 258
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.939s]
+      kind = layout
+      label = build
+      ms = 262
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.941s]
+      ms = 264
+      style_ms = 0
+      build_ms = 262
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.204s]
+      kind = layout
+      label = build
+      ms = 262
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.206s]
+      ms = 264
+      style_ms = 0
+      build_ms = 262
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 3707
+      retry_nodes = 0
+      restyled = 2818
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 1
+      dom_reads = 3353
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.845s]
+      kind = layout
+      label = build
+      ms = 261
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.847s]
+      ms = 263
+      style_ms = 0
+      build_ms = 261
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 3710
+      retry_nodes = 0
+      restyled = 2819
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 198918
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+18.089s]
+      elapsed_ms = 18017
+      depth = 3
+      api_calls_since_last = 1866
+      api_calls_total = 32362
+      in_api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.intersection-observer.IntersectionObserver.observe)).@"fn".return_type.?).error_union.error_set!void
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.089s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 14193
+      api_calls = 14460
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.089s]
+      level = 1
+      kind = task
+      label = MessagePort.postMessage
+      running_ms = 13923
+      api_calls = 10197
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+18.089s]
+      level = 2
+      kind = event_listener
+      label = MessagePort message
+      running_ms = 13923
+      api_calls = 10197
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 1
+      calls = 618
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 2
+      calls = 310
+      api = core.webapi.modules.performance-timeline.Performance fn (*const core.webapi.modules.performance-timeline.Performance) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 3
+      calls = 268
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.performance-timeline.Performance
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 4
+      calls = 193
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 5
+      calls = 134
+      api = core.webapi.modules.event.EventTarget fn (*core.webapi.modules.event.EventTarget, []const u8, ?core.webapi.modules.event.EventTarget.EventListenerCallback, ?core.webapi.modules.event.EventTarget.AddEventListenerOptions, *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.event.EventTarget.addEventListener)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 6
+      calls = 106
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 7
+      calls = 46
+      api = core.webapi.modules.css.CSSStyleProperties fn (*core.webapi.modules.css.CSSStyleProperties, []const u8, []const u8, ?[]const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.css.CSSStyleProperties.setProperty)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      rank = 8
+      calls = 28
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+18.089s]
+      flushes = 52
+      cache_hits = 310
+      ms = 12883
+      max_ms = 272
+      style_ms = 0
+      build_ms = 12787
+      compute_ms = 26
+      snapshot_ms = 70
+      incomplete = 0
+      by_dirty = 52
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 52
+      restyled = 138661
+      evicted = 0
+      clear_stylesheet = 9
+      clear_document = 0
+      clear_has = 46
+      dom_reads = 1352909
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+18.098s]
+      api = core.webapi.modules.intersection-observer.IntersectionObserver fn (*core.webapi.modules.intersection-observer.IntersectionObserver, *core.webapi.modules.dom.Element, *core.browser.Frame) void
+      heap_used_mb = 38
+      heap_total_mb = 48
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+        <https://www.nike.com/_next/static/chunks/710-70268ed587ff5229.js>
+        <anonymous>:1
+        r.unobserve:1
+        r.componentDidUpdate:1
+        Ji:180
+        Hi:179
+        Hk:178
+        Rk:197
+        xb:196
+        Ni:187
+        S:17
+        U:21
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.03s]
+      kind = event_listener
+      label = MessagePort message
+      ms = 14864
+      api_calls = 10391
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+19.03s]
+      kind = task
+      label = MessagePort.postMessage
+      ms = 14864
+      api_calls = 10391
+
+[0;32mINFO[0m  app : Deadline reached  . . . . . . . . . . . . . . . . [0m[+19.076s]

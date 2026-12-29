@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "mode": "direct-core",
+  "binarySha256": "f04a83bc7cf1d073bcf74716a005eae6627a37ffaa64e78b544a07e2d222daaf",
+  "options": {
+    "kokoBin": "/Users/huydev/Desktop/koko-base/koko-core/zig-out/bin/koko",
+    "siteFile": "/Users/huydev/Desktop/koko-base/koko-core/bench/real-sites-100.json",
+    "timeoutMs": 20000,
+    "settleMs": 0,
+    "waitUntil": "domcontentloaded",
+    "output": "/Users/huydev/Desktop/koko-base/koko-core/bench-results/core-real-world-100/rerun-failed-info-20s-after-97b0f0b70/ebay",
+    "saveHtml": true,
+    "allowFailures": true,
+    "site": "ebay",
+    "logLevel": "info",
+    "sampleOnTimeout": false,
+    "lane": "discovery",
+    "repeat": 1,
+    "limit": null,
+    "waitMs": 18500,
+    "sampleMs": 250,
+    "hardDeadline": true
+  },
+  "requested": 1,
+  "requestedAttempts": 1,
+  "startedAt": "2026-12-29T09:22:23.561Z",
+  "limitations": [
+    "Native fetch and serialized HTML, no CDP or Chromium. Discovery may retain raw response or progress DOM as PARTIAL_HTML; never a compatibility pass.",
+    "DOCUMENT_CAPTURED is not a compatibility pass: HTTP status, final URL, JS execution completeness, challenge pages and hydration are not verified.",
+    "HTML-derived text and element counts are approximations; JS error hints depend on warning logs.",
+    "Hard process deadline includes observation and cancellation reserve; process reaping, log writing and profile cleanup may add wall time.",
+    "Performance candidates are provisional; validate content and site behavior before treating them as stable.",
+    "Latency includes cold process startup and teardown. Sampled CPU percent is not CPU time; RSS sampling can miss peaks."
+  ],
+  "completedAt": "2026-12-29T09:22:24.126Z",
+  "summary": {
+    "total": 1,
+    "documentCaptured": 0,
+    "htmlAvailable": 1,
+    "noHtml": 0,
+    "byStatus": {
+      "ERROR_DOCUMENT": 1
+    }
+  },
+  "corpus": {
+    "performanceCandidates": [],
+    "compatibilityBacklog": [
+      {
+        "id": "ebay",
+        "url": "https://www.ebay.com/",
+        "category": "ecommerce"
+      }
+    ],
+    "stability": [],
+    "needsVerification": [],
+    "siteMetrics": [
+      {
+        "id": "ebay",
+        "url": "https://www.ebay.com/",
+        "category": "ecommerce",
+        "group": "compatibilityBacklog",
+        "attempts": 1,
+        "statuses": [
+          "ERROR_DOCUMENT"
+        ],
+        "latency": {
+          "samples": 1,
+          "p50": 551.7545839999999,
+          "p95": 551.7545839999999,
+          "max": 551.7545839999999
+        },
+        "rss": {
+          "samples": 1,
+          "p50": 85360640,
+          "p95": 85360640,
+          "max": 85360640
+        },
+        "sampledCpu": {
+          "samples": 1,
+          "p50": 20.65,
+          "p95": 20.65,
+          "max": 20.65
+        },
+        "textChars": {
+          "samples": 1,
+          "p50": 168,
+          "p95": 168,
+          "max": 168
+        }
+      }
+    ],
+    "performance": {
+      "sites": 0,
+      "attempts": 0,
+      "latency": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "rss": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "sampledCpu": {
+        "samples": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "ebay",
+      "url": "https://www.ebay.com/",
+      "category": "ecommerce",
+      "iteration": 1,
+      "startedAt": "2026-12-29T09:22:23.563Z",
+      "status": "ERROR_DOCUMENT",
+      "metrics": {
+        "fetchProcessMs": 551.7545839999999,
+        "durationMs": 556.4665,
+        "htmlBytes": 1930,
+        "textChars": 168,
+        "elementCount": 23,
+        "sampledPeakRssBytes": 85360640,
+        "sampledCpuPercent": 20.65,
+        "resourceSamples": 2
+      },
+      "htmlSource": "final-dom",
+      "title": "Error Page | eBay",
+      "stateSource": "serialized-html-approximation",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "htmlAvailable": true,
+      "wallMs": 558,
+      "diagnosticBytes": 6534,
+      "waitOutcome": "completed",
+      "blockingConfirmed": false,
+      "jsErrorHint": false,
+      "networkErrorHint": false,
+      "nativeCrashHint": false,
+      "lastFetchPhase": "browser_teardown_done",
+      "phaseTimings": {
+        "http_headers": 367,
+        "http_first_html": 367,
+        "http_body_complete": 368,
+        "lifecycle": 539,
+        "snapshot": 539,
+        "sidecar_export": 539,
+        "sidecar_done": 539,
+        "stdout_export": 539,
+        "stdout_done": 540,
+        "cookie_persist": 540,
+        "cookie_done": 541,
+        "browser_teardown": 541,
+        "browser_teardown_done": 543
+      },
+      "corpusGroup": "COMPATIBILITY_BACKLOG",
+      "logFile": "logs/ebay.log",
+      "htmlFile": "html/ebay.html"
+    }
+  ]
+}

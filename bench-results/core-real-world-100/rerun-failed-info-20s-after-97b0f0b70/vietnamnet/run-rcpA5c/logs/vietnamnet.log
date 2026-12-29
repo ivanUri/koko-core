@@ -1,0 +1,5577 @@
+[0;32mINFO[0m  app : profile_paths.created . . . . . . . . . . . . . . [0m[+0ms]
+      profile_dir = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-gWx7LP/Default
+      fingerprint = chrome-macos-native
+
+[0;32mINFO[0m  storage : storage initialized . . . . . . . . . . . . . [0m[+63ms]
+      engine = sqlite
+      version = 4
+      path = /var/folders/60/qbk4lgfj1gz04mcdybvtv1s40000gn/T/koko-core-benchmark-gWx7LP/Default/Storage.sqlite
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+112ms]
+      url = https://vietnamnet.vn/
+      method = GET
+      reason = address_bar
+      body = false
+      req_id = 1
+      nav_id = 0
+      type = root
+
+[0;32mINFO[0m  app : fetch root response headers . . . . . . . . . . . [0m[+201ms]
+      status = 200
+      content_type = text/html; charset=utf-8
+
+[0;32mINFO[0m  app : fetch root first HTML chunk . . . . . . . . . . . [0m[+202ms]
+      bytes = 14374
+
+[0;32mINFO[0m  app : fetch root HTML body complete . . . . . . . . . . [0m[+203ms]
+      bytes = 250897
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+277ms]
+      src = https://res-files.vnncdn.net/files/vnnrootconfig-2.js
+      kind = javascript
+      cacheable = true
+      bytes = 600
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+278ms]
+      src = https://res-files.vnncdn.net/files/vnnrootconfig-2.js
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+278ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 200
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+279ms]
+      src = https://vietnamnet.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+279ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 527
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+279ms]
+      src = https://vietnamnet.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+279ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 340
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+279ms]
+      src = https://vietnamnet.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+280ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 2135
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+280ms]
+      src = https://vietnamnet.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+280ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 40
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+280ms]
+      src = https://vietnamnet.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+286ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 111374
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+287ms]
+      src = https://vietnamnet.vn/
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+443ms]
+      src = https://res-files.vnncdn.net/vps_jscss/000001/000003/2026/10/16/js-a3217874e29f4b8aad55fa1d7313f80c-desktop-1089-752.js?s=srJNlGojIVxJ0JnS90CorQ
+      kind = javascript
+      cacheable = true
+      bytes = 798984
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+499ms]
+      src = https://res-files.vnncdn.net/vps_jscss/000001/000003/2026/10/16/js-a3217874e29f4b8aad55fa1d7313f80c-desktop-1089-752.js?s=srJNlGojIVxJ0JnS90CorQ
+      ms = 55
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+499ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 203
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+616ms]
+      ms = 105
+      style_ms = 0
+      build_ms = 92
+      compute_ms = 11
+      snapshot_ms = 2
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 950
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1267
+      completed = true
+      dirty = true
+      retry = false
+      viewport = true
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+703ms]
+      ms = 85
+      style_ms = 0
+      build_ms = 84
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2807
+      retry_nodes = 0
+      restyled = 954
+      evicted = 952
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1238
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+806ms]
+      ms = 88
+      style_ms = 0
+      build_ms = 87
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 950
+      evicted = 952
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1255
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+893ms]
+      ms = 86
+      style_ms = 0
+      build_ms = 84
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 2808
+      retry_nodes = 0
+      restyled = 953
+      evicted = 950
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1225
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+979ms]
+      ms = 85
+      style_ms = 0
+      build_ms = 84
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 950
+      evicted = 953
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1405
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1016ms]
+      ms = 34
+      style_ms = 0
+      build_ms = 33
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 246
+      evicted = 246
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1402
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1051ms]
+      ms = 34
+      style_ms = 0
+      build_ms = 33
+      compute_ms = 1
+      snapshot_ms = 0
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 246
+      evicted = 246
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 645
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1087ms]
+      ms = 34
+      style_ms = 0
+      build_ms = 33
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 246
+      evicted = 246
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1068
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1128ms]
+      ms = 35
+      style_ms = 0
+      build_ms = 34
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 2805
+      retry_nodes = 0
+      restyled = 246
+      evicted = 246
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 578
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1129ms]
+      0 = 
+  arg(1): refresh service worker is running ! (string)
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1129ms]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1356ms]
+      kind = layout
+      label = build
+      ms = 162
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1362ms]
+      ms = 168
+      style_ms = 0
+      build_ms = 162
+      compute_ms = 4
+      snapshot_ms = 2
+      nodes = 4046
+      retry_nodes = 0
+      restyled = 1728
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 5316
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1366ms]
+      kind = script
+      label = https://vietnamnet.vn/
+      ms = 867
+      api_calls = 2244
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1366ms]
+      src = https://vietnamnet.vn/
+      ms = 866
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1419ms]
+      src = https://res-files.vnncdn.net/vps_jscss/000001/000003/2024/11/8/vnnvotemodule-999.js
+      kind = javascript
+      cacheable = true
+      bytes = 3376
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1420ms]
+      src = https://res-files.vnncdn.net/vps_jscss/000001/000003/2024/11/8/vnnvotemodule-999.js
+      ms = 1
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1420ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 403
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1420ms]
+      src = https://vietnamnet.vn/
+      ms = 0
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+1701ms]
+      source = fetch error
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+1701ms]
+      0 = 
+  arg(1): onRenderSustainablePovertyReduction:  (string)
+  arg(2): TypeError: fetch error
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1703ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1713ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/VietlottResult/GetResult
+      status = 200
+      len = 588
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1713ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1714ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1716ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1716ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1716ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1716ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones
+      status = 200
+      len = 147
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1716ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=&e=1&r=1&rpr=1
+      status = 200
+      len = 147
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1716ms]
+      source = xhr
+      url = https://vietnamnet.vn/newsapi/Article/GetTopView?pageSize=12
+      status = 200
+      len = 7017
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1746ms]
+      ms = 22
+      style_ms = 0
+      build_ms = 20
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4178
+      retry_nodes = 0
+      restyled = 42
+      evicted = 3
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 890
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1747ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/Component/Gets?ids=COMPONENT002853%2CCOMPONENT002844%2CCOMPONENT002845%2CCOMPONENT002846&deviceType=1
+      status = 200
+      len = 5611
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1747ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/Calendar/GetDateInfoDetail
+      status = 200
+      len = 985
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1747ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/ExchangeRate/OilPriceTableCompareRef
+      status = 200
+      len = 1333
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1748ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1750ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1751ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+1752ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1752ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=-00000F-0-18-1-2589524,2585616,2589556,2589431,2589554,2589092,2589562,2589439,2589626,2589546,2589544-260||00000T-00001E-0-11-4--350,260,420,550,500|000002-00002P-0-15-3--350,260,420,550,500|000003-000014-0-15-5--350,260,420,550,500|000001-00000P-0-15-2--350,260,420,550,500|00002F-00087L-0-12-1--350,260,420,550,500|00000E-00001Q-0-15-6--350,260,420,550,500|000006-000016-0-15-12--350,260,420,550,500|000005-000015-0-15-10--350,260,420,550,500|000004-00000W-0-15-9--350,260,420,550,500|000007-00003G-0-15-11--350,260,420,550,500|00000W-00000Z-0-15-13--350,260,420,550,500|00MK8V-0008UB-0-15-21--350,260,420,550,500|000009-00000O-0-15-8--350,260,420,550,500|00000B-00001R-0-15-15--350,260,420,550,500|00000U-00001T-0-15-16--350,260,420,550,500|00000R-00001W-0-15-17--350,260,420,550,500|000078-0008QN-0-11-19--350,260,420,550,500|00003A-00088T-0-11-1--350,260,420,550,500|000036-00004E-0-11-18--350,260,420,550,500|&e=1&r=1
+      status = 200
+      len = 1713459
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1753ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=00002S-00000Q-0-1-0--350,260,420,550,500|000872-0008UT-0-2-0--350,260,420,550,500|00086N-000045-0-2-0--350,260,420,550,500|00MV5E-00LIPY-0-2-1--350,260,420,550,500|00088M-0008DQ-0-2-22--350,260,420,550,500|
+      status = 200
+      len = 73398
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1753ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/ArticleSearch/Gets
+      status = 200
+      len = 5841
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1753ms]
+      source = xhr
+      url = https://vietnamnet.vn/newsapi/Article/GetTopComment?pageSize=12
+      status = 200
+      len = 2632
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1790ms]
+      ms = 30
+      style_ms = 0
+      build_ms = 28
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4340
+      retry_nodes = 0
+      restyled = 93
+      evicted = 39
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1049
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1790ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/Lottery/GetLotteryResults
+      status = 200
+      len = 816
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+1790ms]
+      source = xhr
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=-0008W9-0-6-0-|-0008HI-0-4-1-&e=1&r=1
+      status = 200
+      len = 12093
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1817ms]
+      ms = 24
+      style_ms = 0
+      build_ms = 22
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4379
+      retry_nodes = 0
+      restyled = 16
+      evicted = 1
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 498
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1817ms]
+      src = https://comment.vietnamnet.vn/js/vnnidmodule.js?v=04012025
+      kind = javascript
+      cacheable = true
+      bytes = 226000
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1840ms]
+      src = https://comment.vietnamnet.vn/js/vnnidmodule.js?v=04012025
+      ms = 22
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1840ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 3058
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1843ms]
+      src = https://vietnamnet.vn/
+      ms = 2
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+1843ms]
+      src = https://vietnamnet.vn/
+      kind = javascript
+      cacheable = false
+      bytes = 5965
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+1872ms]
+      ms = 25
+      style_ms = 0
+      build_ms = 23
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4388
+      retry_nodes = 0
+      restyled = 95
+      evicted = 92
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 500
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+1872ms]
+      src = https://vietnamnet.vn/
+      ms = 29
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+1878ms]
+      kind = task
+      label = Frame.deferDocumentParse
+      ms = 1675
+      api_calls = 3486
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2061ms]
+      kind = layout
+      label = build
+      ms = 146
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2063ms]
+      ms = 148
+      style_ms = 0
+      build_ms = 146
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 1845
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3639
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2063ms]
+      kind = microtasks
+      label = event_handler
+      ms = 148
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2063ms]
+      kind = task
+      label = Image.complete
+      ms = 148
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+2074ms]
+      elapsed_ms = 2001
+      depth = 4
+      api_calls_since_last = 3486
+      api_calls_total = 3486
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1871
+      api_calls = 3486
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 11
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 11
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+2074ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 11
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 1
+      calls = 935
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 2
+      calls = 331
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 3
+      calls = 222
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 4
+      calls = 149
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 5
+      calls = 136
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 6
+      calls = 136
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 7
+      calls = 131
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      rank = 8
+      calls = 112
+      api = core.webapi.modules.css.CSSStyleDeclaration fn (*const core.webapi.modules.css.CSSStyleDeclaration, []const u8, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+2074ms]
+      flushes = 16
+      cache_hits = 38
+      ms = 1016
+      max_ms = 168
+      style_ms = 0
+      build_ms = 977
+      compute_ms = 20
+      snapshot_ms = 19
+      incomplete = 0
+      by_dirty = 16
+      by_retry = 0
+      by_viewport = 1
+      by_engine = 16
+      restyled = 9562
+      evicted = 4928
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 22264
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2158ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 18
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2310ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 18
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2534ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 19
+      compute_ms = 0
+      snapshot_ms = 1
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2555ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 18
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2575ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 18
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2633ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 18
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2654ms]
+      ms = 21
+      style_ms = 0
+      build_ms = 19
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2674ms]
+      ms = 20
+      style_ms = 0
+      build_ms = 18
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2674ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+2674ms]
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+      heap_used_mb = 7
+      heap_total_mb = 11
+      malloced_mb = 0
+      external_mb = 0
+      stack = 
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2696ms]
+      ms = 21
+      style_ms = 0
+      build_ms = 19
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4395
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 400
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2696ms]
+      url = https://vietnamnet.vn/newsapi/VietlottResult/GetResult
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2696ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2696ms]
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2696ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2696ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2721ms]
+      ms = 21
+      style_ms = 0
+      build_ms = 19
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4407
+      retry_nodes = 0
+      restyled = 6
+      evicted = 2
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 460
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2721ms]
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=&e=1&r=1&rpr=1
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2721ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2721ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2721ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2721ms]
+      url = https://vietnamnet.vn/newsapi/Component/Gets?ids=COMPONENT002853%2CCOMPONENT002844%2CCOMPONENT002845%2CCOMPONENT002846&deviceType=1
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2721ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2721ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2721ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2768ms]
+      ms = 44
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4459
+      retry_nodes = 0
+      restyled = 265
+      evicted = 214
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 812
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2769ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2566
+      api_calls = 3521
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2769ms]
+      url = https://vietnamnet.vn/newsapi/Calendar/GetDateInfoDetail
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2769ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2769ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2769ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+2797ms]
+      ms = 26
+      style_ms = 0
+      build_ms = 23
+      compute_ms = 2
+      snapshot_ms = 1
+      nodes = 4517
+      retry_nodes = 0
+      restyled = 21
+      evicted = 1
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 565
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+2798ms]
+      url = https://vietnamnet.vn/newsapi/ExchangeRate/OilPriceTableCompareRef
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+2798ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+2798ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+2822ms]
+      url = about:blank
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 87
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+2998ms]
+      kind = layout
+      label = build
+      ms = 175
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3000ms]
+      ms = 177
+      style_ms = 0
+      build_ms = 175
+      compute_ms = 1
+      snapshot_ms = 1
+      nodes = 4518
+      retry_nodes = 0
+      restyled = 1819
+      evicted = 1818
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2344
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3038ms]
+      ms = 23
+      style_ms = 0
+      build_ms = 21
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4518
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1674
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3231ms]
+      kind = layout
+      label = build
+      ms = 170
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3233ms]
+      ms = 172
+      style_ms = 0
+      build_ms = 170
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 4517
+      retry_nodes = 0
+      restyled = 1818
+      evicted = 1818
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2345
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3233ms]
+      kind = task
+      label = window.requestIdleCallback
+      ms = 435
+      api_calls = 961
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3233ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3233ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3233ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3233ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3235ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3235ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 437
+      api_calls = 992
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3324ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+3325ms]
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=-00000F-0-18-1-2589524,2585616,2589556,2589431,2589554,2589092,2589562,2589439,2589626,2589546,2589544-260||00000T-00001E-0-11-4--350,260,420,550,500|000002-00002P-0-15-3--350,260,420,550,500|000003-000014-0-15-5--350,260,420,550,500|000001-00000P-0-15-2--350,260,420,550,500|00002F-00087L-0-12-1--350,260,420,550,500|00000E-00001Q-0-15-6--350,260,420,550,500|000006-000016-0-15-12--350,260,420,550,500|000005-000015-0-15-10--350,260,420,550,500|000004-00000W-0-15-9--350,260,420,550,500|000007-00003G-0-15-11--350,260,420,550,500|00000W-00000Z-0-15-13--350,260,420,550,500|00MK8V-0008UB-0-15-21--350,260,420,550,500|000009-00000O-0-15-8--350,260,420,550,500|00000B-00001R-0-15-15--350,260,420,550,500|00000U-00001T-0-15-16--350,260,420,550,500|00000R-00001W-0-15-17--350,260,420,550,500|000078-0008QN-0-11-19--350,260,420,550,500|00003A-00088T-0-11-1--350,260,420,550,500|000036-00004E-0-11-18--350,260,420,550,500|&e=1&r=1
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3325ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+3325ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3330ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+3331ms]
+      url = https://vietnamnet.vn/newsapi/ArticlesByZone/GetsByMultipleZones?q=00002S-00000Q-0-1-0--350,260,420,550,500|000872-0008UT-0-2-0--350,260,420,550,500|00086N-000045-0-2-0--350,260,420,550,500|00MV5E-00LIPY-0-2-1--350,260,420,550,500|00088M-0008DQ-0-2-22--350,260,420,550,500|
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3331ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+3331ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3331ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3546ms]
+      kind = layout
+      label = build
+      ms = 150
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3562ms]
+      ms = 166
+      style_ms = 0
+      build_ms = 150
+      compute_ms = 11
+      snapshot_ms = 5
+      nodes = 6935
+      retry_nodes = 0
+      restyled = 1152
+      evicted = 641
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 7167
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3562ms]
+      kind = microtasks
+      label = promise_resolve
+      ms = 231
+      api_calls = 421
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3562ms]
+      kind = task
+      label = Fetch.deferredDone
+      ms = 231
+      api_calls = 421
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+3562ms]
+      url = https://vietnamnet.vn/newsapi/ArticleSearch/Gets
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3562ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+3562ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3562ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3613ms]
+      ms = 49
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 6963
+      retry_nodes = 0
+      restyled = 16
+      evicted = 11
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1172
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+3613ms]
+      url = https://vietnamnet.vn/newsapi/Lottery/GetLotteryResults
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3613ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+3613ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3613ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3667ms]
+      ms = 51
+      style_ms = 0
+      build_ms = 47
+      compute_ms = 2
+      snapshot_ms = 2
+      nodes = 7007
+      retry_nodes = 0
+      restyled = 40
+      evicted = 28
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1271
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+3667ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 342
+      api_calls = 448
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3726ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7007
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 2547
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3774ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7007
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1103
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+3778ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+3790ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi-en/ArticlesByZone/Gets
+      status = 200
+      len = 442749
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+3790ms]
+      source = xhr
+      url = https://apis.vietnam.vn/api/ads
+      status = 200
+      len = 412
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3843ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 13
+      evicted = 1
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1152
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3889ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3935ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+3981ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4028ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+4075ms]
+      elapsed_ms = 4002
+      depth = 4
+      api_calls_since_last = 1597
+      api_calls_total = 5083
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 407
+      api_calls = 52
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 47
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 47
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+4075ms]
+      level = 3
+      kind = layout
+      label = snapshot
+      running_ms = 2
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 1
+      calls = 164
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 2
+      calls = 161
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.appendChild)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Node
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 3
+      calls = 161
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 4
+      calls = 159
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.setTextContent)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 5
+      calls = 151
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 6
+      calls = 147
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 7
+      calls = 128
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      rank = 8
+      calls = 116
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getDataset)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.element.DOMStringMap
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+4075ms]
+      flushes = 66
+      cache_hits = 2768
+      ms = 2713
+      max_ms = 177
+      style_ms = 0
+      build_ms = 2560
+      compute_ms = 53
+      snapshot_ms = 100
+      incomplete = 0
+      by_dirty = 66
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 66
+      restyled = 14875
+      evicted = 9462
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 63024
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4076ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4123ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4172ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4220ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4220ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 552
+      api_calls = 52
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+4220ms]
+      api = core.webapi.modules.collections.HTMLCollection fn (*core.webapi.modules.collections.HTMLCollection, *const core.browser.Frame) u32
+      heap_used_mb = 9
+      heap_total_mb = 18
+      malloced_mb = 0
+      external_mb = 1
+      stack = 
+        <https://res-files.vnncdn.net/vps_jscss/000001/000003/2026/10/16/js-a3217874e29f4b8aad55fa1d7313f80c-desktop-1089-752.js?s=srJNlGojIVxJ0JnS90CorQ>
+        O:6
+        a:6
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4448ms]
+      kind = task
+      label = window.setTimeout
+      ms = 228
+      api_calls = 189
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4703ms]
+      kind = layout
+      label = build
+      ms = 245
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4706ms]
+      ms = 248
+      style_ms = 0
+      build_ms = 245
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 2739
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 9831
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4706ms]
+      kind = microtasks
+      label = event_handler
+      ms = 257
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+4706ms]
+      kind = task
+      label = Image.complete
+      ms = 258
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4753ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4800ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4846ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4890ms]
+      ms = 44
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4936ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+4981ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5027ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5074ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5119ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5166ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5212ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5259ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5307ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5354ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5400ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5628ms]
+      kind = task
+      label = window.setTimeout
+      ms = 227
+      api_calls = 189
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5880ms]
+      kind = layout
+      label = build
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5883ms]
+      ms = 246
+      style_ms = 0
+      build_ms = 243
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 2739
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 9831
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5883ms]
+      kind = microtasks
+      label = event_handler
+      ms = 255
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+5883ms]
+      kind = task
+      label = Image.complete
+      ms = 255
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5928ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+5973ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6018ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6065ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+6076ms]
+      elapsed_ms = 6003
+      depth = 4
+      api_calls_since_last = 383
+      api_calls_total = 5466
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 1628
+      api_calls = 194
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 11
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 11
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+6076ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 11
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 1
+      calls = 92
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 2
+      calls = 92
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 3
+      calls = 92
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 4
+      calls = 92
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 5
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, *core.browser.Frame) u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 6
+      calls = 2
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 7
+      calls = 2
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.js.Function.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.requestAnimationFrame)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      rank = 8
+      calls = 2
+      api = core.webapi.modules.dom.Document fn (*const core.webapi.modules.dom.Document) bool
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+6076ms]
+      flushes = 91
+      cache_hits = 2985
+      ms = 4270
+      max_ms = 248
+      style_ms = 0
+      build_ms = 4042
+      compute_ms = 67
+      snapshot_ms = 161
+      incomplete = 0
+      by_dirty = 91
+      by_retry = 0
+      by_viewport = 2
+      by_engine = 91
+      restyled = 20353
+      evicted = 9462
+      clear_stylesheet = 6
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 108239
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6110ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6155ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6201ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+6201ms]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+      heap_used_mb = 9
+      heap_total_mb = 18
+      malloced_mb = 0
+      external_mb = 1
+      stack = 
+        <https://res-files.vnncdn.net/vps_jscss/000001/000003/2026/10/16/js-a3217874e29f4b8aad55fa1d7313f80c-desktop-1089-752.js?s=srJNlGojIVxJ0JnS90CorQ>
+        <anonymous>:6
+        Y:6
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6246ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6292ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6338ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6384ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6430ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6478ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6524ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+6573ms]
+      ms = 49
+      style_ms = 0
+      build_ms = 46
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+6817ms]
+      kind = task
+      label = window.setTimeout
+      ms = 244
+      api_calls = 191
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7110ms]
+      kind = layout
+      label = build
+      ms = 282
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7113ms]
+      ms = 285
+      style_ms = 0
+      build_ms = 282
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 2739
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 9831
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7113ms]
+      kind = microtasks
+      label = event_handler
+      ms = 296
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7113ms]
+      kind = task
+      label = Image.complete
+      ms = 296
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7165ms]
+      ms = 52
+      style_ms = 0
+      build_ms = 49
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7217ms]
+      ms = 51
+      style_ms = 0
+      build_ms = 48
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7265ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7315ms]
+      ms = 49
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7362ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7409ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7456ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1111
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7703ms]
+      kind = task
+      label = window.setTimeout
+      ms = 247
+      api_calls = 189
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7703ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 3255
+      api_calls = 578
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+7703ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  frame : navigate . . . . . . . . . . . . . . . . . . .  [0m[+7734ms]
+      url = about:srcdoc
+      method = GET
+      reason = initialFrameNavigation
+      body = false
+      req_id = 118
+      nav_id = 0
+      type = frame
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+7987ms]
+      kind = layout
+      label = build
+      ms = 243
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+7990ms]
+      ms = 246
+      style_ms = 0
+      build_ms = 243
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7042
+      retry_nodes = 0
+      restyled = 2740
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 9845
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8040ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7042
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1123
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+8077ms]
+      elapsed_ms = 8004
+      depth = 4
+      api_calls_since_last = 472
+      api_calls_total = 5938
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 374
+      api_calls = 88
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 1
+      kind = task
+      label = Fetch.chunk
+      running_ms = 374
+      api_calls = 88
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 2
+      kind = microtasks
+      label = promise_resolve
+      running_ms = 374
+      api_calls = 88
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+8077ms]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 31
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 1
+      calls = 99
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 2
+      calls = 92
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 3
+      calls = 92
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 4
+      calls = 92
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 5
+      calls = 16
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document, []const u8, ?core.webapi.modules.dom.Document.CreateElementOptions, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Document.createElement)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 6
+      calls = 15
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.element.Html.getStyle)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.CSSStyleProperties
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 7
+      calls = 8
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Node.setTextContent)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      rank = 8
+      calls = 7
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+8077ms]
+      flushes = 113
+      cache_hits = 4205
+      ms = 5697
+      max_ms = 285
+      style_ms = 0
+      build_ms = 5402
+      compute_ms = 81
+      snapshot_ms = 214
+      incomplete = 0
+      by_dirty = 113
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 113
+      restyled = 25851
+      evicted = 9462
+      clear_stylesheet = 10
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 149110
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8287ms]
+      kind = layout
+      label = build
+      ms = 241
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8290ms]
+      ms = 244
+      style_ms = 0
+      build_ms = 241
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7041
+      retry_nodes = 0
+      restyled = 2328
+      evicted = 2329
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3255
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8290ms]
+      kind = microtasks
+      label = promise_resolve
+      ms = 587
+      api_calls = 88
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8290ms]
+      kind = task
+      label = Fetch.chunk
+      ms = 587
+      api_calls = 88
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+8290ms]
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+      heap_used_mb = 10
+      heap_total_mb = 18
+      malloced_mb = 0
+      external_mb = 1
+      stack = 
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8290ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+8291ms]
+      url = https://vietnamnet.vn/newsapi-en/ArticlesByZone/Gets
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8291ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+8291ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8292ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8358ms]
+      ms = 51
+      style_ms = 0
+      build_ms = 47
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 36
+      evicted = 28
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1262
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8358ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 655
+      api_calls = 117
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8406ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8408ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  js : OfflineAudioContext.constructor . . . . . . . . .  [0m[+8410ms]
+      channels = 1
+      length = 5000
+      sample_rate = 44100
+
+[0;32mINFO[0m  js : OfflineAudioContext.constructor.done . . . . . . . [0m[+8410ms]
+      length = 5000
+      sample_rate = 44100
+
+[0;32mINFO[0m  js : AudioNode.connect . . . . . . . . . . . . . . . .  [0m[+8411ms]
+      source = oscillator
+      destination = compressor
+
+[0;32mINFO[0m  js : AudioNode.connect.done . . . . . . . . . . . . . . [0m[+8411ms]
+      source = oscillator
+      destination = compressor
+      total_outputs = 1
+
+[0;32mINFO[0m  js : AudioNode.connect . . . . . . . . . . . . . . . .  [0m[+8411ms]
+      source = compressor
+      destination = destination
+
+[0;32mINFO[0m  js : AudioNode.connect.done . . . . . . . . . . . . . . [0m[+8411ms]
+      source = compressor
+      destination = destination
+      total_outputs = 1
+
+[0;32mINFO[0m  js : OscillatorNode.start . . . . . . . . . . . . . . . [0m[+8411ms]
+      when = 0
+      type = triangle
+      frequency = 10000
+
+[0;32mINFO[0m  js : OfflineAudioContext.startRendering.begin . . . . . [0m[+8411ms]
+      length = 5000
+      sample_rate = 44100
+
+[0;32mINFO[0m  js : AudioContext.renderOffline.begin . . . . . . . . . [0m[+8411ms]
+      length = 5000
+      sample_rate = 44100
+
+[0;32mINFO[0m  js : AudioContext.renderOffline.has_input . . . . . . . [0m[+8411ms]
+      source = compressor
+      outputs = 1
+
+[0;32mINFO[0m  js : AudioNode.renderChain . . . . . . . . . . . . . .  [0m[+8411ms]
+      source = compressor
+      has_input = true
+      outputs = 1
+
+[0;32mINFO[0m  js : DynamicsCompressorNode.render.begin . . . . . . .  [0m[+8411ms]
+      threshold = -50
+      ratio = 12
+      attack = 0
+      has_input = true
+
+[0;32mINFO[0m  js : OscillatorNode.render . . . . . . . . . . . . . .  [0m[+8411ms]
+      started = true
+      base_freq = 10000
+      frequency = 10000
+      detune = 0
+      omega = 62831.853071795864
+      type = triangle
+      sample_rate = 44100
+
+[0;32mINFO[0m  js : OscillatorNode.render.done . . . . . . . . . . . . [0m[+8411ms]
+      first_sample = 0
+      sample_100 = -0.70294785
+      sample_1000 = -0.97052157
+
+[0;32mINFO[0m  js : DynamicsCompressorNode.render.done . . . . . . . . [0m[+8412ms]
+      first_sample = 0
+      reduction = -45.76601944108628
+
+[0;32mINFO[0m  js : AudioContext.renderOffline.copying . . . . . . . . [0m[+8412ms]
+      render_left_sample_0 = 0
+      render_left_sample_1 = 0.005067594
+      render_left_sample_100 = -0.0036162976
+
+[0;32mINFO[0m  js : AudioContext.renderOffline.buffer_created . . . .  [0m[+8412ms]
+      channels = 1
+      length = 5000
+      sample_rate = 44100
+
+[0;32mINFO[0m  js : AudioContext.renderOffline.done . . . . . . . . .  [0m[+8412ms]
+      channel_0_first = 0
+      channel_0_sample_100 = -0.0036162976
+      channel_1_first = 0
+
+[0;32mINFO[0m  js : OfflineAudioContext.schedule.begin . . . . . . . . [0m[+8412ms]
+      length = 5000
+      pending_len = 0
+
+[0;32mINFO[0m  js : OfflineAudioContext.schedule.queued . . . . . . .  [0m[+8412ms]
+      pending_len = 1
+
+[0;32mINFO[0m  js : OfflineAudioContext.schedule.microtask . . . . . . [0m[+8412ms]
+
+[0;32mINFO[0m  js : OfflineAudioContext.startRendering.returning . . . [0m[+8412ms]
+      length = 5000
+
+[0;32mINFO[0m  js : OfflineAudioContext.flush.begin . . . . . . . . .  [0m[+8412ms]
+
+[0;32mINFO[0m  js : OfflineAudioContext.flush.count . . . . . . . . .  [0m[+8412ms]
+      len = 1
+
+[0;32mINFO[0m  js : OfflineAudioContext.flush.local . . . . . . . . .  [0m[+8412ms]
+      had_local = false
+
+[0;32mINFO[0m  js : OfflineAudioContext.flush.dispatch . . . . . . . . [0m[+8412ms]
+      length = 5000
+
+[0;32mINFO[0m  js : OfflineAudioContext.complete_event.dispatch . . .  [0m[+8412ms]
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8412ms]
+      source = OfflineAudioContext.startRendering
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  js : OfflineAudioContext.flush.resolved . . . . . . . . [0m[+8412ms]
+      length = 5000
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8413ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8413ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8413ms]
+      source = fetch headers
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+8424ms]
+      source = fetch
+      url = https://comment.vietnamnet.vn/api/Comment/CommentCount1?websiteId=000003&ids=2589524%2C2585616%2C2589556%2C2589431%2C2589554%2C2589092%2C2589562%2C2589439%2C2589626%2C2589546%2C2589544
+      status = 200
+      len = 175
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+8424ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/EventDetail/Get
+      status = 200
+      len = 20504
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+8424ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/EventDetail/Get
+      status = 200
+      len = 97357
+
+[0;32mINFO[0m  http : request complete . . . . . . . . . . . . . . . . [0m[+8425ms]
+      source = fetch
+      url = https://vietnamnet.vn/newsapi/EventDetail/Get
+      status = 200
+      len = 90592
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8474ms]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1189
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8522ms]
+      ms = 47
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8573ms]
+      ms = 51
+      style_ms = 0
+      build_ms = 48
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+8624ms]
+      ms = 51
+      style_ms = 0
+      build_ms = 47
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+8888ms]
+      kind = task
+      label = window.setTimeout
+      ms = 264
+      api_calls = 201
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8888ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8889ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8890ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8890ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8890ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+8890ms]
+      source = stream enqueue
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9140ms]
+      kind = layout
+      label = build
+      ms = 241
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9143ms]
+      ms = 244
+      style_ms = 0
+      build_ms = 241
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 2765
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 10243
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9143ms]
+      kind = microtasks
+      label = event_handler
+      ms = 253
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9143ms]
+      kind = task
+      label = Image.complete
+      ms = 253
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9189ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9233ms]
+      ms = 44
+      style_ms = 0
+      build_ms = 41
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9278ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9324ms]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9369ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9413ms]
+      ms = 44
+      style_ms = 0
+      build_ms = 41
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9458ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9502ms]
+      ms = 44
+      style_ms = 0
+      build_ms = 41
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7111
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9502ms]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1144
+      api_calls = 275
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+9502ms]
+      url = https://comment.vietnamnet.vn/api/Comment/CommentCount1?websiteId=000003&ids=2589524%2C2585616%2C2589556%2C2589431%2C2589554%2C2589092%2C2589562%2C2589439%2C2589626%2C2589546%2C2589544
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9502ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+9502ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9502ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  js : console.log . . . . . . . . . . . . . . . . . . .  [0m[+9503ms]
+      0 = 
+  arg(1): Refresh cache data in vnnCommentCounts ! (string)
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+9503ms]
+      url = https://vietnamnet.vn/newsapi/EventDetail/Get
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9503ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+9503ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9503ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9555ms]
+      ms = 49
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7156
+      retry_nodes = 0
+      restyled = 21
+      evicted = 17
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1220
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+9555ms]
+      url = https://vietnamnet.vn/newsapi/EventDetail/Get
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9555ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+9555ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9555ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9606ms]
+      ms = 49
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7196
+      retry_nodes = 0
+      restyled = 19
+      evicted = 17
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1213
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9651ms]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7196
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1131
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  http : fetch deferred completion task . . . . . . . . . [0m[+9651ms]
+      url = https://vietnamnet.vn/newsapi/EventDetail/Get
+      attempt = 0
+      realm = active
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9651ms]
+      source = stream close
+      checkpoint_active = false
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.reject . . . . . . . . . . . . . . .  [0m[+9651ms]
+      source = reader released
+      checkpoint_active = true
+      checkpoint_pending = false
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+9651ms]
+      source = json complete
+      checkpoint_active = true
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+9704ms]
+      ms = 49
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 36
+      evicted = 4
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1276
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+9985ms]
+      kind = task
+      label = window.setTimeout
+      ms = 281
+      api_calls = 229
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+10.078s]
+      elapsed_ms = 10005
+      depth = 4
+      api_calls_since_last = 550
+      api_calls_total = 6488
+      in_api = none
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 575
+      api_calls = 242
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 1
+      kind = task
+      label = Image.complete
+      running_ms = 93
+      api_calls = 2
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 2
+      kind = microtasks
+      label = event_handler
+      running_ms = 93
+      api_calls = 0
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+10.078s]
+      level = 3
+      kind = layout
+      label = build
+      running_ms = 83
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 1
+      calls = 107
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 2
+      calls = 105
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 3
+      calls = 105
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 4
+      calls = 105
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 5
+      calls = 47
+      api = *core.webapi.modules.net.Response.StreamConsumer fn (*core.webapi.modules.net.Response.StreamConsumer, ?core.webapi.modules.net.Response.StreamConsumer.ReadData) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 6
+      calls = 6
+      api = core.webapi.modules.audio.audio.AudioParam fn (*core.webapi.modules.audio.audio.AudioParam, f64) void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 7
+      calls = 5
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      rank = 8
+      calls = 4
+      api = core.webapi.modules.html.Navigator fn (*const core.webapi.modules.html.Navigator, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+10.078s]
+      flushes = 133
+      cache_hits = 4443
+      ms = 7032
+      max_ms = 285
+      style_ms = 0
+      build_ms = 6670
+      compute_ms = 94
+      snapshot_ms = 268
+      incomplete = 0
+      by_dirty = 133
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 133
+      restyled = 31056
+      evicted = 11857
+      clear_stylesheet = 12
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 183471
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.242s]
+      kind = layout
+      label = build
+      ms = 247
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.245s]
+      ms = 250
+      style_ms = 0
+      build_ms = 247
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 2849
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 11412
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.245s]
+      kind = microtasks
+      label = event_handler
+      ms = 260
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.245s]
+      kind = task
+      label = Image.complete
+      ms = 260
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.291s]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.339s]
+      ms = 48
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+10.339s]
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window, core.webapi.modules.scheduling-apis.Timers.LegacyHandler, ?u32, []core.js.Value.G(.temp), *core.js.Execution) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.setTimeout)).@"fn".return_type.?).error_union.error_set!u32
+      heap_used_mb = 11
+      heap_total_mb = 16
+      malloced_mb = 0
+      external_mb = 2
+      stack = 
+        <https://res-files.vnncdn.net/vps_jscss/000001/000003/2026/10/16/js-a3217874e29f4b8aad55fa1d7313f80c-desktop-1089-752.js?s=srJNlGojIVxJ0JnS90CorQ>
+        <anonymous>:6
+        Y:6
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.387s]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1147
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.432s]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.478s]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.524s]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1241
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.571s]
+      ms = 47
+      style_ms = 0
+      build_ms = 44
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.617s]
+      ms = 46
+      style_ms = 0
+      build_ms = 43
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+10.662s]
+      ms = 45
+      style_ms = 0
+      build_ms = 42
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 0
+      evicted = 0
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1145
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+10.944s]
+      kind = task
+      label = window.setTimeout
+      ms = 282
+      api_calls = 229
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.201s]
+      kind = layout
+      label = build
+      ms = 247
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.204s]
+      ms = 250
+      style_ms = 0
+      build_ms = 247
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7297
+      retry_nodes = 0
+      restyled = 2849
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 11412
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.204s]
+      kind = microtasks
+      label = event_handler
+      ms = 260
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.204s]
+      kind = task
+      label = Image.complete
+      ms = 260
+      api_calls = 2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.485s]
+      kind = task
+      label = window.setTimeout
+      ms = 280
+      api_calls = 240
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.485s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 1982
+      api_calls = 732
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+11.485s]
+      src = https://vietnamnet.vn/newsapi/ExchangeRate/gold
+      kind = javascript
+      cacheable = true
+      bytes = 184
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+11.75s]
+      kind = layout
+      label = build
+      ms = 246
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+11.754s]
+      ms = 250
+      style_ms = 0
+      build_ms = 246
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7316
+      retry_nodes = 0
+      restyled = 2855
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 11443
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.014s]
+      kind = layout
+      label = build
+      ms = 246
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.017s]
+      ms = 249
+      style_ms = 0
+      build_ms = 246
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7318
+      retry_nodes = 0
+      restyled = 2475
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3389
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+12.078s]
+      elapsed_ms = 12005
+      depth = 3
+      api_calls_since_last = 695
+      api_calls_total = 7183
+      in_api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.078s]
+      level = 0
+      kind = task
+      label = ScriptManager.deferEvaluate
+      running_ms = 593
+      api_calls = 205
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.078s]
+      level = 1
+      kind = script
+      label = https://vietnamnet.vn/newsapi/ExchangeRate/gold
+      running_ms = 593
+      api_calls = 205
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+12.078s]
+      level = 2
+      kind = layout
+      label = build
+      running_ms = 59
+      api_calls = 0
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 1
+      calls = 113
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 2
+      calls = 112
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 3
+      calls = 112
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 4
+      calls = 112
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 5
+      calls = 41
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 6
+      calls = 27
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Navigator
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 7
+      calls = 20
+      api = core.webapi.modules.css.MediaQueryList fn (*const core.webapi.modules.css.MediaQueryList, *core.browser.Frame) bool
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      rank = 8
+      calls = 20
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window, []const u8, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.html.Window.matchMedia)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.css.MediaQueryList
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+12.078s]
+      flushes = 146
+      cache_hits = 4688
+      ms = 8444
+      max_ms = 285
+      style_ms = 0
+      build_ms = 8042
+      compute_ms = 99
+      snapshot_ms = 303
+      incomplete = 0
+      by_dirty = 146
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 146
+      restyled = 42084
+      evicted = 11857
+      clear_stylesheet = 19
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 231530
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.261s]
+      kind = layout
+      label = build
+      ms = 242
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.265s]
+      ms = 246
+      style_ms = 0
+      build_ms = 242
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7318
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 2381
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3383
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+12.265s]
+      api = core.webapi.modules.element.Html fn (*core.webapi.modules.element.Html, *core.browser.Frame) f64
+      heap_used_mb = 11
+      heap_total_mb = 16
+      malloced_mb = 0
+      external_mb = 2
+      stack = 
+        <https://comment.vietnamnet.vn/js/vnnidmodule.js?v=04012025>
+        e.exports:2
+        l:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        <anonymous>:2
+        i:2
+        s:2
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.513s]
+      kind = layout
+      label = build
+      ms = 246
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.516s]
+      ms = 249
+      style_ms = 0
+      build_ms = 246
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7318
+      retry_nodes = 0
+      restyled = 2381
+      evicted = 2381
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3383
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.774s]
+      kind = layout
+      label = build
+      ms = 248
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.777s]
+      ms = 251
+      style_ms = 0
+      build_ms = 248
+      compute_ms = 1
+      snapshot_ms = 2
+      nodes = 7316
+      retry_nodes = 0
+      restyled = 2474
+      evicted = 0
+      clear_stylesheet = 1
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 3476
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.777s]
+      kind = script
+      label = https://vietnamnet.vn/newsapi/ExchangeRate/gold
+      ms = 1292
+      api_calls = 215
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.777s]
+      src = https://vietnamnet.vn/newsapi/ExchangeRate/gold
+      ms = 1292
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+12.777s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 1292
+      api_calls = 215
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+12.777s]
+      src = https://vietnamnet.vn/newsapi/ExchangeRate/Currency
+      kind = javascript
+      cacheable = true
+      bytes = 219
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+12.828s]
+      ms = 49
+      style_ms = 0
+      build_ms = 45
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7335
+      retry_nodes = 0
+      restyled = 7
+      evicted = 1
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1197
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+12.828s]
+      src = https://vietnamnet.vn/newsapi/ExchangeRate/Currency
+      ms = 50
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.169s]
+      kind = layout
+      label = build
+      ms = 255
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.172s]
+      ms = 258
+      style_ms = 0
+      build_ms = 255
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7337
+      retry_nodes = 0
+      restyled = 4529
+      evicted = 2047
+      clear_stylesheet = 0
+      clear_document = 1
+      clear_has = 0
+      dom_reads = 6489
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.172s]
+      kind = task
+      label = window.setTimeout
+      ms = 300
+      api_calls = 4308
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.454s]
+      kind = task
+      label = window.setTimeout
+      ms = 281
+      api_calls = 229
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.454s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 626
+      api_calls = 4538
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.454s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-KMGZZZ
+      kind = javascript
+      cacheable = true
+      bytes = 451364
+
+[0;32mINFO[0m  browser : promise.resolve . . . . . . . . . . . . . . . [0m[+13.481s]
+      source = Local.resolvePromise
+      checkpoint_active = false
+      checkpoint_pending = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.745s]
+      kind = layout
+      label = build
+      ms = 248
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.748s]
+      ms = 251
+      style_ms = 0
+      build_ms = 248
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7337
+      retry_nodes = 0
+      restyled = 2863
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 11627
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.748s]
+      kind = script
+      label = https://www.googletagmanager.com/gtm.js?id=GTM-KMGZZZ
+      ms = 293
+      api_calls = 162
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+13.748s]
+      src = https://www.googletagmanager.com/gtm.js?id=GTM-KMGZZZ
+      ms = 293
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+13.748s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 294
+      api_calls = 162
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+13.818s]
+      ms = 51
+      style_ms = 0
+      build_ms = 47
+      compute_ms = 1
+      snapshot_ms = 3
+      nodes = 7340
+      retry_nodes = 0
+      restyled = 97
+      evicted = 94
+      clear_stylesheet = 0
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1258
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+13.818s]
+      src = https://www.googletagmanager.com/gtag/js?id=G-3ESSCD5TRX
+      kind = javascript
+      cacheable = true
+      bytes = 518874
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+13.836s]
+      src = https://www.googletagmanager.com/gtag/js?id=G-3ESSCD5TRX
+      ms = 18
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+14.079s]
+      elapsed_ms = 14006
+      depth = 2
+      api_calls_since_last = 5032
+      api_calls_total = 12215
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.079s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 243
+      api_calls = 9
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+14.079s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 242
+      api_calls = 9
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 1
+      calls = 2099
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 2
+      calls = 807
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node) u16
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 3
+      calls = 462
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 4
+      calls = 155
+      api = core.webapi.modules.dom.Document fn (*core.webapi.modules.dom.Document) ?*core.webapi.modules.dom.Element
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 5
+      calls = 147
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, *core.browser.Frame) ?[]const u8
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 6
+      calls = 145
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, support.string.String, core.js.Value, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.JsApi._setAttribute)).@"fn".return_type.?).error_union.error_set!void
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 7
+      calls = 130
+      api = core.webapi.modules.collections.NodeList fn (*core.webapi.modules.collections.NodeList, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.collections.NodeList.length)).@"fn".return_type.?).error_union.error_set!u32
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      rank = 8
+      calls = 120
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *core.browser.Frame) []const u8
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+14.079s]
+      flushes = 153
+      cache_hits = 5125
+      ms = 9799
+      max_ms = 285
+      style_ms = 0
+      build_ms = 9373
+      compute_ms = 104
+      snapshot_ms = 322
+      incomplete = 0
+      by_dirty = 153
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 153
+      restyled = 56816
+      evicted = 18761
+      clear_stylesheet = 22
+      clear_document = 1
+      clear_has = 0
+      dom_reads = 262343
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.048s]
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      heap_used_mb = 16
+      heap_total_mb = 19
+      malloced_mb = 0
+      external_mb = 2
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-KMGZZZ>
+        rN:788
+        <anonymous>:792
+
+[0;33mWARN[0m  app : activity heartbeat . . . . . . . . . . . . . . .  [0m[+16.08s]
+      elapsed_ms = 16007
+      depth = 2
+      api_calls_since_last = 1
+      api_calls_total = 12216
+      in_api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+      stuck_in_api = false
+      stack_unserved = false
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 0
+      kind = microtasks
+      label = macrotask_loop
+      running_ms = 2244
+      api_calls = 10
+
+[0;33mWARN[0m  app : activity frame . . . . . . . . . . . . . . . . .  [0m[+16.081s]
+      level = 1
+      kind = task
+      label = window.setTimeout
+      running_ms = 2243
+      api_calls = 10
+
+[0;32mINFO[0m  app : api busiest . . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      rank = 1
+      calls = 1
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) f64
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+16.081s]
+      flushes = 153
+      cache_hits = 8072
+      ms = 9799
+      max_ms = 285
+      style_ms = 0
+      build_ms = 9373
+      compute_ms = 104
+      snapshot_ms = 322
+      incomplete = 0
+      by_dirty = 153
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 153
+      restyled = 56816
+      evicted = 18761
+      clear_stylesheet = 22
+      clear_document = 1
+      clear_has = 0
+      dom_reads = 262343
+
+[0;33mWARN[0m  app : activity js stack . . . . . . . . . . . . . . . . [0m[+16.259s]
+      api = core.webapi.modules.html.Window fn (*const core.webapi.modules.html.Window) *core.webapi.modules.url.Location
+      heap_used_mb = 16
+      heap_total_mb = 19
+      malloced_mb = 0
+      external_mb = 2
+      stack = 
+        <https://www.googletagmanager.com/gtm.js?id=GTM-KMGZZZ>
+        SA:609
+        RA:607
+        IC:639
+        HC:637
+        AF:692
+        c.push:696
+        c.push:808
+        sF.push:697
+        GF:698
+        wN:789
+        rN:788
+        <anonymous>:792
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.551s]
+      kind = layout
+      label = build
+      ms = 257
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+16.554s]
+      ms = 260
+      style_ms = 0
+      build_ms = 257
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7340
+      retry_nodes = 0
+      restyled = 4970
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 1642173
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.554s]
+      kind = task
+      label = window.setTimeout
+      ms = 2717
+      api_calls = 380
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.554s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 2718
+      api_calls = 381
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.836s]
+      kind = task
+      label = window.setTimeout
+      ms = 282
+      api_calls = 229
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+16.836s]
+      kind = microtasks
+      label = macrotask_loop
+      ms = 282
+      api_calls = 230
+
+[0;32mINFO[0m  browser : executing script . . . . . . . . . . . . . .  [0m[+16.836s]
+      src = https://ssl.google-analytics.com/ga.js
+      kind = javascript
+      cacheable = true
+      bytes = 46274
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.108s]
+      kind = layout
+      label = build
+      ms = 248
+      api_calls = 0
+
+[0;32mINFO[0m  app : slow layout flush . . . . . . . . . . . . . . . . [0m[+17.111s]
+      ms = 251
+      style_ms = 0
+      build_ms = 248
+      compute_ms = 0
+      snapshot_ms = 3
+      nodes = 7340
+      retry_nodes = 0
+      restyled = 2866
+      evicted = 0
+      clear_stylesheet = 2
+      clear_document = 0
+      clear_has = 0
+      dom_reads = 11458
+      completed = true
+      dirty = true
+      retry = false
+      viewport = false
+      engine = true
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.111s]
+      kind = script
+      label = https://ssl.google-analytics.com/ga.js
+      ms = 275
+      api_calls = 177
+
+[0;32mINFO[0m  browser : script finished . . . . . . . . . . . . . . . [0m[+17.111s]
+      src = https://ssl.google-analytics.com/ga.js
+      ms = 275
+
+[0;32mINFO[0m  app : slow activity . . . . . . . . . . . . . . . . . . [0m[+17.111s]
+      kind = task
+      label = ScriptManager.deferEvaluate
+      ms = 275
+      api_calls = 177
+
+[0;32mINFO[0m  app : fetch lifecycle outcome . . . . . . . . . . . . . [0m[+17.243s]
+      outcome = completed
+      until = domcontentloaded
+
+[0;32mINFO[0m  app : fetch snapshot start . . . . . . . . . . . . . .  [0m[+17.243s]
+
+[0;32mINFO[0m  app : challenge status . . . . . . . . . . . . . . . .  [0m[+17.243s]
+      status = not_detected
+      http_status = 200
+      recommendation = continue_if_authorized
+      document_loaded = true
+      blocking_confirmed = false
+
+[0;32mINFO[0m  app : fetch sidecar start . . . . . . . . . . . . . . . [0m[+17.243s]
+
+[0;32mINFO[0m  app : fetch sidecar done . . . . . . . . . . . . . . .  [0m[+17.385s]
+
+[0;32mINFO[0m  app : fetch dump start . . . . . . . . . . . . . . . .  [0m[+17.385s]
+      dump_mode = html
+
+[0;32mINFO[0m  app : fetch dump done . . . . . . . . . . . . . . . . . [0m[+17.423s]
+
+[0;32mINFO[0m  app : fetch cookie persist start . . . . . . . . . . .  [0m[+17.423s]
+
+[0;32mINFO[0m  app : fetch cookie persist done . . . . . . . . . . . . [0m[+17.423s]
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 1
+      calls = 2324
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node, *const core.browser.Frame) ?*core.webapi.modules.dom.Document
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 2
+      calls = 1508
+      api = core.webapi.modules.dom.Element fn (*const core.webapi.modules.dom.Element, support.string.String, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getAttribute)).@"fn".return_type.?).error_union.error_set!?support.string.String
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 3
+      calls = 808
+      api = core.webapi.modules.dom.Node fn (*core.webapi.modules.dom.Node, *core.webapi.modules.dom.Node) u16
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 4
+      calls = 805
+      api = core.webapi.modules.dom.Node fn (*const core.webapi.modules.dom.Node) u8
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 5
+      calls = 520
+      api = core.webapi.modules.dom.Element fn (*core.webapi.modules.dom.Element, *core.browser.Frame) @typeInfo(@typeInfo(@TypeOf(core.webapi.modules.dom.Element.getBoundingClientRectForJs)).@"fn".return_type.?).error_union.error_set!*core.webapi.modules.dom.DOMRect
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 6
+      calls = 513
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 7
+      calls = 513
+      api = core.webapi.modules.dom.DOMRect fn (*const core.webapi.modules.dom.DOMRect) f64
+
+[0;32mINFO[0m  app : api totals . . . . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      rank = 8
+      calls = 327
+      api = core.webapi.modules.html.Window fn (*core.webapi.modules.html.Window) *core.webapi.modules.html.Window
+
+[0;32mINFO[0m  app : layout totals . . . . . . . . . . . . . . . . . . [0m[+17.423s]
+      flushes = 155
+      cache_hits = 10345
+      ms = 10310
+      max_ms = 285
+      style_ms = 0
+      build_ms = 9878
+      compute_ms = 104
+      snapshot_ms = 328
+      incomplete = 0
+      by_dirty = 155
+      by_retry = 0
+      by_viewport = 3
+      by_engine = 155
+      restyled = 64652
+      evicted = 18761
+      clear_stylesheet = 26
+      clear_document = 1
+      clear_has = 0
+      dom_reads = 1915974
+
+[0;32mINFO[0m  app : activity summary . . . . . . . . . . . . . . . .  [0m[+17.423s]
+      elapsed_ms = 17350
+      api_calls = 13037
+
+[0;32mINFO[0m  app : fetch browser teardown start . . . . . . . . . .  [0m[+17.423s]
+
+[0;32mINFO[0m  app : fetch browser teardown done . . . . . . . . . . . [0m[+17.458s]
