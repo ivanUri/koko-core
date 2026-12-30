@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<style>
+  #box { width: 100px; height: 100px }
+  #tall { width: 50px; height: 500px }
+  #deep { width: 700px; height: 900px }
+</style>
+<!-- No white space between the boxes: it is beside the point here. -->
+<div id="box"><div id="tall"></div><div id="wrap" style="display: none"><div><div id="deep"></div></div></div></div>
+<script>
+  let passed = false;
+  window.testing = { assertOk: () => passed, printTimeoutState() {} };
+  function assert(value, message) {
+    if (value) return;
+    document.body.textContent = message;
+    throw new Error(message);
+  }
+  const height = () => box.scrollHeight;
+  const width = () => box.scrollWidth;
+
+  assert(height() === 500, 'child overflow: ' + height());
+  assert(width() === 100, 'no horizontal overflow: ' + width());
+
+  wrap.style.display = '';
+  assert(height() === 1400, 'shown subtree: ' + height());
+  assert(width() === 700, 'shown subtree width: ' + width());
+
+  wrap.style.display = 'none';
+  assert(height() === 500, 'hidden again: ' + height());
+  assert(deep.scrollHeight === 0, 'element inside a hidden subtree');
+  assert(width() === 100, 'hidden again width: ' + width());
+
+  tall.style.visibility = 'hidden';
+  assert(height() === 500, 'invisible elements still take space: ' + height());
+
+  box.style.display = 'none';
+  assert(height() === 0 && width() === 0, 'hidden element: ' + height() + 'x' + width());
+  passed = true;
+</script>

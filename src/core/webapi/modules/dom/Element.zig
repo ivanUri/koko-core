@@ -2968,40 +2968,18 @@ pub fn scrollBy(self: *Element, arg: ?ScrollArgument, y: ?f64, frame: *Frame) !v
 pub fn getScrollHeight(self: *Element, frame: *Frame) f64 {
     if (self.isHiddenForLayout(frame)) return 0.0;
 
-    if (!frame.layoutExtensionRequired(self.asNode())) {
-        if (frame.layoutGeometry(self.asNode())) |geometry| {
-            var max_bottom = @as(f64, geometry.y) + @as(f64, geometry.height);
-            var stack: std.ArrayList(*Node) = .empty;
-            defer stack.deinit(frame.call_arena);
+    const extended = frame.layoutExtensionRequired(self.asNode());
+    // Measuring only reads the DOM, so each node needs reading once.
+    frame.styleEngine().setReadBatch(true);
+    defer frame.styleEngine().setReadBatch(false);
 
-            var child = self.asNode().firstChild();
-            while (child) |node| : (child = node.nextSibling()) {
-                stack.append(frame.call_arena, node) catch return @as(f64, geometry.height);
-            }
-            while (stack.items.len > 0) {
-                const node = stack.pop() orelse break;
-                if (node.is(Element)) |element| {
-                    if (!element.isHiddenForLayout(frame)) {
-                        if (frame.layoutExtensionRequired(element.asNode())) {
-                            const dims = element.getElementDimensions(frame);
-                            max_bottom = @max(max_bottom, @as(f64, geometry.y) + dims.height);
-                        } else if (frame.layoutGeometry(node)) |child_geometry| {
-                            max_bottom = @max(max_bottom, @as(f64, child_geometry.y) + @as(f64, child_geometry.height));
-                        }
-                    }
-                }
-                var nested = node.firstChild();
-                while (nested) |nested_node| : (nested = nested_node.nextSibling()) {
-                    stack.append(frame.call_arena, nested_node) catch {};
-                }
-            }
-
-            return @max(
-                @max(0.0, @as(f64, geometry.height) - @as(f64, geometry.border_top) - @as(f64, geometry.border_bottom)),
-                max_bottom - @as(f64, geometry.y),
-            );
-        }
-        return 0.0;
+    if (!extended) {
+        const geometry = frame.layoutGeometry(self.asNode()) orelse return 0.0;
+        const bottom = self.descendantEdge(.height, geometry, frame) orelse return @as(f64, geometry.height);
+        return @max(
+            @max(0.0, @as(f64, geometry.height) - @as(f64, geometry.border_top) - @as(f64, geometry.border_bottom)),
+            bottom - @as(f64, geometry.y),
+        );
     }
 
     const height = self.getElementDimensions(frame).height;
@@ -3016,40 +2994,17 @@ pub fn getScrollHeight(self: *Element, frame: *Frame) f64 {
 pub fn getScrollWidth(self: *Element, frame: *Frame) f64 {
     if (self.isHiddenForLayout(frame)) return 0.0;
 
-    if (!frame.layoutExtensionRequired(self.asNode())) {
-        if (frame.layoutGeometry(self.asNode())) |geometry| {
-            var max_right = @as(f64, geometry.x) + @as(f64, geometry.width);
-            var stack: std.ArrayList(*Node) = .empty;
-            defer stack.deinit(frame.call_arena);
+    const extended = frame.layoutExtensionRequired(self.asNode());
+    frame.styleEngine().setReadBatch(true);
+    defer frame.styleEngine().setReadBatch(false);
 
-            var child = self.asNode().firstChild();
-            while (child) |node| : (child = node.nextSibling()) {
-                stack.append(frame.call_arena, node) catch return @as(f64, geometry.width);
-            }
-            while (stack.items.len > 0) {
-                const node = stack.pop() orelse break;
-                if (node.is(Element)) |element| {
-                    if (!element.isHiddenForLayout(frame)) {
-                        if (frame.layoutExtensionRequired(element.asNode())) {
-                            const dims = element.getElementDimensions(frame);
-                            max_right = @max(max_right, @as(f64, geometry.x) + dims.width);
-                        } else if (frame.layoutGeometry(node)) |child_geometry| {
-                            max_right = @max(max_right, @as(f64, child_geometry.x) + @as(f64, child_geometry.width));
-                        }
-                    }
-                }
-                var nested = node.firstChild();
-                while (nested) |nested_node| : (nested = nested_node.nextSibling()) {
-                    stack.append(frame.call_arena, nested_node) catch {};
-                }
-            }
-
-            return @max(
-                @max(0.0, @as(f64, geometry.width) - @as(f64, geometry.border_left) - @as(f64, geometry.border_right)),
-                max_right - @as(f64, geometry.x),
-            );
-        }
-        return 0.0;
+    if (!extended) {
+        const geometry = frame.layoutGeometry(self.asNode()) orelse return 0.0;
+        const right = self.descendantEdge(.width, geometry, frame) orelse return @as(f64, geometry.width);
+        return @max(
+            @max(0.0, @as(f64, geometry.width) - @as(f64, geometry.border_left) - @as(f64, geometry.border_right)),
+            right - @as(f64, geometry.x),
+        );
     }
 
     const width = self.getElementDimensions(frame).width;
@@ -3060,6 +3015,49 @@ pub fn getScrollWidth(self: *Element, frame: *Frame) f64 {
     // this mirrors the approximation used for vertical overflow.
     if (tag == .html or tag == .body) return width;
     return @max(width, self.contentOverflowWidth(frame));
+}
+
+/// The element's own `display`. A traversal that has already established that
+/// the ancestors are rendered needs nothing more to know the element is.
+fn displaysNone(self: *Element, frame: *Frame) bool {
+    return styloPropertyEquals(self, "display", "none", frame);
+}
+
+/// The furthest bottom or right edge of `self` and its rendered descendants.
+/// Null when the traversal cannot be allocated.
+fn descendantEdge(
+    self: *Element,
+    comptime axis: enum { width, height },
+    geometry: anytype,
+    frame: *Frame,
+) ?f64 {
+    const origin: f64 = if (axis == .height) geometry.y else geometry.x;
+    var edge = origin + @as(f64, if (axis == .height) geometry.height else geometry.width);
+
+    var stack: std.ArrayList(*Node) = .empty;
+    defer stack.deinit(frame.call_arena);
+    var child = self.asNode().firstChild();
+    while (child) |node| : (child = node.nextSibling()) {
+        stack.append(frame.call_arena, node) catch return null;
+    }
+    while (stack.pop()) |node| {
+        if (node.is(Element)) |element| {
+            // Nothing below a `display: none` element is rendered.
+            if (element.displaysNone(frame)) continue;
+            if (frame.layoutExtensionRequired(node)) {
+                const dims = element.getElementDimensions(frame);
+                edge = @max(edge, origin + if (axis == .height) dims.height else dims.width);
+            } else if (frame.layoutGeometry(node)) |box| {
+                const start: f64 = if (axis == .height) box.y else box.x;
+                edge = @max(edge, start + @as(f64, if (axis == .height) box.height else box.width));
+            }
+        }
+        var nested = node.firstChild();
+        while (nested) |nested_node| : (nested = nested_node.nextSibling()) {
+            stack.append(frame.call_arena, nested_node) catch {};
+        }
+    }
+    return edge;
 }
 
 // The layout resolver already computes a useful intrinsic size for each
@@ -3074,7 +3072,7 @@ fn contentOverflowHeight(self: *Element, frame: *Frame) f64 {
     while (child) |node| : (child = node.nextSibling()) {
         if (node.is(Element)) |el| {
             if (el.getTag().isMetadata()) continue;
-            if (el.isHiddenForLayout(frame)) continue;
+            if (el.displaysNone(frame)) continue;
             // The document element contains body, whose own children may
             // overflow its synthetic minimum height. Include that nested
             // extent without calling getScrollHeight recursively (layout
@@ -3095,7 +3093,7 @@ fn contentOverflowWidth(self: *Element, frame: *Frame) f64 {
     while (child) |node| : (child = node.nextSibling()) {
         if (node.is(Element)) |el| {
             if (el.getTag().isMetadata()) continue;
-            if (el.isHiddenForLayout(frame)) continue;
+            if (el.displaysNone(frame)) continue;
             total += el.getElementDimensions(frame).width;
         }
     }

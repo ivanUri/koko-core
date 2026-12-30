@@ -10180,6 +10180,33 @@ test "Frame: styles tell an absent attribute from an empty one" {
     try testing.htmlRunner("regression/attribute_presence.html", .{});
 }
 
+test "Frame: scroll extent leaves out what is not displayed" {
+    try testing.htmlRunner("regression/scroll_extent.html", .{});
+}
+
+test "Frame: reading a scroll extent reads each node a bounded number of times" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    var scope: JS.Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    // A chain, so that walking the ancestors of each element would be quadratic.
+    try scope.local.eval(
+        \\let parent = document.body;
+        \\for (let i = 0; i < 100; i++) parent = parent.appendChild(document.createElement('div'));
+        \\document.body.scrollHeight;
+    , "scroll-setup");
+    _ = frame.takeStyleWork();
+
+    try scope.local.eval("document.body.scrollHeight; document.body.scrollWidth", "scroll-read");
+    try std.testing.expect(frame.takeStyleWork().dom_reads < 4000);
+}
+
 test "Frame: retained layout topology handles DOM reparenting" {
     try testing.htmlRunner("regression/layout_child_topology_revisions.html", .{});
 }
