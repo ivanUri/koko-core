@@ -122,6 +122,9 @@ pub struct StyloDomCallbacks {
     pub ctx: *mut c_void,
     pub read_node: Option<StyloReadNodeCallback>,
     pub read_attr: Option<StyloReadAttrCallback>,
+    /// Moves whenever what the callbacks report may have changed. Without it
+    /// every call into the engine reads the DOM again.
+    pub dom_version: Option<unsafe extern "C" fn(ctx: *mut c_void) -> u64>,
 }
 
 #[repr(C)]
@@ -215,6 +218,8 @@ struct Engine {
     /// is one FFI call, or a caller's batch during which the DOM cannot change.
     read_epoch: u64,
     read_batch_depth: u32,
+    /// The DOM version the records of this epoch were read at.
+    dom_version: u64,
 }
 
 fn invalidation_bit(kind: u32) -> u32 {
@@ -611,11 +616,26 @@ impl Engine {
             last_error: String::new(),
             read_epoch: 1,
             read_batch_depth: 0,
+            dom_version: 0,
         }
     }
 
     fn end_read_epoch(&mut self) {
         self.read_epoch = self.read_epoch.wrapping_add(1);
+    }
+
+    /// Ends the epoch if the DOM may have changed since it began.
+    fn refresh_read_epoch(&mut self) {
+        match self.callbacks.dom_version {
+            Some(callback) => {
+                let version = unsafe { callback(self.callbacks.ctx) };
+                if version != self.dom_version {
+                    self.dom_version = version;
+                    self.end_read_epoch();
+                }
+            }
+            None => self.end_read_epoch(),
+        }
     }
 
     fn set_read_batch(&mut self, open: bool) {
@@ -628,7 +648,7 @@ impl Engine {
         // Only the outermost batch bounds an epoch: a nested one is opened by
         // a reader that the outer caller already promised not to mutate under.
         if outer || self.read_batch_depth == 0 {
-            self.end_read_epoch();
+            self.refresh_read_epoch();
         }
     }
 
@@ -1380,7 +1400,7 @@ fn with_engine<T>(
         (*engine).inner.metrics.ffi_calls = (*engine).inner.metrics.ffi_calls.wrapping_add(1);
         // The DOM may have changed since the previous call.
         if (*engine).inner.read_batch_depth == 0 {
-            (*engine).inner.end_read_epoch();
+            (*engine).inner.refresh_read_epoch();
         }
         f(&mut (*engine).inner)
     }))
@@ -1955,6 +1975,7 @@ mod tests {
             ctx: ptr::null_mut(),
             read_node: Some(read_node),
             read_attr: None,
+            dom_version: None,
         }
     }
 
@@ -1963,6 +1984,7 @@ mod tests {
             ctx: ptr::null_mut(),
             read_node: Some(read_node_tree),
             read_attr: Some(read_attr_tree),
+            dom_version: None,
         }
     }
 
@@ -2703,6 +2725,33 @@ mod tests {
         assert_eq!(engine.inner.metrics.evicted_styles, 1);
         assert_eq!(koko_stylo_engine_set_read_batch(&mut engine, 0), StyloStatus::Ok);
         assert!(query(&mut engine) > 0);
+    }
+
+    unsafe extern "C" fn read_version(ctx: *mut c_void) -> u64 {
+        unsafe { *(ctx as *const u64) }
+    }
+
+    #[test]
+    fn records_outlive_a_call_until_the_dom_version_moves() {
+        let mut version = 1u64;
+        let version_ptr = &mut version as *mut u64;
+        let mut engine = StyloEngine {
+            inner: Engine::new(StyloDomCallbacks {
+                ctx: version_ptr.cast(),
+                dom_version: Some(read_version),
+                ..tree_callbacks()
+            }),
+        };
+        let read = |engine: &mut StyloEngine| {
+            let before = engine.inner.metrics.dom_reads;
+            with_engine(engine, |inner| assert!(inner.ensure_node_record(2).is_some())).unwrap();
+            engine.inner.metrics.dom_reads - before
+        };
+        assert_eq!(read(&mut engine), 1);
+        assert_eq!(read(&mut engine), 0, "the DOM did not change between the calls");
+        unsafe { *version_ptr += 1 };
+        assert_eq!(read(&mut engine), 1, "the version moved");
+        assert_eq!(read(&mut engine), 0);
     }
 
     #[test]

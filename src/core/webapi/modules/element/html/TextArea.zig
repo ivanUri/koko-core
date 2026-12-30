@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../../browser/dom_stamp.zig");
 const js = @import("../../../../js/js.zig");
 const Frame = @import("../../../../browser/Frame.zig");
 
@@ -115,6 +116,7 @@ pub fn setDefaultValue(self: *TextArea, value: []const u8, frame: *Frame) !void 
     if (node.firstChild()) |child| {
         if (child.is(Node.CData.Text)) |txt| {
             txt._proto._data = try frame.dupeSSO(value);
+            dom_stamp.bump();
             return;
         }
     }

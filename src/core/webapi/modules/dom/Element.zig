@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
@@ -1011,11 +1012,13 @@ pub fn attachShadowWithOptions(
     }
     const shadow_root = try ShadowRoot.init(self, mode, frame, delegates_focus, slot_assignment);
     try frame._element_shadow_roots.put(frame.arena, self, shadow_root);
+    dom_stamp.bump();
     return shadow_root;
 }
 
 pub fn detachShadowRoot(self: *Element, frame: *Frame) void {
     _ = frame._element_shadow_roots.remove(self);
+    dom_stamp.bump();
 }
 
 pub fn getCustomElementRegistry(
@@ -1414,6 +1417,7 @@ pub fn focus(self: *Element, frame: *Frame) !void {
     const new_target = self.asEventTarget();
     const old_active = frame.document._active_element;
     frame.document._active_element = self;
+    dom_stamp.bump();
 
     if (old_active) |old| {
         if (old == self) {
@@ -1449,6 +1453,7 @@ pub fn blur(self: *Element, frame: *Frame) !void {
     if (frame.document._active_element != self) return;
 
     frame.document._active_element = null;
+    dom_stamp.bump();
     frame.elementStateChanged();
 
     const FocusEvent = @import("../event/FocusEvent.zig");

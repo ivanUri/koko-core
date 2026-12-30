@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
@@ -284,6 +285,7 @@ pub const List = struct {
             e._value = try value.dupe(frame.arena);
             e._name = try result.normalized.dupe(frame.arena);
             e._namespace = namespace_value;
+            dom_stamp.bump();
             if (frame._attribute_lookup.get(@intFromPtr(e))) |attribute| {
                 attribute._name = e._name;
                 attribute._namespace = e._namespace;
@@ -298,6 +300,7 @@ pub const List = struct {
                 ._namespace = namespace_value,
             });
             self._list.append(&entry._node);
+            dom_stamp.bump();
             self._len += 1;
         }
 
@@ -329,6 +332,7 @@ pub const List = struct {
             ._namespace = null,
         });
         self._list.append(&entry._node);
+        dom_stamp.bump();
         self._len += 1;
     }
 
@@ -368,6 +372,7 @@ pub const List = struct {
             ._namespace = null,
         });
         self._list.append(&entry._node);
+        dom_stamp.bump();
         self._len += 1;
     }
 
@@ -405,6 +410,7 @@ pub const List = struct {
         );
         _ = frame._attribute_lookup.remove(@intFromPtr(entry));
         self._list.remove(&entry._node);
+        dom_stamp.bump();
         self._len -= 1;
         frame._factory.destroy(entry);
         if (element.is(Element.Html.IFrame)) |iframe| try iframe.navigationAttributeChanged(normalized_name.str(), frame);

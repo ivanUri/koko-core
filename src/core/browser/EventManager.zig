@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("dom_stamp.zig");
 const builtin = @import("builtin");
 
 const js = @import("../js/js.zig");
@@ -605,9 +606,11 @@ const ActivationState = struct {
         if (event._prevent_default) {
             // Rollback: restore previous state
             input._checked = self.old_checked;
+            dom_stamp.bump();
             input._checked_dirty = true;
             if (self.previously_checked_radio) |prev_radio| {
                 prev_radio._checked = true;
+                dom_stamp.bump();
                 prev_radio._checked_dirty = true;
             }
             return;

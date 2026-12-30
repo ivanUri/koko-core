@@ -5,6 +5,7 @@
 //! Visibility comes from the user-agent rule on `:popover-open`.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
 const Element = @import("../dom/Element.zig");
@@ -46,6 +47,7 @@ fn restyle(element: *Element, frame: *Frame) void {
 pub fn drop(element: *Element, frame: *Frame) void {
     const index = std.mem.indexOfScalar(*Element, frame._popovers.items, element) orelse return;
     _ = frame._popovers.orderedRemove(index);
+    dom_stamp.bump();
     restyle(element, frame);
 }
 
@@ -146,6 +148,7 @@ pub fn show(element: *Element, source: ?*HtmlElement, frame: *Frame) !void {
         try validate(element);
     }
     try frame._popovers.append(frame.arena, element);
+    dom_stamp.bump();
     restyle(element, frame);
     try queueToggle(element, states, frame);
 }
@@ -189,6 +192,7 @@ pub fn hide(element: *Element, frame: *Frame) !void {
     _ = try dispatchBeforeToggle(element, states, false, null, frame);
     const index = std.mem.indexOfScalar(*Element, frame._popovers.items, element) orelse return;
     _ = frame._popovers.orderedRemove(index);
+    dom_stamp.bump();
     restyle(element, frame);
     try queueToggle(element, states, frame);
 }

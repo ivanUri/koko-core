@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
@@ -1110,6 +1111,7 @@ fn writeInternal(self: *Document, text: []const []const u8, append_newline: bool
     for (children_to_insert.items) |child| {
         // Clear parent pointer (child is currently parented to fragment/HTML wrapper)
         child._parent = null;
+        dom_stamp.bump();
         try frame.insertNodeRelative(parent, child, .{ .after = insert_after.? }, .{});
         insert_after = child;
     }
@@ -1170,6 +1172,7 @@ pub fn open(self: *Document, executing: *Frame) !*Document {
     // reset the document
     self._elements_by_id.clearAndFree(frame.arena);
     self._active_element = null;
+    dom_stamp.bump();
     self._style_sheets = null;
     self._implementation = null;
     self._ready_state = .loading;
@@ -1187,6 +1190,7 @@ pub fn open(self: *Document, executing: *Frame) !*Document {
         if (!std.mem.eql(u8, frame.url, entry_url)) {
             frame.url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{entry_url}, 0);
             frame.window._location = try Location.init(frame.url, frame);
+            dom_stamp.bump();
         }
         // Prefer frame.url over a stale document._url (DOMImplementation blank).
         self._url = null;

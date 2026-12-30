@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../../browser/dom_stamp.zig");
 
 const js = @import("../../../../js/js.zig");
 const Frame = @import("../../../../browser/Frame.zig");
@@ -366,6 +367,7 @@ pub fn stepDown(self: *Input, count: ?i32, frame: *Frame) !void {
 pub fn resetState(self: *Input, frame: *Frame) !void {
     self._value = if (self._default_value) |value| try self.sanitizeValue(true, value, frame) else null;
     self._checked = self._default_checked;
+    dom_stamp.bump();
     self._checked_dirty = false;
     self._files = null;
     self._selection_start = 0;
@@ -395,6 +397,7 @@ pub fn setChecked(self: *Input, checked: bool, frame: *Frame) !void {
     // This should _not_ call setAttribute. It updates the current state only
     const changed = self._checked != checked;
     self._checked = checked;
+    dom_stamp.bump();
     self._checked_dirty = true;
     if (changed) self.asElement().asNode().ownerFrame(frame).elementStateChanged();
 }
@@ -406,6 +409,7 @@ pub fn getIndeterminate(self: *const Input) bool {
 pub fn setIndeterminate(self: *Input, value: bool, frame: *Frame) !void {
     if (self._indeterminate == value) return;
     self._indeterminate = value;
+    dom_stamp.bump();
     self.asElement().asNode().ownerFrame(frame).elementStateChanged();
 }
 
@@ -1770,6 +1774,7 @@ fn uncheckRadioGroup(self: *Input, frame: *Frame) void {
         if (other == self) continue;
         if (!sameFormOwner(my_form, other, frame)) continue;
         other._checked = false;
+        dom_stamp.bump();
     }
 }
 
@@ -1872,6 +1877,7 @@ pub const Build = struct {
         self._default_checked = element.getAttributeSafe(comptime .wrap("checked")) != null;
 
         self._checked = self._default_checked;
+        dom_stamp.bump();
 
         self._input_type = if (element.getAttributeSafe(comptime .wrap("type"))) |type_attr|
             Type.fromString(type_attr)
@@ -1912,6 +1918,7 @@ pub const Build = struct {
                 // Only update checked state if it hasn't been manually modified
                 if (!self._checked_dirty) {
                     self._checked = true;
+                    dom_stamp.bump();
                     // If setting a radio button to checked, uncheck others in the group
                     if (self._input_type == .radio) {
                         self.uncheckRadioGroup(frame);
@@ -1932,6 +1939,7 @@ pub const Build = struct {
                 // Only update checked state if it hasn't been manually modified
                 if (!self._checked_dirty) {
                     self._checked = false;
+                    dom_stamp.bump();
                 }
             },
         }
@@ -1944,11 +1952,13 @@ pub const Build = struct {
         // Copy runtime state from source to clone
         clone._value = source._value;
         clone._checked = source._checked;
+        dom_stamp.bump();
         clone._checked_dirty = source._checked_dirty;
         clone._selection_direction = source._selection_direction;
         clone._selection_start = source._selection_start;
         clone._selection_end = source._selection_end;
         clone._indeterminate = source._indeterminate;
+        dom_stamp.bump();
     }
 };
 

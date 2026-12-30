@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
@@ -385,6 +386,7 @@ pub fn deleteContents(self: *Range, frame: *Frame) !void {
                 frame.arena,
                 &.{ text_data[0..self._proto._start_offset], text_data[self._proto._end_offset..] },
             );
+            dom_stamp.bump();
             frame.characterDataChange(self._proto._start_container, old_value);
         } else {
             // Delete child nodes in range.

@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("dom_stamp.zig");
 const builtin = @import("builtin");
 
 const JS = @import("../js/js.zig");
@@ -216,6 +217,7 @@ const StyloCDomCallbacks = extern struct {
     ctx: ?*anyopaque,
     read_node: ?StyloReadNodeFn,
     read_attr: ?StyloReadAttrFn,
+    dom_version: ?*const fn (?*anyopaque) callconv(.c) u64,
 };
 const StyloCFlushResult = extern struct {
     invalidation_generation: u64,
@@ -1909,6 +1911,10 @@ fn styloReadAttr(
     return 0;
 }
 
+fn styloDomVersion(_: ?*anyopaque) callconv(.c) u64 {
+    return dom_stamp.current();
+}
+
 fn styloCreate(
     user_data: ?*anyopaque,
     _: Abi.FrameId,
@@ -1919,6 +1925,7 @@ fn styloCreate(
         .ctx = user_data,
         .read_node = styloReadNode,
         .read_attr = styloReadAttr,
+        .dom_version = styloDomVersion,
     };
     var engine: ?*anyopaque = null;
     const status = koko_stylo_engine_new(&callbacks, &engine);
@@ -4247,6 +4254,7 @@ fn scheduleNavigationWithArena(originator: *Frame, arena: Allocator, request_url
             &target.js.execution,
         );
         target.document._url = target.url;
+        dom_stamp.bump();
         try target.navigationStore().updateEntries(target.url, opts.kind, target, true);
         // Fragment-only navigation changes :target without changing the
         // stylesheet snapshot. Invalidate computed styles through Stylo so
@@ -5316,6 +5324,7 @@ fn frameHeaderDoneCallback(response: HttpClient.Response) !bool {
 
     self.window._location = try Location.init(self.url, self);
     self.document._location = self.window._location;
+    dom_stamp.bump();
 
     const status = response.status() orelse {
         log.warn(.frame, "navigate header missing status", .{ .url = self.url, .type = self._type });
@@ -7191,6 +7200,7 @@ fn appendParserAdjacentText(self: *Frame, cdata: *CData, txt: []const u8) !void 
 
     if (need <= 12) {
         cdata._data = try String.concat(self.arena, &.{ existing, txt });
+        dom_stamp.bump();
         _ = self._parser_text_cap.remove(cdata);
         return;
     }
@@ -7201,6 +7211,7 @@ fn appendParserAdjacentText(self: *Frame, cdata: *CData, txt: []const u8) !void 
             const dest: []u8 = @constCast(existing.ptr)[0..cap.*];
             @memcpy(dest[existing.len..][0..txt.len], txt);
             cdata._data = String.wrap(dest[0..need]);
+            dom_stamp.bump();
             return;
         }
         var new_cap = cap.*;
@@ -7216,6 +7227,7 @@ fn appendParserAdjacentText(self: *Frame, cdata: *CData, txt: []const u8) !void 
         @memcpy(new_buf[0..existing.len], existing);
         @memcpy(new_buf[existing.len..][0..txt.len], txt);
         cdata._data = String.wrap(new_buf[0..need]);
+        dom_stamp.bump();
         cap.* = new_cap;
         return;
     }
@@ -7228,6 +7240,7 @@ fn appendParserAdjacentText(self: *Frame, cdata: *CData, txt: []const u8) !void 
     @memcpy(new_buf[0..existing.len], existing);
     @memcpy(new_buf[existing.len..][0..txt.len], txt);
     cdata._data = String.wrap(new_buf[0..need]);
+    dom_stamp.bump();
     try self._parser_text_cap.put(self.arena, cdata, new_cap);
 }
 
@@ -8362,6 +8375,7 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
 
     child._parent = null;
     child._child_link = .{};
+    dom_stamp.bump();
 
     // The document base URL is derived from the first connected <base href>.
     // Recompute after detaching a connected subtree that contains a base,
@@ -8591,6 +8605,7 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
         },
     }
     child._parent = parent;
+    dom_stamp.bump();
     // Template contents are disconnected and inert. Propagate that marker to
     // parsed descendants so deferred resource activation cannot execute a
     // script merely because the template fragment was parsed.
@@ -9153,11 +9168,13 @@ pub fn parseHtmlAsChildren(self: *Frame, node: *Node, html: []const u8) !void {
     const first = children.one;
     assert(first.is(Element.Html.Html) != null, "Frame.parseHtmlAsChildren root", .{ .type = first._type });
     node._children = first._children;
+    dom_stamp.bump();
 
     if (self.hasMutationObservers()) {
         var it = node.childrenIterator();
         while (it.next()) |child| {
             child._parent = node;
+            dom_stamp.bump();
             // Notify mutation observers for each unwrapped child
             const previous_sibling = child.previousSibling();
             const next_sibling = child.nextSibling();
@@ -9169,6 +9186,7 @@ pub fn parseHtmlAsChildren(self: *Frame, node: *Node, html: []const u8) !void {
         var it = node.childrenIterator();
         while (it.next()) |child| {
             child._parent = node;
+            dom_stamp.bump();
             if (connected) self.childListStyleChange(node, &.{child}, &.{});
         }
     }
@@ -10309,8 +10327,16 @@ test "Frame: visibility and intersection checks share what they read" {
     try scope.local.eval("leaf.checkVisibility()", "shared-visibility");
     try std.testing.expect(frame.takeStyleWork().dom_reads < 250);
 
+    // Nothing was written since, so the next call has nothing to read again.
+    try scope.local.eval("leaf.checkVisibility()", "shared-visibility-again");
+    try std.testing.expectEqual(0, frame.takeStyleWork().dom_reads);
+
     try frame.checkIntersections();
     try std.testing.expect(frame.takeStyleWork().dom_reads < 1000);
+}
+
+test "Frame: style queries see every write between them" {
+    try testing.htmlRunner("regression/style_query_sees_writes.html", .{});
 }
 
 test "Frame: retained layout topology handles DOM reparenting" {

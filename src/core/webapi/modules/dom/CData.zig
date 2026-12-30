@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
@@ -349,8 +350,10 @@ pub fn setData(self: *CData, value: ?[]const u8, frame: *Frame) !void {
 
     if (value) |v| {
         self._data = try frame.dupeSSO(v);
+        dom_stamp.bump();
     } else {
         self._data = .empty;
+        dom_stamp.bump();
     }
 
     frame.characterDataChange(self.asNode(), old_value);
@@ -420,6 +423,7 @@ pub fn replaceData(self: *CData, offset: usize, count: usize, data: js.Wtf8Strin
     const old_value = self._data;
     const new_bytes = try spliceUtf16(frame.arena, existing, offset, count, data.value);
     self._data = try frame.dupeSSO(new_bytes);
+    dom_stamp.bump();
     frame.characterDataChange(self.asNode(), old_value);
 }
 

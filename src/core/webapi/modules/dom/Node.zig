@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 
 const js = @import("../../../js/js.zig");
 const Frame = @import("../../../browser/Frame.zig");
@@ -1100,6 +1101,7 @@ fn _normalize(self: *Node, allocator: Allocator, buffer: *std.ArrayList(u8), fra
                     frame.removeNode(self, to_remove, .{ .will_be_reconnected = false });
                 }
                 text_node._proto._data = try frame.dupeSSO(buffer.items);
+                dom_stamp.bump();
                 buffer.clearRetainingCapacity();
             }
         }

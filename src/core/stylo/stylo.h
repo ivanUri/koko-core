@@ -64,6 +64,9 @@ typedef struct StyloDomCallbacks {
     void *ctx;
     StyloReadNodeCallback read_node;
     StyloReadAttrCallback read_attr;
+    /* Moves whenever what the callbacks report may have changed. Null: every
+     * call into the engine reads the DOM again. */
+    uint64_t (*dom_version)(void *ctx);
 } StyloDomCallbacks;
 
 typedef enum StyloStylesheetOrigin {

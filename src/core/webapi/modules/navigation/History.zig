@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const dom_stamp = @import("../../../browser/dom_stamp.zig");
 const js = @import("../../../js/js.zig");
 
 const Frame = @import("../../../browser/Frame.zig");
@@ -70,6 +71,7 @@ fn applyHistoryUrl(frame: *Frame, url: [:0]const u8) !void {
     // it can leave JS-held Location identities on a stale URL while document.URL
     // (frame.url) already moved, which breaks SPA routers (signup.live.com).
     frame.window._location._url = try URL.init(url, null, &frame.js.execution);
+    dom_stamp.bump();
     // Keep document.URL in lockstep when the document caches its own URL.
     frame.document._url = url;
 }

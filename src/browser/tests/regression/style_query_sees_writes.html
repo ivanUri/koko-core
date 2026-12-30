@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<style>
+  #box, #box * { color: rgb(0, 0, 0); }
+  #box .on, #box p.on span { color: rgb(1, 1, 1); }
+  #box p:empty { color: rgb(2, 2, 2); }
+  #box p:first-child + p { color: rgb(3, 3, 3); }
+  #box input:focus { color: rgb(4, 4, 4); }
+  #box input:checked { color: rgb(5, 5, 5); }
+  #box input:indeterminate { color: rgb(6, 6, 6); }
+</style>
+<div id="box"><p id="p"><span id="s">s</span></p><input id="i" type="checkbox"></div>
+<script>
+  // Each query reads the DOM; each write must reach the next query.
+  const colorOf = element => getComputedStyle(element).color;
+  const gray = n => `rgb(${n}, ${n}, ${n})`;
+  const failures = [];
+  const expect = (step, element, n) => {
+    const actual = colorOf(element);
+    if (actual !== gray(n)) failures.push(`${step}: ${actual} != ${gray(n)}`);
+  };
+  const p = document.getElementById('p');
+  const s = document.getElementById('s');
+  const i = document.getElementById('i');
+
+  expect('initial', s, 0);
+  p.className = 'on';
+  expect('class added', s, 1);
+  p.removeAttribute('class');
+  expect('class removed', s, 0);
+
+  s.remove();
+  p.textContent = '';
+  expect('emptied', p, 2);
+  p.appendChild(document.createTextNode(''));
+  p.firstChild.data = 'x';
+  expect('text written', p, 0);
+  p.firstChild.data = '';
+  expect('text cleared', p, 2);
+
+  const q = document.createElement('p');
+  q.textContent = 'q';
+  p.parentNode.insertBefore(q, i);
+  expect('sibling inserted', q, 3);
+  p.remove();
+  expect('sibling removed', q, 0);
+
+  i.focus();
+  expect('focused', i, 4);
+  i.blur();
+  expect('blurred', i, 0);
+  i.checked = true;
+  expect('checked', i, 5);
+  i.checked = false;
+  expect('unchecked', i, 0);
+  i.indeterminate = true;
+  expect('indeterminate', i, 6);
+
+  window.testing = {
+    assertOk() {
+      if (failures.length) throw new Error(failures.join('; '));
+      return true;
+    },
+    printTimeoutState() { console.warn(failures.join('; ')); },
+  };
+</script>
