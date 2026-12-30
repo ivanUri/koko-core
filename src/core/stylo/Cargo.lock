@@ -472,6 +472,7 @@ name = "koko-stylo"
 version = "0.1.0"
 dependencies = [
  "app_units",
+ "cssparser",
  "euclid",
  "selectors",
  "servo_arc",
