@@ -973,6 +973,11 @@ impl TElement for KokoElement {
         }
         let record = self.record()?;
         let attr_text: &str = attr.as_ref();
+        // An absent attribute is not an empty one: `[x]` and `:not([x])`
+        // depend on the difference, and the DOM callback reports both alike.
+        if !record.attribute_names.iter().any(|name| name == attr_text) {
+            return None;
+        }
         if attr_text == "id" {
             return Some(record.id.clone());
         }

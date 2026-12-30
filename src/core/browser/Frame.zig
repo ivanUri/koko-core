@@ -10127,6 +10127,10 @@ test "Frame: rewriting an attribute's value keeps the layout" {
     try std.testing.expect(frame._layout_dirty);
 }
 
+test "Frame: styles tell an absent attribute from an empty one" {
+    try testing.htmlRunner("regression/attribute_presence.html", .{});
+}
+
 test "Frame: retained layout topology handles DOM reparenting" {
     try testing.htmlRunner("regression/layout_child_topology_revisions.html", .{});
 }

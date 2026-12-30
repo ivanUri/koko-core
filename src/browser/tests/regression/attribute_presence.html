@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  div { width: 10px }
+  .present[data-x] { width: 20px }
+  .absent:not([data-x]) { width: 20px }
+  .named[id] { width: 20px }
+  .empty[data-x=""] { width: 20px }
+  .prefix[data-x^=""] { width: 20px }
+  .hidden[hidden] { width: 20px }
+</style>
+<body>
+<div class="present"></div><div class="absent"></div><div class="named"></div>
+<div class="empty"></div><div class="prefix"></div><div class="hidden"></div>
+</body>
+<script>
+const failures = [];
+const expect = (kind, wanted, when) => {
+  const got = getComputedStyle(document.querySelector('.' + kind)).width;
+  if (got !== wanted) failures.push([kind, when, wanted, got]);
+};
+const each = (when, present, absent) => {
+  for (const kind of ['present', 'named', 'empty', 'hidden']) expect(kind, present, when);
+  expect('absent', absent, when);
+};
+each('without', '10px', '20px');
+expect('prefix', '10px', 'without');
+const set = (value) => {
+  for (const element of document.querySelectorAll('div')) {
+    element.setAttribute('data-x', value);
+    element.setAttribute('hidden', value);
+    element.setAttribute('id', value);
+  }
+};
+set('');
+each('empty', '20px', '10px');
+for (const element of document.querySelectorAll('div')) {
+  element.removeAttribute('data-x');
+  element.removeAttribute('hidden');
+  element.removeAttribute('id');
+}
+each('removed', '10px', '20px');
+
+window.testing = {
+  assertOk: () => failures.length === 0,
+  printTimeoutState: () => console.log('attribute_presence', JSON.stringify(failures)),
+};
+</script>
