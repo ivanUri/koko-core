@@ -1519,6 +1519,15 @@ pub fn terminate(self: *Env) void {
     v8.v8__Isolate__TerminateExecution(self.isolate.handle);
 }
 
+/// A termination stays in force until the host cancels it. Native code that runs
+/// JavaScript for a binding (a custom element reaction) can catch the
+/// termination; request it again before returning to the caller's script.
+pub fn reassertTermination(self: *Env) void {
+    if (self.termination_requested.load(.acquire)) {
+        v8.v8__Isolate__TerminateExecution(self.isolate.handle);
+    }
+}
+
 pub fn isExecutionTerminating(self: *const Env) bool {
     return self.termination_requested.load(.acquire) or
         v8.v8__Isolate__IsExecutionTerminating(self.isolate.handle);

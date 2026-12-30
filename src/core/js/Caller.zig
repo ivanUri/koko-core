@@ -107,6 +107,7 @@ pub fn deinit(self: *Caller) void {
     // Script/function/task runners own the checkpoint after V8 returns. DOM
     // operations needing explicit same-turn progress use EventLoop helpers.
     ctx.env.checkpoint_pending = true;
+    ctx.env.reassertTermination();
 
     if (call_depth == 0) {
         ctx.pending_callback_exception = false;

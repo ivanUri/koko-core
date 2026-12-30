@@ -10322,6 +10322,49 @@ test "Frame: host termination remains visible outside V8 and cancel restores exe
     try testing.expectEqual(@as(i32, 42), try result.toI32());
 }
 
+test "Frame: a termination survives the native code that catches it" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+    const env = &testing.test_browser.env;
+
+    var scope: JS.Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    try scope.local.eval(
+        \\customElements.define('x-busy', class extends HTMLElement {
+        \\  connectedCallback() { const end = Date.now() + 600; while (Date.now() < end); }
+        \\});
+    , "termination-setup");
+
+    // Lands inside the callback, whose caller contains its exceptions.
+    const Terminator = struct {
+        fn run(target: *JS.Env) void {
+            @import("../../support/timer.zig").sleepNanoseconds(200 * std.time.ns_per_ms);
+            target.terminate();
+        }
+    };
+    const terminator = try std.Thread.spawn(.{}, Terminator.run, .{env});
+    defer terminator.join();
+    defer env.cancelTerminate();
+
+    var try_catch: JS.TryCatch = undefined;
+    try_catch.init(&scope.local);
+    defer try_catch.deinit();
+    const result = scope.local.eval(
+        \\const end = Date.now() + 3000;
+        \\while (Date.now() < end) {
+        \\  const element = document.createElement('x-busy');
+        \\  document.body.appendChild(element);
+        \\  element.remove();
+        \\}
+    , "termination-loop");
+    try std.testing.expect(std.meta.isError(result));
+}
+
 test "Frame: iframe navigation drops callbacks owned by the previous realm" {
     try testing.htmlRunner("regression/navigation_drops_stale_realm_callbacks.html", .{});
 }
