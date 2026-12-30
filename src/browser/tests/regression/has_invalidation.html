@@ -1,0 +1,153 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  .box { width: 10px }
+  .by-class:has(.mark) { width: 20px }
+  .by-attr:has([data-on=yes]) { width: 20px }
+  .by-tag:has(> em) { width: 20px }
+  .by-id:has(#chosen) { width: 20px }
+  .by-chain:has(.outer .inner) { width: 20px }
+  .without:not(:has(.mark)) { width: 30px }
+  .by-not:has(u.k:not([data-off])) { width: 20px }
+  .by-sibling:has(.mark + i) { width: 20px }
+  .by-position:has(b:last-child) { width: 20px }
+  .box.by-next:has(+ em.flag) { width: 20px }
+</style>
+<body>
+<div id="host"></div>
+</body>
+<script>
+// Each value is read before and after a change, so a style kept too long shows.
+const failures = [];
+let step = 0;
+const expect = (wanted, element) => {
+  step += 1;
+  const got = getComputedStyle(element).width;
+  if (got !== wanted) failures.push([step, element.className, wanted, got]);
+};
+const host = document.getElementById('host');
+const make = (kind, html) => {
+  host.innerHTML = `<div class="box ${kind}">${html}</div>`;
+  return host.firstChild;
+};
+
+const run = () => {
+  let box = make('by-class', '<span><u></u></span>');
+  const leaf = box.querySelector('u');
+  expect('10px', box);
+  leaf.className = 'mark';
+  expect('20px', box);
+  leaf.className = 'other';
+  expect('10px', box);
+
+  // A subtree whose match is deep inside, inserted, moved and removed.
+  const wrap = document.createElement('section');
+  wrap.innerHTML = '<p><u class="mark"></u></p>';
+  box.appendChild(wrap);
+  expect('20px', box);
+  host.appendChild(wrap);
+  expect('10px', box);
+  box.insertBefore(wrap, box.firstChild);
+  expect('20px', box);
+  wrap.remove();
+  expect('10px', box);
+  box.innerHTML = '<p><u class="mark"></u></p>';
+  expect('20px', box);
+  box.textContent = 'gone';
+  expect('10px', box);
+
+  box = make('by-attr', '<span></span>');
+  const span = box.firstChild;
+  expect('10px', box);
+  span.setAttribute('data-on', 'yes');
+  expect('20px', box);
+  span.setAttribute('data-on', 'no');
+  expect('10px', box);
+  span.setAttribute('data-on', 'yes');
+  expect('20px', box);
+  span.removeAttribute('data-on');
+  expect('10px', box);
+
+  box = make('by-tag', '');
+  expect('10px', box);
+  box.appendChild(document.createElement('em'));
+  expect('20px', box);
+  box.firstChild.remove();
+  expect('10px', box);
+
+  box = make('by-id', '<span></span>');
+  expect('10px', box);
+  box.firstChild.id = 'chosen';
+  expect('20px', box);
+  box.firstChild.removeAttribute('id');
+  expect('10px', box);
+
+  box = make('by-chain', '<p><u class="inner"></u></p>');
+  expect('10px', box);
+  box.firstChild.className = 'outer';
+  expect('20px', box);
+  box.firstChild.className = '';
+  expect('10px', box);
+
+  box = make('without', '<span></span>');
+  expect('30px', box);
+  box.firstChild.classList.add('mark');
+  expect('10px', box);
+
+  box = make('by-not', '<u class="k" data-off></u>');
+  expect('10px', box);
+  box.firstChild.removeAttribute('data-off');
+  expect('20px', box);
+  box.firstChild.setAttribute('data-off', '');
+  expect('10px', box);
+
+  // Changes to an element no argument names, between two that one does.
+  box = make('by-sibling', '<u class="mark"></u><i></i>');
+  expect('20px', box);
+  const between = document.createElement('s');
+  box.insertBefore(between, box.lastChild);
+  expect('10px', box);
+  between.remove();
+  expect('20px', box);
+
+  box = make('by-position', '<b></b>');
+  expect('20px', box);
+  const tail = box.appendChild(document.createElement('s'));
+  expect('10px', box);
+  tail.remove();
+  expect('20px', box);
+
+  box = make('by-next', '');
+  const flag = document.createElement('em');
+  flag.className = 'flag';
+  host.appendChild(flag);
+  expect('20px', box);
+  const gap = document.createElement('s');
+  host.insertBefore(gap, flag);
+  expect('10px', box);
+  gap.remove();
+  expect('20px', box);
+};
+
+// Arguments that names cannot describe.
+const unkeyed = () => {
+  const style = document.createElement('style');
+  style.textContent = '.by-rest:has(:not(u)) { width: 20px }';
+  document.head.appendChild(style);
+  const box = make('by-rest', '<u></u>');
+  expect('10px', box);
+  box.appendChild(document.createElement('s'));
+  expect('20px', box);
+};
+
+run();
+// The same with a MutationObserver, which reports changes by another path.
+new MutationObserver(() => {}).observe(host, { subtree: true, childList: true });
+run();
+unkeyed();
+
+window.testing = {
+  assertOk: () => step > 0 && failures.length === 0,
+  printTimeoutState: () => console.log('has_invalidation', JSON.stringify(failures.slice(0, 12))),
+};
+</script>

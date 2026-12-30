@@ -207,6 +207,8 @@ struct Engine {
     /// How far a DOM mutation can reach through the selectors of the current
     /// stylesheets. Derived state: rebuilt on every stylesheet replacement.
     dependencies: SelectorDependencies,
+    /// A change since the last flush that a `:has()` argument could see.
+    has_reached: bool,
     metrics: StyloMetrics,
     last_error: String,
     /// A node record read in the current epoch needs no second read. An epoch
@@ -221,10 +223,12 @@ fn invalidation_bit(kind: u32) -> u32 {
 
 /// What the current selectors let a DOM mutation reach, beyond the mutated
 /// element and its descendants.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 struct SelectorDependencies {
-    /// Any element: `:has()`, or a shadow tree stylesheet.
+    /// Any element: a shadow tree stylesheet.
     unbounded: bool,
+    /// What `:has()` can reach.
+    has: HasDependencies,
     /// An element's attributes or state can restyle its siblings.
     attributes_reach_siblings: bool,
     /// An element's children or text can restyle its siblings.
@@ -257,7 +261,11 @@ impl SelectorDependencies {
             let byte = bytes[index];
             index += 1;
             if byte == b'\\' {
-                // An escaped character is part of a name, never syntax.
+                // An escaped character is part of a name, never syntax. Keep a
+                // mark that the name is not spelled out here.
+                if quote.is_none() {
+                    prelude.push(byte);
+                }
                 index += 1;
                 continue;
             }
@@ -304,7 +312,7 @@ impl SelectorDependencies {
             return;
         }
         if prelude.contains(":has(") {
-            self.unbounded = true;
+            self.has.add_prelude(prelude);
         }
         let sibling = prelude.contains('+') || prelude.contains('~');
         // `:nth-child(2n+1)` has a `+` of its own; widening is then merely
@@ -315,6 +323,241 @@ impl SelectorDependencies {
         if sibling && prelude.contains(":empty") {
             self.content_reaches_siblings = true;
         }
+    }
+}
+
+/// Element names a selector requires, compared without case: quirks mode
+/// matches ids and classes so.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+struct Names {
+    ids: HashSet<String>,
+    classes: HashSet<String>,
+    tags: HashSet<String>,
+    attributes: HashSet<String>,
+}
+
+impl Names {
+    fn is_empty(&self) -> bool {
+        self.ids.is_empty()
+            && self.classes.is_empty()
+            && self.tags.is_empty()
+            && self.attributes.is_empty()
+    }
+
+    fn matches(&self, record: &dom_adapter::NodeRecord) -> bool {
+        let has = |set: &HashSet<String>, name: &str| {
+            !set.is_empty() && set.contains(&name.to_ascii_lowercase())
+        };
+        record.info.kind == dom_adapter::NODE_KIND_ELEMENT
+            && (has(&self.tags, &record.tag)
+                || has(&self.ids, &record.id)
+                || record.classes.iter().any(|class| has(&self.classes, class))
+                || record.attribute_names.iter().any(|name| has(&self.attributes, name)))
+    }
+}
+
+/// One name a compound requires, the most selective kind it has.
+struct CompoundName<'a> {
+    kind: u8,
+    name: &'a str,
+    /// It matches by position among its siblings.
+    positional: bool,
+}
+
+/// The names `:has()` arguments look for. A change can only alter what a
+/// `:has()` matches if an element it changes, inserts or removes carries one,
+/// or if it changes the siblings of one that reads its siblings.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+struct HasDependencies {
+    /// An argument not reducible to names: it reads state, or one of its
+    /// compounds can match any element.
+    any: bool,
+    names: Names,
+    /// Compounds matched by position or through a sibling combinator.
+    siblings: Names,
+}
+
+impl HasDependencies {
+    /// Whether changes can be told apart by name.
+    fn keyed(&self) -> bool {
+        !self.any && !self.names.is_empty()
+    }
+
+    /// `prelude` is lowercased, without quoted text.
+    fn add_prelude(&mut self, prelude: &str) {
+        let mut rest = prelude;
+        while let Some(start) = rest.find(":has(") {
+            rest = &rest[start + ":has(".len()..];
+            match Self::closing(rest) {
+                Some(end) => self.add_argument(&rest[..end]),
+                None => self.any = true,
+            }
+        }
+    }
+
+    /// Where the parenthesis opened just before `text` closes.
+    fn closing(text: &str) -> Option<usize> {
+        let mut depth = 1usize;
+        text.bytes().position(|byte| {
+            match byte {
+                b'(' => depth += 1,
+                b')' => depth -= 1,
+                _ => {}
+            }
+            depth == 0
+        })
+    }
+
+    /// Cut at the characters `separator` accepts outside brackets and
+    /// parentheses, dropping empty pieces.
+    fn split(text: &str, separator: fn(char) -> bool) -> Vec<&str> {
+        let mut pieces = Vec::new();
+        let (mut depth, mut start) = (0usize, 0);
+        for (at, c) in text.char_indices() {
+            match c {
+                '[' | '(' => depth += 1,
+                ']' | ')' => depth = depth.saturating_sub(1),
+                _ if depth == 0 && separator(c) => {
+                    pieces.push(&text[start..at]);
+                    start = at + c.len_utf8();
+                }
+                _ => {}
+            }
+        }
+        pieces.push(&text[start..]);
+        pieces.retain(|piece| !piece.is_empty());
+        pieces
+    }
+
+    fn add_argument(&mut self, argument: &str) {
+        if argument.contains('\\') {
+            self.any = true;
+            return;
+        }
+        for complex in Self::split(argument, |c| c == ',') {
+            // Every compound of a chain holding `+` or `~` reads siblings.
+            let adjacent =
+                Self::split(complex, |c| c == '+' || c == '~').len() > 1
+                    || complex.trim_start().starts_with(['+', '~']);
+            let compounds = Self::split(complex, |c| c.is_whitespace() || "+~>".contains(c));
+            if compounds.is_empty() {
+                self.any = true;
+            }
+            for compound in compounds {
+                let Some(found) = Self::compound_name(compound) else {
+                    self.any = true;
+                    continue;
+                };
+                let sets = [
+                    Some(&mut self.names),
+                    (adjacent || found.positional).then_some(&mut self.siblings),
+                ];
+                for names in sets.into_iter().flatten() {
+                    let set = match found.kind {
+                        0 => &mut names.ids,
+                        1 => &mut names.classes,
+                        2 => &mut names.tags,
+                        _ => &mut names.attributes,
+                    };
+                    set.insert(found.name.to_owned());
+                }
+            }
+        }
+    }
+
+    /// `None` when the compound can match any element, or reads more than
+    /// the element, its attributes and its position.
+    fn compound_name(compound: &str) -> Option<CompoundName<'_>> {
+        let is_name = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_' || !c.is_ascii();
+        let name_end = |text: &str| text.find(|c: char| !is_name(c)).unwrap_or(text.len());
+        let mut found: Option<(u8, &str)> = None;
+        let mut positional = false;
+        let mut require = |kind: u8, name| {
+            if found.is_none_or(|(best, _)| kind < best) {
+                found = Some((kind, name));
+            }
+        };
+        let mut rest = compound;
+        while let Some(first) = rest.chars().next() {
+            match first {
+                '*' => rest = &rest[1..],
+                '[' => {
+                    let end = rest.find(']')?;
+                    let inner = rest[1..end].trim_start();
+                    let length = name_end(inner);
+                    let after = inner[length..].trim_start();
+                    // `[ns|name]` names another attribute; `|=` is an operator.
+                    if length == 0 || (after.starts_with('|') && !after.starts_with("|=")) {
+                        return None;
+                    }
+                    require(3, &inner[..length]);
+                    rest = &rest[end + 1..];
+                }
+                ':' => {
+                    let body = &rest[1..];
+                    let length = name_end(body);
+                    let pseudo = &body[..length];
+                    let after = &body[length..];
+                    let argument = match after.strip_prefix('(') {
+                        Some(inner) => {
+                            let end = Self::closing(inner)?;
+                            rest = &inner[end + 1..];
+                            Some(&inner[..end])
+                        }
+                        None => {
+                            rest = after;
+                            None
+                        }
+                    };
+                    match (pseudo, argument) {
+                        // These test the element itself, which its own name
+                        // already covers.
+                        ("not" | "is" | "where", Some(list)) => {
+                            for branch in Self::split(list, |c| c == ',') {
+                                let branch = branch.trim();
+                                let complex = Self::split(branch, |c| {
+                                    c.is_whitespace() || "+~>".contains(c)
+                                });
+                                if complex.len() != 1 || branch.contains(':') {
+                                    return None;
+                                }
+                            }
+                        }
+                        (
+                            "first-child" | "last-child" | "only-child" | "first-of-type"
+                            | "last-of-type" | "only-of-type",
+                            None,
+                        ) => positional = true,
+                        (
+                            "nth-child" | "nth-last-child" | "nth-of-type" | "nth-last-of-type",
+                            Some(step),
+                        ) if !step.contains(" of ") => positional = true,
+                        _ => return None,
+                    }
+                }
+                _ => {
+                    let prefix = usize::from(first == '.' || first == '#');
+                    let body = &rest[prefix..];
+                    let length = name_end(body);
+                    // A namespace, or syntax this does not read.
+                    if length == 0 || body[length..].starts_with('|') {
+                        return None;
+                    }
+                    let kind = match first {
+                        '#' => 0,
+                        '.' => 1,
+                        _ => 2,
+                    };
+                    require(kind, &body[..length]);
+                    rest = &body[length..];
+                }
+            }
+        }
+        found.map(|(kind, name)| CompoundName {
+            kind,
+            name,
+            positional,
+        })
     }
 }
 
@@ -363,6 +606,7 @@ impl Engine {
             ),
             invalidation_generation: 0,
             dependencies: SelectorDependencies::default(),
+            has_reached: false,
             metrics: StyloMetrics::default(),
             last_error: String::new(),
             read_epoch: 1,
@@ -529,11 +773,11 @@ impl Engine {
     /// reinsertion retains the record until this point; a later reinsertion
     /// recreates it through `sync_node`. Never probe a removed opaque pointer
     /// to decide whether it is still alive.
-    fn reclaim_removed_records(&mut self, removed_nodes: &HashSet<u64>) {
+    fn removed_subtree_records(&self, removed_nodes: &HashSet<u64>) -> Vec<u64> {
         if removed_nodes.is_empty() {
-            return;
+            return Vec::new();
         }
-        let candidates = self
+        self
             .node_records
             .keys()
             .copied()
@@ -551,7 +795,10 @@ impl Engine {
                     false
                 }
             })
-            .collect::<Vec<_>>();
+            .collect::<Vec<_>>()
+    }
+
+    fn reclaim_records(&mut self, candidates: Vec<u64>) {
         for node_id in candidates {
             self.node_records.remove(&node_id);
             self.computed_styles.remove(&node_id);
@@ -624,8 +871,16 @@ impl Engine {
         let document_wide = pending
             .values()
             .any(|&kinds| kinds & invalidation_bit(DOM_INVALIDATION_DOCUMENT) != 0);
-        // `:has()` and shadow stylesheets can reach any element.
-        if document_wide || (self.dependencies.unbounded && !pending.is_empty()) {
+        let removed = self.removed_subtree_records(&removed_nodes);
+        let has = &self.dependencies.has;
+        let has_reached = std::mem::take(&mut self.has_reached)
+            || (has.any && !pending.is_empty())
+            || (has.keyed()
+                && removed.iter().any(|node_id| {
+                    self.node_records.get(node_id).is_some_and(|record| has.names.matches(record))
+                }));
+        // Shadow stylesheets and `:has()` can reach any element.
+        if document_wide || has_reached || (self.dependencies.unbounded && !pending.is_empty()) {
             if !self.computed_styles.is_empty() {
                 let cause = if document_wide {
                     &mut self.metrics.document_clears
@@ -654,7 +909,7 @@ impl Engine {
                 self.computed_style_revisions.remove(&node_id);
             }
         }
-        self.reclaim_removed_records(&removed_nodes);
+        self.reclaim_records(removed);
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
     }
 
@@ -665,6 +920,11 @@ impl Engine {
         self.metrics.dom_invalidations = self.metrics.dom_invalidations.wrapping_add(1);
         self.end_read_epoch();
         let node_id = node as usize as u64;
+        let track_has = !self.has_reached && self.dependencies.has.keyed();
+        // The names the element carried before this change.
+        if track_has && kind == DOM_INVALIDATION_ATTRIBUTES {
+            self.has_reached = self.record_has_name(node_id);
+        }
         if kind != DOM_INVALIDATION_NODE_REMOVED {
             let status = self.sync_node(node, None);
             if status != StyloStatus::Ok {
@@ -680,6 +940,18 @@ impl Engine {
                 // detached-node state so reinsertion does not lose pending
                 // selector dependencies or style data.
                 self.pending_removed_nodes.remove(&node_id);
+            }
+            // A removed node is never read: its records are examined at the
+            // flush. Child list changes arrive as one of those two kinds.
+            if track_has && !self.has_reached {
+                self.has_reached = match kind {
+                    DOM_INVALIDATION_ATTRIBUTES => self.record_has_name(node_id),
+                    DOM_INVALIDATION_NODE_INSERTED => self.subtree_has_name(node_id),
+                    // The child list changed: what stayed may now match by
+                    // position, or no longer.
+                    DOM_INVALIDATION_SUBTREE => self.child_reads_siblings(node_id),
+                    _ => false,
+                };
             }
         } else {
             // Keep the sidecar for topology-sensitive invalidation and
@@ -702,6 +974,64 @@ impl Engine {
         StyloStatus::Ok
     }
 
+    fn record_has_name(&self, node_id: u64) -> bool {
+        self.node_records
+            .get(&node_id)
+            .is_some_and(|record| self.dependencies.has.names.matches(record))
+    }
+
+    fn child_reads_siblings(&mut self, parent: u64) -> bool {
+        if self.dependencies.has.siblings.is_empty() {
+            return false;
+        }
+        let Some(record) = self.ensure_node_record(parent) else {
+            return true;
+        };
+        let mut child = record.info.first_child_id;
+        let mut remaining = 1usize << 20;
+        while child != 0 {
+            let Some(next) = remaining.checked_sub(1) else {
+                return true;
+            };
+            remaining = next;
+            let Some(record) = self.ensure_node_record(child) else {
+                return true;
+            };
+            if self.dependencies.has.siblings.matches(record) {
+                return true;
+            }
+            child = record.info.next_sibling_id;
+        }
+        false
+    }
+
+    /// Read an inserted subtree. An unreadable or endless one counts as a match.
+    fn subtree_has_name(&mut self, root: u64) -> bool {
+        let mut stack = vec![root];
+        let mut remaining = 1usize << 20;
+        while let Some(node_id) = stack.pop() {
+            let Some(record) = self.ensure_node_record(node_id) else {
+                return true;
+            };
+            if self.dependencies.has.names.matches(record) {
+                return true;
+            }
+            let mut child = record.info.first_child_id;
+            while child != 0 {
+                let Some(next) = remaining.checked_sub(1) else {
+                    return true;
+                };
+                remaining = next;
+                stack.push(child);
+                let Some(record) = self.ensure_node_record(child) else {
+                    return true;
+                };
+                child = record.info.next_sibling_id;
+            }
+        }
+        false
+    }
+
     fn reset_document(&mut self) {
         // This is the only per-engine lifecycle boundary that proves no
         // detached node can be queried or reinserted again. Release all Rust
@@ -714,6 +1044,7 @@ impl Engine {
         self.pending_dom_invalidations.clear();
         self.pending_removed_nodes.clear();
         self.dependencies = SelectorDependencies::default();
+        self.has_reached = false;
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
     }
@@ -2158,8 +2489,49 @@ mod tests {
     }
 
     #[test]
+    fn has_arguments_reduce_to_names() {
+        let names = |values: &[&str]| values.iter().map(|v| v.to_string()).collect::<HashSet<_>>();
+        let mut found = SelectorDependencies::default();
+        found.scan(".a:has(> .b c.d, [data-x=\"+\"] #e) .f:not(:has(iframe[src])) {}");
+        let has = &found.has;
+        assert!(has.keyed() && has.siblings.is_empty());
+        assert_eq!(has.names.classes, names(&["b", "d"]));
+        assert_eq!(has.names.attributes, names(&["data-x"]));
+        assert_eq!(has.names.ids, names(&["e"]));
+        assert_eq!(has.names.tags, names(&["iframe"]));
+
+        let mut found = SelectorDependencies::default();
+        found.scan(
+            "p:has(+ br) {} p:has(>ol:first-child) {} p:has(.x:not([hidden], .y)) {} \
+             p:has(li:nth-child(2n + 1)) {} p:has(.m ~ .n) {}",
+        );
+        let has = &found.has;
+        assert!(has.keyed());
+        assert_eq!(has.names.classes, names(&["x", "m", "n"]));
+        assert_eq!(has.siblings.tags, names(&["br", "ol", "li"]));
+        assert_eq!(has.siblings.classes, names(&["m", "n"]));
+
+        for css in [
+            "p:has(:first-child) {}",
+            "p:has(.x:hover) {}",
+            "p:has(.x:empty) {}",
+            "p:has(:not(.x)) {}",
+            "p:has(.a:not(.b .c)) {}",
+            "p:has(li:nth-child(2 of .x)) {}",
+            "p:has(*) {}",
+            "p:has(.a\\:b) {}",
+            "p:has([xml|lang]) {}",
+            "p:has(svg|a) {}",
+        ] {
+            let mut found = SelectorDependencies::default();
+            found.scan(css);
+            assert!(found.has.any, "{css}");
+        }
+    }
+
+    #[test]
     fn relational_selectors_restyle_everything() {
-        assert!(retained_after("body:has(.x) {}", 6, DOM_INVALIDATION_SUBTREE).is_empty());
+        assert!(retained_after("body:has(:hover) {}", 6, DOM_INVALIDATION_SUBTREE).is_empty());
         assert!(retained_after(".a {}", 3, DOM_INVALIDATION_DOCUMENT).is_empty());
     }
 

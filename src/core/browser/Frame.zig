@@ -8331,7 +8331,7 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
         const removed = [_]*Node{child};
         self.childListChange(parent, &.{}, &removed, previous_sibling, next_sibling);
     } else if (was_connected) {
-        self.childListStyleChange(parent);
+        self.childListStyleChange(parent, &.{}, &.{child});
     }
 
     if (opts.will_be_reconnected) {
@@ -8588,7 +8588,10 @@ pub fn _insertNodeRelative(self: *Frame, comptime from_parser: bool, parent: *No
             const added = [_]*Node{child};
             self.childListChange(parent, &added, &.{}, previous_sibling, next_sibling);
         } else if (parent_is_connected) {
-            self.childListStyleChange(parent);
+            // The fragment parser's <html> wrapper is unwrapped afterwards,
+            // and its children are reported then.
+            const wrapper = self._parse_mode == .fragment and child.is(Element.Html.Html) != null;
+            self.childListStyleChange(parent, if (wrapper) &.{} else &.{child}, &.{});
         }
     }
 
@@ -8953,9 +8956,18 @@ pub fn characterDataChange(
     }
 }
 
-/// Stylo must learn of a child list change whether or not anything observes it.
-fn childListStyleChange(self: *Frame, parent: *Node) void {
-    parent.ownerFrame(self).invalidateStyleEngine(.tree, parent);
+/// Stylo must learn of a child list change whether or not anything observes it,
+/// and of which nodes moved: a `:has()` can depend on any of them.
+fn childListStyleChange(
+    self: *Frame,
+    parent: *Node,
+    added_nodes: []const *Node,
+    removed_nodes: []const *Node,
+) void {
+    const owner = parent.ownerFrame(self);
+    owner.invalidateStyleEngine(.tree, parent);
+    for (removed_nodes) |removed| owner.invalidateStyleNodeLifecycle(removed, .node_removed);
+    for (added_nodes) |added| owner.invalidateStyleNodeLifecycle(added, .node_inserted);
 }
 
 /// Focus and checkedness match selectors without changing any attribute, and
@@ -9080,11 +9092,12 @@ pub fn parseHtmlAsChildren(self: *Frame, node: *Node, html: []const u8) !void {
             self.childListChange(node, &added, &.{}, previous_sibling, next_sibling);
         }
     } else {
+        const connected = node.isConnected();
         var it = node.childrenIterator();
         while (it.next()) |child| {
             child._parent = node;
+            if (connected) self.childListStyleChange(node, &.{child}, &.{});
         }
-        if (node.isConnected()) self.childListStyleChange(node);
     }
 
     // If the parser-built children are now part of a connected subtree, fire
@@ -10125,6 +10138,42 @@ test "Frame: rewriting an attribute's value keeps the layout" {
 
     try scope.local.eval("probe.setAttribute('data-state', 'closed')", "rewrite-attribute");
     try std.testing.expect(frame._layout_dirty);
+}
+
+test "Frame: :has() follows the changes its arguments can see" {
+    try testing.htmlRunner("regression/has_invalidation.html", .{});
+}
+
+test "Frame: a change no :has() argument can see keeps other styles" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    var scope: JS.Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    try scope.local.eval(
+        \\document.head.innerHTML = '<style>.card:has(.badge) { width: 10px }</style>';
+        \\document.body.innerHTML = '<div class="card"><p id="probe">text</p></div><aside></aside>';
+    , "has-setup");
+    try std.testing.expect(frame.flushLayout());
+    _ = frame.takeStyleWork();
+
+    try scope.local.eval(
+        \\const extra = document.createElement('span');
+        \\document.querySelector('aside').appendChild(extra);
+        \\extra.setAttribute('title', 'unrelated');
+        \\extra.remove();
+    , "has-unrelated");
+    try std.testing.expect(frame.flushLayout());
+    try std.testing.expectEqual(@as(u64, 0), frame.takeStyleWork().clear_has);
+
+    try scope.local.eval("document.getElementById('probe').className = 'badge'", "has-related");
+    try std.testing.expect(frame.flushLayout());
+    try std.testing.expect(frame.takeStyleWork().clear_has > 0);
 }
 
 test "Frame: styles tell an absent attribute from an empty one" {
