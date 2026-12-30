@@ -15,6 +15,7 @@ const std = @import("std");
 const URL = @import("../core/browser/URL.zig");
 const WaitGroup = @import("../support/wait_group.zig");
 const runtime_io = @import("../support/io.zig");
+const posix = @import("../support/posix.zig");
 
 const TestHTTPServer = @This();
 
@@ -39,7 +40,12 @@ pub fn deinit(self: *TestHTTPServer) void {
 pub fn stop(self: *TestHTTPServer) void {
     self.shutdown.store(true, .release);
     if (self.listener) |*listener| {
-        listener.socket.close(runtime_io.get());
+        // Closing a socket does not wake an accept() blocked on it on Linux;
+        // shutting it down does.
+        switch (@import("builtin").target.os.tag) {
+            .linux => posix.shutdown(listener.socket.handle, .recv) catch {},
+            else => listener.socket.close(runtime_io.get()),
+        }
     }
 }
 
@@ -79,8 +85,9 @@ fn handleConnection(self: *TestHTTPServer, conn: std.Io.net.Stream) !void {
 
     while (true) {
         var req = http_server.receiveHead() catch |err| switch (err) {
-            error.ReadFailed => continue,
-            error.HttpConnectionClosing => continue,
+            // The client is gone: reading again fails the same way at once,
+            // and the thread would spin for the rest of the run.
+            error.ReadFailed, error.HttpConnectionClosing => return,
             else => {
                 std.debug.print("Test HTTP Server error: {}\n", .{err});
                 return err;

@@ -20,11 +20,14 @@ document.body.appendChild(frame);
 frame.contentWindow.location.href =
   "navigation_drops_stale_realm_callbacks_target.html";
 
-setTimeout(() => {
+// Not before the stale timer was due, and not before the new child is there:
+// how long the navigation takes depends on the machine.
+const settle = () => {
+  if (frame.contentDocument?.body?.id !== "target") return setTimeout(settle, 20);
   const staleFired = localStorage.getItem("koko-stale-child-callback") === "fired";
   localStorage.removeItem("koko-stale-child-callback");
-  const childLoaded = frame.contentDocument?.body?.id === "target";
-  document.body.id = !staleFired && childLoaded ? "pass" : "fail";
-  document.body.textContent = JSON.stringify({staleFired, childLoaded});
-}, 100);
+  document.body.id = staleFired ? "fail" : "pass";
+  document.body.textContent = JSON.stringify({staleFired});
+};
+setTimeout(settle, 100);
 </script>
