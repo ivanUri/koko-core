@@ -1285,6 +1285,74 @@ fn clearLayoutProjectionRetry(self: *Frame, node: *Node) void {
     _ = self._layout_projection_retry_nodes.remove(node);
 }
 
+/// Whether a character data node takes part in layout. Comments and processing
+/// instructions never do; white space alone does only next to inline content
+/// or when it is preserved.
+fn generatesTextBox(self: *Frame, node: *Node) bool {
+    const cdata = switch (node._type) {
+        .cdata => |cdata| cdata,
+        else => return true,
+    };
+    switch (cdata._type) {
+        .comment, .processing_instruction => return false,
+        .text, .cdata_section => {},
+    }
+    if (!isCollapsibleSpace(node.getData().str())) return true;
+    const parent = node.parentElement() orelse return true;
+    const white_space = self.usedKeyword(parent.asNode(), "white-space") orelse return true;
+    if (!std.mem.eql(u8, white_space, "normal") and !std.mem.eql(u8, white_space, "nowrap")) return true;
+
+    switch (displayBox(self.usedKeyword(parent.asNode(), "display") orelse return true)) {
+        // Their white space between items is never rendered.
+        .flex_or_grid => return false,
+        .block => {},
+        .inline_level, .none => return true,
+    }
+    return self.besideInlineContent(node, .before) or self.besideInlineContent(node, .after);
+}
+
+/// Whether the nearest rendered sibling on one side is inline-level.
+fn besideInlineContent(self: *Frame, node: *Node, side: enum { before, after }) bool {
+    var sibling = node;
+    while (true) {
+        sibling = (if (side == .before) sibling.previousSibling() else sibling.nextSibling()) orelse return false;
+        if (sibling.is(Element)) |element| {
+            const display = self.usedKeyword(element.asNode(), "display") orelse return true;
+            switch (displayBox(display)) {
+                .none => continue,
+                .inline_level => return true,
+                .block, .flex_or_grid => return false,
+            }
+        }
+        switch (sibling._type) {
+            .cdata => |cdata| switch (cdata._type) {
+                .comment, .processing_instruction => continue,
+                .text, .cdata_section => if (!isCollapsibleSpace(sibling.getData().str())) return true,
+            },
+            else => {},
+        }
+    }
+}
+
+fn isCollapsibleSpace(text: []const u8) bool {
+    return std.mem.findNone(u8, text, " \t\n\r\x0c") == null;
+}
+
+/// A computed keyword, valid until the next layout property read.
+fn usedKeyword(self: *Frame, node: *Node, name: []const u8) ?[]const u8 {
+    const output = self._layout_property_buffer[0..];
+    const result = self._style_engine.layoutProperty(self.styleNodeId(node), name, output);
+    if (!result.isOk()) return null;
+    return output[0..result.bytes_written];
+}
+
+fn displayBox(display: []const u8) enum { none, block, flex_or_grid, inline_level } {
+    if (std.mem.eql(u8, display, "none")) return .none;
+    if (std.mem.startsWith(u8, display, "inline") or std.mem.eql(u8, display, "contents")) return .inline_level;
+    if (std.mem.endsWith(u8, display, "flex") or std.mem.endsWith(u8, display, "grid")) return .flex_or_grid;
+    return .block;
+}
+
 fn buildLayoutNode(
     self: *Frame,
     node: *Node,
@@ -1422,6 +1490,7 @@ fn buildLayoutNode(
     while (child) |child_node| : (child = child_node.nextSibling()) {
         switch (child_node._type) {
             .element, .cdata => {
+                if (!self.generatesTextBox(child_node)) continue;
                 const child_handle = self.buildLayoutNode(child_node, active_nodes) orelse return null;
                 children.append(self.call_arena, child_handle) catch return null;
             },
@@ -10205,6 +10274,10 @@ test "Frame: reading a scroll extent reads each node a bounded number of times" 
 
     try scope.local.eval("document.body.scrollHeight; document.body.scrollWidth", "scroll-read");
     try std.testing.expect(frame.takeStyleWork().dom_reads < 4000);
+}
+
+test "Frame: comments and collapsible white space take no room" {
+    try testing.htmlRunner("regression/layout_white_space.html", .{});
 }
 
 test "Frame: retained layout topology handles DOM reparenting" {

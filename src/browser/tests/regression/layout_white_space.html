@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<style>
+  body { margin: 0 }
+  div { margin: 0; padding: 0 }
+  .row { height: 20px }
+  #flex { display: flex; width: 300px }
+  #flex > div { width: 10px; height: 10px }
+</style>
+<div id="blocks">
+  <div class="row"></div>
+  <!-- a comment generates no box -->
+  <div class="row"></div>
+</div>
+<div id="comments"><!-- one --><!-- two --></div>
+<div id="hidden">
+  <div style="display: none">gone</div>
+</div>
+<div id="flex">
+  <div id="first"></div>
+  <div id="second"></div>
+</div>
+<div id="preserved" style="white-space: pre">
+<div class="row"></div></div>
+<div id="words"><span>one</span> <span>two</span></div>
+<script>
+  let passed = false;
+  window.testing = { assertOk: () => passed, printTimeoutState() {} };
+  function assert(value, message) {
+    if (value) return;
+    document.body.textContent = message;
+    throw new Error(message);
+  }
+  const left = (e) => e.getBoundingClientRect().left;
+
+  assert(blocks.offsetHeight === 40, 'between blocks: ' + blocks.offsetHeight);
+  assert(comments.offsetHeight === 0, 'comments only: ' + comments.offsetHeight);
+  assert(hidden.offsetHeight === 0, 'around a hidden element: ' + hidden.offsetHeight);
+  assert(left(first) === left(flex), 'flex edge: ' + (left(first) - left(flex)));
+  assert(left(second) - left(first) === 10, 'flex gap: ' + (left(second) - left(first)));
+  assert(preserved.offsetHeight > 20, 'preserved: ' + preserved.offsetHeight);
+
+  // The same text takes space again once something inline sits beside it.
+  blocks.insertBefore(document.createTextNode('word'), blocks.firstElementChild);
+  assert(blocks.offsetHeight > 40, 'text added: ' + blocks.offsetHeight);
+  assert(words.offsetHeight > 0, 'inline content: ' + words.offsetHeight);
+  passed = true;
+</script>
