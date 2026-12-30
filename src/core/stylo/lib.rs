@@ -619,12 +619,17 @@ impl Engine {
     }
 
     fn set_read_batch(&mut self, open: bool) {
+        let outer = self.read_batch_depth == 0;
         if open {
             self.read_batch_depth = self.read_batch_depth.saturating_add(1);
         } else {
             self.read_batch_depth = self.read_batch_depth.saturating_sub(1);
         }
-        self.end_read_epoch();
+        // Only the outermost batch bounds an epoch: a nested one is opened by
+        // a reader that the outer caller already promised not to mutate under.
+        if outer || self.read_batch_depth == 0 {
+            self.end_read_epoch();
+        }
     }
 
     fn error(&mut self, status: StyloStatus, message: impl Into<String>) -> StyloStatus {

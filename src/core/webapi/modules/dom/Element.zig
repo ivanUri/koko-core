@@ -1695,6 +1695,10 @@ const StyloHiddenOptions = struct {
 };
 
 fn styloHidden(self: *Element, frame: *Frame, options: StyloHiddenOptions) bool {
+    // The walk queries every ancestor, each of which reads the chain above it.
+    frame.styleEngine().setReadBatch(true);
+    defer frame.styleEngine().setReadBatch(false);
+
     var current: ?*Element = self;
     var guard: u32 = 0;
     while (current) |element| {

@@ -6819,6 +6819,10 @@ fn isIntersectionObserverRegistered(self: *const Frame, observer: *const Interse
 
 pub fn checkIntersections(self: *Frame) !void {
     if (self._realm_state != .active) return;
+    // Measuring only reads the DOM, and targets share most of their ancestors.
+    // Callbacks run later, from the delivery microtask.
+    self._style_engine.setReadBatch(true);
+    defer self._style_engine.setReadBatch(false);
     for (self._intersection_observers.items) |observer| {
         try observer.checkIntersections(self);
     }
@@ -10278,6 +10282,35 @@ test "Frame: reading a scroll extent reads each node a bounded number of times" 
 
 test "Frame: comments and collapsible white space take no room" {
     try testing.htmlRunner("regression/layout_white_space.html", .{});
+}
+
+test "Frame: visibility and intersection checks share what they read" {
+    defer testing.reset();
+    const frame = try testing.test_session.createPage();
+    defer testing.test_session.removePage();
+    try frame.navigate("about:blank", .{});
+    var runner = try testing.test_session.runner(.{});
+    try runner.wait(.{ .ms = 1000 });
+
+    var scope: JS.Local.Scope = undefined;
+    frame.js.localScope(&scope);
+    defer scope.deinit();
+    // A deep chain under many observed siblings.
+    try scope.local.eval(
+        \\let parent = document.body;
+        \\for (let i = 0; i < 50; i++) parent = parent.appendChild(document.createElement('div'));
+        \\window.observer = new IntersectionObserver(() => {});
+        \\for (let i = 0; i < 50; i++) observer.observe(parent.appendChild(document.createElement('p')));
+        \\window.leaf = parent.lastElementChild;
+        \\leaf.getBoundingClientRect();
+    , "shared-setup");
+    _ = frame.takeStyleWork();
+
+    try scope.local.eval("leaf.checkVisibility()", "shared-visibility");
+    try std.testing.expect(frame.takeStyleWork().dom_reads < 250);
+
+    try frame.checkIntersections();
+    try std.testing.expect(frame.takeStyleWork().dom_reads < 1000);
 }
 
 test "Frame: retained layout topology handles DOM reparenting" {
