@@ -95,10 +95,12 @@ pub fn ensureNavigationTimingEntry(self: *Performance, url: []const u8, transfer
     _ = try NavigationTimingEntry.init(url, transfer_size, frame);
 }
 
-/// A monotonic microsecond timestamp on this document's timeline.
+/// A monotonic microsecond timestamp on this document's timeline, on the same
+/// quantized clock as `now()`: a raw reading could land after a later `now()`.
 pub fn relativeTime(self: *const Performance, monotonic_us: u64) f64 {
-    if (monotonic_us <= self._monotonic_origin_us) return 0;
-    return @as(f64, @floatFromInt(monotonic_us - self._monotonic_origin_us)) / 1000.0;
+    const at = coarsenTimestamp(monotonic_us);
+    if (at <= self._monotonic_origin_us) return 0;
+    return @as(f64, @floatFromInt(at - self._monotonic_origin_us)) / 1000.0;
 }
 
 pub fn addResourceEntry(self: *Performance, url: []const u8, info: ResourceInfo, frame: *Frame) !void {
@@ -1436,6 +1438,16 @@ test "Performance: the coarsened clock never runs backwards" {
         const current = coarsenTimestamp(micros);
         try std.testing.expect(current >= previous);
         previous = current;
+    }
+}
+
+test "Performance: recorded timestamps share the clock of now()" {
+    var performance = Performance.init();
+    performance._monotonic_origin_us = 0;
+    // 1_000_049 rounds down, so the raw reading is ahead of the clock.
+    for ([_]u64{ 1_000_000, 1_000_049, 1_000_050, 1_234_567 }) |raw| {
+        const expected = @as(f64, @floatFromInt(coarsenTimestamp(raw))) / 1000.0;
+        try std.testing.expectEqual(expected, performance.relativeTime(raw));
     }
 }
 
