@@ -133,7 +133,11 @@ pub fn readSource(source: js.Value, local: *const js.Local) !?Source {
         const width = canvas.getWidth();
         const height = canvas.getHeight();
         if (width == 0 or height == 0) return null;
-        const pixels = if (canvas._pixel_buffer) |buffer| buffer.pixels else null;
+        // An oversized canvas has an empty bitmap: no pixels to sample.
+        const pixels = if (canvas._pixel_buffer) |buffer|
+            if (buffer.pixels.len == 0) null else buffer.pixels
+        else
+            null;
         return .{ .width = width, .height = height, .pixels = pixels };
     }
     if (element.is(Image)) |image| {

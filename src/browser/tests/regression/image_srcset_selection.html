@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body id="pending">
+<script>
+  const testing = {
+    assertOk() { return document.body.id === 'pass'; },
+    printTimeoutState() { console.log(document.body.textContent); },
+  };
+</script>
+<script type="module">
+const small = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAC';
+const big = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAE';
+const failures = [];
+const check = (label, expected, actual) => {
+  if (expected !== actual) failures.push(`${label}: expected ${expected}, got ${actual}`);
+};
+const load = (attributes) => new Promise((resolve) => {
+  const image = new Image();
+  image.onload = () => resolve(image);
+  image.onerror = () => { failures.push(`error for ${JSON.stringify(attributes)}`); resolve(image); };
+  for (const [name, value] of Object.entries(attributes)) image.setAttribute(name, value);
+});
+
+try {
+  // srcset alone loads, and the natural size is density corrected.
+  const only = await load({ srcset: `${big} 2x` });
+  check('complete', true, only.complete);
+  check('currentSrc', big, only.currentSrc);
+  check('src stays empty', '', only.src);
+  check('natural width', 4, only.naturalWidth);
+  check('natural height', 2, only.naturalHeight);
+
+  // Width descriptors take their density from sizes: 8w in 2px is 4x.
+  const sized = await load({ sizes: '2px', srcset: `${big} 8w` });
+  check('width descriptor', 2, sized.naturalWidth);
+
+  const chosen = await load({ src: small, srcset: `${big} 2x` });
+  check('density choice', window.devicePixelRatio > 1 ? big : small, chosen.currentSrc);
+  check('choice natural width', 4, chosen.naturalWidth);
+
+  const empty = new Image();
+  empty.srcset = ',';
+  check('no usable candidate is complete', true, empty.complete);
+} catch (e) {
+  failures.push(String(e));
+}
+document.body.textContent = failures.join('\n') || 'pass';
+document.body.id = failures.length ? 'fail' : 'pass';
+</script>

@@ -61,6 +61,9 @@ factory: Factory,
 // objects allocate out of this.
 frame_arena: Allocator,
 
+/// Blocks of frame_arena holding canvas bitmaps, reused after a resize.
+pixel_pool: @import("../../support/byte_pool.zig") = .{},
+
 // Stable allocator for identity_map buckets and TaggedOpaque nodes. Kept
 // separate from frame_arena so hash-table metadata is not perturbed by high-
 // churn DOM/audio allocations and is only released on Page teardown.

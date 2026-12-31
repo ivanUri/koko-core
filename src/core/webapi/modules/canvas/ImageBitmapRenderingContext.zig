@@ -22,14 +22,14 @@ pub fn transferFromImageBitmap(self: *ImageBitmapRenderingContext, bitmap: ?*Ima
         .worker => return error.InvalidStateError,
     };
     const source = bitmap orelse {
-        canvas._pixel_buffer = null;
+        canvas.discardPixelBuffer();
         return;
     };
     if (source._closed) return error.InvalidStateError;
 
     try canvas.setWidth(source._width, frame);
     try canvas.setHeight(source._height, frame);
-    canvas._pixel_buffer = null;
+    canvas.discardPixelBuffer();
     if (source._pixels) |pixels| {
         const buffer = try canvas.getOrCreatePixelBuffer(frame);
         if (buffer.pixels.len == pixels.len) @memcpy(buffer.pixels, pixels);

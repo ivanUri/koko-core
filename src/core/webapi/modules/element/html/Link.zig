@@ -499,7 +499,7 @@ const PreloadLoad = struct {
         const self: *PreloadLoad = @ptrCast(@alignCast(ctx));
         // Always clear loading + release arena; do not require deliverable.
         if (self.link._preload_loading) self.link._preload_loading = false;
-        self.frame.completeImagePreload(self.preload_key, false, &.{}) catch {};
+        self.frame.completeImagePreload(self.preload_key, false, .unknown) catch {};
         self.finish();
     }
 
@@ -512,7 +512,7 @@ const PreloadLoad = struct {
         if (!self.deliverable()) return;
 
         const ok = self.status >= 200 and self.status <= 299;
-        try self.frame.completeImagePreload(self.preload_key, ok, self.probe.items);
+        try self.frame.completeImagePreload(self.preload_key, ok, Element.Html.Image.inspect(self.probe.items));
         if (ok) {
             try self.frame.queueLoad(self.link._proto);
         } else {
@@ -524,7 +524,7 @@ const PreloadLoad = struct {
         const self: *PreloadLoad = @ptrCast(@alignCast(ctx));
         defer self.finish();
         self.link._preload_loading = false;
-        self.frame.completeImagePreload(self.preload_key, false, &.{}) catch {};
+        self.frame.completeImagePreload(self.preload_key, false, .unknown) catch {};
         if (!self.deliverable()) return;
         self.dispatchError() catch {};
     }

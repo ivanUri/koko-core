@@ -482,6 +482,7 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         .context = context,
         .arena = global.arena,
         .call_arena = params.call_arena,
+        .byte_pool = &context.byte_pool,
         ._factory = global._factory,
         ._scheduler = &context.scheduler,
     };

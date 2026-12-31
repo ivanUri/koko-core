@@ -50,6 +50,13 @@ pub fn put(self: *Cache, metadata: CachedMetadata, body: []const u8) !void {
     };
 }
 
+/// Largest body worth retaining for put.
+pub fn maxEntrySize(self: *const Cache) usize {
+    return switch (self.kind) {
+        inline else => |*c| c.max_entry_bytes,
+    };
+}
+
 /// Remove a cached entry for `url`. No-ops if the entry doesn't exist.
 pub fn evict(self: *Cache, url: []const u8) void {
     return switch (self.kind) {

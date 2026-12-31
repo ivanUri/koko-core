@@ -37,6 +37,7 @@ const IS_DEBUG = @import("builtin").optimize == .debug;
 
 // Loosely maps to a Browser Page or Worker.
 const Context = @This();
+const BytePool = @import("../../support/byte_pool.zig");
 
 pub const GlobalScope = union(enum) {
     frame: *Frame,
@@ -118,6 +119,9 @@ call_depth: usize = 0,
 pending_callback_exception: bool = false,
 
 terminal_resources: std.ArrayList(TerminalResource) = .empty,
+
+/// Reusable blocks of execution.arena for bytes on their way into JS.
+byte_pool: BytePool = .{},
 
 // When a Caller is active (V8->Zig callback), this points to its Local.
 // When null, Zig->V8 calls must create a js.Local.Scope and initialize via

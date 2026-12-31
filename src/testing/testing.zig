@@ -736,6 +736,21 @@ fn testHTTPHandler(req: *std.http.Server.Request) !void {
         });
     }
 
+    if (std.mem.startsWith(u8, path, "/patterned-body?seed=")) {
+        // Large enough to arrive in many chunks; byte i is a function of the
+        // seed, so reused or crossed buffers are detectable.
+        const seed = try std.fmt.parseInt(usize, path["/patterned-body?seed=".len..], 10);
+        const body = try std.heap.smp_allocator.alloc(u8, 300_000);
+        defer std.heap.smp_allocator.free(body);
+        for (body, 0..) |*byte, i| byte.* = @intCast('a' + (seed + i + (i >> 8)) % 26);
+        return req.respond(body, .{
+            .extra_headers = &.{
+                .{ .name = "Content-Type", .value = "text/plain" },
+                .{ .name = "Cache-Control", .value = "no-store" },
+            },
+        });
+    }
+
     if (std.mem.eql(u8, path, "/policy.css")) {
         return req.respond("#policy-target { color: rgb(1, 2, 3); }", .{
             .extra_headers = &.{

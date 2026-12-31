@@ -3173,7 +3173,8 @@ pub const HeadersForRequestOpts = struct {
 
 pub const ImagePreloadResult = struct {
     ok: bool,
-    probe: []const u8,
+    /// What the response headers say; the bytes themselves are not retained.
+    image: Element.Html.Image.Encoded = .unknown,
 };
 
 pub const ImagePreloadCallback = *const fn (ctx: *anyopaque, result: ImagePreloadResult) anyerror!void;
@@ -3185,7 +3186,7 @@ const ImagePreloadWaiter = struct {
 
 const ImagePreloadEntry = struct {
     state: enum { loading, complete } = .loading,
-    result: ImagePreloadResult = .{ .ok = false, .probe = &.{} },
+    result: ImagePreloadResult = .{ .ok = false },
     waiters: std.ArrayListUnmanaged(ImagePreloadWaiter) = .empty,
 };
 
@@ -3242,24 +3243,21 @@ pub fn useImagePreload(
 }
 
 /// Complete exactly one preload generation and notify all matching consumers.
-pub fn completeImagePreload(self: *Frame, key: []const u8, ok: bool, probe: []const u8) !void {
+pub fn completeImagePreload(self: *Frame, key: []const u8, ok: bool, image: Element.Html.Image.Encoded) !void {
     const entry = self._image_preloads.getPtr(key) orelse return;
     if (entry.state == .complete) return;
 
     if (!ok) {
         const removed = self._image_preloads.fetchRemove(key) orelse return;
         for (removed.value.waiters.items) |waiter| {
-            waiter.callback(waiter.ctx, .{ .ok = false, .probe = &.{} }) catch |err| {
+            waiter.callback(waiter.ctx, .{ .ok = false }) catch |err| {
                 log.warn(.browser, "image preload consumer", .{ .err = err });
             };
         }
         return;
     }
 
-    entry.result = .{
-        .ok = true,
-        .probe = if (probe.len == 0) &.{} else try self.arena.dupe(u8, probe),
-    };
+    entry.result = .{ .ok = true, .image = image };
     entry.state = .complete;
 
     const waiters = entry.waiters.items;
@@ -10663,6 +10661,22 @@ test "Frame: image error event is queued after src setter returns" {
 
 test "Frame: stale image request generation cannot dispatch events" {
     try testing.htmlRunner("regression/image_stale_generation_event.html", .{});
+}
+
+test "Frame: fetch body bytes survive network block reuse" {
+    try testing.htmlRunner("regression/fetch_body_block_reuse.html", .{});
+}
+
+test "Frame: img loads the source selected from srcset" {
+    try testing.htmlRunner("regression/image_srcset_selection.html", .{});
+}
+
+test "Frame: canvas bitmap resets with its dimensions" {
+    try testing.htmlRunner("regression/canvas_bitmap_reset.html", .{});
+}
+
+test "Frame: getImageData reads past the coordinate range as transparent" {
+    try testing.htmlRunner("regression/canvas_get_image_data_far_coordinates.html", .{});
 }
 
 test "Frame: link preload error event is queued after DOM insertion" {

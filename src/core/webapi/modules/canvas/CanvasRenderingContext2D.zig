@@ -205,6 +205,7 @@ pub fn drawImage(self: *CanvasRenderingContext2D, source: js.Value, a: f64, b: f
 
     const max_x: f64 = @floatFromInt(buffer.width);
     const max_y: f64 = @floatFromInt(buffer.height);
+    // Whole pixels inside the buffer, so each is written without clipping.
     var y = @floor(std.math.clamp(@min(to[1], to[1] + to[3]), 0, max_y));
     while (y < std.math.clamp(@max(to[1], to[1] + to[3]), 0, max_y)) : (y += 1) {
         var x = @floor(std.math.clamp(@min(to[0], to[0] + to[2]), 0, max_x));
@@ -214,7 +215,7 @@ pub fn drawImage(self: *CanvasRenderingContext2D, source: js.Value, a: f64, b: f
             const sy = from[1] + (y + 0.5 - to[1]) / to[3] * from[3];
             if (sx < 0 or sy < 0 or sx >= full_width or sy >= full_height) continue;
             const offset = (@as(usize, @intFromFloat(sy)) * pixels.width + @as(usize, @intFromFloat(sx))) * 4;
-            buffer.fillRect(x, y, 1, 1, .{
+            buffer.blendPixel(@intFromFloat(x), @intFromFloat(y), .{
                 .r = copy[offset],
                 .g = copy[offset + 1],
                 .b = copy[offset + 2],
@@ -272,9 +273,11 @@ pub fn getImageData(
     const canvas_width = buffer.width;
     const canvas_height = buffer.height;
 
-    var dy: i32 = 0;
+    // The arguments span all of i32, so a source coordinate or a byte offset
+    // can leave that range: compute both in 64 bits.
+    var dy: i64 = 0;
     while (dy < sh) : (dy += 1) {
-        var dx: i32 = 0;
+        var dx: i64 = 0;
         while (dx < sw) : (dx += 1) {
             const src_x = sx + dx;
             const src_y = sy + dy;

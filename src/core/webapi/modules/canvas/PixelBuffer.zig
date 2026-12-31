@@ -126,26 +126,28 @@ pub const PixelBuffer = struct {
         }
 
         // Slow path: alpha blending
-        const src_alpha = @as(f32, @floatFromInt(rgba.a)) / 255.0;
-        const inv_alpha = 1.0 - src_alpha;
-
         var py: u32 = start_y;
         while (py < end_y) : (py += 1) {
             var px: u32 = start_x;
-            while (px < end_x) : (px += 1) {
-                const dst = self.getPixel(@intCast(px), @intCast(py));
-
-                // Straight-alpha source-over: normalize RGB by output alpha.
-                const dst_weight = @as(f32, @floatFromInt(dst.a)) / 255.0 * inv_alpha;
-                const out_alpha = src_alpha + dst_weight;
-                if (out_alpha == 0) continue;
-                const r = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.r)) * src_alpha + @as(f32, @floatFromInt(dst.r)) * dst_weight) / out_alpha))));
-                const g = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.g)) * src_alpha + @as(f32, @floatFromInt(dst.g)) * dst_weight) / out_alpha))));
-                const b = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.b)) * src_alpha + @as(f32, @floatFromInt(dst.b)) * dst_weight) / out_alpha))));
-                const a = @as(u8, @intFromFloat(@round(@min(255.0, out_alpha * 255.0))));
-                self.setPixel(@intCast(px), @intCast(py), .{ .r = r, .g = g, .b = b, .a = a });
-            }
+            while (px < end_x) : (px += 1) self.blendPixel(px, py, rgba);
         }
+    }
+
+    /// Straight-alpha source-over of one pixel inside the buffer.
+    pub fn blendPixel(self: *PixelBuffer, x: u32, y: u32, rgba: color.RGBA) void {
+        if (rgba.a == 255) return self.setPixel(x, y, rgba);
+        const src_alpha = @as(f32, @floatFromInt(rgba.a)) / 255.0;
+        const dst = self.getPixel(x, y);
+
+        // Normalize RGB by output alpha.
+        const dst_weight = @as(f32, @floatFromInt(dst.a)) / 255.0 * (1.0 - src_alpha);
+        const out_alpha = src_alpha + dst_weight;
+        if (out_alpha == 0) return;
+        const r = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.r)) * src_alpha + @as(f32, @floatFromInt(dst.r)) * dst_weight) / out_alpha))));
+        const g = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.g)) * src_alpha + @as(f32, @floatFromInt(dst.g)) * dst_weight) / out_alpha))));
+        const b = @as(u8, @intFromFloat(@round(@min(255.0, (@as(f32, @floatFromInt(rgba.b)) * src_alpha + @as(f32, @floatFromInt(dst.b)) * dst_weight) / out_alpha))));
+        const a = @as(u8, @intFromFloat(@round(@min(255.0, out_alpha * 255.0))));
+        self.setPixel(x, y, .{ .r = r, .g = g, .b = b, .a = a });
     }
 
     /// Clear a rectangle (transparent, no alpha blending).

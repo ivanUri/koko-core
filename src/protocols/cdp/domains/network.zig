@@ -73,7 +73,15 @@ pub fn processMessage(cmd: *CDP.Command) !void {
 }
 
 fn enable(cmd: *CDP.Command) !void {
+    const params = try cmd.params(struct {
+        maxTotalBufferSize: ?usize = null,
+        maxResourceBufferSize: ?usize = null,
+    });
     const bc = cmd.browser_context orelse return error.BrowserContextNotLoaded;
+    if (params) |p| {
+        if (p.maxTotalBufferSize) |size| bc.body_budget.max_total = size;
+        if (p.maxResourceBufferSize) |size| bc.body_budget.max_resource = size;
+    }
     try bc.networkEnable();
     return cmd.sendResult(null, .{});
 }
@@ -429,6 +437,7 @@ fn getResponseBody(cmd: *CDP.Command) !void {
     const key = try keyFromRequestId(params.requestId);
     const bc = cmd.browser_context orelse return error.BrowserContextNotLoaded;
     const resp = bc.captured_responses.getPtr(key) orelse return error.RequestNotFound;
+    if (resp.evicted) return error.RequestContentEvicted;
 
     if (!resp.must_encode) {
         return cmd.sendResult(.{
@@ -1024,6 +1033,47 @@ test "cdp.Network: getAllCookies returns whole jar regardless of current origin"
             .{ .name = "b", .value = "2", .domain = "other.test", .path = "/", .size = 2, .secure = true },
         },
     }, .{ .id = 3 });
+}
+
+test "cdp.Network: response bodies stay within the buffer limits" {
+    var ctx = try testing.context();
+    defer ctx.deinit();
+    const bc = try ctx.loadBrowserContext(.{ .id = "BID-BODY-BUDGET" });
+
+    try ctx.processMessage(.{
+        .id = 1,
+        .method = "Network.enable",
+        .params = .{ .maxResourceBufferSize = 8, .maxTotalBufferSize = 12 },
+    });
+
+    var first: CDP.BrowserContext.CapturedResponse = .{ .must_encode = false, .data = .empty };
+    var second = first;
+    var third = first;
+    const arena = bc.frame_arena;
+
+    // Over the per-resource limit: the partial body is dropped and stays so.
+    try bc.body_budget.append(arena, &first, "12345");
+    try bc.body_budget.append(arena, &first, "6789");
+    try bc.body_budget.append(arena, &first, "x");
+    try std.testing.expect(first.evicted);
+    try std.testing.expectEqual(0, first.data.items.len);
+    try std.testing.expectEqual(0, bc.body_budget.used);
+
+    // Over the total limit: only the body that does not fit is dropped.
+    try bc.body_budget.append(arena, &second, "12345678");
+    try bc.body_budget.append(arena, &third, "12345");
+    try std.testing.expectEqualStrings("12345678", second.data.items);
+    try std.testing.expect(third.evicted);
+    try std.testing.expectEqual(8, bc.body_budget.used);
+
+    const key: CDP.BrowserContext.CapturedResponseKey = .{ .kind = .request, .id = 21 };
+    try bc.captured_responses.put(arena, key, third);
+    try ctx.processMessage(.{
+        .id = 2,
+        .method = "Network.getResponseBody",
+        .params = .{ .requestId = "REQ-21" },
+    });
+    try ctx.expectSentError(-31998, "RequestContentEvicted", .{ .id = 2 });
 }
 
 test "cdp.Network.getResponseBody preserves text and encodes binary" {

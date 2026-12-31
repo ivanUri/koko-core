@@ -34,6 +34,8 @@ const Forward = @import("Forward.zig");
 
 const CacheLayer = @This();
 
+const cached_chunk_size = 64 * 1024;
+
 next: Layer = undefined,
 
 pub fn layer(self: *CacheLayer) Layer {
@@ -229,7 +231,9 @@ fn serveFromCache(req: Request, cached: *const CachedResponse) !void {
             var file_reader = file.reader(runtime_io.get(), &buf);
             try file_reader.seekTo(f.offset);
             const reader = &file_reader.interface;
-            var read_buf: [1024]u8 = undefined;
+            // Consumers pay per chunk (copies, stream chunks, scheduler tasks),
+            // so hand a cached body over in pieces no smaller than the network's.
+            const read_buf = try req.params.arena.alloc(u8, @min(cached_chunk_size, f.len));
             var remaining = f.len;
             while (remaining > 0) {
                 const read_len = @min(read_buf.len, remaining);
@@ -411,6 +415,10 @@ const CacheContext = struct {
             metadata.headers = header_list.items[0..end_of_response];
             metadata.vary_headers = header_list.items[end_of_response..];
             self.pending_metadata = metadata;
+            // The entry is written from the transfer's buffer on completion.
+            if (self.client.network.cache) |*cache| {
+                transfer.retainBodyForCache(cache.maxEntrySize());
+            }
         }
 
         return self.forward.forwardHeader(response);
@@ -426,7 +434,8 @@ const CacheContext = struct {
 
         const transfer = self.transfer orelse @panic("Start Callback didn't set CacheLayer.transfer");
 
-        if (self.pending_metadata) |metadata| {
+        // A body that outgrew the entry limit was dropped while streaming.
+        if (self.pending_metadata) |metadata| if (transfer.hasRetainedBody()) {
             const cache = &(self.client.network.cache orelse {
                 return self.forward.forwardDone();
             });
@@ -436,7 +445,7 @@ const CacheContext = struct {
                 log.warn(.http, "cache put failed", .{ .err = err });
             };
             log.debug(.browser, "http.cache.put", .{ .url = self.req_url });
-        }
+        };
 
         return self.forward.forwardDone();
     }

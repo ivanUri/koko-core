@@ -29,12 +29,16 @@ pub const Chunk = union(enum) {
     uint8array: js.TypedArray(u8),
     string: []const u8,
     js_value: js.Value.Global,
+    /// Bytes from Execution.byte_pool, owned by whoever holds the chunk and
+    /// released once converted to a JS value or discarded.
+    pooled: []const u8,
 
     pub fn dupe(self: Chunk, allocator: std.mem.Allocator) !Chunk {
         return switch (self) {
             .string => |str| .{ .string = try allocator.dupe(u8, str) },
             .uint8array => |arr| .{ .uint8array = try arr.dupe(allocator) },
             .js_value => |val| .{ .js_value = val },
+            .pooled => |bytes| .{ .uint8array = .{ .values = try allocator.dupe(u8, bytes) } },
         };
     }
 };
@@ -67,12 +71,30 @@ pub fn enqueue(self: *ReadableStreamDefaultController, chunk: Chunk) !void {
     return self.enqueueInternal(chunk, false);
 }
 
-/// Enqueue a chunk whose backing storage is already owned by the execution
-/// arena. Network producers use this path after allocating their chunk there;
-/// copying it into the controller queue again only increases peak memory and
-/// does not improve lifetime safety.
-pub fn enqueueOwned(self: *ReadableStreamDefaultController, chunk: Chunk) !void {
-    return self.enqueueInternal(chunk, true);
+/// Enqueue bytes taken from Execution.byte_pool, without copying them again.
+/// The controller owns them from this call on, including when it fails.
+pub fn enqueuePooled(self: *ReadableStreamDefaultController, bytes: []const u8) !void {
+    const chunk: Chunk = .{ .pooled = bytes };
+    const delivering = self._pending_reads.items.len > 0;
+    self.enqueueInternal(chunk, true) catch |err| {
+        self.releaseChunk(chunk);
+        return err;
+    };
+    // A pending read has copied the bytes into its JS value.
+    if (delivering) self.releaseChunk(chunk);
+}
+
+pub fn releaseChunk(self: *ReadableStreamDefaultController, chunk: Chunk) void {
+    switch (chunk) {
+        .pooled => |bytes| self._execution.byte_pool.release(bytes),
+        else => {},
+    }
+}
+
+/// Drop everything queued but not read.
+pub fn clearQueue(self: *ReadableStreamDefaultController) void {
+    for (self._queue.items) |chunk| self.releaseChunk(chunk);
+    self._queue.clearRetainingCapacity();
 }
 
 fn enqueueInternal(self: *ReadableStreamDefaultController, chunk: Chunk, owned: bool) !void {
@@ -177,7 +199,7 @@ pub fn doError(self: *ReadableStreamDefaultController, err: []const u8) !void {
 
     self._stream._state = .errored;
     self._stream._close_requested = false;
-    self._queue.clearRetainingCapacity();
+    self.clearQueue();
     self._stream._stored_error = try self._arena.dupe(u8, err);
 
     const exec = self._execution;

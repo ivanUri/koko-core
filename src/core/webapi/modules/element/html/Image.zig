@@ -23,6 +23,44 @@ _load_generation: u64 = 0,
 /// Intrinsic size after successful load (attr or CSS default object size 300×150).
 _natural_width: u32 = 0,
 _natural_height: u32 = 0,
+/// Density of the srcset candidate being loaded; natural sizes are divided by it.
+_density: f64 = 1,
+
+/// The URL that src, srcset and sizes select, before resolution.
+fn selectedSource(self: *const Image, frame: *Frame) ?SrcSet.Selected {
+    const element = self.asConstElement();
+    const src = element.getAttributeSafe(comptime .wrap("src")) orelse "";
+    const srcset = element.getAttributeSafe(comptime .wrap("srcset")) orelse "";
+    if (srcset.len == 0) {
+        return if (src.len == 0) null else .{ .url = src };
+    }
+    return SrcSet.select(src, srcset, element.getAttributeSafe(comptime .wrap("sizes")) orelse "", .{
+        .viewport_width = @floatFromInt(frame.windowProfile().inner_width),
+        .device_pixel_ratio = frame.devicePixelRatio(),
+        .context = frame,
+        .matches = mediaMatches,
+    });
+}
+
+fn mediaMatches(context: *const anyopaque, condition: []const u8) bool {
+    const frame: *Frame = @ptrCast(@alignCast(@constCast(context)));
+    return MediaQueryList.matchesForFrame(condition, frame);
+}
+
+pub fn getCurrentSrc(self: *const Image, frame: *Frame) ![]const u8 {
+    const selected = self.selectedSource(frame) orelse return "";
+    return self.asConstElement().asConstNode().resolveURL(selected.url, frame, .{});
+}
+
+fn densityCorrected(self: *const Image, dims: ImageDimensions) ImageDimensions {
+    const scale = struct {
+        fn by(value: u32, density: f64) u32 {
+            if (!(density > 0)) return value;
+            return @intFromFloat(std.math.clamp(@round(@as(f64, @floatFromInt(value)) / density), 0, 1_000_000));
+        }
+    };
+    return .{ .w = scale.by(dims.w, self._density), .h = scale.by(dims.h, self._density) };
+}
 
 fn hasLazyLoading(value: []const u8) bool {
     return std.ascii.eqlIgnoreCase(std.mem.trim(u8, value, " \t\r\n"), "lazy");
@@ -161,12 +199,84 @@ pub fn getNaturalHeight(self: *const Image) u32 {
 }
 
 pub fn getComplete(self: *const Image) bool {
-    const src = self.asConstElement().getAttributeSafe(comptime .wrap("src")) orelse return true;
-    if (src.len == 0) return true;
+    const element = self.asConstElement();
+    const src = element.getAttributeSafe(comptime .wrap("src")) orelse "";
+    const srcset = element.getAttributeSafe(comptime .wrap("srcset")) orelse "";
+    if (src.len == 0 and srcset.len == 0) return true;
     return self._complete and !self._loading;
 }
 
 const ImageDimensions = struct { w: u32, h: u32 };
+
+/// What the leading bytes of a response say about it as an image.
+pub const Encoded = union(enum) {
+    unknown,
+    /// SVG: the size comes from the consuming element.
+    vector,
+    raster: ImageDimensions,
+};
+
+pub fn inspect(bytes: []const u8) Encoded {
+    if (encodedImageDimensions(bytes)) |dims| return .{ .raster = dims };
+    if (isSvgDocument(bytes)) return .vector;
+    return .unknown;
+}
+
+/// Whether the root element, past any prolog, is `svg`. A 2xx response holding
+/// HTML or JSON is not an image and must fire `error`.
+fn isSvgDocument(bytes: []const u8) bool {
+    var rest = bytes;
+    if (std.mem.startsWith(u8, rest, "\xef\xbb\xbf")) rest = rest[3..];
+    while (true) {
+        rest = std.mem.trimStart(u8, rest, " \t\r\n");
+        const end: []const u8 = if (std.mem.startsWith(u8, rest, "<!--"))
+            "-->"
+        else if (std.mem.startsWith(u8, rest, "<?"))
+            "?>"
+        else if (std.mem.startsWith(u8, rest, "<!"))
+            ">"
+        else
+            break;
+        // A doctype with an internal subset ends at "]>", not the first ">".
+        const subset = std.mem.startsWith(u8, rest, "<!DOCTYPE") and
+            std.mem.indexOfScalar(u8, rest[0 .. std.mem.indexOfScalar(u8, rest, '>') orelse rest.len], '[') != null;
+        const closer = if (subset) "]>" else end;
+        const at = std.mem.indexOf(u8, rest, closer) orelse return false;
+        rest = rest[at + closer.len ..];
+    }
+    if (!std.mem.startsWith(u8, rest, "<svg") or rest.len == 4) return false;
+    return std.mem.indexOfScalar(u8, " \t\r\n/>", rest[4]) != null;
+}
+
+fn bmpDimensions(bytes: []const u8) ?ImageDimensions {
+    if (bytes.len < 26 or !std.mem.eql(u8, bytes[0..2], "BM")) return null;
+    // BITMAPCOREHEADER holds 16-bit sizes; later headers signed 32-bit ones,
+    // with a negative height for top-down rows.
+    if (std.mem.readInt(u32, bytes[14..18], .little) == 12) {
+        return validDimensions(readU16Le(bytes, 18).?, readU16Le(bytes, 20).?);
+    }
+    const width = std.mem.readInt(i32, bytes[18..22], .little);
+    const height = std.mem.readInt(i32, bytes[22..26], .little);
+    if (width <= 0) return null;
+    return validDimensions(@intCast(width), @abs(height));
+}
+
+/// ICO and CUR hold several images; the largest gives the natural size.
+fn icoDimensions(bytes: []const u8) ?ImageDimensions {
+    if (bytes.len < 22 or bytes[0] != 0 or bytes[1] != 0 or bytes[3] != 0) return null;
+    if (bytes[2] != 1 and bytes[2] != 2) return null;
+    const count = readU16Le(bytes, 4).?;
+    var best: ?ImageDimensions = null;
+    for (0..count) |i| {
+        const at = 6 + i * 16;
+        if (at + 16 > bytes.len) break;
+        // Byte 0 means 256.
+        const w: u32 = if (bytes[at] == 0) 256 else bytes[at];
+        const h: u32 = if (bytes[at + 1] == 0) 256 else bytes[at + 1];
+        if (best == null or w * h > best.?.w * best.?.h) best = .{ .w = w, .h = h };
+    }
+    return best;
+}
 
 /// Prefer width/height content attributes; else CSS default object size 300×150.
 fn resolveNaturalDimensions(self: *const Image) ImageDimensions {
@@ -287,6 +397,9 @@ pub fn encodedImageDimensions(bytes: []const u8) ?ImageDimensions {
         }
     }
 
+    if (bmpDimensions(bytes)) |dims| return dims;
+    if (icoDimensions(bytes)) |dims| return dims;
+
     // AVIF/HEIF stores the display dimensions in an Image Spatial Extents
     // (`ispe`) box. Only accept a complete box with a version/flags field.
     var at: usize = 4;
@@ -301,21 +414,14 @@ pub fn encodedImageDimensions(bytes: []const u8) ?ImageDimensions {
     return null;
 }
 
-fn decodedImageDimensions(self: *const Image, bytes: []const u8) ?ImageDimensions {
-    if (encodedImageDimensions(bytes)) |dims| return dims;
-
-    // SVG has no binary dimension header. Treat a syntactically recognizable
-    // SVG document as decoded and use its explicit attributes/default object
-    // size. A 2xx response containing arbitrary HTML/JSON is not an image:
-    // browsers fire `error` and keep naturalWidth/naturalHeight at zero.
-    const trimmed = std.mem.trimStart(u8, bytes, " \t\r\n");
-    if (std.mem.startsWith(u8, trimmed, "<svg") or
-        (std.mem.startsWith(u8, trimmed, "<?xml") and
-            std.mem.indexOf(u8, trimmed[0..@min(trimmed.len, 1024)], "<svg") != null))
-    {
-        return self.resolveNaturalDimensions();
-    }
-    return null;
+fn decodedImageDimensions(self: *const Image, encoded: Encoded) ?ImageDimensions {
+    return switch (encoded) {
+        .raster => |dims| dims,
+        // SVG has no binary dimension header: use the element's attributes or
+        // the default object size.
+        .vector => self.resolveNaturalDimensions(),
+        .unknown => null,
+    };
 }
 
 /// Used in `Page.nodeIsReady`.
@@ -358,13 +464,26 @@ pub fn activateDeferredLoad(self: *Image, frame: *Frame) !void {
 
 fn startImageLoad(self: *Image, frame: *Frame) !void {
     if (frame.isGoingAway()) return;
-    const element = self.asElement();
-    const src = element.getAttributeSafe(comptime .wrap("src")) orelse return;
-    if (src.len == 0) return;
+    const selected = self.selectedSource(frame) orelse {
+        // Nothing to load: supersede any earlier request.
+        self._load_generation +%= 1;
+        self._loading = false;
+        // Only a present but unusable source settles here. Without one,
+        // getComplete answers by itself, and a set flag would make a source
+        // assigned later look loaded while its load is still deferred.
+        const element = self.asConstElement();
+        const src: []const u8 = element.getAttributeSafe(comptime .wrap("src")) orelse "";
+        const srcset: []const u8 = element.getAttributeSafe(comptime .wrap("srcset")) orelse "";
+        self._complete = src.len != 0 or srcset.len != 0;
+        self._load_url = null;
+        self._natural_width = 0;
+        self._natural_height = 0;
+        return;
+    };
     const scratch = try frame.getArena(.small, "Image.load");
     var caller_owns_scratch = true;
     errdefer if (caller_owns_scratch) frame.releaseArena(scratch);
-    const resolved = try URL.resolve(scratch, frame.base(), src, .{ .encoding = frame.charset });
+    const resolved = try URL.resolve(scratch, frame.base(), selected.url, .{ .encoding = frame.charset });
     const owned_url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{resolved}, 0);
 
     if (self._loading) {
@@ -383,6 +502,7 @@ fn startImageLoad(self: *Image, frame: *Frame) !void {
         }
     }
 
+    self._density = selected.density;
     self._loading = true;
     self._complete = false;
     self._failed = false;
@@ -536,7 +656,7 @@ const ImageLoad = struct {
         if (!self.isCurrent()) return;
 
         const dimensions = if (self.status >= 200 and self.status <= 299)
-            self.image.decodedImageDimensions(self.probe.items)
+            self.image.decodedImageDimensions(inspect(self.probe.items))
         else
             null;
         try self.scheduleCompletion(if (dimensions) |dims|
@@ -551,7 +671,7 @@ const ImageLoad = struct {
         if (!self.isCurrent()) return;
 
         const dimensions = if (result.ok)
-            self.image.decodedImageDimensions(result.probe)
+            self.image.decodedImageDimensions(result.image)
         else
             null;
         if (dimensions) |dims| {
@@ -627,8 +747,9 @@ const ImageCompletionCallback = struct {
         self.image._failed = self.result == .failure;
         const typ = switch (self.result) {
             .success => |dims| blk: {
-                self.image._natural_width = dims.w;
-                self.image._natural_height = dims.h;
+                const css = self.image.densityCorrected(dims);
+                self.image._natural_width = css.w;
+                self.image._natural_height = css.h;
                 self.frame.domChanged();
                 break :blk String.wrap("load");
             },
@@ -645,6 +766,8 @@ const ImageCompletionCallback = struct {
     }
 };
 
+const SrcSet = @import("SrcSet.zig");
+const MediaQueryList = @import("../../css/MediaQueryList.zig");
 const AttributeReflection = @import("AttributeReflection.zig");
 const SizesReflection = AttributeReflection.String(Image, "sizes");
 const SrcsetReflection = AttributeReflection.String(Image, "srcset");
@@ -705,7 +828,7 @@ pub const JsApi = struct {
 
     pub const constructor = bridge.constructor(Image.constructor, .{});
     pub const src = bridge.accessor(Image.getSrc, Image.setSrc, .{});
-    pub const currentSrc = bridge.accessor(Image.getSrc, null, .{});
+    pub const currentSrc = bridge.accessor(Image.getCurrentSrc, null, .{});
     pub const alt = bridge.accessor(Image.getAlt, Image.setAlt, .{});
     pub const name = bridge.accessor(Image.getName, Image.setName, .{});
     pub const width = bridge.accessor(Image.getWidth, Image.setWidth, .{});
@@ -726,7 +849,8 @@ pub const Build = struct {
     /// React/DOM often set src via setAttribute rather than the IDL setter.
     /// Without this, attributes update but no network load / complete ever runs.
     pub fn attributeChange(element: *Element, name: String, _: String, frame: *Frame) !void {
-        if (!name.eql(comptime .wrap("src")) and !name.eql(comptime .wrap("loading"))) return;
+        if (!name.eql(comptime .wrap("src")) and !name.eql(comptime .wrap("srcset")) and
+            !name.eql(comptime .wrap("sizes")) and !name.eql(comptime .wrap("loading"))) return;
         const self = element.as(Image);
         return self.imageAddedCallback(frame);
     }
@@ -781,4 +905,31 @@ test "Image: lazy loading token is parsed case-insensitively" {
     try std.testing.expect(hasLazyLoading(" Lazy \t"));
     try std.testing.expect(!hasLazyLoading("eager"));
     try std.testing.expect(!hasLazyLoading(""));
+}
+
+test "Image: BMP and ICO dimensions" {
+    var bmp: [30]u8 = @splat(0);
+    bmp[0..2].* = "BM".*;
+    bmp[14] = 40;
+    std.mem.writeInt(i32, bmp[18..22], 640, .little);
+    std.mem.writeInt(i32, bmp[22..26], -480, .little);
+    try std.testing.expectEqual(ImageDimensions{ .w = 640, .h = 480 }, encodedImageDimensions(&bmp).?);
+
+    var ico: [38]u8 = @splat(0);
+    ico[2] = 1;
+    ico[4] = 2;
+    ico[6] = 16;
+    ico[7] = 16;
+    // The second entry is 256x256, written as zero.
+    try std.testing.expectEqual(ImageDimensions{ .w = 256, .h = 256 }, encodedImageDimensions(&ico).?);
+}
+
+test "Image: SVG is recognised past its prolog only" {
+    try std.testing.expectEqual(.vector, inspect("<svg xmlns='a'/>"));
+    try std.testing.expectEqual(.vector, inspect("\xef\xbb\xbf<?xml version='1.0'?>\n<!-- c > -->\n<!DOCTYPE svg PUBLIC 'a' 'b'>\n<svg>"));
+    try std.testing.expectEqual(.vector, inspect("<!DOCTYPE svg [ <!ENTITY a 'b'> ]><svg/>"));
+    try std.testing.expectEqual(.unknown, inspect("<!-- <svg> --><html></html>"));
+    try std.testing.expectEqual(.unknown, inspect("<!DOCTYPE html><html><svg/></html>"));
+    try std.testing.expectEqual(.unknown, inspect("<svgx>"));
+    try std.testing.expectEqual(.unknown, inspect("<!-- unterminated <svg>"));
 }

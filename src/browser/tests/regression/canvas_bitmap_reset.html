@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body id="pending">
+<canvas id="c" width="4" height="4"></canvas>
+<script>
+  const testing = {
+    assertOk() { return document.body.id === 'pass'; },
+    printTimeoutState() { console.log(document.body.textContent); },
+  };
+</script>
+<script>
+const failures = [];
+const check = (label, expected, actual) => {
+  if (expected !== actual) failures.push(`${label}: expected ${expected}, got ${actual}`);
+};
+try {
+  const canvas = document.getElementById('c');
+  const context = canvas.getContext('2d');
+  const alpha = () => context.getImageData(0, 0, 1, 1).data[3];
+  const paint = () => { context.fillStyle = '#ff0000'; context.fillRect(0, 0, 4, 4); };
+
+  // Every way of setting a dimension resets the bitmap, even to the same value.
+  paint(); canvas.width = 4; check('width setter', 0, alpha());
+  paint(); canvas.height = 4; check('height setter', 0, alpha());
+  paint(); canvas.setAttribute('width', '4'); check('setAttribute', 0, alpha());
+  paint(); canvas.removeAttribute('height'); check('removeAttribute', 0, alpha());
+
+  // Reused storage starts transparent and has the new size.
+  for (let i = 0; i < 50; i++) {
+    canvas.width = 4 + (i % 3);
+    check(`fresh after resize ${i}`, 0, alpha());
+    paint();
+    check(`drawn after resize ${i}`, 255, alpha());
+  }
+
+  // A canvas beyond the area limit has no bitmap; drawing does nothing.
+  canvas.width = 32767;
+  canvas.height = 32767;
+  paint();
+  check('oversized pixel', 0, alpha());
+  check('oversized data URL', 'data:,', canvas.toDataURL());
+  canvas.width = 2;
+  canvas.height = 2;
+  paint();
+  check('recovers', 255, alpha());
+  check('data URL', true, canvas.toDataURL().startsWith('data:image/png;base64,'));
+} catch (e) {
+  failures.push(String(e));
+}
+document.body.textContent = failures.join('\n') || 'pass';
+document.body.id = failures.length ? 'fail' : 'pass';
+</script>

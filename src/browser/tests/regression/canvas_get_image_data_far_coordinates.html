@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body id="pending">
+<canvas id="c" width="2" height="2"></canvas>
+<script>
+  const testing = {
+    assertOk() { return document.body.id === 'pass'; },
+    printTimeoutState() { console.log(document.body.textContent); },
+  };
+</script>
+<script>
+const failures = [];
+const check = (label, expected, actual) => {
+  if (expected !== actual) failures.push(`${label}: expected ${expected}, got ${actual}`);
+};
+try {
+  const context = document.getElementById('c').getContext('2d');
+  context.fillStyle = '#ff0000';
+  context.fillRect(0, 0, 2, 2);
+
+  // A rectangle may reach past the largest 32-bit coordinate, or start at the
+  // smallest: everything outside the bitmap reads as transparent black.
+  const max = 2147483647;
+  const min = -2147483648;
+  for (const [sx, sy] of [[max, 0], [0, max], [max, max], [min, 0], [0, min]]) {
+    const data = context.getImageData(sx, sy, 2, 2).data;
+    check(`${sx},${sy}`, true, data.every((byte) => byte === 0));
+  }
+
+  // Pixels inside the bitmap are still copied to their place.
+  const partial = context.getImageData(-1, -1, 2, 2).data;
+  check('outside pixel', 0, partial[3]);
+  check('inside pixel', 255, partial[15]);
+} catch (e) {
+  failures.push(String(e));
+}
+document.body.textContent = failures.join('\n') || 'pass';
+document.body.id = failures.length ? 'fail' : 'pass';
+</script>

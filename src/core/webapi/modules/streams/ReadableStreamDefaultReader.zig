@@ -52,6 +52,7 @@ pub const ReadResult = struct {
                 .string => |s| .{ .string = s },
                 .uint8array => |arr| .{ .uint8array = arr },
                 .js_value => |val| .{ .js_value = val },
+                .pooled => |bytes| .{ .uint8array = .{ .values = bytes } },
             };
         }
     };
@@ -68,6 +69,8 @@ pub fn read(self: *ReadableStreamDefaultReader, exec: *const Execution) !js.Prom
     }
 
     if (stream._controller.dequeue()) |chunk| {
+        // resolvePromise copies the bytes into the result value.
+        defer stream._controller.releaseChunk(chunk);
         const result = ReadResult{
             .done = false,
             .value = .fromChunk(chunk),

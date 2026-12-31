@@ -403,6 +403,19 @@ pub const StreamConsumer = struct {
         return promise;
     }
 
+    fn collect(self: *StreamConsumer, chunk: []const u8) !void {
+        const pool = self.execution.byte_pool;
+        const copy = try pool.dupe(self.arena, chunk);
+        errdefer pool.release(copy);
+        try self.chunks.append(self.arena, copy);
+        self.total_len += copy.len;
+    }
+
+    fn releaseChunks(self: *StreamConsumer) void {
+        for (self.chunks.items) |chunk| self.execution.byte_pool.release(chunk);
+        self.chunks.clearRetainingCapacity();
+    }
+
     fn pumpRead(self: *StreamConsumer) !void {
         const local = self.execution.context.local.?;
         const read_promise = try self.reader.read(self.execution);
@@ -446,7 +459,9 @@ pub const StreamConsumer = struct {
         const local = exec.context.local.?;
 
         if (data.done) {
-            // Stream is finished, concatenate all chunks and resolve
+            // Stream is finished, concatenate all chunks and resolve. Every
+            // mode copies the bytes before settling returns.
+            defer self.releaseChunks();
             self.reader.releaseLock();
             const result = try self.concatenateChunks(exec.call_arena);
             switch (self.mode) {
@@ -490,15 +505,10 @@ pub const StreamConsumer = struct {
             // Try to get bytes from the value (could be Uint8Array or string)
             if (value.isTypedArray() or value.isArrayBufferView() or value.isArrayBuffer()) {
                 if (local.jsValueToZig([]u8, value)) |typed_data| {
-                    const chunk_copy = try self.arena.dupe(u8, typed_data);
-                    try self.chunks.append(self.arena, chunk_copy);
-                    self.total_len += chunk_copy.len;
+                    try self.collect(typed_data);
                 } else |_| {}
             } else if (value.isString()) |str| {
-                const slice = try str.toSlice();
-                const chunk_copy = try self.arena.dupe(u8, slice);
-                try self.chunks.append(self.arena, chunk_copy);
-                self.total_len += chunk_copy.len;
+                try self.collect(try str.toSlice());
             }
         }
         try self.pumpRead();
@@ -523,6 +533,7 @@ pub const StreamConsumer = struct {
     }
 
     fn finish(self: *StreamConsumer, local: *const js.Local, err: ?[]const u8) void {
+        self.releaseChunks();
         self.reader.releaseLock();
         switch (self.mode) {
             .json => local.toLocal(self.resolver).rejectError("json stream read", .{ .syntax_error = err orelse "failed to parse" }),

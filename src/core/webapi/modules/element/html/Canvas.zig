@@ -31,9 +31,16 @@ const Execution = js.Execution;
 const ImageBitmapRenderingContext = @import("../../canvas/ImageBitmapRenderingContext.zig");
 
 const Canvas = @This();
+const BytePool = @import("../../../../../support/byte_pool.zig");
+const String = @import("../../../../../support/string.zig").String;
 _proto: *HtmlElement,
 _cached: ?DrawingContext = null,
 _pixel_buffer: ?*PixelBuffer = null,
+/// Backs _pixel_buffer, so replacing the bitmap allocates only pixels.
+_bitmap: PixelBuffer = undefined,
+/// The pool the current pixels came from, which is that of the document that
+/// first drew on the canvas.
+_pixel_pool: ?*BytePool = null,
 
 pub fn asElement(self: *Canvas) *Element {
     return self._proto._proto;
@@ -55,11 +62,8 @@ pub fn setWidth(self: *Canvas, value: u32, frame: *Frame) !void {
     const str = try std.fmt.allocPrint(frame.call_arena, "{d}", .{value});
     try self.asElement().setAttributeSafe(comptime .wrap("width"), .wrap(str), frame);
 
-    // Reset pixel buffer when dimensions change (Chromium behavior)
-    if (old_width != value) {
-        self._pixel_buffer = null;
-        notifyProbeDimensions(self);
-    }
+    // Setting the attribute has already discarded the bitmap.
+    if (old_width != value) notifyProbeDimensions(self);
 }
 
 fn notifyProbeDimensions(self: *Canvas) void {
@@ -83,11 +87,8 @@ pub fn setHeight(self: *Canvas, value: u32, frame: *Frame) !void {
     const str = try std.fmt.allocPrint(frame.call_arena, "{d}", .{value});
     try self.asElement().setAttributeSafe(comptime .wrap("height"), .wrap(str), frame);
 
-    // Reset pixel buffer when dimensions change (Chromium behavior)
-    if (old_height != value) {
-        self._pixel_buffer = null;
-        notifyProbeDimensions(self);
-    }
+    // Setting the attribute has already discarded the bitmap.
+    if (old_height != value) notifyProbeDimensions(self);
 }
 
 /// Since there's no base class rendering contexts inherit from,
@@ -151,21 +152,38 @@ pub fn getContext(self: *Canvas, context_type: []const u8, options: ?js.Value, f
     return drawing_context;
 }
 
-/// Get or create the pixel buffer for this canvas.
+/// Chromium's limits; a canvas beyond them has no bitmap.
+const max_dimension = 32767;
+const max_area: u64 = 16384 * 16384;
+
+/// Get or create the pixel buffer for this canvas. A canvas with no usable
+/// bitmap gets an empty one, which every drawing operation clips to nothing.
 pub fn getOrCreatePixelBuffer(self: *Canvas, frame: *Frame) !*PixelBuffer {
     if (self._pixel_buffer) |buf| return buf;
 
-    const width = self.getWidth();
-    const height = self.getHeight();
+    var width = self.getWidth();
+    var height = self.getHeight();
+    if (width > max_dimension or height > max_dimension or @as(u64, width) * height > max_area) {
+        width = 0;
+        height = 0;
+    }
 
-    // Use page frame_arena for pixel buffer (lives as long as the page)
-    const buf = try PixelBuffer.init(width, height, frame._page.frame_arena);
-
+    const pool = &frame._page.pixel_pool;
+    const pixels = try pool.alloc(frame._page.frame_arena, @as(usize, width) * height * 4);
     // Initialize to transparent
-    buf.clear(.{ .r = 0, .g = 0, .b = 0, .a = 0 });
+    @memset(pixels, 0);
 
-    self._pixel_buffer = buf;
-    return buf;
+    self._pixel_pool = pool;
+    self._bitmap = .{ .width = width, .height = height, .pixels = pixels, .allocator = frame._page.frame_arena };
+    self._pixel_buffer = &self._bitmap;
+    return &self._bitmap;
+}
+
+/// Drop the bitmap; the next draw starts from a transparent one.
+pub fn discardPixelBuffer(self: *Canvas) void {
+    const buffer = self._pixel_buffer orelse return;
+    self._pixel_pool.?.release(buffer.pixels);
+    self._pixel_buffer = null;
 }
 
 /// Convert canvas to data URL.
@@ -221,6 +239,7 @@ pub fn toDataURL(
     }
 
     const buffer = try self.getOrCreatePixelBuffer(frame);
+    if (buffer.pixels.len == 0) return "data:,";
 
     // Encode to PNG
     const png_data = try PngEncoder.encodePNG(buffer, frame.call_arena);
@@ -246,6 +265,21 @@ pub fn transferControlToOffscreen(self: *Canvas, exec: *Execution) !*OffscreenCa
     const height = self.getHeight();
     return OffscreenCanvas.constructor(width, height, exec);
 }
+
+pub const Build = struct {
+    /// HTML: setting width or height resets the bitmap, to the same value too.
+    pub fn attributeChange(element: *Element, name: String, _: String, _: *Frame) !void {
+        if (name.eql(comptime .wrap("width")) or name.eql(comptime .wrap("height"))) {
+            element.as(Canvas).discardPixelBuffer();
+        }
+    }
+
+    pub fn attributeRemove(element: *Element, name: String, _: *Frame) !void {
+        if (name.eql(comptime .wrap("width")) or name.eql(comptime .wrap("height"))) {
+            element.as(Canvas).discardPixelBuffer();
+        }
+    }
+};
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Canvas);

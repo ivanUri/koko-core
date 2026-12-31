@@ -628,9 +628,32 @@ pub const BrowserContext = struct {
     const Node = @import("Node.zig");
     const AXNode = @import("AXNode.zig");
 
-    const CapturedResponse = struct {
+    pub const CapturedResponse = struct {
         must_encode: bool,
         data: std.ArrayList(u8),
+        /// The body exceeded a buffer limit and is no longer available.
+        evicted: bool = false,
+    };
+
+    /// Limits on retained response bodies, set by Network.enable.
+    pub const BodyBudget = struct {
+        max_resource: usize = 20 * 1024 * 1024,
+        max_total: usize = 200 * 1024 * 1024,
+        used: usize = 0,
+
+        /// Append to `response`, or drop what it holds once it no longer fits.
+        pub fn append(self: *BodyBudget, arena: Allocator, response: *CapturedResponse, bytes: []const u8) !void {
+            if (response.evicted) return;
+            const size = response.data.items.len;
+            if (size + bytes.len > self.max_resource or self.used + bytes.len > self.max_total) {
+                self.used -= size;
+                response.data.clearAndFree(arena);
+                response.evicted = true;
+                return;
+            }
+            try response.data.appendSlice(arena, bytes);
+            self.used += bytes.len;
+        }
     };
 
     // Key for `captured_responses`. Documents are keyed by `loader_id`,
@@ -716,6 +739,7 @@ pub const BrowserContext = struct {
     // memory for an arbitrary amount of time, then that's where we're going
     // to store the,
     captured_responses: std.AutoHashMapUnmanaged(CapturedResponseKey, CapturedResponse),
+    body_budget: BodyBudget = .{},
 
     notification: *Notification,
 
@@ -1136,7 +1160,7 @@ pub const BrowserContext = struct {
             return;
         };
 
-        return resp.data.appendSlice(arena, msg.data);
+        return self.body_budget.append(arena, resp, msg.data);
     }
 
     pub fn onHttpRequestAuthRequired(ctx: *anyopaque, data: *const Notification.RequestAuthRequired) !void {

@@ -55,6 +55,8 @@ pub const URL = @import("core/browser/URL.zig");
 pub const build_config = @import("build_config");
 
 test "storage modules" {
+    _ = @import("support/byte_pool.zig");
+    _ = @import("core/webapi/modules/element/html/SrcSet.zig");
     _ = @import("runtime/storage/sqlite/Sqlite.zig");
     _ = @import("runtime/storage/sqlite/Store.zig");
 }

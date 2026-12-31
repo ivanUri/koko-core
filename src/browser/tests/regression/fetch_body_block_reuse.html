@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body id="pending">
+<script>
+  const testing = {
+    assertOk() { return document.body.id === 'pass'; },
+    printTimeoutState() { console.log(document.body.textContent); },
+  };
+</script>
+<script type="module">
+// Network chunks wait in blocks that are reused once read. Bytes that a script
+// already received, or has yet to read, must not change under later transfers.
+const size = 300000;
+const failures = [];
+const expected = (seed, i) => 97 + (seed + i + (i >> 8)) % 26;
+const verify = (label, seed, bytes) => {
+  if (bytes.length !== size) return failures.push(`${label}: length ${bytes.length}`);
+  for (let i = 0; i < size; i++) {
+    if (bytes[i] !== expected(seed, i)) return failures.push(`${label}: byte ${i} differs`);
+  }
+};
+const get = (seed) => fetch(`/patterned-body?seed=${seed}`);
+const drain = async (response) => {
+  const chunks = [];
+  const reader = response.body.getReader();
+  for (let r = await reader.read(); !r.done; r = await reader.read()) chunks.push(r.value);
+  return chunks;
+};
+const join = (chunks) => {
+  const out = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+  let at = 0;
+  for (const c of chunks) { out.set(c, at); at += c.length; }
+  return out;
+};
+
+try {
+  const kept = await drain(await get(1));
+  verify('arrayBuffer', 2, new Uint8Array(await (await get(2)).arrayBuffer()));
+  const text = await (await get(3)).text();
+  verify('text', 3, new TextEncoder().encode(text));
+  verify('chunks held by script', 1, join(kept));
+
+  // Left unread while other transfers run, then read.
+  const late = await get(4);
+  const cancelled = await get(5);
+  await cancelled.body.cancel();
+  const clone = late.clone();
+  const [a, b] = await Promise.all([get(6), get(7)].map(async (r) => (await r).arrayBuffer()));
+  verify('parallel 6', 6, new Uint8Array(a));
+  verify('parallel 7', 7, new Uint8Array(b));
+  verify('late read', 4, join(await drain(late)));
+  verify('clone', 4, new Uint8Array(await clone.arrayBuffer()));
+  verify('blob', 8, new Uint8Array(await (await (await get(8)).blob()).arrayBuffer()));
+} catch (e) {
+  failures.push(String(e && e.stack || e));
+}
+document.body.textContent = failures.join('\n') || 'pass';
+document.body.id = failures.length ? 'fail' : 'pass';
+</script>

@@ -42,6 +42,8 @@ _exec: *const Execution,
 _task_owner: RealmLifecycleKernel.TaskOwner,
 _url: [:0]const u8,
 _buf: std.ArrayList(u8),
+/// Body bytes delivered so far, whether or not _buf kept them.
+_received: usize = 0,
 _response: *Response,
 _resolver: js.PromiseResolver.Global,
 _owns_response: bool,
@@ -667,9 +669,6 @@ fn httpHeaderDoneCallback(response: HttpClient.Response) !bool {
     }
 
     const arena = self._response._arena;
-    if (response.contentLength()) |cl| {
-        try self._buf.ensureTotalCapacity(arena, cl);
-    }
 
     const res = self._response;
 
@@ -1045,14 +1044,20 @@ fn httpDataCallback(response: HttpClient.Response, data: []const u8) !void {
         return error.Abort;
     }
 
-    try self._buf.appendSlice(self._response._arena, data);
+    self._received += data.len;
+
+    // Once the promise has resolved with a stream, the stream is the body and
+    // only the integrity check still needs all of it.
+    if (!self._fetch_resolved or self._stream == null or self._integrity.len > 0) {
+        try self._buf.appendSlice(self._response._arena, data);
+    }
 
     if (self._stream) |stream| {
-        // The response body remains in response._arena for Response consumers,
-        // while queued stream chunks may outlive Fetch/Response ownership.
-        // Allocate the deferred chunk in the realm arena once and let the
-        // controller retain that storage without another copy.
-        const copy = try self._exec.arena.dupe(u8, data);
+        // Queued chunks may outlive Fetch/Response ownership, so they belong to
+        // the realm, which takes each block back once it has been read.
+        const exec = self._exec;
+        const copy = try exec.byte_pool.dupe(exec.arena, data);
+        errdefer exec.byte_pool.release(copy);
         try scheduleDeferredFetchChunk(self, stream, copy);
     }
 }
@@ -1066,7 +1071,7 @@ fn httpDoneCallback(ctx: *anyopaque) !void {
         .source = "fetch",
         .url = self._url,
         .status = response._status,
-        .len = self._buf.items.len,
+        .len = self._received,
     });
 
     // Architecture D3: never settle the JS Promise on the curl transfer stack.
@@ -1393,7 +1398,9 @@ const DeferredFetchChunkCallback = struct {
         if (fetchJsUnavailable(fetch)) return 1;
         defer self.release();
         if (self.stream._state == .readable and !self.stream._close_requested) {
-            try self.stream._controller.enqueueOwned(.{ .uint8array = .{ .values = self.data } });
+            try self.stream._controller.enqueuePooled(self.data);
+        } else {
+            fetch._exec.byte_pool.release(self.data);
         }
         return null;
     }

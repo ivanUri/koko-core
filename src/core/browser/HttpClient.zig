@@ -987,7 +987,6 @@ fn deliverChunkToUser(transfer: *Transfer, chunk: []const u8) void {
         transfer._callback_error = err;
         return;
     };
-    if (!transfer.aborted) transfer._streamed_to_user = true;
 }
 
 pub fn tick(self: *Client, timeout_ms: u32) !PerformStatus {
@@ -1995,18 +1994,6 @@ fn processOneMessage(self: *Client, msg: http.Handles.MultiMessage, transfer: *T
         }
     }
 
-    // Streamed responses already invoked data_callback per chunk. Replay only
-    // when the body never arrived (empty) or streaming was skipped.
-    if (!transfer._streamed_to_user and transfer._stream_buffer.items.len > 0) {
-        try transfer.req.data_callback(Response.fromTransfer(transfer), transfer._stream_buffer.items);
-
-        if (transfer.aborted) {
-            transfer.emitInternetJourney(msg.conn, true);
-            transfer.requestFailed(error.Abort, true);
-            return true;
-        }
-    }
-
     transfer.emitInternetJourney(msg.conn, false);
 
     // release conn ASAP so that it's available; some done_callbacks
@@ -2621,12 +2608,13 @@ pub const Transfer = struct {
     _transient_retries: u8 = 0,
     _skip_body: bool = false,
     _first_data_received: bool = false,
-    /// True once incremental body chunks were delivered via data_callback.
-    _streamed_to_user: bool = false,
-
-    // Buffered response body. Filled by dataCallback; also replayed at completion
-    // when no body chunks arrived (empty response).
+    // Copy of the response body, kept only for a consumer that reads it after
+    // the transfer: the HTTP cache or the journey sink. Every chunk reaches
+    // data_callback as it arrives, so delivery never depends on this buffer.
     _stream_buffer: std.ArrayList(u8) = .empty,
+    /// Largest body the cache asked to retain for this attempt.
+    _cache_body_limit: ?usize = null,
+    _body_dropped: bool = false,
 
     // Error captured in dataCallback to be reported in processMessages.
     _callback_error: ?anyerror = null,
@@ -2949,8 +2937,40 @@ pub const Transfer = struct {
         self._journey_emitted = false;
         self._skip_body = false;
         self._first_data_received = false;
-        self._streamed_to_user = false;
+        self._cache_body_limit = null;
+        self._body_dropped = false;
         self._header_done_called = false;
+    }
+
+    /// Keep the body until completion so it can be written to the cache.
+    /// Call from header_callback, before the first chunk is retained.
+    pub fn retainBodyForCache(self: *Transfer, limit: usize) void {
+        self._cache_body_limit = limit;
+    }
+
+    /// False once any byte of this attempt was not retained.
+    pub fn hasRetainedBody(self: *const Transfer) bool {
+        return !self._body_dropped;
+    }
+
+    fn retainChunk(self: *Transfer, chunk: []const u8) !void {
+        const for_journey = self.client.network.internet_journey_sink != null;
+        const for_cache = if (self._cache_body_limit) |limit| self.bytes_received <= limit else false;
+        if (!for_journey and !for_cache) {
+            self._body_dropped = true;
+            // Outgrew the cache limit: return what was already accumulated.
+            self._stream_buffer.clearAndFree(self.req.params.arena);
+            return;
+        }
+        if (self._stream_buffer.items.len == 0) {
+            if (self.getContentLength()) |cl| {
+                const limit = if (for_journey) self.client.max_response_size else self._cache_body_limit.?;
+                if (cl <= limit) {
+                    self._stream_buffer.ensureTotalCapacity(self.req.params.arena, cl) catch {};
+                }
+            }
+        }
+        try self._stream_buffer.appendSlice(self.req.params.arena, chunk);
     }
 
     fn emitInternetJourney(self: *Transfer, conn: *const http.Connection, failed: bool) void {
@@ -3299,13 +3319,11 @@ pub const Transfer = struct {
                 return @intCast(chunk_len);
             }
 
-            // Pre-size buffer from Content-Length.
             if (transfer.getContentLength()) |cl| {
                 if (cl > transfer.client.max_response_size) {
                     transfer._callback_error = error.ResponseTooLarge;
                     return http.writefunc_error;
                 }
-                transfer._stream_buffer.ensureTotalCapacity(transfer.req.params.arena, cl) catch {};
             }
         }
 
@@ -3318,11 +3336,6 @@ pub const Transfer = struct {
         }
 
         const chunk = buffer[0..chunk_len];
-        transfer._stream_buffer.appendSlice(transfer.req.params.arena, chunk) catch |err| {
-            transfer._callback_error = err;
-            return http.writefunc_error;
-        };
-
         if (transfer.aborted) {
             return http.writefunc_error;
         }
@@ -3337,6 +3350,12 @@ pub const Transfer = struct {
                 return http.writefunc_error;
             }
         }
+
+        // After headerDoneCallback: that is where the cache asks for the body.
+        transfer.retainChunk(chunk) catch |err| {
+            transfer._callback_error = err;
+            return http.writefunc_error;
+        };
 
         if (chunk_len > 0) {
             deliverChunkToUser(transfer, chunk);

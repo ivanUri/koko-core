@@ -34,6 +34,15 @@ pub const FsCache = @This();
 
 dir: std.Io.Dir,
 locks: [LOCK_STRIPES]sync.Mutex = @splat(.{}),
+/// A larger body is not stored.
+max_entry_bytes: usize = 32 * 1024 * 1024,
+/// Past this, the oldest entries are removed. The directory can be shared by
+/// several processes, so the bound holds as of the latest prune.
+max_total_bytes: u64 = 512 * 1024 * 1024,
+/// Bytes on disk as last counted plus what was written since. Null until the
+/// first put. Overwrites count twice, which only brings the next prune forward.
+total_bytes: ?u64 = null,
+total_lock: sync.Mutex = .{},
 
 const CacheMetadataJson = struct {
     version: usize,
@@ -244,6 +253,77 @@ pub fn evict(self: *FsCache, url: []const u8) void {
 }
 
 pub fn put(self: *FsCache, meta: CachedMetadata, body: []const u8) !void {
+    if (body.len > self.max_entry_bytes) {
+        // Whatever is stored for this URL is older than this response.
+        self.evict(meta.url);
+        return;
+    }
+    try self.writeEntry(meta, body);
+    self.account(body.len);
+}
+
+fn account(self: *FsCache, written: usize) void {
+    self.total_lock.lock();
+    defer self.total_lock.unlock();
+
+    if (self.total_bytes) |*total| {
+        total.* += written;
+        if (total.* <= self.max_total_bytes) return;
+    }
+    self.total_bytes = self.prune() catch |err| blk: {
+        log.warn(.cache, "prune failed", .{ .err = err });
+        break :blk null;
+    };
+}
+
+const Stored = struct {
+    name: [HASHED_PATH_LEN]u8,
+    size: u64,
+    mtime: i96,
+
+    fn olderThan(_: void, a: Stored, b: Stored) bool {
+        return a.mtime < b.mtime;
+    }
+};
+
+/// Counts the stored entries and, over the limit, removes the oldest down to
+/// nine tenths of it so the next put does not scan again. Returns the new total.
+fn prune(self: *FsCache) !u64 {
+    const io = runtime_io.get();
+    const allocator = std.heap.smp_allocator;
+
+    var stored: std.ArrayList(Stored) = .empty;
+    defer stored.deinit(allocator);
+    var total: u64 = 0;
+
+    var it = self.dir.iterate();
+    while (try it.next(io)) |entry| {
+        if (entry.kind != .file or entry.name.len != HASHED_PATH_LEN) continue;
+        if (!std.mem.endsWith(u8, entry.name, ".cache")) continue;
+        const stat = self.dir.statFile(io, entry.name, .{}) catch continue;
+        try stored.append(allocator, .{
+            .name = entry.name[0..HASHED_PATH_LEN].*,
+            .size = stat.size,
+            .mtime = stat.mtime.nanoseconds,
+        });
+        total += stat.size;
+    }
+    if (total <= self.max_total_bytes) return total;
+
+    std.mem.sort(Stored, stored.items, {}, Stored.olderThan);
+    const target = self.max_total_bytes - self.max_total_bytes / 10;
+    for (stored.items) |entry| {
+        if (total <= target) break;
+        self.dir.deleteFile(io, &entry.name) catch |err| {
+            log.warn(.cache, "prune entry", .{ .err = err });
+            continue;
+        };
+        total -= entry.size;
+    }
+    return total;
+}
+
+fn writeEntry(self: *FsCache, meta: CachedMetadata, body: []const u8) !void {
     const io = runtime_io.get();
     const hashed_key = hashKey(meta.url);
     const cache_p = cachePath(&hashed_key);
@@ -650,4 +730,52 @@ test "FsCache: vary multiple headers" {
             .{ .name = "Accept-Language", .value = "fr" },
         },
     }));
+}
+
+test "FsCache: oversized bodies are not stored and the total stays bounded" {
+    var setup = try setupCache();
+    defer {
+        setup.cache.deinit();
+        setup.tmp.cleanup();
+    }
+    const cache = &setup.cache;
+    cache.kind.fs.max_entry_bytes = 1024;
+    cache.kind.fs.max_total_bytes = 4096;
+
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+
+    const now: i64 = @intCast(datetime.timestamp(.clock));
+    var meta = CachedMetadata{
+        .url = "https://example.com/too-large",
+        .content_type = "text/plain",
+        .status = 200,
+        .stored_at = now,
+        .age_at_store = 0,
+        .cache_control = .{ .max_age = 600 },
+        .headers = &.{},
+        .vary_headers = &.{},
+    };
+
+    // Storing a larger replacement drops the stale entry instead of keeping it.
+    try cache.put(meta, "old");
+    try cache.put(meta, &@as([1025]u8, @splat('x')));
+    try testing.expect(cache.get(arena.allocator(), .{
+        .url = meta.url,
+        .timestamp = now,
+        .request_headers = &.{},
+    }) == null);
+
+    var url_buf: [64]u8 = undefined;
+    for (0..16) |i| {
+        meta.url = try std.fmt.bufPrintSentinel(&url_buf, "https://example.com/{d}", .{i}, 0);
+        try cache.put(meta, &@as([1000]u8, @splat('y')));
+    }
+
+    var total: u64 = 0;
+    var it = cache.kind.fs.dir.iterate();
+    while (try it.next(runtime_io.get())) |entry| {
+        total += (try cache.kind.fs.dir.statFile(runtime_io.get(), entry.name, .{})).size;
+    }
+    try testing.expect(total <= 4096);
 }

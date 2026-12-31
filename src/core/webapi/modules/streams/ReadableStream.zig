@@ -304,7 +304,7 @@ pub fn cancel(self: *ReadableStream, reason: ?js.Value, exec: *const Execution) 
     // Close before invoking user code, so reentrant cancellation is safe.
     self._state = .closed;
     self._close_requested = false;
-    self._controller._queue.clearRetainingCapacity();
+    self._controller.clearQueue();
 
     const result = ReadableStreamDefaultReader.ReadResult{
         .done = true,

@@ -42,6 +42,7 @@ const RealmState = @import("../browser/RealmState.zig");
 const Allocator = std.mem.Allocator;
 
 const Execution = @This();
+const BytePool = @import("../../support/byte_pool.zig");
 
 pub const JsEntryIllegal = error{JsEntryIllegal};
 
@@ -59,6 +60,8 @@ context: *Context,
 buf: []u8,
 arena: Allocator,
 call_arena: Allocator,
+/// Blocks from `arena`; see Context.byte_pool.
+byte_pool: *BytePool,
 _factory: *Factory,
 _scheduler: *Scheduler,
 
