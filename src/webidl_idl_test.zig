@@ -167,8 +167,7 @@ test "production WebIDL adapter composite conversions" {
     // An abrupt element conversion owns the iterator until IteratorClose. The
     // close callback must run even when the conversion itself came from V8,
     // and the original exception remains the reported failure.
-    const throwing_iterable = try evalScript(runtime.isolate, runtime.context,
-        "({closed:false,[Symbol.iterator](){const owner=this;return {next(){return {value:Symbol('bad'),done:false}},return(){owner.closed=true;return {done:true}}}}})");
+    const throwing_iterable = try evalScript(runtime.isolate, runtime.context, "({closed:false,[Symbol.iterator](){const owner=this;return {next(){return {value:Symbol('bad'),done:false}},return(){owner.closed=true;return {done:true}}}}})");
     var conversion_try_catch: v8.TryCatch = undefined;
     v8.v8__TryCatch__CONSTRUCT(&conversion_try_catch, runtime.isolate);
     defer v8.v8__TryCatch__DESTRUCT(&conversion_try_catch);
