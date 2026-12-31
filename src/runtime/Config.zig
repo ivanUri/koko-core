@@ -1310,6 +1310,9 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\--wait-until    Wait until the specified event. Checked before the other
         \\                --wait- options. Supported events: load, domcontentloaded,
         \\                networkidle, domstable, done.
+        \\                'done' returns when nothing is left to load or run, or
+        \\                when the network and the DOM have been quiet for 500ms;
+        \\                timers due later than that are not waited for.
         \\                Defaults to 'done'. If --wait-selector, --wait-script or
         \\                --wait-script-file are specified, defaults to none.
         \\

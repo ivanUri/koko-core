@@ -284,7 +284,7 @@ pub fn expandLazy(self: *Runner, opts: ExpandLazyOpts) !void {
 fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
     var timer = try Timer.start();
     var done_confirmations: u8 = 0;
-    if (opts.until == .domstable) self.dom_stability.reset();
+    self.dom_stability.reset();
 
     // Periodic V8 GC hint during long waits. V8 is otherwise only nudged on
     // session/page teardown (Browser.zig, Page.zig), so a page that stays
@@ -356,7 +356,10 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
             },
             .cdp_socket => if (comptime is_cdp) return .cdp_socket else unreachable,
         };
-        if (tick_result != .done) done_confirmations = 0;
+        if (tick_result != .done) {
+            done_confirmations = 0;
+            if (!is_cdp and opts.until == .done and self.observeSettled()) return .completed;
+        }
 
         const ms_elapsed = timer.read() / std.time.ns_per_ms;
         if (ms_elapsed >= opts.ms) {
@@ -381,6 +384,22 @@ fn _wait(self: *Runner, comptime is_cdp: bool, opts: WaitOpts) !WaitOutcome {
             Timer.sleepNanoseconds(std.time.ns_per_ms * sleep_ms);
         }
     }
+}
+
+/// The second way `wait_until=done` completes, for documents that always keep
+/// a timer scheduled. See `HostIdle.isSettled`.
+fn observeSettled(self: *Runner) bool {
+    const session = self.session;
+    const page = session.currentPage() orelse return false;
+    if (session.pendingPage() != null or page.queued_navigation.items.len != 0) {
+        self.dom_stability.reset();
+        return false;
+    }
+    const frame = session.currentFrame() orelse return false;
+    const quiet = frame._parse_state == .complete and
+        HostIdle.isSettled(self.http_client, frame, session.browser);
+    const now = @import("../../support/datetime.zig").milliTimestamp(.monotonic);
+    return self.dom_stability.observeWhile(quiet, frame, now);
 }
 
 fn maybeEmitLifecycle(self: *Runner) void {
@@ -1079,21 +1098,44 @@ test "Runner: wait milestone domstable ignores a recurring timer" {
     try testing.expectEqualStrings("article", try elementText(frame, "#content"));
 }
 
-test "Runner: wait milestone done stays open while a timer is scheduled" {
+test "Runner: wait milestone done ignores a timer that leaves the document unchanged" {
     defer testing.reset();
     const frame = try testing.pageTest("runner/wait_timer.html", .{ .wait_until_done = false });
     defer frame._session.removePage();
 
     var runner = try frame._session.runner(.{});
     const timer = try Timer.start();
-    try testing.expectEqual(WaitOutcome.budget_exhausted, try runner.waitWithOutcome(.{ .ms = 800, .until = .done }));
+    try testing.expectEqual(WaitOutcome.completed, try runner.waitWithOutcome(.{ .ms = 3_000, .until = .done }));
+    const elapsed_ms = millisSince(timer);
 
-    // isFullyIdle is false for the life of the interval, so this wait uses
-    // the budget and still returns. Returning at DOMContentLoaded would be
-    // the crawl regression.
-    try testing.expect(millisSince(timer) >= 700);
+    try testing.expect(elapsed_ms >= HostIdle.dom_stable_ms);
+    try testing.expect(elapsed_ms < 1_500);
     try testing.expect(try evaluateWaitScript(frame, "window.backgroundTicks > 0"));
     try testing.expectEqualStrings("article", try elementText(frame, "#content"));
+}
+
+test "Runner: wait milestone done waits for a near timer but not a far one" {
+    defer testing.reset();
+    const frame = try testing.pageTest("runner/wait_near_far_timer.html", .{ .wait_until_done = false });
+    defer frame._session.removePage();
+
+    var runner = try frame._session.runner(.{});
+    const timer = try Timer.start();
+    try testing.expectEqual(WaitOutcome.completed, try runner.waitWithOutcome(.{ .ms = 4_000, .until = .done }));
+
+    // The 300ms write restarts the quiet interval.
+    try testing.expect(millisSince(timer) >= 300 + HostIdle.dom_stable_ms);
+    try testing.expect(millisSince(timer) < 2_000);
+    try testing.expectEqualStrings("near", try elementText(frame, "#content"));
+}
+
+test "Runner: wait milestone repeated DOM writes keep done open" {
+    defer testing.reset();
+    const frame = try testing.pageTest("runner/wait_dom_churn.html", .{ .wait_until_done = false });
+    defer frame._session.removePage();
+
+    var runner = try frame._session.runner(.{});
+    try testing.expectEqual(WaitOutcome.budget_exhausted, try runner.waitWithOutcome(.{ .ms = 1_000, .until = .done }));
 }
 
 test "Runner: wait milestone repeated DOM writes keep domstable open" {

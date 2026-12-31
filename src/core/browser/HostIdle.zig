@@ -26,8 +26,13 @@ pub const DomStability = struct {
     /// `load`: before that point parser/resource progress may legitimately
     /// pause without representing a useful completed visual snapshot.
     pub fn observe(self: *DomStability, frame: *const Frame, now_ms: u64) bool {
+        return self.observeWhile(true, frame, now_ms);
+    }
+
+    /// As `observe`, but the interval also starts again whenever `quiet` is false.
+    pub fn observeWhile(self: *DomStability, quiet: bool, frame: *const Frame, now_ms: u64) bool {
         return self.observeGeneration(
-            frame._load_state == .complete,
+            quiet and frame._load_state == .complete,
             @intFromPtr(frame),
             frame.version,
             now_ms,
@@ -75,6 +80,21 @@ pub fn totalHttpActivity(http: *const HttpClient) usize {
 /// No inflight HTTP/WS/RTC and no queued transfers (ready_queue, etc.).
 pub fn isNetworkIdle(http: *const HttpClient) bool {
     return http.isNetworkIdle();
+}
+
+/// Nothing the document is loading or has queued to run right away. Page timers
+/// and idle callbacks are not counted: a page may keep one scheduled for as long
+/// as it lives. `wait_until=done` also completes when this holds, with an
+/// unchanged DOM, for `dom_stable_ms`. A timer that fires inside that window and
+/// changes the DOM or opens a request starts the window again; one that is due
+/// later is not waited for.
+pub fn isSettled(http: *const HttpClient, frame: *Frame, browser: *Browser) bool {
+    if (!http.isNetworkIdle()) return false;
+    if (frame._script_manager.base.hasPendingJsWork()) return false;
+    if (frame.hasPendingResourceLoadEvents()) return false;
+    if (frame.hasPendingLazyImageActivation()) return false;
+    if (browser.hasBackgroundTasks()) return false;
+    return !browser.env.hasReadyHighPriorityMacrotasks();
 }
 
 /// `wait_until=done`: network quiet, no pending script eval, no scheduled macrotasks.

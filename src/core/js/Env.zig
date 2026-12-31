@@ -1311,6 +1311,15 @@ pub fn runOneMacrotaskRoundWithMode(self: *Env, allow_draining: bool) !bool {
     return false;
 }
 
+/// True while any realm has a due task that is neither a page timer nor an idle
+/// callback.
+pub fn hasReadyHighPriorityMacrotasks(self: *Env) bool {
+    for (self.contexts[0..self.context_count]) |ctx| {
+        if (ctx.scheduler.msToNextHigh() == 0) return true;
+    }
+    return false;
+}
+
 pub fn msToNextMacrotask(self: *Env) ?u64 {
     var next_task: u64 = std.math.maxInt(u64);
     for (self.contexts[0..self.context_count]) |ctx| {

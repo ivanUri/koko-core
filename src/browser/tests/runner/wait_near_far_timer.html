@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+  <main id="content">article</main>
+  <script>
+    const content = document.querySelector("#content");
+    window.addEventListener("load", () => {
+      setTimeout(() => { content.textContent = "near"; }, 300);
+      setTimeout(() => { content.textContent = "far"; }, 60000);
+    });
+  </script>
+</body>
