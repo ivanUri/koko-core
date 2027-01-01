@@ -13,8 +13,8 @@
 
 const std = @import("std");
 
-const Frame = @import("../../core/browser/Frame.zig");
-const DOMNode = @import("../../core/webapi/modules/dom/Node.zig");
+const Frame = @import("../browser/Frame.zig");
+const DOMNode = @import("../webapi/modules/dom/Node.zig");
 
 const log = @import("../../support/log.zig");
 const Allocator = std.mem.Allocator;
@@ -331,7 +331,7 @@ pub const Writer = struct {
     }
 };
 
-const testing = @import("testing.zig");
+const testing = @import("../../testing/testing.zig");
 test "cdp Node: Registry register" {
     var registry = Registry.init(testing.allocator);
     defer registry.deinit();

@@ -47,7 +47,6 @@ pub const WebBotAuthLayer = @import("../../runtime/network/layer/WebBotAuthLayer
 pub const InterceptionLayer = @import("../../runtime/network/layer/InterceptionLayer.zig");
 pub const ReplayPolicyLayer = @import("../../runtime/network/layer/ReplayPolicyLayer.zig");
 pub const RealmGuard = @import("../../runtime/network/layer/RealmGuard.zig");
-const GoogleChromeTransport = @import("GoogleChromeTransport.zig");
 const Session = @import("Session.zig");
 
 const WebSocket = @import("../webapi/modules/net/WebSocket.zig");
@@ -82,7 +81,6 @@ rtc_active: usize = 0,
 http_active: usize = 0,
 
 // Real Chrome document fetches (Phase 2b); polled from tick(), not CDP stack.
-chrome_jobs: std.DoublyLinkedList = .{},
 
 // Our curl multi handle.
 handles: http.Handles,
@@ -559,7 +557,6 @@ pub fn abortFrame(self: *Client, frame_id: u32, opts: AbortOpts) void {
 /// Abort in-flight transfers owned by `frame` (pointer identity), not every
 /// transfer sharing `frame_id`. Required when pending/active pages reuse ids.
 pub fn abortTransfersAttributedTo(self: *Client, frame: *anyopaque, opts: AbortOpts) void {
-    abortChromeJobsAttributed(self, frame, opts);
     abortNativeWebSocketsAttributed(self, frame);
     abortConnectionsAttributed(self.in_use, frame, opts);
     abortConnectionsAttributed(self.ready_queue, frame, opts);
@@ -635,26 +632,6 @@ pub fn frameHasWebSocketPollInFlight(self: *const Client, frame: *anyopaque) boo
     return false;
 }
 
-fn abortChromeJobsAttributed(self: *Client, frame: *anyopaque, opts: AbortOpts) void {
-    var n = self.chrome_jobs.first;
-    while (n) |node| {
-        const next = node.next;
-        const job: *ChromeJob = @fieldParentPtr("node", node);
-        if (requestAttributedTo(&job.req, frame) and shouldAbortTransfer(&job.req.params, opts)) {
-            self.chrome_jobs.remove(node);
-            self.http_active -= 1;
-            job.async_job.aborted = true;
-            if (job.req.shutdown_callback) |cb| {
-                cb(job.req.ctx);
-            } else {
-                job.req.error_callback(job.req.ctx, error.Abort);
-            }
-            job.deinit(self);
-        }
-        n = next;
-    }
-}
-
 // Clear `protect_from_abort` on every in-flight transfer for `frame_id`.
 // Used by the deferred commit path (Frame.finalizePendingRootCommit): once
 // the pending page has been committed, its in-flight navigation transfer no
@@ -693,7 +670,6 @@ pub fn abortTransferWithCtx(self: *Client, ctx: *anyopaque, err: anyerror) void 
     if (abortMatchingInConnList(self.in_use, ctx, err)) return;
     if (abortMatchingInConnList(self.ready_queue, ctx, err)) return;
     if (abortMatchingInQueue(&self.queue, ctx, err)) return;
-    abortMatchingChromeJob(self, ctx, err);
 }
 
 fn requestMatchesCtx(req: *const Request, ctx: *const anyopaque) bool {
@@ -736,23 +712,6 @@ fn abortMatchingInConnList(list: std.DoublyLinkedList, ctx: *anyopaque, err: any
     return false;
 }
 
-fn abortMatchingChromeJob(self: *Client, ctx: *anyopaque, err: anyerror) void {
-    var n = self.chrome_jobs.first;
-    while (n) |node| {
-        const next = node.next;
-        const job: *ChromeJob = @fieldParentPtr("node", node);
-        if (requestMatchesCtx(&job.req, ctx)) {
-            self.chrome_jobs.remove(node);
-            if (self.http_active > 0) self.http_active -= 1;
-            job.async_job.aborted = true;
-            notifyChromeJobAbort(&job.req, err);
-            job.deinit(self);
-            return;
-        }
-        n = next;
-    }
-}
-
 fn transferWithCtxInQueue(list: std.DoublyLinkedList, ctx: *const anyopaque) bool {
     var n = list.first;
     while (n) |node| : (n = node.next) {
@@ -776,12 +735,11 @@ fn transferWithCtxInConnList(list: std.DoublyLinkedList, ctx: *const anyopaque) 
     return false;
 }
 
-/// True while any HTTP transfer or chrome job is still registered for `frame_id`.
+/// True while any HTTP transfer is still registered for `frame_id`.
 pub fn hasInFlightTransfersForFrame(self: *const Client, frame_id: u32) bool {
     return transferInConnList(self.in_use, frame_id) or
         transferInConnList(self.ready_queue, frame_id) or
-        transferInQueue(self.queue, frame_id) or
-        chromeJobForFrame(self, frame_id);
+        transferInQueue(self.queue, frame_id);
 }
 
 /// Transfers waiting on a free handle/connection, or connections parked until
@@ -837,15 +795,6 @@ fn transferInConnList(list: std.DoublyLinkedList, frame_id: u32) bool {
             },
             .websocket, .none => {},
         }
-    }
-    return false;
-}
-
-fn chromeJobForFrame(self: *const Client, frame_id: u32) bool {
-    var n = self.chrome_jobs.first;
-    while (n) |node| : (n = node.next) {
-        const job: *ChromeJob = @fieldParentPtr("node", node);
-        if (job.req.params.frame_id == frame_id) return true;
     }
     return false;
 }
@@ -907,7 +856,6 @@ fn clearProtectInConnList(list: std.DoublyLinkedList, frame_id: u32) void {
 // Written this way so that both abort and abortFrame can share the same code
 // but abort can avoid the frame_id check at comptime.
 fn _abort(self: *Client, comptime abort_all: bool, frame_id: u32, opts: AbortOpts) void {
-    abortChromeJobs(self, abort_all, frame_id, opts);
     abortNativeWebSockets(self, abort_all, frame_id);
     abortConnections(self.in_use, abort_all, frame_id, opts);
     abortConnections(self.ready_queue, abort_all, frame_id, opts);
@@ -990,7 +938,6 @@ fn deliverChunkToUser(transfer: *Transfer, chunk: []const u8) void {
 }
 
 pub fn tick(self: *Client, timeout_ms: u32) !PerformStatus {
-    processChromeJobs(self);
     try pollNativeWebSockets(self);
     tryStartQueuedTransfers(self);
     return self.perform(@intCast(timeout_ms), true);
@@ -1002,7 +949,6 @@ pub fn tick(self: *Client, timeout_ms: u32) !PerformStatus {
 /// CDP navigation phase).  Normal `tick(0)` deliberately keeps its 1 ms
 /// quantum so a runnable timer/microtask cannot starve network progress.
 pub fn tickImmediate(self: *Client) !PerformStatus {
-    processChromeJobs(self);
     try pollNativeWebSockets(self);
     tryStartQueuedTransfers(self);
     return self.perform(0, false);
@@ -1219,165 +1165,6 @@ fn forgetOwner(self: *Client, guard: *const RealmGuard) void {
             }
         }
     }
-}
-
-/// Google search document hop via real Chrome network (HTTP/3). Completes on tick().
-pub fn requestChromeTransport(self: *Client, req: Request) !void {
-    var our_req = req;
-    if (our_req.owner_ctx == null) our_req.owner_ctx = our_req.ctx;
-    our_req.params.request_id = self.incrReqId();
-    ensureRequestAttribution(&our_req.params, our_req.ctx);
-
-    const arena = try self.network.app.arena_pool.acquire(.small, "ChromeTransport.arena");
-    our_req.params.arena = arena;
-    if (our_req.params.body) |body| {
-        our_req.params.body = arena.dupe(u8, body) catch |err| {
-            self.network.app.arena_pool.release(arena);
-            return err;
-        };
-    }
-
-    const async_job = GoogleChromeTransport.AsyncJob.spawn(arena, our_req.params.url, our_req.params.headers) catch |err| {
-        our_req.error_callback(our_req.ctx, err);
-        self.network.app.arena_pool.release(arena);
-        return err;
-    };
-
-    const job = try self.allocator.create(ChromeJob);
-    job.* = .{
-        .req = our_req,
-        .async_job = async_job,
-    };
-    self.chrome_jobs.append(&job.node);
-    self.http_active += 1;
-
-    job.req.params.notification.dispatch(.http_request_start, &.{ .request = &job.req });
-}
-
-const ChromeJob = struct {
-    node: std.DoublyLinkedList.Node = .{},
-    req: Request,
-    async_job: *GoogleChromeTransport.AsyncJob,
-
-    fn deinit(self: *ChromeJob, client: *Client) void {
-        self.async_job.deinit(client.allocator);
-        client.deinitRequest(self.req);
-        client.allocator.destroy(self);
-    }
-};
-
-fn notifyChromeJobAbort(req: *Request, err: anyerror) void {
-    if (req.shutdown_callback) |cb| {
-        cb(req.ctx);
-    } else {
-        req.error_callback(req.ctx, err);
-    }
-}
-
-fn abortChromeJobs(self: *Client, comptime abort_all: bool, frame_id: u32, opts: AbortOpts) void {
-    var n = self.chrome_jobs.first;
-    while (n) |node| {
-        const next = node.next;
-        const job: *ChromeJob = @fieldParentPtr("node", node);
-        const params = &job.req.params;
-        if (comptime abort_all) {
-            self.chrome_jobs.remove(node);
-            self.http_active -= 1;
-            job.async_job.aborted = true;
-            notifyChromeJobAbort(&job.req, error.Abort);
-            job.deinit(self);
-        } else if (params.frame_id == frame_id and shouldAbortTransfer(params, opts)) {
-            self.chrome_jobs.remove(node);
-            self.http_active -= 1;
-            job.async_job.aborted = true;
-            notifyChromeJobAbort(&job.req, error.Abort);
-            job.deinit(self);
-        }
-        n = next;
-    }
-}
-
-fn processChromeJobs(self: *Client) void {
-    var n = self.chrome_jobs.first;
-    while (n) |node| {
-        const next = node.next;
-        const job: *ChromeJob = @fieldParentPtr("node", node);
-        const poll = job.async_job.poll();
-        switch (poll) {
-            .running => {},
-            .aborted => {
-                self.chrome_jobs.remove(node);
-                self.http_active -= 1;
-                job.deinit(self);
-            },
-            .err => |err| {
-                self.chrome_jobs.remove(node);
-                self.http_active -= 1;
-                job.req.params.notification.dispatch(.http_request_fail, &.{
-                    .request = &job.req,
-                    .err = err,
-                });
-                job.req.error_callback(job.req.ctx, err);
-                job.deinit(self);
-            },
-            .document => |doc| {
-                self.chrome_jobs.remove(node);
-                self.http_active -= 1;
-                completeChromeJob(self, job, doc) catch |err| {
-                    job.req.params.notification.dispatch(.http_request_fail, &.{
-                        .request = &job.req,
-                        .err = err,
-                    });
-                    job.req.error_callback(job.req.ctx, err);
-                };
-                job.deinit(self);
-            },
-        }
-        n = next;
-    }
-}
-
-fn completeChromeJob(client: *Client, job: *ChromeJob, doc: GoogleChromeTransport.Document) !void {
-    const arena = job.req.params.arena;
-    const body = try arena.dupe(u8, doc.body);
-    const content_type = try arena.dupe(u8, doc.content_type);
-    const final_url = try std.fmt.allocPrintSentinel(arena, "{s}", .{doc.final_url}, 0);
-    const headers = try arena.alloc(http.Header, 1);
-    headers[0] = .{ .name = "content-type", .value = content_type };
-
-    var fulfilled = FulfilledResponse{
-        .status = doc.status,
-        .url = final_url,
-        .headers = headers,
-        .body = body,
-        .protocol = doc.protocol,
-    };
-    const response = Response.fromFulfilled(job.req.ctx, &fulfilled);
-
-    job.req.params.notification.dispatch(.http_response_header_done, &.{
-        .request = &job.req,
-        .response = &response,
-    });
-
-    // Buffer body for CDP Network.getResponseBody before header_callback runs
-    // commitPendingPage (which clears captured_responses on the root hop).
-    job.req.params.notification.dispatch(.http_response_data, &.{
-        .data = body,
-        .request = &job.req,
-    });
-    client.enterTransferCallback();
-    defer client.leaveTransferCallback();
-
-    try job.req.data_callback(response, body);
-
-    const proceed = try job.req.header_callback(response);
-    if (!proceed) return error.Abort;
-
-    job.req.params.notification.dispatch(.http_request_done, &.{
-        .request = &job.req,
-        .content_length = body.len,
-    });
-    try job.req.done_callback(job.req.ctx);
 }
 
 const SyncContext = struct {
@@ -2830,6 +2617,16 @@ pub const Transfer = struct {
             }
         }
 
+        // HTTP cache validators apply to every transport build.
+        if (req.params.revalidate_etag) |etag| {
+            const hdr = try std.fmt.allocPrintSentinel(req.params.arena, "If-None-Match: {s}", .{etag}, 0);
+            try header_list.add(hdr);
+        }
+        if (req.params.revalidate_last_modified) |lm| {
+            const hdr = try std.fmt.allocPrintSentinel(req.params.arena, "If-Modified-Since: {s}", .{lm}, 0);
+            try header_list.add(hdr);
+        }
+
         // TLS impersonate before HTTP overrides — profile headers must win over chrome146 defaults.
         if (comptime build_config.curl_impersonate) {
             // Browser-controlled headers have exactly one owner. Most requests
@@ -2861,14 +2658,6 @@ pub const Transfer = struct {
             // That made Google return HTTP 400 (Bad Request) — curl needs Host
             // to populate :authority. Chrome CDP lists :authority not Host; the
             // Host line in HEADER_OUT is a curl debug artifact, not a demotion root.
-            if (req.params.revalidate_etag) |etag| {
-                const hdr = try std.fmt.allocPrintSentinel(req.params.arena, "If-None-Match: {s}", .{etag}, 0);
-                try header_list.add(hdr);
-            }
-            if (req.params.revalidate_last_modified) |lm| {
-                const hdr = try std.fmt.allocPrintSentinel(req.params.arena, "If-Modified-Since: {s}", .{lm}, 0);
-                try header_list.add(hdr);
-            }
             try conn.setHeaders(&header_list);
             if (req.params.body) |b| {
                 if (req.params.raw_post_body) {

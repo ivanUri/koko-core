@@ -14,6 +14,7 @@
 
 const std = @import("std");
 const Http = @import("../http.zig");
+const datetime = @import("../../../support/datetime.zig");
 const FsCache = @import("FsCache.zig");
 
 const log = @import("../../../support/log.zig");
@@ -68,6 +69,14 @@ pub const CacheControl = struct {
     max_age: u64 = 0,
     no_cache: bool = false,
     must_revalidate: bool = false,
+    /// The response is for one user only: reuse needs the same credentials.
+    private: bool = false,
+    /// The response may be given to any requester, whatever its credentials.
+    public: bool = false,
+    /// `max_age` was stated by the response (max-age or Expires).
+    has_max_age: bool = false,
+    /// `max_age` was estimated from Last-Modified.
+    heuristic: bool = false,
 
     pub fn isFresh(self: CacheControl, age: u64) bool {
         if (self.no_cache) return false;
@@ -76,9 +85,6 @@ pub const CacheControl = struct {
 
     pub fn parse(value: []const u8) ?CacheControl {
         var cc: CacheControl = .{};
-
-        var max_age_set = false;
-        var max_s_age_set = false;
 
         var iter = std.mem.splitScalar(u8, value, ',');
         while (iter.next()) |part| {
@@ -91,10 +97,15 @@ pub const CacheControl = struct {
             if (std.mem.eql(u8, directive, "no-store")) {
                 return null;
             }
-            if (std.mem.eql(u8, directive, "private")) {
-                return null;
+            if (std.mem.eql(u8, directive, "public")) {
+                cc.public = true;
+                continue;
             }
-            if (std.mem.eql(u8, directive, "no-cache")) {
+            if (std.mem.startsWith(u8, directive, "private")) {
+                cc.private = true;
+                continue;
+            }
+            if (std.mem.startsWith(u8, directive, "no-cache")) {
                 cc.no_cache = true;
                 continue;
             }
@@ -103,29 +114,47 @@ pub const CacheControl = struct {
                 continue;
             }
 
+            // s-maxage addresses shared caches only; this is a user agent cache.
             if (std.mem.startsWith(u8, directive, "max-age=")) {
-                if (!max_s_age_set) {
-                    if (std.fmt.parseInt(u64, directive[8..], 10) catch null) |max_age| {
-                        cc.max_age = max_age;
-                        max_age_set = true;
-                    }
-                }
-            } else if (std.mem.startsWith(u8, directive, "s-maxage=")) {
-                if (std.fmt.parseInt(u64, directive[9..], 10) catch null) |max_age| {
-                    cc.max_age = max_age;
-                    max_age_set = true;
-                    max_s_age_set = true;
-                }
+                // Invalid freshness information means already stale.
+                cc.max_age = std.fmt.parseInt(u64, directive[8..], 10) catch 0;
+                cc.has_max_age = true;
             }
         }
-
-        if (cc.no_cache) return cc;
-        if (!max_age_set) return null;
-        if (cc.max_age == 0) return null;
 
         return cc;
     }
 };
+
+fn httpDate(value: ?[]const u8) ?i64 {
+    const parsed = datetime.DateTime.parseRFC822(value orelse return null) catch return null;
+    return parsed.unix(.seconds);
+}
+
+/// Freshness of a response for a private (user agent) cache, RFC 9111 4.2:
+/// max-age, then Expires, then a tenth of the time since Last-Modified.
+/// Null when the response forbids storing.
+pub fn freshness(
+    cache_control: ?[]const u8,
+    expires: ?[]const u8,
+    date: ?[]const u8,
+    last_modified: ?[]const u8,
+    now: i64,
+) ?CacheControl {
+    var cc: CacheControl = if (cache_control) |value| CacheControl.parse(value) orelse return null else .{};
+    if (cc.has_max_age) return cc;
+
+    const served_at = httpDate(date) orelse now;
+    if (expires) |value| {
+        cc.has_max_age = true;
+        // An unparsable Expires, such as "0", is in the past.
+        cc.max_age = if (httpDate(value)) |at| @intCast(@max(0, at - served_at)) else 0;
+    } else if (httpDate(last_modified)) |modified| {
+        cc.max_age = @intCast(@divTrunc(@max(0, served_at - modified), 10));
+        cc.heuristic = cc.max_age > 0;
+    }
+    return cc;
+}
 
 pub const CachedMetadata = struct {
     url: [:0]const u8,
@@ -141,6 +170,10 @@ pub const CachedMetadata = struct {
 
     /// These are Request Headers used by Vary.
     vary_headers: []const Http.Header,
+
+    /// Fingerprint of the credentials that obtained a per-user response.
+    /// Null when any request may reuse the entry.
+    credentials: ?[]const u8 = null,
 
     etag: ?[]const u8 = null,
     last_modified: ?[]const u8 = null,
@@ -180,6 +213,7 @@ pub const CacheRequest = struct {
     url: []const u8,
     timestamp: i64,
     request_headers: []const Http.Header,
+    credentials: []const u8 = "",
 };
 
 pub const CachedData = union(enum) {
@@ -223,6 +257,8 @@ pub fn tryCache(
     last_modified: ?[]const u8,
     has_set_cookie: bool,
     has_authorization: bool,
+    expires: ?[]const u8,
+    date: ?[]const u8,
 ) !?CachedMetadata {
     if (status != 200) {
         log.debug(.cache, "no store", .{ .url = url, .code = status, .reason = "status" });
@@ -240,21 +276,15 @@ pub fn tryCache(
         log.debug(.cache, "no store", .{ .url = url, .vary = v, .reason = "vary" });
         return null;
     };
-    const cc = blk: {
-        if (cache_control) |cc_value| {
-            if (CacheControl.parse(cc_value)) |parsed| {
-                break :blk parsed;
-            }
-            log.debug(.cache, "no store", .{ .url = url, .cache_control = cc_value, .reason = "cache control" });
-            return null;
-        }
-        // RFC 9111 heuristic: validators without Cache-Control still allow revalidation.
-        if (etag != null or last_modified != null) {
-            break :blk CacheControl{ .no_cache = true };
-        }
-        log.debug(.cache, "no store", .{ .url = url, .reason = "no cache control" });
+    const cc = freshness(cache_control, expires, date, last_modified, timestamp) orelse {
+        log.debug(.cache, "no store", .{ .url = url, .reason = "cache control" });
         return null;
     };
+    // An entry that is never fresh is only useful if it can be revalidated.
+    if ((cc.no_cache or cc.max_age == 0) and etag == null and last_modified == null) {
+        log.debug(.cache, "no store", .{ .url = url, .reason = "no freshness or validator" });
+        return null;
+    }
 
     return .{
         .url = try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0),
@@ -279,24 +309,38 @@ test "Cache: CacheControl.parse" {
     try testing.expectEqual(300, CacheControl.parse("public, max-age=300").?.max_age);
     try testing.expectEqual(300, CacheControl.parse("  max-age=300  ").?.max_age);
 
-    try testing.expectEqual(600, CacheControl.parse("max-age=300, s-maxage=600").?.max_age);
-    try testing.expectEqual(600, CacheControl.parse("s-maxage=600, max-age=300").?.max_age);
+    try testing.expectEqual(300, CacheControl.parse("max-age=300, s-maxage=600").?.max_age);
+    try testing.expectEqual(0, CacheControl.parse("s-maxage=600, max-age=0").?.max_age);
+    try testing.expect(!CacheControl.parse("s-maxage=600").?.has_max_age);
 
     try testing.expectEqual(null, CacheControl.parse("no-store"));
     try testing.expect(CacheControl.parse("no-cache").?.no_cache);
-    try testing.expectEqual(null, CacheControl.parse("private"));
+    try testing.expect(CacheControl.parse("private").?.private);
     try testing.expectEqual(null, CacheControl.parse("max-age=300, no-store"));
     try testing.expectEqual(300, CacheControl.parse("no-cache, max-age=300").?.max_age);
     try testing.expect(CacheControl.parse("no-cache, max-age=300").?.no_cache);
-    try testing.expectEqual(null, CacheControl.parse("Private, max-age=300"));
+    try testing.expect(CacheControl.parse("Private, max-age=300").?.private);
 
-    try testing.expectEqual(null, CacheControl.parse("max-age=0"));
+    try testing.expect(CacheControl.parse("max-age=0").?.has_max_age);
+    try testing.expect(!CacheControl.parse("public").?.has_max_age);
+    try testing.expect(!CacheControl.parse("").?.has_max_age);
 
-    try testing.expectEqual(null, CacheControl.parse("public"));
-    try testing.expectEqual(null, CacheControl.parse(""));
+    try testing.expectEqual(0, CacheControl.parse("max-age=abc").?.max_age);
+    try testing.expectEqual(0, CacheControl.parse("max-age=").?.max_age);
+}
 
-    try testing.expectEqual(null, CacheControl.parse("max-age=abc"));
-    try testing.expectEqual(null, CacheControl.parse("max-age="));
+test "Cache: freshness from max-age, Expires and Last-Modified" {
+    const date = "Fri, 01 Jan 2027 10:00:00 GMT";
+    const later = "Fri, 01 Jan 2027 11:00:00 GMT";
+    const earlier = "Fri, 01 Jan 2027 00:00:00 GMT";
+
+    try testing.expectEqual(3600, freshness(null, later, date, null, 0).?.max_age);
+    try testing.expectEqual(60, freshness("max-age=60", later, date, null, 0).?.max_age);
+    try testing.expectEqual(0, freshness(null, "0", date, earlier, 0).?.max_age);
+    const guessed = freshness("public", null, date, earlier, 0).?;
+    try testing.expectEqual(3600, guessed.max_age);
+    try testing.expect(guessed.heuristic);
+    try testing.expectEqual(null, freshness("no-store", later, date, null, 0));
 }
 
 test "Cache: tryCache stores ETag without Cache-Control" {
@@ -316,8 +360,10 @@ test "Cache: tryCache stores ETag without Cache-Control" {
         null,
         false,
         false,
+        null,
+        null,
     );
     try testing.expect(meta != null);
-    try testing.expect(meta.?.cache_control.no_cache);
+    try testing.expect(!meta.?.cache_control.isFresh(0));
     try testing.expectEqualStrings("\"abc\"", meta.?.etag.?);
 }

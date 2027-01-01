@@ -72,20 +72,27 @@ fn request(ptr: *anyopaque, client: *Client, req: Request) anyerror!void {
         .url = req.params.url,
         .timestamp = @intCast(datetime.timestamp(.clock)),
         .request_headers = req_header_list.items,
+        .credentials = try credentialFingerprint(req, req_header_list.items),
     };
 
-    if (cache.get(arena, cache_req)) |cached| {
-        try serveFromCache(req, &cached);
-        client.deinitRequest(req);
-        return;
+    if (!requestForcesRevalidation(req_header_list.items)) {
+        if (cache.get(arena, cache_req)) |cached| {
+            try serveFromCache(req, &cached);
+            client.deinitRequest(req);
+            return;
+        }
     }
 
     if (cache.getStale(arena, cache_req)) |stale| {
         defer closeCachedData(&stale.data);
-        if (stale.metadata.hasValidators()) {
-            return try conditionalRequest(self, client, req, cache_req, &stale);
+        // A caller's own validators own the conditional exchange: the 304
+        // answers them, not our entry, so it must reach the caller untouched.
+        if (!requestHasClientValidators(cache_req)) {
+            if (stale.metadata.hasValidators()) {
+                return try conditionalRequest(self, client, req, cache_req, &stale);
+            }
+            cache.evict(req.params.url);
         }
-        cache.evict(req.params.url);
     }
 
     return unconditionalRequest(self, client, req, cache_req);
@@ -100,6 +107,86 @@ fn requestHasClientValidators(cache_req: CacheRequest) bool {
         }
     }
     return false;
+}
+
+/// Cache-Control: no-cache / max-age=0 on a request (fetch cache modes,
+/// reload) demands that the origin confirm even a fresh entry.
+fn requestForcesRevalidation(headers: []const http.Header) bool {
+    var pragma_no_cache = false;
+    var has_cache_control = false;
+    for (headers) |header| {
+        if (std.ascii.eqlIgnoreCase(header.name, "cache-control")) {
+            has_cache_control = true;
+            var directives = std.mem.splitScalar(u8, header.value, ',');
+            while (directives.next()) |part| {
+                const directive = std.mem.trim(u8, part, &std.ascii.whitespace);
+                if (std.ascii.eqlIgnoreCase(directive, "no-cache")) return true;
+                if (std.ascii.eqlIgnoreCase(directive, "max-age=0")) return true;
+            }
+        } else if (std.ascii.eqlIgnoreCase(header.name, "pragma")) {
+            pragma_no_cache = std.ascii.eqlIgnoreCase(header.value, "no-cache");
+        }
+    }
+    return pragma_no_cache and !has_cache_control;
+}
+
+/// Headers the browser fills in by itself. Any other header may identify the
+/// user, so it takes part in the fingerprint.
+fn isBrowserHeader(name: []const u8) bool {
+    const prefixes = [_][]const u8{ "sec-", "accept", "if-" };
+    for (prefixes) |prefix| {
+        if (std.ascii.startsWithIgnoreCase(name, prefix)) return true;
+    }
+    const names = [_][]const u8{ "user-agent", "referer", "origin", "cache-control", "pragma", "priority", "upgrade-insecure-requests" };
+    for (names) |known| {
+        if (std.ascii.eqlIgnoreCase(name, known)) return true;
+    }
+    return false;
+}
+
+/// Identifies the cookies and author headers of a request. Empty when it
+/// carries neither.
+fn credentialFingerprint(req: Request, headers: []const http.Header) ![]const u8 {
+    var owner = req;
+    var hash = std.crypto.hash.sha2.Sha256.init(.{});
+    var identified = false;
+    if (try owner.getCookieString()) |cookies| {
+        hash.update(cookies);
+        identified = true;
+    }
+    for (headers) |header| {
+        if (isBrowserHeader(header.name)) continue;
+        hash.update("\n");
+        hash.update(header.name);
+        hash.update(":");
+        hash.update(header.value);
+        identified = true;
+    }
+    if (!identified) return "";
+    var digest: [std.crypto.hash.sha2.Sha256.digest_length]u8 = undefined;
+    hash.final(&digest);
+    return owner.params.arena.dupe(u8, &std.fmt.bytesToHex(digest, .lower));
+}
+
+/// The cache is shared by every browser context. Unless the origin declared the
+/// response public, one obtained with credentials is reused only with the same
+/// ones; a private or guessed-fresh one is bound even when there are none.
+fn bindsToCredentials(cc: CacheControl, credentials: []const u8) bool {
+    if (cc.private or cc.heuristic) return true;
+    return credentials.len > 0 and !cc.public;
+}
+
+/// Every Cache-Control field of the response, combined as one list.
+fn responseCacheControl(arena: std.mem.Allocator, conn: *const http.Connection) !?[]const u8 {
+    const first = conn.getResponseHeader("cache-control", 0) orelse return null;
+    var joined: std.ArrayList(u8) = .empty;
+    try joined.appendSlice(arena, first.value);
+    for (1..first.amount) |i| {
+        const next = conn.getResponseHeader("cache-control", i) orelse break;
+        try joined.append(arena, ',');
+        try joined.appendSlice(arena, next.value);
+    }
+    return joined.items;
 }
 
 fn closeCachedData(data: *const CachedData) void {
@@ -122,6 +209,7 @@ fn unconditionalRequest(self: *CacheLayer, client: *Client, req: Request, cache_
         // Headers owns a curl_slist. Redirect policy may replace and free that
         // list, so cache metadata must retain the arena-owned header snapshot.
         .req_headers = cache_req.request_headers,
+        .credentials = cache_req.credentials,
     };
 
     const wrapped = cache_ctx.forward.wrapRequest(
@@ -164,7 +252,7 @@ fn conditionalRequest(
         .stale_cached = stale_meta,
         .stale_body = stale_body,
         .cache_req = cache_req,
-        .expose_304_status = requestHasClientValidators(cache_req),
+        .credentials = cache_req.credentials,
     };
 
     if (stale.metadata.etag) |etag| {
@@ -255,13 +343,12 @@ const CacheContext = struct {
     forward: Forward,
     req_url: [:0]const u8,
     req_headers: []const http.Header,
+    credentials: []const u8,
     pending_metadata: ?*CachedMetadata = null,
     stale_cached: ?*CachedMetadata = null,
     stale_body: ?CachedData = null,
     cache_req: ?CacheRequest = null,
     served_stale: bool = false,
-    /// When the client sent If-None-Match / If-Modified-Since, surface 304 to Fetch.
-    expose_304_status: bool = false,
 
     fn startCallback(response: Response) anyerror!void {
         const self: *CacheContext = @ptrCast(@alignCast(response.ctx));
@@ -297,33 +384,23 @@ const CacheContext = struct {
                     if (conn.getResponseHeader("last-modified", 0)) |h| {
                         stale_meta.last_modified = try allocator.dupe(u8, h.value);
                     }
-                    if (conn.getResponseHeader("cache-control", 0)) |h| {
-                        if (CacheControl.parse(h.value)) |cc| {
+                    if (Cache.freshness(
+                        try responseCacheControl(allocator, conn),
+                        if (conn.getResponseHeader("expires", 0)) |h| h.value else null,
+                        if (conn.getResponseHeader("date", 0)) |h| h.value else null,
+                        null,
+                        stale_meta.stored_at,
+                    )) |cc| {
+                        // A 304 that states no freshness keeps the stored one.
+                        if (cc.has_max_age or cc.no_cache) {
                             stale_meta.cache_control = cc;
+                        } else if (cc.private) {
+                            stale_meta.cache_control.private = true;
+                        }
+                        if (bindsToCredentials(stale_meta.cache_control, self.credentials)) {
+                            stale_meta.credentials = self.credentials;
                         }
                     }
-                }
-
-                {
-                    const x_status = blk: {
-                        if (transfer._conn) |conn| {
-                            if (conn.getResponseHeader("x-http-status", 0)) |h| break :blk h.value;
-                        }
-                        break :blk "304";
-                    };
-                    var headers: std.ArrayList(http.Header) = .empty;
-                    for (stale_meta.headers) |hdr| {
-                        if (std.ascii.eqlIgnoreCase(hdr.name, "X-HTTP-STATUS")) continue;
-                        try headers.append(allocator, .{
-                            .name = try allocator.dupe(u8, hdr.name),
-                            .value = try allocator.dupe(u8, hdr.value),
-                        });
-                    }
-                    try headers.append(allocator, .{
-                        .name = try allocator.dupe(u8, "X-HTTP-STATUS"),
-                        .value = try allocator.dupe(u8, x_status),
-                    });
-                    stale_meta.headers = try headers.toOwnedSlice(allocator);
                 }
 
                 const body = self.stale_body orelse return self.forward.forwardHeader(response);
@@ -334,10 +411,6 @@ const CacheContext = struct {
                         };
                     },
                     .file => {},
-                }
-
-                if (self.expose_304_status) {
-                    stale_meta.status = 304;
                 }
 
                 const cached = CachedResponse{
@@ -381,13 +454,15 @@ const CacheContext = struct {
             transfer.url,
             rh.status,
             rh.contentType(),
-            if (conn.getResponseHeader("cache-control", 0)) |h| h.value else null,
+            try responseCacheControl(allocator, conn),
             vary,
             if (conn.getResponseHeader("age", 0)) |h| h.value else null,
             if (conn.getResponseHeader("etag", 0)) |h| h.value else null,
             if (conn.getResponseHeader("last-modified", 0)) |h| h.value else null,
             conn.getResponseHeader("set-cookie", 0) != null,
             conn.getResponseHeader("authorization", 0) != null,
+            if (conn.getResponseHeader("expires", 0)) |h| h.value else null,
+            if (conn.getResponseHeader("date", 0)) |h| h.value else null,
         );
 
         if (maybe_cm) |cm| {
@@ -412,6 +487,7 @@ const CacheContext = struct {
 
             const metadata = try allocator.create(CachedMetadata);
             metadata.* = cm;
+            if (bindsToCredentials(cm.cache_control, self.credentials)) metadata.credentials = self.credentials;
             metadata.headers = header_list.items[0..end_of_response];
             metadata.vary_headers = header_list.items[end_of_response..];
             self.pending_metadata = metadata;

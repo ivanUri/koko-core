@@ -41,12 +41,6 @@ pub const InjectParam = struct {
     when: When,
 };
 
-pub const ExternalTransport = struct {
-    config_flag: []const u8,
-    when: When,
-    query_contains: []const []const u8,
-};
-
 pub const NavigationRules = struct {
     inject_param: ?InjectParam = null,
     referer: RefererMode = .none,
@@ -56,7 +50,6 @@ pub const NavigationRules = struct {
     curl_defaults_only: When = .never,
     prefer_http3: When = .never,
     force_fresh_connection: When = .never,
-    external_transport: ?ExternalTransport = null,
 };
 
 pub const HttpRules = struct {
@@ -217,12 +210,6 @@ const JsonInjectParam = struct {
     when: []const u8,
 };
 
-const JsonExternalTransport = struct {
-    configFlag: []const u8,
-    when: []const u8,
-    queryContains: []const []const u8 = &.{},
-};
-
 const JsonNavigation = struct {
     injectParam: ?JsonInjectParam = null,
     referer: []const u8 = "none",
@@ -232,7 +219,6 @@ const JsonNavigation = struct {
     curlDefaultsOnly: []const u8 = "never",
     preferHttp3: []const u8 = "never",
     forceFreshConnection: []const u8 = "never",
-    externalTransport: ?JsonExternalTransport = null,
 };
 
 const JsonHttp = struct {
@@ -302,14 +288,6 @@ fn parseSitePolicy(allocator: Allocator, bytes: []const u8) !SitePolicy {
         rules.inject_param = .{
             .name = try allocator.dupe(u8, param.name),
             .when = try parseWhen(param.when),
-        };
-    }
-
-    if (nav.externalTransport) |transport| {
-        rules.external_transport = .{
-            .config_flag = try allocator.dupe(u8, transport.configFlag),
-            .when = try parseWhen(transport.when),
-            .query_contains = try dupeStrings(allocator, transport.queryContains),
         };
     }
 

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+
+// Served by testHTTPHandler: `no-cache` plus an ETag, a 304 for a matching
+// validator, otherwise a body that differs on every full response.
+const unique=name=>`/cache/revalidate?${name}=${Date.now()}-${Math.random()}`;
+const script=url=>new Promise((resolve,reject)=>{
+const element=document.createElement("script");
+element.src=url;element.onload=resolve;element.onerror=reject;
+document.body.appendChild(element);
+});
+
+(async()=>{
+const url=unique("fetch");
+const first=await (await fetch(url)).text();
+const again=await fetch(url);
+check(again.status===200,"revalidated status "+again.status);
+check((await again.text())===first,"revalidation reuses the stored body");
+check(again.headers.get("x-http-status")===null,"no synthetic headers");
+
+const own=await fetch(url,{headers:{"If-None-Match":'"v1"'}});
+check(own.status===304,"author validator sees the 304, got "+own.status);
+const other=await fetch(url,{headers:{"If-None-Match":'"other"'}});
+const replaced=await other.text();
+check(other.status===200&&replaced!==first&&!replaced.includes("duplicate"),"author validator is sent alone");
+
+window.hits=[];
+const source=unique("script");
+await script(source);
+await script(source);
+check(window.hits.length===2&&window.hits[0]===window.hits[1],"script revalidation "+window.hits);
+
+document.body.id="pass";
+})();
+</script>
+</body>

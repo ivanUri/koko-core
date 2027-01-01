@@ -5,7 +5,7 @@ const App = @import("../../runtime/App.zig");
 const testing = @import("../../testing/testing.zig");
 const protocol = @import("protocol.zig");
 const router = @import("router.zig");
-const CDPNode = @import("../cdp/Node.zig");
+const CDPNode = @import("../../core/semantic/Node.zig");
 const ActionJournal = @import("../automation/ActionJournal.zig");
 
 const Self = @This();

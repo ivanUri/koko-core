@@ -21,7 +21,6 @@ pub const NavigationContext = struct {
     reason: Reason,
     referer: ?[]const u8 = null,
     prior_origin: ?[]const u8 = null,
-    external_transport_enabled: bool = false,
 };
 
 pub const NavigationPlan = struct {
@@ -31,7 +30,6 @@ pub const NavigationPlan = struct {
     omit_cookies: bool = false,
     omit_sec_fetch_user: bool = false,
     curl_defaults_only: bool = false,
-    use_external_transport: bool = false,
     /// Transport preferences selected by an explicitly enabled policy.
     prefer_http3: bool = false,
     force_fresh_connection: bool = false,
@@ -115,18 +113,6 @@ fn applyPolicy(allocator: Allocator, policy: *const PolicyRegistry.SitePolicy, c
     const nav_referer = generated_referer orelse
         try defaultRefererFromPlan(allocator, ctx.prior_url, effective_url, ctx.referer);
 
-    const use_external_transport = blk: {
-        const transport = rules.external_transport orelse break :blk false;
-        if (!ctx.external_transport_enabled) break :blk false;
-        if (!policy_flow) break :blk false;
-        break :blk switch (transport.when) {
-            .first_hop_or_query_contains => first_hop or urlContainsAny(ctx.request_url, transport.query_contains),
-            .query_contains => urlContainsAny(ctx.request_url, transport.query_contains),
-            .first_hop => first_hop,
-            else => false,
-        };
-    };
-
     return .{
         .effective_url = effective_url,
         .referer = nav_referer,
@@ -134,7 +120,6 @@ fn applyPolicy(allocator: Allocator, policy: *const PolicyRegistry.SitePolicy, c
         .omit_cookies = whenActive(rules.omit_cookies, in_session, first_hop),
         .omit_sec_fetch_user = whenActive(rules.omit_sec_fetch_user, in_session, first_hop),
         .curl_defaults_only = whenActive(rules.curl_defaults_only, in_session, first_hop),
-        .use_external_transport = use_external_transport,
         .prefer_http3 = whenActive(rules.prefer_http3, in_session, first_hop),
         .force_fresh_connection = whenActive(rules.force_fresh_connection, in_session, first_hop),
     };
@@ -256,41 +241,6 @@ test "NavigationPlanner: antidetect first hop is cold omnibox (no priorOrigin, f
     try testing.expect(!plan.omit_cookies);
     try testing.expect(!plan.omit_sec_fetch_user);
     try testing.expect(plan.prior_origin == null);
-    try testing.expect(!plan.use_external_transport);
-}
-
-test "NavigationPlanner: first hop uses Chrome transport when flag enabled" {
-    var registry = try PolicyRegistry.PolicyRegistry.init(testing.allocator);
-    defer registry.deinit();
-
-    const plan = try navigationPlan(testing.allocator, .antidetect, &google_search_policy, &registry, .{
-        .prior_url = "about:blank",
-        .request_url = "https://www.google.com/search?q=test",
-        .reason = .address_bar,
-        .external_transport_enabled = true,
-    });
-    defer testing.allocator.free(plan.effective_url);
-    defer if (plan.referer) |ref| testing.allocator.free(ref);
-    defer if (plan.prior_origin) |origin| testing.allocator.free(origin);
-
-    try testing.expect(plan.use_external_transport);
-}
-
-test "NavigationPlanner: sg_ss hop uses Chrome transport when flag enabled" {
-    var registry = try PolicyRegistry.PolicyRegistry.init(testing.allocator);
-    defer registry.deinit();
-
-    const plan = try navigationPlan(testing.allocator, .antidetect, &google_search_policy, &registry, .{
-        .prior_url = "https://www.google.com/search?q=prev",
-        .request_url = "https://www.google.com/search?q=test&sg_ss=*abc",
-        .reason = .navigation,
-        .external_transport_enabled = true,
-    });
-    defer testing.allocator.free(plan.effective_url);
-    defer if (plan.referer) |ref| testing.allocator.free(ref);
-    defer if (plan.prior_origin) |origin| testing.allocator.free(origin);
-
-    try testing.expect(plan.use_external_transport);
 }
 
 test "NavigationPlanner: in-session redirect hop uses navigation reason" {

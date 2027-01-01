@@ -24,7 +24,7 @@ const CacheRequest = Cache.CacheRequest;
 const CachedMetadata = Cache.CachedMetadata;
 const CachedResponse = Cache.CachedResponse;
 
-const CACHE_VERSION: usize = 2;
+const CACHE_VERSION: usize = 4;
 const LOCK_STRIPES = 16;
 comptime {
     std.debug.assert(std.math.isPowerOfTwo(LOCK_STRIPES));
@@ -127,10 +127,13 @@ fn loadEntry(self: *FsCache, arena: std.mem.Allocator, req: CacheRequest, policy
         return null;
     };
 
+    // The caller owns the file only when a response is returned; every miss
+    // closes it here, and `cleanup` additionally removes an unusable entry.
+    var handed_off = false;
     var cleanup = false;
-    defer if (cleanup) {
+    defer if (!handed_off) {
         file.close(io);
-        self.dir.deleteFile(io, &cache_p) catch |e| {
+        if (cleanup) self.dir.deleteFile(io, &cache_p) catch |e| {
             log.err(.cache, "clean fail", .{ .url = req.url, .file = &cache_p, .err = e });
         };
     };
@@ -190,6 +193,13 @@ fn loadEntry(self: *FsCache, arena: std.mem.Allocator, req: CacheRequest, policy
         return null;
     }
 
+    if (metadata.credentials) |stored| {
+        if (!std.mem.eql(u8, stored, req.credentials)) {
+            log.debug(.cache, "miss", .{ .url = req.url, .reason = "credentials mismatch" });
+            return null;
+        }
+    }
+
     // If we have Vary headers, ensure they are present & matching.
     for (metadata.vary_headers) |vary_hdr| {
         const name = vary_hdr.name;
@@ -223,6 +233,7 @@ fn loadEntry(self: *FsCache, arena: std.mem.Allocator, req: CacheRequest, policy
         .allow_stale => log.debug(.cache, "stale", .{ .url = req.url, .hash = &hashed_key }),
     }
 
+    handed_off = true;
     return .{
         .metadata = metadata,
         .data = .{
@@ -587,6 +598,105 @@ test "FsCache: put override" {
 
         try testing.expectEqualStrings(body, read_buf);
     }
+}
+
+fn countOpenFilesUnder(dir_path: []const u8) !usize {
+    const io = runtime_io.get();
+    var fds = try std.Io.Dir.cwd().openDir(io, "/proc/self/fd", .{ .iterate = true });
+    defer fds.close(io);
+
+    var count: usize = 0;
+    var it = fds.iterate();
+    var buf: [std.fs.max_path_bytes]u8 = undefined;
+    while (try it.next(io)) |entry| {
+        const len = fds.readLink(io, entry.name, &buf) catch continue;
+        if (std.mem.startsWith(u8, buf[0..len], dir_path)) count += 1;
+    }
+    // The cache's own directory handle is a prefix match too.
+    return count;
+}
+
+test "FsCache: a miss on an existing entry closes its file" {
+    if (@import("builtin").os.tag != .linux) return error.SkipZigTest;
+
+    var setup = try setupCache();
+    defer {
+        setup.cache.deinit();
+        setup.tmp.cleanup();
+    }
+    const cache = &setup.cache;
+
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+
+    const dir_path = try setup.tmp.dir.realPathFileAlloc(runtime_io.get(), ".", testing.allocator);
+    defer testing.allocator.free(dir_path);
+
+    try cache.put(.{
+        .url = "https://example.com",
+        .content_type = "text/plain",
+        .status = 200,
+        .stored_at = 5000,
+        .age_at_store = 0,
+        .cache_control = .{ .max_age = 10 },
+        .headers = &.{},
+        .vary_headers = &.{.{ .name = "Accept-Language", .value = "en" }},
+        .etag = "\"v1\"",
+    }, "body");
+
+    const baseline = try countOpenFilesUnder(dir_path);
+
+    // Expired with validators: kept on disk for revalidation.
+    try testing.expect(cache.get(arena.allocator(), .{
+        .url = "https://example.com",
+        .timestamp = 6000,
+        .request_headers = &.{.{ .name = "Accept-Language", .value = "en" }},
+    }) == null);
+    // Vary mismatch: kept on disk for the matching variant.
+    try testing.expect(cache.get(arena.allocator(), .{
+        .url = "https://example.com",
+        .timestamp = 5000,
+        .request_headers = &.{.{ .name = "Accept-Language", .value = "fr" }},
+    }) == null);
+
+    try testing.expectEqual(baseline, try countOpenFilesUnder(dir_path));
+}
+
+test "FsCache: a per-user entry is only returned for the same credentials" {
+    var setup = try setupCache();
+    defer {
+        setup.cache.deinit();
+        setup.tmp.cleanup();
+    }
+    const cache = &setup.cache;
+
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+
+    try cache.put(.{
+        .url = "https://example.com",
+        .content_type = "text/plain",
+        .status = 200,
+        .stored_at = 5000,
+        .age_at_store = 0,
+        .cache_control = .{ .max_age = 600, .private = true },
+        .headers = &.{},
+        .vary_headers = &.{},
+        .credentials = "alice",
+    }, "body");
+
+    var request: CacheRequest = .{
+        .url = "https://example.com",
+        .timestamp = 5000,
+        .request_headers = &.{},
+        .credentials = "bob",
+    };
+    try testing.expect(cache.get(arena.allocator(), request) == null);
+    try testing.expect(cache.getStale(arena.allocator(), request) == null);
+
+    request.credentials = "alice";
+    const hit = cache.get(arena.allocator(), request) orelse return error.CacheMiss;
+    hit.data.file.file.close(runtime_io.get());
 }
 
 test "FsCache: garbage file" {

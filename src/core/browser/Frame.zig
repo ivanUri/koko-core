@@ -3953,7 +3953,6 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         .prior_origin = opts.prior_origin orelse self.origin,
         // Chỉ bật khi user truyền --google-chrome-transport. Antidetect profile
         // không tự spawn Chrome cho hop sg_ss (policy google-search.json).
-        .external_transport_enabled = session.browser.app.config.googleChromeTransport(),
     });
     const prior_origin = nav_plan.prior_origin;
     const nav_referer = nav_plan.referer;
@@ -3971,24 +3970,24 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         .header = if (opts.header) |h| try std.fmt.allocPrintSentinel(self.arena, "{s}", .{h}, 0) else null,
     };
 
-    const use_chrome_transport = nav_plan.use_external_transport;
-
     var headers = try http_client.newHeaders();
     if (opts.header) |hdr| {
         try headers.add(hdr);
     }
-    if (!use_chrome_transport) {
-        try self.headersForRequest(&headers, .{
-            .request_url = self.url,
-            .resource_type = .document,
-            .referer = nav_referer,
-            .prior_origin = prior_origin,
-            .is_document_navigation = true,
-            .navigation_destination = if (self.parent == null) .top_level else .iframe,
-            .omit_sec_fetch_user = nav_plan.omit_sec_fetch_user,
-            .curl_defaults_only = nav_plan.curl_defaults_only,
-        });
+    // A reload asks the origin to confirm the document, even if still fresh.
+    if (opts.kind == .reload) {
+        try headers.add("Cache-Control: max-age=0");
     }
+    try self.headersForRequest(&headers, .{
+        .request_url = self.url,
+        .resource_type = .document,
+        .referer = nav_referer,
+        .prior_origin = prior_origin,
+        .is_document_navigation = true,
+        .navigation_destination = if (self.parent == null) .top_level else .iframe,
+        .omit_sec_fetch_user = nav_plan.omit_sec_fetch_user,
+        .curl_defaults_only = nav_plan.curl_defaults_only,
+    });
 
     // A root navigation issued against a pending Page (i.e. one allocated by
     // Session.initiateRootNavigation) flags both the notification and the
@@ -4017,40 +4016,6 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     } });
 
     self.navigationStore()._current_navigation_kind = opts.kind;
-
-    if (use_chrome_transport) {
-        return http_client.requestChromeTransport(.{
-            .ctx = self,
-            .params = .{
-                .url = self.url,
-                .frame_id = self._frame_id,
-                .attribution_frame = self,
-                .loader_id = self._loader_id,
-                .method = opts.method,
-                .headers = headers,
-                .body = opts.body,
-                .cookie_jar = &session.cookie_jar,
-                .cookie_origin = cookie_origin,
-                .top_level_cookie_url = self.topLevelUrl(),
-                .is_top_level_navigation = is_top_level_navigation,
-                .resource_type = .document,
-                .referer = nav_referer,
-                .omit_cookies = nav_plan.omit_cookies,
-                .omit_sec_fetch_user = nav_plan.omit_sec_fetch_user,
-                .curl_default_headers = nav_plan.curl_defaults_only,
-                .prefer_http3 = nav_plan.prefer_http3,
-                .force_fresh_connection = nav_plan.force_fresh_connection,
-                .notification = self._session.notification,
-                .browser_session = session,
-                .protect_from_abort = is_pending_root,
-                .skip_cache = opts.force,
-            },
-            .header_callback = frameHeaderDoneCallback,
-            .data_callback = frameDataCallback,
-            .done_callback = frameDoneCallback,
-            .error_callback = frameErrorCallback,
-        });
-    }
 
     http_client.request(.{
         .ctx = self,
@@ -5263,7 +5228,6 @@ fn refreshDocumentRedirectRequest(
         .reason = .navigation,
         .referer = null,
         .prior_origin = prior_origin,
-        .external_transport_enabled = false,
     });
 
     transfer.req.params.omit_sec_fetch_user = nav_plan.omit_sec_fetch_user;

@@ -625,8 +625,8 @@ pub fn sendEvent(self: *CDP, method: []const u8, p: anytype, opts: SendEventOpts
 }
 
 pub const BrowserContext = struct {
-    const Node = @import("Node.zig");
-    const AXNode = @import("AXNode.zig");
+    const Node = @import("../../core/semantic/Node.zig");
+    const AXNode = @import("../../core/semantic/AXNode.zig");
 
     pub const CapturedResponse = struct {
         must_encode: bool,

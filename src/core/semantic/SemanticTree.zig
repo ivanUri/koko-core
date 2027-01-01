@@ -20,8 +20,8 @@ const interactive = @import("../browser/interactive.zig");
 const CData = @import("../webapi/modules/dom/CData.zig");
 const Element = @import("../webapi/modules/dom/Element.zig");
 const Node = @import("../webapi/modules/dom/Node.zig");
-const AXNode = @import("../../protocols/cdp/AXNode.zig");
-const CDPNode = @import("../../protocols/cdp/Node.zig");
+const AXNode = @import("AXNode.zig");
+const CDPNode = @import("Node.zig");
 
 const log = @import("../../support/log.zig");
 const Frame = @import("../browser/Frame.zig");

@@ -14,7 +14,7 @@
 
 const std = @import("std");
 
-const Backend = @import("../../core/browser/URLBackend.zig");
+const Backend = @import("url_backend.zig");
 const Allocator = std.mem.Allocator;
 pub const Error = error{Idna} || Allocator.Error;
 

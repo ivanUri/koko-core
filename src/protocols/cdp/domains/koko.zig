@@ -16,7 +16,7 @@ const std = @import("std");
 
 const CDP = @import("../CDP.zig");
 
-const Node = @import("../Node.zig");
+const Node = @import("../../../core/semantic/Node.zig");
 const DOMNode = @import("../../../core/webapi/modules/dom/Node.zig");
 
 const markdown = @import("../../../core/browser/markdown.zig");

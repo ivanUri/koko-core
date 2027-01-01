@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass",printTimeoutState:()=>console.log(document.body.textContent)};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+
+// Served by testHTTPHandler: a new body on every full response.
+const unique=kind=>`/cache/policy?${kind}=${Date.now()}-${Math.random()}`;
+const get=async(url,options)=>(await fetch(url,options)).text();
+
+(async()=>{
+for(const kind of ["private","expires","modified","zero","public"]){
+const url=unique(kind);
+const first=await get(url);
+check(await get(url)===first,kind+" is reused");
+}
+const forbidden=unique("nostore");
+check(await get(forbidden)!==await get(forbidden),"any no-store field forbids storing");
+
+const cdn=unique("cdn");
+check(await get(cdn)!==await get(cdn),"s-maxage does not apply to a user agent cache");
+
+// Without `public`, what one credential obtained is not given to another.
+for(const [kind,shared] of [["plain",false],["open",true]]){
+const url=unique(kind);
+document.cookie="cache_user=a; path=/";
+const first=await get(url);
+check(await get(url)===first,kind+" is reused by its owner");
+document.cookie="cache_user=b; path=/";
+check((await get(url)===first)===shared,kind+" sharing across cookies");
+document.cookie="cache_user=; max-age=0; path=/";
+}
+
+// fetch's cache mode reaches the origin even for a fresh entry.
+const fresh=unique("expires");
+const before=await get(fresh);
+check(await get(fresh,{cache:"no-cache"})!==before,"no-cache request skips a fresh entry");
+
+// A per-user entry is not shared across credentials.
+for(const kind of ["private","modified"]){
+const url=unique(kind);
+const anonymous=await get(url);
+const token=await get(url,{headers:{Authorization:"Bearer a"}});
+check(token!==anonymous,kind+" entry is not given to another authorization");
+document.cookie="cache_user="+kind+"; path=/";
+const signedIn=await get(url);
+check(signedIn!==token&&signedIn!==anonymous,kind+" entry is not given to another cookie");
+check(await get(url)===signedIn,kind+" entry is reused by its owner");
+document.cookie="cache_user=; max-age=0; path=/";
+}
+
+document.body.id="pass";
+})();
+</script>
+</body>

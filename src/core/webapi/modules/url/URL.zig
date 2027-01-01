@@ -20,7 +20,7 @@ const IdlHost = @import("../../../js/WebIDLHost.zig");
 const generated = @import("../../../js/webidl_native.zig").generated.URL;
 
 const U = @import("../../../browser/URL.zig");
-const Backend = @import("../../../browser/URLBackend.zig");
+const Backend = @import("../../../../support/sys/url_backend.zig");
 const URLSearchParams = @import("../net/URLSearchParams.zig");
 const Blob = @import("../fileapi/Blob.zig");
 const Execution = js.Execution;

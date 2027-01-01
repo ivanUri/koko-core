@@ -350,16 +350,44 @@ pub var test_session: *Session = undefined;
 const WEB_API_TEST_ROOT = "src/browser/tests/";
 const HtmlRunnerOpts = struct {};
 
+const missing_fixtures = @embedFile("missing_fixtures.txt");
+
+fn isKnownMissing(path: []const u8) bool {
+    var lines = std.mem.tokenizeAny(u8, missing_fixtures, "\r\n");
+    while (lines.next()) |line| {
+        if (line[0] != '#' and std.mem.eql(u8, line, path)) return true;
+    }
+    return false;
+}
+
+/// A test must not pass or skip just because its fixture is gone: only the
+/// fixtures listed in missing_fixtures.txt may be absent, and only those.
+fn requireFixture(path: []const u8, full_path: []const u8) !std.Io.File.Stat {
+    const stat = std.Io.Dir.cwd().statFile(runtime_io.get(), full_path, .{}) catch |err| switch (err) {
+        error.FileNotFound => {
+            if (isKnownMissing(path)) {
+                std.debug.print("known missing fixture: {s}\n", .{path});
+                return error.SkipZigTest;
+            }
+            std.debug.print("missing test fixture: {s}\n", .{full_path});
+            return error.MissingTestFixture;
+        },
+        else => return err,
+    };
+    if (isKnownMissing(path)) {
+        std.debug.print("fixture exists, remove it from missing_fixtures.txt: {s}\n", .{path});
+        return error.StaleMissingFixtureEntry;
+    }
+    return stat;
+}
+
 pub fn htmlRunner(comptime path: []const u8, opts: HtmlRunnerOpts) !void {
     _ = opts;
     defer reset();
 
     const root = try std.fs.path.joinZ(arena_allocator, &.{ WEB_API_TEST_ROOT, path });
     const io = runtime_io.get();
-    const stat = std.Io.Dir.cwd().statFile(io, root, .{}) catch |err| switch (err) {
-        error.FileNotFound => return error.SkipZigTest,
-        else => return err,
-    };
+    const stat = try requireFixture(path, root);
 
     switch (stat.kind) {
         .file => {
@@ -493,10 +521,7 @@ const PageTestOpts = struct {
 };
 pub fn pageTest(comptime test_file: []const u8, opts: PageTestOpts) !*Frame {
     const fixture_path = try std.fs.path.joinZ(arena_allocator, &.{ WEB_API_TEST_ROOT, test_file });
-    std.Io.Dir.cwd().access(runtime_io.get(), fixture_path, .{}) catch |err| switch (err) {
-        error.FileNotFound => return error.SkipZigTest,
-        else => return err,
-    };
+    _ = try requireFixture(test_file, fixture_path);
 
     const frame = try test_session.createPage();
     errdefer test_session.removePage();
@@ -610,6 +635,14 @@ test "Engine embedder: live page, navigation and stale handles" {
     try next.close();
 }
 
+test "http cache: stale entries are revalidated with their validators" {
+    try htmlRunner("net/http_cache_revalidate.html", .{});
+}
+
+test "http cache: storage and freshness rules" {
+    try htmlRunner("net/http_cache_policy.html", .{});
+}
+
 test "V8 migration: WebAPI registration and receiver smoke" {
     try htmlRunner("regression/v8_migration_webapi.html", .{});
 }
@@ -689,6 +722,78 @@ fn serveCDP(wg: *WaitGroup) !void {
     ready = true;
 
     test_app.network.run();
+}
+
+var revalidation_bodies: std.atomic.Value(u32) = .init(0);
+
+fn serveRevalidation(req: *std.http.Server.Request) !void {
+    var validators: usize = 0;
+    var matches = false;
+    var headers = req.iterateHeaders();
+    while (headers.next()) |header| {
+        if (!std.ascii.eqlIgnoreCase(header.name, "if-none-match")) continue;
+        validators += 1;
+        matches = std.mem.eql(u8, header.value, "\"v1\"");
+    }
+    const script = std.mem.indexOf(u8, req.head.target, "?script=") != null;
+    const response_headers = [_]std.http.Header{
+        .{ .name = "Content-Type", .value = if (script) "text/javascript" else "text/plain" },
+        .{ .name = "Cache-Control", .value = "no-cache" },
+        .{ .name = "ETag", .value = "\"v1\"" },
+    };
+    if (validators == 1 and matches) {
+        return req.respond("", .{ .status = .not_modified, .extra_headers = &response_headers });
+    }
+
+    const serial = revalidation_bodies.fetchAdd(1, .monotonic);
+    var buffer: [96]u8 = undefined;
+    const body = if (validators > 1)
+        "duplicate validators"
+    else if (script)
+        try std.fmt.bufPrint(&buffer, "window.hits.push({d});", .{serial})
+    else
+        try std.fmt.bufPrint(&buffer, "body {d}", .{serial});
+    return req.respond(body, .{ .extra_headers = &response_headers });
+}
+
+/// `/cache/policy?<kind>=<nonce>`: a new body on every full response, with the
+/// cache headers named by `kind`.
+fn servePolicy(req: *std.http.Server.Request) !void {
+    const target = req.head.target;
+    const query = target["/cache/policy?".len..];
+    const kind = query[0 .. std.mem.indexOfScalar(u8, query, '=') orelse query.len];
+    const modified = "Thu, 01 Jan 2026 00:00:00 GMT";
+
+    const Pair = std.http.Header;
+    const extra: []const Pair = if (std.mem.eql(u8, kind, "private"))
+        &.{.{ .name = "Cache-Control", .value = "private, max-age=600" }}
+    else if (std.mem.eql(u8, kind, "expires"))
+        &.{.{ .name = "Expires", .value = "Fri, 01 Jan 2100 00:00:00 GMT" }}
+    else if (std.mem.eql(u8, kind, "modified"))
+        &.{.{ .name = "Last-Modified", .value = modified }}
+    else if (std.mem.eql(u8, kind, "zero"))
+        &.{ .{ .name = "Cache-Control", .value = "max-age=0" }, .{ .name = "ETag", .value = "\"v1\"" } }
+    else if (std.mem.eql(u8, kind, "plain"))
+        &.{.{ .name = "Cache-Control", .value = "max-age=600" }}
+    else if (std.mem.eql(u8, kind, "open"))
+        &.{.{ .name = "Cache-Control", .value = "public, max-age=600" }}
+    else if (std.mem.eql(u8, kind, "cdn"))
+        &.{.{ .name = "Cache-Control", .value = "max-age=0, s-maxage=600" }}
+    else if (std.mem.eql(u8, kind, "public"))
+        &.{ .{ .name = "Cache-Control", .value = "public" }, .{ .name = "ETag", .value = "\"v1\"" } }
+    else
+        &.{ .{ .name = "Cache-Control", .value = "no-store" }, .{ .name = "Cache-Control", .value = "max-age=600" } };
+
+    var headers = req.iterateHeaders();
+    while (headers.next()) |header| {
+        const etag = std.ascii.eqlIgnoreCase(header.name, "if-none-match") and std.mem.eql(u8, header.value, "\"v1\"");
+        const date = std.ascii.eqlIgnoreCase(header.name, "if-modified-since") and std.mem.eql(u8, header.value, modified);
+        if (etag or date) return req.respond("", .{ .status = .not_modified, .extra_headers = extra });
+    }
+
+    var buffer: [32]u8 = undefined;
+    const body = try std.fmt.bufPrint(&buffer, "body {d}", .{revalidation_bodies.fetchAdd(1, .monotonic)});
+    return req.respond(body, .{ .extra_headers = extra });
 }
 
 fn testHTTPHandler(req: *std.http.Server.Request) !void {
@@ -788,6 +893,14 @@ fn testHTTPHandler(req: *std.http.Server.Request) !void {
         try res.writer.writeAll("second");
         try res.writer.flush();
         return res.end();
+    }
+
+    if (std.mem.startsWith(u8, path, "/cache/policy?")) {
+        return servePolicy(req);
+    }
+
+    if (std.mem.startsWith(u8, path, "/cache/revalidate?")) {
+        return serveRevalidation(req);
     }
 
     if (std.mem.eql(u8, path, "/xhr")) {

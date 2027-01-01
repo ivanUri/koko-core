@@ -14,9 +14,9 @@
 
 const std = @import("std");
 
-const Frame = @import("../../core/browser/Frame.zig");
-const DOMNode = @import("../../core/webapi/modules/dom/Node.zig");
-const Label = @import("../../core/webapi/modules/element/html/Label.zig");
+const Frame = @import("../browser/Frame.zig");
+const DOMNode = @import("../webapi/modules/dom/Node.zig");
+const Label = @import("../webapi/modules/element/html/Label.zig");
 
 const Node = @import("Node.zig");
 
@@ -1394,7 +1394,7 @@ test "AXnode: stripWhitespaces" {
     }
 }
 
-const testing = @import("testing.zig");
+const testing = @import("../../testing/testing.zig");
 test "AXNode: writer" {
     var registry = Node.Registry.init(testing.allocator);
     defer registry.deinit();

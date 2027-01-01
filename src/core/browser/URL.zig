@@ -86,7 +86,7 @@ pub fn preprocessInput(allocator: Allocator, input: []const u8) ![:0]const u8 {
     return path;
 }
 
-const Backend = @import("URLBackend.zig");
+const Backend = @import("../../support/sys/url_backend.zig");
 
 // A scheme prefix is a lexical classification, not URL validation.
 // rust-url owns validation on the standard path.

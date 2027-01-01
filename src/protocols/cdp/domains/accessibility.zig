@@ -15,7 +15,7 @@
 const std = @import("std");
 const id = @import("../id.zig");
 const CDP = @import("../CDP.zig");
-const Node = @import("../Node.zig");
+const Node = @import("../../../core/semantic/Node.zig");
 
 const GetFullAXTreeParams = struct {
     depth: ?i32 = null,

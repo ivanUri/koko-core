@@ -6,7 +6,7 @@ const js = @import("../../core/js/js.zig");
 const DOMNode = @import("../../core/webapi/modules/dom/Node.zig");
 const protocol = @import("protocol.zig");
 const Server = @import("Server.zig");
-const CDPNode = @import("../cdp/Node.zig");
+const CDPNode = @import("../../core/semantic/Node.zig");
 const ToolRegistry = @import("../automation/ToolRegistry.zig");
 
 const goto_schema = protocol.minify(

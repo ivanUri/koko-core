@@ -242,7 +242,7 @@ pub const UrlEncodedParseOpts = struct {
     strip_leading_question_mark: bool = false,
 };
 
-const URLBackend = @import("../../../browser/URLBackend.zig");
+const URLBackend = @import("../../../../support/sys/url_backend.zig");
 const FormParseContext = struct {
     arena: Allocator,
     list: KeyValueList = .empty,

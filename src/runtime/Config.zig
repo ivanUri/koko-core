@@ -167,7 +167,6 @@ const CommonOptions = .{
     .{ .name = "browser_profile_pool", .type = ?[]const u8 },
     .{ .name = "block_private_networks", .type = bool },
     .{ .name = "block_cidrs", .type = ?[]const u8 },
-    .{ .name = "google_chrome_transport", .type = bool },
     .{ .name = "cookie", .type = ?[]const u8 },
     .{ .name = "cookie_jar", .type = ?[]const u8 },
     .{ .name = "fingerprint_folder", .type = ?[]const u8 },
@@ -872,16 +871,6 @@ pub fn blockCidrs(self: *const Config) ?[]const u8 {
     };
 }
 
-pub fn googleChromeTransport(self: *const Config) bool {
-    const flag = switch (self.mode) {
-        inline .serve, .fetch, .mcp => |opts| opts.google_chrome_transport,
-        else => unreachable,
-    };
-    // Explicit flag or env override. Antidetect profiles also enable this from
-    // Frame.navigate (google-search sg_ss= policy uses real Chrome network).
-    return flag or runtime_io.getenv("KOKO_CHROME_SPAWN") != null;
-}
-
 pub fn maxConnections(self: *const Config) u16 {
     return switch (self.mode) {
         .serve => |opts| opts.cdp_max_connections,
@@ -1111,12 +1100,6 @@ pub fn printUsageAndExit(self: *const Config, success: bool) void {
         \\                deployments, and preventing access to internal infrastructure
         \\                regardless of what triggers the request (JavaScript, HTML
         \\                resources, redirects, etc.).
-        \\                Defaults to false.
-        \\
-        \\--google-chrome-transport
-        \\                Route google.com/search document navigations through real
-        \\                Chrome network (scripts/chrome-google-transport.mjs).
-        \\                Bypasses curl QUIC fingerprint gap for Google SERP.
         \\                Defaults to false.
         \\
         \\--block-cidrs
