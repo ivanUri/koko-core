@@ -351,7 +351,19 @@ fn appendChromeDocumentNavigationHeaders(
     }
 
     // Full manual document lists include UA so wire order matches Chrome (UIR then UA).
-    try headers.add(static.user_agent_header);
+    try addDefaultUserAgent(headers, static.user_agent_header);
+}
+
+/// Every HTTP request carries one User-Agent. Koko supplies it itself: curl's
+/// built-in header set is disabled for all but delegated cold navigations.
+/// A value already in the list (author fetch/XHR headers, protocol extra
+/// headers) wins over the default.
+pub fn addDefaultUserAgent(headers: *HttpClient.Headers, user_agent_header: [:0]const u8) !void {
+    var it = headers.iterator();
+    while (it.next()) |header| {
+        if (std.ascii.eqlIgnoreCase(header.name, "User-Agent")) return;
+    }
+    try headers.add(user_agent_header);
 }
 
 /// High-entropy client hints curl-impersonate defaults omit (legacy cold-supplement path).
@@ -432,9 +444,7 @@ pub fn appendChromeHeaders(
         try headers.add(color_hdr);
     }
 
-    if (comptime !build_config.curl_impersonate) {
-        try headers.add(static.user_agent_header);
-    }
+    try addDefaultUserAgent(headers, static.user_agent_header);
     try headers.add(if (ctx.resource_type == .image) image_accept else subresource_accept);
 
     const site = secFetchSite(ctx);
@@ -507,7 +517,7 @@ fn appendNonChromiumHeaders(
     if (family == .safari and is_document) {
         const dest_hdr = try std.fmt.allocPrintSentinel(allocator, "Sec-Fetch-Dest: {s}", .{secFetchDest(ctx)}, 0);
         try headers.add(dest_hdr);
-        try headers.add(static.user_agent_header);
+        try addDefaultUserAgent(headers, static.user_agent_header);
         try headers.add(safari_document_accept);
         const site_hdr = try std.fmt.allocPrintSentinel(allocator, "Sec-Fetch-Site: {s}", .{secFetchSite(ctx)}, 0);
         try headers.add(site_hdr);
@@ -524,7 +534,7 @@ fn appendNonChromiumHeaders(
         return;
     }
 
-    try headers.add(static.user_agent_header);
+    try addDefaultUserAgent(headers, static.user_agent_header);
     try headers.add(if (is_document) firefox_document_accept else subresource_accept);
     try headers.add(static.accept_language_header);
     try headers.add(accept_encoding);
@@ -622,7 +632,7 @@ pub fn appendFallbackHeaders(
     }
 
     try headers.add(static.sec_ch_ua_header);
-    try headers.add(static.user_agent_header);
+    try addDefaultUserAgent(headers, static.user_agent_header);
     try headers.add(accept_encoding);
     try headers.add(static.accept_language_header);
 }

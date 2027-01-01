@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<body></body>
+<script src="/echo_user_agent.js"></script>
+<script>
+const seen = { script: window.scriptUserAgent };
+
+const xhr = new XMLHttpRequest();
+xhr.open("GET", "/echo_user_agent");
+xhr.onload = () => { seen.xhr = xhr.responseText; };
+xhr.send();
+
+fetch("/echo_user_agent").then((r) => r.text()).then((text) => { seen.fetch = text; });
+
+// An author value replaces the default instead of being sent beside it.
+fetch("/echo_user_agent", { headers: { "User-Agent": "Custom/1.0" } })
+  .then((r) => r.text()).then((text) => { seen.custom = text; });
+
+const isDefault = (value) => !!value && value.startsWith("Koko/") && !value.includes("|");
+
+window.testing = {
+  assertOk: () => isDefault(seen.script) && isDefault(seen.xhr) && isDefault(seen.fetch) &&
+    seen.custom === "Custom/1.0",
+  printTimeoutState: () => console.log(JSON.stringify(seen)),
+};
+</script>

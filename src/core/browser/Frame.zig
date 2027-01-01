@@ -10796,3 +10796,7 @@ test "Frame: empty srcdoc takes precedence over src" {
 test "MessagePort: disabled queue preserves transferred ports" {
     try testing.htmlRunner("regression/messageport_disabled_transfer.html", .{});
 }
+
+test "Frame: subresource requests carry one User-Agent" {
+    try testing.htmlRunner("regression/request_user_agent.html", .{});
+}

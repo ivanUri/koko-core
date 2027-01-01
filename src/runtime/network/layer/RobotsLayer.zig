@@ -22,6 +22,7 @@ const Request = @import("../../../core/browser/HttpClient.zig").Request;
 const Response = @import("../../../core/browser/HttpClient.zig").Response;
 const Layer = @import("../../../core/browser/HttpClient.zig").Layer;
 const Forward = @import("Forward.zig");
+const HttpProfile = @import("../../profile/HttpProfile.zig");
 
 const RobotsLayer = @This();
 
@@ -96,7 +97,11 @@ fn fetchRobotsThenRequest(
             .buffer = .empty,
         };
 
-        const headers = try client.newHeaders();
+        var headers = try client.newHeaders();
+        // HttpClient owns the list only after request() succeeds.
+        errdefer headers.deinit();
+        // robots.txt is fetched by the engine, so no realm adds browser headers.
+        try HttpProfile.addDefaultUserAgent(&headers, client.getUserAgentHeader());
         log.debug(.browser, "fetching robots.txt", .{ .robots_url = robots_url });
 
         try self.next.request(client, .{
@@ -256,3 +261,49 @@ const RobotsContext = struct {
         l.flushPendingShutdown(robots_url, client);
     }
 };
+
+const testing = @import("../../../testing/testing.zig");
+
+test "RobotsLayer: the robots.txt request carries a User-Agent" {
+    const Capture = struct {
+        user_agents: usize = 0,
+
+        fn layer(self: *@This()) Layer {
+            return .{ .ptr = self, .vtable = &.{ .request = capture } };
+        }
+
+        fn capture(ptr: *anyopaque, client: *Client, req: Request) anyerror!void {
+            const self: *@This() = @ptrCast(@alignCast(ptr));
+            var it = req.params.headers.iterator();
+            while (it.next()) |header| {
+                if (std.ascii.eqlIgnoreCase(header.name, "User-Agent")) self.user_agents += 1;
+            }
+            client.deinitRequest(req);
+        }
+    };
+
+    const client = &testing.test_browser.http_client;
+    var captured: Capture = .{};
+    var robots: RobotsLayer = .{ .allocator = testing.allocator, .next = captured.layer() };
+    defer robots.deinit(testing.allocator);
+
+    try robots.fetchRobotsThenRequest(client, "http://127.0.0.1/robots.txt", .{
+        .params = .{
+            .frame_id = 1,
+            .loader_id = 1,
+            .method = .GET,
+            .url = "http://127.0.0.1/page",
+            .headers = .initEmpty(),
+            .cookie_jar = null,
+            .cookie_origin = "http://127.0.0.1/",
+            .resource_type = .fetch,
+            .notification = testing.test_notification,
+        },
+        .header_callback = undefined,
+        .data_callback = undefined,
+        .done_callback = undefined,
+        .error_callback = undefined,
+    });
+
+    try testing.expectEqual(1, captured.user_agents);
+}

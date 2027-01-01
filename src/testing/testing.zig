@@ -884,6 +884,29 @@ fn testHTTPHandler(req: *std.http.Server.Request) !void {
         });
     }
 
+    if (std.mem.eql(u8, path, "/echo_user_agent") or std.mem.eql(u8, path, "/echo_user_agent.js")) {
+        // Echo every User-Agent header, "|" separated, so a test can tell a
+        // missing header from a duplicated one.
+        var it = req.iterateHeaders();
+        var buf: [512]u8 = undefined;
+        var writer: std.Io.Writer = .fixed(&buf);
+        const script = std.mem.endsWith(u8, path, ".js");
+        if (script) try writer.writeAll("window.scriptUserAgent = \"");
+        var count: usize = 0;
+        while (it.next()) |h| {
+            if (!std.ascii.eqlIgnoreCase(h.name, "User-Agent")) continue;
+            if (count != 0) try writer.writeAll("|");
+            try writer.writeAll(h.value);
+            count += 1;
+        }
+        if (script) try writer.writeAll("\";");
+        return req.respond(writer.buffered(), .{
+            .extra_headers = &.{
+                .{ .name = "Content-Type", .value = if (script) "text/javascript" else "text/plain" },
+            },
+        });
+    }
+
     if (std.mem.eql(u8, path, "/echo_referer")) {
         // Echo the request's Referer header back as HTML so tests can assert
         // what Referer the navigation sent. Used by the cross-page Referer test.
