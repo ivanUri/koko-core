@@ -10804,3 +10804,7 @@ test "Frame: subresource requests carry one User-Agent" {
 test "Frame: stylesheet changes restyle what they reach" {
     try testing.htmlRunner("regression/stylesheet_change_restyle.html", .{});
 }
+
+test "Frame: :has() restyles from its anchors" {
+    try testing.htmlRunner("regression/has_anchor_restyle.html", .{});
+}

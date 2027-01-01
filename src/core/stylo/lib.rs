@@ -216,8 +216,9 @@ struct Engine {
     snapshot: Option<(MediaDevice, Vec<sheet_delta::Rule>)>,
     /// The stylesheets changed and their replacement has not arrived yet.
     stylesheets_stale: bool,
-    /// A change since the last flush that a `:has()` argument could see.
-    has_reached: bool,
+    /// Which `:has()` rules a change since the last flush could be seen by,
+    /// indexed like `dependencies.has`.
+    has_reached: Vec<bool>,
     metrics: StyloMetrics,
     last_error: String,
     /// A node record read in the current epoch needs no second read. An epoch
@@ -238,8 +239,8 @@ fn invalidation_bit(kind: u32) -> u32 {
 struct SelectorDependencies {
     /// Any element: a shadow tree stylesheet.
     unbounded: bool,
-    /// What `:has()` can reach.
-    has: HasDependencies,
+    /// One entry per `:has()`.
+    has: Vec<HasRule>,
     /// An element's attributes or state can restyle its siblings.
     attributes_reach_siblings: bool,
     /// An element's children or text can restyle its siblings.
@@ -323,7 +324,11 @@ impl SelectorDependencies {
             return;
         }
         if prelude.contains(":has(") {
-            self.has.add_prelude(prelude);
+            if prelude.starts_with("@scope") {
+                self.has.push(HasRule::anywhere());
+            } else {
+                HasRule::collect(prelude, None, false, &mut self.has);
+            }
         }
         let sibling = prelude.contains('+') || prelude.contains('~');
         // `:nth-child(2n+1)` has a `+` of its own; widening is then merely
@@ -348,6 +353,13 @@ struct Names {
 }
 
 impl Names {
+    fn extend(&mut self, other: Names) {
+        self.ids.extend(other.ids);
+        self.classes.extend(other.classes);
+        self.tags.extend(other.tags);
+        self.attributes.extend(other.attributes);
+    }
+
     fn is_empty(&self) -> bool {
         self.ids.is_empty()
             && self.classes.is_empty()
@@ -375,8 +387,118 @@ struct CompoundName<'a> {
     positional: bool,
 }
 
-/// The names `:has()` arguments look for. A change can only alter what a
-/// `:has()` matches if an element it changes, inserts or removes carries one,
+/// One `:has()`. It can only start or stop matching an anchor that is an
+/// ancestor of a change, or a sibling of one of those; what a change above or
+/// before the anchor does is covered by ordinary invalidation.
+#[derive(Clone, Debug, Eq, PartialEq)]
+struct HasRule {
+    /// Names the element carrying `:has()` must have. `None`: any element.
+    anchor: Option<Names>,
+    /// Names one of its ancestors must have.
+    ancestor: Option<Names>,
+    argument: HasDependencies,
+    /// The selector goes on to the anchor's siblings.
+    reaches_siblings: bool,
+}
+
+impl HasRule {
+    fn anywhere() -> Self {
+        Self {
+            anchor: None,
+            ancestor: None,
+            argument: HasDependencies { any: true, adjacent: true, ..Default::default() },
+            reaches_siblings: true,
+        }
+    }
+
+    /// Record every `:has()` of the selector list `list`. `anchor` names the
+    /// element the list itself is matched against, when it is known.
+    fn collect(list: &str, anchor: Option<&Names>, siblings: bool, rules: &mut Vec<HasRule>) {
+        for complex in HasDependencies::split(list, |c| c == ',') {
+            let complex = complex.trim();
+            let compounds =
+                HasDependencies::split(complex, |c| c.is_whitespace() || "+~>".contains(c));
+            // A `+` or `~` outside every argument moves the subject sideways.
+            let sideways = siblings
+                || HasDependencies::split(complex, |c| c == '+' || c == '~').len() > 1;
+            let offset = |part: &str| part.as_ptr() as usize - complex.as_ptr() as usize;
+            for (index, compound) in compounds.iter().enumerate() {
+                if !compound.contains(":has(") {
+                    continue;
+                }
+                let own = Self::required(compound);
+                let outer = anchor.filter(|_| index + 1 == compounds.len());
+                let element = own.clone().or_else(|| outer.cloned());
+                let ancestor = index.checked_sub(1).and_then(|before| {
+                    let previous = compounds[before];
+                    let between = &complex[offset(previous) + previous.len()..offset(compound)];
+                    (!between.contains(['+', '~'])).then(|| Self::required(previous)).flatten()
+                });
+                let mut found = false;
+                for (pseudo, argument) in Self::arguments(compound) {
+                    if pseudo == "has" {
+                        let mut names = HasDependencies::default();
+                        names.add_argument(argument);
+                        rules.push(HasRule {
+                            anchor: element.clone(),
+                            ancestor: ancestor.clone(),
+                            argument: names,
+                            reaches_siblings: sideways,
+                        });
+                        found = true;
+                    } else if argument.contains(":has(") {
+                        Self::collect(argument, element.as_ref(), sideways, rules);
+                        found = true;
+                    }
+                }
+                if !found {
+                    rules.push(Self::anywhere());
+                }
+            }
+        }
+    }
+
+    /// The functional pseudo-classes of a compound, outermost only.
+    fn arguments(compound: &str) -> Vec<(&str, &str)> {
+        let mut found = Vec::new();
+        let mut rest = compound;
+        while let Some(open) = rest.find('(') {
+            let head = &rest[..open];
+            let pseudo = head.rfind(':').map_or("", |colon| &head[colon + 1..]);
+            let inner = &rest[open + 1..];
+            let Some(end) = HasDependencies::closing(inner) else {
+                break;
+            };
+            found.push((pseudo, &inner[..end]));
+            rest = &inner[end + 1..];
+        }
+        found
+    }
+
+    /// Names an element matching `compound` must carry one of.
+    fn required(compound: &str) -> Option<Names> {
+        let mut names = Names::default();
+        if sheet_delta::add_subject(compound, &mut names).is_some() {
+            return Some(names);
+        }
+        // `:is(a, b)` requires what one of its branches requires.
+        let (_, list) = Self::arguments(compound)
+            .into_iter()
+            .find(|(pseudo, _)| *pseudo == "is" || *pseudo == "where")?;
+        let mut names = Names::default();
+        for branch in HasDependencies::split(list, |c| c == ',') {
+            let subject = HasDependencies::split(branch.trim(), |c| {
+                c.is_whitespace() || "+~>".contains(c)
+            })
+            .pop()?;
+            names.extend(Self::required(subject)?);
+        }
+        (!names.is_empty()).then_some(names)
+    }
+}
+
+/// The names a `:has()` argument looks for. A change can only alter what it
+/// matches if an element it changes, inserts or removes carries one,
 /// or if it changes the siblings of one that reads its siblings.
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 struct HasDependencies {
@@ -386,24 +508,14 @@ struct HasDependencies {
     names: Names,
     /// Compounds matched by position or through a sibling combinator.
     siblings: Names,
+    /// The argument can look past the anchor's descendants, at its siblings.
+    adjacent: bool,
 }
 
 impl HasDependencies {
     /// Whether changes can be told apart by name.
     fn keyed(&self) -> bool {
         !self.any && !self.names.is_empty()
-    }
-
-    /// `prelude` is lowercased, without quoted text.
-    fn add_prelude(&mut self, prelude: &str) {
-        let mut rest = prelude;
-        while let Some(start) = rest.find(":has(") {
-            rest = &rest[start + ":has(".len()..];
-            match Self::closing(rest) {
-                Some(end) => self.add_argument(&rest[..end]),
-                None => self.any = true,
-            }
-        }
     }
 
     /// Where the parenthesis opened just before `text` closes.
@@ -443,6 +555,7 @@ impl HasDependencies {
     fn add_argument(&mut self, argument: &str) {
         if argument.contains('\\') {
             self.any = true;
+            self.adjacent = true;
             return;
         }
         for complex in Self::split(argument, |c| c == ',') {
@@ -450,6 +563,7 @@ impl HasDependencies {
             let adjacent =
                 Self::split(complex, |c| c == '+' || c == '~').len() > 1
                     || complex.trim_start().starts_with(['+', '~']);
+            self.adjacent |= complex.contains(['+', '~']);
             let compounds = Self::split(complex, |c| c.is_whitespace() || "+~>".contains(c));
             if compounds.is_empty() {
                 self.any = true;
@@ -619,7 +733,7 @@ impl Engine {
             ),
             invalidation_generation: 0,
             dependencies: SelectorDependencies::default(),
-            has_reached: false,
+            has_reached: Vec::new(),
             metrics: StyloMetrics::default(),
             last_error: String::new(),
             read_epoch: 1,
@@ -740,6 +854,12 @@ impl Engine {
             .entry(0)
             .or_insert_with(|| stylist_store::StylistStore::with_media(1, Rc::clone(&self.shared_lock), self.media));
         self.stylists = next_stylists;
+        // Changes still waiting were judged against the previous rules.
+        if self.dependencies.has != dependencies.has {
+            let waiting = !self.pending_dom_invalidations.is_empty()
+                || !self.pending_removed_nodes.is_empty();
+            self.has_reached = vec![waiting; dependencies.has.len()];
+        }
         self.dependencies = dependencies;
         self.end_read_epoch();
         let reached = match (&self.snapshot, &rules) {
@@ -953,15 +1073,20 @@ impl Engine {
             .values()
             .any(|&kinds| kinds & invalidation_bit(DOM_INVALIDATION_DOCUMENT) != 0);
         let removed = self.removed_subtree_records(&removed_nodes);
-        let has = &self.dependencies.has;
-        let has_reached = std::mem::take(&mut self.has_reached)
-            || (has.any && !pending.is_empty())
-            || (has.keyed()
-                && removed.iter().any(|node_id| {
-                    self.node_records.get(node_id).is_some_and(|record| has.names.matches(record))
-                }));
-        // Shadow stylesheets and `:has()` can reach any element.
-        if document_wide || has_reached || (self.dependencies.unbounded && !pending.is_empty()) {
+        let mut reached = std::mem::take(&mut self.has_reached);
+        reached.resize(self.dependencies.has.len(), false);
+        for (rule, reached) in self.dependencies.has.iter().zip(reached.iter_mut()) {
+            let argument = &rule.argument;
+            *reached |= !pending.is_empty() && argument.any
+                || argument.keyed()
+                    && removed.iter().any(|node_id| {
+                        self.node_records
+                            .get(node_id)
+                            .is_some_and(|record| argument.names.matches(record))
+                    });
+        }
+        // Shadow stylesheets can reach any element.
+        if document_wide || (self.dependencies.unbounded && !pending.is_empty()) {
             if !self.computed_styles.is_empty() {
                 let cause = if document_wide {
                     &mut self.metrics.document_clears
@@ -973,14 +1098,114 @@ impl Engine {
             self.computed_styles.clear();
             self.computed_style_revisions.clear();
         } else {
-            let roots: HashSet<u64> = pending
+            let mut roots: HashSet<u64> = pending
                 .iter()
                 .filter_map(|(&node_id, &kinds)| self.invalidation_root(node_id, kinds))
                 .collect();
-            self.evict_within(&roots);
+            let anchors = self.anchor_roots(&pending, &removed_nodes, &reached);
+            if anchors.as_ref().is_none_or(|found| !found.is_empty())
+                && !self.computed_styles.is_empty()
+            {
+                self.metrics.relational_clears = self.metrics.relational_clears.wrapping_add(1);
+            }
+            match anchors {
+                Some(found) => {
+                    roots.extend(found);
+                    self.evict_within(&roots);
+                }
+                None => {
+                    self.computed_styles.clear();
+                    self.computed_style_revisions.clear();
+                }
+            }
         }
         self.reclaim_records(removed);
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
+    }
+
+    /// The subtrees whose `:has()` anchors a change may have flipped. `None`
+    /// when the way up from a change cannot be followed.
+    fn anchor_roots(
+        &mut self,
+        pending: &HashMap<u64, u32>,
+        removed: &HashSet<u64>,
+        reached: &[bool],
+    ) -> Option<HashSet<u64>> {
+        let mut roots = HashSet::new();
+        if !reached.contains(&true) {
+            return Some(roots);
+        }
+        // A removed node is covered by the change to its former parent.
+        let mut chain = HashSet::new();
+        for &node_id in pending.keys().filter(|id| !removed.contains(id)) {
+            let mut current = node_id;
+            while current != 0 && chain.insert(current) {
+                // Invalidation keeps topology in the records it already has.
+                if !self.node_records.contains_key(&current) {
+                    self.ensure_node_record(current)?;
+                }
+                let info = &self.node_records.get(&current)?.info;
+                current = if info.parent_id != 0 {
+                    info.parent_id
+                } else {
+                    info.shadow_host_id
+                };
+            }
+        }
+        for (&node_id, record) in &self.node_records {
+            if record.info.kind != dom_adapter::NODE_KIND_ELEMENT {
+                continue;
+            }
+            let above = chain.contains(&node_id);
+            let beside = chain.contains(&record.info.parent_id);
+            if !above && !beside {
+                continue;
+            }
+            for (rule, _) in self
+                .dependencies
+                .has
+                .iter()
+                .zip(reached)
+                .filter(|(rule, reached)| **reached && (above || rule.argument.adjacent))
+            {
+                if rule.anchor.as_ref().is_some_and(|names| !names.matches(record))
+                    || rule
+                        .ancestor
+                        .as_ref()
+                        .is_some_and(|names| !self.has_ancestor(node_id, names))
+                {
+                    continue;
+                }
+                let parent = self.style_parent(node_id).filter(|parent| {
+                    self.node_records.get(parent).is_some_and(|record| {
+                        record.info.kind == dom_adapter::NODE_KIND_ELEMENT
+                    })
+                });
+                roots.insert(match parent {
+                    Some(parent) if rule.reaches_siblings => parent,
+                    _ => node_id,
+                });
+            }
+        }
+        Some(roots)
+    }
+
+    /// Unknown ancestry counts as a match.
+    fn has_ancestor(&self, node_id: u64, names: &Names) -> bool {
+        let mut current = node_id;
+        for _ in 0..4096 {
+            current = match self.style_parent(current) {
+                Some(0) => return false,
+                Some(parent) => parent,
+                None => return true,
+            };
+            match self.node_records.get(&current) {
+                Some(record) if names.matches(record) => return true,
+                Some(_) => {}
+                None => return true,
+            }
+        }
+        true
     }
 
     fn invalidate_dom(&mut self, node: *const c_void, kind: u32) -> StyloStatus {
@@ -990,10 +1215,16 @@ impl Engine {
         self.metrics.dom_invalidations = self.metrics.dom_invalidations.wrapping_add(1);
         self.end_read_epoch();
         let node_id = node as usize as u64;
-        let track_has = !self.has_reached && self.dependencies.has.keyed();
+        self.has_reached.resize(self.dependencies.has.len(), false);
+        let track_has = self
+            .dependencies
+            .has
+            .iter()
+            .zip(&self.has_reached)
+            .any(|(rule, reached)| !reached && rule.argument.keyed());
         // The names the element carried before this change.
         if track_has && kind == DOM_INVALIDATION_ATTRIBUTES {
-            self.has_reached = self.record_has_name(node_id);
+            self.mark_has_record(node_id);
         }
         if kind != DOM_INVALIDATION_NODE_REMOVED {
             let status = self.sync_node(node, None);
@@ -1013,15 +1244,15 @@ impl Engine {
             }
             // A removed node is never read: its records are examined at the
             // flush. Child list changes arrive as one of those two kinds.
-            if track_has && !self.has_reached {
-                self.has_reached = match kind {
-                    DOM_INVALIDATION_ATTRIBUTES => self.record_has_name(node_id),
-                    DOM_INVALIDATION_NODE_INSERTED => self.subtree_has_name(node_id),
+            if track_has {
+                match kind {
+                    DOM_INVALIDATION_ATTRIBUTES => self.mark_has_record(node_id),
+                    DOM_INVALIDATION_NODE_INSERTED => self.mark_has_subtree(node_id),
                     // The child list changed: what stayed may now match by
                     // position, or no longer.
-                    DOM_INVALIDATION_SUBTREE => self.child_reads_siblings(node_id),
-                    _ => false,
-                };
+                    DOM_INVALIDATION_SUBTREE => self.mark_has_children(node_id),
+                    _ => {}
+                }
             }
         } else {
             // Keep the sidecar for topology-sensitive invalidation and
@@ -1044,62 +1275,76 @@ impl Engine {
         StyloStatus::Ok
     }
 
-    fn record_has_name(&self, node_id: u64) -> bool {
-        self.node_records
-            .get(&node_id)
-            .is_some_and(|record| self.dependencies.has.names.matches(record))
+    fn mark_has(
+        rules: &[HasRule],
+        reached: &mut [bool],
+        record: &dom_adapter::NodeRecord,
+        names: fn(&HasDependencies) -> &Names,
+    ) {
+        for (rule, reached) in rules.iter().zip(reached) {
+            *reached |= rule.argument.keyed() && names(&rule.argument).matches(record);
+        }
     }
 
-    fn child_reads_siblings(&mut self, parent: u64) -> bool {
-        if self.dependencies.has.siblings.is_empty() {
-            return false;
+    /// A change that cannot be read counts for every rule.
+    fn mark_has_all(&mut self) {
+        self.has_reached.fill(true);
+    }
+
+    fn mark_has_record(&mut self, node_id: u64) {
+        if let Some(record) = self.node_records.get(&node_id) {
+            Self::mark_has(&self.dependencies.has, &mut self.has_reached, record, |argument| {
+                &argument.names
+            });
+        }
+    }
+
+    fn mark_has_children(&mut self, parent: u64) {
+        if self.dependencies.has.iter().all(|rule| rule.argument.siblings.is_empty()) {
+            return;
         }
         let Some(record) = self.ensure_node_record(parent) else {
-            return true;
+            return self.mark_has_all();
         };
         let mut child = record.info.first_child_id;
         let mut remaining = 1usize << 20;
         while child != 0 {
             let Some(next) = remaining.checked_sub(1) else {
-                return true;
+                return self.mark_has_all();
             };
             remaining = next;
-            let Some(record) = self.ensure_node_record(child) else {
-                return true;
-            };
-            if self.dependencies.has.siblings.matches(record) {
-                return true;
+            if self.ensure_node_record(child).is_none() {
+                return self.mark_has_all();
             }
+            let record = &self.node_records[&child];
             child = record.info.next_sibling_id;
+            Self::mark_has(&self.dependencies.has, &mut self.has_reached, record, |argument| {
+                &argument.siblings
+            });
         }
-        false
     }
 
-    /// Read an inserted subtree. An unreadable or endless one counts as a match.
-    fn subtree_has_name(&mut self, root: u64) -> bool {
+    fn mark_has_subtree(&mut self, root: u64) {
         let mut stack = vec![root];
         let mut remaining = 1usize << 20;
         while let Some(node_id) = stack.pop() {
-            let Some(record) = self.ensure_node_record(node_id) else {
-                return true;
-            };
-            if self.dependencies.has.names.matches(record) {
-                return true;
+            if self.ensure_node_record(node_id).is_none() {
+                return self.mark_has_all();
             }
-            let mut child = record.info.first_child_id;
+            self.mark_has_record(node_id);
+            let mut child = self.node_records[&node_id].info.first_child_id;
             while child != 0 {
                 let Some(next) = remaining.checked_sub(1) else {
-                    return true;
+                    return self.mark_has_all();
                 };
                 remaining = next;
                 stack.push(child);
                 let Some(record) = self.ensure_node_record(child) else {
-                    return true;
+                    return self.mark_has_all();
                 };
                 child = record.info.next_sibling_id;
             }
         }
-        false
     }
 
     fn reset_document(&mut self) {
@@ -1116,7 +1361,7 @@ impl Engine {
         self.pending_dom_invalidations.clear();
         self.pending_removed_nodes.clear();
         self.dependencies = SelectorDependencies::default();
-        self.has_reached = false;
+        self.has_reached.clear();
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
     }
@@ -2579,24 +2824,36 @@ mod tests {
         );
     }
 
+    /// The arguments of every `:has()` in `css`, taken together.
+    fn has_arguments(css: &str) -> HasDependencies {
+        let mut found = SelectorDependencies::default();
+        found.scan(css);
+        let mut all = HasDependencies::default();
+        for rule in found.has {
+            all.any |= rule.argument.any;
+            all.names.extend(rule.argument.names);
+            all.siblings.extend(rule.argument.siblings);
+        }
+        all
+    }
+
+    fn names(values: &[&str]) -> HashSet<String> {
+        values.iter().map(|v| v.to_string()).collect()
+    }
+
     #[test]
     fn has_arguments_reduce_to_names() {
-        let names = |values: &[&str]| values.iter().map(|v| v.to_string()).collect::<HashSet<_>>();
-        let mut found = SelectorDependencies::default();
-        found.scan(".a:has(> .b c.d, [data-x=\"+\"] #e) .f:not(:has(iframe[src])) {}");
-        let has = &found.has;
+        let has = has_arguments(".a:has(> .b c.d, [data-x=\"+\"] #e) .f:not(:has(iframe[src])) {}");
         assert!(has.keyed() && has.siblings.is_empty());
         assert_eq!(has.names.classes, names(&["b", "d"]));
         assert_eq!(has.names.attributes, names(&["data-x"]));
         assert_eq!(has.names.ids, names(&["e"]));
         assert_eq!(has.names.tags, names(&["iframe"]));
 
-        let mut found = SelectorDependencies::default();
-        found.scan(
+        let has = has_arguments(
             "p:has(+ br) {} p:has(>ol:first-child) {} p:has(.x:not([hidden], .y)) {} \
              p:has(li:nth-child(2n + 1)) {} p:has(.m ~ .n) {}",
         );
-        let has = &found.has;
         assert!(has.keyed());
         assert_eq!(has.names.classes, names(&["x", "m", "n"]));
         assert_eq!(has.siblings.tags, names(&["br", "ol", "li"]));
@@ -2614,15 +2871,56 @@ mod tests {
             "p:has([xml|lang]) {}",
             "p:has(svg|a) {}",
         ] {
-            let mut found = SelectorDependencies::default();
-            found.scan(css);
-            assert!(found.has.any, "{css}");
+            assert!(has_arguments(css).any, "{css}");
         }
     }
 
     #[test]
+    fn has_rules_name_their_anchor() {
+        let mut found = SelectorDependencies::default();
+        found.scan(
+            ".box .card:has(.b) p {} :is(.x li:has(details)) > y {} a:has(+ br) + i {} \
+             .tree :has(.c) {} :is(:is(details) summary):hover:has(a) {} .q:not(:has(.r)) {}",
+        );
+        let classes = |rule: &Option<Names>| rule.as_ref().map(|n| n.classes.clone());
+        let tags = |rule: &Option<Names>| rule.as_ref().map(|n| n.tags.clone());
+        let rules = &found.has;
+        assert_eq!(classes(&rules[0].anchor), Some(names(&["card"])));
+        assert_eq!(classes(&rules[0].ancestor), Some(names(&["box"])));
+        assert!(!rules[0].reaches_siblings && !rules[0].argument.adjacent);
+        assert_eq!(tags(&rules[1].anchor), Some(names(&["li"])));
+        assert_eq!(classes(&rules[1].ancestor), Some(names(&["x"])));
+        assert!(rules[2].reaches_siblings && rules[2].argument.adjacent);
+        assert!(rules[3].anchor.is_none());
+        assert_eq!(classes(&rules[3].ancestor), Some(names(&["tree"])));
+        assert_eq!(tags(&rules[4].anchor), Some(names(&["summary"])));
+        assert_eq!(classes(&rules[5].anchor), Some(names(&["q"])));
+    }
+
+    #[test]
+    fn has_restyles_only_below_the_anchors_of_a_change() {
+        // 5 sits under 3; 4 is beside 3. The change is to 5.
+        let retained = |css: &str| {
+            let mut engine = cached_tree(css);
+            engine.node_records.get_mut(&3).unwrap().classes = vec!["a".into()];
+            engine.node_records.get_mut(&4).unwrap().classes = vec!["a".into()];
+            engine
+                .pending_dom_invalidations
+                .insert(5, invalidation_bit(DOM_INVALIDATION_ATTRIBUTES));
+            engine.apply_pending_dom_invalidations();
+            let mut retained: Vec<u64> = engine.computed_styles.keys().copied().collect();
+            retained.sort_unstable();
+            retained
+        };
+        // Only the anchor above the change, not the one beside it.
+        assert_eq!(retained(".a:has(:hover) {}"), [1, 2, 4, 8]);
+        assert_eq!(retained(".none:has(:hover) {}"), [1, 2, 3, 4, 8]);
+    }
+
+    #[test]
     fn relational_selectors_restyle_everything() {
-        assert!(retained_after("body:has(:hover) {}", 6, DOM_INVALIDATION_SUBTREE).is_empty());
+        // A `:has()` on nothing nameable can match the document element.
+        assert!(retained_after(":has(:hover) {}", 6, DOM_INVALIDATION_SUBTREE).is_empty());
         assert!(retained_after(".a {}", 3, DOM_INVALIDATION_DOCUMENT).is_empty());
     }
 
