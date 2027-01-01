@@ -138,9 +138,9 @@ pub fn build(b: *Build) !void {
             .check = true,
         });
         fmt_step.dependOn(&fmt.step);
+        b.default_step.dependOn(fmt_step);
 
         // Set default behavior
-        b.default_step.dependOn(fmt_step);
 
         try linkV8(b, mod, deps_optimize, deps_step, enable_asan, enable_tsan, v8_enable_pointer_compression, prebuilt_v8_path);
         try linkCurl(b, mod, deps_optimize, deps_step, enable_tsan);
@@ -1100,7 +1100,6 @@ fn buildCurl(
         .USE_NGHTTP2 = true,
 
         .USE_OPENSSL = true,
-        .OPENSSL_IS_BORINGSSL = true,
         .CURL_CA_PATH = null,
         .CURL_CA_BUNDLE = null,
         .CURL_CA_FALLBACK = false,
@@ -1174,7 +1173,6 @@ fn buildCurl(
         .HAVE_PWD_H = !is_windows,
         .HAVE_STDATOMIC_H = true,
         .HAVE_STDBOOL_H = true,
-        .HAVE_STDDEF_H = true,
         .HAVE_STDINT_H = true,
         .HAVE_STRINGS_H = true,
         .HAVE_STROPTS_H = false,
@@ -1204,7 +1202,6 @@ fn buildCurl(
         .HAVE_BUILTIN_AVAILABLE = true,
         .HAVE_CLOCK_GETTIME_MONOTONIC = !is_darwin and !is_windows,
         .HAVE_CLOCK_GETTIME_MONOTONIC_RAW = is_linux,
-        .HAVE_FILE_OFFSET_BITS = true,
         .HAVE_GETEUID = !is_windows,
         .HAVE_GETPPID = !is_windows,
         .HAVE_GETTIMEOFDAY = true,
@@ -1222,8 +1219,6 @@ fn buildCurl(
         .HAVE_SIGINTERRUPT = !is_windows,
         .HAVE_SIGNAL = true,
         .HAVE_SIGSETJMP = !is_windows,
-        .HAVE_SIZEOF_SA_FAMILY_T = false,
-        .HAVE_SIZEOF_SUSECONDS_T = false,
         .HAVE_SNPRINTF = true,
         .HAVE_STRCASECMP = !is_windows,
         .HAVE_STRCMPI = false,
@@ -1257,11 +1252,8 @@ fn buildCurl(
         .HAVE_GETADDRINFO_THREADSAFE = is_linux or is_freebsd or is_netbsd,
         .HAVE_GETHOSTBYNAME_R = is_linux or is_freebsd,
         .HAVE_GETHOSTBYNAME_R_3 = false,
-        .HAVE_GETHOSTBYNAME_R_3_REENTRANT = false,
         .HAVE_GETHOSTBYNAME_R_5 = false,
-        .HAVE_GETHOSTBYNAME_R_5_REENTRANT = false,
         .HAVE_GETHOSTBYNAME_R_6 = is_linux,
-        .HAVE_GETHOSTBYNAME_R_6_REENTRANT = is_linux,
         .HAVE_GETHOSTNAME = true,
         .HAVE_GETIFADDRS = if (is_windows) false else !is_android or target.result.os.versionRange().linux.android >= 24,
         .HAVE_GETPASS_R = is_netbsd,
@@ -1294,7 +1286,6 @@ fn buildCurl(
         .HAVE_SENDMSG = !is_windows,
         .HAVE_SETMODE = !is_linux,
         .HAVE_SETSOCKOPT_SO_NONBLOCK = false,
-        .HAVE_SOCKADDR_IN6_SIN6_ADDR = !is_windows,
         .HAVE_SOCKADDR_IN6_SIN6_SCOPE_ID = true,
         .HAVE_SOCKET = true,
         .HAVE_SOCKETPAIR = !is_windows,
