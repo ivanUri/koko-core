@@ -10800,3 +10800,7 @@ test "MessagePort: disabled queue preserves transferred ports" {
 test "Frame: subresource requests carry one User-Agent" {
     try testing.htmlRunner("regression/request_user_agent.html", .{});
 }
+
+test "Frame: stylesheet changes restyle what they reach" {
+    try testing.htmlRunner("regression/stylesheet_change_restyle.html", .{});
+}

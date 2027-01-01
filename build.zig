@@ -440,6 +440,7 @@ const layout_inputs = [_][]const u8{
     "src/core/stylo/lib.rs",
     "src/core/stylo/dom_adapter.rs",
     "src/core/stylo/stylist_store.rs",
+    "src/core/stylo/sheet_delta.rs",
     "src/core/stylo/stylo.h",
     "src/core/stylo/parley_adapter.rs",
     "src/core/stylo/taffy_mapping.rs",

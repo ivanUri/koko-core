@@ -227,8 +227,8 @@ impl StylistStore {
         result
     }
 
+    /// Needs only the style, so a read does not have to find its stylist.
     pub(crate) fn serialize_computed_property(
-        &self,
         style: &ComputedValues,
         property: &PropertyId,
     ) -> Result<String, StyloStatus> {
