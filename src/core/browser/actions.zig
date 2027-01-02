@@ -153,12 +153,20 @@ pub fn setChecked(node: *DOMNode, checked: bool, frame: *Frame) !void {
         return error.InvalidNodeType;
     }
 
-    input.setChecked(checked, frame) catch |err| {
-        @import("../../support/log.zig").err(.app, "setChecked failed", .{ .err = err });
-        return error.ActionFailed;
-    };
+    // The action names a target state, not a toggle.
+    if (input.getChecked() == checked) return;
 
-    // Match browser event order: click fires first, then input and change.
+    // A click cannot uncheck a radio, so that is the only direct state write.
+    if (!checked and input._input_type == .radio) {
+        input.setChecked(false, frame) catch |err| {
+            @import("../../support/log.zig").err(.app, "setChecked failed", .{ .err = err });
+            return error.ActionFailed;
+        };
+        return dispatchInputAndChangeEvents(el, frame);
+    }
+
+    // The click's activation behaviour changes the state, fires input and
+    // change, and rolls back if a listener cancels it.
     const click_event: *MouseEvent = try .initTrusted(comptime .wrap("click"), .{
         .bubbles = true,
         .cancelable = true,
@@ -168,8 +176,6 @@ pub fn setChecked(node: *DOMNode, checked: bool, frame: *Frame) !void {
     frame._event_manager.dispatch(el.asEventTarget(), click_event.asEvent()) catch |err| {
         @import("../../support/log.zig").err(.app, "dispatch click event failed", .{ .err = err });
     };
-
-    try dispatchInputAndChangeEvents(el, frame);
 }
 
 pub fn fill(node: *DOMNode, text: []const u8, frame: *Frame) !void {

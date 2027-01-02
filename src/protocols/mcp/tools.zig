@@ -1413,6 +1413,42 @@ test "MCP - Actions: click, fill, scroll, hover, press, selectOption, setChecked
     try testing.expect(result.isTrue());
 }
 
+test "MCP - setChecked reaches the requested state and fires each event once" {
+    defer testing.reset();
+    const aa = testing.arena_allocator;
+
+    var out: std.Io.Writer.Allocating = .init(aa);
+    const server = try testLoadPage("http://localhost:9582/src/browser/tests/mcp_actions.html", &out.writer);
+    defer server.deinit();
+
+    const frame = server.session.currentFrame().?;
+    const actions = @import("../../core/browser/actions.zig");
+    const chk = frame.document.getElementById("chk", frame).?.asNode();
+    const rad = frame.document.getElementById("rad", frame).?.asNode();
+    const cancelled = frame.document.getElementById("cancelled", frame).?.asNode();
+
+    try actions.setChecked(chk, true, frame);
+    try actions.setChecked(chk, true, frame); // already checked: no events
+    try actions.setChecked(chk, false, frame);
+    try actions.setChecked(cancelled, true, frame); // preventDefault rolls back
+    try actions.setChecked(rad, true, frame);
+    try actions.setChecked(rad, false, frame);
+
+    var ls: js.Local.Scope = undefined;
+    frame.js.localScope(&ls);
+    defer ls.deinit();
+
+    const result = try ls.local.exec(
+        \\ window.checkLog.join() ===
+        \\   'click:true,input:true,change:true,click:false,input:false,change:false' &&
+        \\ !document.getElementById('chk').checked &&
+        \\ !document.getElementById('cancelled').checked &&
+        \\ !document.getElementById('rad').checked
+    , null);
+
+    try testing.expect(result.isTrue());
+}
+
 test "MCP - findElement" {
     defer testing.reset();
     const aa = testing.arena_allocator;

@@ -18,6 +18,7 @@
   </select>
   <input id="chk" type="checkbox">
   <input id="rad" type="radio">
+  <input id="cancelled" type="checkbox">
   <script>
     const btn = document.getElementById("btn");
     const inp = document.getElementById("inp");
@@ -41,6 +42,11 @@
     chk.addEventListener("change", () => window.chkChanged = true);
     rad.addEventListener("click", () => window.radClicked = true);
     rad.addEventListener("change", () => window.radChanged = true);
+    window.checkLog = [];
+    for (const type of ["click", "input", "change"]) {
+      chk.addEventListener(type, () => window.checkLog.push(type + ":" + chk.checked));
+    }
+    document.getElementById("cancelled").addEventListener("click", event => event.preventDefault());
   </script>
 </body>
 </html>

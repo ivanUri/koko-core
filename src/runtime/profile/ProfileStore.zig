@@ -534,8 +534,9 @@ pub fn resolve(paths: *const ProfilePaths.ProfilePaths) !LoadedProfile {
 }
 
 /// Apply a startup UA overlay to the persona itself so JavaScript, HTTP,
-/// WebSocket and header plugins observe one value. A full override is accepted
-/// only when it still describes the selected persona's Chrome build/platform;
+/// WebSocket and header plugins observe one value. A Chrome persona accepts a
+/// full override only when it still describes its Chrome build/platform, and a
+/// non-Chrome persona accepts one only when it does not claim to be Chrome;
 /// changing browser identity requires importing a matching fingerprint.
 pub fn applyUserAgentOverlay(
     profile: *LoadedProfile,
@@ -557,13 +558,15 @@ pub fn applyUserAgentOverlay(
         );
 
     if (explicit != null) {
-        const current = Spoofing.extractChromeVersion(profile.persona.network.user_agent) orelse
+        if (Spoofing.extractChromeVersion(profile.persona.network.user_agent)) |current| {
+            const replacement = Spoofing.extractChromeVersion(candidate) orelse
+                return error.PersonaUserAgentOverrideInconsistent;
+            if (current.major != replacement.major or
+                !Spoofing.uaPlatformMatchesNavigator(candidate, profile.persona.identity.navigator_platform))
+                return error.PersonaUserAgentOverrideInconsistent;
+        } else if (Spoofing.extractChromeVersion(candidate) != null) {
             return error.PersonaUserAgentOverrideInconsistent;
-        const replacement = Spoofing.extractChromeVersion(candidate) orelse
-            return error.PersonaUserAgentOverrideInconsistent;
-        if (current.major != replacement.major or
-            !Spoofing.uaPlatformMatchesNavigator(candidate, profile.persona.identity.navigator_platform))
-            return error.PersonaUserAgentOverrideInconsistent;
+        }
     }
 
     profile.persona.network.user_agent = candidate;
@@ -1532,6 +1535,22 @@ test "ProfileStore: startup UA cannot select another Chrome persona" {
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/149.0.0.0 Safari/537.36",
             null,
         ),
+    );
+}
+
+test "ProfileStore: a non-Chrome persona accepts a UA that claims no Chrome build" {
+    var paths = try testPaths(std.testing.allocator, "koko");
+    defer paths.deinit();
+    var profile = try resolve(&paths);
+    defer profile.deinit();
+
+    try applyUserAgentOverlay(&profile, "ExampleAgent/2.0", null);
+    try testing.expectEqualStrings("ExampleAgent/2.0", profile.persona.network.user_agent);
+    try testing.expectEqualStrings("ExampleAgent/2.0", profile.persona.identity.user_agent_fallback);
+
+    try testing.expectError(
+        error.PersonaUserAgentOverrideInconsistent,
+        applyUserAgentOverlay(&profile, "Mozilla/5.0 Chrome/150.0.0.0 Safari/537.36", null),
     );
 }
 
