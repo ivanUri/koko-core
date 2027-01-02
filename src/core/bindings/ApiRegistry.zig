@@ -53,6 +53,7 @@ pub const ServiceWorkerJsApis = withoutOtherGlobals(WorkerJsApis) ++ [_]type{
     @import("../webapi/modules/workers/service_worker.zig").ServiceWorker.JsApi,
     @import("../webapi/modules/workers/service_worker.zig").ServiceWorkerRegistration.JsApi,
     @import("../webapi/modules/workers/service_worker.zig").Clients.JsApi,
+    @import("../webapi/modules/workers/service_worker.zig").Client.JsApi,
 };
 
 const DedicatedGlobalJs = @import("../webapi/modules/workers/DedicatedWorkerGlobalScope.zig").JsApi;
@@ -82,4 +83,5 @@ pub const JsApis = PageJsApis ++ [_]type{
     @import("../webapi/modules/workers/ServiceWorkerGlobalScope.zig").JsApi,
     @import("../webapi/modules/event/ExtendableEvent.zig").JsApi,
     @import("../webapi/modules/workers/service_worker.zig").Clients.JsApi,
+    @import("../webapi/modules/workers/service_worker.zig").Client.JsApi,
 };

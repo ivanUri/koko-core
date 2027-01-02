@@ -63,6 +63,18 @@ window.testing = {
   check("lookup follows replacement", await sw.getRegistration("./replaced") === other);
   await other.unregister();
 
+  const received = [];
+  await new Promise((resolve) => {
+    sw.onmessage = (event) => {
+      if (event.source !== worker) failures.push("message source");
+      received.push(event.data);
+      if (received.length === 2) resolve();
+    };
+    worker.postMessage("broadcast");
+  });
+  check("source reply", received[0].from === "source" && received[0].url === location.href && received[0].type === "window");
+  check("broadcast reply", received[1].from === "matchAll" && received[1].count === 1 && received[1].url === location.href);
+
   check("unregister", await registration.unregister() === true);
   check("unregister twice", await registration.unregister() === false);
   check("gone", await sw.getRegistration() === undefined);
@@ -80,6 +92,13 @@ window.testing = {
   await new Promise((resolve) => setTimeout(resolve, 100));
   check("orphan object readable", orphan.scope.endsWith("/orphan"));
   check("unfinished install kept nothing", await sw.getRegistration("./orphan") === undefined);
+
+  // The usual install step: fill a cache before the worker counts as installed.
+  const precached = await sw.register("precache.js", { scope: "./precache" });
+  await reaches(precached.installing, "activated");
+  const stored = await caches.match(new URL("blank.html", location.href).href);
+  check("precached", stored !== undefined && (await stored.text()).includes("<body>"));
+  await precached.unregister();
 
   if (!failures.length) document.body.id = "pass";
   else document.body.textContent = JSON.stringify(failures);

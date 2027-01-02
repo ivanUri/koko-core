@@ -64,6 +64,7 @@ opfs: @import("../webapi/modules/fs/Store.zig").Shed = .{},
 /// IndexedDB databases, in memory, shared by every realm of an origin. Owned by
 /// the app allocator.
 idb: @import("../webapi/modules/indexeddb/Store.zig").Shed = .{},
+cache_storage: @import("../webapi/modules/cache-storage/cache_storage.zig").Store = .{},
 // Borrowed event registry. Its owner must keep it alive until this Session
 // has been closed because deinit emits frame_remove while Page is valid.
 notification: *Notification,
@@ -246,6 +247,7 @@ pub fn deinit(self: *Session) void {
     self.storage_shed = .{};
     self.opfs.deinit(self.browser.app.allocator);
     self.idb.deinit(self.browser.app.allocator);
+    self.cache_storage.deinit(self.browser.app.allocator);
     self.arena_pool.release(self.arena);
 }
 

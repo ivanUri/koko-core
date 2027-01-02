@@ -474,6 +474,7 @@ pub const WorkerTypes = &.{
     // Generic Sensor family.
     @import("./modules/generic-sensor/Sensor.zig"),
     @import("./modules/streams/QueuingStrategy.zig"),
+    @import("./modules/cache-storage/cache_storage.zig"),
 };
 
 pub const SharedWorkerTypes = &.{
@@ -574,4 +575,5 @@ pub const SharedWorkerTypes = &.{
     @import("./modules/web-locks/LockManager.zig").Lock,
     @import("./modules/fs/FileSystem.zig"),
     @import("./modules/streams/QueuingStrategy.zig"),
+    @import("./modules/cache-storage/cache_storage.zig"),
 };

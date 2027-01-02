@@ -8,26 +8,76 @@ window.testing = {
 };
 (async () => {
   const failures = [];
-  const check = (name, ok) => ok || failures.push(name);
+  const check = (name, ok) => { if (!ok) failures.push(name); document.body.textContent = name + " " + failures.join(); };
   const rejection = (promise) => promise.then(() => "resolved", (error) => error.name);
-  const settled = (promise) => Promise.race([
-    promise.then(() => true, () => true),
-    new Promise((resolve) => setTimeout(() => resolve(false), 50)),
-  ]);
 
   // A script that cannot be fetched registers nothing.
   check("register", await rejection(navigator.serviceWorker.register("/no-such-sw.js")) === "TypeError");
-  check("ready stays pending", await settled(navigator.serviceWorker.ready) === false);
   check("registration", await navigator.serviceWorker.getRegistration() === undefined);
-  check("registrations", (await navigator.serviceWorker.getRegistrations()).length === 0);
 
-  // Nor any cache storage to keep an entry in.
-  check("open", await rejection(caches.open("v1")) === "SecurityError");
-  check("has", await caches.has("v1") === false);
-  check("keys", (await caches.keys()).length === 0);
-  check("match", await caches.match("/x") === undefined);
+  check("initially empty", (await caches.keys()).length === 0 && await caches.has("v1") === false);
+  const cache = await caches.open("v1");
+  check("type", cache instanceof Cache);
+  check("has", await caches.has("v1") === true);
+  check("miss", await cache.match("/x") === undefined);
 
-  document.body.textContent = JSON.stringify(failures);
+  const source = new Response("hello", { status: 201, statusText: "Made", headers: { "x-a": "1" } });
+  await cache.put("/x#frag", source);
+  check("body consumed", source.bodyUsed === true);
+  const hit = await cache.match("/x");
+  check("status", hit.status === 201 && hit.statusText === "Made" && hit.headers.get("x-a") === "1");
+  check("body", await hit.text() === "hello");
+  check("fresh copy", await (await cache.match("/x")).text() === "hello");
+  check("storage match", await (await caches.match("/x")).text() === "hello");
+  check("named match", await caches.match("/x", { cacheName: "other" }) === undefined);
+
+  await cache.put("/x", new Response("second"));
+  check("replaced", await (await cache.match("/x")).text() === "second" && (await cache.keys()).length === 1);
+  check("search", await cache.match("/x?q=1") === undefined && await cache.match("/x?q=1", { ignoreSearch: true }) !== undefined);
+  check("method", await cache.match(new Request("/x", { method: "POST" })) === undefined);
+
+  await cache.put(new Request("/vary", { headers: { "x-lang": "vi" } }), new Response("v", { headers: { vary: "x-lang" } }));
+  check("vary differs", await cache.match("/vary") === undefined);
+  check("vary same", await cache.match(new Request("/vary", { headers: { "x-lang": "vi" } })) !== undefined);
+
+  check("post rejected", await rejection(cache.put(new Request("/p", { method: "POST" }), new Response("p"))) === "TypeError");
+  check("partial rejected", await rejection(cache.put("/p", new Response("p", { status: 206 }))) === "TypeError");
+  check("vary star rejected", await rejection(cache.put("/p", new Response("p", { headers: { vary: "*" } }))) === "TypeError");
+  const used = new Response("u");
+  await used.text();
+  check("used rejected", await rejection(cache.put("/p", used)) === "TypeError");
+
+  const here = new URL("./", location.href);
+  const blank = new URL("../service_worker/blank.html", here).href;
+  const sw = new URL("../service_worker/sw.js", here).href;
+  await cache.add(blank);
+  const added = await cache.match(blank);
+  check("added", added.url === blank && added.ok && (await added.text()).includes("<body>"));
+  check("add failure", await rejection(cache.addAll([sw, "/definitely-missing"])) === "TypeError");
+  check("all or nothing", await cache.match(sw) === undefined);
+  await cache.addAll([sw, new Request(blank)]);
+  check("added all", await cache.match(sw) !== undefined);
+
+  const keys = await cache.keys();
+  check("keys", keys.length === 4 && keys.every((key) => key instanceof Request));
+  check("matchAll", (await cache.matchAll()).length === 4 && (await cache.matchAll("/x")).length === 1);
+  check("delete entry", await cache.delete("/x") === true && await cache.delete("/x") === false);
+
+  await caches.open("v2");
+  check("names", (await caches.keys()).join() === "v1,v2");
+  check("delete cache", await caches.delete("v1") === true && await caches.delete("v1") === false);
+  check("deleted handle is empty", (await cache.keys()).length === 0);
+  check("names after", (await caches.keys()).join() === "v2");
+
+  // The same storage is visible to a worker of this origin.
+  await (await caches.open("shared")).put("/w", new Response("from page"));
+  const source_js = "caches.match('" + new URL("/w", location.href).href + "').then(r => r.text()).then(async t => { await (await caches.open('shared')).put('" + new URL("/back", location.href).href + "', new Response('from worker')); postMessage(t); });";
+  const worker = new Worker(URL.createObjectURL(new Blob([source_js], { type: "text/javascript" })));
+  const seen = await new Promise((resolve) => { worker.onmessage = (event) => resolve(event.data); });
+  check("worker reads", seen === "from page");
+  check("page reads worker entry", await (await caches.match("/back")).text() === "from worker");
+
   if (!failures.length) document.body.id = "pass";
+  else document.body.textContent = JSON.stringify(failures);
 })();
 </script>

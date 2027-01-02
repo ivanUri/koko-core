@@ -33,6 +33,7 @@ const ScriptManagerBase = @import("../../../browser/ScriptManagerBase.zig");
 const Blob = @import("../fileapi/Blob.zig");
 const Event = @import("../event/Event.zig");
 const Worker = @import("Worker.zig");
+const ServiceWorkerRuntime = @import("service_worker.zig").ServiceWorkerRuntime;
 const Crypto = @import("../webcrypto/Crypto.zig");
 const Console = @import("../console/Console.zig");
 const Timers = @import("../scheduling-apis/Timers.zig");
@@ -46,6 +47,7 @@ const WorkerNavigator = @import("WorkerNavigator.zig");
 const WorkerLocation = @import("WorkerLocation.zig");
 const DOMException = @import("../dom/DOMException.zig");
 const IDBFactory = @import("../indexeddb/idb.zig").IDBFactory;
+const CacheStorage = @import("../cache-storage/cache_storage.zig").CacheStorage;
 
 const v8 = JS.v8;
 
@@ -109,6 +111,7 @@ _console: Console = .init,
 _crypto: Crypto = .init,
 _navigator: WorkerNavigator = .init,
 _indexed_db: IDBFactory = .{},
+_caches: CacheStorage = .{},
 _location: *WorkerLocation,
 _performance: *Performance,
 _on_error: ?JS.Function.Global = null,
@@ -359,6 +362,10 @@ pub fn getPerformance(self: *WorkerGlobalScope) *Performance {
 
 pub fn getNavigator(self: *WorkerGlobalScope) *WorkerNavigator {
     return &self._navigator;
+}
+
+pub fn getCaches(self: *WorkerGlobalScope) *CacheStorage {
+    return &self._caches;
 }
 
 pub fn getIndexedDB(self: *WorkerGlobalScope) *IDBFactory {
@@ -883,6 +890,7 @@ pub fn receiveMessage(
         .session = session,
         .arena = message_arena,
         .message_id = message_id,
+        .source_frame = self._worker._message_source_frame,
         .task_owner = self.js.execution.captureTaskOwner(),
     };
 
@@ -1476,6 +1484,7 @@ const ReceiveMessageCallback = struct {
     worker_scope: *WorkerGlobalScope,
     session: *Session,
     message_id: u64,
+    source_frame: u32 = 0,
     task_owner: RealmLifecycleKernel.TaskOwner,
 
     fn cancelled(ctx: *anyopaque) void {
@@ -1561,9 +1570,14 @@ const ReceiveMessageCallback = struct {
             return null;
         }
 
+        const source: ?JS.Value.Temp = if (worker._service_runtime) |runtime|
+            try @as(*ServiceWorkerRuntime, @ptrCast(@alignCast(runtime))).clientValue(self.source_frame, &ls.local)
+        else
+            null;
         const event = (try MessageEvent.initTrusted(comptime .wrap("message"), .{
             .data = .{ .value = self.data.? },
             .ports = self.ports,
+            .source_value = source,
             .bubbles = false,
             .cancelable = false,
         }, worker_scope._page)).asEvent();
@@ -1594,6 +1608,7 @@ pub const JsApi = struct {
     pub const performance = bridge.accessor(WorkerGlobalScope.getPerformance, null, .{});
     pub const navigator = bridge.accessor(WorkerGlobalScope.getNavigator, null, .{});
     pub const indexedDB = bridge.accessor(WorkerGlobalScope.getIndexedDB, null, .{});
+    pub const caches = bridge.accessor(WorkerGlobalScope.getCaches, null, .{});
     pub const location = bridge.accessor(WorkerGlobalScope.getLocation, null, .{ .deletable = false });
 
     pub const onerror = bridge.accessor(WorkerGlobalScope.getOnError, WorkerGlobalScope.setOnError, .{});

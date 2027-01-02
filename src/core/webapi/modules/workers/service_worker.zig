@@ -25,6 +25,8 @@ const EventTarget = @import("../event/EventTarget.zig");
 const Event = @import("../event/Event.zig");
 const ExtendableEvent = @import("../event/ExtendableEvent.zig");
 const Worker = @import("Worker.zig");
+const MessageEvent = @import("../event/MessageEvent.zig");
+const MessagePort = @import("../event/MessagePort.zig");
 const WorkerGlobalScope = @import("WorkerGlobalScope.zig");
 const log = @import("../../../../support/log.zig");
 const Allocator = std.mem.Allocator;
@@ -94,6 +96,7 @@ pub const ServiceWorkerRuntime = struct {
             .worker = undefined,
             .clients = try frame._factory.create(Clients{ ._runtime = self }),
             .restored = restored,
+            .claimed = restored,
         };
         self.worker = try frame._factory.eventTarget(ServiceWorker{ ._proto = undefined, ._runtime = self });
         self.registration = try frame._factory.eventTarget(ServiceWorkerRegistration{ ._proto = undefined, ._runtime = self });
@@ -313,6 +316,21 @@ pub const ServiceWorkerRuntime = struct {
         self.finishExtensions();
     }
 
+    /// The document observing this page's frame `frame_id`, if it is still attached.
+    fn containerOf(self: *ServiceWorkerRuntime, frame_id: u32) ?*ServiceWorkerContainer {
+        for (self.session._service_worker_containers.items) |container| {
+            if (container._frame._page == self.page and container._frame._frame_id == frame_id) return container;
+        }
+        return null;
+    }
+
+    /// `event.source` for a message sent by the document `frame_id`.
+    pub fn clientValue(self: *ServiceWorkerRuntime, frame_id: u32, local: *const js.Local) !?js.Value.Temp {
+        if (self.containerOf(frame_id) == null) return null;
+        const client = try self.frame._factory.create(Client{ ._runtime = self, ._frame_id = frame_id });
+        return try (try local.zigValueToJs(client, .{})).temp();
+    }
+
     fn resolveReady(self: *ServiceWorkerRuntime) void {
         for (self.session._service_worker_containers.items) |container| {
             if (container._frame._page == self.page) container.settleReady();
@@ -402,6 +420,9 @@ pub const ServiceWorkerContainer = struct {
     pub fn setOnMessage(self: *ServiceWorkerContainer, callback: ?js.Function.Global) void {
         self._on_message = callback;
     }
+
+    /// Messages are delivered as they arrive, so there is no queue to start.
+    pub fn startMessages(_: *ServiceWorkerContainer) void {}
 
     pub fn getController(self: *const ServiceWorkerContainer) ?*ServiceWorker {
         const frame = self._frame;
@@ -561,6 +582,7 @@ pub const ServiceWorkerContainer = struct {
         pub const onmessage = bridge.accessor(ServiceWorkerContainer.getOnMessage, ServiceWorkerContainer.setOnMessage, .{});
         pub const controller = bridge.accessor(ServiceWorkerContainer.getController, null, .{});
         pub const ready = bridge.accessor(ServiceWorkerContainer.getReady, null, .{});
+        pub const startMessages = bridge.function(ServiceWorkerContainer.startMessages, .{});
         pub const getRegistration = bridge.function(ServiceWorkerContainer.getRegistration, .{});
         pub const getRegistrations = bridge.function(ServiceWorkerContainer.getRegistrations, .{});
         pub const register = bridge.function(ServiceWorkerContainer.register, .{});
@@ -600,9 +622,15 @@ pub const ServiceWorker = struct {
         self._on_state_change = callback;
     }
 
-    pub fn postMessage(self: *ServiceWorker, message: js.Value, transfer: ?js.Value) !void {
+    pub fn postMessage(self: *ServiceWorker, message: js.Value, transfer: ?js.Value, exec: *js.Execution) !void {
         const runtime = self._runtime;
         if (runtime.detached or runtime.state == .redundant) return;
+        // Read by the worker scope while it queues this message.
+        runtime.host._message_source_frame = switch (exec.context.global) {
+            .frame => |frame| frame._frame_id,
+            .worker => 0,
+        };
+        defer runtime.host._message_source_frame = 0;
         try runtime.host.postMessage(message, transfer);
     }
 
@@ -689,7 +717,133 @@ pub const ServiceWorkerRegistration = struct {
     };
 };
 
-/// The worker's `clients` object. Pages are not enumerable yet.
+/// A document as the worker sees it. Holds no pointer to the frame, which may
+/// be gone by the time the worker uses the object.
+pub const Client = struct {
+    _runtime: *ServiceWorkerRuntime,
+    _frame_id: u32,
+
+    pub fn getId(self: *const Client, exec: *js.Execution) ![]const u8 {
+        return std.fmt.allocPrint(exec.call_arena, "{d}", .{self._frame_id});
+    }
+
+    pub fn getUrl(self: *const Client) []const u8 {
+        const container = self._runtime.containerOf(self._frame_id) orelse return "";
+        return container._frame.url;
+    }
+
+    pub fn getType(_: *const Client) []const u8 {
+        return "window";
+    }
+
+    pub fn getFrameType(self: *const Client) []const u8 {
+        const container = self._runtime.containerOf(self._frame_id) orelse return "none";
+        return if (container._frame.parent == null) "top-level" else "nested";
+    }
+
+    pub fn postMessage(self: *Client, message: js.Value, transfer: ?js.Value, exec: *js.Execution) !void {
+        const container = self._runtime.containerOf(self._frame_id) orelse return;
+        try ClientMessage.send(self._runtime, container, message, transfer, exec);
+    }
+
+    pub const JsApi = struct {
+        pub const bridge = js.Bridge(Client);
+        pub const Meta = struct {
+            pub const name = "Client";
+            pub const prototype_chain = bridge.prototypeChain();
+            pub var class_id: bridge.ClassId = undefined;
+        };
+        pub const id = bridge.accessor(Client.getId, null, .{});
+        pub const url = bridge.accessor(Client.getUrl, null, .{});
+        pub const @"type" = bridge.accessor(Client.getType, null, .{});
+        pub const frameType = bridge.accessor(Client.getFrameType, null, .{});
+        pub const postMessage = bridge.function(Client.postMessage, .{ .dom_exception = true });
+    };
+};
+
+/// A message from the worker, waiting on the receiving frame's scheduler.
+const ClientMessage = struct {
+    session: *Session,
+    arena: Allocator,
+    runtime: *ServiceWorkerRuntime,
+    container: *ServiceWorkerContainer,
+    data: js.Value.Temp,
+    ports: []const *MessagePort,
+
+    fn send(
+        runtime: *ServiceWorkerRuntime,
+        container: *ServiceWorkerContainer,
+        message: js.Value,
+        transfer: ?js.Value,
+        exec: *js.Execution,
+    ) !void {
+        const frame = container._frame;
+        if (!frame.canRunOwnedScheduler()) return;
+        const session = runtime.session;
+        const arena = try session.getArena(.tiny, "ServiceWorker.clientMessage");
+        errdefer session.releaseArena(arena);
+
+        const transfer_list = try MessagePort.parseTransferArg(message.local, transfer);
+        const ports = try MessagePort.processTransferList(transfer_list, exec, &frame.js.execution, arena);
+        errdefer MessagePort.rollbackTransferredPorts(ports, exec, &frame.js.execution);
+
+        var ls: js.Local.Scope = undefined;
+        frame.js.localScope(&ls);
+        defer ls.deinit();
+        const data = try (try message.structuredCloneTo(&ls.local, transfer_list)).temp();
+
+        const self = try arena.create(ClientMessage);
+        self.* = .{
+            .session = session,
+            .arena = arena,
+            .runtime = runtime,
+            .container = container,
+            .data = data,
+            .ports = try arena.dupe(*MessagePort, ports),
+        };
+        try frame.js.scheduler.add(self, run, 0, .{
+            .name = "ServiceWorker.clientMessage",
+            .low_priority = false,
+            .finalizer = cancelled,
+        });
+    }
+
+    fn cancelled(ctx: *anyopaque) void {
+        const self: *ClientMessage = @ptrCast(@alignCast(ctx));
+        self.data.release();
+        self.session.releaseArena(self.arena);
+    }
+
+    fn run(ctx: *anyopaque) !?u32 {
+        const self: *ClientMessage = @ptrCast(@alignCast(ctx));
+        defer self.session.releaseArena(self.arena);
+        const frame = self.container._frame;
+        const handler = self.container._on_message;
+        const target = self.container._proto;
+        if (!frame.realmReadyForExternalObservers() or
+            !frame._event_manager.hasDirectListeners(target, "message", handler))
+        {
+            self.data.release();
+            return null;
+        }
+        var ls: js.Local.Scope = undefined;
+        frame.js.localScope(&ls);
+        defer ls.deinit();
+
+        const source = try (try ls.local.zigValueToJs(self.runtime.worker, .{})).temp();
+        const event = (try MessageEvent.initTrusted(comptime .wrap("message"), .{
+            .data = .{ .value = self.data },
+            .ports = self.ports,
+            .source_value = source,
+            .bubbles = false,
+            .cancelable = false,
+        }, frame._page)).asEvent();
+        try frame._event_manager.dispatchDirect(target, event, handler, .{ .context = "ServiceWorker client message" });
+        return null;
+    }
+};
+
+/// The worker's `clients` object: the documents of this page.
 pub const Clients = struct {
     _runtime: *ServiceWorkerRuntime,
 
@@ -702,14 +856,31 @@ pub const Clients = struct {
         return local.resolvePromise(js.Undefined{});
     }
 
-    pub fn matchAll(_: *Clients, _: ?js.Value, exec: *js.Execution) !js.Promise {
+    const MatchOptions = struct {
+        includeUncontrolled: bool = false,
+    };
+
+    pub fn matchAll(self: *Clients, options_: ?MatchOptions, exec: *js.Execution) !js.Promise {
         const local = exec.context.local orelse return error.NotHandled;
-        return local.resolvePromise(local.newArray(0));
+        const runtime = self._runtime;
+        const options = options_ orelse MatchOptions{};
+        const origin = (try URL.getOrigin(exec.call_arena, runtime.scope)) orelse "";
+        var found: std.ArrayList(*Client) = .empty;
+        for (runtime.session._service_worker_containers.items) |container| {
+            const frame = container._frame;
+            if (frame._page != runtime.page or !std.mem.eql(u8, frame.origin orelse "", origin)) continue;
+            const controlled = runtime.claimed and std.mem.startsWith(u8, frame.url, runtime.scope);
+            if (!controlled and !options.includeUncontrolled) continue;
+            try found.append(exec.call_arena, try exec._factory.create(Client{ ._runtime = runtime, ._frame_id = frame._frame_id }));
+        }
+        return local.resolvePromise(found.items);
     }
 
-    pub fn get(_: *Clients, _: js.Value, exec: *js.Execution) !js.Promise {
+    pub fn get(self: *Clients, id: []const u8, exec: *js.Execution) !js.Promise {
         const local = exec.context.local orelse return error.NotHandled;
-        return local.resolvePromise(js.Undefined{});
+        const frame_id = std.fmt.parseInt(u32, id, 10) catch return local.resolvePromise(js.Undefined{});
+        if (self._runtime.containerOf(frame_id) == null) return local.resolvePromise(js.Undefined{});
+        return local.resolvePromise(try exec._factory.create(Client{ ._runtime = self._runtime, ._frame_id = frame_id }));
     }
 
     pub const JsApi = struct {

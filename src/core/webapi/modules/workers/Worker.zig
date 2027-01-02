@@ -104,6 +104,8 @@ _shared_script_ready_cb: ?*const fn (*Worker) void = null,
 _shared_script_error_cb: ?*const fn (*Worker, []const u8) void = null,
 /// Set when this host runs a service worker.
 _service_runtime: ?*anyopaque = null,
+/// Frame whose message is being handed to a service worker, 0 otherwise.
+_message_source_frame: u32 = 0,
 /// The initial classic script of a host threw.
 _script_threw: bool = false,
 

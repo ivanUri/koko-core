@@ -24,3 +24,10 @@ self.onmessage = (event) => {
     hasWindow: typeof window !== "undefined",
   });
 };
+
+self.addEventListener("message", async (event) => {
+  if (event.data !== "broadcast") return;
+  const clients = await self.clients.matchAll();
+  event.source.postMessage({ from: "source", url: event.source.url, type: event.source.type });
+  for (const client of clients) client.postMessage({ from: "matchAll", count: clients.length, url: client.url });
+});
