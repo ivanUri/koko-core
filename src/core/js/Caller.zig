@@ -547,6 +547,12 @@ fn handleIndexedReturn(comptime T: type, comptime F: type, comptime with_value: 
         else => ret,
     };
 
+    // A missing name or index is not a property. Leaving it unintercepted keeps
+    // `in` false and lets expandos and prototype members be found.
+    if (comptime with_value and opts.null_as_undefined and @typeInfo(@TypeOf(non_error_ret)) == .optional) {
+        if (non_error_ret == null) return 0;
+    }
+
     if (comptime with_value) {
         info.getReturnValue().set(try local.zigValueToJs(non_error_ret, opts));
     }

@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {assertOk: () => document.body.id === "pass", printTimeoutState: () => console.log(document.body.textContent)};
+try {
+  const check = (ok, name) => { if (!ok) throw Error(name); };
+
+  const form = document.createElement("form");
+  const field = document.createElement("input");
+  field.name = "field";
+  form.append(field);
+  document.body.append(form);
+
+  check("field" in form && form.field === field, "supported name");
+  check(!("host" in form) && !("mode" in form), "unsupported name is absent");
+  check(!(5 in form) && form[5] === undefined, "unsupported index is absent");
+  check(!("missing" in form.elements) && form.elements.missing === undefined, "collection");
+  check(!("missing" in document.getElementsByTagName("input")), "html collection");
+  check(!("missing" in localStorage) && localStorage.missing === undefined, "storage");
+
+  form.expando = 1;
+  check(form.expando === 1, "expando stays readable");
+
+  document.body.id = "pass";
+} catch (e) {
+  document.body.textContent = String(e?.stack || e);
+  document.body.id = "fail";
+}
+</script>

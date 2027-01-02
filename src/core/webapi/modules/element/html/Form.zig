@@ -287,6 +287,10 @@ test "WebApi: SPA form control contracts" {
     try testing.htmlRunner("regression/spa_form_controls.html", .{});
 }
 
+test "WebApi: unsupported names are not properties" {
+    try testing.htmlRunner("regression/unsupported_named_properties.html", .{});
+}
+
 test "WebApi: HTML.Form indexed properties" {
     try testing.htmlRunner("regression/html_form_indexed_properties.html", .{});
 }
