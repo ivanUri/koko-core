@@ -93,6 +93,24 @@ pub const Headers = struct {
         }
     }
 
+    /// Drop every header called `name`, so a caller's value can replace one the
+    /// list was seeded with.
+    pub fn remove(self: *Headers, name: []const u8) !void {
+        var kept = Headers.initEmpty();
+        errdefer kept.deinit();
+
+        var node = self.headers;
+        while (node) |current| : (node = current.next) {
+            const raw = current.data orelse continue;
+            const line = std.mem.span(@as([*:0]const u8, @ptrCast(raw)));
+            const end = std.mem.indexOfAny(u8, line, ":;") orelse line.len;
+            if (!std.ascii.eqlIgnoreCase(line[0..end], name)) try kept.add(@ptrCast(raw));
+        }
+
+        self.deinit();
+        self.* = kept;
+    }
+
     /// Make an independently owned curl header list.
     ///
     /// `Headers` is a thin owner around `curl_slist`; assigning it only copies

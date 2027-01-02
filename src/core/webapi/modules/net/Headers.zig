@@ -159,6 +159,14 @@ pub fn forEach(self: *Headers, cb_: js.Function, js_this_: ?js.Object, exec: *co
 // TODO: do we really need 2 different header structs??
 const http = @import("../../../../runtime/network/http.zig");
 pub fn populateHttpHeader(self: *Headers, allocator: Allocator, http_headers: *http.Headers, buf: []u8) !void {
+    // An author header replaces the client's default of the same name instead
+    // of being sent beside it. All are removed before any is added, as the
+    // author list may repeat a name.
+    for (self._list._entries.items) |entry| {
+        const name = entry.name.str();
+        if (ForbiddenHeaders.shouldOmitRequestHeader(name, entry.value.str(), buf, allocator)) continue;
+        try http_headers.remove(name);
+    }
     for (self._list._entries.items) |entry| {
         const name = entry.name.str();
         const value = entry.value.str();
