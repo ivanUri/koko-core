@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  const failures = [];
+  const check = (name, ok) => ok || failures.push(name);
+  const throwsTypeError = (f) => { try { f(); return false; } catch (e) { return e instanceof TypeError; } };
+
+  const bytes = new ByteLengthQueuingStrategy({ highWaterMark: 1024 });
+  check("byte mark", bytes.highWaterMark === 1024);
+  check("byte size", bytes.size(new Uint8Array(7)) === 7 && bytes.size({}) === undefined);
+  const count = new CountQueuingStrategy({ highWaterMark: 3 });
+  check("count", count.highWaterMark === 3 && count.size("anything") === 1);
+  check("required member", throwsTypeError(() => new CountQueuingStrategy({})));
+
+  const stream = new ReadableStream({
+    start(controller) { check("desired size", controller.desiredSize === 3); controller.enqueue("a"); controller.close(); },
+  }, count);
+  check("stream read", (await stream.getReader().read()).value === "a");
+
+  document.body.textContent = JSON.stringify(failures);
+  if (!failures.length) document.body.id = "pass";
+})();
+</script>

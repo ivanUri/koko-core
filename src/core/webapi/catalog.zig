@@ -366,6 +366,7 @@ pub const PageTypes = &.{
     @import("./modules/media/VTTRegion.zig"),
     @import("./modules/webcodecs/VideoColorSpace.zig"),
     @import("./modules/element/CustomStateSet.zig"),
+    @import("./modules/streams/QueuingStrategy.zig"),
 };
 
 pub const WorkerTypes = &.{
@@ -472,6 +473,7 @@ pub const WorkerTypes = &.{
     @import("./modules/fs/FileSystem.zig"),
     // Generic Sensor family.
     @import("./modules/generic-sensor/Sensor.zig"),
+    @import("./modules/streams/QueuingStrategy.zig"),
 };
 
 pub const SharedWorkerTypes = &.{
@@ -571,4 +573,5 @@ pub const SharedWorkerTypes = &.{
     @import("./modules/web-locks/LockManager.zig"),
     @import("./modules/web-locks/LockManager.zig").Lock,
     @import("./modules/fs/FileSystem.zig"),
+    @import("./modules/streams/QueuingStrategy.zig"),
 };
