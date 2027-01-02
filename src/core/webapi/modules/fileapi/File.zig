@@ -70,6 +70,29 @@ pub fn init(
     return self;
 }
 
+/// A File owning a copy of `bytes`, for entries built by the engine.
+pub fn initFromBytes(
+    bytes: []const u8,
+    file_name: []const u8,
+    content_type: []const u8,
+    last_modified: ?i64,
+    page: *Page,
+) !*File {
+    const session = page.session;
+    const arena = try session.getArena(.large, "File");
+    errdefer session.releaseArena(arena);
+
+    const mime = try Blob.validateMimeType(arena, content_type, false);
+    const data = try arena.dupe(u8, bytes);
+    const self = try page.factory.blob(arena, File{
+        ._proto = undefined,
+        ._name = try arena.dupe(u8, file_name),
+        ._last_modified = last_modified orelse @intCast(datetime.milliTimestamp(.clock)),
+    });
+    self._proto.adoptBytes(data, mime);
+    return self;
+}
+
 pub fn getName(self: *const File) []const u8 {
     return self._name;
 }

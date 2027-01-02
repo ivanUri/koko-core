@@ -175,8 +175,8 @@ pub fn getDoNotTrack(_: *const Navigator, _: *Frame) ?[]const u8 {
     return null;
 }
 
-pub fn getOnLine(_: *const Navigator, _: *Frame) bool {
-    return true;
+pub fn getOnLine(_: *const Navigator, frame: *Frame) bool {
+    return frame.isOnline();
 }
 
 pub fn getConnection(self: *Navigator, frame: *Frame) !*NetworkInformation {
@@ -501,7 +501,7 @@ pub const JsApi = struct {
     pub const permissions = bridge.accessor(Navigator.getPermissions, null, .{});
     pub const geolocation = bridge.accessor(Navigator.getGeolocation, null, .{});
     pub const storage = bridge.accessor(Navigator.getStorage, null, .{});
-    pub const userAgentData = bridge.accessor(Navigator.getUserAgentData, null, .{});
+    pub const userAgentData = bridge.accessor(Navigator.getUserAgentData, null, .{ .null_as_undefined = true });
     pub const connection = bridge.accessor(Navigator.getConnection, null, .{});
     pub const mediaCapabilities = bridge.accessor(Navigator.getMediaCapabilities, null, .{});
     pub const mediaDevices = bridge.accessor(Navigator.getMediaDevices, null, .{});

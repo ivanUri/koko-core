@@ -58,7 +58,10 @@ pub fn getReason(self: *const AbortSignal) Reason {
 }
 
 pub fn getReasonJs(self: *const AbortSignal, exec: *const Execution) js.Value {
-    const local = exec.context.local.?;
+    return self.reasonIn(exec.context.local.?);
+}
+
+pub fn reasonIn(self: *const AbortSignal, local: *const js.Local) js.Value {
     return switch (self._reason) {
         .undefined => .{ .local = local, .handle = local.isolate.initUndefined() },
         .js_val => |v| local.toLocal(v),

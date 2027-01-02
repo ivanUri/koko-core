@@ -328,6 +328,16 @@ pub const Writer = struct {
 
         try w.objectField("isScrollable");
         try w.write(false);
+
+        // A frame owner names the frame it hosts; clients follow it to reach
+        // the child document.
+        if (dom_node.is(DOMNode.Element.Html.IFrame)) |iframe| {
+            if (iframe._window) |window| {
+                var frame_id: [14]u8 = undefined;
+                try w.objectField("frameId");
+                try w.write(std.fmt.bufPrint(&frame_id, "FID-{d:0>10}", .{window._frame._frame_id}) catch unreachable);
+            }
+        }
     }
 };
 

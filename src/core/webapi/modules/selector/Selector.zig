@@ -29,8 +29,13 @@ pub fn parseLeaky(arena: Allocator, input: []const u8) !Parsed {
     return .{ .selectors = try Parser.parseList(arena, input) };
 }
 
+/// Every way a selector can fail to parse is a SyntaxError to script.
+fn syntaxError(err: anyerror) error{ OutOfMemory, SyntaxError } {
+    return if (err == error.OutOfMemory) error.OutOfMemory else error.SyntaxError;
+}
+
 pub fn querySelector(root: *Node, input: []const u8, frame: *Frame) !?*Node.Element {
-    const selectors = try frame.parseSelectorCached(input);
+    const selectors = frame.parseSelectorCached(input) catch |err| return syntaxError(err);
     const parsed = Parsed{ .selectors = selectors };
     return parsed.query(root, frame);
 }
@@ -49,7 +54,7 @@ pub fn querySelectorAll(root: *Node, input: []const u8, frame: *Frame) !*List {
 
     var nodes: std.AutoArrayHashMapUnmanaged(*Node, void) = .empty;
 
-    const selectors = try Parser.parseList(frame.call_arena, input);
+    const selectors = Parser.parseList(frame.call_arena, input) catch |err| return syntaxError(err);
     for (selectors) |selector| {
         try List.collect(result_arena, root, selector, &nodes, frame);
     }
@@ -68,7 +73,7 @@ pub fn matches(el: *Node.Element, input: []const u8, frame: *Frame) !bool {
         return error.SyntaxError;
     }
 
-    const selectors = try frame.parseSelectorCached(input);
+    const selectors = frame.parseSelectorCached(input) catch |err| return syntaxError(err);
 
     for (selectors) |selector| {
         if (List.matches(el.asNode(), selector, el.asNode(), frame)) {
@@ -85,7 +90,7 @@ pub fn matchesWithScope(el: *Node.Element, input: []const u8, scope: *Node.Eleme
         return error.SyntaxError;
     }
 
-    const selectors = try frame.parseSelectorCached(input);
+    const selectors = frame.parseSelectorCached(input) catch |err| return syntaxError(err);
 
     for (selectors) |selector| {
         if (List.matches(el.asNode(), selector, scope.asNode(), frame)) {

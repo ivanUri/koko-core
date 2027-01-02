@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body>
+<iframe id="markup" src="data:text/html,<p>hello</p>"></iframe>
+<iframe id="text" src="data:text/plain,a%20b"></iframe>
+<iframe id="encoded" src="data:text/html;base64,PHA+YmFzZTY0PC9wPg=="></iframe>
+<script>
+  // A data: document has an opaque origin, so the embedder sees each frame
+  // finish loading and stay inaccessible.
+  let pageLoaded = false;
+  window.addEventListener('load', () => { pageLoaded = true; });
+  window.testing = {
+    assertOk: () => pageLoaded && [...document.querySelectorAll('iframe')].every(frame => {
+      try {
+        return frame.contentDocument === null;
+      } catch (e) {
+        return true;
+      }
+    }),
+  };
+</script>
+</body>

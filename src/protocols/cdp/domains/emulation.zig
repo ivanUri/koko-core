@@ -80,6 +80,7 @@ fn invalidateViewportLayout(bc: *CDP.BrowserContext) void {
 fn setEmulatedMedia(cmd: *CDP.Command) !void {
     const params = (try cmd.params(struct {
         media: ?[]const u8 = null,
+        features: ?[]const struct { name: []const u8, value: []const u8 } = null,
     })) orelse return error.InvalidParams;
 
     const bc = try browserContext(cmd);
@@ -87,6 +88,18 @@ fn setEmulatedMedia(cmd: *CDP.Command) !void {
         bc.emulation.emulated_media = try bc.emulation.dupString(bc.arena, media);
     } else {
         bc.emulation.emulated_media = null;
+    }
+
+    // Each call replaces the feature overrides; an empty value clears one.
+    var prefers_dark: ?bool = null;
+    for (params.features orelse &.{}) |feature| {
+        if (!std.mem.eql(u8, feature.name, "prefers-color-scheme")) continue;
+        if (std.mem.eql(u8, feature.value, "dark")) prefers_dark = true;
+        if (std.mem.eql(u8, feature.value, "light")) prefers_dark = false;
+    }
+    if (bc.emulation.prefers_dark != prefers_dark) {
+        bc.emulation.prefers_dark = prefers_dark;
+        invalidateViewportLayout(bc);
     }
     return cmd.sendResult(null, .{});
 }
@@ -544,4 +557,42 @@ test "cdp.Emulation: setUserAgentOverride can be called multiple times" {
     });
 
     try ctx.expectSentResult(null, .{ .id = 7 });
+}
+
+test "cdp.Emulation: prefers-color-scheme and offline reach the page" {
+    var ctx = try @import("../testing.zig").context();
+    defer ctx.deinit();
+    _ = try ctx.loadBrowserContext(.{ .id = "BID-A", .session_id = "SID-X", .url = "mcp_actions.html" });
+
+    const probe = "fetch(location.href).then(() => 'loaded', () => 'failed')" ++
+        ".then(r => [r, navigator.onLine, matchMedia('(prefers-color-scheme: dark)').matches].join())";
+    const evaluate = .{
+        .expression = probe,
+        .awaitPromise = true,
+        .returnByValue = true,
+    };
+
+    try ctx.processMessage(.{ .id = 1, .method = "Emulation.setEmulatedMedia", .sessionId = "SID-X", .params = .{
+        .features = .{.{ .name = "prefers-color-scheme", .value = "dark" }},
+    } });
+    try ctx.processMessage(.{ .id = 2, .method = "Network.emulateNetworkConditions", .sessionId = "SID-X", .params = .{
+        .offline = true,
+        .latency = 0,
+        .downloadThroughput = -1,
+        .uploadThroughput = -1,
+    } });
+    try ctx.processMessage(.{ .id = 3, .method = "Runtime.evaluate", .sessionId = "SID-X", .params = evaluate });
+    try ctx.expectSentResult(.{ .result = .{ .type = "string", .value = "failed,false,true" } }, .{ .id = 3, .session_id = "SID-X" });
+
+    try ctx.processMessage(.{ .id = 4, .method = "Network.emulateNetworkConditions", .sessionId = "SID-X", .params = .{
+        .offline = false,
+        .latency = 0,
+        .downloadThroughput = -1,
+        .uploadThroughput = -1,
+    } });
+    try ctx.processMessage(.{ .id = 5, .method = "Emulation.setEmulatedMedia", .sessionId = "SID-X", .params = .{
+        .features = .{.{ .name = "prefers-color-scheme", .value = "" }},
+    } });
+    try ctx.processMessage(.{ .id = 6, .method = "Runtime.evaluate", .sessionId = "SID-X", .params = evaluate });
+    try ctx.expectSentResult(.{ .result = .{ .type = "string", .value = "loaded,true,false" } }, .{ .id = 6, .session_id = "SID-X" });
 }

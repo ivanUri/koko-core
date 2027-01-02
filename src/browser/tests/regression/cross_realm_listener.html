@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><body><button id="b">b</button><iframe id="f"></iframe><script>
+// A listener created by another realm must be callable from this realm's
+// dispatch, for tree dispatch and for single-target dispatch.
+const failures = [];
+window.testing = { assertOk: () => document.body.dataset.done === '1' && failures.length === 0 };
+const check = (want, got) => { if (want !== got) { failures.push(got); console.warn('want', want, 'got', got); } };
+
+const f = document.getElementById('f');
+const b = document.getElementById('b');
+window.__seen = [];
+f.contentWindow.eval(`
+  const b = parent.document.getElementById('b');
+  b.addEventListener('click', e => parent.__seen.push('function:' + (e instanceof parent.Event)));
+  b.addEventListener('click', { handleEvent(e) { parent.__seen.push('object:' + (e instanceof parent.Event)) } });
+  parent.document.addEventListener('ping', () => parent.__seen.push('document'), true);
+  parent.addEventListener('pong', () => parent.__seen.push('window'));
+`);
+
+b.click();
+b.dispatchEvent(new Event('ping'));
+window.dispatchEvent(new Event('pong'));
+check('function:true,object:true,document,window', window.__seen.join());
+
+document.body.dataset.done = '1';
+</script></body>

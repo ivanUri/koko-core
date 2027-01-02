@@ -13,6 +13,7 @@ const crypto = @import("../../../../support/sys/libcrypto.zig");
 const Blob = @import("../fileapi/Blob.zig");
 const File = @import("../fileapi/File.zig");
 const CryptoKey = @import("../webcrypto/CryptoKey.zig");
+const EC = @import("../crypto/EC.zig");
 
 const v8 = js.v8;
 const Allocator = std.mem.Allocator;
@@ -55,7 +56,11 @@ const Writer = struct {
             const digest: u32 = switch (key._type) {
                 .aes, .pbkdf2, .hkdf => 0,
                 .hmac => digestCode(key._vary.digest) orelse return false,
-                .rsa, .x25519 => return false,
+                // For EC keys this field carries the curve and the key's role.
+                .ec => @as(u32, @backingInt(key._vary.ec.curve)) |
+                    @as(u32, @intFromBool(key._vary.ec.ecdh)) << 8 |
+                    @as(u32, @intFromBool(key._vary.ec.private)) << 9,
+                .rsa, .x25519, .ml_kem_768, .ml_kem_1024 => return false,
             };
             v8.v8__ValueSerializer__WriteUint32(self.serializer, @backingInt(Tag.crypto_key));
             v8.v8__ValueSerializer__WriteUint32(self.serializer, @backingInt(key._type));
@@ -208,6 +213,7 @@ const Reader = struct {
                     @backingInt(CryptoKey.Type.aes) => .aes,
                     @backingInt(CryptoKey.Type.pbkdf2) => .pbkdf2,
                     @backingInt(CryptoKey.Type.hkdf) => .hkdf,
+                    @backingInt(CryptoKey.Type.ec) => .ec,
                     else => return error.DataClone,
                 };
                 const key = try exec._factory.create(CryptoKey{
@@ -218,6 +224,11 @@ const Reader = struct {
                     ._vary = switch (typ) {
                         .hmac => .{ .digest = digestFromCode(digest) orelse return error.DataClone },
                         .aes => .{ .aes = {} },
+                        .ec => .{ .ec = .{
+                            .curve = std.enums.fromInt(EC.Curve, digest & 0xff) orelse return error.DataClone,
+                            .ecdh = digest & 0x100 != 0,
+                            .private = digest & 0x200 != 0,
+                        } },
                         else => .{ .kdf = {} },
                     },
                 });

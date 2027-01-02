@@ -40,17 +40,35 @@ pub const Entry = struct {
     value: Value,
 
     const Value = union(enum) {
-        file: *File,
-        blob: *Blob,
+        file: FileValue,
         string: String,
 
+        /// The string form used by URL encoding: a file is sent as its name.
         fn asString(self: *const Value) []const u8 {
             return switch (self.*) {
                 .string => |*s| s.str(),
-                .file, .blob => unreachable,
+                .file => |f| f.file.getName(),
+            };
+        }
+
+        fn toJs(self: *const Value, local: *const js.Local) !js.Value {
+            return switch (self.*) {
+                .string => |*s| local.zigValueToJs(s.str(), .{}),
+                .file => |f| f.handle.local(local),
             };
         }
     };
+};
+
+/// The persisted wrapper keeps the File alive for as long as the entry exists.
+const FileValue = struct {
+    file: *File,
+    handle: js.Value.Global,
+
+    fn init(file: *File, exec: *const Execution) !FileValue {
+        const value = try exec.context.local.?.zigValueToJs(file, .{});
+        return .{ .file = file, .handle = try value.persist() };
+    }
 };
 
 pub fn fromUrlEncodedBody(body: []const u8, exec: *const Execution) !*FormData {
@@ -66,9 +84,145 @@ pub fn fromUrlEncodedBody(body: []const u8, exec: *const Execution) !*FormData {
     return form_data;
 }
 
-pub fn isUrlEncodedContentType(content_type: []const u8) bool {
+fn isUrlEncodedContentType(content_type: []const u8) bool {
     const mime = Mime.parse(content_type) catch return false;
     return mime.isApplicationXWwwFormUrlencoded();
+}
+
+const multipart_type = "multipart/form-data";
+
+/// Whether `Body.formData()` can parse a body of this type.
+pub fn isFormContentType(content_type: []const u8) bool {
+    if (isUrlEncodedContentType(content_type)) return true;
+    return multipartBoundary(content_type) != null;
+}
+
+pub fn fromBody(body: []const u8, content_type: []const u8, exec: *const Execution) !*FormData {
+    if (multipartBoundary(content_type)) |boundary| return fromMultipartBody(body, boundary, exec);
+    return fromUrlEncodedBody(body, exec);
+}
+
+fn multipartBoundary(content_type: []const u8) ?[]const u8 {
+    const trimmed = std.mem.trim(u8, content_type, " \t");
+    if (!std.ascii.startsWithIgnoreCase(trimmed, multipart_type)) return null;
+    var params = std.mem.splitScalar(u8, trimmed[multipart_type.len..], ';');
+    while (params.next()) |raw| {
+        const param = std.mem.trim(u8, raw, " \t");
+        if (!std.ascii.startsWithIgnoreCase(param, "boundary=")) continue;
+        const value = std.mem.trim(u8, param["boundary=".len..], "\"");
+        return if (value.len == 0 or value.len > 200) null else value;
+    }
+    return null;
+}
+
+const Part = struct {
+    name: []const u8,
+    filename: ?[]const u8,
+    content_type: []const u8,
+    data: []const u8,
+};
+
+const MultipartReader = struct {
+    body: []const u8,
+    /// "\r\n--boundary"
+    delimiter: []const u8,
+    pos: usize,
+
+    fn init(body: []const u8, delimiter: []const u8) error{TypeError}!MultipartReader {
+        const first = std.mem.indexOf(u8, body, delimiter[2..]) orelse return error.TypeError;
+        return .{ .body = body, .delimiter = delimiter, .pos = first + delimiter.len - 2 };
+    }
+
+    fn next(self: *MultipartReader) error{TypeError}!?Part {
+        const rest = self.body[self.pos..];
+        if (std.mem.startsWith(u8, rest, "--")) return null;
+        if (!std.mem.startsWith(u8, rest, "\r\n")) return error.TypeError;
+        const headers_end = std.mem.indexOf(u8, rest, "\r\n\r\n") orelse return error.TypeError;
+        const data_start = headers_end + 4;
+        const data_len = std.mem.indexOf(u8, rest[data_start..], self.delimiter) orelse return error.TypeError;
+
+        var name: ?[]const u8 = null;
+        var filename: ?[]const u8 = null;
+        var content_type: []const u8 = "text/plain";
+        var lines = std.mem.splitSequence(u8, rest[2..@max(headers_end, 2)], "\r\n");
+        while (lines.next()) |line| {
+            const colon = std.mem.indexOfScalar(u8, line, ':') orelse continue;
+            const value = std.mem.trim(u8, line[colon + 1 ..], " \t");
+            if (std.ascii.eqlIgnoreCase(line[0..colon], "content-type")) {
+                content_type = value;
+            } else if (std.ascii.eqlIgnoreCase(line[0..colon], "content-disposition")) {
+                name = dispositionParam(value, "; name=\"");
+                filename = dispositionParam(value, "; filename=\"");
+            }
+        }
+        self.pos += data_start + data_len + self.delimiter.len;
+        return .{
+            .name = name orelse return error.TypeError,
+            .filename = filename,
+            .content_type = content_type,
+            .data = rest[data_start..][0..data_len],
+        };
+    }
+
+    fn dispositionParam(value: []const u8, key: []const u8) ?[]const u8 {
+        const at = std.ascii.findIgnoreCase(value, key) orelse return null;
+        const start = at + key.len;
+        const end = std.mem.indexOfScalarPos(u8, value, start, '"') orelse return null;
+        return value[start..end];
+    }
+};
+
+/// Reverses writeMultipartName's escaping of quotes and line breaks.
+fn unescapeName(arena: Allocator, name: []const u8) ![]const u8 {
+    var out = try std.ArrayList(u8).initCapacity(arena, name.len);
+    var i: usize = 0;
+    while (i < name.len) {
+        const escaped: ?u8 = if (i + 3 > name.len) null else if (std.mem.eql(u8, name[i..][0..3], "%22")) '"' else if (std.mem.eql(u8, name[i..][0..3], "%0D")) '\r' else if (std.mem.eql(u8, name[i..][0..3], "%0A")) '\n' else null;
+        out.appendAssumeCapacity(escaped orelse name[i]);
+        i += if (escaped == null) 1 else 3;
+    }
+    return out.items;
+}
+
+fn fromMultipartBody(body: []const u8, boundary: []const u8, exec: *const Execution) !*FormData {
+    const delimiter = try std.fmt.allocPrint(exec.call_arena, "\r\n--{s}", .{boundary});
+    var reader = try MultipartReader.init(body, delimiter);
+    const self = try exec._factory.create(FormData{
+        ._arena = exec.arena,
+        ._entries = .empty,
+    });
+    while (try reader.next()) |part| {
+        const name = try unescapeName(exec.call_arena, part.name);
+        const filename = part.filename orelse {
+            try self.appendText(name, part.data);
+            continue;
+        };
+        const file = try File.initFromBytes(part.data, try unescapeName(exec.call_arena, filename), part.content_type, null, exec.context.page);
+        try self.appendFile(name, file, exec);
+    }
+    return self;
+}
+
+fn appendFile(self: *FormData, name: []const u8, file: *File, exec: *const Execution) !void {
+    try self._entries.append(self._arena, .{
+        .name = try String.init(self._arena, name, .{}),
+        .value = .{ .file = try FileValue.init(file, exec) },
+    });
+}
+
+/// A Blob or renamed File becomes a new File, as the entry-creation steps say.
+fn fileFromJs(value: js.Value, filename: ?[]const u8, exec: *const Execution) !?*File {
+    if (!value.isObject()) return null;
+    const handle: *const js.v8.Object = @ptrCast(value.toObject().handle);
+    const page = exec.context.page;
+    if (TaggedOpaque.fromJS(*File, handle) catch null) |file| {
+        const name = filename orelse return file;
+        return try File.initFromBytes(file.getDataSlice(), name, file.getDataType(), file._last_modified, page);
+    }
+    if (TaggedOpaque.fromJS(*Blob, handle) catch null) |blob| {
+        return try File.initFromBytes(blob.getSlice(), filename orelse "blob", blob.getType(), null, page);
+    }
+    return null;
 }
 
 pub fn init(form_: ?*Form, submitter: ?*Element, exec: *const Execution) !*FormData {
@@ -102,20 +256,20 @@ pub fn init(form_: ?*Form, submitter: ?*Element, exec: *const Execution) !*FormD
     return form_data;
 }
 
-pub fn get(self: *const FormData, name: String) ?[]const u8 {
+pub fn get(self: *const FormData, name: String, exec: *const Execution) !?js.Value {
     for (self._entries.items) |*entry| {
         if (entry.name.eql(name)) {
-            return entry.value.asString();
+            return try entry.value.toJs(exec.context.local.?);
         }
     }
     return null;
 }
 
-pub fn getAll(self: *const FormData, name: String, exec: *const Execution) ![]const []const u8 {
-    var arr: std.ArrayList([]const u8) = .empty;
+pub fn getAll(self: *const FormData, name: String, exec: *const Execution) ![]const js.Value {
+    var arr: std.ArrayList(js.Value) = .empty;
     for (self._entries.items) |*entry| {
         if (entry.name.eql(name)) {
-            try arr.append(exec.call_arena, entry.value.asString());
+            try arr.append(exec.call_arena, try entry.value.toJs(exec.context.local.?));
         }
     }
     return arr.items;
@@ -130,36 +284,30 @@ pub fn has(self: *const FormData, name: String) bool {
     return false;
 }
 
-pub fn set(self: *FormData, name: String, value: []const u8) !void {
-    self.deleteByName(name);
-    return self.appendText(name.str(), value);
+/// Replaces the first entry of `name` in place and removes the others.
+pub fn set(self: *FormData, name: String, value: js.Value, filename: ?[]const u8, exec: *const Execution) !void {
+    const index = for (self._entries.items, 0..) |*entry, i| {
+        if (entry.name.eql(name)) break i;
+    } else self._entries.items.len;
+
+    try self.append(name.str(), value, filename, exec);
+    if (index == self._entries.items.len - 1) return;
+
+    const replacement = self._entries.pop().?;
+    self._entries.items[index] = replacement;
+    var i = index + 1;
+    while (i < self._entries.items.len) {
+        if (self._entries.items[i].name.eql(name)) {
+            _ = self._entries.orderedRemove(i);
+        } else i += 1;
+    }
 }
 
 pub fn append(self: *FormData, name: []const u8, value: js.Value, filename: ?[]const u8, exec: *const Execution) !void {
-    _ = exec;
-    _ = filename;
-    if (value.isString()) |_| {
-        const s = try value.toStringSmart();
-        return self.appendText(name, s);
+    if (try fileFromJs(value, filename, exec)) |file| {
+        return self.appendFile(name, file, exec);
     }
-    if (value.isObject()) {
-        const obj = value.toObject();
-        if (TaggedOpaque.fromJS(*File, @ptrCast(obj.handle)) catch null) |file| {
-            try self._entries.append(self._arena, .{
-                .name = try String.init(self._arena, name, .{}),
-                .value = .{ .file = file },
-            });
-            return;
-        }
-        if (TaggedOpaque.fromJS(*Blob, @ptrCast(obj.handle)) catch null) |blob| {
-            try self._entries.append(self._arena, .{
-                .name = try String.init(self._arena, name, .{}),
-                .value = .{ .blob = blob },
-            });
-            return;
-        }
-    }
-    return error.TypeError;
+    return self.appendText(name, try value.toStringSmart());
 }
 
 fn appendText(self: *FormData, name: []const u8, value: []const u8) !void {
@@ -177,7 +325,7 @@ fn deleteByName(self: *FormData, name: String) void {
     var i: usize = 0;
     while (i < self._entries.items.len) {
         if (self._entries.items[i].name.eql(name)) {
-            _ = self._entries.swapRemove(i);
+            _ = self._entries.orderedRemove(i);
             continue;
         }
         i += 1;
@@ -196,11 +344,11 @@ pub fn entries(self: *FormData, exec: *const js.Execution) !*EntryIterator {
     return EntryIterator.init(.{ .fd = self, .list = self }, exec);
 }
 
-pub fn forEach(self: *FormData, cb_: js.Function, js_this_: ?js.Object) !void {
+pub fn forEach(self: *FormData, cb_: js.Function, js_this_: ?js.Object, exec: *const Execution) !void {
     const cb = if (js_this_) |js_this| try cb_.withThis(js_this) else cb_;
 
     for (self._entries.items) |*entry| {
-        cb.call(void, .{ entry.value.asString(), entry.name.str(), self }) catch |err| {
+        cb.call(void, .{ try entry.value.toJs(exec.context.local.?), entry.name.str(), self }) catch |err| {
             // this is a non-JS error
             log.warn(.js, "FormData.forEach", .{ .err = err });
         };
@@ -261,19 +409,12 @@ fn multipartEncodeEntry(entry: *const Entry, boundary: []const u8, writer: *std.
             try writer.writeAll(s.str());
             try writer.writeAll("\r\n");
         },
-        .file => |file| try writeMultipartFilePart(
+        .file => |f| try writeMultipartFilePart(
             writer,
             entry.name.str(),
-            file.getName(),
-            file.getDataType(),
-            file.getDataSlice(),
-        ),
-        .blob => |blob| try writeMultipartFilePart(
-            writer,
-            entry.name.str(),
-            "blob",
-            blob.getType(),
-            blob.getSlice(),
+            f.file.getName(),
+            f.file.getDataType(),
+            f.file.getDataSlice(),
         ),
     }
 }
@@ -326,9 +467,9 @@ pub const Iterator = struct {
     // See KeyValueList.Iterator.list — required by the GenericIterator wrapper.
     list: *anyopaque,
 
-    pub const Entry = struct { []const u8, []const u8 };
+    pub const Entry = struct { []const u8, js.Value };
 
-    pub fn next(self: *Iterator, _: *const Execution) ?Iterator.Entry {
+    pub fn next(self: *Iterator, exec: *const Execution) !?Iterator.Entry {
         const index = self.index;
         const items = self.fd._entries.items;
         if (index >= items.len) {
@@ -337,7 +478,7 @@ pub const Iterator = struct {
         self.index = index + 1;
 
         const e = &items[index];
-        return .{ e.name.str(), e.value.asString() };
+        return .{ e.name.str(), try e.value.toJs(exec.context.local.?) };
     }
 };
 

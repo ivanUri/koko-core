@@ -77,6 +77,16 @@ fn expectedJwkAlgorithm(params: algorithm.Init.HmacImport) ?[]const u8 {
     return null;
 }
 
+/// The JWK "alg" of an HMAC key.
+pub fn jwkAlgorithm(key: *const CryptoKey) ?[]const u8 {
+    const digest = key.getDigest();
+    if (digest == crypto.EVP_sha1()) return "HS1";
+    if (digest == crypto.EVP_sha256()) return "HS256";
+    if (digest == crypto.EVP_sha384()) return "HS384";
+    if (digest == crypto.EVP_sha512()) return "HS512";
+    return null;
+}
+
 pub fn init(
     params: algorithm.Init.HmacKeyGen,
     extractable: bool,
@@ -151,17 +161,28 @@ pub fn importKey(
     exec: *const Execution,
 ) !js.Promise {
     const local = exec.context.local orelse return error.JsEntryIllegal;
+    const crypto_key = createKey(params, key_data, extractable, key_usages, exec) catch |err| switch (err) {
+        error.OutOfMemory => return error.OutOfMemory,
+        else => return local.rejectPromise(.{ .dom_exception = .{ .err = err } }),
+    };
+    return local.resolvePromise(crypto_key);
+}
 
+pub fn createKey(
+    params: algorithm.Init.HmacKeyGen,
+    key_data: []const u8,
+    extractable: bool,
+    key_usages: []const []const u8,
+    exec: *const Execution,
+) !*CryptoKey {
     if (!std.ascii.eqlIgnoreCase(params.name, "HMAC")) {
-        return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+        return error.NotSupported;
     }
 
     const digest = crypto.findDigest(switch (params.hash) {
         .string => |str| str,
         .object => |obj| obj.name,
-    }) catch return local.rejectPromise(.{
-        .dom_exception = .{ .err = error.NotSupported },
-    });
+    }) catch return error.NotSupported;
 
     var mask: u8 = 0;
     for (key_usages) |usage| {
@@ -170,39 +191,33 @@ pub fn importKey(
         } else if (std.mem.eql(u8, usage, "verify")) {
             mask |= CryptoKey.Usages.verify;
         } else {
-            return local.rejectPromise(.{
-                .dom_exception = .{ .err = error.SyntaxError },
-            });
+            return error.SyntaxError;
         }
     }
     if (key_usages.len == 0) {
-        return local.rejectPromise(.{
-            .dom_exception = .{ .err = error.SyntaxError },
-        });
+        return error.SyntaxError;
     }
 
     if (key_data.len == 0) {
-        return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
+        return error.OperationError;
     }
 
     // Optional length (bits) must match raw key material size when provided.
     if (params.length) |length_bits| {
         if (length_bits == 0 or length_bits % 8 != 0 or length_bits / 8 != key_data.len) {
-            return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
+            return error.OperationError;
         }
     }
 
     const key = try exec.arena.dupe(u8, key_data);
 
-    const crypto_key = try exec._factory.create(CryptoKey{
+    return exec._factory.create(CryptoKey{
         ._type = .hmac,
         ._extractable = extractable,
         ._usages = mask,
         ._key = key,
         ._vary = .{ .digest = digest },
     });
-
-    return local.resolvePromise(crypto_key);
 }
 
 pub fn sign(

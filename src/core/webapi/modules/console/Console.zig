@@ -27,25 +27,29 @@ _counts: std.StringHashMapUnmanaged(u64) = .{},
 pub const init: Console = .{};
 
 pub fn trace(_: *const Console, values: []js.Value, exec: *js.Execution) !void {
+    report("trace", values, exec);
     logger.debug(.js, "console.trace", .{
         .stack = exec.context.local.?.stackTrace() catch "???",
         .args = ValueWriter{ .values = values },
     });
 }
 
-pub fn debug(_: *const Console, values: []js.Value) void {
+pub fn debug(_: *const Console, values: []js.Value, exec: *js.Execution) void {
+    report("debug", values, exec);
     logger.debug(.js, "console.debug", .{ValueWriter{ .values = values }});
 }
 
-pub fn info(_: *const Console, values: []js.Value) void {
+pub fn info(_: *const Console, values: []js.Value, exec: *js.Execution) void {
+    report("info", values, exec);
     logger.info(.js, "console.info", .{ValueWriter{ .values = values }});
 }
 
-pub fn log(_: *const Console, values: []js.Value) void {
+pub fn log(_: *const Console, values: []js.Value, exec: *js.Execution) void {
     if (isKokoJsCall(values)) {
         logger.info(.js, "koko-js-call", .{ValueWriter{ .values = values }});
         return;
     }
+    report("log", values, exec);
     logger.info(.js, "console.log", .{ValueWriter{ .values = values }});
 }
 
@@ -55,20 +59,37 @@ fn isKokoJsCall(values: []js.Value) bool {
     return std.mem.startsWith(u8, text, "[koko-js-call]");
 }
 
-pub fn warn(_: *const Console, values: []js.Value) void {
+pub fn warn(_: *const Console, values: []js.Value, exec: *js.Execution) void {
+    report("warning", values, exec);
     logger.warn(.js, "console.warn", .{ValueWriter{ .values = values }});
+}
+
+/// Hand a call to whoever drives the browser (CDP `Runtime.consoleAPICalled`).
+fn report(kind: []const u8, values: []const js.Value, exec: *js.Execution) void {
+    const page = switch (exec.context.global) {
+        .frame => |frame| frame._page,
+        .worker => return,
+    };
+    const local = exec.context.local orelse return;
+    page.session.notification.dispatch(.console_message, &.{
+        .kind = kind,
+        .local = local,
+        .values = values,
+    });
 }
 
 pub fn clear(_: *const Console) void {}
 
-pub fn assert(_: *const Console, assertion: js.Value, values: []js.Value) void {
+pub fn assert(_: *const Console, assertion: js.Value, values: []js.Value, exec: *js.Execution) void {
     if (assertion.toBool()) {
         return;
     }
+    report("assert", values, exec);
     logger.warn(.js, "console.assert", .{ValueWriter{ .values = values }});
 }
 
 pub fn @"error"(_: *const Console, values: []js.Value, exec: *js.Execution) void {
+    report("error", values, exec);
     logger.warn(.js, "console.error", .{ValueWriter{ .values = values, .stack = exec.context.local.?.stackTrace() catch |err| @errorName(err) orelse "???" }});
     if (is_debug and values.len >= 1) {
         const diagnostics = renderConsoleArgs(exec.arena, values) catch return;

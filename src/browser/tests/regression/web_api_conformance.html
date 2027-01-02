@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><html><body><details id="d" open></details><script>
+const failures=[];
+function R(n,v){failures.push(n+': '+v);console.warn(n,v)}
+window.testing={assertOk:()=>document.body.dataset.done==='1'&&failures.length===0};
+async function t(name,exp,f){try{let v=await f();const s=JSON.stringify(v),e=JSON.stringify(exp);if(s!==e)R(name,'got '+s+' want '+e)}catch(e){R(name,'THROW '+e.name+': '+e.message)}}
+const u=new Uint8Array([1,2,3]),S=crypto.subtle;
+const errName=async f=>{try{await f();return 'none'}catch(e){return e.name}};
+(async()=>{
+for(const curve of ['P-256','P-384','P-521']){
+ const al={name:'ECDSA',namedCurve:curve},sg={name:'ECDSA',hash:'SHA-256'};
+ const size={'P-256':32,'P-384':48,'P-521':66}[curve];
+ await t(curve+' sig',[2*size,true,false,false],async()=>{const k=await S.generateKey(al,true,['sign','verify']);const s=await S.sign(sg,k.privateKey,u);const bad=new Uint8Array(s.slice(0));bad[0]^=1;return [s.byteLength,await S.verify(sg,k.publicKey,s,u),await S.verify(sg,k.publicKey,bad,u),await S.verify(sg,k.publicKey,s,new Uint8Array([9]))]});
+ for(const [pf,qf] of [['pkcs8','spki'],['jwk','jwk'],['pkcs8','raw']]){
+  await t(curve+' roundtrip '+pf+'/'+qf,true,async()=>{const k=await S.generateKey(al,true,['sign','verify']);const a=await S.importKey(pf,await S.exportKey(pf,k.privateKey),al,true,['sign']);const b=await S.importKey(qf,await S.exportKey(qf,k.publicKey),al,true,['verify']);return S.verify(sg,b,await S.sign(sg,a,u),u)});
+ }
+ const dh={name:'ECDH',namedCurve:curve};
+ await t(curve+' ecdh',[true,size,16,32],async()=>{const a=await S.generateKey(dh,false,['deriveBits','deriveKey']),b=await S.generateKey(dh,false,['deriveBits','deriveKey']);const x=new Uint8Array(await S.deriveBits({name:'ECDH',public:b.publicKey},a.privateKey,null)),y=new Uint8Array(await S.deriveBits({name:'ECDH',public:a.publicKey},b.privateKey,null));const z=await S.deriveBits({name:'ECDH',public:b.publicKey},a.privateKey,128);const k=await S.deriveKey({name:'ECDH',public:b.publicKey},a.privateKey,{name:'AES-GCM',length:256},true,['encrypt']);return [x.join()===y.join(),x.length,z.byteLength,(await S.exportKey('raw',k)).byteLength]});
+}
+const al={name:'ECDSA',namedCurve:'P-256'};
+await t('keyProps',['private',false,['sign'],'ECDSA','P-256','public',true,['verify']],async()=>{const k=await S.generateKey(al,false,['sign','verify']);const a=k.privateKey,b=k.publicKey;return [a.type,a.extractable,a.usages,a.algorithm.name,a.algorithm.namedCurve,b.type,b.extractable,b.usages]});
+await t('aesProps',['secret','AES-GCM',128,'HMAC','SHA-256'],async()=>{const a=await S.generateKey({name:'AES-GCM',length:128},true,['encrypt']),h=await S.generateKey({name:'HMAC',hash:'SHA-256'},true,['sign']);return [a.type,a.algorithm.name,a.algorithm.length,h.algorithm.name,h.algorithm.hash.name]});
+await t('errors',['InvalidAccessError','DataError','SyntaxError','NotSupportedError','InvalidAccessError','DataError'],async()=>{const k=await S.generateKey(al,false,['sign','verify']);return [await errName(()=>S.exportKey('pkcs8',k.privateKey)),await errName(()=>S.importKey('raw',new Uint8Array(65),al,true,['verify'])),await errName(()=>S.generateKey(al,true,['verify'])),await errName(()=>S.generateKey({name:'ECDSA',namedCurve:'P-1'},true,['sign'])),await errName(()=>S.sign({name:'ECDSA',hash:'SHA-256'},k.publicKey,u)),await errName(()=>S.importKey('spki',u,al,true,['verify']))]});
+await t('aesJwk',['oct','A256GCM',true],async()=>{const a=await S.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);const j=await S.exportKey('jwk',a);const b=await S.importKey('jwk',j,'AES-GCM',true,['encrypt','decrypt']);const iv=new Uint8Array(12);const c=await S.encrypt({name:'AES-GCM',iv},a,u);return [j.kty,j.alg,new Uint8Array(await S.decrypt({name:'AES-GCM',iv},b,c)).join()===u.join()]});
+await t('hmacJwk','HS256',async()=>{const h=await S.generateKey({name:'HMAC',hash:'SHA-256'},true,['sign']);const j=await S.exportKey('jwk',h);await S.importKey('jwk',j,{name:'HMAC',hash:'SHA-256'},true,['sign']);return j.alg});
+await t('idbKey',true,async()=>{const k=await S.generateKey(al,false,['sign','verify']);const db=await new Promise(r=>{const q=indexedDB.open('k',1);q.onupgradeneeded=()=>q.result.createObjectStore('o');q.onsuccess=()=>r(q.result)});const st=()=>db.transaction('o','readwrite').objectStore('o');await new Promise(r=>st().put(k.privateKey,'k').onsuccess=r);const back=await new Promise(r=>{const g=st().get('k');g.onsuccess=()=>r(g.result)});const sg={name:'ECDSA',hash:'SHA-256'};return S.verify(sg,k.publicKey,await S.sign(sg,back,u),u)});
+await t('fdFile',[true,'a.txt','abc',true],async()=>{const d=new FormData(),f=new File(['abc'],'a.txt');d.append('f',f);return [d.get('f')===f,d.get('f').name,await d.get('f').text(),d.getAll('f')[0]===f]});
+await t('fdBlob',['blob','x.bin',3,'blob'],()=>{const d=new FormData();d.append('a',new Blob(['abc']));d.append('b',new Blob(['abc']),'x.bin');return [d.get('a').name,d.get('b').name,d.get('b').size,[...d][0][1].name]});
+await t('fdIter',['a.txt','f=%5Bobject+File%5D'],()=>{const d=new FormData();d.set('f',new File(['x'],'a.txt'));let n;d.forEach(v=>n=v.name);return [n,new URLSearchParams(d).toString()]});
+await t('fdSet',[['a','3'],['b','2']],()=>{const d=new FormData();d.append('a','1');d.append('b','2');d.append('a','x');d.set('a','3');return [...d]});
+await t('fdDelete',[['a','1'],['c','3']],()=>{const d=new FormData();d.append('a','1');d.append('b','2');d.append('c','3');d.delete('b');return [...d]});
+await t('multipartFile',['q"n','a.txt','text/plain','abc','v'],async()=>{const d=new FormData();d.append('q"n',new File(['abc'],'a.txt',{type:'text/plain'}));d.append('s','v');const r=await new Request('/x',{method:'POST',body:d}).formData();const [k,f]=[...r][0];return [k,f.name,f.type,await f.text(),r.get('s')]});
+await t('badMultipart','TypeError',()=>errName(()=>new Response('zz',{headers:{'content-type':'multipart/form-data; boundary=b'}}).formData()));
+const ctx=(tag,html,sel)=>{const e=document.createElement(tag);e.innerHTML=html;return e.querySelectorAll(sel).length};
+await t('ctx',[1,1,1,1,1,1,1],()=>[ctx('tr','<td></td>','td'),ctx('tbody','<tr></tr>','tr'),ctx('table','<tr></tr>','tbody tr'),ctx('select','<option></option>','option'),ctx('div','<b></b>','b'),ctx('ul','<li></li>','li'),ctx('colgroup','<col>','col')]);
+await t('rawCtx',['<b>','<b></b>'],()=>{const a=document.createElement('textarea'),s=document.createElement('style');a.innerHTML='<b>';s.innerHTML='<b></b>';return [a.textContent,s.textContent]});
+await t('svgCtx','http://www.w3.org/2000/svg',()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.innerHTML='<circle/>';return s.firstChild.namespaceURI});
+await t('adjacent',['A','B'],()=>{const tb=document.createElement('tbody');tb.innerHTML='<tr></tr>';tb.firstChild.insertAdjacentHTML('beforeend','<td>A</td>');tb.firstChild.insertAdjacentHTML('afterend','<tr><td>B</td></tr>');return [...tb.querySelectorAll('td')].map(x=>x.textContent)});
+await t('outer',1,()=>{const tb=document.createElement('tbody');tb.innerHTML='<tr></tr>';tb.firstChild.outerHTML='<tr><td></td></tr>';return tb.querySelectorAll('tr > td').length});
+await t('customCtx',1,()=>{let n=0;customElements.define('c-x',class extends HTMLElement{constructor(){super();n++}});const e=document.createElement('c-x');e.innerHTML='<b></b>';return n});
+await t('xml','<r><a b="&lt;&quot;"/><!--c--></r>',()=>{const src='<r><a b="&lt;&quot;"/><!--c--></r>';return new XMLSerializer().serializeToString(new DOMParser().parseFromString(src,'application/xml'))});
+await t('xmlHtml','<div xmlns="http://www.w3.org/1999/xhtml"><br /><p></p><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>&amp;</div>',()=>{const d=document.createElement('div');d.innerHTML='<br><p></p><svg><g></g></svg>&amp;';return new XMLSerializer().serializeToString(d)});
+await t('toggle',['closed>open','open>closed','1'],async()=>{const log=[];const e=document.createElement('details');document.body.append(e);e.addEventListener('toggle',x=>log.push(x.oldState+'>'+x.newState));const tick=()=>new Promise(r=>setTimeout(r,20));e.setAttribute('open','');e.setAttribute('open','1');await tick();e.open=false;await tick();let n=0;d.addEventListener('toggle',()=>n++);d.open=false;await tick();return [...log,String(n)]});
+await t('reqHeaders',['multipart/form-data','text/x',null,'application/x-www-form-urlencoded;charset=UTF-8'],async()=>{const fd=new FormData();fd.append('a','1');const h=new Headers();const a=new Request('/x',{method:'POST',body:fd,headers:h});const b=new Request('/x',{method:'POST',body:'q',headers:{'content-type':'text/x'}});const c=new Request(a,{headers:h});const d=new Request('/x',{method:'POST',body:new URLSearchParams('a=1')});return [a.headers.get('content-type').split(';')[0],b.headers.get('content-type'),h.get('content-type'),d.headers.get('content-type')]});
+await t('requestFormData','1',async()=>(await new Response(new URLSearchParams('a=1')).formData()).get('a'));
+await t('responseMultipart','1',async()=>{const d=new FormData();d.set('a','1');return (await new Response(d).formData()).get('a')});
+await t('template',1,()=>{const x=document.createElement('template');x.innerHTML='<tr><td></td></tr>';return x.content.querySelectorAll('td').length});
+await t('dataScript',7,()=>new Promise((r,j)=>{const s=document.createElement('script');s.src='data:text/javascript,window.__z=7';s.onload=()=>r(window.__z);s.onerror=()=>j(new Error('err'));document.head.append(s)}));
+await t('xmlNamespace',null,()=>new DOMParser().parseFromString('<r/>','application/xml').documentElement.namespaceURI);
+document.body.dataset.done='1';
+})();
+</script></body></html>

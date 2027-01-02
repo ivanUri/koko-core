@@ -112,7 +112,7 @@ const ToggleTask = struct {
     }
 };
 
-fn queueToggle(element: *Element, states: ToggleStates, frame: *Frame) !void {
+pub fn queueToggle(element: *Element, states: ToggleStates, frame: *Frame) !void {
     if (frame._popover_toggles.get(element)) |pending| {
         const task: *ToggleTask = @ptrCast(@alignCast(pending));
         task.states.new = states.new;

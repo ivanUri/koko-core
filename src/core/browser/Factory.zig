@@ -315,12 +315,13 @@ fn abstractRangeInner(arena: Allocator, child: anytype, frame: *Frame, track_liv
         ._start_offset = 0,
         ._end_container = doc,
         ._start_container = doc,
-        ._frame_loader_id = frame._loader_id,
         ._type = unionInit(AbstractRange.Type, chain.get(1)),
-        ._tracks_live = track_live,
     };
     chain.setLeaf(1, child);
-    if (track_live) frame._live_ranges.append(&abstract_range._range_link);
+    if (track_live) {
+        frame._live_ranges.append(&abstract_range._range_link);
+        abstract_range._live_list = &frame._live_ranges;
+    }
     return chain.get(1);
 }
 

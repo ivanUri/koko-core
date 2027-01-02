@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const TextDecoder = @import("../encoding/TextDecoder.zig");
 const runtime_io = @import("../../../../support/io.zig");
 const RC = @import("../../../../support/rc.zig").RC;
 const js = @import("../../../js/js.zig");
@@ -35,6 +36,9 @@ const Execution = js.Execution;
 const RealmLifecycleKernel = @import("../../../../runtime/RealmLifecycleKernel.zig");
 const Allocator = std.mem.Allocator;
 const IS_DEBUG = @import("builtin").optimize == .debug;
+
+const Blob = @import("../fileapi/Blob.zig");
+const DataUrl = @import("../../../browser/DataUrl.zig");
 
 const XMLHttpRequest = @This();
 _rc: RC(u8) = .{},
@@ -64,7 +68,8 @@ _response_len: ?usize = 0,
 _response_url: [:0]const u8 = "",
 _response_mime: ?Mime = null,
 _response_headers: std.ArrayList([]const u8) = .empty,
-_response_type: ResponseType = .text,
+_response_type: ResponseType = .default,
+_async: bool = true,
 
 _ready_state: ReadyState = .unsent,
 _on_ready_state_change: ?js.Function.Temp = null,
@@ -80,18 +85,26 @@ const ReadyState = enum(u8) {
 };
 
 const Response = union(ResponseType) {
+    /// The initial "" type, which behaves as text.
+    default: []const u8,
     text: []const u8,
     json: js.Value.Global,
     document: *Node.Document,
     arraybuffer: js.ArrayBuffer,
+    blob: *Blob,
 };
 
 const ResponseType = enum {
+    default,
     text,
     json,
     document,
     arraybuffer,
-    // TODO: other types to support
+    blob,
+
+    fn isText(self: ResponseType) bool {
+        return self == .default or self == .text;
+    }
 };
 
 pub fn init(exec: *const Execution) !*XMLHttpRequest {
@@ -132,6 +145,7 @@ pub fn deinit(self: *XMLHttpRequest, page: *Page) void {
     if (self._on_ready_state_change) |func| {
         func.release();
     }
+    self.releaseResponseValue(page);
 
     {
         const proto = self._proto;
@@ -219,7 +233,7 @@ pub fn setTimeout(self: *XMLHttpRequest, value: u32) void {
 
 // TODO: this takes an optional 3 more parameters
 // TODO: url should be a union, as it can be multiple things
-pub fn open(self: *XMLHttpRequest, method_: []const u8, url: [:0]const u8) !void {
+pub fn open(self: *XMLHttpRequest, method_: []const u8, url: [:0]const u8, async_: ?bool) !void {
     // Abort any in-progress request
     if (self._http_response) |transfer| {
         transfer.abort(error.Abort);
@@ -227,7 +241,8 @@ pub fn open(self: *XMLHttpRequest, method_: []const u8, url: [:0]const u8) !void
     }
 
     // Reset internal state
-    self._response = null;
+    self._async = async_ orelse true;
+    self.releaseResponseValue(self._exec.context.page);
     self._response_data.clearRetainingCapacity();
     self._response_status = 0;
     self._response_len = 0;
@@ -270,8 +285,9 @@ pub fn send(self: *XMLHttpRequest, body_: ?[]const u8) !void {
 
     const exec = self._exec;
 
-    if (std.mem.startsWith(u8, self._url, "blob:")) {
-        return self.handleBlobUrl(exec);
+    const is_blob = std.mem.startsWith(u8, self._url, "blob:");
+    if (is_blob or std.mem.startsWith(u8, self._url, "data:")) {
+        return self.sendLocal(is_blob, exec);
     }
 
     const session = exec.context.page.session;
@@ -313,11 +329,9 @@ pub fn send(self: *XMLHttpRequest, body_: ?[]const u8) !void {
         .include_origin_header = xhr_cross_origin or xhr_unsafe_method,
     });
 
-    self.acquireRef();
-    self._active_request = true;
-    self._active_request_generation = self._request_generation;
-    self._task_owner = exec.captureTaskOwner();
-    self._send_flag = true;
+    if (!self._async) return self.sendSync(headers, cookie_support, exec);
+
+    self.startSend(exec);
 
     http_client.request(.{
         .ctx = self,
@@ -351,54 +365,139 @@ pub fn send(self: *XMLHttpRequest, body_: ?[]const u8) !void {
     };
 }
 
-fn handleBlobUrl(self: *XMLHttpRequest, exec: *const Execution) !void {
-    const blob = exec.lookupBlobUrl(self._url) orelse {
-        self.handleError(error.BlobNotFound);
-        return;
+fn startSend(self: *XMLHttpRequest, exec: *const Execution) void {
+    self.acquireRef();
+    self._active_request = true;
+    self._active_request_generation = self._request_generation;
+    self._task_owner = exec.captureTaskOwner();
+    self._send_flag = true;
+}
+
+/// blob: and data: URLs need no transport, but still complete as a task.
+fn sendLocal(self: *XMLHttpRequest, is_blob: bool, exec: *const Execution) !void {
+    const loaded = self.loadLocal(is_blob, exec) catch |err| switch (err) {
+        error.OutOfMemory => return error.OutOfMemory,
+        else => false,
+    };
+    if (!self._async) {
+        if (!loaded) return error.NetworkError;
+        return self.completeSync(exec);
+    }
+    self.startSend(exec);
+    if (!loaded) {
+        self._response_status = 0;
+    }
+    try self.queueSuccessfulCompletion();
+}
+
+fn loadLocal(self: *XMLHttpRequest, is_blob: bool, exec: *const Execution) !bool {
+    var content_type: []const u8 = "";
+    const body = if (is_blob) blk: {
+        const blob = exec.lookupBlobUrl(self._url) orelse return false;
+        content_type = blob._mime;
+        break :blk blob._slice;
+    } else blk: {
+        const url = self._url[0 .. std.mem.findScalar(u8, self._url, '#') orelse self._url.len];
+        const comma = std.mem.findScalarPos(u8, url, 5, ',') orelse return false;
+        content_type = std.mem.trim(u8, url[5..comma], " \t");
+        if (std.ascii.endsWithIgnoreCase(content_type, ";base64")) content_type = content_type[0 .. content_type.len - 7];
+        if (content_type.len == 0) content_type = "text/plain;charset=US-ASCII";
+        break :blk try DataUrl.decodeBody(self._arena, url);
     };
 
     self._response_status = 200;
     self._response_url = self._url;
+    self._response_mime = Mime.parse(content_type) catch null;
+    try self._response_headers.append(self._arena, try std.fmt.allocPrint(self._arena, "content-type: {s}", .{content_type}));
+    try self._response_data.appendSlice(self._arena, body);
+    self._response_len = body.len;
+    return true;
+}
 
-    try self._response_data.appendSlice(self._arena, blob._slice);
-    self._response_len = blob._slice.len;
+fn sendSync(self: *XMLHttpRequest, headers: http.Headers, cookie_support: bool, exec: *const Execution) !void {
+    const session = exec.context.page.session;
+    const http_client = &session.browser.http_client;
+    // libcurl cannot drive a nested transfer from inside a transport callback,
+    // where promise reactions may run; waiting there would never return.
+    if (http_client.mutationsBlocked()) return error.NetworkError;
 
-    try self.stateChanged(.headers_received, exec);
-    try self._proto.dispatch(.load_start, .{ .loaded = 0, .total = self._response_len orelse 0 }, exec);
-    try self.stateChanged(.loading, exec);
-    try self._proto.dispatch(.progress, .{
-        .total = self._response_len orelse 0,
-        .loaded = self._response_data.items.len,
-    }, exec);
-    try self.stateChanged(.done, exec);
+    // No task may run while a synchronous request blocks its caller.
+    const env = http_client.env;
+    http_client.env = null;
+    defer http_client.env = env;
 
+    const response = http_client.syncRequest(self._arena, .{
+        .url = self._url,
+        .method = self._method,
+        .headers = headers,
+        .frame_id = exec.frameId(),
+        .loader_id = exec.loaderId(),
+        .body = self._request_body,
+        .cookie_jar = if (cookie_support) &session.cookie_jar else null,
+        .cookie_origin = exec.url.*,
+        .top_level_cookie_url = exec.topLevelCookieUrl(),
+        .resource_type = .xhr,
+        .timeout_ms = self._timeout,
+        .notification = session.notification,
+        .attribution_frame = exec.attributionFrame(),
+        .realm = exec,
+        .browser_session = session,
+    }) catch return error.NetworkError;
+    if (response.status == 0) return error.NetworkError;
+
+    self._response_status = response.status;
+    self._response_url = response.final_url orelse self._url;
+    if (response.content_type) |content_type| self._response_mime = Mime.parse(content_type) catch null;
+    self._response_headers = response.headers;
+    self._response_data = response.body;
+    self._response_len = response.body.items.len;
+    return self.completeSync(exec);
+}
+
+/// The events of a synchronous request are dispatched inside send().
+fn completeSync(self: *XMLHttpRequest, exec: *const Execution) !void {
+    self._ready_state = .done;
+    try self.fireReadyStateChange(exec);
     const loaded = self._response_data.items.len;
-    try self._proto.dispatch(.load, .{
-        .total = loaded,
-        .loaded = loaded,
-    }, exec);
-    try self._proto.dispatch(.load_end, .{
-        .total = loaded,
-        .loaded = loaded,
-    }, exec);
+    try self._proto.dispatch(.load, .{ .total = loaded, .loaded = loaded }, exec);
+    try self._proto.dispatch(.load_end, .{ .total = loaded, .loaded = loaded }, exec);
 }
 
 pub fn getReadyState(self: *const XMLHttpRequest) u32 {
     return @backingInt(self._ready_state);
 }
 
-pub fn getResponseHeader(self: *const XMLHttpRequest, name: []const u8) ?[]const u8 {
-    for (self._response_headers.items) |entry| {
-        if (entry.len <= name.len) {
-            continue;
+const ResponseHeader = struct {
+    name: []const u8,
+    value: []const u8,
+
+    fn lessThan(_: void, a: ResponseHeader, b: ResponseHeader) bool {
+        return std.mem.lessThan(u8, a.name, b.name);
+    }
+};
+
+/// Lower-cased, combined and sorted; cookies are never exposed to script.
+fn exposedHeaders(self: *const XMLHttpRequest, arena: Allocator) ![]const ResponseHeader {
+    var list: std.ArrayList(ResponseHeader) = .empty;
+    next: for (self._response_headers.items) |line| {
+        const colon = std.mem.findScalar(u8, line, ':') orelse continue;
+        const name = try std.ascii.allocLowerString(arena, line[0..colon]);
+        if (std.mem.eql(u8, name, "set-cookie") or std.mem.eql(u8, name, "set-cookie2")) continue;
+        const value = std.mem.trim(u8, line[colon + 1 ..], " \t\r\n");
+        for (list.items) |*existing| {
+            if (!std.mem.eql(u8, existing.name, name)) continue;
+            existing.value = try std.mem.concat(arena, u8, &.{ existing.value, ", ", value });
+            continue :next;
         }
-        if (std.ascii.eqlIgnoreCase(name, entry[0..name.len]) == false) {
-            continue;
-        }
-        if (entry[name.len] != ':') {
-            continue;
-        }
-        return std.mem.trimStart(u8, entry[name.len + 1 ..], " ");
+        try list.append(arena, .{ .name = name, .value = value });
+    }
+    std.mem.sort(ResponseHeader, list.items, {}, ResponseHeader.lessThan);
+    return list.items;
+}
+
+pub fn getResponseHeader(self: *const XMLHttpRequest, name: []const u8, exec: *const Execution) !?[]const u8 {
+    for (try self.exposedHeaders(exec.call_arena)) |header| {
+        if (std.ascii.eqlIgnoreCase(header.name, name)) return header.value;
     }
     return null;
 }
@@ -410,28 +509,30 @@ pub fn getAllResponseHeaders(self: *const XMLHttpRequest, exec: *const Execution
     }
 
     var buf = std.Io.Writer.Allocating.init(exec.call_arena);
-    for (self._response_headers.items) |entry| {
-        try buf.writer.writeAll(entry);
-        try buf.writer.writeAll("\r\n");
+    for (try self.exposedHeaders(exec.call_arena)) |header| {
+        try buf.writer.print("{s}: {s}\r\n", .{ header.name, header.value });
     }
     return buf.written();
 }
 
 pub fn getResponseType(self: *const XMLHttpRequest) []const u8 {
-    if (self._ready_state != .done) {
-        return "";
-    }
-    return @tagName(self._response_type);
+    return if (self._response_type == .default) "" else @tagName(self._response_type);
 }
 
-pub fn setResponseType(self: *XMLHttpRequest, value: []const u8) void {
-    if (std.meta.stringToEnum(ResponseType, value)) |rt| {
-        self._response_type = rt;
-    }
+pub fn setResponseType(self: *XMLHttpRequest, value: []const u8) !void {
+    const next: ResponseType = if (value.len == 0)
+        .default
+    else if (std.mem.eql(u8, value, "default"))
+        return
+    else
+        std.meta.stringToEnum(ResponseType, value) orelse return;
+    if (self._ready_state == .loading or self._ready_state == .done) return error.InvalidStateError;
+    self._response_type = next;
 }
 
-pub fn getResponseText(self: *const XMLHttpRequest) []const u8 {
-    return self._response_data.items;
+pub fn getResponseText(self: *const XMLHttpRequest) ![]const u8 {
+    if (!self._response_type.isText()) return error.InvalidStateError;
+    return TextDecoder.stripUtf8Bom(self._response_data.items);
 }
 
 pub fn getStatus(self: *const XMLHttpRequest) u16 {
@@ -447,7 +548,10 @@ pub fn getResponseURL(self: *XMLHttpRequest) []const u8 {
 }
 
 pub fn getResponse(self: *XMLHttpRequest, exec: *const Execution) !?Response {
-    if (self._ready_state != .done) {
+    const data = self._response_data.items;
+    // Text is readable while loading; other types only once done.
+    if (self._response_type.isText()) return .{ .default = TextDecoder.stripUtf8Bom(data) };
+    if (self._ready_state != .done or self._response_status == 0) {
         return null;
     }
 
@@ -456,12 +560,21 @@ pub fn getResponse(self: *XMLHttpRequest, exec: *const Execution) !?Response {
         return res;
     }
 
-    const data = self._response_data.items;
     const res: Response = switch (self._response_type) {
-        .text => .{ .text = data },
+        .default, .text => unreachable,
         .json => blk: {
-            const value = try exec.context.local.?.parseJSON(data);
+            // A body that is not JSON reads as null.
+            var try_catch: js.TryCatch = undefined;
+            try_catch.init(exec.context.local.?);
+            defer try_catch.deinit();
+            const value = exec.context.local.?.parseJSON(TextDecoder.stripUtf8Bom(data)) catch return null;
             break :blk .{ .json = try value.persist() };
+        },
+        .blob => blk: {
+            const content_type = if (self._response_mime) |*mime| mime.contentTypeString() else "";
+            const blob = try Blob.initFromBytes(data, content_type, true, exec.context.page);
+            blob.acquireRef();
+            break :blk .{ .blob = blob };
         },
         .document => blk: {
             // responseType=document is only meaningful in a Frame; workers
@@ -480,6 +593,14 @@ pub fn getResponse(self: *XMLHttpRequest, exec: *const Execution) !?Response {
 
     self._response = res;
     return res;
+}
+
+fn releaseResponseValue(self: *XMLHttpRequest, page: *Page) void {
+    if (self._response) |response| switch (response) {
+        .blob => |blob| blob.releaseRef(page),
+        else => {},
+    };
+    self._response = null;
 }
 
 pub fn getResponseXML(self: *XMLHttpRequest, exec: *const Execution) !?*Node.Document {
@@ -698,6 +819,25 @@ fn traceErrorExchange(self: *const XMLHttpRequest) !void {
 
 fn dispatchSuccessfulCompletion(self: *XMLHttpRequest) !void {
     const exec = self._exec;
+    // A local URL has no transport callbacks to report the earlier states,
+    // or its failure.
+    if (self._ready_state == .opened) {
+        if (self._response_status == 0) {
+            self._send_flag = false;
+            try self.stateChanged(.done, exec);
+            try self._proto.dispatch(.err, null, exec);
+            try self._proto.dispatch(.load_end, null, exec);
+            return;
+        }
+        try self.stateChanged(.headers_received, exec);
+        try self._proto.dispatch(.load_start, .{ .loaded = 0, .total = self._response_len orelse 0 }, exec);
+        try self.stateChanged(.loading, exec);
+        try self._proto.dispatch(.progress, .{
+            .total = self._response_len orelse 0,
+            .loaded = self._response_data.items.len,
+        }, exec);
+    }
+    self._send_flag = false;
     try self.stateChanged(.done, exec);
 
     const loaded = self._response_data.items.len;
@@ -819,13 +959,45 @@ fn httpShutdownCallback(ctx: *anyopaque) void {
     self.releaseSelfRef();
 }
 
-pub fn abort(self: *XMLHttpRequest) void {
-    self.handleError(error.Abort);
+/// abort() is called by script, so its events are dispatched synchronously.
+pub fn abort(self: *XMLHttpRequest) !void {
+    const pending = (self._ready_state == .opened and self._send_flag) or
+        self._ready_state == .headers_received or self._ready_state == .loading;
+
+    // A queued completion owns the send's reference and releases it itself.
+    const queued = self._queued_completion_generation == self._request_generation;
+    self._request_generation +%= 1;
+    const generation = self._request_generation;
+    self._send_flag = false;
+    self._ready_state = .unsent;
+    self._response_status = 0;
+    self._response_headers.clearRetainingCapacity();
+    self.releaseResponseValue(self._exec.context.page);
+    // Keeps this object alive across the transfer's terminal callback and the
+    // author's handlers.
+    self.acquireRef();
+    defer self.releaseRef(self._exec.context.page);
     if (self._http_response) |resp| {
         self._http_response = null;
         resp.abort(error.Abort);
     }
-    self.releaseSelfRef();
+    if (queued) {
+        self._active_request = false;
+        self._task_owner = null;
+    } else {
+        self.releaseSelfRef();
+    }
+    self._response_data.clearRetainingCapacity();
+
+    if (!pending) return;
+    const exec = self._exec;
+    self._ready_state = .done;
+    try self.fireReadyStateChange(exec);
+    if (generation != self._request_generation) return;
+    try self._proto.dispatch(.abort, null, exec);
+    try self._proto.dispatch(.load_end, null, exec);
+    // A handler may have reopened the request.
+    if (generation == self._request_generation) self._ready_state = .unsent;
 }
 
 fn handleError(self: *XMLHttpRequest, err: anyerror) void {
@@ -879,7 +1051,10 @@ fn canDispatchXhrEvents(self: *const XMLHttpRequest, exec: *const Execution) boo
 
 fn dispatchReadyStateChange(self: *XMLHttpRequest, exec: *const Execution) !void {
     if (!canDispatchXhrEvents(self, exec)) return;
+    return self.fireReadyStateChange(exec);
+}
 
+fn fireReadyStateChange(self: *XMLHttpRequest, exec: *const Execution) !void {
     const target = self.asEventTarget();
     if (exec.hasDirectListeners(target, "readystatechange", self._on_ready_state_change)) {
         const event = try Event.initTrusted(.wrap("readystatechange"), .{}, exec.context.page);
@@ -935,14 +1110,14 @@ pub const JsApi = struct {
     pub const onreadystatechange = bridge.accessor(XMLHttpRequest.getOnReadyStateChange, XMLHttpRequest.setOnReadyStateChange, .{});
     pub const timeout = bridge.accessor(XMLHttpRequest.getTimeout, XMLHttpRequest.setTimeout, .{});
     pub const withCredentials = bridge.accessor(XMLHttpRequest.getWithCredentials, XMLHttpRequest.setWithCredentials, .{ .dom_exception = true });
-    pub const open = bridge.function(XMLHttpRequest.open, .{});
+    pub const open = bridge.function(XMLHttpRequest.open, .{ .dom_exception = true });
     pub const send = bridge.function(XMLHttpRequest.send, .{ .dom_exception = true });
-    pub const responseType = bridge.accessor(XMLHttpRequest.getResponseType, XMLHttpRequest.setResponseType, .{});
+    pub const responseType = bridge.accessor(XMLHttpRequest.getResponseType, XMLHttpRequest.setResponseType, .{ .dom_exception = true });
     pub const status = bridge.accessor(XMLHttpRequest.getStatus, null, .{});
     pub const statusText = bridge.accessor(XMLHttpRequest.getStatusText, null, .{});
     pub const readyState = bridge.accessor(XMLHttpRequest.getReadyState, null, .{});
     pub const response = bridge.accessor(XMLHttpRequest.getResponse, null, .{});
-    pub const responseText = bridge.accessor(XMLHttpRequest.getResponseText, null, .{});
+    pub const responseText = bridge.accessor(XMLHttpRequest.getResponseText, null, .{ .dom_exception = true });
     pub const responseXML = bridge.accessor(XMLHttpRequest.getResponseXML, null, .{});
     pub const responseURL = bridge.accessor(XMLHttpRequest.getResponseURL, null, .{});
     pub const setRequestHeader = bridge.function(XMLHttpRequest.setRequestHeader, .{ .dom_exception = true });
@@ -964,4 +1139,8 @@ test "XHR string BodyInit supplies text content type only when required" {
 
 test "WebApi: XHR" {
     try testing.htmlRunner("net/xhr.html", .{});
+}
+
+test "DOM, Fetch and XHR conformance" {
+    try testing.htmlRunner("regression/dom_fetch_net.html", .{});
 }

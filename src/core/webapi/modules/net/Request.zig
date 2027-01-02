@@ -69,14 +69,15 @@ pub const InitOpts = struct {
     method: ?[]const u8 = null,
     headers: ?Headers.InitOpts = null,
     body: ?js.Value = null,
-    cache: Cache = .default,
-    credentials: Credentials = .@"same-origin",
+    // Null members are inherited from an input Request.
+    cache: ?Cache = null,
+    credentials: ?Credentials = null,
     signal: ?*AbortSignal = null,
     priority: Priority = .auto,
     referrer: ?[]const u8 = null,
     referrerPolicy: ?[]const u8 = null,
-    mode: Mode = .cors,
-    redirect: Redirect = .follow,
+    mode: ?Mode = null,
+    redirect: ?Redirect = null,
     integrity: ?[]const u8 = null,
     keepalive: bool = false,
     duplex: ?Duplex = null,
@@ -126,7 +127,15 @@ pub fn init(input: Input, opts_: ?InitOpts, exec: *const Execution) !*Request {
         .request => |r| try std.fmt.allocPrintSentinel(arena, "{s}", .{r._url}, 0),
     };
 
+    if (hasUrlCredentials(url)) return error.TypeError;
+
     const opts = opts_ orelse InitOpts{};
+    // The input's body moves to the new request unless a new one replaces it.
+    const takes_input_body = opts.body == null and switch (input) {
+        .url => false,
+        .request => |r| r._body != null or r._body_stream != null,
+    };
+    if (takes_input_body and input.request._body_used) return error.TypeError;
     const method = if (opts.method) |m|
         try parseMethod(m, exec)
     else switch (input) {
@@ -134,12 +143,12 @@ pub fn init(input: Input, opts_: ?InitOpts, exec: *const Execution) !*Request {
         .request => |r| r._method,
     };
 
-    const headers = if (opts.headers) |headers_init| switch (headers_init) {
-        .obj => |h| h,
-        else => try Headers.init(headers_init, exec),
-    } else switch (input) {
+    // A request owns its header list, even when built from another one's.
+    var headers: ?*Headers = if (opts.headers) |headers_init|
+        try Headers.init(headers_init, exec)
+    else switch (input) {
         .url => null,
-        .request => |r| r._headers,
+        .request => |r| if (r._headers) |h| try Headers.init(.{ .obj = h }, exec) else null,
     };
 
     const materialized: RequestBody.Materialized = if (opts.body) |body_val|
@@ -155,6 +164,13 @@ pub fn init(input: Input, opts_: ?InitOpts, exec: *const Execution) !*Request {
     const body = materialized.bytes;
     const body_stream = materialized.stream;
     const body_content_type = materialized.content_type;
+    // The body's type is part of the request's headers unless the caller set one.
+    if (opts.body != null) if (body_content_type) |content_type| {
+        if (headers == null) headers = try Headers.init(null, exec);
+        if (try headers.?.get("content-type", exec) == null) {
+            try headers.?.set("content-type", content_type, exec);
+        }
+    };
 
     const body_from_init = opts.body != null;
     const duplex_explicit = opts.duplex != null;
@@ -197,26 +213,38 @@ pub fn init(input: Input, opts_: ?InitOpts, exec: *const Execution) !*Request {
         .request => |r| r._integrity,
     };
 
-    const mode = switch (input) {
-        .url => opts.mode,
-        .request => |r| if (opts_ != null) opts.mode else r._mode,
+    const mode = opts.mode orelse switch (input) {
+        .url => .cors,
+        .request => |r| r._mode,
     };
-    const redirect = switch (input) {
-        .url => opts.redirect,
-        .request => |r| if (opts_ != null) opts.redirect else r._redirect,
+    const redirect = opts.redirect orelse switch (input) {
+        .url => .follow,
+        .request => |r| r._redirect,
     };
     const stored_duplex = switch (input) {
         .url => duplex,
         .request => |r| if (opts_ != null) duplex else r._duplex,
     };
 
-    return exec._factory.create(Request{
+    if ((body != null or body_stream != null) and
+        (std.mem.eql(u8, method, "GET") or std.mem.eql(u8, method, "HEAD")))
+    {
+        return error.TypeError;
+    }
+
+    const request = try exec._factory.create(Request{
         ._url = url,
         ._arena = arena,
         ._method = method,
         ._headers = headers,
-        ._cache = opts.cache,
-        ._credentials = opts.credentials,
+        ._cache = opts.cache orelse switch (input) {
+            .url => .default,
+            .request => |r| r._cache,
+        },
+        ._credentials = opts.credentials orelse switch (input) {
+            .url => .@"same-origin",
+            .request => |r| r._credentials,
+        },
         ._body = body,
         ._body_stream = body_stream,
         ._body_content_type = body_content_type,
@@ -245,18 +273,29 @@ pub fn init(input: Input, opts_: ?InitOpts, exec: *const Execution) !*Request {
             .request => |r| r._is_history_navigation,
         },
     });
+    if (takes_input_body) input.request._body_used = true;
+    return request;
+}
+
+fn hasUrlCredentials(url: []const u8) bool {
+    if (!std.ascii.startsWithIgnoreCase(url, "http:") and !std.ascii.startsWithIgnoreCase(url, "https:")) return false;
+    const start = (std.mem.find(u8, url, "//") orelse return false) + 2;
+    const end = std.mem.findAnyPos(u8, url, start, "/?#") orelse url.len;
+    return std.mem.findScalar(u8, url[start..end], '@') != null;
 }
 
 fn parseMethod(method: []const u8, exec: *const Execution) ![]const u8 {
-    if (method.len == 0) {
-        return error.InvalidMethod;
+    // A method is an HTTP token.
+    if (method.len == 0) return error.TypeError;
+    for (method) |c| {
+        if (!std.ascii.isAlphanumeric(c) and std.mem.findScalar(u8, "!#$%&'*+-.^_`|~", c) == null) return error.TypeError;
     }
 
     const lower = std.ascii.lowerString(exec.buf, method);
 
     inline for (.{ "connect", "trace", "track" }) |forbidden| {
         if (std.mem.eql(u8, lower, forbidden)) {
-            return error.InvalidMethod;
+            return error.TypeError;
         }
     }
 
@@ -265,10 +304,8 @@ fn parseMethod(method: []const u8, exec: *const Execution) ![]const u8 {
         .{ "post", "POST" },
         .{ "delete", "DELETE" },
         .{ "put", "PUT" },
-        .{ "patch", "PATCH" },
         .{ "head", "HEAD" },
         .{ "options", "OPTIONS" },
-        .{ "propfind", "PROPFIND" },
     });
     if (normalized.get(lower)) |known| {
         return known;
@@ -442,7 +479,7 @@ pub fn json(self: *Request, exec: *const Execution) !js.Promise {
     }
     const body = self._body orelse return local.rejectPromise(.{ .syntax_error = "failed to parse" });
     self._body_used = true;
-    const value = local.parseJSON(body) catch {
+    const value = local.parseJSON(TextDecoder.stripUtf8Bom(body)) catch {
         return local.rejectPromise(.{ .syntax_error = "failed to parse" });
     };
     return local.resolvePromise(try value.persist());
@@ -485,20 +522,23 @@ pub fn formData(self: *Request, exec: *const Execution) !js.Promise {
     }
     const headers = try self.getHeaders(exec);
     const content_type = try headers.get("content-type", exec) orelse "";
-    if (!FormData.isUrlEncodedContentType(content_type)) {
-        return local.rejectPromise(.{ .type_error = "body is not a URL-encoded form" });
+    if (!FormData.isFormContentType(content_type)) {
+        return local.rejectPromise(.{ .type_error = "body is not a form" });
     }
     if (self._body_stream) |stream| {
         if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
         self._body_used = true;
-        return Response.StreamConsumer.startWithMode(stream, exec, .form_data, "");
+        return Response.StreamConsumer.startWithMode(stream, exec, .form_data, content_type);
     }
     const body = self._body orelse {
         const fd = try FormData.fromUrlEncodedBody("", exec);
         return local.resolvePromise(fd);
     };
     self._body_used = true;
-    const fd = try FormData.fromUrlEncodedBody(body, exec);
+    const fd = FormData.fromBody(body, content_type, exec) catch |err| {
+        if (err != error.TypeError) return err;
+        return local.rejectPromise(.{ .type_error = "Failed to parse form data" });
+    };
     return local.resolvePromise(fd);
 }
 

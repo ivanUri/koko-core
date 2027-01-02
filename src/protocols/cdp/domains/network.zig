@@ -158,17 +158,31 @@ fn emulateNetworkConditions(cmd: *CDP.Command) !void {
         packetReordering: ?bool = null,
     })) orelse return error.InvalidParams;
 
+    // -1 is the protocol's "do not throttle" for either direction.
     if (!std.math.isFinite(params.latency) or params.latency < 0 or
-        !std.math.isFinite(params.downloadThroughput) or params.downloadThroughput < 0 or
-        !std.math.isFinite(params.uploadThroughput) or params.uploadThroughput < 0) return error.InvalidParams;
+        !std.math.isFinite(params.downloadThroughput) or params.downloadThroughput < -1 or
+        !std.math.isFinite(params.uploadThroughput) or params.uploadThroughput < -1) return error.InvalidParams;
     if (params.packetLoss) |loss| {
         if (!std.math.isFinite(loss) or loss < 0 or loss > 100) return error.InvalidParams;
     }
 
-    log.warn(.not_implemented, "Network.emulateNetworkConditions", .{
-        .info = "the transport scheduler has no latency, throughput, or offline producer",
-    });
-    return error.NotImplemented;
+    // Nothing reaches the network while offline, so throttling is moot.
+    const unthrottled = params.latency == 0 and
+        params.downloadThroughput <= 0 and params.uploadThroughput <= 0 and
+        (params.packetLoss orelse 0) == 0;
+    if (!params.offline and !unthrottled) {
+        log.warn(.not_implemented, "Network.emulateNetworkConditions", .{
+            .info = "the transport scheduler has no latency or throughput producer",
+        });
+        return error.NotImplemented;
+    }
+
+    const bc = cmd.browser_context orelse return error.BrowserContextNotLoaded;
+    if (bc.emulation.offline != params.offline) {
+        bc.emulation.offline = params.offline;
+        if (bc.session.currentFrame()) |frame| frame.dispatchConnectivityChange();
+    }
+    return cmd.sendResult(null, .{});
 }
 
 fn setBypassServiceWorker(cmd: *CDP.Command) !void {

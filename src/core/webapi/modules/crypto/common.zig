@@ -21,9 +21,9 @@ const Allocator = std.mem.Allocator;
 const CryptoKey = @import("../webcrypto/CryptoKey.zig");
 
 /// Maps a usage string to its `CryptoKey.Usages` bit, or null if unknown.
-pub fn usageBit(name: []const u8) ?u8 {
+pub fn usageBit(name: []const u8) ?u16 {
     const U = CryptoKey.Usages;
-    const map = std.StaticStringMap(u8).initComptime(.{
+    const map = std.StaticStringMap(u16).initComptime(.{
         .{ "encrypt", U.encrypt },
         .{ "decrypt", U.decrypt },
         .{ "sign", U.sign },
@@ -32,6 +32,10 @@ pub fn usageBit(name: []const u8) ?u8 {
         .{ "deriveBits", U.deriveBits },
         .{ "wrapKey", U.wrapKey },
         .{ "unwrapKey", U.unwrapKey },
+        .{ "encapsulateKey", U.encapsulateKey },
+        .{ "encapsulateBits", U.encapsulateBits },
+        .{ "decapsulateKey", U.decapsulateKey },
+        .{ "decapsulateBits", U.decapsulateBits },
     });
     return map.get(name);
 }
@@ -40,14 +44,14 @@ pub fn usageBit(name: []const u8) ?u8 {
 /// SyntaxError — matching the WebCrypto "Bad usages" failure path. An empty
 /// list is also a SyntaxError (the "Empty usages" path), which is correct for
 /// secret and private keys; public keys permit empty usages.
-pub fn usageMask(allowed: []const []const u8, usages: []const []const u8) error{SyntaxError}!u8 {
+pub fn usageMask(allowed: []const []const u8, usages: []const []const u8) error{SyntaxError}!u16 {
     return usageMaskInner(allowed, usages, true);
 }
 
 /// As `usageMask`, but `reject_empty` controls whether an empty usage list is a
 /// SyntaxError. Pass false for public keys.
-pub fn usageMaskInner(allowed: []const []const u8, usages: []const []const u8, reject_empty: bool) error{SyntaxError}!u8 {
-    var mask: u8 = 0;
+pub fn usageMaskInner(allowed: []const []const u8, usages: []const []const u8, reject_empty: bool) error{SyntaxError}!u16 {
+    var mask: u16 = 0;
     outer: for (usages) |usage| {
         for (allowed) |a| {
             if (std.mem.eql(u8, a, usage)) {
@@ -61,6 +65,17 @@ pub fn usageMaskInner(allowed: []const []const u8, usages: []const []const u8, r
         return error.SyntaxError;
     }
     return mask;
+}
+
+/// A JWK's "key_ops", when present, must permit every requested usage.
+pub fn checkKeyOps(key_ops: ?[]const []const u8, usages: []const []const u8) error{DataError}!void {
+    const permitted = key_ops orelse return;
+    outer: for (usages) |usage| {
+        for (permitted) |op| {
+            if (std.mem.eql(u8, op, usage)) continue :outer;
+        }
+        return error.DataError;
+    }
 }
 
 /// Decodes a base64url (or base64) string, tolerating either alphabet and

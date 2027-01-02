@@ -97,7 +97,7 @@ pub fn handleMessage(server: *Server, arena: std.mem.Allocator, msg: []const u8)
 fn handleInitialize(server: *Server, req: protocol.Request) !void {
     const id = req.id orelse return;
     const result: protocol.InitializeResult = .{
-        .protocolVersion = @tagName(protocol.Version.default),
+        .protocolVersion = @tagName(negotiateVersion(req.params)),
         .capabilities = .{
             .resources = .{},
             .tools = .{},
@@ -111,12 +111,36 @@ fn handleInitialize(server: *Server, req: protocol.Request) !void {
     try server.sendResult(id, result);
 }
 
+/// Agree to the requested revision when it is supported, and otherwise offer
+/// the newest one that is.
+fn negotiateVersion(params: ?std.json.Value) protocol.Version {
+    const value = params orelse return .default;
+    if (value != .object) return .default;
+    const requested = value.object.get("protocolVersion") orelse return .default;
+    if (requested != .string) return .default;
+    return std.meta.stringToEnum(protocol.Version, requested.string) orelse .latest;
+}
+
 fn handlePing(server: *Server, req: protocol.Request) !void {
     const id = req.id orelse return;
     try server.sendResult(id, .{});
 }
 
 const testing = @import("../../testing/testing.zig");
+
+test "MCP.router - initialize negotiates the protocol version" {
+    const cases = [_]struct { params: []const u8, version: protocol.Version }{
+        .{ .params = "{\"protocolVersion\":\"2025-06-18\"}", .version = .@"2025-06-18" },
+        .{ .params = "{\"protocolVersion\":\"2024-11-05\"}", .version = .@"2024-11-05" },
+        .{ .params = "{\"protocolVersion\":\"1999-01-01\"}", .version = .latest },
+        .{ .params = "{}", .version = .default },
+    };
+    for (cases) |case| {
+        const parsed = try std.json.parseFromSlice(std.json.Value, std.testing.allocator, case.params, .{});
+        defer parsed.deinit();
+        try std.testing.expectEqual(case.version, negotiateVersion(parsed.value));
+    }
+}
 
 test "MCP.router - handleMessage - synchronous unit tests" {
     defer testing.reset();

@@ -515,6 +515,7 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         installTrustedTypesEvalShim(context);
         installConstructThrowShim(context);
         installDomTokenListArrayPrototypeShim(context);
+        installInterfaceShapeShim(context);
         installUrlHistoricalShim(context);
         installUrlPattern(context);
         installBuiltinAdditions(context);
@@ -557,6 +558,8 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
 pub fn installDeferredShims(self: *Env, context: *Context) void {
     if (!context._deferred_shims or self.anyContextOnV8Stack()) return;
     context._deferred_shims = false;
+    installDomTokenListArrayPrototypeShim(context);
+    installInterfaceShapeShim(context);
     installUrlHistoricalShim(context);
     installUrlPattern(context);
     installBuiltinAdditions(context);
@@ -672,6 +675,30 @@ fn installUrlSearchParamsConstructorShim(context: *Context) void {
     const src = @embedFile("usp_constructor_shim.js");
     ls.local.eval(src, "usp-constructor-shim") catch |err| {
         log.warn(.js, "urlsearchparams constructor shim", .{ .err = err });
+    };
+}
+
+/// Shapes that depend on more than one interface template: Web IDL makes an
+/// interface with an indexed getter and `length` iterable, and a persona without
+/// UA-CH must not have the `userAgentData` attribute at all.
+fn installInterfaceShapeShim(context: *Context) void {
+    var ls: js.Local.Scope = undefined;
+    context.localScope(&ls);
+    defer ls.deinit();
+
+    const iterable =
+        \\(function(){var c=globalThis.CSSStyleDeclaration;if(c)Object.defineProperty(c.prototype,Symbol.iterator,{value:Array.prototype[Symbol.iterator],writable:true,enumerable:false,configurable:true})})();
+    ;
+    ls.local.eval(iterable, "style-iterable-shim") catch |err| {
+        log.warn(.js, "style iterable shim", .{ .err = err });
+    };
+
+    if (context.page.loadedProfile().persona.features.user_agent_data) return;
+    const without_ua_data =
+        \\(function(){["Navigator","WorkerNavigator"].forEach(function(n){var c=globalThis[n];if(c)delete c.prototype.userAgentData})})();
+    ;
+    ls.local.eval(without_ua_data, "ua-data-shim") catch |err| {
+        log.warn(.js, "user agent data shim", .{ .err = err });
     };
 }
 

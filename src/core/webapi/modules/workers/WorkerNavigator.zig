@@ -82,8 +82,8 @@ pub fn getUserAgentData(self: *WorkerNavigator, page: *Page) ?*NavigatorUAData {
     return &self._ua_data;
 }
 
-pub fn getOnLine(_: *const WorkerNavigator, _: *Page) bool {
-    return true;
+pub fn getOnLine(_: *const WorkerNavigator, page: *Page) bool {
+    return page.frame.isOnline();
 }
 
 pub fn getProduct(_: *const WorkerNavigator, _: *Page) []const u8 {
@@ -154,7 +154,7 @@ pub const JsApi = struct {
     pub const product = bridge.accessor(WorkerNavigator.getProduct, null, .{});
     pub const productSub = bridge.accessor(WorkerNavigator.getProductSub, null, .{});
     pub const doNotTrack = bridge.accessor(WorkerNavigator.getDoNotTrack, null, .{});
-    pub const userAgentData = bridge.accessor(WorkerNavigator.getUserAgentData, null, .{});
+    pub const userAgentData = bridge.accessor(WorkerNavigator.getUserAgentData, null, .{ .null_as_undefined = true });
     pub const gpu = bridge.accessor(WorkerNavigator.getGpu, null, .{});
     pub const cookieEnabled = bridge.attribute(true, .{});
     pub const pdfViewerEnabled = bridge.accessor(WorkerNavigator.getPdfViewerEnabled, null, .{});

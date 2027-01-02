@@ -13,7 +13,6 @@
 
 const std = @import("std");
 const RuntimeBudget = @import("../../runtime/RuntimeBudget.zig");
-const sync = @import("../../support/sync.zig");
 
 const Allocator = std.mem.Allocator;
 
@@ -62,10 +61,6 @@ battery_config: BatteryManager.Config,
 
 // used by sessions to allocate pages.
 page_pool: std.heap.MemoryPool(Page),
-
-// Serializes CDP-driven browser ticks. Multiple CDP WebSocket threads must not
-// run HttpClient.perform / V8 macrotasks concurrently on the same session.
-tick_mutex: sync.Mutex = .{},
 
 // Host-owned cancellation is durable across V8 execution scopes. V8's
 // TerminateExecution flag is intentionally transient: script watchdogs may

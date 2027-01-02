@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="box">abc</div>
+<script>
+const failures=[];
+const check=(name,ok)=>{if(!ok)failures.push(name)};
+(async()=>{
+const bytes=new Uint8Array([104,105]);
+check("decode view",new TextDecoder().decode(bytes)==="hi");
+check("decode ArrayBuffer",new TextDecoder().decode(bytes.buffer)==="hi");
+check("decode DataView",new TextDecoder().decode(new DataView(bytes.buffer,1))==="i");
+check("decode wide view",new TextDecoder().decode(new Uint16Array(bytes.buffer))==="hi");
+
+const style=getComputedStyle(document.getElementById("box"));
+check("computed style iterates",[...style].length===style.length);
+check("inline style iterates",[...document.getElementById("box").style].length===0);
+
+check("no internal globals",!("CrossOriginWindow" in window)&&!("ReadableStreamAsyncIterator" in window));
+check("userAgentData is never null",navigator.userAgentData!==null);
+
+const pdf=navigator.pdfViewerEnabled;
+check("plugin count matches the viewer flag",navigator.plugins.length===(pdf?5:0));
+check("mime count matches the viewer flag",navigator.mimeTypes.length===(pdf?2:0));
+if(pdf)check("plugin order",navigator.plugins[0].name==="PDF Viewer"&&navigator.mimeTypes["application/pdf"].enabledPlugin===navigator.plugins[0]);
+
+const iframe=document.createElement("iframe");
+const loaded=new Promise(resolve=>iframe.onload=resolve);
+document.body.appendChild(iframe);
+await loaded;
+const child=iframe.contentDocument;
+const range=child.createRange();
+check("range starts in its document",range.startContainer===child&&range.endContainer===child);
+const detached=document.implementation.createHTMLDocument("");
+check("range of a document without a frame",detached.createRange().startContainer===detached);
+iframe.remove();
+
+document.body.dataset.done="1";
+})();
+window.testing={assertOk:()=>document.body.dataset.done==="1"&&failures.length===0};
+</script>
+</body>

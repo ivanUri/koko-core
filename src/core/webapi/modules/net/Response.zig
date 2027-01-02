@@ -26,6 +26,7 @@ const TextDecoder = @import("../encoding/TextDecoder.zig");
 
 const Headers = @import("Headers.zig");
 const FormData = @import("FormData.zig");
+const RequestBody = @import("RequestBody.zig");
 
 const Execution = js.Execution;
 const Allocator = std.mem.Allocator;
@@ -69,17 +70,11 @@ const Body = union(enum) {
     stream: *ReadableStream,
 };
 
-fn blobBodyBytes(arena: Allocator, js_val: js.Value) !?[]const u8 {
-    const File = @import("../fileapi/File.zig");
-    const TaggedOpaque = @import("../../../js/TaggedOpaque.zig");
-    if (js_val.isBranded(File)) {
-        const file = try TaggedOpaque.fromJS(*File, @ptrCast(js_val.toObject().handle));
-        return try arena.dupe(u8, file.getDataSlice());
-    }
-    if (js_val.local.jsValueToZig(*Blob, js_val)) |blob_obj| {
-        return try arena.dupe(u8, blob_obj.getSlice());
-    } else |_| {}
-    return null;
+/// A clone keeps the guard of the original's headers.
+fn cloneHeaders(headers: *Headers, exec: *const Execution) !*Headers {
+    const copy = try Headers.init(.{ .obj = headers }, exec);
+    copy._immutable = headers._immutable;
+    return copy;
 }
 
 const InitOpts = struct {
@@ -88,20 +83,20 @@ const InitOpts = struct {
     statusText: ?[]const u8 = null,
 };
 
-/// Body discriminant: tracks whether body came from a string (has default Content-Type)
-/// or a buffer source (no default Content-Type per Fetch spec §2.2.1).
-pub const BodyInit = union(enum) {
-    stream: *ReadableStream,
-    /// Plain string — gets Content-Type: text/plain;charset=UTF-8
-    string: []const u8,
-    /// Raw bytes / TypedArray / ArrayBuffer — NO default Content-Type
-    buffer: []const u8,
-    /// Legacy alias kept for fetch() internal path (treated as string)
-    bytes: []const u8,
-    js_val: js.Value,
-};
+/// `new Response()`: the checks that apply to authors but not to the engine,
+/// which also builds network and error responses with status 0.
+pub fn construct(body_: ?js.Value, opts_: ?InitOpts, exec: *const Execution) !*Response {
+    const status = (opts_ orelse InitOpts{}).status;
+    if (status < 200 or status > 599) return error.RangeError;
+    const has_body = if (body_) |body| !body.isNullOrUndefined() else false;
+    if (has_body) switch (status) {
+        204, 205, 304 => return error.TypeError,
+        else => {},
+    };
+    return init(body_, opts_, exec);
+}
 
-pub fn init(body_: ?BodyInit, opts_: ?InitOpts, exec: *const Execution) !*Response {
+pub fn init(body_: ?js.Value, opts_: ?InitOpts, exec: *const Execution) !*Response {
     const session = exec.context.page.session;
     const arena = try session.getArena(.large, "Response");
     errdefer session.releaseArena(arena);
@@ -112,39 +107,19 @@ pub fn init(body_: ?BodyInit, opts_: ?InitOpts, exec: *const Execution) !*Respon
     // Build headers first so we can conditionally set Content-Type from body.
     const headers = try Headers.init(opts.headers, exec);
 
-    // Parse body from the union, tracking whether Content-Type must be inferred.
-    const body: Body = blk: {
-        const b = body_ orelse break :blk .empty;
-        switch (b) {
-            .string => |s| {
-                // String body → Content-Type: text/plain;charset=UTF-8 (if not already set).
-                if (try headers.get("content-type", exec) == null) {
-                    try headers.set("content-type", "text/plain;charset=UTF-8", exec);
-                }
-                break :blk .{ .bytes = try arena.dupe(u8, s) };
-            },
-            .buffer => |buf| {
-                // Buffer/TypedArray/ArrayBuffer → NO default Content-Type per spec.
-                break :blk .{ .bytes = try arena.dupe(u8, buf) };
-            },
-            .bytes => |body_bytes| break :blk .{ .bytes = try arena.dupe(u8, body_bytes) },
-            .stream => |stream| break :blk .{ .stream = stream },
-            .js_val => |js_val| {
-                if (js_val.isNullOrUndefined()) {
-                    break :blk .empty;
-                }
-                if (try blobBodyBytes(arena, js_val)) |body_bytes| {
-                    break :blk .{ .bytes = body_bytes };
-                }
-                // Treat js_val as string body for Content-Type purposes.
-                if (try headers.get("content-type", exec) == null) {
-                    try headers.set("content-type", "text/plain;charset=UTF-8", exec);
-                }
-                break :blk .{ .bytes = try arena.dupe(u8, try js_val.toStringSmart()) };
-            },
+    // Requests and responses extract a body the same way.
+    const extracted = try RequestBody.materialize(body_, exec);
+    if (extracted.content_type) |content_type| {
+        if (try headers.get("content-type", exec) == null) {
+            try headers.set("content-type", content_type, exec);
         }
-        break :blk .empty;
-    };
+    }
+    const body: Body = if (extracted.stream) |stream|
+        .{ .stream = stream }
+    else if (extracted.bytes) |payload|
+        .{ .bytes = try arena.dupe(u8, payload) }
+    else
+        .empty;
 
     const self = try arena.create(Response);
     // Programmatically constructed Response has type "default" per Fetch spec §2.2.
@@ -310,7 +285,7 @@ pub fn getJson(self: *Response, exec: *const Execution) !js.Promise {
     switch (self._body) {
         .bytes => |body| {
             self._body_used = true;
-            const value = local.parseJSON(body) catch {
+            const value = local.parseJSON(TextDecoder.stripUtf8Bom(body)) catch {
                 return local.rejectPromise(.{ .syntax_error = "failed to parse" });
             };
             return local.resolvePromise(try value.persist());
@@ -479,14 +454,14 @@ pub const StreamConsumer = struct {
                     local.toLocal(self.resolver).resolve("blob complete", value);
                 },
                 .form_data => {
-                    const value = FormData.fromUrlEncodedBody(result, exec) catch {
+                    const value = FormData.fromBody(result, self.content_type, exec) catch {
                         local.toLocal(self.resolver).rejectError("formData parse", .{ .type_error = "Failed to parse form data" });
                         return;
                     };
                     local.toLocal(self.resolver).resolve("formData complete", value);
                 },
                 .json => {
-                    const value = local.parseJSON(result) catch {
+                    const value = local.parseJSON(TextDecoder.stripUtf8Bom(result)) catch {
                         local.toLocal(self.resolver).rejectError("json parse", .{ .syntax_error = "failed to parse" });
                         return;
                     };
@@ -593,8 +568,8 @@ pub fn formData(self: *Response, exec: *const Execution) !js.Promise {
         return local.rejectPromise(.{ .type_error = "body has already been consumed" });
     }
     const content_type = try self._headers.get("content-type", exec) orelse "";
-    if (!FormData.isUrlEncodedContentType(content_type)) {
-        return local.rejectPromise(.{ .type_error = "body is not a URL-encoded form" });
+    if (!FormData.isFormContentType(content_type)) {
+        return local.rejectPromise(.{ .type_error = "body is not a form" });
     }
     const body = switch (self._body) {
         .bytes => |b| blk: {
@@ -608,10 +583,13 @@ pub fn formData(self: *Response, exec: *const Execution) !js.Promise {
         .stream => |stream| {
             if (stream.getLocked()) return local.rejectPromise(.{ .type_error = "ReadableStream is locked" });
             self._body_used = true;
-            return StreamConsumer.startWithMode(stream, exec, .form_data, "");
+            return StreamConsumer.startWithMode(stream, exec, .form_data, content_type);
         },
     };
-    const fd = try FormData.fromUrlEncodedBody(body, exec);
+    const fd = FormData.fromBody(body, content_type, exec) catch |err| {
+        if (err != error.TypeError) return err;
+        return local.rejectPromise(.{ .type_error = "Failed to parse form data" });
+    };
     return local.resolvePromise(fd);
 }
 
@@ -624,7 +602,10 @@ pub fn makeError(exec: *const Execution) !*Response {
 pub fn makeRedirect(url: []const u8, status: ?u16, exec: *const Execution) !*Response {
     const resolved = try URL.resolve(exec.arena, exec.base(), url, .{ .always_dupe = true, .encoding = exec.charset.* });
     const st: u16 = status orelse 302;
-    if (st < 300 or st > 399) return error.TypeError;
+    switch (st) {
+        301, 302, 303, 307, 308 => {},
+        else => return error.RangeError,
+    }
 
     const response = try init(null, .{ .status = st }, exec);
     response._type = .opaqueredirect;
@@ -635,8 +616,16 @@ pub fn makeRedirect(url: []const u8, status: ?u16, exec: *const Execution) !*Res
 
 pub fn makeJson(data: js.Value, init_: ?InitOpts, exec: *const Execution) !*Response {
     const json_str = data.toJson(exec.call_arena) catch return error.TypeError;
-    const response = try init(.{ .string = json_str }, init_, exec);
-    try response._headers.set("Content-Type", "application/json", exec);
+    const response = try construct(null, init_, exec);
+    switch (response._status) {
+        204, 205, 304 => return error.TypeError,
+        else => {},
+    }
+    response._body = .{ .bytes = try response._arena.dupe(u8, json_str) };
+    // An author-supplied content-type wins over the default.
+    if (try response._headers.get("content-type", exec) == null) {
+        try response._headers.set("Content-Type", "application/json", exec);
+    }
     return response;
 }
 
@@ -694,7 +683,7 @@ pub fn clone(self: *Response, exec: *const Execution) !*Response {
         ._network_response = self._network_response,
         ._type = self._type,
         ._is_redirected = self._is_redirected,
-        ._headers = try Headers.init(.{ .obj = self._headers }, exec),
+        ._headers = try cloneHeaders(self._headers, exec),
         ._http_response = null,
     };
     return cloned;
@@ -709,7 +698,7 @@ pub const JsApi = struct {
         pub var class_id: bridge.ClassId = undefined;
     };
 
-    pub const constructor = bridge.constructor(Response.init, .{});
+    pub const constructor = bridge.constructor(Response.construct, .{});
     pub const error_static = bridge.function(Response.makeError, .{ .static = true, .js_name = "error" });
     pub const redirect = bridge.function(Response.makeRedirect, .{ .static = true });
     pub const json_static = bridge.function(Response.makeJson, .{ .static = true, .js_name = "json" });

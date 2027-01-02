@@ -73,7 +73,12 @@ pub fn materialize(body_val: ?js.Value, exec: *const Execution) !Materialized {
         return .{ .stream = stream };
     }
 
-    return error.InvalidArgument;
+    // Anything else takes the USVString arm of the BodyInit union.
+    const text = try b.toStringSlice();
+    return .{
+        .bytes = try exec.arena.dupe(u8, text),
+        .content_type = "text/plain;charset=UTF-8",
+    };
 }
 
 fn generateBoundary(allocator: Allocator) ![]const u8 {

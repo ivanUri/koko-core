@@ -79,7 +79,7 @@ pub fn init(input: Input, options: ?InitOpts, exec: *const Execution) !js.Promis
 
     if (request._signal) |signal| {
         if (signal._aborted) {
-            resolver.reject("fetch aborted", DOMException.init("The operation was aborted.", "AbortError"));
+            resolver.reject("fetch aborted", signal.getReasonJs(exec));
             return resolver.promise();
         }
     }
@@ -587,6 +587,7 @@ fn handleDataUrl(request: *Request, resolver: js.PromiseResolver, exec: *const E
     response._type = .basic;
     response._network_response = true;
     try response._headers.appendResponse("Content-Type", mime, exec);
+    response._headers._immutable = true;
     const js_val = try exec.context.local.?.zigValueToJs(response, .{});
     resolver.resolve("fetch data URL done", js_val);
     return resolver.promise();
@@ -614,6 +615,7 @@ fn handleBlobUrl(request: *Request, resolver: js.PromiseResolver, exec: *const E
 
     const content_length = try std.fmt.allocPrint(response._arena, "{d}", .{blob._slice.len});
     try response._headers.appendResponse("Content-Length", content_length, exec);
+    response._headers._immutable = true;
 
     const js_val = try exec.context.local.?.zigValueToJs(response, .{});
     resolver.resolve("fetch blob done", js_val);
@@ -869,6 +871,7 @@ fn resolveFetchAfterBody(self: *Fetch) !void {
     self._fetch_resolved = true;
     self._response.transferPendingFetchToJs(exec.context.page);
     self._owns_response = false;
+    self._response._headers._immutable = true;
     ls.toLocal(self._resolver).resolve("fetch done", js_val);
 }
 
@@ -910,7 +913,11 @@ fn rejectFetchAbort(self: *Fetch) !void {
     }
     defer ls.deinit();
     self._fetch_resolved = true;
-    ls.toLocal(self._resolver).reject("fetch aborted", DOMException.init("The operation was aborted.", "AbortError"));
+    if (self._signal) |signal| {
+        ls.toLocal(self._resolver).reject("fetch aborted", signal.reasonIn(&ls.local));
+    } else {
+        ls.toLocal(self._resolver).reject("fetch aborted", DOMException.init("The operation was aborted.", "AbortError"));
+    }
     if (self._owns_response) {
         self._owns_response = false;
         self._response.deinit(self._exec.context.page);
@@ -1025,6 +1032,7 @@ fn resolveFetchOnHeaders(self: *Fetch) !void {
     self._fetch_resolved = true;
     self._response.transferPendingFetchToJs(exec.context.page);
     self._owns_response = false;
+    self._response._headers._immutable = true;
     ls.toLocal(self._resolver).resolve("fetch headers", js_val);
 }
 
@@ -1238,9 +1246,11 @@ fn settleFetchDone(self: *Fetch) !void {
 
     const env = exec.context.env;
     if (env.checkpoint_active) {
+        self._response._headers._immutable = true;
         ls.toLocal(self._resolver).resolve("fetch done", js_val);
         env.checkpoint_pending = true;
     } else {
+        self._response._headers._immutable = true;
         ls.toLocal(self._resolver).resolve("fetch done", js_val);
     }
 
@@ -1540,6 +1550,12 @@ fn httpErrorCallback(ctx: *anyopaque, err: anyerror) void {
 
     self._fetch_resolved = true;
     if (err == error.Abort) {
+        if (self._signal) |signal| {
+            if (signal._aborted) {
+                ls.toLocal(self._resolver).reject("fetch aborted", signal.reasonIn(&ls.local));
+                return;
+            }
+        }
         ls.toLocal(self._resolver).reject("fetch aborted", DOMException.init("The operation was aborted.", "AbortError"));
         return;
     }

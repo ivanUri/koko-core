@@ -32,24 +32,25 @@ _type: Type,
 _arena: Allocator,
 _end_offset: u32,
 _start_offset: u32,
-_frame_loader_id: u32,
 _end_container: *Node,
 _start_container: *Node,
 
-// Intrusive linked list node for tracking live ranges on the Page.
+// Intrusive linked list node for tracking live ranges on a Frame.
 // StaticRange is not linked (boundaries do not track DOM mutations).
 _range_link: std.DoublyLinkedList.Node = .{},
-_tracks_live: bool = true,
+// The list holding _range_link, null when not linked. Never look the owner up
+// through the frame tree: a detached frame leaves the tree before it releases
+// its ranges.
+_live_list: ?*std.DoublyLinkedList = null,
 
 pub fn acquireRef(self: *AbstractRange) void {
     self._rc.acquire();
 }
 
 pub fn deinit(self: *AbstractRange, page: *Page) void {
-    if (self._tracks_live) {
-        if (page.findFrameByLoaderId(self._frame_loader_id)) |frame| {
-            frame._live_ranges.remove(&self._range_link);
-        }
+    if (self._live_list) |list| {
+        list.remove(&self._range_link);
+        self._live_list = null;
     }
     page.releaseArena(self._arena);
 }

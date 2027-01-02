@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+  <iframe id="outer" allow="camera 'none'; microphone" srcdoc="<p>child</p>"></iframe>
+</body>
+<script>
+  const failures = [];
+  const check = (name, actual, expected) => {
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) failures.push({ name, actual, expected });
+  };
+  const other = "https://other.example";
+  const make = (attributes) => {
+    const frame = document.createElement("iframe");
+    for (const [name, value] of Object.entries(attributes)) frame.setAttribute(name, value);
+    return frame.permissionsPolicy;
+  };
+
+  const plain = make({});
+  check("type", Object.prototype.toString.call(plain), "[object PermissionsPolicy]");
+  check("same origin default", plain.allowsFeature("camera"), true);
+  check("unknown feature", plain.allowsFeature("no-such-feature"), false);
+  check("default self, other origin", plain.allowsFeature("camera", other), false);
+  check("default all, other origin", plain.allowsFeature("picture-in-picture", other), true);
+  check("features", plain.features().includes("geolocation"), true);
+
+  const cross = make({ src: other + "/page" });
+  check("cross origin default", cross.allowsFeature("camera"), false);
+  check("cross origin allowlist", cross.getAllowlistForFeature("camera"), []);
+  check("cross origin allowed", cross.allowedFeatures(), ["picture-in-picture", "sync-xhr"]);
+
+  const src = make({ src: other + "/page", allow: "camera; geolocation 'none'; payment https://third.example" });
+  check("bare name means src", src.allowsFeature("camera"), true);
+  check("src allowlist", src.getAllowlistForFeature("camera"), [other]);
+  check("src excludes others", src.allowsFeature("camera", "https://third.example"), false);
+  check("none", src.allowsFeature("geolocation", location.origin), false);
+  check("listed origin", src.allowsFeature("payment", "https://third.example"), true);
+  check("unlisted origin", src.allowsFeature("payment"), false);
+
+  check("star", make({ allow: "camera *" }).getAllowlistForFeature("camera"), ["*"]);
+  check("allowfullscreen", make({ src: other, allowfullscreen: "" }).allowsFeature("fullscreen"), true);
+  check("allow beats allowfullscreen",
+    make({ src: other, allowfullscreen: "", allow: "fullscreen 'none'" }).allowsFeature("fullscreen"), false);
+
+  const sandboxed = make({ sandbox: "allow-scripts", allow: "camera 'self'" });
+  check("sandboxed is not self", sandboxed.allowsFeature("camera"), false);
+
+  const live = document.createElement("iframe");
+  const policy = live.permissionsPolicy;
+  check("same object", live.permissionsPolicy === policy, true);
+  live.setAttribute("allow", "camera 'none'");
+  check("live", policy.allowsFeature("camera"), false);
+
+  let inherited = false;
+  document.getElementById("outer").addEventListener("load", (event) => {
+    const child = event.target.contentDocument;
+    const nested = child.createElement("iframe");
+    nested.setAttribute("allow", "camera *; microphone *");
+    check("inherited denial", nested.permissionsPolicy.allowsFeature("camera"), false);
+    check("inherited grant", nested.permissionsPolicy.allowsFeature("microphone"), true);
+    inherited = true;
+  });
+
+  window.testing = {
+    assertOk: () => inherited && failures.length === 0,
+    printTimeoutState: () => { document.body.textContent = JSON.stringify({ inherited, failures }); },
+  };
+</script>

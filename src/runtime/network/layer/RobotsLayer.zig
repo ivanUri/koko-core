@@ -128,13 +128,26 @@ fn fetchRobotsThenRequest(
     try entry.value_ptr.append(self.allocator, req);
 }
 
-fn flushPending(self: *RobotsLayer, client: *Client, robots_url: [:0]const u8, allowed: bool) void {
+fn allowsUrl(robots: ?Robots, url: [:0]const u8) bool {
+    const rules = robots orelse return true;
+    return rules.isAllowed(URL.getPathname(url));
+}
+
+/// Every queued request is judged by its own path. A missing or unparsable
+/// robots.txt allows everything.
+fn flushPending(self: *RobotsLayer, client: *Client, robots_url: [:0]const u8) void {
     var queued = self.pending.fetchRemove(robots_url) orelse
         @panic("RobotsLayer.flushPending: missing queue");
     defer queued.value.deinit(self.allocator);
 
+    const entry = client.network.robot_store.get(robots_url);
+
     for (queued.value.items) |queued_req| {
-        if (!allowed) {
+        const robots: ?Robots = if (entry) |found| switch (found) {
+            .present => |present| present,
+            .absent => null,
+        } else null;
+        if (!allowsUrl(robots, queued_req.params.url)) {
             log.warn(.http, "blocked by robots", .{ .url = queued_req.params.url });
             defer client.deinitRequest(queued_req);
             queued_req.error_callback(queued_req.ctx, error.RobotsBlocked);
@@ -199,7 +212,6 @@ const RobotsContext = struct {
         const client = self.client;
         const robots_url = self.robots_url;
 
-        var allowed = true;
         const network = client.network;
 
         switch (self.status) {
@@ -215,8 +227,6 @@ const RobotsContext = struct {
                     };
                     if (robots) |r| {
                         try network.robot_store.put(robots_url, r);
-                        const path = URL.getPathname(l.pending.get(robots_url).?.items[0].params.url);
-                        allowed = r.isAllowed(path);
                     }
                 }
             },
@@ -233,7 +243,7 @@ const RobotsContext = struct {
             },
         }
 
-        l.flushPending(client, robots_url, allowed);
+        l.flushPending(client, robots_url);
     }
 
     fn errorCallback(ctx_ptr: *anyopaque, err: anyerror) void {
@@ -243,7 +253,7 @@ const RobotsContext = struct {
         const robots_url = self.robots_url;
 
         log.warn(.http, "robots fetch failed", .{ .err = err });
-        l.flushPending(client, robots_url, true);
+        l.flushPending(client, robots_url);
     }
 
     fn shutdownCallback(ctx_ptr: *anyopaque) void {
@@ -256,3 +266,12 @@ const RobotsContext = struct {
         l.flushPendingShutdown(robots_url, client);
     }
 };
+
+test "robots: each queued URL is judged by its own path" {
+    var robots = try Robots.fromBytes(std.testing.allocator, "Koko", "User-agent: *\nDisallow: /private/\n");
+    defer robots.deinit(std.testing.allocator);
+
+    try std.testing.expect(allowsUrl(robots, "http://example.test/ok"));
+    try std.testing.expect(!allowsUrl(robots, "http://example.test/private/x"));
+    try std.testing.expect(allowsUrl(null, "http://example.test/private/x"));
+}

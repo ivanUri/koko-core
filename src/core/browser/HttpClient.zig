@@ -1180,6 +1180,7 @@ const SyncContext = struct {
     content_type: ?[]const u8 = null,
     final_url: ?[:0]const u8 = null,
     body: std.ArrayList(u8),
+    headers: std.ArrayList([]const u8) = .empty,
 
     fn headerCallback(response: Response) anyerror!bool {
         const self: *SyncContext = @ptrCast(@alignCast(response.ctx));
@@ -1194,6 +1195,10 @@ const SyncContext = struct {
         }
         if (response.contentLength()) |cl| {
             try self.body.ensureTotalCapacity(self.allocator, cl);
+        }
+        var it = response.headerIterator();
+        while (it.next()) |header| {
+            try self.headers.append(self.allocator, try std.fmt.allocPrint(self.allocator, "{s}: {s}", .{ header.name, header.value }));
         }
         return true;
     }
@@ -1291,6 +1296,7 @@ pub fn syncRequest(self: *Client, allocator: Allocator, params: RequestParams) !
             .content_type = sync_ctx.content_type,
             .final_url = sync_ctx.final_url,
             .body = sync_ctx.body,
+            .headers = sync_ctx.headers,
         },
         .err => |e| return e,
     }
@@ -1363,6 +1369,13 @@ fn tryStartQueuedTransfers(self: *Client) void {
             log.warn(.http, "queued transfer start", .{ .err = err });
         };
     }
+}
+
+/// Host emulation of a lost network connection.
+fn isOffline(self: *const Client) bool {
+    const session = self.session orelse return false;
+    const emulation = session.emulation orelse return false;
+    return emulation.offline;
 }
 
 pub fn nextReqId(self: *Client) u32 {
@@ -2349,6 +2362,8 @@ pub const Response = struct {
 
 pub const SyncResponse = struct {
     status: u16,
+    /// "name: value" lines, allocated with the request's allocator.
+    headers: std.ArrayList([]const u8) = .empty,
     content_type: ?[]const u8 = null,
     final_url: ?[:0]const u8 = null,
     body: std.ArrayList(u8),
@@ -2438,10 +2453,18 @@ pub const Transfer = struct {
         self.client.transfer_pool.destroy(self);
     }
 
+    /// Whether the caller must leave this transfer alive for `perform` to
+    /// release. Only a transfer that holds a curl handle, or whose own frames
+    /// are on the stack, is reachable from there; a queued one has no other
+    /// owner once it leaves the queue.
+    fn releaseDeferred(self: *const Transfer) bool {
+        return self._performing or (self._conn != null and self.client.performing);
+    }
+
     pub fn abort(self: *Transfer, err: anyerror) void {
         self.requestFailed(err, true);
 
-        if (self._performing or self.client.performing) {
+        if (self.releaseDeferred()) {
             // We're currently in a curl_multi_perform. We cannot call
             // curl_multi_remove_handle from a curl callback. Instead, we flag
             // this transfer and our callbacks will check for this flag.
@@ -2484,7 +2507,7 @@ pub const Transfer = struct {
             cb(shutdown_ctx);
         }
 
-        if (self._performing or self.client.performing) {
+        if (self.releaseDeferred()) {
             // Inside curl_multi_perform: cannot remove handle yet; callbacks
             // are already noops so late notifications are safe.
             return;
@@ -2531,6 +2554,10 @@ pub const Transfer = struct {
         try conn.setFollowLocation(false);
         try conn.setProxy(client.http_proxy);
         try conn.setTlsVerify(client.tls_verify, client.use_proxy);
+
+        if (client.isOffline() and !std.mem.startsWith(u8, req.params.url, "file://")) {
+            return error.InternetDisconnected;
+        }
 
         // Reject unusable URLs before curl (avoids CURLE_URL_MALFORMAT storms).
         if (!isCurlSupportedTransferUrl(req.params.url)) {

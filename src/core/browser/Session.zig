@@ -804,8 +804,22 @@ fn processFrameNavigation(self: *Session, frame: *Frame, qn: *QueuedNavigation) 
 // Re-navigates a popup Frame in place. The Frame pointer stays stable
 // (scripts in the opener may hold a cached Window ref — though the Window
 // object inside is replaced, matching how iframes behave on navigation).
+/// Content may not navigate a top-level browsing context to a `data:` URL;
+/// only the embedder may (address bar, automation). Reload and history
+/// traversal revisit a document that was already allowed.
+fn isBlockedDataNavigation(qn: *const QueuedNavigation) bool {
+    return std.mem.startsWith(u8, qn.url, "data:") and
+        qn.opts.reason != .address_bar and
+        qn.opts.kind != .reload and qn.opts.kind != .traverse;
+}
+
 fn processPopupNavigation(self: *Session, frame: *Frame, qn: *QueuedNavigation) !void {
     frame._queued_navigation = null;
+    if (isBlockedDataNavigation(qn)) {
+        log.warn(.frame, "blocked data: navigation", .{ .reason = qn.opts.reason });
+        self.releaseArena(qn.arena);
+        return;
+    }
     frame.suppressScheduler(.teardown);
     defer self.releaseArena(qn.arena);
 
@@ -854,10 +868,17 @@ fn processRootQueuedNavigation(self: *Session) !void {
     const qn = current_frame._queued_navigation.?;
     current_frame._queued_navigation = null;
 
-    // Synthetic navigations (about:blank, blob:) commit instantly — no HTTP,
-    // so there is no in-flight window to worry about. Use the optimized
+    if (isBlockedDataNavigation(qn)) {
+        log.warn(.frame, "blocked data: navigation", .{ .reason = qn.opts.reason });
+        self.arena_pool.release(qn.arena);
+        return;
+    }
+
+    // Synthetic navigations (about:blank, blob:, data:) commit instantly — no
+    // HTTP, so there is no in-flight window to worry about. Use the optimized
     // immediate-swap path for them.
-    const is_synthetic = qn.is_about_blank or std.mem.startsWith(u8, qn.url, "blob:");
+    const is_synthetic = qn.is_about_blank or std.mem.startsWith(u8, qn.url, "blob:") or
+        std.mem.startsWith(u8, qn.url, "data:");
 
     if (is_synthetic) {
         return self.replaceRootImmediate(current_frame._frame_id, qn);
@@ -948,7 +969,9 @@ pub fn initiateRootNavigation(self: *Session, frame_id: u32, url: [:0]const u8, 
     // A fresh CDP session already owns an initial about:blank page. Reusing it
     // avoids a full Page/V8 teardown + allocation cycle on the first real
     // navigation while preserving the normal path for every non-pristine page.
-    const clean_slate = opts.reason == .address_bar or opts.reason == .form;
+    // A data: document has no response headers to commit a pending Page.
+    const clean_slate = opts.reason == .address_bar or opts.reason == .form or
+        std.mem.startsWith(u8, url, "data:");
     if (clean_slate) {
         if (self._active) |active| {
             if (active.frame._frame_id == frame_id and canReuseInitialBlank(&active.frame)) {

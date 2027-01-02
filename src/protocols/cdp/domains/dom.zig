@@ -627,16 +627,18 @@ fn resolveNode(cmd: *CDP.Command) !void {
         }
         // not the default scope, check the other ones
         for (bc.isolated_worlds.items) |isolated_world| {
-            ls.?.deinit();
-            ls = null;
+            for (isolated_world.contexts.items) |ctx| {
+                ls.?.deinit();
+                ls = null;
 
-            const ctx = (isolated_world.context orelse return error.ContextNotFound);
-            ls = undefined;
-            ctx.localScope(&ls.?);
-            if (ls.?.local.debugContextId() == context_id) {
-                break :blk;
+                ls = undefined;
+                ctx.localScope(&ls.?);
+                if (ls.?.local.debugContextId() == context_id) {
+                    break :blk;
+                }
             }
-        } else return error.ContextNotFound;
+        }
+        return error.ContextNotFound;
     } else {
         ls = undefined;
         frame.js.localScope(&ls.?);

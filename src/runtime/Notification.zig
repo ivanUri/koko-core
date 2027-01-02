@@ -12,6 +12,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const js = @import("../core/js/js.zig");
 
 const Frame = @import("../core/browser/Frame.zig");
 const Transfer = @import("../core/browser/HttpClient.zig").Transfer;
@@ -83,6 +84,7 @@ const EventListeners = struct {
     http_response_data: List = .{},
     http_response_header_done: List = .{},
     javascript_dialog_opening: List = .{},
+    console_message: List = .{},
 };
 
 const Events = union(enum) {
@@ -106,6 +108,7 @@ const Events = union(enum) {
     http_response_data: *const ResponseData,
     http_response_header_done: *const ResponseHeaderDone,
     javascript_dialog_opening: *const JavascriptDialogOpening,
+    console_message: *const ConsoleMessage,
 };
 const EventType = std.meta.FieldEnum(Events);
 
@@ -184,6 +187,13 @@ pub const FrameLoaded = struct {
     frame_id: u32,
     loader_id: u32,
     timestamp: u64,
+};
+
+/// A console call made by page script. `values` live only for the dispatch.
+pub const ConsoleMessage = struct {
+    kind: []const u8,
+    local: *const js.Local,
+    values: []const js.Value,
 };
 
 pub const RequestStart = struct {

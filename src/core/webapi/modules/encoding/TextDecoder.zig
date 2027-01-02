@@ -145,6 +145,12 @@ pub fn decode(self: *TextDecoder, input_: ?[]const u8, opts_: ?DecodeOpts) ![]co
 /// decoder. This is shared by APIs such as FileReader that need the same
 /// label resolution, UTF-8 output sizing, and BOM handling without owning a
 /// persistent TextDecoder object or its streaming state.
+/// "UTF-8 decode" drops a leading BOM. Consumers that hand body bytes on as
+/// text or JSON need this; byte consumers keep the original bytes.
+pub fn stripUtf8Bom(bytes: []const u8) []const u8 {
+    return if (std.mem.startsWith(u8, bytes, "\xef\xbb\xbf")) bytes[3..] else bytes;
+}
+
 pub fn decodeBytes(arena: Allocator, label_: ?[]const u8, input: []const u8) ![]const u8 {
     const label = label_ orelse "utf-8";
     const info = html5ever.encoding_for_label(label.ptr, label.len);
@@ -308,7 +314,7 @@ fn nativeDecode(userdata: *anyopaque, receiver: idl.binding.Value, arguments: []
     var input: ?[]const u8 = null;
     switch (arguments[0].value) {
         .null => {},
-        .typed_array => |array| input = array.bytes,
+        .buffer_source => |source| input = source.bytes,
         else => return error.TypeError,
     }
     const options = switch (arguments[1].value) {
@@ -338,6 +344,10 @@ pub const JsApi = struct {
 };
 
 const testing = @import("../../../../testing/testing.zig");
+test "Platform object shapes" {
+    try testing.htmlRunner("regression/dom_platform_shapes.html", .{});
+}
+
 test "WebApi: TextDecoder" {
     try testing.htmlRunner("regression/text_decoder_generated_binding.html", .{});
 }

@@ -239,29 +239,32 @@ fn compileClassic(self: *const Local, src: []const u8, name: ?[]const u8, cache_
     v8.v8__ScriptCompiler__Source__CONSTRUCT2(script_source, &origin, cached_data, &script_comp_source);
     defer v8.v8__ScriptCompiler__Source__DESTRUCT(&script_comp_source);
 
-    // Compile the script
-    var compile_try_catch: js.TryCatch = undefined;
-    compile_try_catch.init(self);
-    defer compile_try_catch.deinit();
+    // Compile the script. This TryCatch must not outlive compilation: it would
+    // take the runtime exception that belongs to the caller.
+    const v8_script = compiled: {
+        var compile_try_catch: js.TryCatch = undefined;
+        compile_try_catch.init(self);
+        defer compile_try_catch.deinit();
 
-    const v8_script = v8.v8__ScriptCompiler__Compile(
-        self.handle,
-        &script_comp_source,
-        if (cached_data != null) v8.kConsumeCodeCache else v8.kNoCompileOptions,
-        v8.kNoCacheNoReason,
-    ) orelse {
-        if (compile_try_catch.hasCaught()) {
-            if (compile_try_catch.caught(self.ctx.call_arena)) |caught| {
-                log.warn(.frame, "Script compilation error", .{
-                    .name = name orelse "anonymous",
-                    .exception = caught.exception,
-                    .line = caught.line,
-                    .phase = "compile",
-                });
-                self.emitScriptRuntimeError(name, caught);
+        break :compiled v8.v8__ScriptCompiler__Compile(
+            self.handle,
+            &script_comp_source,
+            if (cached_data != null) v8.kConsumeCodeCache else v8.kNoCompileOptions,
+            v8.kNoCacheNoReason,
+        ) orelse {
+            if (compile_try_catch.hasCaught()) {
+                if (compile_try_catch.caught(self.ctx.call_arena)) |caught| {
+                    log.warn(.frame, "Script compilation error", .{
+                        .name = name orelse "anonymous",
+                        .exception = caught.exception,
+                        .line = caught.line,
+                        .phase = "compile",
+                    });
+                    self.emitScriptRuntimeError(name, caught);
+                }
             }
-        }
-        return error.CompilationError;
+            return error.CompilationError;
+        };
     };
 
     if (cache_key) |key| {

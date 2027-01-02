@@ -125,14 +125,29 @@ const chrome_mime_types = [_]struct {
     .{ .type = "text/pdf", .suffixes = "pdf", .description = "Portable Document Format" },
 };
 
+/// HTML "PDF viewer plugin objects", in the order the standard lists them.
+const standard_pdf_plugins = [_][]const u8{
+    "PDF Viewer",
+    "Chrome PDF Viewer",
+    "Chromium PDF Viewer",
+    "Microsoft Edge PDF Viewer",
+    "WebKit built-in PDF",
+};
+
 pub fn ensureChrome(self: *PluginArray, frame: *Frame) !void {
     if (self._initialized) return;
 
-    const specs = frame._session.browser.app.config.profile.persona.surfaces.plugins;
-    if (specs.len == 0) {
+    if (!frame.navigatorState().pdfViewerEnabled()) {
         self._initialized = true;
         return;
     }
+    const configured = frame._session.browser.app.config.profile.persona.surfaces.plugins;
+    const PluginSpec = std.meta.Elem(@TypeOf(configured));
+    var standard: [standard_pdf_plugins.len]PluginSpec = undefined;
+    for (standard_pdf_plugins, &standard) |name, *spec| {
+        spec.* = .{ .name = name, .filename = "internal-pdf-viewer", .description = "Portable Document Format", .mime_type = "application/pdf", .mime_suffixes = "pdf" };
+    }
+    const specs: []const PluginSpec = if (configured.len > 0) configured else &standard;
 
     const mime_items = try frame.arena.alloc(*MimeType, chrome_mime_types.len);
     for (chrome_mime_types, 0..) |spec, i| {
@@ -151,12 +166,14 @@ pub fn ensureChrome(self: *PluginArray, frame: *Frame) !void {
     const plugin_items = try frame.arena.alloc(*Plugin, specs.len);
     for (specs, 0..) |spec, i| {
         const plugin = try frame.arena.create(Plugin);
-        const mime_idx: usize = if (std.mem.eql(u8, spec.mime_type, "text/pdf")) 1 else 0;
+        // Each standard PDF plugin handles both MIME types.
+        const first: usize = if (std.mem.eql(u8, spec.mime_type, "text/pdf")) 1 else 0;
+        const count: usize = if (configured.len > 0) 1 else chrome_mime_types.len;
         plugin.* = .{
             ._name = spec.name,
             ._filename = spec.filename,
             ._description = spec.description,
-            ._mime_types = mime_items[mime_idx .. mime_idx + 1],
+            ._mime_types = mime_items[first .. first + count],
         };
         plugin_items[i] = plugin;
     }

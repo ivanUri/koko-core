@@ -63,6 +63,9 @@ pub extern "c" fn html5ever_parse_document_with_encoding(
 pub extern "c" fn html5ever_parse_fragment(
     html: [*c]const u8,
     len: usize,
+    context_name: [*c]const u8,
+    context_len: usize,
+    context_ns: u8,
     doc: *anyopaque,
     ctx: *anyopaque,
     createElementCallback: *const fn (ctx: *anyopaque, data: *anyopaque, QualName, AttributeIterator) callconv(.c) ?*anyopaque,

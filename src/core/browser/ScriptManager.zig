@@ -150,9 +150,11 @@ pub fn addFromElement(self: *ScriptManager, comptime from_parser: bool, script_e
     var source: Script.Source = undefined;
     var remote_url: ?[:0]const u8 = null;
     const base_url = frame.base();
+    var from_data_url = false;
     if (element.getAttributeSafe(comptime .wrap("src"))) |src| {
         if (try parseDataURI(arena, src)) |data_uri| {
             source = .{ .@"inline" = data_uri };
+            from_data_url = true;
         } else {
             remote_url = try URL.resolve(arena, base_url, src, .{ .encoding = frame.charset });
             source = .{ .remote = .empty };
@@ -207,6 +209,7 @@ pub fn addFromElement(self: *ScriptManager, comptime from_parser: bool, script_e
         .arena = arena,
         .manager = &self.base,
         .source = source,
+        .from_data_url = from_data_url,
         .complete = is_inline,
         .status = if (is_inline) 200 else 0,
         .url = remote_url orelse base_url,

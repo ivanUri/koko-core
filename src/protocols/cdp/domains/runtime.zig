@@ -16,6 +16,8 @@ const std = @import("std");
 const builtin = @import("builtin");
 
 const CDP = @import("../CDP.zig");
+const js = @import("../../../core/js/js.zig");
+const Notification = @import("../../../runtime/Notification.zig");
 const io = @import("../../../support/io.zig");
 
 pub fn processMessage(cmd: *CDP.Command) !void {
@@ -41,8 +43,79 @@ pub fn processMessage(cmd: *CDP.Command) !void {
 
     switch (action) {
         .runIfWaitingForDebugger => return cmd.sendResult(null, .{}),
+        .enable => {
+            const bc = cmd.browser_context orelse return error.BrowserContextNotLoaded;
+            try bc.consoleEnable();
+            return sendInspector(cmd, action);
+        },
+        .disable => {
+            if (cmd.browser_context) |bc| bc.consoleDisable();
+            return sendInspector(cmd, action);
+        },
         else => return sendInspector(cmd, action),
     }
+}
+
+const RemoteValue = struct {
+    type: []const u8,
+    subtype: ?[]const u8 = null,
+    className: ?[]const u8 = null,
+    description: ?[]const u8 = null,
+    objectId: ?[]const u8 = null,
+    value: ?std.json.Value = null,
+};
+
+// https://chromedevtools.github.io/devtools-protocol/tot/Runtime/#event-consoleAPICalled
+pub fn consoleAPICalled(bc: *CDP.BrowserContext, msg: *const Notification.ConsoleMessage) !void {
+    var arena_instance = std.heap.ArenaAllocator.init(bc.cdp.allocator);
+    defer arena_instance.deinit();
+    const arena = arena_instance.allocator();
+
+    const args = try arena.alloc(RemoteValue, msg.values.len);
+    for (msg.values, args) |value, *arg| {
+        arg.* = try remoteValue(arena, bc, msg.local, value);
+    }
+
+    try bc.cdp.sendEvent("Runtime.consoleAPICalled", .{
+        .type = msg.kind,
+        .args = args,
+        .executionContextId = bc.inspector_session.inspector.getContextId(msg.local),
+        .timestamp = @import("../../../support/datetime.zig").milliTimestamp(.clock),
+    }, .{ .session_id = bc.session_id });
+}
+
+// Primitives travel by value; everything else stays a handle in the page.
+fn remoteValue(
+    arena: std.mem.Allocator,
+    bc: *CDP.BrowserContext,
+    local: *const js.Local,
+    value: js.Value,
+) !RemoteValue {
+    if (value.isUndefined()) return .{ .type = "undefined" };
+    if (value.isNull()) return .{ .type = "object", .subtype = "null", .value = .null };
+    if (value.isString() != null) {
+        return .{ .type = "string", .value = .{ .string = try value.toStringSliceWithAlloc(arena) } };
+    }
+    if (value.isBoolean()) return .{ .type = "boolean", .value = .{ .bool = value.toBool() } };
+    if (value.isNumber()) {
+        const number = try value.toF64();
+        const text = try value.toStringSliceWithAlloc(arena);
+        return .{
+            .type = "number",
+            .value = if (std.math.isFinite(number)) .{ .float = number } else null,
+            .description = text,
+        };
+    }
+
+    const remote = try bc.inspector_session.getRemoteObject(local, "console", value);
+    defer remote.deinit();
+    return .{
+        .type = try remote.getType(arena),
+        .subtype = try remote.getSubtype(arena),
+        .className = try remote.getClassName(arena),
+        .description = try remote.getDescription(arena),
+        .objectId = try remote.getObjectId(arena),
+    };
 }
 
 fn sendInspector(cmd: *CDP.Command, action: anytype) !void {
@@ -99,4 +172,23 @@ fn logInspector(cmd: *CDP.Command, action: anytype) !void {
     const f = try dir.createFile(process_io, name, .{});
     defer f.close(process_io);
     try f.writeStreamingAll(process_io, script);
+}
+
+test "cdp.Runtime: awaitPromise drives the network" {
+    var ctx = try @import("../testing.zig").context();
+    defer ctx.deinit();
+    const bc = try ctx.loadBrowserContext(.{ .id = "BID-A", .session_id = "SID-X", .url = "mcp_actions.html" });
+    _ = bc;
+
+    try ctx.processMessage(.{
+        .id = 7,
+        .method = "Runtime.evaluate",
+        .sessionId = "SID-X",
+        .params = .{
+            .expression = "fetch(location.href).then(r => r.status)",
+            .awaitPromise = true,
+            .returnByValue = true,
+        },
+    });
+    try ctx.expectSentResult(.{ .result = .{ .type = "number", .value = 200 } }, .{ .id = 7, .session_id = "SID-X" });
 }

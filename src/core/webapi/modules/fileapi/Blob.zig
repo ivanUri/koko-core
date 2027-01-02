@@ -122,6 +122,8 @@ pub fn validateMimeType(arena: Allocator, mime_type: []const u8, full_validation
     if (full_validation) {
         // Full MIME parsing per MIME sniff spec (for Content-Type headers)
         _ = Mime.parse(buf) catch return "";
+        // Blob types are ASCII lower-case.
+        _ = std.ascii.lowerString(buf, buf);
     } else {
         // Simple validation per FileAPI spec (for Blob constructor):
         // - If any char is outside U+0020-U+007E, return empty string

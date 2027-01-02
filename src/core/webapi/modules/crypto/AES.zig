@@ -69,23 +69,30 @@ pub fn importKey(
     exec: *const Execution,
 ) !js.Promise {
     const local = exec.context.local orelse return error.JsEntryIllegal;
+    const crypto_key = createKey(params, key_data, extractable, key_usages, exec) catch |err| switch (err) {
+        error.OutOfMemory => return error.OutOfMemory,
+        else => return local.rejectPromise(.{ .dom_exception = .{ .err = err } }),
+    };
+    return local.resolvePromise(crypto_key);
+}
 
-    if (!eql(params.name, "AES-GCM")) {
-        return local.rejectPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
-    }
+pub fn createKey(
+    params: algorithm.Init.AesKeyGen,
+    key_data: []const u8,
+    extractable: bool,
+    key_usages: []const []const u8,
+    exec: *const Execution,
+) !*CryptoKey {
+    if (!eql(params.name, "AES-GCM")) return error.NotSupported;
 
     const import_params: algorithm.Init.AesKeyGen = .{
         .name = params.name,
         .length = params.length,
     };
-    validate(import_params, key_usages) catch |err| {
-        return local.rejectPromise(.{ .dom_exception = .{ .err = err } });
-    };
+    try validate(import_params, key_usages);
 
     const expected_len = params.length / 8;
-    if (key_data.len != expected_len) {
-        return local.rejectPromise(.{ .dom_exception = .{ .err = error.OperationError } });
-    }
+    if (key_data.len != expected_len) return error.OperationError;
 
     var mask: u8 = 0;
     for (key_usages) |usage| {
@@ -98,21 +105,19 @@ pub fn importKey(
         } else if (std.mem.eql(u8, usage, "unwrapKey")) {
             mask |= CryptoKey.Usages.unwrapKey;
         } else {
-            return local.rejectPromise(.{ .dom_exception = .{ .err = error.SyntaxError } });
+            return error.SyntaxError;
         }
     }
 
     const key = try exec.arena.dupe(u8, key_data);
 
-    const crypto_key = try exec._factory.create(CryptoKey{
+    return exec._factory.create(CryptoKey{
         ._type = .aes,
         ._extractable = extractable,
         ._usages = mask,
         ._key = key,
         ._vary = .{ .aes = {} },
     });
-
-    return local.resolvePromise(crypto_key);
 }
 
 const Operation = enum { encrypt, decrypt, wrap, unwrap };

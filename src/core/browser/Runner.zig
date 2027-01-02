@@ -918,6 +918,44 @@ pub fn waitForScript(runner: *Runner, script: [:0]const u8, timeout_ms: u32) !vo
     }
 }
 
+/// Run the event loop until `promise`, created in the realm of `frame`, is no
+/// longer pending. A navigation ends the wait, as it destroys that realm.
+pub fn waitForPromise(runner: *Runner, frame: *Frame, promise: anytype, timeout_ms: u32) !void {
+    const js_mod = @import("../js/js.zig");
+    const loader_id = frame._loader_id;
+    var timer = try Timer.start();
+
+    while (true) {
+        {
+            var ls: js_mod.Local.Scope = undefined;
+            frame.js.localScope(&ls);
+            defer ls.deinit();
+            ls.local.runMicrotasks();
+            if (js_mod.v8.v8__Promise__State(promise.local(&ls.local).handle) != js_mod.v8.kPending) return;
+        }
+
+        const elapsed: u32 = @intCast(timer.read() / std.time.ns_per_ms);
+        if (elapsed >= timeout_ms) return error.Timeout;
+
+        switch (try runner.tick(.{ .ms = timeout_ms - elapsed })) {
+            .done => {
+                if (runner.session.currentFrame()) |active_frame| {
+                    js_mod.EventLoop.spin(&active_frame.js.execution, .{ .max_tasks = 16, .stop_when_idle = true });
+                }
+                Timer.sleepNanoseconds(std.time.ns_per_ms * 5);
+            },
+            .ok => |recommended_sleep_ms| {
+                if (recommended_sleep_ms > 0) {
+                    Timer.sleepNanoseconds(std.time.ns_per_ms * recommended_sleep_ms);
+                }
+            },
+        }
+
+        const current = runner.session.currentFrame() orelse return error.Navigated;
+        if (current != frame or frame._loader_id != loader_id) return error.Navigated;
+    }
+}
+
 const testing = @import("../../testing/testing.zig");
 test "Runner: no page" {
     try testing.expectError(error.NoPage, Runner.init(testing.test_session, .{}));

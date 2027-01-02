@@ -43,6 +43,7 @@ _sync_onload_dispatched: bool = false,
 /// Queued for flush at appendChild return (Fingerprint yb onload timing).
 _sync_load_queued: bool = false,
 _window: ?*Window = null,
+_permissions_policy: ?*PermissionsPolicy = null,
 
 pub fn asElement(self: *IFrame) *Element {
     return self._proto._proto;
@@ -196,6 +197,14 @@ pub fn setSrcdoc(self: *IFrame, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("srcdoc"), .wrap(value), frame);
 }
 
+pub fn getPermissionsPolicy(self: *IFrame, frame: *Frame) !*PermissionsPolicy {
+    if (self._permissions_policy) |policy| return policy;
+    const policy = try self.asNode().ownerFrame(frame)._factory.create(PermissionsPolicy{ ._iframe = self });
+    self._permissions_policy = policy;
+    return policy;
+}
+
+const PermissionsPolicy = @import("../../permissions/PermissionsPolicy.zig");
 const AttributeReflection = @import("AttributeReflection.zig");
 const WidthReflection = AttributeReflection.String(IFrame, "width");
 const HeightReflection = AttributeReflection.String(IFrame, "height");
@@ -234,6 +243,7 @@ pub const JsApi = struct {
     pub const contentWindow = bridge.accessor(IFrame.getContentWindow, null, .{});
     pub const contentDocument = bridge.accessor(IFrame.getContentDocument, null, .{ .null_as_undefined = false });
     pub const sandbox = bridge.accessor(IFrame.getSandboxList, setSandbox, .{});
+    pub const permissionsPolicy = bridge.accessor(IFrame.getPermissionsPolicy, null, .{});
     fn setSandbox(self: *IFrame, value: String, frame: *Frame) !void {
         try (try self.getSandboxList(frame)).setValue(value, frame);
     }
@@ -280,3 +290,7 @@ pub const Build = struct {
         }
     }
 };
+
+test "IFrame: permissionsPolicy reflects the container policy" {
+    try @import("../../../../../testing/testing.zig").htmlRunner("regression/iframe_permissions_policy.html", .{});
+}

@@ -151,6 +151,10 @@ pub fn getInnerHTML(self: *DocumentFragment, writer: *std.Io.Writer, frame: *Fra
 }
 
 pub fn setInnerHTML(self: *DocumentFragment, html: []const u8, frame: *Frame) !void {
+    return self.setInnerHTMLInContext(html, null, frame);
+}
+
+pub fn setInnerHTMLInContext(self: *DocumentFragment, html: []const u8, context: ?*Node.Element, frame: *Frame) !void {
     const parent = self.asNode();
 
     const owner_frame = parent.ownerFrame(frame);
@@ -163,7 +167,7 @@ pub fn setInnerHTML(self: *DocumentFragment, html: []const u8, frame: *Frame) !v
         return;
     }
 
-    try owner_frame.parseHtmlAsChildren(parent, html);
+    try owner_frame.parseHtmlAsChildrenInContext(parent, html, context);
 }
 
 pub fn cloneFragment(self: *DocumentFragment, deep: bool, frame: *Frame) !*Node {

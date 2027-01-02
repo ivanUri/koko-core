@@ -13,6 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 const std = @import("std");
+const sync = @import("../../support/sync.zig");
 const builtin = @import("builtin");
 const assert = @import("../../support/assert.zig").assert;
 
@@ -72,6 +73,9 @@ target_auto_attach: bool = false,
 
 target_id_gen: TargetIdGen = .{},
 session_id_gen: SessionIdGen = .{},
+// Target ids are frame ids. A client keeps them after a context is disposed,
+// so the next context (possibly on a recycled worker) must not reuse them.
+last_frame_id: u32 = 0,
 browser_context_id_gen: BrowserContextIdGen = .{},
 
 browser_context: ?BrowserContext,
@@ -97,6 +101,10 @@ frame_arena: std.heap.ArenaAllocator,
 // Valid for the entire lifetime of the BrowserContext. Should minimize
 // (or altogether eliminate) our use of this.
 browser_context_arena: std.heap.ArenaAllocator,
+
+// Serializes browser ticks. It lives here rather than on Browser because a
+// worker recycle replaces the Browser while the tick holds the lock.
+tick_mutex: sync.Mutex = .{},
 
 pub fn init(
     self: *CDP,
@@ -275,8 +283,8 @@ pub fn pageWait(self: *CDP, ms: u32) !Session.Runner.CDPWaitResult {
 }
 
 pub fn tick(self: *CDP) !bool {
-    self.browser.tick_mutex.lock();
-    defer self.browser.tick_mutex.unlock();
+    self.tick_mutex.lock();
+    defer self.tick_mutex.unlock();
 
     // Drain any pending root navigation whose commit was deferred because a
     // previous tick landed inside reentrant HttpClient.perform with JS on the
@@ -725,6 +733,7 @@ pub const BrowserContext = struct {
     http_proxy_changed: bool = false,
     user_agent_changed: bool = false,
     network_enabled: bool = false,
+    console_enabled: bool = false,
 
     // Extra headers to add to all requests.
     extra_headers: std.ArrayList([*c]const u8) = .empty,
@@ -772,6 +781,7 @@ pub const BrowserContext = struct {
         errdefer notification.deinit();
 
         const session = try cdp.browser.newSession(notification);
+        session.frame_id_gen = cdp.last_frame_id;
         @import("../../runtime/profile_session.zig").bootstrapCookies(session, cdp.app.config);
 
         const browser = &cdp.browser;
@@ -851,6 +861,7 @@ pub const BrowserContext = struct {
         // page is still walkable. Do not resetContextGroup or unregister
         // notifications before this — that skips frameRemove and leaves stale
         // Env.context entries that segfault on the next microtask checkpoint.
+        self.cdp.last_frame_id = self.session.frame_id_gen;
         browser.closeSession();
 
         if (browser.env.inspector) |inspector| {
@@ -926,7 +937,6 @@ pub const BrowserContext = struct {
         world.* = .{
             .arena = arena,
             .call_arena = call_arena,
-            .context = null,
             .browser = browser,
             .name = try arena.dupe(u8, world_name),
             .grant_universal_access = grant_universal_access,
@@ -975,6 +985,24 @@ pub const BrowserContext = struct {
             log.err(.cdp, "page title", .{ .err = err });
             return null;
         };
+    }
+
+    /// Report console calls to the client once it enables the Runtime domain.
+    pub fn consoleEnable(self: *BrowserContext) !void {
+        if (self.console_enabled) return;
+        try self.notification.register(.console_message, self, onConsoleMessage);
+        self.console_enabled = true;
+    }
+
+    pub fn consoleDisable(self: *BrowserContext) void {
+        if (!self.console_enabled) return;
+        self.notification.unregister(.console_message, self);
+        self.console_enabled = false;
+    }
+
+    pub fn onConsoleMessage(ctx: *anyopaque, msg: *const Notification.ConsoleMessage) !void {
+        const self: *BrowserContext = @ptrCast(@alignCast(ctx));
+        return @import("domains/runtime.zig").consoleAPICalled(self, msg);
     }
 
     pub fn networkEnable(self: *BrowserContext) !void {
@@ -1202,6 +1230,7 @@ pub const BrowserContext = struct {
         // this CDP command owns the isolate, so interleave bounded host turns
         // until the matching inspector response is delivered.
         while (self.inspector_response_pending and !browser.isHostTerminationRequested()) {
+            driveNetwork(browser);
             const ran = browser.runMacrotasksCdpSlice() catch break;
             if (!ran) Timer.sleepNanoseconds(std.time.ns_per_ms);
         }
@@ -1215,12 +1244,24 @@ pub const BrowserContext = struct {
         // runMacrotasksCdpSlice already applies the Env lifecycle/re-entry
         // gates, drains the microtask checkpoint around one scheduler task,
         // pumps bounded V8 platform work, and services readable CDP input.
+        driveNetwork(browser);
         const ran = browser.runMacrotasksCdpSlice() catch return .stop;
         if (ran) return .ran;
 
         // Inspector sleeps between idle turns. This keeps a pending promise
         // responsive without turning an unresolved promise into a hot loop.
         return .idle;
+    }
+
+    /// A promise may wait for the network (fetch, XHR, a resource load), which
+    /// only advances when the host drives it.
+    fn driveNetwork(browser: *Browser) void {
+        const client = &browser.http_client;
+        // libcurl cannot be re-entered from one of its own callbacks.
+        if (client.mutationsBlocked()) return;
+        _ = client.tick(0) catch |err| {
+            log.warn(.cdp, "await promise network turn", .{ .err = err });
+        };
     }
 
     pub fn onInspectorResponse(ctx: *anyopaque, _: u32, msg: []const u8) void {
@@ -1309,7 +1350,8 @@ const IsolatedWorld = struct {
     call_arena: Allocator,
     browser: *Browser,
     name: []const u8,
-    context: ?*js.Context = null,
+    // One context per frame the world has been created in.
+    contexts: std.ArrayList(*js.Context) = .empty,
     grant_universal_access: bool,
 
     // Identity tracking for this isolated world (separate from main world).
@@ -1323,32 +1365,50 @@ const IsolatedWorld = struct {
     }
 
     pub fn removeContext(self: *IsolatedWorld) void {
-        if (self.context) |ctx| {
+        const page = if (self.contexts.items.len > 0) self.contexts.items[0].page else null;
+        while (self.contexts.pop()) |ctx| {
             self.browser.env.destroyContext(ctx);
-            self.context = null;
         }
+        // Every context shares the identity, so it goes only with the last one.
+        if (page) |p| p.releaseIdentity(&self.identity);
         // I don't think it's possible to have any identity without a context,
         // but there's no harm in being safe.
         self.identity.deinit();
         self.identity = .{};
     }
 
+    pub fn contextFor(self: *const IsolatedWorld, frame_id: u32) ?*js.Context {
+        for (self.contexts.items) |ctx| {
+            if (ctx.global.frame._frame_id == frame_id) return ctx;
+        }
+        return null;
+    }
+
+    /// Drop the context of one frame, for a frame that navigates or goes away.
+    pub fn removeFrameContext(self: *IsolatedWorld, frame_id: u32) void {
+        for (self.contexts.items, 0..) |ctx, i| {
+            if (ctx.global.frame._frame_id != frame_id) continue;
+            if (self.contexts.items.len == 1) return self.removeContext();
+            _ = self.contexts.swapRemove(i);
+            self.browser.env.destroyContext(ctx);
+            return;
+        }
+    }
+
     // The isolate world must share at least some of the state with the related frame, specifically the DocumentHTML
     // (assuming grantUniversalAccess will be set to True!).
     // We just created the world and the frame. The frame's state lives in the session, but is update on navigation.
     // This also means this pointer becomes invalid after removePage until a new frame is created.
-    // Currently we have only 1 frame and thus also only 1 state in the isolate world.
     pub fn createContext(self: *IsolatedWorld, frame: *Frame) !*js.Context {
-        if (self.context != null) {
-            self.removeContext();
-        }
+        self.removeFrameContext(frame._frame_id);
+        try self.contexts.ensureUnusedCapacity(self.arena, 1);
         const ctx = try self.browser.env.createContext(frame, .{
             .identity = &self.identity,
             .identity_arena = self.arena,
             .call_arena = self.call_arena,
             .debug_name = "IsolatedContext",
         });
-        self.context = ctx;
+        self.contexts.appendAssumeCapacity(ctx);
         return ctx;
     }
 };

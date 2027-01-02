@@ -456,6 +456,9 @@ pub extern "C" fn encoding_max_encode_buffer_length(
 pub extern "C" fn html5ever_parse_fragment(
     html: *mut c_uchar,
     len: usize,
+    context_name: *const c_uchar,
+    context_len: usize,
+    context_ns: u8,
     document: Ref,
     ctx: Ref,
     create_element_callback: CreateElementCallback,
@@ -502,11 +505,23 @@ pub extern "C" fn html5ever_parse_fragment(
     };
 
     let bytes = unsafe { std::slice::from_raw_parts(html, len) };
+    // The context element selects the insertion mode and tokenizer state.
+    // 0 = HTML, 1 = SVG, 2 = MathML.
+    let context = if context_name.is_null() || context_len == 0 {
+        "body".into()
+    } else {
+        String::from_utf8_lossy(unsafe { std::slice::from_raw_parts(context_name, context_len) })
+    };
+    let namespace = match context_ns {
+        1 => ns!(svg),
+        2 => ns!(mathml),
+        _ => ns!(html),
+    };
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         parse_fragment(
             sink,
             Default::default(),
-            QualName::new(None, ns!(html), LocalName::from("body")),
+            QualName::new(None, namespace, LocalName::from(context.as_ref())),
             vec![], // attributes
             false,  // context_element_allows_scripting
         )

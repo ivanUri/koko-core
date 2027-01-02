@@ -301,6 +301,10 @@ pub fn toStringSmart(self: Value) ![]const u8 {
     return bytes;
 }
 
+pub fn isNativeError(self: Value) bool {
+    return v8.v8__Value__IsNativeError(self.handle);
+}
+
 pub fn isPromise(self: Value) bool {
     return v8.v8__Value__IsPromise(self.handle);
 }

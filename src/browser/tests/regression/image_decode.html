@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<body>
+  <img id="lazy" loading="lazy" src="http://127.0.0.1:9582/lazy-image.png">
+</body>
+<script>
+  const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB";
+  const results = {};
+  const record = (name, promise) => promise.then(
+    (value) => { results[name] = value === undefined ? "resolved" : "value"; },
+    (error) => { results[name] = error.name; },
+  );
+
+  record("noSource", new Image().decode());
+
+  const valid = new Image();
+  valid.src = png;
+  const first = valid.decode();
+  const second = valid.decode();
+  record("first", first);
+  record("second", second.then(() => {
+    if (valid.naturalWidth !== 1) throw new Error("no size");
+    // Already loaded: a later call still resolves.
+    return valid.decode();
+  }));
+
+  const broken = new Image();
+  broken.src = "data:not-a-valid-data-url";
+  record("broken", broken.decode());
+
+  const replaced = new Image();
+  replaced.src = "http://127.0.0.1:9582/slow-image.png";
+  record("replaced", replaced.decode());
+  replaced.src = png;
+  record("replacement", replaced.decode());
+
+  const removed = new Image();
+  removed.src = png;
+  record("removed", removed.decode());
+  removed.src = "";
+  record("emptied", removed.decode());
+
+  record("lazy", document.getElementById("lazy").decode());
+
+  const expected = {
+    noSource: "EncodingError",
+    first: "resolved",
+    second: "resolved",
+    broken: "EncodingError",
+    replaced: "EncodingError",
+    replacement: "resolved",
+    removed: "EncodingError",
+    emptied: "EncodingError",
+    lazy: "resolved",
+  };
+  window.testing = {
+    assertOk: () => Object.keys(expected).every((name) => results[name] === expected[name]),
+    printTimeoutState: () => console.log(JSON.stringify(results)),
+  };
+</script>

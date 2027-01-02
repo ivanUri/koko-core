@@ -147,7 +147,7 @@ pub const Encrypt = union(enum) {
 /// For `sign()` functionality.
 pub const Sign = union(enum) {
     string: []const u8,
-    object: struct { name: []const u8 },
+    object: struct { name: []const u8, hash: ?Derive.Hash = null },
 
     pub fn isHMAC(self: Sign) bool {
         const name = switch (self) {

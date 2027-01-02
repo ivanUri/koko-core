@@ -105,6 +105,8 @@ pub const JsApi = struct {
     pub const bridge = js.Bridge(KokoIdlSmoke);
     pub const Meta = struct {
         pub const name = "KokoIdlSmoke";
+        /// A binding-generator fixture, not a web platform interface.
+        pub const skip_global = !@import("builtin").is_test;
         pub const prototype_chain = bridge.prototypeChain();
         pub var class_id: bridge.ClassId = undefined;
     };

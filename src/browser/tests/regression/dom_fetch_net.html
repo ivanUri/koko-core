@@ -1,0 +1,132 @@
+<!doctype html><meta charset="utf-8"><html><body><div id="r"><p class="a">1</p><p class="b">2</p><p>3</p></div><script>
+const failures=[];
+function R(n,v){failures.push(n+': '+v);console.warn(n,v)}
+window.testing={assertOk:()=>document.body.dataset.done==='1'&&failures.length===0};
+let n=0;
+async function t(name,exp,f){n++;try{let v=f();if(v&&typeof v.then==='function')v=await Promise.race([v,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),400))]);const s=JSON.stringify(v),e=JSON.stringify(exp);if(s!==e)R(name,'got '+s+' want '+e)}catch(e){R(name,'THROW '+e.name+': '+e.message)}}
+const err=async f=>{try{await f();return 'none'}catch(e){return e.name}};
+const r=document.getElementById('r'),here=location.href;
+const div=h=>{const d=document.createElement('div');d.innerHTML=h;return d};
+(async()=>{
+// A synchronous request, before any transport callback is on the stack.
+try{const x=new XMLHttpRequest();x.open('GET',here,false);x.send();if(x.status!==200||!x.responseText.length)R('xhrSync',x.status)}catch(e){R('xhrSync',e.name)}
+// Headers
+await t('hdrJoin','1, 2',()=>{const h=new Headers();h.append('X','1');h.append('x','2');return h.get('x')});
+await t('hdrSorted',[['a','1'],['b','2']],()=>[...new Headers({b:'2',A:'1'})]);
+await t('hdrSetCookie',['a=1','b=2'],()=>{const h=new Headers();h.append('set-cookie','a=1');h.append('set-cookie','b=2');return h.getSetCookie()});
+await t('hdrTrim','v',()=>new Headers({a:'  v  '}).get('a'));
+await t('hdrBadName','TypeError',()=>err(()=>new Headers({'a b':'1'})));
+await t('hdrBadValue','TypeError',()=>err(()=>new Headers({a:'1\n2'})));
+await t('hdrPairs','TypeError',()=>err(()=>new Headers([['a']])));
+await t('hdrFromMap','1',()=>new Headers(new Map([['a','1']])).get('a'));
+// Response
+await t('resDefault',[200,'',true,'default',null],()=>{const x=new Response();return [x.status,x.statusText,x.ok,x.type,x.body]});
+await t('resStatusRange',['RangeError','RangeError'],async()=>[await err(()=>new Response('',{status:99})),await err(()=>new Response('',{status:600}))]);
+await t('resNullBodyStatus','TypeError',()=>err(()=>new Response('x',{status:204})));
+await t('resBodyStream','ab',async()=>{const rd=new Response('ab').body.getReader();const {value}=await rd.read();return new TextDecoder().decode(value)});
+await t('resUsedTwice',[true,'TypeError'],async()=>{const x=new Response('a');await x.text();return [x.bodyUsed,await err(()=>x.text())]});
+await t('resCloneUsed','TypeError',async()=>{const x=new Response('a');await x.text();return err(()=>x.clone())});
+await t('resClone',['a','a'],async()=>{const x=new Response('a'),y=x.clone();return [await x.text(),await y.text()]});
+await t('resStaticJson',[201,'application/json','{"a":1}'],async()=>{const x=Response.json({a:1},{status:201});return [x.status,x.headers.get('content-type'),await x.text()]});
+await t('resRedirect',[302,here],()=>{const x=Response.redirect(here);return [x.status,x.headers.get('location')]});
+await t('resRedirectBad','RangeError',()=>err(()=>Response.redirect(here,200)));
+await t('resError',[0,'error'],()=>{const x=Response.error();return [x.status,x.type]});
+await t('resBlobType','text/plain;charset=utf-8',async()=>(await new Response('a').blob()).type);
+await t('resBlobCtorType','image/x',()=>new Response(new Blob(['a'],{type:'image/x'})).headers.get('content-type'));
+await t('resTypedArray',[null,2],async()=>{const x=new Response(new Uint8Array([1,2]));return [x.headers.get('content-type'),(await x.arrayBuffer()).byteLength]});
+await t('resBom','a',()=>new Response('\ufeffa').text());
+await t('resStreamBody','hi',()=>new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode('hi'));c.close()}})).text());
+await t('resJsonErr','SyntaxError',()=>err(()=>new Response('{').json()));
+// Request
+await t('reqDefaults',['GET','same-origin','cors','follow','default','about:client'],()=>{const q=new Request('/a');return [q.method,q.credentials,q.mode,q.redirect,q.cache,q.referrer]});
+await t('reqMethodCase',['POST','patch'],()=>[new Request('/a',{method:'post'}).method,new Request('/a',{method:'patch'}).method]);
+await t('reqGetBody','TypeError',()=>err(()=>new Request('/a',{method:'GET',body:'x'})));
+await t('reqForbidden','TypeError',()=>err(()=>new Request('/a',{method:'TRACE'})));
+await t('reqBadUrl','TypeError',()=>err(()=>new Request('http://[')));
+await t('reqCreds','TypeError',()=>err(()=>new Request('http://u:p@a.test/')));
+await t('reqInherit',['PUT','1','b','same-origin'],async()=>{const a=new Request('/a',{method:'PUT',headers:{x:'1'},body:'b',mode:'same-origin'});const b=new Request(a,{cache:'no-store'});return [b.method,b.headers.get('x'),await b.text(),b.mode]});
+await t('reqUsedAfterInherit',true,()=>{const a=new Request('/a',{method:'POST',body:'b'});new Request(a);return a.bodyUsed});
+await t('reqClone','b',()=>new Request('/a',{method:'POST',body:'b'}).clone().text());
+await t('reqBodyProp','object',()=>typeof new Request('/a',{method:'POST',body:'b'}).body);
+await t('reqSignal',true,()=>{const c=new AbortController();const q=new Request('/a',{signal:c.signal});c.abort();return q.signal.aborted});
+// fetch
+await t('fetchOk',[200,true,here,false,'basic'],async()=>{const x=await fetch(here);return [x.status,x.ok,x.url,x.redirected,x.type]});
+await t('fetch404',[404,false],async()=>{const x=await fetch('/nope-404');return [x.status,x.ok]});
+await t('fetchAbortPre','AbortError',()=>{const c=new AbortController();c.abort();return err(()=>fetch(here,{signal:c.signal}))});
+await t('fetchAbortReason','mine',()=>{const c=new AbortController();const p=fetch(here+'?abort',{signal:c.signal});c.abort('mine');return p.then(()=>'ok',e=>e)});
+await t('fetchBadScheme','TypeError',()=>err(()=>fetch('ftp://a.test/')));
+await t('fetchHead','',async()=>(await fetch(here,{method:'HEAD'})).text());
+await t('fetchData',['text/html',200,'<b>'],async()=>{const x=await fetch('data:text/html,<b>');return [x.headers.get('content-type'),x.status,await x.text()]});
+await t('fetchDataB64','hi',async()=>(await fetch('data:;base64,aGk=')).text());
+await t('fetchDataDefaultType','text/plain;charset=US-ASCII',async()=>(await fetch('data:,x')).headers.get('content-type'));
+await t('fetchBlobType',['a/b','3'],async()=>{const u=URL.createObjectURL(new Blob(['abc'],{type:'a/b'}));const x=await fetch(u);return [x.headers.get('content-type'),x.headers.get('content-length')]});
+await t('fetchRevoked','TypeError',()=>{const u=URL.createObjectURL(new Blob(['a']));URL.revokeObjectURL(u);return err(()=>fetch(u))});
+await t('respImmutable','TypeError',async()=>{const x=await fetch(here);return err(()=>x.headers.set('a','1'))});
+// XHR
+const xhr=(cfg)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open(cfg.m||'GET',cfg.u||here,true);if(cfg.type)x.responseType=cfg.type;const ev=[];x.onreadystatechange=()=>ev.push(x.readyState);x.onload=()=>res({x,ev});x.onerror=()=>rej(new Error('neterr'));x.send(cfg.body)});
+await t('xhrStates',[2,3,4],async()=>[...new Set((await xhr({})).ev)]);
+await t('xhrJson',null,async()=>(await xhr({type:'json'})).x.response);
+await t('xhrAb',true,async()=>(await xhr({type:'arraybuffer'})).x.response.byteLength>10);
+await t('xhrTextErr','InvalidStateError',async()=>{const {x}=await xhr({type:'arraybuffer'});return err(()=>x.responseText)});
+await t('xhrSendUnopened','InvalidStateError',()=>err(()=>new XMLHttpRequest().send()));
+await t('xhrHeaderUnopened','InvalidStateError',()=>err(()=>new XMLHttpRequest().setRequestHeader('a','b')));
+await t('xhrAllHeaders',true,async()=>/^content-type: /m.test((await xhr({})).x.getAllResponseHeaders()));
+await t('xhrData','q',async()=>(await xhr({u:'data:,q'})).x.responseText);
+await t('xhrAbortState',[0,'abort,loadend'],()=>new Promise(res=>{const x=new XMLHttpRequest();x.open('GET',here);const ev=[];x.onabort=()=>ev.push('abort');x.onloadend=()=>{ev.push('loadend');setTimeout(()=>res([x.readyState,ev.join()]),0)};x.send();x.abort()}));
+// URL
+await t('urlParts',['http:','u','h.test','8','/a%20b','?q=1','#f','http://h.test:8'],()=>{const u=new URL('http://u@H.test:8/a b?q=1#f');return [u.protocol,u.username,u.hostname,u.port,u.pathname,u.search,u.hash,u.origin]});
+await t('urlRel','http://a.test/x/c',()=>new URL('../c','http://a.test/x/y/z').href);
+await t('urlIdn','xn--bcher-kva.test',()=>new URL('http://bücher.test/').hostname);
+await t('urlDefaultPort','',()=>new URL('https://a.test:443/').port);
+await t('urlCanParse',[false,true],()=>[URL.canParse('x'),URL.canParse('x','http://a.test')]);
+await t('urlSearchLive','?a=1&b=2',()=>{const u=new URL('http://a.test/?a=1');u.searchParams.append('b','2');return u.search});
+await t('uspEnc','a=%2B+%26',()=>new URLSearchParams({a:'+ &'}).toString());
+await t('uspSort','a=2&a=1&b=3',()=>{const p=new URLSearchParams('b=3&a=2&a=1');p.sort();return p.toString()});
+await t('uspDelVal','a=2',()=>{const p=new URLSearchParams('a=1&a=2');p.delete('a','1');return p.toString()});
+// DOM
+await t('qsaStatic',3,()=>{const l=r.querySelectorAll('p');const x=document.createElement('p');r.append(x);const k=l.length;x.remove();return k});
+await t('liveColl',[3,4],()=>{const l=r.getElementsByTagName('p');const a=l.length;const x=document.createElement('p');r.append(x);const b=l.length;x.remove();return [a,b]});
+await t('selectors',[1,1,2,1,1],()=>[r.querySelectorAll(':scope > .a').length,r.querySelectorAll('.a + .b').length,r.querySelectorAll('p:not([class=a])').length,r.querySelectorAll('p:last-of-type').length,document.querySelectorAll('div:has(> p.b)').length]);
+await t('badSelector','SyntaxError',()=>err(()=>r.querySelector('p[')));
+await t('cloneDeep','<p class="a">1</p>',()=>r.cloneNode(true).firstElementChild.outerHTML);
+await t('normalize',1,()=>{const d=div('');d.append('a','b','');d.normalize();return d.childNodes.length});
+await t('isEqual',true,()=>div('<b x=1>a</b>').isEqualNode(div('<b x="1">a</b>')));
+await t('compare',4,()=>r.children[0].compareDocumentPosition(r.children[1]));
+await t('hierarchyErr','HierarchyRequestError',()=>err(()=>r.firstChild.appendChild(r)));
+await t('notFoundErr','NotFoundError',()=>err(()=>r.removeChild(document.body)));
+await t('replaceWith','<i></i><u></u>',()=>{const d=div('<b></b>');d.firstChild.replaceWith(document.createElement('i'),document.createElement('u'));return d.innerHTML});
+await t('toggleAttr',[true,false],()=>{const d=div('');return [d.toggleAttribute('hidden'),d.toggleAttribute('hidden')]});
+await t('classReplace','c b',()=>{const d=div('');d.className='a b';d.classList.replace('a','c');return d.className});
+await t('datasetSet','<div data-a-b="1"></div>',()=>{const d=document.createElement('div');d.dataset.aB='1';return d.outerHTML});
+await t('textContent','ab',()=>div('a<!--x--><b>b</b>').textContent);
+await t('escape','<p title="&quot;&amp;&lt;&gt;">&lt;&amp;&gt;&nbsp;</p>',()=>{const p=document.createElement('p');p.title='"&<>';p.textContent='<&>\u00a0';return p.outerHTML});
+await t('isConnected',[false,true],()=>{const d=document.createElement('div');const a=d.isConnected;document.body.append(d);const b=d.isConnected;d.remove();return [a,b]});
+await t('getRootNode',true,()=>{const h=document.createElement('div');const s=h.attachShadow({mode:'open'});s.innerHTML='<b></b>';const b=s.firstChild;return b.getRootNode()===s&&b.getRootNode({composed:true})===h});
+await t('eventOnce',1,()=>{const d=div('');let c=0;d.addEventListener('x',()=>c++,{once:true});d.dispatchEvent(new Event('x'));d.dispatchEvent(new Event('x'));return c});
+await t('eventSignal',0,()=>{const d=div('');let c=0;const a=new AbortController();d.addEventListener('x',()=>c++,{signal:a.signal});a.abort();d.dispatchEvent(new Event('x'));return c});
+await t('preventPassive',false,()=>{const d=div('');d.addEventListener('x',e=>e.preventDefault(),{passive:true});const e=new Event('x',{cancelable:true});d.dispatchEvent(e);return e.defaultPrevented});
+await t('composedPath',['B','DIV'],()=>{const d=div('<b></b>');let p;d.addEventListener('x',e=>p=e.composedPath().map(n=>n.nodeName));d.firstChild.dispatchEvent(new Event('x',{bubbles:true}));return p});
+await t('moRecords',[['childList',1,0],['attributes','x',null],['characterData','t']],()=>{const d=div('');const o=new MutationObserver(()=>{});o.observe(d,{childList:true,attributes:true,attributeOldValue:true,characterData:true,characterDataOldValue:true,subtree:true});const tn=document.createTextNode('t');d.append(tn);d.setAttribute('x','1');tn.data='u';return o.takeRecords().map(m=>m.type==='childList'?[m.type,m.addedNodes.length,m.removedNodes.length]:m.type==='attributes'?[m.type,m.attributeName,m.oldValue]:[m.type,m.oldValue])});
+await t('inputValue',['a','b','a'],()=>{const f=document.createElement('form');f.innerHTML='<input value=a>';const i=f.firstChild;const x=i.value;i.value='b';const y=i.value;f.reset();return [x,y,i.value]});
+await t('radioGroup',[false,true],()=>{const f=document.createElement('form');f.innerHTML='<input type=radio name=q checked><input type=radio name=q>';f.children[1].checked=true;return [f.children[0].checked,f.children[1].checked]});
+await t('selectApi',['b',1,2],()=>{const s=document.createElement('select');s.innerHTML='<option>a</option><option>b</option>';s.value='b';return [s.value,s.selectedIndex,s.options.length]});
+await t('anchorUrl',['a.test','?q','http://a.test/p?q'],()=>{const a=document.createElement('a');a.href='http://a.test/p?q';return [a.host,a.search,String(a)]});
+await t('importNode',[true,true],()=>{const d=new DOMParser().parseFromString('<b>x</b>','text/html');const b=document.importNode(d.body.firstChild,true);return [b.ownerDocument===document,b.textContent==='x']});
+await t('adopt',true,()=>{const d=document.implementation.createHTMLDocument('t');const e=d.createElement('i');document.adoptNode(e);return e.ownerDocument===document});
+await t('title','zz',()=>{const o=document.title;document.title='zz';const v=document.querySelector('title').textContent;document.title=o;return v});
+await t('insertBeforeNull',2,()=>{const d=div('<b></b>');d.insertBefore(document.createElement('i'),null);return d.children.length});
+await t('fragAppend',[2,0],()=>{const f=document.createDocumentFragment();f.append(div(''),div(''));const d=div('');d.append(f);return [d.children.length,f.childNodes.length]});
+await t('createElErr','InvalidCharacterError',()=>err(()=>document.createElement('a b')));
+await t('nsAttr','v',()=>{const d=div('');d.setAttributeNS('urn:x','p:a','v');return d.getAttributeNS('urn:x','a')});
+const bom='\ufeff{"a":1}';
+await t('bomResponseJson',{a:1},()=>new Response(bom).json());
+await t('bomResponseText',7,async()=>(await new Response(bom).text()).length);
+await t('bomRequestJson',{a:1},()=>new Request(here,{method:'POST',body:bom}).json());
+await t('bomStreamJson',{a:1},()=>new Response(new Blob([bom]).stream()).json());
+await t('bomBytesKept',10,async()=>(await new Response(bom).arrayBuffer()).byteLength);
+const bomXhr=type=>new Promise(ok=>{const x=new XMLHttpRequest();x.open('GET','data:application/json,%EF%BB%BF%7B%22a%22%3A1%7D');x.responseType=type;x.onload=()=>ok(type?x.response:x.responseText.length);x.send()});
+await t('bomXhrJson',{a:1},()=>bomXhr('json'));
+await t('bomXhrText',7,()=>bomXhr(''));
+document.body.dataset.done='1';
+})();
+</script></body></html>

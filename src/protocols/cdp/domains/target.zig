@@ -198,6 +198,17 @@ fn disposeBrowserContext(cmd: *CDP.Command) !void {
     if (cmd.cdp.disposeBrowserContext(params.browserContextId) == false) {
         return cmd.sendError(-32602, "No browser context with the given id found", .{});
     }
+    // The context's targets go with it; tell the client before replying so it
+    // does not keep routing commands to their sessions.
+    if (cmd.browser_context) |bc| {
+        if (bc.session_id) |session_id| {
+            try cmd.sendEvent("Target.detachedFromTarget", .{
+                .sessionId = session_id,
+                .targetId = if (bc.target_id) |*target| @as(?[]const u8, target) else null,
+            }, .{});
+            bc.session_id = null;
+        }
+    }
     try cmd.sendResult(null, .{});
 }
 

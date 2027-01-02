@@ -904,7 +904,11 @@ pub fn hasRunnableJsWork(self: *const ScriptManagerBase) bool {
 /// script body to the central scheduler whenever curl mutation/completion
 /// ownership is active.
 fn canEvalScriptsFromHttpCallback(self: *const ScriptManagerBase) bool {
-    if (self.client.mutationsBlocked()) return false;
+    // With no script left there is nothing to wait for, only lifecycle events
+    // to dispatch. Requiring curl to be idle would starve a child frame whose
+    // scheduler is pumped from inside message processing.
+    const scripts_left = self.hasPendingEvaluateWork() or self.hasIncompleteLifecycleScripts();
+    if (scripts_left and self.client.mutationsBlocked()) return false;
     const env = &self.owner.parentFrame()._page.session.browser.env;
     if (env.anyContextOnV8Stack()) return false;
     return true;
@@ -939,22 +943,27 @@ pub fn evaluatePendingWhenCentral(self: *ScriptManagerBase) void {
     // Even an empty script queue needs the lifecycle tail after parsing.
     // Do not use isDocumentParsing(): it tracks tokenizer activity, not
     // whether the document has actually dispatched DOMContentLoaded.
-    const owe_tail = if (self.static_scripts_done and self.tail_hook != null and self.defer_scripts.first == null) switch (self.owner) {
-        .frame => |frame| frame._load_state == .parsing or
-            (frame._load_state == .load and !frame._script_manager.frame_notified_of_completion and
-                self.async_scripts.first == null and self.pending_element_callbacks == 0),
-        .worker => false,
-    } else false;
     const need =
         self.evaluate_pending or
         self.hasPendingEvaluateWork() or
-        owe_tail;
+        self.owesLifecycleTail();
     if (!need) return;
     if (self.is_evaluating) {
         self.evaluate_pending = true;
         return;
     }
     self.evaluate();
+}
+
+/// Every script has run but DOMContentLoaded or load is still undelivered.
+fn owesLifecycleTail(self: *const ScriptManagerBase) bool {
+    if (!self.static_scripts_done or self.tail_hook == null or self.defer_scripts.first != null) return false;
+    return switch (self.owner) {
+        .frame => |frame| frame._load_state == .parsing or
+            (frame._load_state == .load and !frame._script_manager.frame_notified_of_completion and
+                self.async_scripts.first == null and self.pending_element_callbacks == 0),
+        .worker => false,
+    };
 }
 
 pub fn scheduleDeferredEvaluate(self: *ScriptManagerBase) void {
@@ -1092,7 +1101,9 @@ pub fn evaluate(self: *ScriptManagerBase) void {
         }
 
         if (!self.canEvalScriptsFromHttpCallback()) {
-            if (self.hasPendingEvaluateWork() or self.hasIncompleteLifecycleScripts()) {
+            // A document with no script left still needs another turn to
+            // deliver its lifecycle events; nothing else will ask for it.
+            if (self.hasPendingEvaluateWork() or self.hasIncompleteLifecycleScripts() or self.owesLifecycleTail()) {
                 self.queueDeferredEvaluateOnly(0);
             }
             return;
@@ -1221,6 +1232,9 @@ pub const Script = struct {
     complete: bool,
     status: u16 = 0,
     source: Source,
+    /// The element named a data: URL. Its bytes are inline, but it is still an
+    /// external script and reports load/error.
+    from_data_url: bool = false,
     url: []const u8,
     arena: Allocator,
     extra: Extra,
@@ -1986,7 +2000,7 @@ pub const Script = struct {
     fn executeCallback(self: *const Script, typ: String) void {
         // Inline scripts do not have a resource-load lifecycle. Only external
         // scripts dispatch load/error on HTMLScriptElement.
-        if (self.source == .@"inline") return;
+        if (self.source == .@"inline" and !self.from_data_url) return;
         // Resource completion events are HTML tasks. Dispatching directly from
         // the fetch/evaluation pipeline re-enters page JavaScript before the
         // current host operation or framework commit has unwound. Keep every

@@ -259,7 +259,10 @@ fn resolveHitOnce(root_frame: *Frame, x: f64, y: f64, fast: bool) !?Frame.InputH
     // keep that exact target and local coordinates. The activation heuristic
     // must not move a coordinate click to a different document or element.
     if (raw.frame != root_frame or raw.element.getTag() == .iframe) return raw;
-    return try refineInputHit(raw, fast);
+    // A protocol client names a point and verifies what received it, as for a
+    // real pointer: never move the point or retarget it.
+    if (fast) return raw;
+    return try refineInputHit(raw, false);
 }
 
 fn isActionableHit(hit: Frame.InputHit, root_frame: *Frame) bool {

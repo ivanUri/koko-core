@@ -25,7 +25,13 @@ pub fn setHTML(target: *Node, html: []const u8, frame: *Frame) !void {
     const owner = target.ownerFrame(frame);
     const fragment = (try DocumentFragment.init(owner)).asNode();
     if (html.len > 0) {
-        try owner.parseHtmlAsChildren(fragment, html);
+        const context = if (target.is(ShadowRoot)) |root|
+            root._host
+        else if (target.is(Node.Element.Html.Template)) |template|
+            template.asElement()
+        else
+            target.is(Node.Element);
+        try owner.parseHtmlAsChildrenInContext(fragment, html, context);
         try convertShadowTemplates(fragment, owner);
     }
     try target.replaceChildren(&.{.{ .node = fragment }}, owner);

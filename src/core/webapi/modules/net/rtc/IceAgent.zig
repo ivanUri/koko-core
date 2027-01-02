@@ -573,6 +573,18 @@ fn sendStunBindingRequest(self: *IceAgent) !void {
     log.info(.webrtc, "STUN binding request sent", .{ .port = self._sock_port });
 }
 
+fn unspecifiedBase(base: net.Address) net.Address {
+    var hidden = base;
+    if (base.any.family == std.posix.AF.INET) {
+        hidden.in.addr = 0;
+        hidden.in.port = std.mem.nativeToBig(u16, 9);
+    } else {
+        hidden.in6.addr = @splat(0);
+        hidden.in6.port = std.mem.nativeToBig(u16, 9);
+    }
+    return hidden;
+}
+
 fn handleSrflxResponse(self: *IceAgent, resp: StunClient.BindingResponse) !void {
     // Verify transaction ID
     if (!std.mem.eql(u8, &resp.transaction_id, &self._stun_tid)) return;
@@ -610,7 +622,9 @@ fn handleSrflxResponse(self: *IceAgent, resp: StunClient.BindingResponse) !void 
         .priority = priority,
         .addr = resp.mapped_addr,
         .typ = .srflx,
-        .related_addr = base_addr,
+        // The base is a local address, which a candidate must not disclose
+        // (RFC 8839 allows the unspecified address and port 9 in its place).
+        .related_addr = unspecifiedBase(base_addr),
     };
 
     if (self._local.len < MAX_LOCAL_CANDIDATES) {

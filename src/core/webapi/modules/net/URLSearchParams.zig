@@ -237,7 +237,7 @@ fn getBySymbol(obj: js.Object, local: *const js.Local, symbol: *const js.v8.Symb
     return .{ .local = local, .handle = js_val_handle };
 }
 
-fn hasIterator(obj: js.Object, exec: *const Execution) !bool {
+pub fn hasIterator(obj: js.Object, exec: *const Execution) !bool {
     const local = exec.context.local orelse return false;
     const iterator_sym = js.v8.v8__Symbol__GetIterator(local.isolate.handle).?;
     const val = try getBySymbol(obj, local, iterator_sym);
@@ -261,7 +261,7 @@ fn closeIteratorAfterFailure(iter_obj: js.Object) void {
     _ = return_fn.callWithThis(js.Value, iter_obj, .{}) catch return;
 }
 
-fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Execution) !KeyValueList {
+pub fn paramsFromIterator(allocator: Allocator, obj: js.Object, exec: *const Execution) !KeyValueList {
     const local = exec.context.local orelse return error.InvalidArgument;
     const iterator_sym = js.v8.v8__Symbol__GetIterator(local.isolate.handle).?;
     const iter_method = try getBySymbol(obj, local, iterator_sym);

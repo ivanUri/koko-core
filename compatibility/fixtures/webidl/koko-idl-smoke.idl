@@ -55,7 +55,7 @@ interface TextDecoder {
   readonly attribute DOMString encoding;
   readonly attribute boolean fatal;
   readonly attribute boolean ignoreBOM;
-  USVString decode(optional Uint8Array input, optional TextDecoderDecodeOptions options = {});
+  USVString decode(optional BufferSource input, optional TextDecoderDecodeOptions options = {});
 };
 
 dictionary TextDecoderDecodeOptions {

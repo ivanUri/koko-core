@@ -306,7 +306,7 @@ fn dispatchNode(self: *EventManager, target: *Node, event: *Event, comptime opts
             was_handled = true;
             event._current_target = target_et;
 
-            EventManagerBase.invokeListener(local, local.ctx, local.toLocal(inline_handler), target_et, event, "inline handler");
+            EventManagerBase.invokeHandler(local, inline_handler, target_et, event, "inline handler");
 
             if (event._stop_propagation) {
                 return;
@@ -339,7 +339,7 @@ fn dispatchNode(self: *EventManager, target: *Node, event: *Event, comptime opts
                 if (event._needs_retargeting) {
                     event._target = getAdjustedTarget(original_target, current_target);
                 }
-                EventManagerBase.invokeListener(local, local.ctx, local.toLocal(handler), current_target, event, "inline handler");
+                EventManagerBase.invokeHandler(local, handler, current_target, event, "inline handler");
                 event._target = original_target;
                 if (event._stop_immediate_propagation) break;
             }
@@ -429,11 +429,7 @@ fn dispatchPhase(self: *EventManager, list: *std.DoublyLinkedList, current_targe
         defer event.setPassiveListener(false);
 
         // Listener exceptions are reported, not propagated, so dispatch can continue.
-        switch (listener.function) {
-            .value => |value| EventManagerBase.invokeListener(local, local.ctx, local.toLocal(value), current_target, event, "listener"),
-            .string => |string| EventManagerBase.invokeListenerString(frame.call_arena, local, local.ctx, string.str(), "listener string"),
-            .object => |obj_global| EventManagerBase.invokeListenerObject(local, local.ctx, local.toLocal(obj_global), event, "listener object"),
-        }
+        EventManagerBase.invokeRegistered(frame.call_arena, local, listener, current_target, event, "listener");
 
         // Restore original target (only if we changed it)
         if (event._needs_retargeting) {

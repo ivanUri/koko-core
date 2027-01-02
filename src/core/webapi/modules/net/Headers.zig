@@ -2,6 +2,8 @@ const std = @import("std");
 
 const js = @import("../../../js/js.zig");
 
+const URLSearchParams = @import("URLSearchParams.zig");
+const String = @import("../../../../support/string.zig").String;
 const KeyValueList = @import("../dom/KeyValueList.zig");
 
 const ForbiddenHeaders = @import("ForbiddenHeaders.zig");
@@ -11,6 +13,8 @@ const Allocator = std.mem.Allocator;
 const Headers = @This();
 
 _list: KeyValueList,
+/// Headers of a response from the network cannot be changed by script.
+_immutable: bool = false,
 
 pub const InitOpts = union(enum) {
     obj: *Headers,
@@ -21,17 +25,43 @@ pub const InitOpts = union(enum) {
 pub fn init(opts_: ?InitOpts, exec: *const Execution) !*Headers {
     const list = if (opts_) |opts| switch (opts) {
         .obj => |obj| try KeyValueList.copy(exec.arena, obj._list),
-        .js_obj => |js_obj| try KeyValueList.fromJsObject(exec.arena, js_obj, normalizeHeaderName, exec.buf),
+        // Any iterable of pairs (a Map, say) is a sequence, not a record.
+        .js_obj => |js_obj| if (try URLSearchParams.hasIterator(js_obj, exec))
+            try normalizedPairs(try URLSearchParams.paramsFromIterator(exec.call_arena, js_obj, exec), exec)
+        else
+            try KeyValueList.fromJsObject(exec.arena, js_obj, normalizeHeaderName, exec.buf),
         .strings => |kvs| try KeyValueList.fromArray(exec.arena, kvs, normalizeHeaderName, exec.buf),
     } else KeyValueList.init();
+
+    for (list._entries.items) |*entry| {
+        const value = try normalizeHeaderValue(entry.value.str());
+        if (value.len != entry.value.str().len) entry.value = try String.init(exec.arena, value, .{});
+    }
 
     return exec._factory.create(Headers{
         ._list = list,
     });
 }
 
-pub fn append(self: *Headers, name: []const u8, value: []const u8, exec: *const Execution) !void {
-    if (!isValidHeaderName(name)) return error.TypeError;
+fn normalizedPairs(pairs: KeyValueList, exec: *const Execution) !KeyValueList {
+    var list = KeyValueList.init();
+    for (pairs._entries.items) |entry| {
+        if (!isValidHeaderName(entry.name.str())) return error.TypeError;
+        try list.append(exec.arena, normalizeHeaderName(entry.name.str(), exec.buf), entry.value.str());
+    }
+    return list;
+}
+
+/// Surrounding whitespace is not part of a value; line breaks and NUL are invalid.
+fn normalizeHeaderValue(value: []const u8) error{TypeError}![]const u8 {
+    const trimmed = std.mem.trim(u8, value, " \t\r\n");
+    if (std.mem.findAny(u8, trimmed, "\x00\r\n") != null) return error.TypeError;
+    return trimmed;
+}
+
+pub fn append(self: *Headers, name: []const u8, raw_value: []const u8, exec: *const Execution) !void {
+    if (self._immutable or !isValidHeaderName(name)) return error.TypeError;
+    const value = try normalizeHeaderValue(raw_value);
     if (ForbiddenHeaders.shouldOmitRequestHeader(name, value, exec.buf, exec.call_arena)) return;
     const normalized_name = normalizeHeaderName(name, exec.buf);
     try self._list.append(exec.arena, normalized_name, value);
@@ -45,7 +75,7 @@ pub fn appendResponse(self: *Headers, name: []const u8, value: []const u8, exec:
 }
 
 pub fn delete(self: *Headers, name: []const u8, exec: *const Execution) !void {
-    if (!isValidHeaderName(name)) return error.TypeError;
+    if (self._immutable or !isValidHeaderName(name)) return error.TypeError;
     const normalized_name = normalizeHeaderName(name, exec.buf);
     self._list.delete(normalized_name, null);
 }
@@ -70,8 +100,9 @@ pub fn has(self: *const Headers, name: []const u8, exec: *const Execution) !bool
     return self._list.has(normalized_name);
 }
 
-pub fn set(self: *Headers, name: []const u8, value: []const u8, exec: *const Execution) !void {
-    if (!isValidHeaderName(name)) return error.TypeError;
+pub fn set(self: *Headers, name: []const u8, raw_value: []const u8, exec: *const Execution) !void {
+    if (self._immutable or !isValidHeaderName(name)) return error.TypeError;
+    const value = try normalizeHeaderValue(raw_value);
     if (ForbiddenHeaders.shouldOmitRequestHeader(name, value, exec.buf, exec.call_arena)) return;
     const normalized_name = normalizeHeaderName(name, exec.buf);
     try self._list.set(exec.arena, normalized_name, value);

@@ -218,6 +218,74 @@ pub fn invokeListenerObject(
     }
 }
 
+/// The live realm matching an owner recorded earlier, or null once destroyed.
+fn liveRealm(env: *js.Env, realm: *const js.Context, realm_id: usize) ?*js.Context {
+    for (env.contexts[0..env.context_count]) |ctx| {
+        if (ctx == realm and ctx.id == realm_id) return ctx;
+    }
+    return null;
+}
+
+/// Runs a callback in the realm that created it: an isolated world or another
+/// frame may listen on a target that `local`'s realm dispatches on.
+pub fn invokeHandler(
+    local: *const js.Local,
+    handler: js.Function.Global,
+    this: anytype,
+    event: *Event,
+    context: []const u8,
+) void {
+    const owner = handler.owner orelse local.ctx;
+    if (owner == local.ctx) {
+        const func = globalToFunction(handler, local) orelse return;
+        return invokeListener(local, local.ctx, func, this, event, context);
+    }
+
+    const ctx = liveRealm(local.ctx.env, owner, handler.owner_id) orelse return;
+    var scope: js.Local.Scope = undefined;
+    if (!ctx.tryLocalScope(&scope)) return;
+    defer scope.deinit();
+    const func = globalToFunction(handler, &scope.local) orelse return;
+    invokeListener(&scope.local, ctx, func, this, event, context);
+}
+
+/// `invokeHandler` for the `handleEvent` form of a listener.
+fn invokeObjectHandler(
+    local: *const js.Local,
+    listener: *const Listener,
+    obj: js.Object.Global,
+    event: *Event,
+    context: []const u8,
+) void {
+    const ctx = liveRealm(local.ctx.env, listener.realm, listener.realm_id) orelse return;
+    if (!ctx.execution.canEnterJs(.allow_draining)) return;
+    if (ctx == local.ctx) {
+        return invokeListenerObject(local, ctx, local.toLocal(obj), event, context);
+    }
+
+    var scope: js.Local.Scope = undefined;
+    if (!ctx.tryLocalScope(&scope)) return;
+    defer scope.deinit();
+    invokeListenerObject(&scope.local, ctx, scope.local.toLocal(obj), event, context);
+}
+
+/// Invokes one `addEventListener` registration.
+pub fn invokeRegistered(
+    arena: Allocator,
+    local: *const js.Local,
+    listener: *const Listener,
+    this: anytype,
+    event: *Event,
+    context: []const u8,
+) void {
+    // Read before running script: the callback may remove the listener.
+    switch (listener.function) {
+        .value => |value| invokeHandler(local, value, this, event, context),
+        .string => |string| invokeListenerString(arena, local, local.ctx, string.str(), context),
+        .object => |obj| invokeObjectHandler(local, listener, obj, event, context),
+    }
+}
+
 pub fn invokeListenerString(
     arena: Allocator,
     local: *const js.Local,
@@ -327,8 +395,15 @@ pub fn register(self: *EventManagerBase, target: *EventTarget, typ: []const u8, 
         .object => |o| Function{ .object = try o.persist() },
     };
 
+    const realm = switch (callback) {
+        .function => |f| f.local.ctx,
+        .object => |o| o.local.ctx,
+    };
+
     const listener = try self.listener_pool.create(self.arena);
     listener.* = .{
+        .realm = realm,
+        .realm_id = realm.id,
         .node = .{},
         .once = opts.once,
         .capture = opts.capture,
@@ -519,14 +594,7 @@ pub fn dispatchDirect(
         defer event.setPassiveListener(false);
 
         // Listener exceptions are reported, not propagated, so dispatch can continue.
-        switch (listener.function) {
-            .value => |value| {
-                const func = globalToFunction(value, local) orelse continue;
-                invokeListener(local, ctx, func, target, event, opts.context);
-            },
-            .string => |string| invokeListenerString(arena, local, ctx, string.str(), opts.context),
-            .object => |obj_global| invokeListenerObject(local, ctx, local.toLocal(obj_global), event, opts.context),
-        }
+        invokeRegistered(arena, local, listener, target, event, opts.context);
 
         if (event._stop_immediate_propagation) {
             return;
@@ -631,6 +699,10 @@ pub const Listener = struct {
     capture: bool,
     passive: bool,
     function: Function,
+    /// Realm that registered the listener. It may already be gone, so it is
+    /// only compared against the live realms, never read directly.
+    realm: *const js.Context,
+    realm_id: usize,
     signal: ?*@import("../webapi/modules/abort/AbortSignal.zig") = null,
     node: std.DoublyLinkedList.Node,
     removed: bool = false,

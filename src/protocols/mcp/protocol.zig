@@ -7,6 +7,7 @@ pub const Version = enum {
     @"2025-11-25",
 
     pub const default: Version = .@"2024-11-05";
+    pub const latest: Version = .@"2025-11-25";
 };
 
 pub const Request = struct {

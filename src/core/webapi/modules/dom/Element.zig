@@ -570,7 +570,7 @@ pub fn setOuterHTML(self: *Element, html: []const u8, frame: *Frame) !void {
     owner_frame.domChangedForNode(node);
     if (html.len > 0) {
         const fragment = (try Node.DocumentFragment.init(owner_frame)).asNode();
-        try owner_frame.parseHtmlAsChildren(fragment, html);
+        try owner_frame.parseHtmlAsChildrenInContext(fragment, html, parent.is(Element));
         try owner_frame.insertAllChildrenBefore(fragment, parent, node);
     }
 

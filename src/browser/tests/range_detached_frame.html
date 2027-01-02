@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><body>
+<script>
+window.testing={assertOk:()=>document.body.id==="pass"};
+function check(ok,message){if(!ok){document.body.textContent=message;throw new Error(message);}}
+
+// A browsing context owns the live ranges created in it. Removing it must
+// release them all, including ones script still holds, and terminate.
+(async()=>{
+const iframe=document.createElement("iframe");
+const loaded=new Promise(resolve=>iframe.onload=resolve);
+document.body.appendChild(iframe);
+await loaded;
+
+window.ranges=[new iframe.contentWindow.Range(),new iframe.contentWindow.Range()];
+iframe.remove();
+check(iframe.contentWindow===null,"frame detached");
+// The child context is torn down by a later task.
+await new Promise(resolve=>setTimeout(resolve,20));
+check(window.ranges.length===2,"ranges still referenced");
+
+document.body.id="pass";
+})();
+</script>
+</body>

@@ -86,6 +86,7 @@ pub const PageTypes = &.{
     @import("./modules/element/Attribute.zig"),
     @import("./modules/element/Html.zig"),
     @import("./modules/element/html/IFrame.zig"),
+    @import("./modules/permissions/PermissionsPolicy.zig"),
     @import("./modules/element/html/Anchor.zig"),
     @import("./modules/element/html/Area.zig"),
     @import("./modules/element/html/Audio.zig"),

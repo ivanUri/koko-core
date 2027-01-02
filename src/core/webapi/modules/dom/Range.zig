@@ -750,6 +750,9 @@ const testing = @import("../../../../testing/testing.zig");
 test "WebApi: Range" {
     try testing.htmlRunner("range.html", .{});
 }
+test "WebApi: Range in a removed iframe" {
+    try testing.htmlRunner("range_detached_frame.html", .{});
+}
 test "WebApi: Range mutations" {
     try testing.htmlRunner("range_mutations.html", .{});
 }

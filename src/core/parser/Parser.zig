@@ -158,10 +158,43 @@ pub fn parseXML(self: *Parser, xml: []const u8) void {
     );
 }
 
+/// The HTML fragment parsing context element. Only names that change how
+/// markup is tokenized or treed are passed on; any other HTML element parses
+/// as body content, so that creating the context never runs author code.
+pub const FragmentContext = struct {
+    name: []const u8 = "body",
+    namespace: u8 = 0,
+
+    pub fn of(element: *const Element) FragmentContext {
+        switch (element._namespace) {
+            .svg => return .{ .name = element.getLocalName(), .namespace = 1 },
+            .mathml => return .{ .name = element.getLocalName(), .namespace = 2 },
+            .html => {},
+            else => return .{},
+        }
+        const significant = std.StaticStringMap(void).initComptime(.{
+            .{"caption"},  .{"colgroup"}, .{"frameset"},  .{"head"},   .{"html"},
+            .{"noembed"},  .{"noframes"}, .{"plaintext"}, .{"script"}, .{"select"},
+            .{"style"},    .{"table"},    .{"tbody"},     .{"td"},     .{"template"},
+            .{"textarea"}, .{"tfoot"},    .{"th"},        .{"thead"},  .{"title"},
+            .{"tr"},       .{"xmp"},
+        });
+        const name = element.getLocalName();
+        return if (significant.has(name)) .{ .name = name } else .{};
+    }
+};
+
 pub fn parseFragment(self: *Parser, html: []const u8) !void {
+    return self.parseFragmentIn(html, .{});
+}
+
+pub fn parseFragmentIn(self: *Parser, html: []const u8, context: FragmentContext) !void {
     const result = h5e.html5ever_parse_fragment(
         html.ptr,
         html.len,
+        context.name.ptr,
+        context.name.len,
+        context.namespace,
         &self.container,
         self,
         createElementCallback,
@@ -269,7 +302,8 @@ fn createElementCallback(ctx: *anyopaque, data: *anyopaque, qname: h5e.QualName,
 }
 
 fn createXMLElementCallback(ctx: *anyopaque, data: *anyopaque, qname: h5e.QualName, attributes: h5e.AttributeIterator) callconv(.c) ?*anyopaque {
-    return _createElementCallbackWithDefaultnamespace(ctx, data, qname, attributes, .xml);
+    // An XML element with no namespace declaration is in no namespace.
+    return _createElementCallbackWithDefaultnamespace(ctx, data, qname, attributes, .null);
 }
 
 fn _createElementCallbackWithDefaultnamespace(ctx: *anyopaque, data: *anyopaque, qname: h5e.QualName, attributes: h5e.AttributeIterator, default_namespace: Element.Namespace) ?*anyopaque {

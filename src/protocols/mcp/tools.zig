@@ -675,19 +675,65 @@ fn handleEvaluate(server: *Server, arena: std.mem.Allocator, id: std.json.Value,
     try_catch.init(&ls.local);
     defer try_catch.deinit();
 
-    const js_result = ls.local.compileAndRun(args.script, null) catch |err| {
+    var js_result = ls.local.compileAndRun(args.script, null) catch |err| {
         const caught = try_catch.caughtOrError(arena, err);
         var aw: std.Io.Writer.Allocating = .init(arena);
         try caught.format(&aw.writer);
-
-        const content = [_]protocol.TextContent([]const u8){.{ .text = aw.written() }};
-        return server.sendResult(id, protocol.CallToolResult([]const u8){ .content = &content, .isError = true });
+        return sendEvaluation(server, id, aw.written(), true);
     };
 
-    const str_result = js_result.toStringSliceWithAlloc(arena) catch "undefined";
+    // A promise is awaited, as the caller wants its value.
+    var settled: js.Local.Scope = undefined;
+    var has_settled_scope = false;
+    defer if (has_settled_scope) settled.deinit();
 
-    const content = [_]protocol.TextContent([]const u8){.{ .text = str_result }};
-    try server.sendResult(id, protocol.CallToolResult([]const u8){ .content = &content });
+    if (js_result.isPromise()) {
+        const promise: js.Promise = .{ .local = &ls.local, .handle = @ptrCast(js_result.handle) };
+        const pending = try promise.temp();
+        defer pending.release();
+
+        var runner = try server.session.runner(.{});
+        runner.waitForPromise(frame, pending, args.timeout orelse 10000) catch |err| {
+            const message = switch (err) {
+                error.Timeout => "Timed out waiting for the promise to settle",
+                error.Navigated => "The page navigated before the promise settled",
+                else => @errorName(err),
+            };
+            return sendEvaluation(server, id, message, true);
+        };
+
+        frame.js.localScope(&settled);
+        has_settled_scope = true;
+        const done = pending.local(&settled.local);
+        js_result = .{
+            .local = &settled.local,
+            .handle = js.v8.v8__Promise__Result(done.handle).?,
+        };
+        if (js.v8.v8__Promise__State(done.handle) == js.v8.kRejected) {
+            const reason = evaluationText(arena, js_result);
+            const message = try std.fmt.allocPrint(arena, "exception: {s}", .{reason});
+            return sendEvaluation(server, id, message, true);
+        }
+    }
+
+    try sendEvaluation(server, id, evaluationText(arena, js_result), false);
+}
+
+fn sendEvaluation(server: *Server, id: std.json.Value, text: []const u8, is_error: bool) !void {
+    const content = [_]protocol.TextContent([]const u8){.{ .text = text }};
+    try server.sendResult(id, protocol.CallToolResult([]const u8){ .content = &content, .isError = is_error });
+}
+
+/// Render a value as text: data as JSON, everything else as JavaScript
+/// converts it to a string.
+fn evaluationText(arena: std.mem.Allocator, value: js.Value) []const u8 {
+    const string = value.toStringSliceWithAlloc(arena) catch "undefined";
+    // An Error's own properties are not what identifies it.
+    if (!value.isObject() or value.isFunction() or value.isNativeError()) return string;
+    const json = value.toJson(arena) catch return string;
+    // Host objects such as nodes serialize to nothing.
+    if (std.mem.eql(u8, json, "{}") and !std.mem.eql(u8, string, "[object Object]")) return string;
+    return json;
 }
 
 fn handleAddInitScript(server: *Server, arena: std.mem.Allocator, id: std.json.Value, arguments: ?std.json.Value) !void {
@@ -1162,6 +1208,15 @@ fn performGoto(server: *Server, url: [:0]const u8, id: std.json.Value, timeout: 
         try server.sendError(id, .InternalError, "Error waiting for page load");
         return error.NavigationFailed;
     };
+
+    // A network failure completes with an internal error document.
+    const loaded = session.currentFrame() orelse return;
+    if (loaded._navigation_error) |err| {
+        var buffer: [128]u8 = undefined;
+        const message = std.fmt.bufPrint(&buffer, "Navigation failed: {s}", .{@errorName(err)}) catch "Navigation failed";
+        try server.sendError(id, .InternalError, message);
+        return error.NavigationFailed;
+    }
 }
 
 const router = @import("router.zig");
@@ -1552,6 +1607,64 @@ test "MCP - waitForSelector: timeout" {
         .id = 1,
         .@"error" = struct {}{},
     }, out.written());
+}
+
+fn testEvaluate(server: *Server, out: *std.Io.Writer.Allocating, script: []const u8) ![]const u8 {
+    out.clearRetainingCapacity();
+    const msg = try std.json.Stringify.valueAlloc(testing.arena_allocator, .{
+        .jsonrpc = "2.0",
+        .id = 1,
+        .method = "tools/call",
+        .params = .{ .name = "evaluate", .arguments = .{ .script = script, .timeout = 500 } },
+    }, .{});
+    try router.handleMessage(server, testing.arena_allocator, msg);
+    return out.written();
+}
+
+test "MCP - evaluate returns JSON and awaits promises" {
+    defer testing.reset();
+    var out: std.Io.Writer.Allocating = .init(testing.arena_allocator);
+    const server = try testLoadPage("about:blank", &out.writer);
+    defer server.deinit();
+
+    const cases = [_]struct { script: []const u8, text: []const u8, is_error: bool = false }{
+        .{ .script = "({a: [1, 'x']})", .text = "{\"a\":[1,\"x\"]}" },
+        .{ .script = "({})", .text = "{}" },
+        .{ .script = "'plain'", .text = "plain" },
+        .{ .script = "Promise.resolve(5)", .text = "5" },
+        .{ .script = "new Promise(r => setTimeout(() => r({ok: true}), 20))", .text = "{\"ok\":true}" },
+        .{ .script = "Promise.reject(new Error('nope'))", .text = "exception: Error: nope", .is_error = true },
+        .{ .script = "new Promise(() => {})", .text = "Timed out waiting for the promise to settle", .is_error = true },
+    };
+    for (cases) |case| {
+        const response = try testEvaluate(server, &out, case.script);
+        try testing.expectJson(.{ .id = 1, .result = .{
+            .isError = case.is_error,
+            .content = &.{.{ .type = "text", .text = case.text }},
+        } }, response);
+    }
+
+    const thrown = try testEvaluate(server, &out, "throw new Error('boom')");
+    try std.testing.expect(std.mem.indexOf(u8, thrown, "boom") != null);
+}
+
+test "MCP - goto reports a failed navigation" {
+    defer testing.reset();
+    var out: std.Io.Writer.Allocating = .init(testing.arena_allocator);
+    const server = try testLoadPage("about:blank", &out.writer);
+    defer server.deinit();
+
+    // Nothing listens on port 1.
+    try std.testing.expectError(error.NavigationFailed, router.handleMessage(server, testing.arena_allocator,
+        \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"goto","arguments":{"url":"http://127.0.0.1:1/"}}}
+    ));
+    try testing.expectJson(.{ .id = 1, .@"error" = struct {}{} }, out.written());
+
+    out.clearRetainingCapacity();
+    try router.handleMessage(server, testing.arena_allocator,
+        \\{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"goto","arguments":{"url":"data:text/html,<p>ok</p>"}}}
+    );
+    try std.testing.expect(std.mem.indexOf(u8, out.written(), "Navigated successfully.") != null);
 }
 
 fn testLoadPage(url: [:0]const u8, writer: *std.Io.Writer) !*Server {

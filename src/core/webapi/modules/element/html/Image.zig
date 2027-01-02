@@ -25,6 +25,15 @@ _natural_width: u32 = 0,
 _natural_height: u32 = 0,
 /// Density of the srcset candidate being loaded; natural sizes are divided by it.
 _density: f64 = 1,
+/// decode() promises waiting on the current request.
+_pending_decodes: std.ArrayList(PendingDecode) = .empty,
+
+const PendingDecode = struct {
+    resolver: js.PromiseResolver.Global,
+    /// The realm that created the promise; always the one loading the image.
+    frame: *Frame,
+    url: [:0]const u8,
+};
 
 /// The URL that src, srcset and sizes select, before resolution.
 fn selectedSource(self: *const Image, frame: *Frame) ?SrcSet.Selected {
@@ -424,6 +433,88 @@ fn decodedImageDimensions(self: *const Image, encoded: Encoded) ?ImageDimensions
     };
 }
 
+/// HTML: resolves once the current request is usable, rejects with
+/// EncodingError if it is broken or replaced. Pixels are not decoded here, so
+/// "usable" means the response carried a recognised image header. A lazy or
+/// deferred load is started, as otherwise the promise could wait forever.
+pub fn decode(self: *Image, frame: *Frame) !js.Promise {
+    const local = frame.js.local.?;
+    const broken: js.PromiseResolver.RejectError = .{ .dom_exception = .{ .err = error.EncodingError } };
+    // A caller in another realm could outlive, or be outlived by, the load.
+    if (frame.isGoingAway() or self.asNode().ownerFrame(frame) != frame) return local.rejectPromise(broken);
+    if (!frame.shouldLoadImages() or self.selectedSource(frame) == null) return local.rejectPromise(broken);
+    self.startImageLoad(frame) catch return local.rejectPromise(broken);
+
+    if (!self._loading) {
+        if (self._failed or self._load_url == null) return local.rejectPromise(broken);
+        return local.resolvePromise({});
+    }
+
+    const resolver = local.createPromiseResolver();
+    try self._pending_decodes.append(frame.arena, .{
+        .resolver = try resolver.persist(),
+        .frame = frame,
+        .url = self._load_url.?,
+    });
+    return resolver.promise();
+}
+
+/// Rejects, in a later task, the promises that wait on a request other than
+/// `url`. Never settles inline: the caller is midway through replacing the
+/// request and promise reactions must not run there.
+fn rejectSupersededDecodes(self: *Image, url: ?[]const u8, frame: *Frame) !void {
+    var superseded: std.ArrayList(PendingDecode) = .empty;
+    var i: usize = 0;
+    while (i < self._pending_decodes.items.len) {
+        const pending = self._pending_decodes.items[i];
+        if (url != null and std.mem.eql(u8, pending.url, url.?)) {
+            i += 1;
+            continue;
+        }
+        try superseded.append(frame.arena, pending);
+        _ = self._pending_decodes.orderedRemove(i);
+    }
+    if (superseded.items.len == 0) return;
+
+    const callback = try frame.arena.create(DecodeRejection);
+    callback.* = .{
+        .frame = frame,
+        .task_owner = frame.js.execution.captureTaskOwner(),
+        .decodes = superseded.items,
+    };
+    try frame.js.scheduler.add(callback, DecodeRejection.run, 0, .{
+        .name = "Image.decode",
+        .low_priority = false,
+    });
+}
+
+fn settleDecodes(decodes: []const PendingDecode, usable: bool) void {
+    for (decodes) |pending| {
+        var ls: js.Local.Scope = undefined;
+        pending.frame.js.localScope(&ls);
+        defer ls.deinit();
+        const resolver = pending.resolver.local(&ls.local);
+        if (usable) {
+            resolver.resolve("Image.decode", {});
+        } else {
+            resolver.rejectError("Image.decode", .{ .dom_exception = .{ .err = error.EncodingError } });
+        }
+    }
+}
+
+const DecodeRejection = struct {
+    frame: *Frame,
+    task_owner: @import("../../../../../runtime/RealmLifecycleKernel.zig").TaskOwner,
+    decodes: []const PendingDecode,
+
+    fn run(ctx: *anyopaque) !?u32 {
+        const self: *DecodeRejection = @ptrCast(@alignCast(ctx));
+        if (self.frame.js.execution.isTaskOwnerStale(self.task_owner)) return null;
+        settleDecodes(self.decodes, false);
+        return null;
+    }
+};
+
 /// Used in `Page.nodeIsReady`.
 pub fn imageAddedCallback(self: *Image, frame: *Frame) !void {
     // if we're planning on navigating to another frame, don't trigger load event.
@@ -478,13 +569,14 @@ fn startImageLoad(self: *Image, frame: *Frame) !void {
         self._load_url = null;
         self._natural_width = 0;
         self._natural_height = 0;
-        return;
+        return self.rejectSupersededDecodes(null, frame);
     };
     const scratch = try frame.getArena(.small, "Image.load");
     var caller_owns_scratch = true;
     errdefer if (caller_owns_scratch) frame.releaseArena(scratch);
     const resolved = try URL.resolve(scratch, frame.base(), selected.url, .{ .encoding = frame.charset });
     const owned_url = try std.fmt.allocPrintSentinel(frame.arena, "{s}", .{resolved}, 0);
+    try self.rejectSupersededDecodes(owned_url, frame);
 
     if (self._loading) {
         if (self._load_url) |prev| {
@@ -745,6 +837,11 @@ const ImageCompletionCallback = struct {
         self.image._loading = false;
         self.image._complete = true;
         self.image._failed = self.result == .failure;
+        // Taken before dispatch so that a handler which changes `src` does not
+        // reject promises for the request that has just finished.
+        const decodes = self.image._pending_decodes;
+        self.image._pending_decodes = .empty;
+        defer settleDecodes(decodes.items, self.result != .failure);
         const typ = switch (self.result) {
             .success => |dims| blk: {
                 const css = self.image.densityCorrected(dims);
@@ -838,6 +935,7 @@ pub const JsApi = struct {
     pub const naturalWidth = bridge.accessor(Image.getNaturalWidth, null, .{});
     pub const naturalHeight = bridge.accessor(Image.getNaturalHeight, null, .{});
     pub const complete = bridge.accessor(Image.getComplete, null, .{});
+    pub const decode = bridge.function(Image.decode, .{});
 };
 
 pub const Build = struct {
@@ -859,6 +957,10 @@ pub const Build = struct {
 const testing = @import("../../../../../testing/testing.zig");
 test "WebApi: HTML.Image" {
     try testing.htmlRunner("element/html/image.html", .{});
+}
+
+test "Image: decode settles with its request" {
+    try testing.htmlRunner("regression/image_decode.html", .{});
 }
 
 test "Image: encoded dimensions PNG GIF JPEG WebP" {

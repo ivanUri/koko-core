@@ -141,7 +141,7 @@ pub fn getInnerHTML(self: *ShadowRoot, frame: *Frame) ![]const u8 {
 }
 
 pub fn setInnerHTML(self: *ShadowRoot, html: []const u8, frame: *Frame) !void {
-    try self._proto.setInnerHTML(html, frame);
+    try self._proto.setInnerHTMLInContext(html, self._host, frame);
 }
 
 pub fn setHTMLUnsafe(self: *ShadowRoot, html: []const u8, frame: *Frame) !void {

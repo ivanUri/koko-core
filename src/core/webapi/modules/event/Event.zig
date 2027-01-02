@@ -500,8 +500,15 @@ pub fn composedPath(self: *Event, exec: *const js.Execution) ![]const *EventTarg
         node = n._parent;
     }
 
-    // Add window at the end (unless we stopped at shadow boundary)
-    if (!stopped_at_shadow_boundary) {
+    // Add window at the end, if the path reaches a document that has one.
+    const reaches_window = path_len > 0 and switch (path_buffer[path_len - 1]._type) {
+        .node => |last| switch (last._type) {
+            .document => |document| document._frame != null,
+            else => false,
+        },
+        else => false,
+    };
+    if (!stopped_at_shadow_boundary and reaches_window) {
         switch (exec.context.global) {
             .frame => |frame| if (path_len < path_buffer.len) {
                 path_buffer[path_len] = frame.window.asEventTarget();

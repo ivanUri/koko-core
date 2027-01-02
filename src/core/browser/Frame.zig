@@ -34,6 +34,7 @@ const Parser = @import("../parser/Parser.zig");
 const h5e = @import("../parser/html5ever.zig");
 
 const URL = @import("URL.zig");
+const DataUrl = @import("DataUrl.zig");
 const ContentSecurityPolicy = @import("ContentSecurityPolicy.zig");
 const ReferrerPolicy = @import("ReferrerPolicy.zig");
 const datetime = @import("../../support/datetime.zig");
@@ -174,7 +175,15 @@ const koko_user_agent_css =
     "embed, param, source, track, [hidden], input[type=hidden i] { display: none !important; }" ++
     "details:not([open]) > * { display: none !important; }" ++
     "details:not([open]) > summary { display: block !important; }" ++
-    "[popover]:not(:popover-open):not(dialog[open]) { display: none; }";
+    "[popover]:not(:popover-open):not(dialog[open]) { display: none; }" ++
+    // Default object sizes, approximating Chrome. Without them a replaced or
+    // form control box has no height and cannot be seen or clicked. A width or
+    // height attribute still wins: those are not mapped to CSS here.
+    "input:not([width]) { width: 153px; } input:not([height]) { height: 21px; }" ++
+    "input[type=checkbox i], input[type=radio i] { width: 13px; height: 13px; }" ++
+    "input[type=button i], input[type=submit i], input[type=reset i] { width: auto; }" ++
+    "textarea { width: 182px; height: 36px; }" ++
+    "iframe:not([width]) { width: 300px; } iframe:not([height]) { height: 150px; }";
 const koko_user_agent_sheet_id = std.math.maxInt(u64);
 
 const StyloCStatus = i32;
@@ -483,6 +492,8 @@ _session: *Session,
 _event_manager: EventManager,
 
 _parse_mode: enum { document, fragment, document_write } = .document,
+/// Why the current Document is the internal network error page, if it is.
+_navigation_error: ?anyerror = null,
 
 // See Attribute.List for what this is. TL;DR: proper DOM Attribute Nodes are
 // fat yet rarely needed. We only create them on-demand, but still need proper
@@ -2913,7 +2924,9 @@ pub fn deinit(self: *Frame) void {
     // deterministic terminal path and prevents teardown ArenaPool leaks.
     while (self._live_ranges.first) |link| {
         const ar: *AbstractRange = @fieldParentPtr("_range_link", link);
-        ar._rc.forceDeinit(ar, page);
+        // forceDeinit is a no-op for a range nobody ever referenced, which
+        // would leave it at the head of the list.
+        if (ar._rc.count == 0) ar.deinit(page) else ar._rc.forceDeinit(ar, page);
     }
 
     const browser = page.session.browser;
@@ -3046,7 +3059,7 @@ pub fn mediaDevice(self: *const Frame) MediaDevice {
         .screen_width = @floatFromInt(screen.width),
         .screen_height = @floatFromInt(screen.height),
         .dpr = @floatCast(self.devicePixelRatio()),
-        .dark = @intFromBool(std.ascii.eqlIgnoreCase(self.loadedProfile().persona.network.prefers_color_scheme, "dark")),
+        .dark = @intFromBool(self.prefersDarkScheme()),
     };
 }
 
@@ -3759,6 +3772,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
     }
     const session = self._session;
     try self.swapActiveDocument();
+    self._navigation_error = null;
     self.challenge_detector = .{};
     self.challenge_document_status = null;
     self.challenge_document_interstitial = false;
@@ -3812,12 +3826,13 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         .type = self._type,
     });
 
-    // Handle synthetic navigations: about:blank and blob: URLs
+    // Handle synthetic navigations: about:blank, blob: and data: URLs
     const is_about_blank = std.mem.eql(u8, "about:blank", request_url);
     const is_blob = !is_about_blank and std.mem.startsWith(u8, request_url, "blob:");
     const is_srcdoc = opts.iframe_srcdoc != null and self.iframe != null and std.mem.eql(u8, request_url, "about:srcdoc");
+    const is_data = std.mem.startsWith(u8, request_url, "data:");
 
-    if (is_about_blank or is_blob or is_srcdoc) {
+    if (is_about_blank or is_blob or is_srcdoc or is_data) {
         self.url = if (is_about_blank) "about:blank" else try std.fmt.allocPrintSentinel(self.arena, "{s}", .{request_url}, 0);
 
         // even though this might be the same _data_ as `default_location`, we
@@ -3882,6 +3897,8 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
             defer self.releaseArena(parse_arena);
             var parser = Parser.init(parse_arena, self.document.asNode(), self);
             parser.parse(blob._slice);
+        } else if (is_data) {
+            try self.parseDataDocument(request_url);
         } else {
             self.document.injectBlank(self) catch |err| {
                 log.err(.browser, "inject blank", .{ .err = err });
@@ -3911,7 +3928,7 @@ pub fn navigate(self: *Frame, request_url: [:0]const u8, opts: NavigateOpts) !vo
         // Record telemetry for navigation
         session.browser.app.telemetry.record(.{
             .navigate = .{
-                .tls = false, // about:blank and blob: are not TLS
+                .tls = false, // about:blank, blob: and data: are not TLS
                 .proxy = session.browser.app.config.httpProxy() != null,
             },
         });
@@ -4378,6 +4395,32 @@ pub fn _documentIsLoaded(self: *Frame) !void {
     };
 }
 
+/// The value of `prefers-color-scheme`, including host emulation.
+pub fn prefersDarkScheme(self: *const Frame) bool {
+    if (self._session.emulation) |em| {
+        if (em.prefers_dark) |dark| return dark;
+    }
+    return std.ascii.eqlIgnoreCase(self.loadedProfile().persona.network.prefers_color_scheme, "dark");
+}
+
+pub fn isOnline(self: *const Frame) bool {
+    const em = self._session.emulation orelse return true;
+    return !em.offline;
+}
+
+/// Fire `online` or `offline` at this window and its descendants.
+pub fn dispatchConnectivityChange(self: *Frame) void {
+    const name: []const u8 = if (self.isOnline()) "online" else "offline";
+    const event = Event.initTrustedSlice(name, .{}, self._page) catch |err| {
+        log.warn(.event, "connectivity event", .{ .err = err });
+        return;
+    };
+    self._event_manager.dispatch(self.window.asEventTarget(), event) catch |err| {
+        log.warn(.event, "connectivity dispatch", .{ .err = err });
+    };
+    for (self.child_frames.items) |child| child.dispatchConnectivityChange();
+}
+
 pub fn scriptsCompletedLoading(self: *Frame) void {
     self.pendingLoadCompleted();
 }
@@ -4388,7 +4431,8 @@ fn iframeChildLoadedSynchronously(iframe: *const IFrame) bool {
     const url = child.url;
     return std.mem.eql(u8, url, "about:blank") or
         std.mem.eql(u8, url, "about:srcdoc") or
-        std.mem.startsWith(u8, url, "blob:");
+        std.mem.startsWith(u8, url, "blob:") or
+        std.mem.startsWith(u8, url, "data:");
 }
 
 pub fn queueSyncIframeLoad(self: *Frame, iframe: *IFrame) !void {
@@ -5544,6 +5588,70 @@ fn dispatchFrameNavigated(self: *Frame) void {
 
 // Best-effort evidence only. Never turn a successful transfer into a failure
 // because its optional capture file cannot be written.
+/// Build the document of a `data:` URL navigation. The media type selects the
+/// same representations as an HTTP response body.
+fn parseDataDocument(self: *Frame, url: []const u8) !void {
+    const parse_arena = try self.getArena(.medium, "Frame.dataNavigation");
+    defer self.releaseArena(parse_arena);
+
+    const resource = url[0 .. std.mem.indexOfScalar(u8, url, '#') orelse url.len];
+    const body = try DataUrl.decodeBody(parse_arena, resource);
+    // decodeBody already rejected a URL without a comma.
+    var media_type = std.mem.trim(u8, resource[5..std.mem.indexOfScalar(u8, resource, ',').?], " \t\r\n");
+    if (std.ascii.endsWithIgnoreCase(media_type, ";base64")) {
+        media_type = media_type[0 .. media_type.len - ";base64".len];
+    }
+    const mime: ?Mime = if (media_type.len == 0) null else Mime.parse(media_type) catch null;
+
+    var parser = Parser.init(parse_arena, self.document.asNode(), self);
+    // A missing or unusable media type means text/plain.
+    const content_type: Mime.ContentTypeEnum = if (mime) |m| m.content_type else .text_plain;
+    switch (content_type) {
+        .text_html, .text_xml => {
+            if (!mime.?.is_default_charset) {
+                const label = mime.?.charsetString();
+                const info = h5e.encoding_for_label(label.ptr, label.len);
+                if (info.isValid()) self.charset = info.name();
+            }
+            parser.parseWithEncoding(body, self.charset);
+        },
+        .image_jpeg, .image_gif, .image_png, .image_webp => {
+            var html: std.ArrayList(u8) = .empty;
+            try html.appendSlice(parse_arena, "<html><head><meta charset=\"utf-8\"></head><body><img src=\"");
+            for (resource) |c| switch (c) {
+                '&' => try html.appendSlice(parse_arena, "&amp;"),
+                '"' => try html.appendSlice(parse_arena, "&quot;"),
+                else => try html.append(parse_arena, c),
+            };
+            try html.appendSlice(parse_arena, "\"></body></html>");
+            parser.parse(html.items);
+        },
+        .application_json, .text_javascript, .text_css, .text_plain => {
+            var html: std.ArrayList(u8) = .empty;
+            try html.appendSlice(parse_arena, "<html><head><meta charset=\"utf-8\"></head><body><pre>");
+            try appendPreviewText(parse_arena, &html, body);
+            try html.appendSlice(parse_arena, "</pre></body></html>");
+            parser.parse(html.items);
+        },
+        else => parser.parse("<html><head><meta charset=\"utf-8\"></head><body></body></html>"),
+    }
+}
+
+/// Escape a text response body for the synthetic `<pre>` preview document.
+fn appendPreviewText(arena: Allocator, buf: *std.ArrayList(u8), data: []const u8) !void {
+    var v = data;
+    while (std.mem.indexOfAny(u8, v, "&<>")) |index| {
+        try buf.appendSlice(arena, v[0..index]);
+        try buf.appendSlice(arena, switch (v[index]) {
+            '&' => "&amp;",
+            '<' => "&lt;",
+            else => "&gt;",
+        });
+        v = v[index + 1 ..];
+    }
+    try buf.appendSlice(arena, v);
+}
+
 fn saveFetchResponseEvidence(self: *Frame, data: []const u8) void {
     if (self.parent != null or data.len == 0) return;
     const path = self._session.fetch_response_html_file orelse return;
@@ -5634,22 +5742,7 @@ fn frameDataCallback(response: HttpClient.Response, data: []const u8) !void {
                 self.saveFetchResponseEvidence(data);
             }
         },
-        .text => |*buf| {
-            // we have to escape the data...
-            var v = data;
-            while (v.len > 0) {
-                const index = std.mem.indexOfAnyPos(u8, v, 0, &.{ '<', '>' }) orelse {
-                    return buf.appendSlice(self.arena, v);
-                };
-                try buf.appendSlice(self.arena, v[0..index]);
-                switch (v[index]) {
-                    '<' => try buf.appendSlice(self.arena, "&lt;"),
-                    '>' => try buf.appendSlice(self.arena, "&gt;"),
-                    else => unreachable,
-                }
-                v = v[index + 1 ..];
-            }
-        },
+        .text => |*buf| try appendPreviewText(self.arena, buf, data),
         .raw, .image => |*buf| try buf.appendSlice(self.arena, data),
         .pre => unreachable,
         .deferred_html => unreachable,
@@ -5793,6 +5886,7 @@ fn frameDoneCallback(ctx: *anyopaque) !void {
             // through the response parser can reuse a partially initialized
             // TreeSink and make html5ever ask for element data on the Document
             // handle. Construct the internal document directly instead.
+            self._navigation_error = err;
             try self.buildNavigationErrorDocument(err);
             self._parse_state = .complete;
             self.documentIsComplete();
@@ -9118,12 +9212,18 @@ pub fn updateRangesForNodeRemoval(self: *Frame, parent: *Node, child: *Node, chi
 
 // TODO: optimize and cleanup, this is called a lot (e.g., innerHTML = '')
 pub fn parseHtmlAsChildren(self: *Frame, node: *Node, html: []const u8) !void {
+    return self.parseHtmlAsChildrenInContext(node, html, node.is(Element));
+}
+
+/// As parseHtmlAsChildren, for a target that is not its own parsing context:
+/// template contents, shadow roots and the parent-relative insertion APIs.
+pub fn parseHtmlAsChildrenInContext(self: *Frame, node: *Node, html: []const u8, context: ?*Element) !void {
     const previous_parse_mode = self._parse_mode;
     self._parse_mode = .fragment;
     defer self._parse_mode = previous_parse_mode;
 
     var parser = Parser.init(self.call_arena, node, self);
-    try parser.parseFragment(html);
+    try parser.parseFragmentIn(html, if (context) |el| Parser.FragmentContext.of(el) else .{});
 
     // https://github.com/servo/html5ever/issues/583
     const children = node._children orelse return;
@@ -10759,4 +10859,35 @@ test "Frame: empty srcdoc takes precedence over src" {
 
 test "MessagePort: disabled queue preserves transferred ports" {
     try testing.htmlRunner("regression/messageport_disabled_transfer.html", .{});
+}
+
+test "Events: a listener runs in the realm that registered it" {
+    try testing.htmlRunner("regression/cross_realm_listener.html", .{});
+}
+
+test "Frame: data: iframes load in an opaque origin" {
+    try testing.htmlRunner("regression/data_url_navigation.html", .{});
+}
+
+test "Frame: data: navigation builds the document from the media type" {
+    const cases = [_]struct { url: [:0]const u8, text: []const u8 }{
+        .{ .url = "data:text/html,<p>hello%20data</p>", .text = "hello data" },
+        .{ .url = "data:text/html;base64,PHA+YmFzZTY0PC9wPg==", .text = "base64" },
+        .{ .url = "data:,a%20%26lt%3B%20<b>#fragment", .text = "a &lt; <b>" },
+        .{ .url = "data:text/html;charset=utf-8,<p>Ti%E1%BA%BFng</p>", .text = "Ti\u{1ebf}ng" },
+    };
+    for (cases) |case| {
+        defer testing.reset();
+        const frame = try testing.test_session.createPage();
+        defer testing.test_session.removePage();
+
+        try frame.navigate(case.url, .{});
+
+        var out: std.Io.Writer.Allocating = .init(testing.allocator);
+        defer out.deinit();
+        const body = frame.document.is(Document.HTMLDocument).?.getBody().?;
+        try body.asNode().getTextContent(&out.writer);
+        try std.testing.expectEqualStrings(case.text, out.written());
+        try std.testing.expect(frame.origin == null);
+    }
 }

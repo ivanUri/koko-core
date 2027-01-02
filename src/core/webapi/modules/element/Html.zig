@@ -307,9 +307,9 @@ pub fn insertAdjacentHTML(
 ) !void {
     const DocumentFragment = @import("../dom/DocumentFragment.zig");
     const fragment = (try DocumentFragment.init(frame)).asNode();
-    try frame.parseHtmlAsChildren(fragment, html);
-
     const target_node, const prev_node = try self.asElement().asNode().findAdjacentNodes(position);
+    // The new nodes' parent is the parsing context, e.g. <tr> for a cell.
+    try frame.parseHtmlAsChildrenInContext(fragment, html, target_node.is(Element));
 
     var iter = fragment.childrenIterator();
     while (iter.next()) |child_node| {

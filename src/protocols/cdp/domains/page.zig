@@ -445,7 +445,12 @@ fn createIsolatedWorld(cmd: *CDP.Command) !void {
     const bc = cmd.browser_context orelse return error.BrowserContextNotLoaded;
 
     const world = try bc.createIsolatedWorld(params.worldName, grant_universal_access);
-    const frame = bc.session.currentFrame() orelse return error.FrameNotLoaded;
+    const frame = blk: {
+        if (id.parseFrameId(params.frameId)) |frame_id| {
+            if (bc.frameForId(frame_id)) |found| break :blk found;
+        } else |_| {}
+        break :blk bc.session.currentFrame() orelse return error.FrameNotLoaded;
+    };
 
     const js_context = try world.createContext(frame);
     const aux_data = try std.fmt.allocPrint(cmd.arena, "{{\"isDefault\":false,\"type\":\"isolated\",\"frameId\":\"{s}\"}}", .{params.frameId});
@@ -669,8 +674,15 @@ fn publishInspectorExecutionContexts(
     for (bc.isolated_worlds.items) |isolated_world| {
         const aux_json = try std.fmt.allocPrint(arena, "{{\"isDefault\":false,\"type\":\"isolated\",\"frameId\":\"{s}\",\"loaderId\":\"{s}\"}}", .{ frame_id, loader_id });
 
+        // A child document gets its own context in every world. The root's is
+        // made by frameCreated and createIsolatedWorld.
+        const context = if (frame.parent != null)
+            try isolated_world.createContext(frame)
+        else
+            isolated_world.contextFor(frame._frame_id) orelse continue;
+
         var ls: js.Local.Scope = undefined;
-        (isolated_world.context orelse continue).localScope(&ls);
+        context.localScope(&ls);
         defer ls.deinit();
 
         bc.inspector_session.inspector.contextCreated(
@@ -723,10 +735,10 @@ pub fn frameChildFrameCreated(bc: *CDP.BrowserContext, event: *const Notificatio
     const frame_id = &id.toFrameId(event.frame_id);
     const child = bc.frameForId(event.frame_id);
 
-    try cdp.sendEvent("Page.frameAttached", .{ .params = .{
+    try cdp.sendEvent("Page.frameAttached", .{
         .frameId = frame_id,
         .parentFrameId = &id.toFrameId(event.parent_id),
-    } }, .{ .session_id = session_id });
+    }, .{ .session_id = session_id });
 
     if (child) |frame| {
         const info = try @import("target.zig").targetInfoForFrame(bc.notification_arena, frame, bc, false);
@@ -746,16 +758,20 @@ pub fn frameChildFrameCreated(bc: *CDP.BrowserContext, event: *const Notificatio
 }
 
 pub fn frameChildFrameRemoved(bc: *CDP.BrowserContext, event: *const Notification.FrameChildFrameRemoved) !void {
+    for (bc.isolated_worlds.items) |isolated_world| {
+        isolated_world.removeFrameContext(event.frame_id);
+    }
+
     const session_id = bc.session_id orelse return;
 
     const frame_id = &id.toFrameId(event.frame_id);
     const parent_id = &id.toFrameId(event.parent_id);
 
-    try bc.cdp.sendEvent("Page.frameDetached", .{ .params = .{
+    try bc.cdp.sendEvent("Page.frameDetached", .{
         .frameId = frame_id,
         .parentFrameId = parent_id,
         .reason = "remove",
-    } }, .{ .session_id = session_id });
+    }, .{ .session_id = session_id });
 }
 
 pub fn frameNavigateAck(bc: *CDP.BrowserContext, event: *const Notification.FrameNavigateAck) !void {
@@ -915,16 +931,25 @@ pub fn frameNavigated(arena: Allocator, bc: *CDP.BrowserContext, event: *const N
     try cdp.sendEvent("DOM.documentUpdated", null, .{ .session_id = session_id });
 }
 
+/// `domContentEventFired` and `loadEventFired` carry no frame id: they describe
+/// the page's main frame. Child frames report through lifecycle events.
+fn isMainFrame(bc: anytype, frame_id: u32) bool {
+    const main = bc.session.currentFrame() orelse return true;
+    return main._frame_id == frame_id;
+}
+
 pub fn frameDOMContentLoaded(bc: anytype, event: *const Notification.FrameDOMContentLoaded) !void {
     const session_id = bc.session_id orelse return;
     const timestamp = event.timestamp;
     var cdp = bc.cdp;
 
-    try cdp.sendEvent(
-        "Page.domContentEventFired",
-        .{ .timestamp = timestamp },
-        .{ .session_id = session_id },
-    );
+    if (isMainFrame(bc, event.frame_id)) {
+        try cdp.sendEvent(
+            "Page.domContentEventFired",
+            .{ .timestamp = timestamp },
+            .{ .session_id = session_id },
+        );
+    }
 
     if (bc.page_life_cycle_events) {
         const frame_id = &id.toFrameId(event.frame_id);
@@ -945,11 +970,13 @@ pub fn frameLoaded(bc: anytype, event: *const Notification.FrameLoaded) !void {
 
     const frame_id = &id.toFrameId(event.frame_id);
 
-    try cdp.sendEvent(
-        "Page.loadEventFired",
-        .{ .timestamp = timestamp },
-        .{ .session_id = session_id },
-    );
+    if (isMainFrame(bc, event.frame_id)) {
+        try cdp.sendEvent(
+            "Page.loadEventFired",
+            .{ .timestamp = timestamp },
+            .{ .session_id = session_id },
+        );
+    }
 
     if (bc.page_life_cycle_events) {
         const loader_id = &id.toLoaderId(event.loader_id);

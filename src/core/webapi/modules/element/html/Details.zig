@@ -4,10 +4,14 @@ const Frame = @import("../../../../browser/Frame.zig");
 const Node = @import("../../dom/Node.zig");
 const Element = @import("../../dom/Element.zig");
 const HtmlElement = @import("../Html.zig");
+const popover = @import("../popover.zig");
+const String = @import("../../../../../support/string.zig").String;
 
 const Details = @This();
 
 _proto: *HtmlElement,
+/// Openness last reported, so that only transitions are announced.
+_open: bool = false,
 
 pub fn asElement(self: *Details) *Element {
     return self._proto._proto;
@@ -38,6 +42,31 @@ pub fn getName(self: *const Details) []const u8 {
 pub fn setName(self: *Details, value: []const u8, frame: *Frame) !void {
     try self.asElement().setAttributeSafe(comptime .wrap("name"), .wrap(value), frame);
 }
+
+/// Opening or closing queues one `toggle` event, however the attribute changed.
+pub const Build = struct {
+    pub fn created(node: *@import("../../dom/Node.zig"), _: *Frame) !void {
+        const details = node.as(Details);
+        details._open = details.getOpen();
+    }
+
+    pub fn attributeChange(element: *Element, name: String, _: String, frame: *Frame) !void {
+        if (!name.eql(comptime .wrap("open"))) return;
+        // Rewriting the attribute's value while it is present is not a toggle.
+        const details = element.is(Details) orelse return;
+        if (details._open) return;
+        details._open = true;
+        try popover.queueToggle(element, .{ .old = "closed", .new = "open" }, frame);
+    }
+
+    pub fn attributeRemove(element: *Element, name: String, frame: *Frame) !void {
+        if (!name.eql(comptime .wrap("open"))) return;
+        const details = element.is(Details) orelse return;
+        if (!details._open) return;
+        details._open = false;
+        try popover.queueToggle(element, .{ .old = "open", .new = "closed" }, frame);
+    }
+};
 
 pub const JsApi = struct {
     pub const bridge = js.Bridge(Details);

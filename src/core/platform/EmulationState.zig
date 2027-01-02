@@ -21,6 +21,10 @@ pub const State = struct {
     max_touch_points: u32 = 0,
     focus_emulation_enabled: bool = false,
     emulated_media: ?[]const u8 = null,
+    /// Overrides `prefers-color-scheme` when set.
+    prefers_dark: ?bool = null,
+    /// Network requests fail and `navigator.onLine` is false.
+    offline: bool = false,
     timezone_id: ?[]const u8 = null,
     locale: ?[]const u8 = null,
     accept_language: ?[]const u8 = null,

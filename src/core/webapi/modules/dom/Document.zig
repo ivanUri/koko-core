@@ -553,8 +553,14 @@ pub fn createProcessingInstruction(self: *Document, target: []const u8, data: []
 }
 
 const Range = @import("Range.zig");
-pub fn createRange(_: *const Document, frame: *Frame) !*Range {
-    return Range.init(frame);
+/// The range starts at this document, whichever realm made the call. A document
+/// without a browsing context has its mutations tracked by the caller's frame.
+pub fn createRange(self: *Document, frame: *Frame) !*Range {
+    const range = try Range.init(self._frame orelse frame);
+    const boundaries = range.asAbstractRange();
+    boundaries._start_container = self.asNode();
+    boundaries._end_container = self.asNode();
+    return range;
 }
 
 pub fn createEvent(_: *const Document, event_type: []const u8, frame: *Frame) !*@import("../event/Event.zig") {

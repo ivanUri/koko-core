@@ -237,6 +237,19 @@ pub fn shutdownIdentity(self: *Page, identity: *js.Identity) void {
     identity.identity_map = .{};
 }
 
+/// Release every wrapper of an identity whose realm goes away while the page
+/// lives on (a CDP isolated world). A wrapper with a finalizer is left to its
+/// weak callback, which resets it; resetting it here too would be a second
+/// Reset of the same V8 handle.
+pub fn releaseIdentity(self: *Page, identity: *js.Identity) void {
+    self.flushPendingIdentityRemovals();
+    var fc_it = self.finalizer_callbacks.valueIterator();
+    while (fc_it.next()) |fc_ptr| {
+        retireFinalizerIdentityNodes(fc_ptr.*, identity);
+    }
+    identity.deinit();
+}
+
 fn retireFinalizerIdentityNodes(fc: *Session.FinalizerCallback, identity: *js.Identity) void {
     var current = fc.identities;
     var kept_head: ?*Session.FinalizerCallback.Identity = null;
@@ -638,10 +651,6 @@ pub fn findPopupByName(self: *Page, name: []const u8) ?*Frame {
         }
     }
     return null;
-}
-
-pub fn findFrameByLoaderId(self: *Page, loader_id: u32) ?*Frame {
-    return findFrameBy(&self.frame, "_loader_id", loader_id);
 }
 
 fn findFrameBy(frame: *Frame, comptime field: []const u8, id: u32) ?*Frame {

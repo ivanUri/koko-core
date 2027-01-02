@@ -4,6 +4,14 @@
 #include <openssl/evp.h>
 #include <openssl/rsa.h>
 #include <openssl/ec.h>
+#include <openssl/ec_key.h>
+#include <openssl/ecdsa.h>
+#include <openssl/ecdh.h>
+#include <openssl/bn.h>
+#include <openssl/nid.h>
 #include <openssl/err.h>
 #include <openssl/sha.h>
 #include <openssl/hmac.h>
+#include <openssl/bytestring.h>
+#include <openssl/curve25519.h>
+#include <openssl/mlkem.h>
