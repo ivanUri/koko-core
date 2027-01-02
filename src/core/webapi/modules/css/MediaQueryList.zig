@@ -46,12 +46,17 @@ fn colorSchemeFromProfile(frame: *Frame) MediaQueryEval.Viewport.ColorScheme {
 /// media-query state. Keep viewport construction here so both APIs observe
 /// identical width, device, color-scheme, and gamut semantics.
 pub fn matchesForFrame(query: []const u8, frame: *Frame) bool {
+    return MediaQueryEval.matches(query, viewportForFrame(frame));
+}
+
+/// The media environment both the DOM APIs and the cascade evaluate against.
+pub fn viewportForFrame(frame: *Frame) MediaQueryEval.Viewport {
     const profile = frame.identityProfile();
     const screen = profile.screen;
     // CSS media `width`/`height` are the *viewport* (window.inner*), not the
     // monitor (screen.*). Using screen width (e.g. 1680) while the layout
     // viewport is 1440 breaks responsive branches and SSR/client hydration.
-    const vp: MediaQueryEval.Viewport = .{
+    return .{
         .width_px = profile.window.inner_width,
         .height_px = profile.window.inner_height,
         .device_width_px = screen.width,
@@ -60,7 +65,6 @@ pub fn matchesForFrame(query: []const u8, frame: *Frame) bool {
         .color_scheme = colorSchemeFromProfile(frame),
         .color_gamut = .p3,
     };
-    return MediaQueryEval.matches(query, vp);
 }
 
 pub fn getMatches(self: *const MediaQueryList, frame: *Frame) bool {
@@ -109,4 +113,12 @@ test "WebApi: MediaQueryList" {
 
 test "WebApi: MediaQueryList legacy listener aliases" {
     try testing.htmlRunner("regression/media_query_list_listeners.html", .{});
+}
+
+test "WebApi: cascade and matchMedia share one media environment" {
+    try testing.htmlRunner("regression/media_cascade.html", .{});
+}
+
+test "WebApi: cascade stylesheets delay window load" {
+    try testing.htmlRunner("regression/stylesheet_blocks_load.html", .{});
 }

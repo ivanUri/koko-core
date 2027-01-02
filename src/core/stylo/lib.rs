@@ -146,6 +146,8 @@ pub struct StyloStylesheetInput {
     pub enabled: u8,
     pub reserved: [u8; 7],
     pub css: StyloSlice,
+    /// Media query list gating the whole sheet; empty applies to every medium.
+    pub media: StyloSlice,
 }
 
 #[repr(C)]
@@ -2270,6 +2272,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),
@@ -2325,6 +2328,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),
@@ -2481,6 +2485,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),
@@ -2502,6 +2507,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),
@@ -2537,6 +2543,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),
@@ -2677,6 +2684,7 @@ mod tests {
                 origin: StyloStylesheetOrigin::Author,
                 enabled: 1,
                 reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
                 css: StyloSlice { ptr: css.as_ptr(), len: css.len() },
             };
             engine.replace_stylesheets(&[input]).unwrap();
@@ -3038,6 +3046,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),
@@ -3129,6 +3138,7 @@ mod tests {
             origin: StyloStylesheetOrigin::Author,
             enabled: 1,
             reserved: [0; 7],
+            media: StyloSlice { ptr: std::ptr::null(), len: 0 },
             css: StyloSlice {
                 ptr: css.as_ptr(),
                 len: css.len(),

@@ -229,6 +229,8 @@ fn fetchStylesheet(self: *Link, frame: *Frame, href: []const u8) !void {
     // From this point the callback chain owns the arena, including synchronous
     // request errors that invoke errorCallback before returning.
     caller_owns_scratch = false;
+    // A stylesheet delays window `load`; the same chain releases that.
+    load.blocks_load = frame.blockLoad();
     try http_client.request(.{
         .ctx = load,
         .params = .{
@@ -267,6 +269,8 @@ const StylesheetLoad = struct {
     url: [:0]const u8,
     status: u16 = 0,
     truncated: bool = false,
+    /// This load still owes the document a `releaseLoadBlock`.
+    blocks_load: bool = false,
     guard: LoadGuard.Guard,
     body: std.ArrayList(u8) = .empty,
 
@@ -345,6 +349,8 @@ const StylesheetLoad = struct {
     fn shutdownCallback(ctx: *anyopaque) void {
         const self: *StylesheetLoad = @ptrCast(@alignCast(ctx));
         self.link._stylesheet_loading = false;
+        // Teardown: the document is not going to fire `load`.
+        self.blocks_load = false;
         self.finish();
     }
 
@@ -354,18 +360,26 @@ const StylesheetLoad = struct {
             .frame = self.frame,
             .link = self.link,
             .task_owner = self.frame.js.execution.captureTaskOwner(),
+            .blocks_load = self.blocks_load,
         };
         try self.frame.js.scheduler.add(callback, LinkErrorCallback.run, 0, .{
             .name = "Link.stylesheetError",
             .low_priority = false,
         });
+        // The error event precedes window `load`, so the task releases it.
+        self.blocks_load = false;
     }
 
     fn finish(self: *StylesheetLoad) void {
         if (self.guard.isFinished()) return;
+        const frame = self.frame;
+        // Asked before `finished` is set, which makes nothing deliverable.
+        const release_load = self.blocks_load and self.deliverable();
         self.guard.finished = true;
         self.body.deinit(self.arena);
-        self.frame.releaseArena(self.arena);
+        // `self` lives in the arena.
+        frame.releaseArena(self.arena);
+        if (release_load) frame.releaseLoadBlock();
     }
 };
 
@@ -568,10 +582,12 @@ const LinkErrorCallback = struct {
     frame: *Frame,
     link: *Link,
     task_owner: @import("../../../../../runtime/RealmLifecycleKernel.zig").TaskOwner,
+    blocks_load: bool = false,
 
     fn run(ctx: *anyopaque) !?u32 {
         const self: *LinkErrorCallback = @ptrCast(@alignCast(ctx));
         if (self.frame.js.execution.isTaskOwnerStale(self.task_owner)) return null;
+        defer if (self.blocks_load) self.frame.releaseLoadBlock();
         const event = try Event.initTrusted(comptime .wrap("error"), .{}, self.frame._page);
         try self.frame._event_manager.dispatch(self.link._proto.asEventTarget(), event);
         return null;

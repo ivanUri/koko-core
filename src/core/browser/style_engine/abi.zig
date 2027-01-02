@@ -58,6 +58,8 @@ pub const StylesheetInput = extern struct {
     enabled: u8,
     reserved: [7]u8 = .{ 0, 0, 0, 0, 0, 0, 0 },
     css: StringSlice,
+    /// Media query list gating the whole sheet; empty applies to every medium.
+    media: StringSlice = .{ .ptr = null, .len = 0 },
 };
 
 pub const FlushResult = extern struct {

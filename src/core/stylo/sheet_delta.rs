@@ -17,6 +17,8 @@ use crate::{HasDependencies, Names, StyloStatus, StyloStylesheetInput};
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct Rule {
     origin: u32,
+    /// A change of the sheet's media list changes every rule in it.
+    media: String,
     text: String,
 }
 
@@ -33,10 +35,15 @@ pub(crate) fn rules(inputs: &[StyloStylesheetInput]) -> Result<Option<Vec<Rule>>
             continue;
         }
         let origin = input.origin as u32;
+        let media = input.media.as_str()?;
         found.extend(
             split(input.css.as_str()?)
                 .into_iter()
-                .map(|text| Rule { origin, text }),
+                .map(|text| Rule {
+                    origin,
+                    media: media.to_owned(),
+                    text,
+                }),
         );
     }
     Ok(Some(found))
@@ -290,7 +297,7 @@ mod tests {
         let rules = |css| {
             split(css)
                 .into_iter()
-                .map(|text| Rule { origin: 2, text })
+                .map(|text| Rule { origin: 2, media: String::new(), text })
                 .collect::<Vec<_>>()
         };
         subjects(&rules(old), &rules(new))

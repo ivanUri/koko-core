@@ -7,6 +7,7 @@
 //! next step explicit and lets the C ABI replace a complete sheet snapshot
 //! atomically.
 
+use std::borrow::Cow;
 use std::fmt::Debug;
 use std::rc::Rc;
 
@@ -21,7 +22,8 @@ use style::device::servo::{FontMetricsProvider, MediaData};
 use style::device::Device;
 use style::dom::TNode;
 use style::font_metrics::FontMetrics;
-use style::media_queries::MediaType;
+use style::media_queries::{MediaList, MediaType};
+use style::parser::ParserContext;
 use style::properties::style_structs::Font;
 use style::properties::{ComputedValues, PropertyId, ShorthandId};
 use style::queries::values::{
@@ -33,12 +35,15 @@ use style::shared_lock::{SharedRwLock, StylesheetGuards};
 use style::style_resolver::{
     PseudoElementResolution, ResolvedElementStyles, StyleResolverForElement,
 };
-use style::stylesheets::{DocumentStyleSheet, Origin, Stylesheet, UrlExtraData};
+use style::stylesheets::{
+    CssRuleType, DocumentStyleSheet, Namespaces, Origin, Stylesheet, UrlExtraData,
+};
+use style::substitution::AttrTaint;
 use style::stylist::{RuleInclusion, Stylist};
 use style::values::computed::{CSSPixelLength, Length};
 use style::values::resolved::Context as ResolvedValueContext;
 use style::Atom;
-use style_traits::{CSSPixel, DevicePixel};
+use style_traits::{CSSPixel, DevicePixel, ParsingMode};
 
 use super::{
     dom_adapter::{EngineScope, KokoElement},
@@ -306,6 +311,24 @@ impl StylistStore {
         self.stylist.flush(&guards);
     }
 
+    fn media_list(&self, text: &str, origin: Origin) -> MediaList {
+        if text.is_empty() {
+            return MediaList::empty();
+        }
+        let mut context = ParserContext::new(
+            origin,
+            &self.url_data,
+            Some(CssRuleType::Media),
+            ParsingMode::DEFAULT,
+            QuirksMode::NoQuirks,
+            Cow::Owned(Namespaces::default()),
+            None,
+            None,
+            AttrTaint::default(),
+        );
+        MediaList::parse(&mut context, &mut cssparser::Parser::new(text))
+    }
+
     fn parse_batch(
         &self,
         inputs: &[StyloStylesheetInput],
@@ -330,7 +353,7 @@ impl StylistStore {
                 None,
                 None,
                 origin,
-                Arc::new(self.lock.wrap(style::media_queries::MediaList::empty())),
+                Arc::new(self.lock.wrap(self.media_list(input.media.as_str()?, origin))),
                 self.lock.as_ref().clone(),
                 None,
                 None,

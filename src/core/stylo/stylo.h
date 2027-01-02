@@ -82,6 +82,8 @@ typedef struct StyloStylesheetInput {
     uint8_t enabled;
     uint8_t reserved[7];
     StyloSlice css;
+    /* Media query list gating the whole sheet; empty applies to every medium. */
+    StyloSlice media;
 } StyloStylesheetInput;
 
 typedef struct StyloFlushResult {

@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><div id="log"></div>
+<style media="print">#target { --print: applied }</style>
+<style media="screen and (max-width: 1px)">#target { --narrow: applied }</style>
+<style media="only screen and (width >= 1px)">#target { --only: applied }</style>
+<style media="(monochrome)">#target { --mono: applied }</style>
+<style id="toggled" media="print">#target { --toggled: applied }</style>
+<link id="sheet" rel="stylesheet" media="print" href="media_cascade_link.css">
+<style>
+  @media (color) { #target { --color: yes } }
+  @media (min-color: 8) { #target { --min-color: yes } }
+  @media (color-gamut: srgb) { #target { --gamut: yes } }
+  @media (monochrome: 0) { #target { --monochrome: yes } }
+  @media (forced-colors: none) { #target { --forced: yes } }
+  @media (display-mode: browser) { #target { --display: yes } }
+  @media (update: fast) { #target { --update: yes } }
+  @media (forced-colors: active) { #target { --active: yes } }
+  @media not all and (monochrome) { #target { --negated: yes } }
+  @media (inverted-colors: none) { #target { --inverted: yes } }
+</style>
+<div id="target"></div>
+<div id="from-link"></div>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.getElementById("log").textContent),
+};
+const failures = [];
+const check = (name, actual, expected) => {
+  if (actual !== expected) failures.push(name + ": " + actual);
+};
+const sheetLoaded = new Promise((resolve) => {
+  document.getElementById("sheet").onload = resolve;
+});
+addEventListener("load", async () => {
+  const style = getComputedStyle(document.getElementById("target"));
+  const value = (name) => style.getPropertyValue(name).trim();
+
+  // The cascade answers each query as matchMedia does.
+  for (const [property, query] of [
+    ["--color", "(color)"], ["--min-color", "(min-color: 8)"], ["--gamut", "(color-gamut: srgb)"],
+    ["--monochrome", "(monochrome: 0)"], ["--forced", "(forced-colors: none)"],
+    ["--display", "(display-mode: browser)"], ["--update", "(update: fast)"],
+    ["--active", "(forced-colors: active)"], ["--negated", "not all and (monochrome)"],
+    ["--inverted", "(inverted-colors: none)"],
+  ]) {
+    check(query, value(property) === "yes", matchMedia(query).matches);
+  }
+
+  // The media attribute gates the whole sheet.
+  check("print", value("--print"), "");
+  check("narrow", value("--narrow"), "");
+  check("mono", value("--mono"), "");
+  check("only", value("--only"), "applied");
+
+  const toggled = document.getElementById("toggled");
+  check("toggled initially", value("--toggled"), "");
+  toggled.media = "screen";
+  check("toggled to screen", value("--toggled"), "applied");
+  toggled.setAttribute("media", "print");
+  check("toggled to print", value("--toggled"), "");
+  toggled.removeAttribute("media");
+  check("toggled removed", value("--toggled"), "applied");
+
+  await sheetLoaded;
+  const linked = getComputedStyle(document.getElementById("from-link"));
+  check("link print", linked.getPropertyValue("--link").trim(), "");
+  document.getElementById("sheet").media = "all";
+  check("link all", linked.getPropertyValue("--link").trim(), "applied");
+
+  document.getElementById("log").textContent = failures.join("; ");
+  document.body.id = failures.length ? "fail" : "pass";
+});
+</script>

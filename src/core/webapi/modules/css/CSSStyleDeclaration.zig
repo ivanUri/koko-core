@@ -133,6 +133,8 @@ pub fn getPropertyValue(self: *const CSSStyleDeclaration, property_name: []const
     const style_frame = styleFrameFor(self, frame);
 
     if (self._is_computed) {
+        // A computed declaration is live: it reflects later stylesheet changes.
+        style_frame.refreshChangedStylesheets();
         return getComputedPropertyValue(self, wrapped, style_frame);
     }
 

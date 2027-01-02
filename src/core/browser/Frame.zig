@@ -47,6 +47,8 @@ const EventTarget = @import("../webapi/modules/event/EventTarget.zig");
 const CData = @import("../webapi/modules/dom/CData.zig");
 const Element = @import("../webapi/modules/dom/Element.zig");
 const CSSStyleSheet = @import("../webapi/modules/css/CSSStyleSheet.zig");
+const MediaQueryList = @import("../webapi/modules/css/MediaQueryList.zig");
+const MediaQueryEval = @import("../webapi/modules/css/MediaQueryEval.zig");
 const StyleSheetList = @import("../webapi/modules/css/StyleSheetList.zig");
 const HtmlElement = @import("../webapi/modules/element/Html.zig");
 const Window = @import("../webapi/modules/html/Window.zig");
@@ -1198,6 +1200,17 @@ pub fn adoptedStyleSheetsChanged(self: *Frame) void {
     self.invalidateStyleEngine(.adopted_stylesheet, null);
 }
 
+/// Hands stylesheet changes to the style engine before a read through an
+/// already obtained computed declaration.
+pub fn refreshChangedStylesheets(self: *Frame) void {
+    const generation = self._style_engine.stylesheetGeneration();
+    if (self._stylo_prepared_stylesheet_generation == generation) return;
+    const status = self._style_engine.prepareForLayout();
+    if (status != .ok and status != .ready) {
+        log.debug(.not_implemented, "Stylo stylesheet refresh", .{ .status = @tagName(status) });
+    }
+}
+
 pub fn styleEngine(self: *Frame) *StyleEngine {
     return &self._style_engine;
 }
@@ -2108,14 +2121,27 @@ fn appendStyloStylesheetInput(
         if (input.sheet_id == sheet_id and input.scope_id == scope_id) return;
     }
 
-    const css = try sheet.getTextForStyleEngine(frame);
-    frame._css_motion.noteStylesheet(css);
+    const source = try sheet.getTextForStyleEngine(frame);
+    frame._css_motion.noteStylesheet(source);
+
+    // A CSSOM edit of the sheet's media wins over the owner's attribute.
+    var media_text = sheet.getMedia().getMediaText();
+    if (media_text.len == 0) {
+        if (sheet.getOwnerNode()) |owner| {
+            media_text = owner.getAttributeSafe(comptime .wrap("media")) orelse "";
+        }
+    }
+    const viewport = MediaQueryList.viewportForFrame(frame);
+    const css = try MediaQueryEval.lowerForCascade(frame.call_arena, source, .stylesheet, viewport) orelse source;
+    const media = try MediaQueryEval.lowerForCascade(frame.call_arena, media_text, .media_list, viewport) orelse media_text;
+
     try inputs.append(frame.call_arena, .{
         .sheet_id = sheet_id,
         .scope_id = scope_id,
         .origin = .author,
         .enabled = if (sheet.getDisabled()) 0 else 1,
         .css = .{ .ptr = if (css.len == 0) null else css.ptr, .len = css.len },
+        .media = .{ .ptr = if (media.len == 0) null else media.ptr, .len = media.len },
     });
 }
 
@@ -5101,6 +5127,19 @@ fn pendingLoadCompleted(self: *Frame) void {
     } else {
         self._pending_loads = pending_loads - 1;
     }
+}
+
+/// Delays the window `load` event for a resource the document is waiting on.
+/// Returns false when the document has already completed. Every true result
+/// needs one `releaseLoadBlock` while the same document is alive.
+pub fn blockLoad(self: *Frame) bool {
+    if (self._load_state == .complete) return false;
+    self._pending_loads += 1;
+    return true;
+}
+
+pub fn releaseLoadBlock(self: *Frame) void {
+    self.pendingLoadCompleted();
 }
 
 /// Run timer/macrotask work deferred while the HTML parser was active.

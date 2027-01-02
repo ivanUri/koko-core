@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><div id="log"></div>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.getElementById("log").textContent),
+};
+const events = [];
+// A stylesheet that loads and one that fails both settle before window load.
+addEventListener("load", () => {
+  const seen = events.join();
+  const applied = getComputedStyle(document.getElementById("from-link")).getPropertyValue("--link").trim();
+  const ok = events.length === 2 && events.includes("load") && events.includes("error") && applied === "applied";
+  document.getElementById("log").textContent = seen + " link=" + applied;
+  document.body.id = ok ? "pass" : "fail";
+});
+</script>
+<link rel="stylesheet" href="media_cascade_link.css" onload="events.push('load')">
+<link rel="stylesheet" href="stylesheet_blocks_load_missing.css" onerror="events.push('error')">
+<div id="from-link"></div>

@@ -41,6 +41,7 @@ pub const Viewport = struct {
     device_pixel_ratio: f64,
     color_scheme: ColorScheme = .light,
     reduced_motion: bool = false,
+    color_bits: u32 = 8,
     monochrome_bits: u32 = 0,
     inverted_colors: bool = false,
     forced_colors: bool = false,
@@ -142,6 +143,8 @@ const Parser = struct {
     fn parseMediaQuery(self: *Parser, vp: Viewport) ?bool {
         // [ not ]? ( <type> | <feature> ) ( and ( <type> | <feature> ) )*
         const negate = self.eatKeyword("not");
+        // `only` hides a query from legacy parsers; it changes nothing here.
+        if (!negate) _ = self.eatKeyword("only");
         const first = self.parseTermOrFalse(vp) orelse return null;
         var combined = first;
         while (self.eatKeyword("and")) {
@@ -251,7 +254,7 @@ fn featureBoolean(feat: []const u8, vp: Viewport) bool {
     if (std.mem.eql(u8, feat, "device-width")) return vp.device_width_px > 0;
     if (std.mem.eql(u8, feat, "device-height")) return vp.device_height_px > 0;
     if (std.mem.eql(u8, feat, "resolution")) return vp.device_pixel_ratio > 0;
-    if (std.mem.eql(u8, feat, "color")) return true;
+    if (std.mem.eql(u8, feat, "color")) return vp.color_bits > 0;
     if (std.mem.eql(u8, feat, "monochrome")) return vp.monochrome_bits > 0;
     if (std.mem.eql(u8, feat, "any-pointer") or std.mem.eql(u8, feat, "pointer")) return vp.pointer != .none;
     if (std.mem.eql(u8, feat, "any-hover") or std.mem.eql(u8, feat, "hover")) return vp.hover == .hover;
@@ -329,9 +332,10 @@ fn matchValue(
         if (want_no) return !vp.reduced_motion;
         return false;
     }
-    if (std.mem.eql(u8, feat, "monochrome")) {
-        const bits = std.fmt.parseInt(u32, std.mem.trim(u8, value_raw, &std.ascii.whitespace), 10) catch return vp.monochrome_bits > 0;
-        return vp.monochrome_bits == bits;
+    if (std.mem.eql(u8, feat, "color") or std.mem.eql(u8, feat, "monochrome")) {
+        const actual = if (std.mem.eql(u8, feat, "color")) vp.color_bits else vp.monochrome_bits;
+        const bits = std.fmt.parseInt(u32, std.mem.trim(u8, value_raw, &std.ascii.whitespace), 10) catch return false;
+        return Px.cmp(bound, actual, bits);
     }
     if (std.mem.eql(u8, feat, "inverted-colors")) return false;
     if (std.mem.eql(u8, feat, "forced-colors")) {
@@ -414,7 +418,100 @@ fn approxEq(a: f64, b: f64) bool {
     return diff < 0.001;
 }
 
+/// Features Koko answers for matchMedia that the cascade engine does not parse.
+const cascade_missing_features = [_][]const u8{ "color", "color-gamut", "monochrome", "forced-colors", "display-mode", "update" };
+
+/// What the text being lowered is.
+pub const CascadeInput = enum { stylesheet, media_list };
+
+/// Rewrites the features the cascade engine lacks into constants it does parse,
+/// using the same evaluation as matchMedia so both answer alike. A feature or
+/// value this evaluator does not understand is left for the engine to treat as
+/// unknown. Returns null when nothing had to change.
+pub fn lowerForCascade(allocator: std.mem.Allocator, css: []const u8, kind: CascadeInput, vp: Viewport) !?[]const u8 {
+    var out: std.ArrayList(u8) = .empty;
+    errdefer out.deinit(allocator);
+    var copied: usize = 0;
+    var in_prelude = kind == .media_list;
+    var i: usize = 0;
+    while (i < css.len) {
+        switch (css[i]) {
+            '\\' => i += 2,
+            '/' => if (i + 1 < css.len and css[i + 1] == '*') {
+                i = if (std.mem.indexOfPos(u8, css, i + 2, "*/")) |end| end + 2 else css.len;
+            } else {
+                i += 1;
+            },
+            '"', '\'' => |quote| {
+                i += 1;
+                while (i < css.len and css[i] != quote and css[i] != '\n') {
+                    i += if (css[i] == '\\') 2 else 1;
+                }
+                i += 1;
+            },
+            '@' => {
+                if (std.ascii.startsWithIgnoreCase(css[i..], "@media")) in_prelude = true;
+                i += 1;
+            },
+            '{', ';', '}' => {
+                if (kind == .stylesheet) in_prelude = false;
+                i += 1;
+            },
+            '(' => {
+                const end = std.mem.indexOfAnyPos(u8, css, i + 1, "(){};") orelse css.len;
+                if (!in_prelude or end >= css.len or css[end] != ')') {
+                    i += 1;
+                    continue;
+                }
+                if (lowerFeature(css[i + 1 .. end], vp)) |constant| {
+                    try out.appendSlice(allocator, css[copied..i]);
+                    try out.appendSlice(allocator, constant);
+                    copied = end + 1;
+                }
+                i = end + 1;
+            },
+            else => i += 1,
+        }
+    }
+    if (copied == 0) return null;
+    try out.appendSlice(allocator, css[copied..]);
+    return try out.toOwnedSlice(allocator);
+}
+
+/// The constant standing for `(inner)`, or null to keep the original text.
+fn lowerFeature(inner: []const u8, vp: Viewport) ?[]const u8 {
+    var p: Parser = .{ .src = inner };
+    const name = p.readIdent();
+    p.skipWs();
+    // Anything but `name` or `name: value`, a range comparison for one, is not ours.
+    if (p.pos < inner.len and inner[p.pos] != ':') return null;
+
+    var feature = name;
+    for ([_][]const u8{ "min-", "max-" }) |prefix| {
+        if (std.ascii.startsWithIgnoreCase(feature, prefix)) feature = feature[prefix.len..];
+    }
+    for (cascade_missing_features) |missing| {
+        if (std.ascii.eqlIgnoreCase(feature, missing)) break;
+    } else return null;
+
+    p.pos = 0;
+    const result = p.parseFeature(vp) orelse return null;
+    // Every viewport is wider than a negative width; `scan` never matches.
+    return if (result) "(min-width: 0px)" else "(scan: interlace)";
+}
+
 const testing = std.testing;
+
+test "cascade lowering agrees with matchMedia" {
+    const vp: Viewport = .{ .width_px = 800, .height_px = 600, .device_width_px = 800, .device_height_px = 600, .device_pixel_ratio = 1 };
+    const lowered = (try lowerForCascade(testing.allocator, "@media only screen and (min-color: 8), (monochrome) { a::after { content: '(color)' } } @supports (color: red) {}", .stylesheet, vp)).?;
+    defer testing.allocator.free(lowered);
+    try testing.expectEqualStrings("@media only screen and (min-width: 0px), (scan: interlace) { a::after { content: '(color)' } } @supports (color: red) {}", lowered);
+    try testing.expectEqual(null, try lowerForCascade(testing.allocator, "(min-width: 1px) and (inverted-colors)", .media_list, vp));
+    try testing.expectEqual(null, try lowerForCascade(testing.allocator, "(color >= 4), (update: sometimes)", .media_list, vp));
+    try testing.expect(matches("only screen and (max-monochrome: 0)", vp));
+    try testing.expect(matches("(color: 8)", vp));
+}
 
 test "device-width and device-height exact" {
     const vp: Viewport = .{
