@@ -49,6 +49,9 @@ low_priority: Queue,
 high_priority: Queue,
 timers: Queue,
 
+// Scheduler callbacks this thread is currently inside.
+pub threadlocal var tasks_on_stack: u32 = 0;
+
 pub fn init(allocator: std.mem.Allocator) Scheduler {
     return .{
         ._sequence = 0,
@@ -288,6 +291,10 @@ fn runOneFromQueue(self: *Scheduler, queue: *Queue, now: u64, gen: u64) !bool {
     if (comptime IS_DEBUG) {
         log.debug(.scheduler, "scheduler.runTask", .{ .name = task.name });
     }
+
+    // Not a field: the callback may free this scheduler.
+    tasks_on_stack += 1;
+    defer tasks_on_stack -= 1;
 
     // Callback may destroy the owning frame/worker and `reset` this scheduler
     // (iframe detach during fingerprint agent). Stop using `queue` after that.

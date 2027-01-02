@@ -26,6 +26,7 @@ const History = @import("../webapi/modules/navigation/History.zig");
 
 const Frame = @import("Frame.zig");
 const Page = @import("Page.zig");
+const Scheduler = @import("../js/Scheduler.zig");
 const resource_timing = @import("resource_timing.zig");
 const IFrame = @import("../webapi/modules/element/html/IFrame.zig");
 const URL = @import("../webapi/modules/url/URL.zig");
@@ -450,9 +451,23 @@ fn finishDestroyPage(self: *Session, page: *Page) void {
     self.browser.page_pool.destroy(page);
 }
 
+// True while a task, a microtask checkpoint or a script is running. Its caller
+// still holds pointers into its Page, so no Page may be freed.
+fn pageCodeOnStack(self: *const Session) bool {
+    const env = &self.browser.env;
+    return Scheduler.tasks_on_stack != 0 or env.macrotask_run_depth != 0 or
+        env.checkpoint_active or env.anyContextOnV8Stack();
+}
+
 // Tear down and free a Page allocated via allocatePage.
 fn destroyPage(self: *Session, page: *Page) void {
-    if (self.browser.http_client.frameHasWebSocketPollInFlight(&page.frame)) {
+    // A CDP command served while a long parse or script yields can replace or
+    // close the very page that is running.
+    const in_use = self.pageCodeOnStack();
+    if (in_use) {
+        page.frame.prepareForOutgoingAbort();
+    }
+    if (in_use or self.browser.http_client.frameHasWebSocketPollInFlight(&page.frame)) {
         self._zombie_pages.append(self.arena, page) catch {
             self.finishDestroyPage(page);
         };
@@ -1156,8 +1171,10 @@ pub fn discardPendingPage(self: *Session) void {
     self.destroyPage(page);
 }
 
-// Free pages deferred while native WebSocket pollNative was still on the stack.
+// Free pages deferred while their code, or a native WebSocket poll, was still
+// on the stack.
 pub fn reapZombiePages(self: *Session) void {
+    if (self.pageCodeOnStack()) return;
     var i: usize = 0;
     while (i < self._zombie_pages.items.len) {
         const zombie = self._zombie_pages.items[i];
@@ -1317,6 +1334,12 @@ pub const FinalizerCallback = struct {
     identities: ?*Identity = null,
     // Count of active identities (for knowing when to clean up FC).
     identity_count: usize = 0,
+    // Whether the wrappers' reference on the instance is currently held. The
+    // last weak callback drops it; the FC can outlive that while a native
+    // owner keeps the instance, and a new wrapper must then take it again.
+    // Not the same as identity_count == 0: retiring a realm unlinks
+    // identities without dropping the reference.
+    holds_ref: bool = false,
 
     // For every FinalizerCallback we'll have 1+ FinalizerCallback.Identity: one
     // for every identity that gets the instance. In most cases, that'll be 1.
@@ -1480,4 +1503,31 @@ test "Session: navigation after redirected stream has one terminal owner" {
         session.currentFrame().?.url,
     );
     try std.testing.expectEqual(@as(usize, 0), session._zombie_pending_pages.items.len);
+}
+
+test "Session: a page removed by its own task is freed only after the task returns" {
+    defer testing.reset();
+    const frame = try testing.pageTest("hi.html", .{});
+    const session = frame._session;
+
+    const Task = struct {
+        frame: *Frame,
+        freed_while_running: ?bool = null,
+
+        fn run(ctx: *anyopaque) !?u32 {
+            const task: *@This() = @ptrCast(@alignCast(ctx));
+            const running = task.frame._session;
+            running.removePage();
+            running.reapZombiePages();
+            task.freed_while_running = running._zombie_pages.items.len == 0;
+            return null;
+        }
+    };
+    var task = Task{ .frame = frame };
+    try frame.js.scheduler.add(&task, Task.run, 0, .{ .name = "test.removePage" });
+    try frame.js.scheduler.run();
+
+    try std.testing.expectEqual(false, task.freed_while_running);
+    session.reapZombiePages();
+    try std.testing.expectEqual(@as(usize, 0), session._zombie_pages.items.len);
 }
