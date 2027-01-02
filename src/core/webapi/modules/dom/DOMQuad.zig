@@ -134,3 +134,29 @@ const testing = @import("../../../../testing/testing.zig");
 test "WebApi: DOM additions" {
     try testing.htmlRunner("dom_additions", .{});
 }
+
+test "DOMQuad: a point whose wrapper was collected twice is still owned by its quad" {
+    const js_scope = @import("../../../js/js.zig").Local;
+    defer testing.reset();
+    const frame = try testing.pageTest("hi.html", .{});
+    defer testing.test_session.removePage();
+    const env = &testing.test_session.browser.env;
+
+    const Run = struct {
+        fn eval(target: anytype, source: []const u8) !bool {
+            var scope: js_scope.Scope = undefined;
+            target.js.localScope(&scope);
+            defer scope.deinit();
+            return (try scope.local.exec(source, null)).isTrue();
+        }
+    };
+
+    try std.testing.expect(try Run.eval(frame, "window.quad = new DOMQuad(); true"));
+    // Each read wraps the point again, and each collection drops that wrapper.
+    for (0..3) |_| {
+        try std.testing.expect(try Run.eval(frame, "quad.p1.x === 0"));
+        env.lowMemoryNotification();
+    }
+    // A point freed too early hands its arena to the next one.
+    try std.testing.expect(try Run.eval(frame, "window.other = new DOMPoint(99); quad.p1.x === 0 && quad.p1 !== other"));
+}

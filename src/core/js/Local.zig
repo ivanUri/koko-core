@@ -471,11 +471,14 @@ pub fn mapZigInstanceToJs(self: *const Local, js_obj_handle: ?*const v8.Object, 
                         finalizer.release_ref_from_zig,
                         finalizer.force_deinit_from_zig,
                     );
-                    // No fallible allocation remains before publishing the weak
-                    // callback. Only now acquire the native object's reference.
-                    finalizer.acquire_ref(finalizer_ptr_id);
                 }
                 const fc = finalizer_gop.value_ptr.*;
+                // No fallible allocation remains before publishing the weak
+                // callback. Only now acquire the native object's reference.
+                if (!fc.holds_ref) {
+                    finalizer.acquire_ref(finalizer_ptr_id);
+                    fc.holds_ref = true;
+                }
                 identity_finalizer.* = .{
                     .page = page,
                     .env = env,
@@ -1529,6 +1532,7 @@ fn resolveT(comptime T: type, value: *T) Resolved {
                             }
                         }
                         fc.identity_count = 0;
+                        fc.holds_ref = false;
 
                         // Drop the JS identity's ref. If Zig-side acquireRef is still
                         // outstanding (e.g. an in-flight XMLHttpRequest), keep the FC
