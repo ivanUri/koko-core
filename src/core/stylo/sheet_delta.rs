@@ -216,7 +216,7 @@ fn add_rule(rule: &str, names: &mut Names) -> Option<()> {
 }
 
 /// Record one name `compound` requires of the element itself.
-fn add_subject(compound: &str, names: &mut Names) -> Option<()> {
+pub(crate) fn add_subject(compound: &str, names: &mut Names) -> Option<()> {
     let is_name = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_' || !c.is_ascii();
     let name_end = |text: &str| text.find(|c: char| !is_name(c)).unwrap_or(text.len());
     // Lower is more selective: id, class, tag, attribute.

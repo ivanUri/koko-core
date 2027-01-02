@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  p, li, b, i, div, span { color: rgb(0, 0, 0) }
+  .card:has(.badge) > span { color: rgb(1, 1, 1) }
+  .group .row:has(input:checked) i { color: rgb(2, 2, 2) }
+  :is(.menu li:has(em)) > b { color: rgb(3, 3, 3) }
+  .head:has(+ .extra) ~ p { color: rgb(4, 4, 4) }
+  .scope :has(> .mark) > i { color: rgb(5, 5, 5) }
+  .pane:has(.word:empty) > span { color: rgb(6, 6, 6) }
+  .shell:not(:has(.gone)) > span { color: rgb(7, 7, 7) }
+  html.dark .card:has(.badge) > span { color: rgb(8, 8, 8) }
+</style>
+<body>
+<div class="card" id="card"><span id="s1">x</span><div id="slot"></div></div>
+<div class="card"><span id="s2">x</span></div>
+<div class="group"><div class="row"><input type="checkbox" id="box"><i id="i1">x</i></div></div>
+<ul class="menu"><li id="li"><b id="b1">x</b></li></ul>
+<div class="head" id="head"></div><div id="between"></div><p id="p1">x</p>
+<div class="scope"><div id="host"><i id="i2">x</i></div></div>
+<div class="pane"><span id="s3">x</span><div class="word" id="word">text</div></div>
+<div class="shell" id="shell"><span id="s4">x</span></div>
+</body>
+<script>
+const failures = [];
+const $ = (id) => document.getElementById(id);
+function check(step, expected) {
+  for (const [id, value] of Object.entries(expected)) {
+    const got = getComputedStyle($(id)).color;
+    if (got !== `rgb(${value}, ${value}, ${value})`) failures.push(`${step}: #${id} is ${got}`);
+  }
+}
+const make = (tag, className) => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  return element;
+};
+check("initial", { s1: 0, s2: 0, i1: 0, b1: 0, p1: 0, i2: 0, s3: 0, s4: 7 });
+
+const badge = make("div", "badge");
+$("slot").appendChild(badge);
+check("inserted descendant", { s1: 1, s2: 0 });
+document.documentElement.className = "dark";
+check("change above the anchor", { s1: 8, s2: 0 });
+document.documentElement.className = "";
+badge.className = "";
+check("changed class", { s1: 1 - 1 });
+badge.className = "badge";
+badge.remove();
+check("removed descendant", { s1: 0 });
+
+$("box").checked = true;
+check("state", { i1: 2 });
+$("box").checked = false;
+check("state cleared", { i1: 0 });
+
+const em = make("em");
+$("li").appendChild(em);
+check("nested in :is", { b1: 3 });
+em.remove();
+check("nested in :is removed", { b1: 0 });
+
+const extra = make("div", "extra");
+$("head").after(extra);
+check("sibling argument and sibling subject", { p1: 4 });
+extra.remove();
+check("sibling removed", { p1: 0 });
+$("head").after(extra);
+check("sibling restored", { p1: 4 });
+$("between").before(make("div"));
+extra.className = "";
+check("sibling class changed", { p1: 0 });
+
+const mark = make("span", "mark");
+$("host").appendChild(mark);
+check("unnamed anchor", { i2: 5 });
+mark.remove();
+check("unnamed anchor removed", { i2: 0 });
+
+$("word").firstChild.data = "";
+check("emptied text", { s3: 6 });
+$("word").firstChild.data = "y";
+check("filled text", { s3: 0 });
+
+const gone = make("div", "gone");
+$("shell").appendChild(gone);
+check("negated", { s4: 0 });
+gone.remove();
+check("negated removed", { s4: 7 });
+
+window.testing = {
+  assertOk: () => failures.length === 0,
+  printTimeoutState: () => console.log(failures.join("; ")),
+};
+document.body.setAttribute("data-fail", failures.join(" | ") || "NONE");
+</script>
