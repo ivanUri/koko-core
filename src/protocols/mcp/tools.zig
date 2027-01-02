@@ -69,6 +69,12 @@ pub const tool_list = [_]protocol.Tool{
         .inputSchema = goto_schema,
     },
     .{
+        .action = .screenshot,
+        .name = "screenshot",
+        .description = "Return a screenshot. Koko does not render pixels, so the image is a fixed placeholder and does not show the page. If a url is provided, it navigates to that url first.",
+        .inputSchema = url_params_schema,
+    },
+    .{
         .action = .markdown,
         .name = "markdown",
         .description = "Get the page content in markdown format. If a url is provided, it navigates to that url first.",
@@ -477,6 +483,7 @@ pub fn handleCall(server: *Server, arena: std.mem.Allocator, req: protocol.Reque
 
     switch (tool.action) {
         .goto => try handleGoto(server, arena, req.id.?, call_params.arguments),
+        .screenshot => try handleScreenshot(server, arena, req.id.?, call_params.arguments),
         .markdown => try handleMarkdown(server, arena, req.id.?, call_params.arguments),
         .links => try handleLinks(server, arena, req.id.?, call_params.arguments),
         .extract => try handleExtract(server, arena, req.id.?, call_params.arguments),
@@ -505,11 +512,37 @@ pub fn handleCall(server: *Server, arena: std.mem.Allocator, req: protocol.Reque
 
 fn handleGoto(server: *Server, arena: std.mem.Allocator, id: std.json.Value, arguments: ?std.json.Value) !void {
     const args = try parseArgs(GotoParams, arena, arguments, server, id, "goto");
+    const browser = server.session.browser;
+    const terminated_before = browser.terminated_scripts;
     try performGoto(server, args.url, id, args.timeout, args.waitUntil);
+    // The wait can end right after the script that stalled it.
+    browser.recoverFromStall();
+    const terminated = browser.terminated_scripts != terminated_before;
 
-    const content = [_]protocol.TextContent([]const u8){.{ .text = "Navigated successfully." }};
-    try server.sendResult(id, protocol.CallToolResult([]const u8){ .content = &content });
-    _ = try server.action_journal.append(.goto, "goto", arguments, true);
+    const content = [_]protocol.TextContent([]const u8){.{ .text = if (terminated)
+        "Navigated, but a script ran too long and was terminated. The page may be incomplete."
+    else
+        "Navigated successfully." }};
+    try server.sendResult(id, protocol.CallToolResult([]const u8){ .content = &content, .isError = terminated });
+    _ = try server.action_journal.append(.goto, "goto", arguments, !terminated);
+}
+
+fn handleScreenshot(server: *Server, arena: std.mem.Allocator, id: std.json.Value, arguments: ?std.json.Value) !void {
+    const args = try parseArgsOrDefault(UrlParams, arena, arguments, server, id);
+    _ = try ensurePage(server, id, args.url, args.timeout, args.waitUntil);
+
+    // Same image as CDP's Page.captureScreenshot: a fixed one.
+    const png = @embedFile("../cdp/domains/screenshot.png");
+    const encoder = std.base64.standard.Encoder;
+    const data = encoder.encode(try arena.alloc(u8, encoder.calcSize(png.len)), png);
+
+    try server.sendResult(id, .{
+        .content = .{
+            .{ .type = "text", .text = "Koko does not render pixels. This is a fixed placeholder image, not the page. Use markdown or semantic_tree to see the page." },
+            .{ .type = "image", .data = data, .mimeType = "image/png" },
+        },
+        .isError = false,
+    });
 }
 
 fn handleMarkdown(server: *Server, arena: std.mem.Allocator, id: std.json.Value, arguments: ?std.json.Value) !void {
@@ -1721,4 +1754,38 @@ fn testLoadPage(url: [:0]const u8, writer: *std.Io.Writer) !*Server {
     var runner = try server.session.runner(.{});
     try runner.wait(.{ .ms = 2000 });
     return server;
+}
+
+test "MCP - screenshot says its image is a placeholder" {
+    defer testing.reset();
+    var out: std.Io.Writer.Allocating = .init(testing.arena_allocator);
+    var server = try testLoadPage("http://localhost:9582/src/browser/tests/mcp_extract.html", &out.writer);
+    defer server.deinit();
+
+    try router.handleMessage(server, testing.arena_allocator,
+        \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"screenshot"}}
+    );
+    try std.testing.expect(std.mem.indexOf(u8, out.written(), "fixed placeholder image") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.written(), "image/png") != null);
+}
+
+test "MCP - goto reports a script that had to be terminated" {
+    const LogFilter = @import("../../testing/testing.zig").LogFilter;
+    const filter: LogFilter = .init(&.{ .js, .browser });
+    defer filter.deinit();
+    defer testing.reset();
+    var out: std.Io.Writer.Allocating = .init(testing.arena_allocator);
+    var server = try testLoadPage("about:blank", &out.writer);
+    defer server.deinit();
+
+    const browser = server.session.browser;
+    const limit = browser.script_stall_limit_ms;
+    browser.script_stall_limit_ms = 500;
+    defer browser.script_stall_limit_ms = limit;
+
+    try router.handleMessage(server, testing.arena_allocator,
+        \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"goto","arguments":{"url":"data:text/html,<script>for(;;){}</script>"}}}
+    );
+    try std.testing.expect(std.mem.indexOf(u8, out.written(), "was terminated") != null);
+    try std.testing.expect(std.mem.indexOf(u8, out.written(), "\"isError\":true") != null);
 }

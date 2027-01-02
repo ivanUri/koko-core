@@ -1114,7 +1114,16 @@ fn captureScreenshot(cmd: *CDP.Command) !void {
 
 // Return a fake pdf
 fn printToPDF(cmd: *CDP.Command) !void {
-    // Ignore all parameters.
+    // Only the transfer mode is honored.
+    const Params = struct { transferMode: ?[]const u8 = null };
+    const params = try cmd.params(Params) orelse Params{};
+    if (params.transferMode) |mode| {
+        if (std.mem.eql(u8, mode, "ReturnAsStream")) {
+            const bc = cmd.browser_context orelse return error.BrowserContextNotLoaded;
+            const handle = try std.fmt.allocPrint(cmd.arena, "{d}", .{try bc.openStream(screenshot_pdf)});
+            return cmd.sendResult(.{ .data = "", .stream = handle }, .{});
+        }
+    }
     return cmd.sendResult(.{
         .data = base64Encode(screenshot_pdf),
     }, .{});

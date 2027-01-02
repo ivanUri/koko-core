@@ -166,7 +166,13 @@ fn createBrowserContext(cmd: *CDP.Command) !void {
     // deferred-teardown path before creating the requested replacement.  This
     // keeps the single-context ownership model explicit and avoids claiming
     // that two contexts exist when the core cannot route commands to both.
+    // The client is told that the old targets are gone; it would otherwise
+    // wait on them forever.
     if (cmd.browser_context) |existing| {
+        try detachTarget(cmd, existing);
+        const len = @min(existing.id.len, cmd.cdp.replaced_browser_context.len);
+        @memcpy(cmd.cdp.replaced_browser_context[0..len], existing.id[0..len]);
+        cmd.cdp.replaced_browser_context_len = len;
         if (!cmd.cdp.disposeBrowserContext(existing.id)) {
             return error.BrowserContextNotLoaded;
         }
@@ -195,21 +201,29 @@ fn disposeBrowserContext(cmd: *CDP.Command) !void {
         browserContextId: []const u8,
     })) orelse return error.InvalidParams;
 
+    const replaced = cmd.cdp.replaced_browser_context[0..cmd.cdp.replaced_browser_context_len];
+    if (std.mem.eql(u8, replaced, params.browserContextId)) {
+        cmd.cdp.replaced_browser_context_len = 0;
+        return cmd.sendResult(null, .{});
+    }
     if (cmd.cdp.disposeBrowserContext(params.browserContextId) == false) {
         return cmd.sendError(-32602, "No browser context with the given id found", .{});
     }
     // The context's targets go with it; tell the client before replying so it
     // does not keep routing commands to their sessions.
     if (cmd.browser_context) |bc| {
-        if (bc.session_id) |session_id| {
-            try cmd.sendEvent("Target.detachedFromTarget", .{
-                .sessionId = session_id,
-                .targetId = if (bc.target_id) |*target| @as(?[]const u8, target) else null,
-            }, .{});
-            bc.session_id = null;
-        }
+        try detachTarget(cmd, bc);
     }
     try cmd.sendResult(null, .{});
+}
+
+fn detachTarget(cmd: *CDP.Command, bc: *CDP.BrowserContext) !void {
+    const session_id = bc.session_id orelse return;
+    try cmd.sendEvent("Target.detachedFromTarget", .{
+        .sessionId = session_id,
+        .targetId = if (bc.target_id) |*target| @as(?[]const u8, target) else null,
+    }, .{});
+    bc.session_id = null;
 }
 
 fn createTarget(cmd: *CDP.Command) !void {
@@ -675,8 +689,11 @@ test "cdp.target: createBrowserContext" {
         try ctx.expectSentResult(.{ .browserContextId = current }, .{ .id = 5, .session_id = null });
         try ctx.processMessage(.{ .id = 6, .method = "Target.getBrowserContexts" });
         try ctx.expectSentResult(.{ .browserContextIds = &.{current} }, .{ .id = 6, .session_id = null });
+        // The client still holds the replaced context and may dispose it once.
         try ctx.processMessage(.{ .id = 7, .method = "Target.disposeBrowserContext", .params = .{ .browserContextId = previous } });
-        try ctx.expectSentError(-32602, "No browser context with the given id found", .{ .id = 7 });
+        try ctx.expectSentResult(null, .{ .id = 7 });
+        try ctx.processMessage(.{ .id = 8, .method = "Target.disposeBrowserContext", .params = .{ .browserContextId = previous } });
+        try ctx.expectSentError(-32602, "No browser context with the given id found", .{ .id = 8 });
     }
 }
 
@@ -997,4 +1014,21 @@ test "cdp.target: setAutoAttach false sends detachedFromTarget" {
         try testing.expectEqual(null, bc.session_id);
         try ctx.expectSentResult(null, .{ .id = 12 });
     }
+}
+
+test "cdp.target: replacing a browser context detaches its target" {
+    var ctx = try testing.context();
+    defer ctx.deinit();
+
+    const bc = try ctx.loadBrowserContext(.{ .id = "BID-OLD", .url = "hi.html", .target_id = "FID-000000000X".*, .session_id = "SID-OLD" });
+    _ = bc;
+
+    try ctx.processMessage(.{ .id = 1, .method = "Target.createBrowserContext" });
+    try ctx.expectSentEvent("Target.detachedFromTarget", .{ .sessionId = "SID-OLD", .targetId = "FID-000000000X" }, .{});
+
+    // The client still holds the replaced id.
+    try ctx.processMessage(.{ .id = 2, .method = "Target.disposeBrowserContext", .params = .{ .browserContextId = "BID-OLD" } });
+    try ctx.expectSentResult(null, .{ .id = 2 });
+    try ctx.processMessage(.{ .id = 3, .method = "Target.disposeBrowserContext", .params = .{ .browserContextId = "BID-OLD" } });
+    try ctx.expectSentError(-32602, "No browser context with the given id found", .{ .id = 3 });
 }

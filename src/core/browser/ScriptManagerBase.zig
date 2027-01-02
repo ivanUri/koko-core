@@ -1835,6 +1835,7 @@ pub const Script = struct {
         defer {
             if (watchdog.stop()) {
                 self.manager.watchdog_terminated = true;
+                frame._page.session.browser.terminated_scripts +%= 1;
                 // Recover only the local watchdog interrupt, not a durable host deadline.
                 frame._page.session.browser.resumeAfterScriptWatchdog();
             }

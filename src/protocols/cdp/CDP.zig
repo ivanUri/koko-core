@@ -78,6 +78,11 @@ session_id_gen: SessionIdGen = .{},
 last_frame_id: u32 = 0,
 browser_context_id_gen: BrowserContextIdGen = .{},
 
+// Id of a context that Target.createBrowserContext replaced. Its client still
+// holds it and may dispose it.
+replaced_browser_context: [32]u8 = undefined,
+replaced_browser_context_len: usize = 0,
+
 browser_context: ?BrowserContext,
 
 // A CDP connection owns one V8 isolate/browser worker. Keep a bounded
@@ -778,6 +783,22 @@ pub const BrowserContext = struct {
     // enter the debugger pause loop. Keep the owning CDP dispatch turn in the
     // host scheduler until its inspector response arrives.
     inspector_response_pending: bool = false,
+
+    // Open IO domain streams. Allocated from `arena`, so they end with the context.
+    streams: std.AutoHashMapUnmanaged(u32, Stream) = .empty,
+    next_stream_id: u32 = 0,
+
+    pub const Stream = struct {
+        data: []const u8,
+        offset: usize = 0,
+    };
+
+    // `data` must outlive the context.
+    pub fn openStream(self: *BrowserContext, data: []const u8) !u32 {
+        self.next_stream_id += 1;
+        try self.streams.put(self.arena, self.next_stream_id, .{ .data = data });
+        return self.next_stream_id;
+    }
 
     fn init(self: *BrowserContext, id: []const u8, cdp: *CDP) !void {
         const allocator = cdp.allocator;

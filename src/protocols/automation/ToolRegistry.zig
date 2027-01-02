@@ -24,6 +24,7 @@ pub const Action = enum {
     select_option,
     set_checked,
     find_element,
+    screenshot,
     recording_start,
     recording_stop,
     workflow_export,
@@ -46,6 +47,7 @@ pub const Action = enum {
             .structured_data,
             .detect_forms,
             .find_element,
+            .screenshot,
             => .{
                 .effect = .observation,
                 .produces_data = true,

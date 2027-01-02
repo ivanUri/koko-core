@@ -54,6 +54,7 @@ pub fn observeApplicationStorageEntry(self: *Browser, storage_type: []const u8, 
 
 env: js.Env,
 /// Armed by protocol adapters around the work they do for a client.
+terminated_scripts: u32 = 0,
 stall_watchdog: StallWatchdog = .{},
 /// The longest a script may keep the thread from its protocol client.
 script_stall_limit_ms: u32 = StallWatchdog.default_limit_ms,
@@ -114,7 +115,10 @@ pub fn disarmStallWatchdog(self: *Browser, guard: StallWatchdog.Guard) bool {
 /// Called between host turns, with no script on the stack: restart the
 /// watchdog's clock and let the realm run again after a terminated script.
 pub fn recoverFromStall(self: *Browser) void {
-    if (self.stall_watchdog.pet()) self.resumeAfterScriptWatchdog();
+    if (self.stall_watchdog.pet()) {
+        self.terminated_scripts +%= 1;
+        self.resumeAfterScriptWatchdog();
+    }
 }
 
 pub fn clearHostTermination(self: *Browser) void {
