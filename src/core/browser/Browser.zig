@@ -31,6 +31,7 @@ const BatteryManager = @import("../webapi/modules/battery-status/BatteryManager.
 // You can create multiple browser instances.
 // A browser contains only one session.
 const Browser = @This();
+const StallWatchdog = @import("StallWatchdog.zig");
 
 pub fn observeBrowserStage(self: *Browser, stage: []const u8, duration_us: u64, frame_id: u32, loader_id: u32, measurement_state: []const u8, process: []const u8, thread: []const u8) void {
     self.app.network.emitBrowserStage(stage, duration_us, frame_id, loader_id, measurement_state, process, thread);
@@ -52,6 +53,10 @@ pub fn observeApplicationStorageEntry(self: *Browser, storage_type: []const u8, 
 }
 
 env: js.Env,
+/// Armed by protocol adapters around the work they do for a client.
+stall_watchdog: StallWatchdog = .{},
+/// The longest a script may keep the thread from its protocol client.
+script_stall_limit_ms: u32 = StallWatchdog.default_limit_ms,
 app: *App,
 session: ?Session,
 allocator: Allocator,
@@ -96,6 +101,22 @@ pub fn resumeAfterScriptWatchdog(self: *Browser) void {
     if (self.isHostTerminationRequested()) self.env.terminate();
 }
 
+pub fn armStallWatchdog(self: *Browser, limit_ms: u32) StallWatchdog.Guard {
+    return self.stall_watchdog.arm(&self.env, limit_ms);
+}
+
+/// Returns whether a script was terminated while `guard` was held.
+pub fn disarmStallWatchdog(self: *Browser, guard: StallWatchdog.Guard) bool {
+    self.recoverFromStall();
+    return self.stall_watchdog.disarm(guard);
+}
+
+/// Called between host turns, with no script on the stack: restart the
+/// watchdog's clock and let the realm run again after a terminated script.
+pub fn recoverFromStall(self: *Browser) void {
+    if (self.stall_watchdog.pet()) self.resumeAfterScriptWatchdog();
+}
+
 pub fn clearHostTermination(self: *Browser) void {
     self.env.cancelTerminate();
     self.host_termination_requested.store(false, .release);
@@ -134,6 +155,8 @@ pub fn deinit(self: *Browser) void {
     if (self.session) |*session| session.prepareForBrowserShutdown();
     self.http_client.abort();
     self.closeSession();
+    // The watchdog reaches into the isolate, so it stops first.
+    self.stall_watchdog.deinit();
     self.env.deinit();
     self.page_pool.deinit(self.allocator);
     self.http_client.deinit();

@@ -192,3 +192,29 @@ test "cdp.Runtime: awaitPromise drives the network" {
     });
     try ctx.expectSentResult(.{ .result = .{ .type = "number", .value = 200 } }, .{ .id = 7, .session_id = "SID-X" });
 }
+
+test "cdp.Runtime: a script that never returns is terminated" {
+    var ctx = try @import("../testing.zig").context();
+    defer ctx.deinit();
+    const bc = try ctx.loadBrowserContext(.{ .id = "BID-A", .session_id = "SID-X", .url = "mcp_actions.html" });
+    const browser = bc.session.browser;
+    browser.script_stall_limit_ms = 500;
+    defer browser.script_stall_limit_ms = 30_000;
+
+    try ctx.processMessage(.{ .id = 1, .method = "Runtime.evaluate", .sessionId = "SID-X", .params = .{
+        .expression = "for (;;) {}",
+    } });
+    // A looping timer must not take a pending promise down with it.
+    try ctx.processMessage(.{ .id = 2, .method = "Runtime.evaluate", .sessionId = "SID-X", .params = .{
+        .expression = "new Promise(r => { setTimeout(() => { for (;;) {} }, 0); setTimeout(() => r(2), 20) })",
+        .awaitPromise = true,
+        .returnByValue = true,
+    } });
+    try ctx.expectSentResult(.{ .result = .{ .type = "number", .value = 2 } }, .{ .id = 2, .session_id = "SID-X" });
+
+    try ctx.processMessage(.{ .id = 3, .method = "Runtime.evaluate", .sessionId = "SID-X", .params = .{
+        .expression = "1 + 2",
+        .returnByValue = true,
+    } });
+    try ctx.expectSentResult(.{ .result = .{ .type = "number", .value = 3 } }, .{ .id = 3, .session_id = "SID-X" });
+}

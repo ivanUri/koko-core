@@ -515,6 +515,7 @@ fn _tick(self: *Runner, comptime is_cdp: bool, opts: TickOpts) !CDPTickResult {
     // Refresh self.frame from session. In case of pending page, we want to
     // take its state while loading. If we use only the current frame, we will
     // return a .done result immediately.
+    self.session.browser.recoverFromStall();
     self.frame = self.session.pendingOrCurrentFrame() orelse return .done;
     const frame = self.frame;
     const http_client = self.http_client;

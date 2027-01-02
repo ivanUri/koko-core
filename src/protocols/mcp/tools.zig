@@ -471,6 +471,10 @@ pub fn handleCall(server: *Server, arena: std.mem.Allocator, req: protocol.Reque
         return server.sendError(req.id.?, .MethodNotFound, "Tool not found");
     };
 
+    const browser = server.session.browser;
+    const watch = browser.armStallWatchdog(browser.script_stall_limit_ms);
+    defer _ = browser.disarmStallWatchdog(watch);
+
     switch (tool.action) {
         .goto => try handleGoto(server, arena, req.id.?, call_params.arguments),
         .markdown => try handleMarkdown(server, arena, req.id.?, call_params.arguments),
@@ -667,6 +671,23 @@ fn handleEvaluate(server: *Server, arena: std.mem.Allocator, id: std.json.Value,
     const args = try parseArgs(EvaluateParams, arena, arguments, server, id, "evaluate");
     const frame = try ensurePage(server, id, args.url, args.timeout, args.waitUntil);
 
+    // The call's timeout also bounds a script that never returns.
+    const limit_ms = args.timeout orelse 10000;
+    const browser = server.session.browser;
+    const watch = browser.armStallWatchdog(limit_ms);
+    const evaluation = evaluate(server, arena, frame, args.script, limit_ms);
+    // The scopes of `evaluate` are closed, so a terminated realm can resume.
+    if (browser.disarmStallWatchdog(watch)) {
+        const message = try std.fmt.allocPrint(arena, "Script did not return within {d}ms and was terminated", .{limit_ms});
+        return sendEvaluation(server, id, message, true);
+    }
+    const result = try evaluation;
+    try sendEvaluation(server, id, result.text, result.is_error);
+}
+
+const Evaluation = struct { text: []const u8, is_error: bool = false };
+
+fn evaluate(server: *Server, arena: std.mem.Allocator, frame: *@import("../../core/browser/Frame.zig"), script: []const u8, timeout_ms: u32) !Evaluation {
     var ls: js.Local.Scope = undefined;
     frame.js.localScope(&ls);
     defer ls.deinit();
@@ -675,11 +696,11 @@ fn handleEvaluate(server: *Server, arena: std.mem.Allocator, id: std.json.Value,
     try_catch.init(&ls.local);
     defer try_catch.deinit();
 
-    var js_result = ls.local.compileAndRun(args.script, null) catch |err| {
+    var js_result = ls.local.compileAndRun(script, null) catch |err| {
         const caught = try_catch.caughtOrError(arena, err);
         var aw: std.Io.Writer.Allocating = .init(arena);
         try caught.format(&aw.writer);
-        return sendEvaluation(server, id, aw.written(), true);
+        return .{ .text = aw.written(), .is_error = true };
     };
 
     // A promise is awaited, as the caller wants its value.
@@ -693,13 +714,13 @@ fn handleEvaluate(server: *Server, arena: std.mem.Allocator, id: std.json.Value,
         defer pending.release();
 
         var runner = try server.session.runner(.{});
-        runner.waitForPromise(frame, pending, args.timeout orelse 10000) catch |err| {
+        runner.waitForPromise(frame, pending, timeout_ms) catch |err| {
             const message = switch (err) {
                 error.Timeout => "Timed out waiting for the promise to settle",
                 error.Navigated => "The page navigated before the promise settled",
                 else => @errorName(err),
             };
-            return sendEvaluation(server, id, message, true);
+            return .{ .text = message, .is_error = true };
         };
 
         frame.js.localScope(&settled);
@@ -712,11 +733,11 @@ fn handleEvaluate(server: *Server, arena: std.mem.Allocator, id: std.json.Value,
         if (js.v8.v8__Promise__State(done.handle) == js.v8.kRejected) {
             const reason = evaluationText(arena, js_result);
             const message = try std.fmt.allocPrint(arena, "exception: {s}", .{reason});
-            return sendEvaluation(server, id, message, true);
+            return .{ .text = message, .is_error = true };
         }
     }
 
-    try sendEvaluation(server, id, evaluationText(arena, js_result), false);
+    return .{ .text = evaluationText(arena, js_result) };
 }
 
 fn sendEvaluation(server: *Server, id: std.json.Value, text: []const u8, is_error: bool) !void {
@@ -1646,6 +1667,29 @@ test "MCP - evaluate returns JSON and awaits promises" {
 
     const thrown = try testEvaluate(server, &out, "throw new Error('boom')");
     try std.testing.expect(std.mem.indexOf(u8, thrown, "boom") != null);
+}
+
+test "MCP - a script that never returns is terminated" {
+    defer testing.reset();
+    var out: std.Io.Writer.Allocating = .init(testing.arena_allocator);
+    const server = try testLoadPage("about:blank", &out.writer);
+    defer server.deinit();
+
+    const stalled = "Script did not return within 500ms and was terminated";
+    for ([_][]const u8{ "for (;;) {}", "Promise.resolve().then(() => { for (;;) {} })" }) |script| {
+        const response = try testEvaluate(server, &out, script);
+        try testing.expectJson(.{ .id = 1, .result = .{
+            .isError = true,
+            .content = &.{.{ .type = "text", .text = stalled }},
+        } }, response);
+    }
+
+    // The session keeps working, including its timers.
+    const after = try testEvaluate(server, &out, "new Promise(r => setTimeout(() => r(2), 10))");
+    try testing.expectJson(.{ .id = 1, .result = .{
+        .isError = false,
+        .content = &.{.{ .type = "text", .text = "2" }},
+    } }, after);
 }
 
 test "MCP - goto reports a failed navigation" {

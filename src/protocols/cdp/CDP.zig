@@ -267,7 +267,11 @@ pub fn processMessage(self: *CDP, msg: []const u8) !void {
     // this is the first safe point for reclaiming the context before the next
     // CDP message (and it keeps Target.disposeBrowserContext synchronous from
     // the protocol client's perspective).
-    const result = self.dispatch(arena.allocator(), .{ .cdp = self }, msg);
+    const result = blk: {
+        const watch = self.browser.armStallWatchdog(self.browser.script_stall_limit_ms);
+        defer _ = self.browser.disarmStallWatchdog(watch);
+        break :blk self.dispatch(arena.allocator(), .{ .cdp = self }, msg);
+    };
     self.finishDeferredBrowserContextDispose();
     return result;
 }
@@ -279,6 +283,8 @@ pub fn processMessage(self: *CDP, msg: []const u8) !void {
 pub fn pageWait(self: *CDP, ms: u32) !Session.Runner.CDPWaitResult {
     const session = &(self.browser.session orelse return error.NoPage);
     var runner = try session.runner(.{});
+    const watch = self.browser.armStallWatchdog(self.browser.script_stall_limit_ms);
+    defer _ = self.browser.disarmStallWatchdog(watch);
     return runner.waitCDP(.{ .ms = ms });
 }
 
@@ -1224,6 +1230,7 @@ pub const BrowserContext = struct {
         self.inspector_session.send(msg);
         browser.env.runMicrotasks(.unknown);
         browser.env.pumpMessageLoop();
+        browser.recoverFromStall();
 
         // awaitPromise returns from dispatchProtocolMessage before its
         // promise settles. The regular browser runner cannot advance while
@@ -1232,6 +1239,9 @@ pub const BrowserContext = struct {
         while (self.inspector_response_pending and !browser.isHostTerminationRequested()) {
             driveNetwork(browser);
             const ran = browser.runMacrotasksCdpSlice() catch break;
+            // A timer that never returned must not take the pending promise
+            // down with it.
+            browser.recoverFromStall();
             if (!ran) Timer.sleepNanoseconds(std.time.ns_per_ms);
         }
         self.inspector_response_pending = false;
