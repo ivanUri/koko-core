@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  const failures = [];
+  const check = (name, ok) => ok || failures.push(name);
+  const rejection = (promise) => promise.then(() => "resolved", (error) => error.name);
+  const settled = (promise) => Promise.race([
+    promise.then(() => true, () => true),
+    new Promise((resolve) => setTimeout(() => resolve(false), 50)),
+  ]);
+
+  // A script that cannot be fetched registers nothing.
+  check("register", await rejection(navigator.serviceWorker.register("/no-such-sw.js")) === "TypeError");
+  check("ready stays pending", await settled(navigator.serviceWorker.ready) === false);
+  check("registration", await navigator.serviceWorker.getRegistration() === undefined);
+  check("registrations", (await navigator.serviceWorker.getRegistrations()).length === 0);
+
+  // Nor any cache storage to keep an entry in.
+  check("open", await rejection(caches.open("v1")) === "SecurityError");
+  check("has", await caches.has("v1") === false);
+  check("keys", (await caches.keys()).length === 0);
+  check("match", await caches.match("/x") === undefined);
+
+  document.body.textContent = JSON.stringify(failures);
+  if (!failures.length) document.body.id = "pass";
+})();
+</script>

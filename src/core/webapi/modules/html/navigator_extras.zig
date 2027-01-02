@@ -467,108 +467,10 @@ pub const ContactsManager = struct {
     };
 };
 
-pub const ServiceWorkerContainer = struct {
-    // Service workers are not executed yet, so no event is ever delivered, but
-    // the container is an ordinary EventTarget and listeners register normally.
-    _proto: *EventTarget,
-    _on_controller_change: ?js.Function.Global = null,
-    _on_message: ?js.Function.Global = null,
-
-    pub fn asEventTarget(self: *ServiceWorkerContainer) *EventTarget {
-        return self._proto;
-    }
-
-    pub fn getOnControllerChange(self: *const ServiceWorkerContainer) ?js.Function.Global {
-        return self._on_controller_change;
-    }
-
-    pub fn setOnControllerChange(self: *ServiceWorkerContainer, callback: ?js.Function.Global) void {
-        self._on_controller_change = callback;
-    }
-
-    pub fn getOnMessage(self: *const ServiceWorkerContainer) ?js.Function.Global {
-        return self._on_message;
-    }
-
-    pub fn setOnMessage(self: *ServiceWorkerContainer, callback: ?js.Function.Global) void {
-        self._on_message = callback;
-    }
-
-    pub fn getReady(self: *const ServiceWorkerContainer, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        return local.resolvePromise(js.Undefined{});
-    }
-
-    pub fn getRegistration(self: *const ServiceWorkerContainer, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        return local.resolvePromise(js.Undefined{});
-    }
-
-    pub fn getRegistrations(self: *const ServiceWorkerContainer, frame: *Frame) !js.Promise {
-        _ = self;
-        const local = frame.js.local orelse return error.NotHandled;
-        return local.resolvePromise(local.newArray(0));
-    }
-
-    pub fn register(self: *const ServiceWorkerContainer, script_url: []const u8, frame: *Frame) !js.Promise {
-        _ = self;
-        _ = script_url;
-        const local = frame.js.local orelse return error.NotHandled;
-        return local.resolvePromise(js.Undefined{});
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(ServiceWorkerContainer);
-        pub const Meta = struct {
-            pub const name = "ServiceWorkerContainer";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-        pub const oncontrollerchange = bridge.accessor(ServiceWorkerContainer.getOnControllerChange, ServiceWorkerContainer.setOnControllerChange, .{});
-        pub const onmessage = bridge.accessor(ServiceWorkerContainer.getOnMessage, ServiceWorkerContainer.setOnMessage, .{});
-        pub const controller = bridge.attribute(null, .{});
-        pub const ready = bridge.accessor(ServiceWorkerContainer.getReady, null, .{});
-        pub const getRegistration = bridge.function(ServiceWorkerContainer.getRegistration, .{});
-        pub const getRegistrations = bridge.function(ServiceWorkerContainer.getRegistrations, .{});
-        pub const register = bridge.function(ServiceWorkerContainer.register, .{});
-    };
-};
-
-pub const ServiceWorker = struct {
-    _script_url: []const u8,
-    _state: []const u8 = "activated",
-
-    pub fn getScriptURL(self: *const ServiceWorker) []const u8 {
-        return self._script_url;
-    }
-
-    pub fn getState(self: *const ServiceWorker) []const u8 {
-        return self._state;
-    }
-
-    pub fn postMessage(self: *ServiceWorker, message: js.Value, _: *Frame) void {
-        if (builtin.optimize == .debug) {
-            log.err(.browser, "SERVICE_WORKER_POST_MESSAGE", .{});
-        }
-        _ = self;
-        _ = message;
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(ServiceWorker);
-        pub const Meta = struct {
-            pub const name = "ServiceWorker";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-
-        pub const scriptURL = bridge.accessor(ServiceWorker.getScriptURL, null, .{});
-        pub const state = bridge.accessor(ServiceWorker.getState, null, .{});
-        pub const postMessage = bridge.function(ServiceWorker.postMessage, .{});
-    };
-};
+const service_worker = @import("../workers/service_worker.zig");
+pub const ServiceWorkerContainer = service_worker.ServiceWorkerContainer;
+pub const ServiceWorker = service_worker.ServiceWorker;
+pub const ServiceWorkerRegistration = service_worker.ServiceWorkerRegistration;
 
 // Google sign-in browserinfo st field 4: !!window.PushManager (needs a global constructor)
 pub const PushManager = struct {
@@ -631,37 +533,5 @@ pub const PushSubscription = struct {
         pub const endpoint = bridge.accessor(PushSubscription.getEndpoint, null, .{});
         pub const expirationTime = bridge.accessor(PushSubscription.getExpirationTime, null, .{});
         pub const unsubscribe = bridge.function(PushSubscription.unsubscribe, .{});
-    };
-};
-
-pub const ServiceWorkerRegistration = struct {
-    _scope: []const u8,
-    _update_via_cache: []const u8 = "imports",
-
-    pub fn getScope(self: *const ServiceWorkerRegistration, _: *Frame) []const u8 {
-        return self._scope;
-    }
-
-    pub fn getUpdateViaCache(self: *const ServiceWorkerRegistration, _: *Frame) []const u8 {
-        return self._update_via_cache;
-    }
-
-    pub fn unregister(self: *const ServiceWorkerRegistration, frame: *Frame) !js.Promise {
-        const local = frame.js.local orelse return error.NotHandled;
-        _ = self;
-        return local.resolvePromise(true);
-    }
-
-    pub const JsApi = struct {
-        pub const bridge = js.Bridge(ServiceWorkerRegistration);
-        pub const Meta = struct {
-            pub const name = "ServiceWorkerRegistration";
-            pub const prototype_chain = bridge.prototypeChain();
-            pub var class_id: bridge.ClassId = undefined;
-        };
-
-        pub const scope = bridge.accessor(ServiceWorkerRegistration.getScope, null, .{});
-        pub const updateViaCache = bridge.accessor(ServiceWorkerRegistration.getUpdateViaCache, null, .{});
-        pub const unregister = bridge.function(ServiceWorkerRegistration.unregister, .{});
     };
 };

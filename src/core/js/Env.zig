@@ -370,10 +370,15 @@ pub fn createSharedWorkerContext(self: *Env, worker: *WorkerGlobalScope, params:
     return self._createContext(worker, params, .shared_worker);
 }
 
+pub fn createServiceWorkerContext(self: *Env, worker: *WorkerGlobalScope, params: ContextParams) !*Context {
+    return self._createContext(worker, params, .service_worker);
+}
+
 const ContextKind = enum {
     frame,
     dedicated_worker,
     shared_worker,
+    service_worker,
 };
 
 fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: ContextKind) !*Context {
@@ -396,11 +401,12 @@ fn _createContext(self: *Env, global: anytype, params: ContextParams, kind: Cont
         return error.MicrotaskQueueCreationFailed;
     };
 
-    // Restore the context from the snapshot (0 = Page, 1 = DedicatedWorker, 2 = SharedWorker)
+    // Restore the context from the snapshot (0 = Page, 1 = DedicatedWorker, 2 = SharedWorker, 3 = ServiceWorker)
     const snapshot_index: u32 = switch (kind) {
         .frame => 0,
         .dedicated_worker => 1,
         .shared_worker => 2,
+        .service_worker => 3,
     };
     const v8_context = v8.v8__Context__FromSnapshot__Config(isolate.handle, snapshot_index, &.{
         .global_template = null,

@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  const failures = [];
+  const check = (name, ok) => { if (!ok) failures.push(name); document.body.textContent = name + " " + failures.join(); };
+  const rejection = (promise) => promise.then(() => "resolved", (error) => error.name);
+  const reaches = (worker, state) => new Promise((resolve) => {
+    if (worker.state === state) return resolve();
+    worker.addEventListener("statechange", () => { if (worker.state === state) resolve(); });
+  });
+  const sw = navigator.serviceWorker;
+
+  check("unregistered", await sw.getRegistration() === undefined);
+  check("cross origin", await rejection(sw.register("http://localhost:9582/src/browser/tests/service_worker/sw.js")) === "SecurityError");
+  check("wide scope", await rejection(sw.register("sw.js", { scope: "/" })) === "SecurityError");
+  check("script throws", await rejection(sw.register("throws.js")) === "TypeError");
+  check("nothing kept", (await sw.getRegistrations()).length === 0);
+
+  let controllerChanges = 0;
+  sw.oncontrollerchange = () => controllerChanges++;
+  const ready = sw.ready;
+  check("same ready", ready === sw.ready);
+
+  const registration = await sw.register("sw.js");
+  check("scope", registration.scope === new URL("./", location.href).href);
+  const worker = registration.installing;
+  check("installing", worker !== null && worker.state === "installing");
+  check("not yet active", registration.active === null);
+  const states = [];
+  worker.onstatechange = () => states.push(worker.state);
+
+  check("ready value", await ready === registration);
+  await reaches(worker, "activated");
+  check("states " + states, states.join() === "installed,activating,activated");
+  check("active", registration.active === worker && registration.installing === null);
+  check("registration lookup", await sw.getRegistration() === registration);
+  check("registered again", await sw.register("sw.js") === registration);
+
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  check("controller", sw.controller === worker);
+  check("controllerchange", controllerChanges === 1);
+
+  const reply = await new Promise((resolve) => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = (event) => resolve(event.data);
+    worker.postMessage("hello", [channel.port2]);
+  });
+  check("echo", reply.echo === "hello");
+  check("order " + reply.seen, reply.seen.join() === "install:true,install-done,activate,claimed");
+  check("worker scope", reply.scope === registration.scope);
+  check("global", reply.isServiceWorker && !reply.hasWindow);
+
+  const replaced = await sw.register("rejected.js", { scope: "./replaced" });
+  await reaches(replaced.installing, "redundant");
+  const other = await sw.register("sw.js", { scope: "./replaced" });
+  check("new script, new registration", other !== replaced && other.installing.scriptURL.endsWith("/sw.js"));
+  check("lookup follows replacement", await sw.getRegistration("./replaced") === other);
+  await other.unregister();
+
+  check("unregister", await registration.unregister() === true);
+  check("unregister twice", await registration.unregister() === false);
+  check("gone", await sw.getRegistration() === undefined);
+
+  const doomed = await sw.register("rejected.js");
+  await reaches(doomed.installing ?? doomed.active, "redundant");
+  check("failed install kept nothing", await sw.getRegistration() === undefined);
+
+  // Removing the frame that registered must not leave the worker pointing at it.
+  const frame = document.createElement("iframe");
+  await new Promise((resolve) => { frame.onload = resolve; frame.src = "blank.html"; document.body.append(frame); });
+  const orphan = await frame.contentWindow.navigator.serviceWorker.register("sw.js", { scope: "./orphan" });
+  orphan.installing && orphan.installing.addEventListener("statechange", () => {});
+  frame.remove();
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  check("orphan object readable", orphan.scope.endsWith("/orphan"));
+  check("unfinished install kept nothing", await sw.getRegistration("./orphan") === undefined);
+
+  if (!failures.length) document.body.id = "pass";
+  else document.body.textContent = JSON.stringify(failures);
+})();
+</script>

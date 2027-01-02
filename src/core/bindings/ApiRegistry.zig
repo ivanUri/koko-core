@@ -45,6 +45,32 @@ pub const WorkerJsApis = flattenTypes(Catalog.WorkerTypes);
 // worker surface. Registration order is owned by webapi/catalog.zig.
 pub const SharedWorkerJsApis = flattenTypes(Catalog.SharedWorkerTypes);
 
+// A service worker realm has the worker surface, without the other worker
+// globals' constructors.
+pub const ServiceWorkerJsApis = withoutOtherGlobals(WorkerJsApis) ++ [_]type{
+    @import("../webapi/modules/workers/ServiceWorkerGlobalScope.zig").JsApi,
+    @import("../webapi/modules/event/ExtendableEvent.zig").JsApi,
+    @import("../webapi/modules/workers/service_worker.zig").ServiceWorker.JsApi,
+    @import("../webapi/modules/workers/service_worker.zig").ServiceWorkerRegistration.JsApi,
+    @import("../webapi/modules/workers/service_worker.zig").Clients.JsApi,
+};
+
+const DedicatedGlobalJs = @import("../webapi/modules/workers/DedicatedWorkerGlobalScope.zig").JsApi;
+const SharedGlobalJs = @import("../webapi/modules/workers/SharedWorkerGlobalScope.zig").JsApi;
+
+// Compared by type: iterator interfaces have no Meta.name.
+fn withoutOtherGlobals(comptime apis: anytype) [apis.len - 2]type {
+    @setEvalBranchQuota(100_000);
+    var kept: [apis.len - 2]type = undefined;
+    var index: usize = 0;
+    for (apis) |Api| {
+        if (Api == DedicatedGlobalJs or Api == SharedGlobalJs) continue;
+        kept[index] = Api;
+        index += 1;
+    }
+    return kept;
+}
+
 pub const JsApis = PageJsApis ++ [_]type{
     @import("../webapi/modules/workers/DedicatedWorkerGlobalScope.zig").JsApi,
     @import("../webapi/modules/workers/SharedWorkerGlobalScope.zig").JsApi,
@@ -53,4 +79,7 @@ pub const JsApis = PageJsApis ++ [_]type{
     @import("../webapi/modules/workers/WorkerNavigator.zig").JsApi,
     // Worker-only: not part of the Window surface.
     @import("../webapi/modules/fileapi/FileReaderSync.zig").JsApi,
+    @import("../webapi/modules/workers/ServiceWorkerGlobalScope.zig").JsApi,
+    @import("../webapi/modules/event/ExtendableEvent.zig").JsApi,
+    @import("../webapi/modules/workers/service_worker.zig").Clients.JsApi,
 };

@@ -102,6 +102,10 @@ _shared_mode: bool = false,
 _shared_runtime: ?*anyopaque = null,
 _shared_script_ready_cb: ?*const fn (*Worker) void = null,
 _shared_script_error_cb: ?*const fn (*Worker, []const u8) void = null,
+/// Set when this host runs a service worker.
+_service_runtime: ?*anyopaque = null,
+/// The initial classic script of a host threw.
+_script_threw: bool = false,
 
 pub const WorkerType = enum {
     classic,
@@ -135,10 +139,13 @@ pub fn shouldSendCookies(self: *const Worker, request_url: [:0]const u8) bool {
     };
 }
 
-pub fn initSharedHost(
+/// A worker realm that is not owned by `frame.workers`: its creator (a shared
+/// or service worker runtime) controls its lifetime.
+pub fn initHost(
     url: []const u8,
     options: WorkerOptions,
     frame: *Frame,
+    realm: WorkerGlobalScope.Realm,
     script_ready_cb: *const fn (*Worker) void,
     script_error_cb: *const fn (*Worker, []const u8) void,
 ) !*Worker {
@@ -177,7 +184,7 @@ pub fn initSharedHost(
     // The Worker field is intentionally undefined during construction, so an
     // error defer against `self._worker_scope` would deinitialize garbage when
     // V8 context creation fails.
-    const worker_scope = try WorkerGlobalScope.init(self, resolved_url, true);
+    const worker_scope = try WorkerGlobalScope.init(self, resolved_url, realm);
     self._worker_scope = worker_scope;
     errdefer worker_scope.deinit();
 
@@ -283,7 +290,7 @@ pub fn init(url: []const u8, options: ?WorkerOptions, exec: *Execution) !*Worker
         ._credentials = credentials,
     });
     var scope_initialized = false;
-    self._worker_scope = try WorkerGlobalScope.init(self, resolved_url, false);
+    self._worker_scope = try WorkerGlobalScope.init(self, resolved_url, .dedicated);
     scope_initialized = true;
     errdefer if (scope_initialized and !self._terminated) self._worker_scope.deinit();
     if (opts.name) |name| self._worker_scope._name = try arena.dupe(u8, name);
@@ -462,6 +469,11 @@ pub fn deinit(self: *Worker) void {
 pub fn deinitForSession(self: *Worker, session: *Session) void {
     self.shutdownForSession(session);
     self.releaseArenaForSession(session);
+}
+
+/// Stops a host realm while leaving its memory to the owning runtime.
+pub fn shutdownHost(self: *Worker, session: *Session) void {
+    self.shutdownForSession(session);
 }
 
 fn shutdownForSession(self: *Worker, session: *Session) void {
@@ -672,6 +684,7 @@ fn loadInitialScript(self: *Worker, script: []const u8) !void {
                 .script_len = script.len,
             });
             if (self._shared_mode and script_parse_ok) {
+                self._script_threw = true;
                 const message = caught.exception orelse @errorName(err);
                 const line = caught.line orelse 0;
                 if (try_catch.exceptionValue()) |ex| {

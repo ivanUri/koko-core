@@ -102,6 +102,7 @@ pub const Type = union(enum) {
     animation_event: *@import("AnimationEvent.zig"),
     cookie_change_event: *@import("CookieChangeEvent.zig"),
     track_event: *@import("TrackEvent.zig"),
+    extendable_event: *@import("ExtendableEvent.zig"),
     // BEGIN generated events: types
     animation_playback_event: *@import("data/AnimationPlaybackEvent.zig"),
     audio_processing_event: *@import("data/AudioProcessingEvent.zig"),
@@ -287,6 +288,7 @@ pub fn is(self: *Event, comptime T: type) ?*T {
         .animation_event => |e| return if (T == @import("AnimationEvent.zig")) e else null,
         .rtc_peer_connection_ice_event => |e| return if (T == @import("../webrtc/rtc_bindings.zig").RTCPeerConnectionIceEvent) e else null,
         .offline_audio_completion_event => |e| return if (T == @import("OfflineAudioCompletionEvent.zig")) e else null,
+        .extendable_event => |e| return if (T == @import("ExtendableEvent.zig")) e else null,
         // BEGIN generated events: casts
         .animation_playback_event => |e| return if (T == @import("data/AnimationPlaybackEvent.zig")) e else null,
         .audio_processing_event => |e| return if (T == @import("data/AudioProcessingEvent.zig")) e else null,

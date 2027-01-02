@@ -284,10 +284,11 @@ pub const SharedWorkerRuntime = struct {
             .type = params.options.script_type,
             .credentials = params.options.credentials,
         };
-        self.host = try Worker.initSharedHost(
+        self.host = try Worker.initHost(
             resolved_url,
             worker_options,
             params.frame,
+            .shared,
             onSharedScriptReady,
             onSharedScriptError,
         );

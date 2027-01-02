@@ -2839,6 +2839,7 @@ pub fn deinit(self: *Frame) void {
     // message can race deinit and dereference the stale frame from the
     // scheduler callback.
     self.terminateAllWorkers();
+    self._session.detachServiceWorkers(self);
 
     for (self.child_frames.items) |frame| {
         frame.deinit();

@@ -117,13 +117,17 @@ _on_unhandled_rejection: ?JS.Function.Global = null,
 _on_message: ?JS.Function.Global = null,
 _on_messageerror: ?JS.Function.Global = null,
 _on_connect: ?JS.Function.Global = null,
+_on_install: ?JS.Function.Global = null,
+_on_activate: ?JS.Function.Global = null,
 _pending_undelivered: std.ArrayListUnmanaged(PendingInboundMessage) = .empty,
 _pending_connect_ports: std.ArrayList(*MessagePort) = .empty,
 _debug_next_message_id: u64 = 1,
 
 _timers: Timers = .{},
 
-pub fn init(worker: *Worker, url: [:0]const u8, shared: bool) !*WorkerGlobalScope {
+pub const Realm = enum { dedicated, shared, service };
+
+pub fn init(worker: *Worker, url: [:0]const u8, realm: Realm) !*WorkerGlobalScope {
     const arena = worker._arena;
     const parent = worker._frame;
     const session = worker._frame._session;
@@ -166,18 +170,17 @@ pub fn init(worker: *Worker, url: [:0]const u8, shared: bool) !*WorkerGlobalScop
         .{ .worker = self },
     );
 
-    self.js = if (shared)
-        try session.browser.env.createSharedWorkerContext(self, .{
-            .call_arena = call_arena,
-            .identity_arena = arena,
-            .identity = &self._identity,
-        })
-    else
-        try session.browser.env.createWorkerContext(self, .{
-            .call_arena = call_arena,
-            .identity_arena = arena,
-            .identity = &self._identity,
-        });
+    const context_params: @import("../../../js/Env.zig").ContextParams = .{
+        .call_arena = call_arena,
+        .identity_arena = arena,
+        .identity = &self._identity,
+    };
+    const env = &session.browser.env;
+    self.js = switch (realm) {
+        .dedicated => try env.createWorkerContext(self, context_params),
+        .shared => try env.createSharedWorkerContext(self, context_params),
+        .service => try env.createServiceWorkerContext(self, context_params),
+    };
 
     return self;
 }
@@ -533,6 +536,22 @@ pub fn getOnMessageError(self: *const WorkerGlobalScope) ?JS.Function.Global {
 
 pub fn setOnMessageError(self: *WorkerGlobalScope, setter: ?FunctionSetter) void {
     self._on_messageerror = getFunctionFromSetter(setter);
+}
+
+pub fn getOnInstall(self: *const WorkerGlobalScope) ?JS.Function.Global {
+    return self._on_install;
+}
+
+pub fn setOnInstall(self: *WorkerGlobalScope, setter: ?FunctionSetter) void {
+    self._on_install = getFunctionFromSetter(setter);
+}
+
+pub fn getOnActivate(self: *const WorkerGlobalScope) ?JS.Function.Global {
+    return self._on_activate;
+}
+
+pub fn setOnActivate(self: *WorkerGlobalScope, setter: ?FunctionSetter) void {
+    self._on_activate = getFunctionFromSetter(setter);
 }
 
 pub fn getOnConnect(self: *const WorkerGlobalScope) ?JS.Function.Global {

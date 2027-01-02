@@ -266,7 +266,9 @@ pub fn getContacts(self: *Navigator) *navigator_extras.ContactsManager {
 }
 
 pub fn getServiceWorker(self: *Navigator, frame: *Frame) !*navigator_extras.ServiceWorkerContainer {
-    return lazyDevice(navigator_extras.ServiceWorkerContainer, &self._service_worker, frame);
+    const container = try lazyDevice(navigator_extras.ServiceWorkerContainer, &self._service_worker, frame);
+    try container.track(frame);
+    return container;
 }
 
 pub fn getScheduling(self: *Navigator) *Scheduling {

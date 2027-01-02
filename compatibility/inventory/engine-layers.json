@@ -68,6 +68,8 @@
         "src/core/webapi/modules/workers/WorkerLocation.zig",
         "src/core/webapi/modules/workers/WorkerNavigator.zig",
         "src/core/webapi/modules/workers/shared_worker.zig",
+        "src/core/webapi/modules/workers/service_worker.zig",
+        "src/core/webapi/modules/workers/ServiceWorkerGlobalScope.zig",
         "src/core/webapi/modules/broadcast-channel/broadcast_channel.zig",
         "src/core/webapi/modules/event/MessageChannel.zig",
         "src/core/webapi/modules/event/MessagePort.zig"

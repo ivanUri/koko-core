@@ -40,7 +40,7 @@ fn assertRealmSafe(comptime T: type, comptime func: anytype) void {
         // A lone `*Frame` on Frame's own binding is the receiver.
         if (params.len == 1 and (T == Frame)) return;
         @setEvalBranchQuota(200_000);
-        for (ApiRegistry.WorkerJsApis ++ ApiRegistry.SharedWorkerJsApis) |Api| {
+        for (ApiRegistry.WorkerJsApis ++ ApiRegistry.SharedWorkerJsApis ++ ApiRegistry.ServiceWorkerJsApis) |Api| {
             if (Api.bridge.type == T) {
                 @compileError(@typeName(T) ++ " is exposed to workers but injects *Frame into " ++ @typeName(@TypeOf(func)));
             }

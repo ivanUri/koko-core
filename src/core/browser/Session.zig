@@ -132,6 +132,11 @@ loader_id_gen: u32 = 0,
 _client_hints_origins: ClientHints.OriginSet = .empty,
 
 _shared_workers: std.StringHashMapUnmanaged(*@import("../webapi/modules/workers/shared_worker.zig").SharedWorkerRuntime) = .{},
+/// Scope URL -> registration. Outlives pages; strings live in `arena`.
+_service_worker_registrations: std.StringHashMapUnmanaged(service_worker.Registration) = .{},
+/// Running instances and observing documents, each owned by its page.
+_service_workers: std.ArrayList(*service_worker.ServiceWorkerRuntime) = .empty,
+_service_worker_containers: std.ArrayList(*service_worker.ServiceWorkerContainer) = .empty,
 
 pub fn init(self: *Session, browser: *Browser, notification: *Notification) !void {
     const allocator = browser.app.allocator;
@@ -223,6 +228,7 @@ pub fn deinit(self: *Session) void {
         }
     }
     self.destroySharedWorkers();
+    self.destroyServiceWorkers(null);
     if (self.browser.app.storage.usesSqlite()) {
         self.browser.app.storage.flush() catch |err| log.err(.storage, "session sqlite flush", .{ .err = err });
         self.cookie_jar.setMutationSink(null);
@@ -447,6 +453,7 @@ fn finishDestroyPage(self: *Session, page: *Page) void {
     // valid; destroying the Page first leaves Context.page dangling during
     // realm cleanup (for example BroadcastChannel detachment).
     self.destroySharedWorkersOwnedBy(page);
+    self.destroyServiceWorkers(page);
     page.deinit();
     self.browser.page_pool.destroy(page);
 }
@@ -1301,6 +1308,42 @@ fn destroySharedWorkersOwnedBy(self: *Session, page: *Page) void {
     }
     for (owned.items) |runtime| runtime.destroy();
 }
+
+/// A service worker host runs on behalf of the frame that started it.
+pub fn detachServiceWorkers(self: *Session, frame: *Frame) void {
+    var i = self._service_worker_containers.items.len;
+    while (i > 0) {
+        i -= 1;
+        if (self._service_worker_containers.items[i]._frame == frame) {
+            _ = self._service_worker_containers.swapRemove(i);
+        }
+    }
+    for (self._service_workers.items) |runtime| {
+        if (runtime.frame == frame) runtime.detach();
+    }
+}
+
+/// Releases the instances and document observers of `page`, or all of them.
+fn destroyServiceWorkers(self: *Session, page: ?*Page) void {
+    var i = self._service_worker_containers.items.len;
+    while (i > 0) {
+        i -= 1;
+        if (page == null or self._service_worker_containers.items[i]._frame._page == page.?) {
+            _ = self._service_worker_containers.swapRemove(i);
+        }
+    }
+    i = self._service_workers.items.len;
+    while (i > 0) {
+        i -= 1;
+        const runtime = self._service_workers.items[i];
+        if (page == null or runtime.page == page.?) {
+            _ = self._service_workers.swapRemove(i);
+            runtime.destroy();
+        }
+    }
+}
+
+const service_worker = @import("../webapi/modules/workers/service_worker.zig");
 
 fn destroySharedWorkers(self: *Session) void {
     if (self._shared_workers.count() == 0) return;

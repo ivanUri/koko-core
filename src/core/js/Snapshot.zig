@@ -23,6 +23,7 @@ const JsApis = bridge.JsApis;
 const PageJsApis = bridge.PageJsApis;
 const WorkerJsApis = bridge.WorkerJsApis;
 const SharedWorkerJsApis = bridge.SharedWorkerJsApis;
+const ServiceWorkerJsApis = bridge.ServiceWorkerJsApis;
 const IS_DEBUG = @import("builtin").optimize == .debug;
 
 const Snapshot = @This();
@@ -200,6 +201,12 @@ pub fn create() !Snapshot {
             const index = try createSnapshotContext(&SharedWorkerJsApis, SharedWorkerGlobalScope.JsApi, isolate, snapshot_creator.?, &templates);
             std.debug.assert(index == 2);
         }
+
+        {
+            const ServiceWorkerGlobalScope = @import("../webapi/modules/workers/ServiceWorkerGlobalScope.zig");
+            const index = try createSnapshotContext(&ServiceWorkerJsApis, ServiceWorkerGlobalScope.JsApi, isolate, snapshot_creator.?, &templates);
+            std.debug.assert(index == 3);
+        }
     }
 
     const blob = v8.v8__SnapshotCreator__createBlob(snapshot_creator, v8.kKeep);
@@ -221,7 +228,9 @@ fn isExposedToContext(comptime JsApi: type, comptime GlobalScopeApi: type) bool 
             (std.mem.eql(u8, global_name, "DedicatedWorkerGlobalScope") and
                 (std.mem.eql(u8, exposure, "DedicatedWorker") or std.mem.eql(u8, exposure, "Worker"))) or
             (std.mem.eql(u8, global_name, "SharedWorkerGlobalScope") and
-                (std.mem.eql(u8, exposure, "SharedWorker") or std.mem.eql(u8, exposure, "Worker")))) return true;
+                (std.mem.eql(u8, exposure, "SharedWorker") or std.mem.eql(u8, exposure, "Worker"))) or
+            (std.mem.eql(u8, global_name, "ServiceWorkerGlobalScope") and
+                (std.mem.eql(u8, exposure, "ServiceWorker") or std.mem.eql(u8, exposure, "Worker")))) return true;
     }
     return false;
 }
