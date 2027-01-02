@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"><div id="log"></div></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.getElementById("log").textContent),
+};
+const failures = [];
+const check = (name, actual, expected) => {
+  if (actual !== expected) failures.push(name + ": " + actual);
+};
+const frame = document.createElement("iframe");
+document.body.appendChild(frame);
+const inner = frame.contentWindow;
+const body = inner.document.body;
+
+// Replacing a <style> from the parent must drop the old sheet, whichever
+// window is asked for the computed value.
+for (const value of ["1", "2", "3"]) {
+  body.innerHTML = "<style>body{--b:" + value + "}</style>";
+  check("parent reads " + value, getComputedStyle(body).getPropertyValue("--b").trim(), value);
+  check("frame reads " + value, inner.getComputedStyle(body).getPropertyValue("--b").trim(), value);
+}
+
+const host = inner.document.createElement("div");
+body.innerHTML = "";
+body.appendChild(host);
+host.innerHTML = "<style>div{color:rgb(1, 2, 3)}</style>";
+check("nested sheet applies", getComputedStyle(host).color, "rgb(1, 2, 3)");
+host.innerHTML = "";
+check("removed sheet stops applying", getComputedStyle(host).color, "rgb(0, 0, 0)");
+
+const style = inner.document.createElement("style");
+style.textContent = "div{color:rgb(4, 5, 6)}";
+body.appendChild(style);
+check("appended sheet", getComputedStyle(host).color, "rgb(4, 5, 6)");
+style.textContent = "div{color:rgb(7, 8, 9)}";
+check("edited sheet", getComputedStyle(host).color, "rgb(7, 8, 9)");
+style.remove();
+check("removed element", getComputedStyle(host).color, "rgb(0, 0, 0)");
+
+// Custom property names keep their case.
+host.style.setProperty("--Mixed", "yes");
+check("inline case", host.style.getPropertyValue("--Mixed"), "yes");
+check("computed case", getComputedStyle(host).getPropertyValue("--Mixed").trim(), "yes");
+check("other case", getComputedStyle(host).getPropertyValue("--mixed"), "");
+check("standard names ignore case", getComputedStyle(host).getPropertyValue("COLOR"), "rgb(0, 0, 0)");
+
+if (!failures.length) document.body.id = "pass";
+else document.getElementById("log").textContent = JSON.stringify(failures);
+</script>

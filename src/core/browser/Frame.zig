@@ -1107,6 +1107,11 @@ fn endStyleDocumentLifecycle(self: *Frame) void {
 
 /// Notify Stylo after the authoritative Zig DOM has changed.
 pub fn invalidateStyleEngine(self: *Frame, kind: StyleEngineInvalidation, node: ?*Node) void {
+    // Script may mutate another frame's tree; that frame owns the style state.
+    if (node) |changed| {
+        const owner = changed.ownerFrame(self);
+        if (owner != self) return owner.invalidateStyleEngine(kind, changed);
+    }
     self._legacy_layout_revision.invalidate();
     _ = self._layout_engine.invalidate();
     self._layout_dirty = true;
@@ -1149,6 +1154,8 @@ pub fn invalidateStyleEngine(self: *Frame, kind: StyleEngineInvalidation, node: 
 /// detached sidecar only until the coalesced removal pass and recognize
 /// same-turn reinsertion safely.
 fn invalidateStyleNodeLifecycle(self: *Frame, node: *Node, kind: StyleEngine.DomInvalidationKind) void {
+    const owner = node.ownerFrame(self);
+    if (owner != self) return owner.invalidateStyleNodeLifecycle(node, kind);
     if (!self._style_engine_active or self._realm_state != .active) return;
     const document = self._style_engine_document orelse return;
     if (document != self.document or document._frame != self) return;
@@ -1167,6 +1174,10 @@ pub fn invalidateViewport(self: *Frame) void {
 }
 
 pub fn styleSheetChanged(self: *Frame, node: ?*Node) void {
+    if (node) |changed| {
+        const owner = changed.ownerFrame(self);
+        if (owner != self) return owner.styleSheetChanged(changed);
+    }
     _ = self._style_engine.invalidateStylesheets();
     if (node) |changed| {
         // Stylesheet invalidation owns the computed-style invalidation. Keep
@@ -8523,7 +8534,7 @@ pub fn removeNode(self: *Frame, parent: *Node, child: *Node, opts: RemoveNodeOpt
         // If a <style> element is being removed, remove its sheet from the list
         if (el.is(Element.Html.Style)) |style| {
             if (style._sheet) |sheet| {
-                if (self.document._style_sheets) |sheets| {
+                if (style.asNode().ownerFrame(self).document._style_sheets) |sheets| {
                     sheets.remove(sheet);
                 }
                 style._sheet = null;

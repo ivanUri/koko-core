@@ -641,6 +641,8 @@ fn expandBoxShorthand(value: []const u8, side: BoxSide) ?[]const u8 {
 }
 
 fn normalizePropertyName(name: []const u8, buf: []u8) []const u8 {
+    // Custom property names are case-sensitive.
+    if (std.mem.startsWith(u8, name, "--")) return name;
     if (name.len > buf.len) {
         log.info(.dom, "css.long.name", .{ .name = name });
         return name;
@@ -1295,4 +1297,8 @@ test "normalizePropertyValue: anchor() canonical order" {
 
 test "WebApi: CSSOM resolved box dimensions" {
     try testing.htmlRunner("css/resolved_box_size.html", .{});
+}
+
+test "WebApi: computed style follows the owning frame" {
+    try testing.htmlRunner("regression/cross_frame_style.html", .{});
 }

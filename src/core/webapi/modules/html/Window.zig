@@ -706,7 +706,8 @@ pub fn matchMedia(_: *const Window, query: []const u8, frame: *Frame) !*MediaQue
 }
 
 pub fn getComputedStyle(_: *const Window, element: *Element, pseudo_element: ?[]const u8, frame: *Frame) !*CSSStyleDeclaration {
-    const style_status = frame.styleEngine().prepareForLayout();
+    // The element's own frame computes its style, whichever window is asked.
+    const style_status = element.asNode().ownerFrame(frame).styleEngine().prepareForLayout();
     if (style_status != .ok and style_status != .ready) {
         log.debug(.not_implemented, "Stylo getComputedStyle status", .{
             .status = @tagName(style_status),
