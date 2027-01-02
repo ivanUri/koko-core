@@ -21,6 +21,7 @@ use style::selector_parser::PseudoElement;
 use style::stylesheets::{CssRuleType, UrlExtraData};
 
 mod dom_adapter;
+mod sheet_delta;
 mod stylist_store;
 
 // ABI v4 adds the computed-style revision output to the restyle query. The
@@ -210,6 +211,11 @@ struct Engine {
     /// How far a DOM mutation can reach through the selectors of the current
     /// stylesheets. Derived state: rebuilt on every stylesheet replacement.
     dependencies: SelectorDependencies,
+    /// The rules and device the cached styles were computed from. Absent when a
+    /// change to them cannot be narrowed.
+    snapshot: Option<(MediaDevice, Vec<sheet_delta::Rule>)>,
+    /// The stylesheets changed and their replacement has not arrived yet.
+    stylesheets_stale: bool,
     /// A change since the last flush that a `:has()` argument could see.
     has_reached: bool,
     metrics: StyloMetrics,
@@ -605,6 +611,8 @@ impl Engine {
             computed_style_revisions: HashMap::new(),
             pending_dom_invalidations: HashMap::new(),
             pending_removed_nodes: HashSet::new(),
+            snapshot: None,
+            stylesheets_stale: false,
             url_data: UrlExtraData::from(
                 url::Url::parse("about:blank")
                     .expect("the static about:blank URL must always be valid"),
@@ -704,6 +712,7 @@ impl Engine {
 
     fn replace_stylesheets(&mut self, inputs: &[StyloStylesheetInput]) -> Result<(), StyloStatus> {
         let dependencies = SelectorDependencies::of(inputs)?;
+        let rules = sheet_delta::rules(inputs)?;
         self.metrics.stylesheet_rebuilds = self.metrics.stylesheet_rebuilds.wrapping_add(1);
         self.metrics.stylesheet_parses = self
             .metrics
@@ -733,7 +742,14 @@ impl Engine {
         self.stylists = next_stylists;
         self.dependencies = dependencies;
         self.end_read_epoch();
-        self.count_stylesheet_clear();
+        let reached = match (&self.snapshot, &rules) {
+            (Some((media, old)), Some(new)) if *media == self.media => {
+                sheet_delta::subjects(old, new)
+            }
+            _ => None,
+        };
+        self.snapshot = rules.map(|rules| (self.media, rules));
+        self.stylesheets_stale = false;
         // Inline declaration blocks are locked by the StylistStore that
         // parsed them. Replacing the stores invalidates those locks too, so
         // never reuse a cached block across a stylesheet snapshot.
@@ -741,10 +757,47 @@ impl Engine {
             record.style_attribute = None;
             record.selector_flags.set(ElementSelectorFlags::empty());
         }
-        self.computed_styles.clear();
-        self.computed_style_revisions.clear();
+        match reached {
+            Some(names) => self.evict_named(&names),
+            None => self.discard_styles(),
+        }
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         Ok(())
+    }
+
+    fn discard_styles(&mut self) {
+        self.count_stylesheet_clear();
+        self.computed_styles.clear();
+        self.computed_style_revisions.clear();
+    }
+
+    /// Drop the styles of the elements carrying one of `names`, and of whatever
+    /// inherits from them.
+    fn evict_named(&mut self, names: &Names) {
+        if names.is_empty() {
+            return;
+        }
+        let roots: HashSet<u64> = self
+            .node_records
+            .iter()
+            .filter_map(|(&node_id, record)| names.matches(record).then_some(node_id))
+            .collect();
+        self.evict_within(&roots);
+    }
+
+    fn evict_within(&mut self, roots: &HashSet<u64>) {
+        let stale = self
+            .computed_styles
+            .keys()
+            .copied()
+            .filter(|&candidate| self.is_within_any(candidate, roots))
+            .collect::<Vec<_>>();
+        self.metrics.evicted_styles =
+            self.metrics.evicted_styles.wrapping_add(stale.len() as u64);
+        for node_id in stale {
+            self.computed_styles.remove(&node_id);
+            self.computed_style_revisions.remove(&node_id);
+        }
     }
 
     fn stylesheet_count(&self) -> usize {
@@ -772,12 +825,11 @@ impl Engine {
         }
     }
 
+    /// What the change reaches is only known once the replacement arrives. A
+    /// style read before then discards everything.
     fn invalidate_stylesheets(&mut self) {
         self.end_read_epoch();
-        self.count_stylesheet_clear();
-        self.pending_dom_invalidations.clear();
-        self.computed_styles.clear();
-        self.computed_style_revisions.clear();
+        self.stylesheets_stale = true;
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
         self.last_error.clear();
     }
@@ -885,6 +937,10 @@ impl Engine {
     }
 
     fn apply_pending_dom_invalidations(&mut self) {
+        if std::mem::take(&mut self.stylesheets_stale) {
+            self.snapshot = None;
+            self.discard_styles();
+        }
         if self.pending_dom_invalidations.is_empty() && self.pending_removed_nodes.is_empty() {
             return;
         }
@@ -921,18 +977,7 @@ impl Engine {
                 .iter()
                 .filter_map(|(&node_id, &kinds)| self.invalidation_root(node_id, kinds))
                 .collect();
-            let stale = self
-                .computed_styles
-                .keys()
-                .copied()
-                .filter(|&candidate| self.is_within_any(candidate, &roots))
-                .collect::<Vec<_>>();
-            self.metrics.evicted_styles =
-                self.metrics.evicted_styles.wrapping_add(stale.len() as u64);
-            for node_id in stale {
-                self.computed_styles.remove(&node_id);
-                self.computed_style_revisions.remove(&node_id);
-            }
+            self.evict_within(&roots);
         }
         self.reclaim_records(removed);
         self.invalidation_generation = self.invalidation_generation.wrapping_add(1);
@@ -1064,6 +1109,8 @@ impl Engine {
         self.end_read_epoch();
         self.node_records.clear();
         self.layout_styles.clear();
+        self.snapshot = None;
+        self.stylesheets_stale = false;
         self.computed_styles.clear();
         self.computed_style_revisions.clear();
         self.pending_dom_invalidations.clear();
@@ -1241,15 +1288,7 @@ impl Engine {
                 "pseudo-element has no computed style",
             );
         };
-        let scope_id = match self.style_scope_for_node(node_id) {
-            Ok(scope_id) => scope_id,
-            Err(status) => return self.error(status, "pseudo scope is missing"),
-        };
-        let stylist = match self.stylists.get(&scope_id) {
-            Some(stylist) => stylist,
-            None => return self.error(StyloStatus::CallbackFailed, "pseudo scope is missing"),
-        };
-        let serialized = match stylist.serialize_computed_property(&style, &property_id) {
+        let serialized = match stylist_store::StylistStore::serialize_computed_property(&style, &property_id) {
             Ok(value) => value,
             Err(status) => return self.error(status, "cannot serialize computed pseudo property"),
         };
@@ -1271,12 +1310,8 @@ impl Engine {
         let computed = self.resolve_node_style(engine_ptr, node_id)?;
         let property_id = PropertyId::parse_enabled_for_all_content(property)
             .map_err(|()| StyloStatus::ParseError)?;
-        let scope_id = self.style_scope_for_node(node_id)?;
-        let stylist = self
-            .stylists
-            .get(&scope_id)
-            .ok_or(StyloStatus::CallbackFailed)?;
-        let serialized = stylist.serialize_computed_property(&computed, &property_id)?;
+        let serialized =
+            stylist_store::StylistStore::serialize_computed_property(&computed, &property_id)?;
         Ok(predicate(serialized.trim()))
     }
 
@@ -1696,15 +1731,7 @@ pub extern "C" fn koko_stylo_engine_serialize_property(
             Ok(style) => style,
             Err(status) => return inner.error(status, "computed style resolution failed"),
         };
-        let scope_id = match inner.style_scope_for_node(node_id) {
-            Ok(scope_id) => scope_id,
-            Err(status) => return inner.error(status, "computed scope is missing"),
-        };
-        let stylist = match inner.stylists.get(&scope_id) {
-            Some(stylist) => stylist,
-            None => return inner.error(StyloStatus::CallbackFailed, "computed scope is missing"),
-        };
-        let serialized = match stylist.serialize_computed_property(&computed, &property_id) {
+        let serialized = match stylist_store::StylistStore::serialize_computed_property(&computed, &property_id) {
             Ok(value) => value,
             Err(status) => return inner.error(status, "cannot serialize computed property"),
         };
@@ -2397,6 +2424,43 @@ mod tests {
     }
 
     #[test]
+    fn stylesheet_replacement_keeps_styles_no_changed_rule_reaches() {
+        fn replace(engine: &mut Engine, css: &str) {
+            let input = StyloStylesheetInput {
+                sheet_id: 1,
+                scope_id: 0,
+                origin: StyloStylesheetOrigin::Author,
+                enabled: 1,
+                reserved: [0; 7],
+                css: StyloSlice { ptr: css.as_ptr(), len: css.len() },
+            };
+            engine.replace_stylesheets(&[input]).unwrap();
+        }
+        let retained = |css: &str, media_changed: bool| {
+            let mut engine = cached_tree("");
+            let style = engine.computed_styles[&1].clone();
+            replace(&mut engine, "div { color: red }");
+            for id in [1, 2, 3, 4, 5, 8] {
+                engine.computed_styles.insert(id, style.clone());
+            }
+            engine.node_records.get_mut(&3).unwrap().classes = vec!["x".into()];
+            if media_changed {
+                engine.media.width += 1.0;
+            }
+            engine.invalidate_stylesheets();
+            replace(&mut engine, css);
+            let mut retained: Vec<u64> = engine.computed_styles.keys().copied().collect();
+            retained.sort_unstable();
+            retained
+        };
+        // Node 3 carries the class; node 5 inherits from it.
+        assert_eq!(retained("div { color: red } .x { color: blue }", false), [1, 2, 4, 8]);
+        assert_eq!(retained("div { color: red }", false), [1, 2, 3, 4, 5, 8]);
+        assert!(retained("div { color: red } * { color: blue }", false).is_empty());
+        assert!(retained("div { color: red }", true).is_empty());
+    }
+
+    #[test]
     fn topology_walks_terminate_on_cycles_and_missing_records() {
         let mut engine = Engine::new(callbacks());
         engine.node_records.insert(
@@ -2708,7 +2772,8 @@ mod tests {
         };
         // The element and its parent, however often selectors look at them.
         assert_eq!(query(&mut engine), 2);
-        assert!(query(&mut engine) > 0, "a new call may see a changed DOM");
+        // A cached style is answered without going back to the DOM.
+        assert_eq!(query(&mut engine), 0);
 
         assert_eq!(koko_stylo_engine_set_read_batch(&mut engine, 1), StyloStatus::Ok);
         query(&mut engine);
@@ -2724,7 +2789,7 @@ mod tests {
         assert!(query(&mut engine) > 0, "a mutation ends the reuse");
         assert_eq!(engine.inner.metrics.evicted_styles, 1);
         assert_eq!(koko_stylo_engine_set_read_batch(&mut engine, 0), StyloStatus::Ok);
-        assert!(query(&mut engine) > 0);
+        assert_eq!(query(&mut engine), 0);
     }
 
     unsafe extern "C" fn read_version(ctx: *mut c_void) -> u64 {

@@ -77,6 +77,16 @@ fn main() {
         ),
     );
 
+    stylo_source = stylo_source.replace(
+        "mod sheet_delta;",
+        &format!(
+            "#[path = {}] mod sheet_delta;",
+            rust_path(&out_dir.join("stylo_sheet_delta.rs"))
+        ),
+    );
+
+    let stylo_sheet_delta =
+        read(&manifest_dir, "../stylo/sheet_delta.rs").replace("use crate::{", "use super::{");
     let stylo_store =
         read(&manifest_dir, "../stylo/stylist_store.rs").replace("use crate::{", "use super::{");
 
@@ -85,6 +95,7 @@ fn main() {
     write(&out_dir.join("html5ever_types.rs"), &html_types);
     write(&out_dir.join("stylo_bridge.rs"), &stylo_source);
     write(&out_dir.join("stylo_stylist_store.rs"), &stylo_store);
+    write(&out_dir.join("stylo_sheet_delta.rs"), &stylo_sheet_delta);
 
     for path in [
         html5ever_lib,
@@ -93,6 +104,7 @@ fn main() {
         stylo_lib,
         stylo_stylist_store,
         stylo_dom_adapter,
+        manifest_dir.join("../stylo/sheet_delta.rs"),
     ] {
         println!("cargo:rerun-if-changed={}", path.display());
     }

@@ -10891,3 +10891,11 @@ test "Frame: data: navigation builds the document from the media type" {
         try std.testing.expect(frame.origin == null);
     }
 }
+
+test "Frame: subresource requests carry one User-Agent" {
+    try testing.htmlRunner("regression/request_user_agent.html", .{});
+}
+
+test "Frame: stylesheet changes restyle what they reach" {
+    try testing.htmlRunner("regression/stylesheet_change_restyle.html", .{});
+}
