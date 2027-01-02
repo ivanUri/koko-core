@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+(async () => {
+  const run = (url) => new Promise((resolve) => {
+    const worker = new Worker(url);
+    worker.onmessage = (event) => resolve(event.data);
+    worker.onerror = (event) => { event.preventDefault(); resolve("error"); };
+  });
+  const data = await run("import_errors_worker.js");
+  const got = data.results.join();
+  const expected = "ok,NetworkError,ok,RangeError,SyntaxError,NetworkError,NetworkError,ok";
+  document.body.textContent = got + " " + data.loaded + " " + data.before;
+  // An import nobody catches ends the script that asked for it.
+  const uncaught = await Promise.race([run("import_uncaught_worker.js"), new Promise((r) => setTimeout(() => r("silent"), 500))]);
+  document.body.textContent += " " + uncaught;
+  if (got === expected && data.loaded === 3 && data.before === true && uncaught !== "continued") document.body.id = "pass";
+})();
+</script>

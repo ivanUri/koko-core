@@ -45,7 +45,6 @@ const Fetch = @import("../net/Fetch.zig");
 const Performance = @import("../performance-timeline/Performance.zig");
 const WorkerNavigator = @import("WorkerNavigator.zig");
 const WorkerLocation = @import("WorkerLocation.zig");
-const DOMException = @import("../dom/DOMException.zig");
 const IDBFactory = @import("../indexeddb/idb.zig").IDBFactory;
 const CacheStorage = @import("../cache-storage/cache_storage.zig").CacheStorage;
 
@@ -987,12 +986,6 @@ fn _debug_schedulerQueueLen(_: *WorkerGlobalScope, scheduler: anytype) usize {
     return 0;
 }
 
-const ImportScriptCallerSite = struct {
-    filename: []const u8 = "",
-    line: u32 = 0,
-    col: u32 = 0,
-};
-
 const ImportedScript = struct {
     body: []const u8,
     script_url: [:0]const u8,
@@ -1011,11 +1004,9 @@ pub fn importScripts(self: *WorkerGlobalScope, urls: []const [:0]const u8) !void
     const arena = try session.getArena(.large, "importScript");
     defer session.releaseArena(arena);
 
-    const caller_site = try captureImportScriptsCallerSite(self, arena);
-
     for (urls) |url| {
         defer session.arena_pool.resetRetain(arena);
-        try self.importScript(arena, url, caller_site);
+        try self.importScript(arena, url);
     }
 }
 
@@ -1112,40 +1103,6 @@ fn importScriptBody(self: *WorkerGlobalScope, arena: Allocator, resolved_url: [:
     };
 }
 
-fn captureImportScriptsCallerSite(self: *WorkerGlobalScope, arena: Allocator) !ImportScriptCallerSite {
-    var ls: JS.Local.Scope = undefined;
-    self.js.localScope(&ls);
-    defer ls.deinit();
-
-    const isolate = ls.local.isolate;
-    const stack_trace_handle = v8.v8__StackTrace__CurrentStackTrace__STATIC(isolate.handle, 12) orelse
-        return .{};
-    const frame_count = v8.v8__StackTrace__GetFrameCount(stack_trace_handle);
-
-    var i: u32 = 0;
-    while (i < frame_count) : (i += 1) {
-        const frame_handle = v8.v8__StackTrace__GetFrame(stack_trace_handle, isolate.handle, i) orelse continue;
-        if (!v8.v8__StackFrame__IsUserJavaScript(frame_handle)) continue;
-
-        const script_handle = v8.v8__StackFrame__GetScriptNameOrSourceURL(frame_handle) orelse continue;
-        const script_val = JS.Value{ .local = &ls.local, .handle = script_handle };
-        const script_name = script_val.toStringSlice() catch continue;
-        if (script_name.len == 0) continue;
-        if (std.mem.indexOf(u8, script_name, "worker-importscripts-mime-shim") != null) continue;
-        if (std.mem.indexOf(u8, script_name, "worker-rethrow-shim") != null) continue;
-        if (std.mem.indexOf(u8, script_name, "worker-domexception-throw-shim") != null) continue;
-
-        const line_raw = v8.v8__StackFrame__GetLineNumber(frame_handle);
-        const col_raw = v8.v8__StackFrame__GetColumn(frame_handle);
-        return .{
-            .filename = try arena.dupe(u8, script_name),
-            .line = if (line_raw < 0) 0 else @intCast(line_raw),
-            .col = if (col_raw < 0) 0 else @intCast(col_raw),
-        };
-    }
-    return .{};
-}
-
 fn isScriptCrossOrigin(self: *const WorkerGlobalScope, arena: Allocator, script_url: [:0]const u8) bool {
     if (std.mem.startsWith(u8, script_url, "data:") or std.mem.startsWith(u8, script_url, "blob:")) {
         return false;
@@ -1159,49 +1116,6 @@ fn isScriptCrossOrigin(self: *const WorkerGlobalScope, arena: Allocator, script_
         break :blk o orelse return true;
     };
     return !std.mem.eql(u8, worker_origin, script_origin);
-}
-
-fn tryCatchMessageSite(tc: *const JS.TryCatch, local: *const JS.Local, fallback: ImportScriptCallerSite) struct {
-    filename: []const u8,
-    line: u32,
-    col: u32,
-} {
-    const msg_handle = v8.v8__TryCatch__Message(&tc.handle) orelse {
-        return .{
-            .filename = fallback.filename,
-            .line = fallback.line,
-            .col = fallback.col,
-        };
-    };
-
-    const filename = blk: {
-        const resource_handle = v8.v8__Message__GetScriptResourceName(msg_handle) orelse break :blk fallback.filename;
-        const name_val = JS.Value{ .local = local, .handle = resource_handle };
-        if (name_val.toStringSlice() catch null) |s| {
-            if (s.len > 0) break :blk s;
-        }
-        break :blk fallback.filename;
-    };
-
-    const line_raw = v8.v8__Message__GetLineNumber(msg_handle, local.handle);
-    const col_raw = v8.v8__Message__GetStartColumn(msg_handle);
-    return .{
-        .filename = filename,
-        .line = if (line_raw < 0) fallback.line else @intCast(line_raw),
-        .col = if (col_raw < 0) fallback.col else @intCast(col_raw),
-    };
-}
-
-fn stashImportScriptError(local: *const JS.Local, err: JS.Value) void {
-    const global_handle = v8.v8__Context__Global(local.handle).?;
-    const global = JS.Object{ .local = local, .handle = global_handle };
-    _ = global.set("__kokoImportScriptError", err, .{}) catch {};
-}
-
-fn stashImportScriptNetworkError(local: *const JS.Local) void {
-    const dom_ex = DOMException.fromError(error.NetworkError).?;
-    const dom_val = local.zigValueToJs(dom_ex, .{}) catch return;
-    stashImportScriptError(local, dom_val);
 }
 
 fn compileAndRunImportedScript(local: *const JS.Local, src: []const u8, name: []const u8) !JS.Value {
@@ -1226,50 +1140,18 @@ fn compileAndRunImportedScript(local: *const JS.Local, src: []const u8, name: []
     return .{ .local = local, .handle = result };
 }
 
-fn handleImportScriptEvalError(
-    self: *WorkerGlobalScope,
-    arena: Allocator,
-    tc: *const JS.TryCatch,
-    local: *const JS.Local,
-    script_url: [:0]const u8,
-    caller_site: ImportScriptCallerSite,
-) !void {
-    const ex = tc.exceptionValue() orelse return error.JsException;
-
-    const muted = isScriptCrossOrigin(self, arena, script_url);
-    const script_site = tryCatchMessageSite(tc, local, caller_site);
-    const message = ex.toStringSlice() catch "Error";
-
-    if (muted) {
-        const dom_ex = DOMException.fromError(error.NetworkError).?;
-        const dom_val = try local.zigValueToJs(dom_ex, .{});
-
-        try self.reportUncaughtException(
-            dom_val,
-            message,
-            caller_site.filename,
-            caller_site.line,
-            caller_site.col,
-        );
-        stashImportScriptError(local, dom_val);
-        return;
-    }
-
-    try self.reportUncaughtException(
-        ex,
-        message,
-        script_site.filename,
-        script_site.line,
-        script_site.col,
-    );
-    stashImportScriptError(local, ex);
+/// Hands the imported script's exception to the `importScripts` caller. A
+/// cross-origin script's errors are muted to a NetworkError.
+fn propagateImportScriptError(self: *WorkerGlobalScope, arena: Allocator, tc: *JS.TryCatch, script_url: [:0]const u8) !void {
+    if (isScriptCrossOrigin(self, arena, script_url)) return error.NetworkError;
+    tc.rethrow();
+    return error.TryCatchRethrow;
 }
 
 fn evalImportedScript(
     self: *WorkerGlobalScope,
     arena: Allocator,
     imported: ImportedScript,
-    caller_site: ImportScriptCallerSite,
 ) !void {
     var ls: JS.Local.Scope = undefined;
     self.js.localScope(&ls);
@@ -1281,8 +1163,7 @@ fn evalImportedScript(
 
     _ = compileAndRunImportedScript(&ls.local, imported.body, imported.script_url) catch |err| {
         if (try_catch.hasCaught()) {
-            try handleImportScriptEvalError(self, arena, &try_catch, &ls.local, imported.script_url, caller_site);
-            return;
+            return propagateImportScriptError(self, arena, &try_catch, imported.script_url);
         }
         log.err(.browser, "importScript eval failed", .{
             .worker_url = self.url,
@@ -1299,7 +1180,7 @@ fn evalImportedScript(
     try self._worker._frame.scheduleDeferredMacrotaskPump(0);
 }
 
-fn importScript(self: *WorkerGlobalScope, arena: Allocator, url: [:0]const u8, caller_site: ImportScriptCallerSite) !void {
+fn importScript(self: *WorkerGlobalScope, arena: Allocator, url: [:0]const u8) !void {
     const resolved_url: [:0]const u8 = if (std.mem.startsWith(u8, url, "blob:") or std.mem.startsWith(u8, url, "data:"))
         try std.fmt.allocPrintSentinel(arena, "{s}", .{url}, 0)
     else
@@ -1318,14 +1199,10 @@ fn importScript(self: *WorkerGlobalScope, arena: Allocator, url: [:0]const u8, c
             .resolved = resolved_url,
             .err = err,
         });
-        var ls: JS.Local.Scope = undefined;
-        self.js.localScope(&ls);
-        defer ls.deinit();
-        stashImportScriptNetworkError(&ls.local);
-        return;
+        return error.NetworkError;
     };
 
-    try self.evalImportedScript(arena, imported, caller_site);
+    try self.evalImportedScript(arena, imported);
 
     log.warn(.http, "importScript ok", .{
         .worker_url = self.url,
@@ -1632,3 +1509,8 @@ pub const JsApi = struct {
     pub const origin = bridge.accessor(WorkerGlobalScope.getOrigin, WorkerGlobalScope.setOrigin, .{});
     pub const isSecureContext = bridge.accessor(WorkerGlobalScope.getIsSecureContext, null, .{});
 };
+
+test "WebApi: importScripts failures reach the caller" {
+    const testing = @import("../../../../testing/testing.zig");
+    try testing.htmlRunner("worker/import_scripts_errors.html", .{});
+}
