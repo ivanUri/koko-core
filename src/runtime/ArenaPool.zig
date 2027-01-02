@@ -62,6 +62,10 @@ mutex: sync.Mutex = .{},
 entry_pool: std.heap.MemoryPool(Entry),
 metrics: ?*ScaleMetrics = null,
 
+// While `holds` is non-zero, released arenas wait here, contents intact.
+holds: u32 = 0,
+held: ?*Entry = null,
+
 _leak_track: if (IS_DEBUG) std.StringHashMapUnmanaged(isize) else void = if (IS_DEBUG) .empty else {},
 
 pub fn init(allocator: Allocator, config: Config) ArenaPool {
@@ -167,12 +171,8 @@ pub fn acquire(self: *ArenaPool, size_or_bucket: anytype, debug: []const u8) !Al
 pub fn release(self: *ArenaPool, allocator: Allocator) void {
     const arena: *ArenaAllocator = @ptrCast(@alignCast(allocator.ptr));
     const entry: *Entry = @fieldParentPtr("arena", arena);
-    const bucket = entry.bucket;
 
     if (self.metrics) |metrics| _ = metrics.arena_releases.fetchAdd(1, .monotonic);
-
-    // Reset the arena before acquiring the lock to minimize lock hold time
-    _ = arena.reset(.{ .retain_with_limit = bucket.retain_bytes });
 
     self.mutex.lock();
     defer self.mutex.unlock();
@@ -190,13 +190,48 @@ pub fn release(self: *ArenaPool, allocator: Allocator) void {
         }
     }
 
+    if (self.holds > 0) {
+        entry.next = self.held;
+        self.held = entry;
+        return;
+    }
+    self.recycle(entry);
+}
+
+// Keep released arenas readable until the matching `unhold`. For teardown that
+// force releases objects in no particular order: one that still holds a
+// reference on an already released one must be able to see that it is.
+pub fn hold(self: *ArenaPool) void {
+    self.mutex.lock();
+    defer self.mutex.unlock();
+    self.holds += 1;
+}
+
+pub fn unhold(self: *ArenaPool) void {
+    self.mutex.lock();
+    defer self.mutex.unlock();
+    self.holds -= 1;
+    if (self.holds > 0) return;
+
+    var next = self.held;
+    self.held = null;
+    while (next) |entry| {
+        next = entry.next;
+        self.recycle(entry);
+    }
+}
+
+// Caller holds the mutex.
+fn recycle(self: *ArenaPool, entry: *Entry) void {
+    const bucket = entry.bucket;
     if (bucket.free_list_len >= bucket.free_list_max) {
         if (self.metrics) |metrics| _ = metrics.arena_evictions.fetchAdd(1, .monotonic);
-        arena.deinit();
+        entry.arena.deinit();
         self.entry_pool.destroy(entry);
         return;
     }
 
+    _ = entry.arena.reset(.{ .retain_with_limit = bucket.retain_bytes });
     entry.next = bucket.free_list;
     bucket.free_list = entry;
     bucket.free_list_len += 1;
@@ -372,4 +407,27 @@ test "ArenaPool: size-based acquire" {
     try testing.expectEqual(1, pool.small.free_list_len);
     try testing.expectEqual(1, pool.medium.free_list_len);
     try testing.expectEqual(1, pool.large.free_list_len);
+}
+
+test "ArenaPool: held arenas are neither reset nor reused until unheld" {
+    var pool = ArenaPool.init(testing.allocator, .{});
+    defer pool.deinit();
+
+    const first = try pool.acquire(.tiny, "test");
+    const value = try first.create(u32);
+    value.* = 7;
+
+    pool.hold();
+    pool.hold();
+    pool.release(first);
+    pool.unhold();
+
+    // Still held by the outer hold.
+    const second = try pool.acquire(.tiny, "test");
+    try testing.expect(second.ptr != first.ptr);
+    try testing.expectEqual(7, value.*);
+
+    pool.unhold();
+    try testing.expectEqual(1, pool.tiny.free_list_len);
+    pool.release(second);
 }

@@ -339,6 +339,12 @@ pub fn deinit(self: *Page) void {
     // Force cleanup all remaining finalized objects. Remove each callback from
     // the map before releasing it, because release_ref can re-enter
     // detachFinalizer through RC.release.
+    //
+    // The order is arbitrary, so an object can be released while another one
+    // still holds a reference on it (an iterator on its NodeList). Hold the
+    // arenas so that holder finds a released object rather than freed memory.
+    session.arena_pool.hold();
+    defer session.arena_pool.unhold();
     while (self.finalizer_callbacks.count() > 0) {
         var it = self.finalizer_callbacks.iterator();
         const entry = it.next() orelse break;
@@ -705,4 +711,14 @@ pub fn unregisterBroadcastChannelsForContext(self: *Page, context: *js.Context) 
             }
         }
     }
+}
+
+test "Page: teardown releases objects that still hold references to each other" {
+    const testing = @import("../../testing/testing.zig");
+    defer testing.reset();
+
+    // Teardown walks the finalizers in hash map order, so a holder can run
+    // after its target has already been force released.
+    _ = try testing.pageTest("regression/teardown_held_references.html", .{});
+    testing.test_session.removePage();
 }

@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<body id="pending"></body>
+<script>
+window.testing = {
+  assertOk: () => document.body.id === "pass",
+  printTimeoutState: () => console.log(document.body.textContent),
+};
+// Objects that hold a reference on another finalizable object, all still alive
+// when the page is torn down. There are more of them than the arena pool keeps,
+// so a released list arena is really freed.
+window.held = [];
+for (let i = 0; i < 600; i++) {
+  const parent = document.createElement("div");
+  parent.append(document.createElement("a"));
+  held.push(parent.childNodes.values(), parent.childNodes.keys());
+  held.push(parent.querySelectorAll("a").entries());
+  held.push(new DOMQuad());
+}
+for (let i = 0; i < held.length; i += 4) held[i].next();
+document.body.id = "pass";
+</script>
